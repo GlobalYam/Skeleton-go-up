@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b35kqaqxv0skl"]
+
+[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="1_ab31m"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1954973866]
+
+[node name="skeleton" parent="." unique_id=1710777062 instance=ExtResource("1_ab31m")]
+
+[editable path="skeleton"]

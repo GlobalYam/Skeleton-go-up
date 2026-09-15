@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://dhinsy1svsdjw"]
 
-[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="1_dsdkr"]
+[ext_resource type="Script" uid="uid://bkg8ig73fiaji" path="res://Scripts/PlayerCharacter/skellington.gd" id="1_pbcyh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nc73r"]
 height = 4.385498
 
 [node name="Skellington" type="CharacterBody3D" unique_id=1593624726]
+script = ExtResource("1_pbcyh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1020492761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09851074, 0)
 shape = SubResource("CapsuleShape3D_nc73r")
-
-[node name="skeleton" parent="." unique_id=1764138605 instance=ExtResource("1_dsdkr")]
