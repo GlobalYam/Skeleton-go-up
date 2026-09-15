@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://fhy6hks34a3n"]
+
+[ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://skellington.tscn" id="1_62twt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nc73r"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nc73r"]
+size = Vector3(50, 1, 50)
+
+[node name="Devroom" type="Node3D" unique_id=1468574436]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1295801589]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2119389013]
+shape = SubResource("BoxShape3D_nc73r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=176347991]
+mesh = SubResource("BoxMesh_nc73r")
+
+[node name="Skellington" parent="." unique_id=1593624726 instance=ExtResource("1_62twt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.622422, 8.19018, -2.498804)
