@@ -10,7 +10,7 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
 height = 2.2907562
 
-[node name="Skellington" type="CharacterBody3D" unique_id=1593624726]
+[node name="Skellington" type="CharacterBody3D" unique_id=1593624726 groups=["player"]]
 script = ExtResource("1_pbcyh")
 speed = 25.0
 

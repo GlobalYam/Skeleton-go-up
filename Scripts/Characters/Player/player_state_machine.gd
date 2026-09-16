@@ -36,3 +36,5 @@ func on_child_transition(state, new_state_name):
 	
 	new_state.enter()
 	current_state = new_state
+	var debug_text = "Current Enemy State: " + current_state.name
+	DebugUI.print(debug_text)

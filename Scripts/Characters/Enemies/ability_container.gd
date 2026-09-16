@@ -3,16 +3,20 @@ extends Node
 
 @export var cooldown_timer: float = 1
 
-var ability_dictinary: Dictionary
+var ability_dictionary: Dictionary = {}
 
 
 func _ready() -> void:
 	for child in get_children():
-		ability_dictinary[child.name.to_lower()] = child
+		if child is EnemyAbility:
+			ability_dictionary[child.name.to_lower()] = child
+	DebugUI.print("AbilityContainer loaded abilities: " + str(ability_dictionary.keys()))
 
 #TODO: Make the abilities weighted
 func get_ability():
-	var size = ability_dictinary.size()
-	var random_key = ability_dictinary.keys()[randi() % size]
-	var ability = ability_dictinary[random_key]
+	if ability_dictionary.is_empty():
+		return null
+	var size = ability_dictionary.size()
+	var random_key = ability_dictionary.keys()[randi() % size]
+	var ability = ability_dictionary[random_key]
 	return ability
