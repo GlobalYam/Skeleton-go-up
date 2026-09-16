@@ -1,5 +1,5 @@
 class_name Enemy
-extends CharacterBody2D
+extends CharacterBody3D
 
 
 func _physics_process(delta: float) -> void:

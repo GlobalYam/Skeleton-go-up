@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dhinsy1svsdjw"]
 
-[ext_resource type="Script" uid="uid://bkg8ig73fiaji" path="res://Scripts/PlayerCharacter/player_script.gd" id="1_pbcyh"]
+[ext_resource type="Script" uid="uid://bkg8ig73fiaji" path="res://Scripts/Characters/Player/player_script.gd" id="1_pbcyh"]
 [ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="2_pbcyh"]
-[ext_resource type="Script" uid="uid://bddxrobh7qnc3" path="res://Scripts/PlayerCharacter/player_state_machine.gd" id="3_61dt2"]
-[ext_resource type="Script" uid="uid://bxqpsk77ff6m6" path="res://Scripts/PlayerCharacter/player_idle.gd" id="4_bgbgr"]
-[ext_resource type="Script" uid="uid://byq46xjpvw268" path="res://Scripts/PlayerCharacter/player_move.gd" id="5_yua4u"]
-[ext_resource type="Script" uid="uid://cf4dpki6d2xba" path="res://Scripts/PlayerCharacter/player_dash.gd" id="6_scmpe"]
+[ext_resource type="Script" uid="uid://bddxrobh7qnc3" path="res://Scripts/Characters/Player/player_state_machine.gd" id="3_61dt2"]
+[ext_resource type="Script" uid="uid://bxqpsk77ff6m6" path="res://Scripts/Characters/Player/player_idle.gd" id="4_bgbgr"]
+[ext_resource type="Script" uid="uid://byq46xjpvw268" path="res://Scripts/Characters/Player/player_move.gd" id="5_yua4u"]
+[ext_resource type="Script" uid="uid://cf4dpki6d2xba" path="res://Scripts/Characters/Player/player_dash.gd" id="6_scmpe"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
 height = 2.2907562
