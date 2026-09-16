@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dhinsy1svsdjw"]
+
+[ext_resource type="Script" uid="uid://bkg8ig73fiaji" path="res://Scripts/PlayerCharacter/player_script.gd" id="1_pbcyh"]
+[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="2_pbcyh"]
+[ext_resource type="Script" uid="uid://bddxrobh7qnc3" path="res://Scripts/PlayerCharacter/player_state_machine.gd" id="3_61dt2"]
+[ext_resource type="Script" uid="uid://bxqpsk77ff6m6" path="res://Scripts/PlayerCharacter/player_idle.gd" id="4_bgbgr"]
+[ext_resource type="Script" uid="uid://byq46xjpvw268" path="res://Scripts/PlayerCharacter/player_move.gd" id="5_yua4u"]
+[ext_resource type="Script" uid="uid://cf4dpki6d2xba" path="res://Scripts/PlayerCharacter/player_dash.gd" id="6_scmpe"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
+height = 2.2907562
+
+[node name="Skellington" type="CharacterBody3D" unique_id=1593624726]
+script = ExtResource("1_pbcyh")
+speed = 150.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1843489284]
+transform = Transform3D(1, 0, 0, 0, 0.97480613, 0.22305378, 0, -0.22305378, 0.97480613, 0, 0.9283426, 4.292819)
+
+[node name="skeleton" parent="." unique_id=1810590077 instance=ExtResource("2_pbcyh")]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="skeleton/metarig/Skeleton3D/Cube/StaticBody3D" parent_id_path=PackedInt32Array(1810590077, 1056127659) index="0" unique_id=1113623416]
+disabled = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1909874608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07642591, 0)
+shape = SubResource("CapsuleShape3D_wig4h")
+
+[node name="PlayerStateMachine" type="Node" parent="." unique_id=753315686 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_61dt2")
+initial_state = NodePath("PlayerIdle")
+
+[node name="PlayerIdle" type="Node" parent="PlayerStateMachine" unique_id=1988217139]
+script = ExtResource("4_bgbgr")
+
+[node name="PlayerMove" type="Node" parent="PlayerStateMachine" unique_id=1736824761]
+script = ExtResource("5_yua4u")
+
+[node name="PlayerDash" type="Node" parent="PlayerStateMachine" unique_id=1094631313]
+script = ExtResource("6_scmpe")
+
+[editable path="skeleton"]
