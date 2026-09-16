@@ -1,9 +1,7 @@
 class_name Player
 extends CharacterBody3D
 
-@export var speed: float = 600
-
-var vector_save: Vector2
+@export var speed: float = 100
 
 func get_input():
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -15,7 +13,9 @@ func get_input():
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
 
-func _physics_process(_delta):
+func _physics_process(delta):
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 	move_and_slide()
 
 

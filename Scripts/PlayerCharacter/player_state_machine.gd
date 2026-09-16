@@ -10,7 +10,6 @@ func _ready() -> void:
 		if child is PlayerState:
 			states[child.name.to_lower()] = child
 			child.player_state_transitioned.connect(on_child_transition)
-	print(states)
 	
 	if initial_state:
 		initial_state.enter()

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://die3prawtqf4d"]
+
+[ext_resource type="Script" uid="uid://dogpjchggty3c" path="res://Scripts/Utility/debug_ui.gd" id="1_xsmtm"]
+
+[node name="DebugUI" type="CanvasLayer" unique_id=1519809673]
+script = ExtResource("1_xsmtm")
+
+[node name="DebugPrintLabel" type="RichTextLabel" parent="." unique_id=1632434108]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -218.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "MEow"

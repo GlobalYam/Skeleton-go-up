@@ -1,6 +1,20 @@
 [gd_scene format=3 uid="uid://fhy6hks34a3n"]
 
 [ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="1_62twt"]
+[ext_resource type="PackedScene" uid="uid://dypq4d3vgjgny" path="res://Assets/Slime/Slime_fbx.fbx" id="2_7q4dy"]
+[ext_resource type="PackedScene" uid="uid://die3prawtqf4d" path="res://Scenes/Utility/debug_ui.tscn" id="3_u1jq6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u1jq6"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_a8nb5"]
+sky_material = SubResource("ProceduralSkyMaterial_u1jq6")
+
+[sub_resource type="Environment" id="Environment_28oea"]
+background_mode = 2
+sky = SubResource("Sky_a8nb5")
+glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nc73r"]
 size = Vector3(50, 1, 50)
@@ -9,6 +23,13 @@ size = Vector3(50, 1, 50)
 size = Vector3(50, 1, 50)
 
 [node name="Devroom" type="Node3D" unique_id=1468574436]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=916329545]
+environment = SubResource("Environment_28oea")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=511856606]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1295801589]
 
@@ -19,4 +40,9 @@ shape = SubResource("BoxShape3D_nc73r")
 mesh = SubResource("BoxMesh_nc73r")
 
 [node name="Skellington" parent="." unique_id=1593624726 instance=ExtResource("1_62twt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.18169, 8.190181, 7.0133967)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.18169, 1.9969983, 7.0133967)
+
+[node name="Slime_fbx" parent="." unique_id=713143377 instance=ExtResource("2_7q4dy")]
+transform = Transform3D(0.25364625, 0, 0.9672971, 0, 1, 0, -0.9672971, 0, 0.25364625, 18.688984, 0.5, 6.1667676)
+
+[node name="DebugUI" parent="." unique_id=1519809673 instance=ExtResource("3_u1jq6")]

@@ -1,0 +1,63 @@
+#This shit is Gemini, but unrelated to the actual game so its fine
+extends CanvasLayer
+
+@export var log_duration: float = 5.0 # How long a message stays on screen
+
+# Array to hold our log entries: [{ "text": "Hello", "expires_at": 12450 }, ...]
+var _log_queue: Array[Dictionary] = []
+var _timer_active: bool = false
+
+@onready var debug_print_label: RichTextLabel = $DebugPrintLabel
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_console"):
+		toggle_visibility()
+
+
+func toggle_visibility() -> void:
+	visible = !visible
+
+
+func print(text: String) -> void:
+	# 1. Calculate when this specific line should disappear
+	var expiry_time = Time.get_ticks_msec() + (log_duration * 1000.0)
+
+	if _log_queue.size() > 30: # Or whatever max lines you prefer
+		_log_queue.remove_at(0)
+	# 2. Add it to our queue
+	_log_queue.append({ "text": text, "expires_at": expiry_time })
+
+	# 3. Refresh the visible text
+	_update_log_display()
+
+	# 4. Start the cleanup loop if it isn't already running
+	if not _timer_active:
+		_start_cleanup_loop()
+
+
+func _update_log_display() -> void:
+	# Clear the label and rebuild it only from active logs
+	debug_print_label.clear()
+	for entry in _log_queue:
+		debug_print_label.append_text(entry["text"] + "\n")
+
+
+func _start_cleanup_loop() -> void:
+	_timer_active = true
+
+	# Loop as long as there are items in the queue
+	while _log_queue.size() > 0:
+		var current_time = Time.get_ticks_msec()
+
+		# Check if the oldest item has expired
+		if current_time >= _log_queue[0]["expires_at"]:
+			_log_queue.remove_at(0) # Remove the oldest item
+			_update_log_display() # Update the screen
+		else:
+			# If the oldest item hasn't expired yet, wait until it does
+			var time_left_sec = (_log_queue[0]["expires_at"] - current_time) / 1000.0
+			# Ensure we don't accidentally pass a negative or 0 time to the timer
+			await get_tree().create_timer(max(0.01, time_left_sec)).timeout
+
+	_timer_active = false
