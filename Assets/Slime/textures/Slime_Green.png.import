@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ch5pvndoasuuf"
-path="res://.godot/imported/Slime_Green.png-45a3c4372400f29fa3e12aae13fc1d81.ctex"
+path="res://.godot/imported/Slime_Green.png-76529f817028515f000d4c53bc2691fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Slime/textures/Slime_Green.png"
-dest_files=["res://.godot/imported/Slime_Green.png-45a3c4372400f29fa3e12aae13fc1d81.ctex"]
+source_file="res://Assets/Slime/Textures/Slime_Green.png"
+dest_files=["res://.godot/imported/Slime_Green.png-76529f817028515f000d4c53bc2691fb.ctex"]
 
 [params]
 

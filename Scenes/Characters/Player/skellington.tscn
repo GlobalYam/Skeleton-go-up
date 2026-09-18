@@ -2,12 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bkg8ig73fiaji" path="res://Scripts/Characters/Player/player_script.gd" id="1_pbcyh"]
 [ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="2_pbcyh"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_wppvk"]
 [ext_resource type="Script" uid="uid://bddxrobh7qnc3" path="res://Scripts/Characters/Player/player_state_machine.gd" id="3_61dt2"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_176hj"]
 [ext_resource type="Script" uid="uid://bxqpsk77ff6m6" path="res://Scripts/Characters/Player/player_idle.gd" id="4_bgbgr"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_qjlxn"]
 [ext_resource type="Script" uid="uid://byq46xjpvw268" path="res://Scripts/Characters/Player/player_move.gd" id="5_yua4u"]
 [ext_resource type="Script" uid="uid://cf4dpki6d2xba" path="res://Scripts/Characters/Player/player_dash.gd" id="6_scmpe"]
 [ext_resource type="PackedScene" uid="uid://btl6a7uxhhk2w" path="res://Scenes/UI/game_ui.tscn" id="8_0xhmk"]
 [ext_resource type="PackedScene" uid="uid://dcofjl5qa8h1s" path="res://Scenes/Components/player_interact_component.tscn" id="8_wppvk"]
+
+[sub_resource type="Resource" id="Resource_ujfka"]
+script = ExtResource("3_176hj")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
 height = 2.2907562
@@ -16,15 +22,35 @@ height = 2.2907562
 collision_layer = 2
 collision_mask = 125
 script = ExtResource("1_pbcyh")
-speed = 25.0
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1706154100 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(0.70710623, -0.541675, 0.45451915, 0, 0.64278734, 0.7660439, -0.70710623, -0.541675, 0.45451915, 8, 12, 8)
+top_level = true
+script = ExtResource("2_wppvk")
+follow_mode = 2
+follow_target = NodePath("..")
+tween_resource = SubResource("Resource_ujfka")
+follow_offset = Vector3(8, 12, 8)
+follow_damping = true
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1843489284]
-transform = Transform3D(1, 0, 0, 0, 0.73267996, 0.68057334, 0, -0.68057334, 0.73267996, 0, 6.3752728, 4.9742355)
+physics_interpolation_mode = 1
+transform = Transform3D(0.70710623, -0.541675, 0.45451915, 0, 0.64278734, 0.7660439, -0.70710623, -0.541675, 0.45451915, 8, 12, 8)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1380185247]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("4_qjlxn")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="skeleton" parent="." unique_id=1810590077 instance=ExtResource("2_pbcyh")]
 transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
 
-[node name="CollisionShape3D" parent="skeleton/metarig/Skeleton3D/Cube/StaticBody3D" parent_id_path=PackedInt32Array(1810590077, 1056127659) index="0" unique_id=1113623416]
+[node name="CollisionShape3D" parent="skeleton/metarig/Skeleton3D/Cube/StaticBody3D" parent_id_path=PackedInt32Array(1810590077, 1017591882) index="0" unique_id=369610579]
 disabled = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1909874608]
