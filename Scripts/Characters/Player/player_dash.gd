@@ -3,7 +3,7 @@ class_name PlayerDash
 
 @onready var player: CharacterBody3D = $"../.."
 
-@export var dash_speed: float = 8000
+@export var dash_speed: float = 80
 
 var dash_time: float
 var normal_speed: float

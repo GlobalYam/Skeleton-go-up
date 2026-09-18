@@ -1,5 +1,6 @@
 class_name Player
 extends CharacterBody3D
+@onready var skeleton: Node3D = $skeleton
 
 @export var speed: float = 100
 
@@ -9,7 +10,12 @@ func _ready() -> void:
 
 func get_input():
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction := (transform.basis * Vector3(input_dir.x + input_dir.y, 0, input_dir.y - input_dir.x)).normalized()
+	var look_dir = velocity
+	look_dir.y = 0
+	if look_dir.length() >= 0.01:
+		var target_pos = global_position + look_dir
+		skeleton.look_at(target_pos, Vector3.UP)
 	if direction:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
