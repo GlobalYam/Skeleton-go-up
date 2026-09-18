@@ -37,21 +37,21 @@
 Assets/                Art assets: player/enemy models, prototype textures, materials, UI icons
 Scenes/
   Characters/
-    Player/skellington.tscn    The player character
-    Enemies/Slime.tscn         Slime enemy (FBX model + AI)
-    NPC/Shopkeeper.tscn        Interactable shop NPC
+	Player/skellington.tscn    The player character
+	Enemies/Slime.tscn         Slime enemy (FBX model + AI)
+	NPC/Shopkeeper.tscn        Interactable shop NPC
   Components/                  Reusable interact components (Area3D-based)
   Levels/
-    hub.tscn                   Main scene (arena with walls, ground, player, shopkeeper)
-    devroom.tscn               Dev/test room (floor, player, slime)
+	hub.tscn                   Main scene (arena with walls, ground, player, shopkeeper)
+	devroom.tscn               Dev/test room (floor, player, slime)
   Managers/game_manager.tscn   Empty placeholder Node3D — not yet wired into any scene
   UI/game_ui.tscn              Player HUD (interact prompt)
   Utility/debug_ui.tscn        DebugUI autoload scene
 Scripts/
   Characters/
-    Player/                    Player controller + player state machine
-    Enemies/                   Enemy base, AI state machine, ability system
-    NPC/shopkeeper.gd          Shopkeeper interaction handler
+	Player/                    Player controller + player state machine
+	Enemies/                   Enemy base, AI state machine, ability system
+	NPC/shopkeeper.gd          Shopkeeper interaction handler
   Components/                  InteractComponent / PlayerInteractComponent
   UI/game_ui.gd                GameUI HUD logic
   Utility/                     Generic State base + DebugUI

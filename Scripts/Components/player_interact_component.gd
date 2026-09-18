@@ -23,8 +23,10 @@ func _on_area_entered(area: Area3D) -> void:
 
 func _on_area_exited(area: Area3D) -> void:
 	current_interactable = null
-	game_ui.hide_interact_icon()
+	game_ui.hide_all()
 
 func interact() -> void:
 	if current_interactable != null:
+		game_ui.hide_interact_icon()
 		current_interactable.interact()
+		current_interactable = null
