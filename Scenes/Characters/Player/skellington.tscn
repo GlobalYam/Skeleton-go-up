@@ -18,7 +18,6 @@ height = 2.2907562
 
 [node name="Skellington" type="CharacterBody3D" unique_id=1593624726 groups=["player"]]
 script = ExtResource("1_pbcyh")
-speed = 25.0
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1706154100 node_paths=PackedStringArray("follow_target")]
 transform = Transform3D(0.70710623, -0.541675, 0.45451915, 0, 0.64278734, 0.7660439, -0.70710623, -0.541675, 0.45451915, 8, 12, 8)

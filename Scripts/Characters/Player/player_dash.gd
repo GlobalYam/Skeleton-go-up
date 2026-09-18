@@ -2,23 +2,27 @@ extends PlayerState
 class_name PlayerDash
 
 @onready var player: CharacterBody3D = $"../.."
+@onready var skeleton: Node3D = $"../../skeleton"
 
-@export var dash_speed: float = 80
+@export var dash_speed: float = 30
+@export var dash_time: float = 2
 
-var dash_time: float
 var normal_speed: float
+var dash_timer: float
 
 func enter():
 	print("dash")
-	dash_time = 1.0
 	normal_speed = player.speed
 	player.speed = dash_speed
+	dash_timer = 0
+	player.get_input()
 
 func physics_update(_delta: float):
-	if dash_time == 1.0:
-		player.get_input()
-	dash_time -= 10 * _delta
-	if dash_time <= 0:
+	#if dash_time == 1.0:
+		#player.get_input()
+	dash_timer += 10 * _delta
+	skeleton.rotate_object_local(Vector3.UP, 20*_delta)
+	if dash_timer >= dash_time:
 		player.speed = normal_speed
 		player.get_input()
 		if player.velocity == Vector3.ZERO:
