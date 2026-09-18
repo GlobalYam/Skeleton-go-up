@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dcofjl5qa8h1s"]
+
+[ext_resource type="Script" uid="uid://bgvex2e24yycq" path="res://Scripts/Components/player_interact_component.gd" id="1_oek8a"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nc73r"]
+radius = 1.5
+
+[node name="PlayerInteractComponent" type="Area3D" unique_id=815226602]
+script = ExtResource("1_oek8a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1716478084]
+shape = SubResource("SphereShape3D_nc73r")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

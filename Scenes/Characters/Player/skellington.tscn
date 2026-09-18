@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_qjlxn"]
 [ext_resource type="Script" uid="uid://byq46xjpvw268" path="res://Scripts/Characters/Player/player_move.gd" id="5_yua4u"]
 [ext_resource type="Script" uid="uid://cf4dpki6d2xba" path="res://Scripts/Characters/Player/player_dash.gd" id="6_scmpe"]
+[ext_resource type="PackedScene" uid="uid://btl6a7uxhhk2w" path="res://Scenes/UI/game_ui.tscn" id="8_0xhmk"]
+[ext_resource type="PackedScene" uid="uid://dcofjl5qa8h1s" path="res://Scenes/Components/player_interact_component.tscn" id="8_wppvk"]
 
 [sub_resource type="Resource" id="Resource_ujfka"]
 script = ExtResource("3_176hj")
@@ -17,6 +19,8 @@ script = ExtResource("3_176hj")
 height = 2.2907562
 
 [node name="Skellington" type="CharacterBody3D" unique_id=1593624726 groups=["player"]]
+collision_layer = 2
+collision_mask = 125
 script = ExtResource("1_pbcyh")
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1706154100 node_paths=PackedStringArray("follow_target")]
@@ -65,5 +69,10 @@ script = ExtResource("5_yua4u")
 
 [node name="PlayerDash" type="Node" parent="PlayerStateMachine" unique_id=1094631313]
 script = ExtResource("6_scmpe")
+
+[node name="GameUI" parent="." unique_id=1779677791 instance=ExtResource("8_0xhmk")]
+
+[node name="PlayerInteractComponent" parent="." unique_id=815226602 instance=ExtResource("8_wppvk")]
+unique_name_in_owner = true
 
 [editable path="skeleton"]

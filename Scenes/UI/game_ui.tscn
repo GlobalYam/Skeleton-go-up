@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://btl6a7uxhhk2w"]
+
+[ext_resource type="Texture2D" uid="uid://dfgr6pk13guv3" path="res://Assets/2D/UI/InteractButton.png" id="1_3fiko"]
+[ext_resource type="Script" uid="uid://cgsiy5srltxj6" path="res://Scripts/UI/game_ui.gd" id="1_vo2tu"]
+
+[node name="GameUI" type="Control" unique_id=1779677791]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vo2tu")
+
+[node name="InteractIcon" type="MarginContainer" parent="." unique_id=645914030]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 100
+
+[node name="CenterContainer" type="CenterContainer" parent="InteractIcon" unique_id=532123841]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="InteractIcon/CenterContainer" unique_id=1104789306]
+custom_maximum_size = Vector2(192, 108)
+layout_mode = 2
+texture = ExtResource("1_3fiko")
