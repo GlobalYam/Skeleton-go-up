@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ccsc257e0oilm"]
+
+[ext_resource type="Script" uid="uid://dldsuh16clg8o" path="res://Scripts/Components/interact_component.gd" id="1_4y55e"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nc73r"]
+radius = 1.5
+
+[node name="InteractComponent" type="Area3D" unique_id=868533986]
+script = ExtResource("1_4y55e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1745635803]
+shape = SubResource("SphereShape3D_nc73r")

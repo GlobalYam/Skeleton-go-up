@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bbbw8lmeiwxxy"]
+
+[ext_resource type="PackedScene" uid="uid://b4414xs4o1lhe" path="res://Assets/Skeleton2/skeleton.fbx" id="1_0ovy0"]
+[ext_resource type="Script" uid="uid://s0o3l21pdmmn" path="res://Scripts/Characters/NPC/shopkeeper.gd" id="1_fvi77"]
+[ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="2_v6xev"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nc73r"]
+radius = 0.27294922
+height = 1.2
+
+[node name="Shopkeeper" type="CharacterBody3D" unique_id=1288696147]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_fvi77")
+
+[node name="skeleton" parent="." unique_id=108470225 instance=ExtResource("1_0ovy0")]
+
+[node name="Skeleton3D" parent="skeleton/skeleton-skeleton" parent_id_path=PackedInt32Array(108470225, 1356032168) index="0" unique_id=1322542385]
+bones/2/rotation = Quaternion(-9.761111e-08, 0.5704783, 0.82131267, -9.43283e-08)
+bones/2/scale = Vector3(1, 0.9999999, 0.9999999)
+bones/6/rotation = Quaternion(-0.6760878, -0.13759163, 0.72090536, 0.06534088)
+bones/7/rotation = Quaternion(-0.03586733, -0.0063222023, 0.3110203, 0.9497052)
+bones/8/rotation = Quaternion(-0.03515138, -0.008310834, 0.07768982, 0.99632305)
+bones/9/rotation = Quaternion(-0.00080458843, 0.00018950229, 0.22925784, 0.97336537)
+bones/11/rotation = Quaternion(0.033888813, 0.008000061, -0.22961372, 0.97265875)
+bones/15/rotation = Quaternion(-0.7113984, 0.18759543, -0.67728835, 0.00091007364)
+bones/16/rotation = Quaternion(0.10289565, 0.06403768, -0.28159383, 0.95184904)
+bones/17/rotation = Quaternion(-0.06852359, -0.0001952404, -0.07898412, 0.994518)
+bones/22/rotation = Quaternion(0.17616826, 0.022920607, 0.98349047, 0.034437012)
+bones/22/scale = Vector3(1.0000134, 0.99999845, 0.99997103)
+bones/23/rotation = Quaternion(-0.048563644, 0.014205774, 0.002238212, 0.99871653)
+bones/23/scale = Vector3(0.9999999, 0.9999856, 1.0000205)
+bones/25/rotation = Quaternion(0.10639757, 0.02854463, 0.9933413, -0.033732705)
+bones/25/scale = Vector3(1.0000056, 0.99999213, 1.0000286)
+bones/26/rotation = Quaternion(-0.03657188, 0.06336986, 0.0024883864, 0.9973168)
+bones/26/scale = Vector3(0.9999995, 1.0000368, 0.9999639)
+bones/28/position = Vector3(0.001992595, -0.00032155443, 0.0038630571)
+bones/30/position = Vector3(-0.0020557218, -0.0003215544, 0.0037781182)
+bones/32/rotation = Quaternion(-0.05082252, 0, 0, 0.9987077)
+bones/33/rotation = Quaternion(2.031909e-07, -0.10050917, 0.99493617, -1.133093e-07)
+bones/35/rotation = Quaternion(-0.05082252, 0, 0, 0.9987077)
+bones/36/rotation = Quaternion(2.031909e-07, -0.10050917, 0.99493617, -1.133093e-07)
+bones/42/position = Vector3(0.0015212437, -0.005195348, 0.0073466776)
+bones/44/position = Vector3(-0.0014982754, -0.005221961, 0.0073466776)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=168752051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_nc73r")
+
+[node name="InteractComponent" parent="." unique_id=323412 instance=ExtResource("2_v6xev")]
+
+[editable path="skeleton"]
+[editable path="InteractComponent"]

@@ -2,10 +2,9 @@ class_name Player
 extends CharacterBody3D
 
 @export var speed: float = 100
-
+@onready var game_ui: GameUI = $GameUI
 func _ready() -> void:
-	add_to_group("player")
-	DebugUI.print("Player " + name + " initialized")
+	pass
 
 func get_input():
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -22,7 +21,9 @@ func _physics_process(delta):
 		velocity += get_gravity() * delta
 	move_and_slide()
 
-
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("interact"):
+		%PlayerInteractComponent.interact()
 #extends CharacterBody3D
 #
 #

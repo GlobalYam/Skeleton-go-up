@@ -6,16 +6,20 @@
 [ext_resource type="Script" uid="uid://bxqpsk77ff6m6" path="res://Scripts/Characters/Player/player_idle.gd" id="4_bgbgr"]
 [ext_resource type="Script" uid="uid://byq46xjpvw268" path="res://Scripts/Characters/Player/player_move.gd" id="5_yua4u"]
 [ext_resource type="Script" uid="uid://cf4dpki6d2xba" path="res://Scripts/Characters/Player/player_dash.gd" id="6_scmpe"]
+[ext_resource type="PackedScene" uid="uid://btl6a7uxhhk2w" path="res://Scenes/UI/game_ui.tscn" id="8_0xhmk"]
+[ext_resource type="PackedScene" uid="uid://dcofjl5qa8h1s" path="res://Scenes/Components/player_interact_component.tscn" id="8_wppvk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
 height = 2.2907562
 
 [node name="Skellington" type="CharacterBody3D" unique_id=1593624726 groups=["player"]]
+collision_layer = 2
+collision_mask = 125
 script = ExtResource("1_pbcyh")
 speed = 25.0
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1843489284]
-transform = Transform3D(1, 0, 0, 0, 0.97480613, 0.22305378, 0, -0.22305378, 0.97480613, 0, 0.9283426, 4.292819)
+transform = Transform3D(1, 0, 0, 0, 0.73267996, 0.68057334, 0, -0.68057334, 0.73267996, 0, 6.3752728, 4.9742355)
 
 [node name="skeleton" parent="." unique_id=1810590077 instance=ExtResource("2_pbcyh")]
 transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0, 0)
@@ -39,5 +43,10 @@ script = ExtResource("5_yua4u")
 
 [node name="PlayerDash" type="Node" parent="PlayerStateMachine" unique_id=1094631313]
 script = ExtResource("6_scmpe")
+
+[node name="GameUI" parent="." unique_id=1779677791 instance=ExtResource("8_0xhmk")]
+
+[node name="PlayerInteractComponent" parent="." unique_id=815226602 instance=ExtResource("8_wppvk")]
+unique_name_in_owner = true
 
 [editable path="skeleton"]
