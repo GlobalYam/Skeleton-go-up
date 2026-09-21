@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dwofd8aas4w8g"]
+
+[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_ocf5r"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/PrototypeLight.tres" id="2_3nfrk"]
+
+[node name="CombatRoom" type="Node3D" unique_id=469947491]
+script = ExtResource("1_ocf5r")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2046629543]
+material_override = ExtResource("2_3nfrk")
+use_collision = true
+size = Vector3(10, 1, 10)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1616414450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9861593, 0.55072284, 1.6757841)
+
+[node name="Marker3D2" type="Marker3D" parent="." unique_id=751686073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9861593, 0.62588, -2.900527)

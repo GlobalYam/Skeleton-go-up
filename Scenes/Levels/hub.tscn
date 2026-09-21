@@ -6,6 +6,8 @@
 [ext_resource type="Material" uid="uid://bgq5o05wtntur" path="res://Assets/Materials/PrototypePurple.tres" id="2_j46ia"]
 [ext_resource type="Material" uid="uid://dx32g27kwg82g" path="res://Assets/Materials/PrototypeRed.tres" id="3_3r4m8"]
 [ext_resource type="PackedScene" uid="uid://bbbw8lmeiwxxy" path="res://Scenes/Characters/NPC/Shopkeeper.tscn" id="4_vo3mv"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="5_7vggk"]
+[ext_resource type="Resource" uid="uid://bbr5ihnaldfgi" path="res://Resources/Rooms/Combat/01Combat.tres" id="6_nc2t7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8wsuj"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -149,6 +151,11 @@ mesh = SubResource("BoxMesh_1ohit")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/StaticBody3D" unique_id=1960632766]
 shape = SubResource("BoxShape3D_1w01q")
+
+[node name="Door3D" parent="Environment" unique_id=906978927 instance=ExtResource("5_7vggk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.6792965)
+is_hub_door = true
+starting_room_data = ExtResource("6_nc2t7")
 
 [node name="Skellington" parent="." unique_id=1593624726 instance=ExtResource("2_8wsuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0997877, 1.2223859, 7.6493692)
