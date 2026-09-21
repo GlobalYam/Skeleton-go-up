@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d0ljkixp6qehv" path="res://Assets/Easter eggs/MindBogglingEffects.png" id="1_fle2w"]
 [ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Utility/Generation/room_data.gd" id="1_ueb13"]
-[ext_resource type="PackedScene" uid="uid://cb4thq77a8v6" path="res://Scenes/Levels/Rooms/Elite/01_elite_room.tscn" id="2_qhhrc"]
+[ext_resource type="PackedScene" uid="uid://5c5o04icwhua" path="res://Scenes/Levels/Rooms/Elite/01_elite_room.tscn" id="2_qhhrc"]
 
 [resource]
 script = ExtResource("1_ueb13")

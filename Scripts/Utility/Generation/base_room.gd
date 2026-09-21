@@ -1,22 +1,23 @@
 class_name BaseRoom
 extends Node
 
-@export var door_spawners: Array[Marker3D] = []
-@export var door_scene: PackedScene
+var door_scene: PackedScene = preload("uid://l1hkqg6kdcou")
+@onready var door_spawn_markers: Node3D = $DoorSpawnMarkers
+var door_spawners: Array[Marker3D] = []
 
-var player: PackedScene = preload("uid://dhinsy1svsdjw")
 var enemies_remaining: int = 0
 
 
 func _ready() -> void:
-	var player_inst = player.instantiate()
-	add_child(player_inst)
+	for i in door_spawn_markers.get_children():
+		if i is Marker3D:
+			door_spawners.append(i)
 	var enemies = get_tree().get_nodes_in_group("enemy")
 	enemies_remaining = enemies.size()
 	
 	if enemies_remaining <= 0:
 		on_room_cleared()
-
+	print(door_spawners)
 func on_enemy_killed() -> void:
 	enemies_remaining -= 1
 	if enemies_remaining <= 0: 

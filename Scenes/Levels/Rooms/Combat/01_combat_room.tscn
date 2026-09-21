@@ -1,20 +1,21 @@
-[gd_scene format=3 uid="uid://dy305x8lmq8gj"]
+[gd_scene format=3 uid="uid://c7gj673ndh3fn"]
 
-[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_6jn1s"]
-[ext_resource type="Material" uid="uid://dx32g27kwg82g" path="res://Assets/Materials/PrototypeRed.tres" id="2_l21s0"]
+[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kbkea"]
+[ext_resource type="Material" uid="uid://dx32g27kwg82g" path="res://Assets/Materials/PrototypeRed.tres" id="2_viyim"]
 
-[node name="CombatRoom" type="Node3D" unique_id=469947491 node_paths=PackedStringArray("door_spawners")]
-script = ExtResource("1_6jn1s")
-door_spawners = [NodePath("Marker3D"), NodePath("Marker3D2")]
+[node name="CombatRoom" type="Node3D" unique_id=469947491]
+script = ExtResource("1_kbkea")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2046629543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.89701974, 0)
-material_override = ExtResource("2_l21s0")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = ExtResource("2_viyim")
 use_collision = true
 size = Vector3(10, 1, 10)
 
-[node name="Marker3D" type="Marker3D" parent="." unique_id=1616414450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9861593, 0.55072284, 1.6757841)
+[node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
 
-[node name="Marker3D2" type="Marker3D" parent="." unique_id=751686073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9861593, 0.62588, -2.900527)
+[node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9185696, 0.62588, -3.5656667)
+
+[node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64179, 0.5507226, -3.813817)
