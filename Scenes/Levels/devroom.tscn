@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://fhy6hks34a3n"]
 
 [ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="1_62twt"]
+[ext_resource type="PackedScene" uid="uid://bw4daewcbingn" path="res://Scenes/Characters/Enemies/Slime.tscn" id="2_7q4dy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u1jq6"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -39,3 +40,6 @@ mesh = SubResource("BoxMesh_nc73r")
 
 [node name="Skellington" parent="." unique_id=1593624726 instance=ExtResource("1_62twt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.18169, 1.9969983, 7.0133967)
+
+[node name="Slime" parent="." unique_id=365278649 instance=ExtResource("2_7q4dy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.115833, 1, 8.975014)

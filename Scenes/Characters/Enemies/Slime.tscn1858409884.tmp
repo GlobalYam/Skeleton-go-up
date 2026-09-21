@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bw4daewcbingn"]
+
+[ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_hlmug"]
+[ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="3_iurab"]
+[ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scenes/Characters/Enemies/enemy_idle.gd" id="3_rn7sq"]
+[ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/enemy_fight.gd" id="5_ajgfy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_p52qu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_anga4"]
+
+[node name="Slime" type="CharacterBody3D" unique_id=365278649]
+script = ExtResource("1_hlmug")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1007348850]
+mesh = SubResource("BoxMesh_p52qu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1744614274]
+shape = SubResource("BoxShape3D_anga4")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1802663914]
+
+[node name="StateMachine" type="Node" parent="." unique_id=1455767373]
+script = ExtResource("3_iurab")
+
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1514615277]
+script = ExtResource("3_rn7sq")
+
+[node name="EnemyFight" type="Node" parent="StateMachine" unique_id=1459459770]
+script = ExtResource("5_ajgfy")
