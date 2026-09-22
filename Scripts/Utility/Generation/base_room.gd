@@ -17,7 +17,9 @@ func _ready() -> void:
 	
 	if enemies_remaining <= 0:
 		on_room_cleared()
+		print("What")
 	print(door_spawners)
+
 func on_enemy_killed() -> void:
 	enemies_remaining -= 1
 	if enemies_remaining <= 0: 
@@ -25,9 +27,11 @@ func on_enemy_killed() -> void:
 
 func on_room_cleared() -> void:
 	var choices = RunManager.get_next_choices(2)
+	print(str(choices) + " Choices")
 	for i in range(choices.size()):
 		if i < door_spawners.size():
 			var door_instance = door_scene.instantiate() as Door3D
+			print(door_instance)
 			door_spawners[i].add_child(door_instance)
 			door_instance.setup_door(choices[i])
 	

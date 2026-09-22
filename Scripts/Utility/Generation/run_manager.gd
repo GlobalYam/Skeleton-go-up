@@ -8,6 +8,7 @@ enum RoomType { COMBAT, TREASURE, ELITE, SHOP, BOSS}
 var current_depth: int = 1
 var current_room: RoomData
 
+
 func start_new_run() -> void:
 	current_depth = 1
 	var start_rooms = _get_rooms_by_type(RoomType.COMBAT)
