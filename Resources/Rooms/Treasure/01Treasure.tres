@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://bgaihbbhm5vkw"]
+
+[ext_resource type="Texture2D" uid="uid://7p8b5mdegitw" path="res://Assets/Easter eggs/SkeletonSmokin.jpg" id="1_2hch7"]
+[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Utility/Generation/room_data.gd" id="1_srv4j"]
+[ext_resource type="PackedScene" uid="uid://dggptdheeekkr" path="res://Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn" id="2_7jg71"]
+
+[resource]
+script = ExtResource("1_srv4j")
+room_name = "01Treasure"
+room_type = 1
+room_scene = ExtResource("2_7jg71")
+reward_icon = ExtResource("1_2hch7")
+metadata/_custom_type_script = "uid://16wi2ingbg2f"

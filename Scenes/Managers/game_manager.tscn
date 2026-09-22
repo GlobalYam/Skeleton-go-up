@@ -1,3 +1,35 @@
 [gd_scene format=3 uid="uid://cxpaqw1cwnigy"]
 
+[ext_resource type="PackedScene" uid="uid://ccdk0l6vho3e5" path="res://Scenes/Levels/hub.tscn" id="1_fsqmu"]
+[ext_resource type="Script" uid="uid://cgxtyyorkmgdf" path="res://Scripts/Managers/game_manager.gd" id="1_phsio"]
+[ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="3_hqrb7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sxnff"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_fsqmu"]
+sky_material = SubResource("ProceduralSkyMaterial_sxnff")
+
+[sub_resource type="Environment" id="Environment_phsio"]
+background_mode = 2
+sky = SubResource("Sky_fsqmu")
+glow_enabled = true
+
 [node name="GameManager" type="Node3D" unique_id=1972504607]
+script = ExtResource("1_phsio")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=93483638]
+environment = SubResource("Environment_phsio")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=628224538]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="LevelContainer" type="Node3D" parent="." unique_id=1725111567]
+
+[node name="Hub" parent="LevelContainer" unique_id=1580409516 instance=ExtResource("1_fsqmu")]
+
+[node name="Player" parent="." unique_id=1593624726 instance=ExtResource("3_hqrb7")]

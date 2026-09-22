@@ -11,7 +11,6 @@ var normal_speed: float
 var dash_timer: float
 
 func enter():
-	print("dash")
 	normal_speed = player.speed
 	player.speed = dash_speed
 	dash_timer = 0
