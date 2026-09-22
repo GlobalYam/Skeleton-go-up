@@ -4,7 +4,7 @@ class_name PlayerMove
 @onready var player: CharacterBody3D = $"../.."
 
 func enter():
-	print("move")
+	pass
 
 func physics_update(_delta: float):
 	player.get_input()

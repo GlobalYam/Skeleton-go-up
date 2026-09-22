@@ -1,7 +1,7 @@
 class_name Door3D
 extends Area3D
 
-@export var icon_sprite: Sprite3D
+@onready var icon_sprite: Sprite3D = $Sprite3D
 @export var is_hub_door: bool = false
 @export var starting_room_data: RoomData
 
@@ -23,6 +23,9 @@ func setup_door(data: RoomData) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if not is_active and not body.is_in_group("player"):
 		return
+	if is_hub_door:
+		RunManager.start_new_run()
+		return
 	is_active = false
 	RunManager.current_depth += 1
-	RunManager.load_room(target_room_data)
+	RunManager.request_room_change(target_room_data)

@@ -18,7 +18,7 @@ script = ExtResource("3_176hj")
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
 height = 2.25
 
-[node name="Skellington" type="CharacterBody3D" unique_id=1593624726 groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1593624726 groups=["player"]]
 collision_layer = 2
 collision_mask = 125
 script = ExtResource("1_pbcyh")

@@ -4,7 +4,6 @@ class_name PlayerIdle
 @onready var player: CharacterBody3D = $"../.."
 
 func enter():
-	print("idle")
 	player.velocity = Vector3.ZERO
 
 func physics_update(_delta: float):

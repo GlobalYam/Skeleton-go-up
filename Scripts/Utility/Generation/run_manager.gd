@@ -1,7 +1,10 @@
 extends Node
 
+signal room_change_requested(next_room_data: RoomData)
+
 enum RoomType { COMBAT, TREASURE, ELITE, SHOP, BOSS}
 
+#TODO: Automate room pool array by finding the room datas in the filestructure 
 @export var room_pool: Array[RoomData] = []
 @export var max_depth: int = 10
 
@@ -13,7 +16,11 @@ func start_new_run() -> void:
 	current_depth = 1
 	var start_rooms = _get_rooms_by_type(RoomType.COMBAT)
 	if start_rooms.size() > 0:
-		load_room(start_rooms.pick_random())
+		request_room_change(start_rooms.pick_random())
+
+func request_room_change(data: RoomData) -> void:
+	current_room = data
+	room_change_requested.emit(data)
 
 func get_next_choices(count: int = 2)-> Array[RoomData]:
 	var next_depth = current_depth + 1
@@ -51,7 +58,3 @@ func _roll_weighted_type(depth: int) -> RoomType:
 func _get_rooms_by_type(type: RoomType) -> Array[RoomData]:
 	return room_pool.filter(func(r: RoomData): return r.room_type == type)
 	
-
-func load_room(data: RoomData) -> void:
-	current_room = data
-	get_tree().change_scene_to_packed(data.room_scene)
