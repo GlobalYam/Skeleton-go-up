@@ -1,6 +1,6 @@
 # NumbersGoUp
 
-**Game Project 3** — a 3D Godot prototype currently focused on player movement, basic enemy AI combat, NPC interaction, and a new **procedural room-generation / run flow**. Built as a small arena *"hub"* sandbox with a door that leads into a branching, dungeon-style run of procedurally chosen rooms. The numbers-go-up gameplay itself is not implemented yet.
+**Game Project 3** — a 3D Godot prototype focused on player movement, basic enemy AI combat, NPC interaction, and a **procedural room-generation / run flow**. The playable "world" is now a `GameManager` scene that hosts a *hub* arena and swaps in procedurally chosen rooms underneath a `LevelContainer`, with the player owned by the manager rather than by individual rooms. A hub door starts a branching, dungeon-style run. The numbers-go-up gameplay itself is not implemented yet.
 
 ---
 
@@ -17,7 +17,7 @@
 | Plugin | Purpose |
 | --- | --- |
 | `GDQuest_GDScript_formatter` | GDScript formatting/linting |
-| `kanban_tasks` | In-editor Kanban board (data in `kanban_tasks_data.kanban`, currently empty) |
+| `Todo_Manager` | In-editor TODO/HACK/FIXME scanner (replaced the old `kanban_tasks` plugin; config in `addons/Todo_Manager/todo.cfg`) |
 | `phantom_camera` | Camera system (see [Player camera](#player-camera)) |
 | `project-time-tracker` | Development time tracking (`project_time_tracker.json`) |
 | `script-ide` | Script editor enhancements |
@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | `PhantomCameraManager` | PhantomCamera addon | Camera manager singleton |
 | `DebugUI` | `Scenes/Utility/debug_ui.tscn` | On-screen debug log (see [Debug UI](#debug-ui-on-screen-console-autoload)) |
-| `RunManager` | `Scripts/Utility/Generation/run_manager.gd` | Run/depth state + room selection and scene switching (see [Run & room generation](#run--room-generation)) |
+| `RunManager` | `Scenes/Managers/run_manager.tscn` | Run/depth state + room selection; emits `room_change_requested` for `GameManager` to act on (see [Run & room generation](#run--room-generation)) |
 
 ---
 
@@ -44,21 +44,23 @@ Resources/
     Boss/              One boss room
 Scenes/
   Characters/
-    Player/skellington.tscn    The player character
+    Player/skellington.tscn    The player character (root node named "Player", group "player")
     Enemies/Slime.tscn         Slime enemy (FBX model + AI)
     NPC/Shopkeeper.tscn        Interactable shop NPC with dialogue
   Components/                  Reusable interact components (Area3D-based)
   Levels/
-    hub.tscn                   Main scene — arena with walls, ground, player, shopkeeper, and the run-starting door
+    hub.tscn                   The arena hub — walls, ground, shopkeeper, and the run-starting door
     devroom.tscn               Dev/test room (floor, player, slime)
     Rooms/                     Room scenes used by the run generator
-      base_room.tscn           Base room layout (floor + door-spawn markers)
+      base_room.tscn           Base room layout (floor + door-spawn markers + SpawnPosition)
       Combat/ Elite/ Treasure/ Boss/   Room variants (same layout, different prototype materials)
-  Managers/game_manager.tscn   Empty placeholder Node3D — not yet wired into any scene
+  Managers/
+    game_manager.tscn          MAIN SCENE — world root (environment, light, LevelContainer, Player)
+    run_manager.tscn           RunManager autoload scene with the room_pool wired up
   UI/game_ui.tscn              Player HUD (interact prompt + dialogue box)
   Utility/
     debug_ui.tscn              DebugUI autoload scene
-    Generation/door_3d.tscn    Door that loads the next room
+    Generation/door_3d.tscn    Door that requests the next room
     StateMachines/             Empty directory (unused)
 Scripts/
   Characters/
@@ -66,6 +68,7 @@ Scripts/
     Enemies/                   Enemy base, AI state machine, ability system
     NPC/shopkeeper.gd          Shopkeeper interaction + dialogue handler
   Components/                  InteractComponent / PlayerInteractComponent
+  Managers/game_manager.gd     GameManager logic — swaps rooms + repositions the player
   UI/game_ui.gd                GameUI HUD logic (interact icon + dialogue box)
   Utility/
     debug_ui.gd                DebugUI autoload script
@@ -79,7 +82,8 @@ state/                         Empty directory (unused)
 ### Root-level files
 
 - `project.godot` — engine configuration (project name `NumbersGoUp`, main scene, input map, physics layers, autoloads)
-- `kanban_tasks_data.kanban` — Kanban board data (empty: no tasks tracked yet)
+- `kanban_tasks_data.kanban` — leftover Kanban board data from the removed `kanban_tasks` plugin (orphaned — the file is no longer read by any plugin)
+- `project_time_tracker.json` — dev-time tracking data
 - `icon.svg` — project icon
 
 ---
@@ -123,30 +127,39 @@ Example masks:
 
 ### Main scene & scene flow
 
-The **main scene** is `Scenes/Levels/hub.tscn` (project `run/main_scene="uid://ccdk0l6vho3e5"`). It is a prototype arena: a large hexagon ground, several cube walls, a couple of platform cubes (one uses the "Horse" easter-egg material), the player (`Skellington`) and the `Shopkeeper` NPC.
+The **main scene** is `Scenes/Managers/game_manager.tscn` (`run/main_scene="uid://cxpaqw1cwnigy"`), not the hub directly. It is a world root (`Scripts/Managers/game_manager.gd`, `extends Node3D`) with:
 
-Since the "Add procedural room generation flow" commit, the hub also contains a **`Door3D`** (a *hub door*, `is_hub_door = true`) configured with `starting_room_data = Resources/Rooms/Combat/01Combat.tres`. Walking into it starts a run by loading that first combat room.
+- a `WorldEnvironment` (black procedural sky, glow enabled) and a `DirectionalLight3D`,
+- a `LevelContainer` (`Node3D`) that starts with the `hub.tscn` instance,
+- a `Player` instance (`skellington.tscn`) owned by the manager and referenced as `$Player`.
+
+On `_ready`, `game_manager.gd` connects to `RunManager.room_change_requested`. When a room change is requested it:
+
+1. frees every child of `LevelContainer` (the hub, or the previous room),
+2. instantiates `data.room_scene` as a `BaseRoom` and adds it under `LevelContainer`,
+3. repositions the player at the room's `SpawnPoint` marker if one exists, otherwise at `Vector3.ZERO`.
+
+`Scenes/Levels/hub.tscn` is the prototype arena: a large hexagon ground, several cube walls, a couple of platform cubes (one uses the "Horse" easter-egg material), the **`Door3D`** hub door, and the `Shopkeeper` NPC. The player is *not* part of the hub anymore — it lives in the GameManager.
 
 `Scenes/Levels/devroom.tscn` is a separate sandbox — flat floor, the player, and one `Slime` enemy — useful for testing combat in isolation.
 
 ### Player camera
 
-The player scene now uses **PhantomCamera3D**: an isometric-style follow camera (`follow_mode = 2`, `follow_offset = Vector3(8, 12, 8)`, damping enabled, `top_level`), with a `Camera3D` + `PhantomCameraHost` underneath. The camera sits at an angled isometric view rather than a plain first/third-person camera.
+The player scene uses **PhantomCamera3D**: an isometric-style follow camera (`follow_mode = 2`, `follow_offset = Vector3(8, 12, 8)`, damping enabled, `top_level`), with a `Camera3D` + `PhantomCameraHost` underneath. The camera sits at an angled isometric view rather than a plain first/third-person camera.
 
 ### Player (`Scripts/Characters/Player/`)
 
-**`player_script.gd`** (`class_name Player`, `extends CharacterBody3D`) is the player body:
+**`player_script.gd`** (`class_name Player`, `extends CharacterBody3D`) is the player body (root node in `skellington.tscn` is named `Player`, in the **`player`** group):
 
 - `@export var speed` determines move speed (default **15** in code; the dash state overrides it).
 - `get_input()` samples `Input.get_vector("move_left", "move_right", "move_forward", "move_backward")`, converts it to world space via the body's basis, and sets horizontal velocity directly. With no input it lerps velocity back to zero with `move_toward`.
 - The `skeleton` model rotates to face the movement direction (`look_at` toward the movement target).
 - `_physics_process` applies gravity when airborne (using `get_gravity()`) and calls `move_and_slide()`.
 - `_unhandled_input` triggers `%PlayerInteractComponent.interact()` when the `interact` action (`E`) is pressed (fixed to fire from any player state).
-- The player node is in the **`player` group**, which enemies and doors look up via `get_tree().get_first_node_in_group("player")`.
 
 The player scene (`skellington.tscn`) hierarchy:
 ```
-Skellington (CharacterBody3D, Player script, group "player")
+Player (CharacterBody3D, Player script, group "player")
 ├── PhantomCamera3D (isometric follow camera, top_level)
 ├── Camera3D
 │   └── PhantomCameraHost
@@ -167,9 +180,9 @@ Skellington (CharacterBody3D, Player script, group "player")
 1. Scans its children for `PlayerState` nodes and registers them in a dictionary (keyed by lowercased node name).
 2. Calls `enter()` on the exported `initial_state` (in the scene: `PlayerIdle`).
 3. Forwards `_process` → `update()` and `_physics_process` → `physics_update()` to the current state.
-4. Handles transitions: states emit `player_state_transitioned(self, "statename")`; the machine validates the state comes from the current state, calls `exit()` on the old state and `enter()` on the new one. (The old DebugUI logging — with its "Current Enemy State" copy-paste message — has been removed from the player machine; the player states now use plain `print()`.)
+4. Handles transitions: states emit `player_state_transitioned(self, "statename")`; the machine validates the state comes from the current state, calls `exit()` on the old state and `enter()` on the new one. (The old DebugUI logging — with its "Current Enemy State" copy-paste message — has been removed from the player machine; the player states use `print()` / no logging.)
 
-**`player_state.gd`** (`class_name PlayerState`, `extends Node`) is the abstract base for player states (signals `player_state_transitioned`; no-op `enter/exit/update/physics_update`).
+**`player_state.gd`** (`class_name PlayerState`, `extends Node`) is the abstract base for player states (signal `player_state_transitioned`; no-op `enter/exit/update/physics_update`).
 
 States:
 
@@ -229,20 +242,21 @@ Both are hidden by default on `_ready`.
 
 - `DebugUI.print(text)` queues messages with a per-line expiry (`log_duration`, default 5 s), caps the queue at 30 lines, rebuilds a `RichTextLabel`, and starts a cleanup loop that awaits `create_timer()` until messages expire.
 - The `toggle_console` action (`` ` `` key) toggles the whole `CanvasLayer`'s visibility.
-- Systems log to it: enemy initialization, state-machine setup, state transitions, ability loading/execution.
+- Systems log to it: enemy initialization, state-machine setup, state transitions, ability loading/execution, and room initialization (`BaseRoom` logs its node name).
 - Source comment notes this script came from an AI tool (Gemini) and is not part of the game itself.
 
 ### Run & room generation
 
-The newest system (added in the "Add procedural room generation flow" commit) is a branching *run* structure spawned from the hub:
+The run system is spawned from the hub and runs inside the `GameManager` world (no more scene-swapping the whole tree):
 
 **`run_manager.gd`** (`RunManager`, autoload, extends `Node`) is the single source of run state:
 
 - `RoomType` enum: `COMBAT, TREASURE, ELITE, SHOP, BOSS` (`SHOP` is defined but no shop rooms exist yet).
-- `@export room_pool: Array[RoomData]` and `@export max_depth: int = 10`. **Note:** nothing currently assigns `room_pool` — the pool is expected to be filled in from an editor/producer scene, but right now the only entry point is the hub door's hardcoded `starting_room_data`.
-- `start_new_run()` resets `current_depth` to 1 and loads a random combat room (not called anywhere yet).
-- `get_next_choices(count = 2)` returns the rooms offered as the next two doors. If the next depth would reach `max_depth`, it returns a single random boss room. Otherwise it rolls a weighted room type — always combat before depth 3, then 50 % combat / 25 % treasure / 25 % elite — and picks unique rooms of that type from the pool.
-- `load_room(data)` sets `current_room` and calls `get_tree().change_scene_to_packed(data.room_scene)`.
+- `signal room_change_requested(next_room_data: RoomData)` — the decoupled way to change rooms. `GameManager` listens and does the actual level swap.
+- `@export room_pool: Array[RoomData]` and `@export max_depth: int = 10`. `room_pool` is populated in **`Scenes/Managers/run_manager.tscn`** with all six room resources (3× combat, 1× elite, 1× treasure, 1× boss); a `#TODO: Automate room pool array by finding the room datas in the filestructure` remains in the script.
+- `start_new_run()` — resets `current_depth` to 1 and requests a random combat room from `room_pool`. **Called by the hub door.**
+- `request_room_change(data)` — sets `current_room` and emits `room_change_requested(data)`.
+- `get_next_choices(count = 2)` returns the rooms offered as the next two doors. If the next depth would reach `max_depth`, it returns a single random boss room. Otherwise it rolls a weighted room type — always combat before depth 3, then 50 % combat / 25 % treasure / 25 % elite — and picks unique rooms of that type from the pool (up to 20 attempts to fill `count`).
 
 **`room_data.gd`** (`class_name RoomData`, `extends Resource`) — the data container: `room_name`, `room_type`, `room_scene` (PackedScene), `reward_icon` (Texture2D). Room resources live in `Resources/Rooms/`:
 
@@ -255,17 +269,26 @@ The newest system (added in the "Add procedural room generation flow" commit) is
 | `Treasure/01Treasure.tres` | Treasure | `Treasure/01_treasure_room.tscn` | `SkeletonSmokin.jpg` |
 | `Boss/01Boss.tres` | Boss | `Boss/01_boss_room.tscn` | `SkeletonSmokin.jpg` |
 
-**`base_room.gd`** (`class_name BaseRoom`, the script on every room scene's root) — on `_ready` it collects the `Marker3D` children of `DoorSpawnMarkers` into `door_spawners`, counts nodes in the **`enemy`** group as `enemies_remaining`, and if there are none left calls `on_room_cleared()` immediately. A room's `on_enemy_killed()` is meant to be called by combat code as enemies die; when `enemies_remaining` hits zero, `on_room_cleared()` picks two choices from `RunManager.get_next_choices(2)` and spawns a `Door3D` on each available door-spawn marker, showing the room's reward icon above the door.
+**`base_room.gd`** (`class_name BaseRoom`, `extends Node`, the script on every room scene's root) — on `_ready` it collects the `Marker3D` children of `DoorSpawnMarkers` into `door_spawners`, counts nodes in the **`enemy`** group as `enemies_remaining`, and if there are none left calls `on_room_cleared()` immediately (it also logs its node name via `DebugUI`). A room's `on_enemy_killed()` is meant to be called by combat code as enemies die; when `enemies_remaining` hits zero, `on_room_cleared()` picks two choices from `RunManager.get_next_choices(2)` and spawns a `Door3D` on each available door-spawn marker, showing the room's reward icon above the door.
 
-**`door_3d.gd`** (`class_name Door3D`, `extends Area3D`) — a stationary door (capsule collision, box mesh with the "Horse" material, `Sprite3D` above it). `setup_door(data)` activates the door and displays `data.reward_icon`. When the **player** enters the body, it increments `RunManager.current_depth`, then calls `RunManager.load_room(target_room_data)`. The hub instance uses the `is_hub_door` + `starting_room_data` path instead.
+**`door_3d.gd`** (`class_name Door3D`, `extends Area3D`) — a stationary door (capsule collision, box mesh with the "Horse" material, `Sprite3D` above it, `collision_mask = 2` → player only, `body_entered` wired to `_on_body_entered`). `setup_door(data)` activates the door and displays `data.reward_icon`; the scene also has a `is_hub_door` export with a `starting_room_data` pair for the hub instance. When a body enters:
 
-**Room scenes** (`Scenes/Levels/Rooms/`) all currently share the same layout as `base_room.tscn`: a 10×10 `CSGBox3D` floor (each variant swaps the prototype material — red for combat/boss, dark for `02Combat`, orange for elite, purple for treasure) plus two `DoorSpawnMarkers` (`DoorSpawn1` / `DoorSpawn2`).
+- **hub door** → `RunManager.start_new_run()` (note: the actual first room is the random combat pick from `start_new_run()`, not necessarily `starting_room_data` — that field now only pre-displays the door's reward icon via `setup_door()`).
+- **normal door** → marks itself inactive, increments `RunManager.current_depth`, and calls `RunManager.request_room_change(target_room_data)`.
 
-> **Under construction:** the rooms are geometry-only right now. They contain no enemies and — in the current working state — no longer instantiate the player (the old `base_room.gd` spawned a player scene; that was removed in the uncommitted changes), so walking through a hub door currently switches to an empty room. Enemy placement, the `room_pool` wiring, `start_new_run()` invocation, `on_enemy_killed()` hookup, and actual room rewards/loot are the obvious next steps.
+**`game_manager.gd`** (see [Main scene & scene flow](#main-scene--scene-flow)) is the actual scene switcher for room changes.
+
+**Room scenes** (`Scenes/Levels/Rooms/`) all share the base layout: a 10×10 `CSGBox3D` floor (each variant swaps the prototype material — red for `01Combat`/boss/`base_room`, dark for `02Combat`, light for `03Combat`, orange for elite, purple for treasure) plus two `DoorSpawnMarkers` (`DoorSpawn1` / `DoorSpawn2`).
+
+> **Under construction:** the rooms are geometry-only right now — no enemies, so every room "clears" and spawns doors immediately. Enemy placement, `on_enemy_killed()` hookup, and actual room rewards/loot are the obvious next steps. There are also a few leftover inconsistencies to clean up (see [Current status & known notes](#current-status--known-notes): duplicated player in `01_combat_room`, `SpawnPoint` vs `SpawnPosition` naming, and the door entry check).
 
 ### GameManager
 
-`Scenes/Managers/game_manager.tscn` is an **empty placeholder** (`Node3D` with no script, no scene instancing, no autoload registration). Nothing references it yet.
+`Scenes/Managers/game_manager.tscn` is the **main scene** and the game's world root (replacing the old empty placeholder). Scripted by `Scripts/Managers/game_manager.gd`:
+
+- `@onready var level_container: Node3D = $LevelContainer` and `@onready var player: Player = $Player` (the `skellington.tscn` instance owned by the manager).
+- Connects `RunManager.room_change_requested` → `_on_room_change_requested`, which frees the current level, instantiates `data.room_scene` into `LevelContainer`, and teleports the player to the room's `SpawnPoint` marker (or `Vector3.ZERO` if missing).
+- Provides the `WorldEnvironment` (black sky + glow) and `DirectionalLight3D`.
 
 ---
 
@@ -293,23 +316,25 @@ The newest system (added in the "Add procedural room generation flow" commit) is
 - Shopkeeper NPC that reacts to interaction: taunt animation **plus a typewriter dialogue box** with random placeholder lines
 - Debug on-screen console log as an autoload
 - Hub and devroom levels, physics layer naming, input map
-- **Procedural run flow (prototype):** `RunManager` autoload, `RoomData` resources, room scenes, and `Door3D` doors — a hub door starts a run; clearing a room spawns two doors to the next (weighted) rooms; the final depth forces a boss room
+- **Procedural run flow (prototype):** `RunManager` autoload backed by a properly wired `run_manager.tscn` (all six room resources in `room_pool`), `RoomData` resources, room scenes, and `Door3D` doors — the **hub door starts a run** (`start_new_run()` is called); clearing a room spawns two doors to the next (weighted) rooms; the final depth forces a boss room
+- **`GameManager` world scene:** main scene with environment/lighting, a `LevelContainer` that hosts the hub, an owned `Player`, and signal-driven room transitions that swap levels *without* loading a new scene
 
 **Placeholder / unfinished (as noted in code):**
 - Rooms are geometry-only: no enemies placed yet, so doors spawn immediately; `on_enemy_killed()` has no callers
-- Rooms don't spawn the player: instantiating the player inside rooms was removed in the uncommitted working-tree changes to `base_room.gd` (see git status), so entering a room currently loads an empty floor
-- `RunManager.room_pool` is never populated and `start_new_run()` is never called; the only entry point is the hub door's hardcoded `01Combat.tres`
-- `RoomType.SHOP` is defined but there are no shop rooms/resources
+- `01_combat_room.tscn` still contains an instanced `Skellington` player (leftover from the "Add run manager scene" commit) — but the player is now owned by `GameManager`, so entering that room yields **two** player bodies (`GameManager.Player` and `LevelContainer.CombatRoom.Skellington`)
+- Spawn-point naming mismatch: `base_room.tscn`'s marker is called `SpawnPosition` while `game_manager.gd` looks for `SpawnPoint`; only the boss room has a `SpawnPoint` today, so most rooms fall back to dropping the player at `Vector3.ZERO`
+- `Door3D._on_body_entered` guards with `if not is_active and not body.is_in_group("player")` — the `and` reads like an intended `or`, meaning active doors trigger on *any* body and used doors can re-trigger from the player
+- `RunManager.room_pool` is filled by hand in `run_manager.tscn` (TODO: automate it by scanning the filesystem); `RoomType.SHOP` is defined but there are no shop rooms/resources
 - Enemy abilities are picked at random — no weighting yet (`ability_container.gd` TODO)
 - `damage` on `MeleeAttack` does nothing — no health/damage system exists
-- `GameManager` scene is an empty stub; `Scenes/Utility/StateMachines/`, `Scripts/Levels/`, and `state/` are empty
 - No save/load, no numbers-go-up/incremental gameplay
 - `state.gd` and `player_state.gd` still duplicate the same base-state concept
 - Player dash values (speed 30, duration 2 s) are placeholder-tuned, and `player_script.gd`'s `speed` default (15) is only used if the scene doesn't override it
+- `kanban_tasks_data.kanban` is an orphaned leftover from the removed `kanban_tasks` plugin (the board is now tracked by `Todo_Manager`, which reads TODO/HACK/FIXME comments in scripts)
 
 ## Development notes
 
-- Git: currently on the **`ProceduralGeneration`** branch (at commit `898ed41 Add procedural room generation flow`); other branches are `main` and `player_movement` (all mirrored on `origin`).
-- The working tree has **uncommitted changes**: room scene/material tweaks, `base_room.gd` reworked to collect markers instead of instantiating the player, plus new untracked `Resources/Rooms/Boss/` and `Scenes/Levels/Rooms/base_room.tscn`.
-- Recent history highlights: `898ed41` added the procedural room/run flow; `33d3bd1` added shopkeeper dialogue; `536b8fc` fixed player interact input; the player controller and state machines were originally imported/adapted from a previous project ("TOTE") (`4e4c2ef`, `ef77dff`).
-- The Kanban board (`kanban_tasks_data.kanban`) is currently empty.
+- Git: on the **`ProceduralGeneration`** branch at commit `c845a4d` ("Replace kanban plugin with todo manager"), clean working tree, up to date with `origin/ProceduralGeneration`.
+- Local branches: `main`, `ProceduralGeneration`. `remotes/origin/player_movement` also exists (no local checkout) and carries a "Added enemy roam" commit (`2be5124`) that isn't merged into this branch.
+- Recent history highlights on this branch: `c845a4d` swapped the kanban plugin for `Todo_Manager` and moved room transitions into `GameManager` (player spawning, door/run updates, debug-output cleanup); `375c100` added the `run_manager.tscn` scene (wired `room_pool`) and the `game_manager.tscn` world setup; `8a57867` reworked the base-room flow (marker-based doors, boss room) on top of `898ed41`'s original procedural generation flow; the player controller and state machines were originally imported/adapted from a previous project ("TOTE") (`4e4c2ef`, `ef77dff`).
+- `project_time_tracker.json` is being filled by the `project-time-tracker` plugin; `kanban_tasks_data.kanban` is a leftover from the removed kanban plugin.
