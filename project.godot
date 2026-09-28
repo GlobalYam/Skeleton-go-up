@@ -22,6 +22,8 @@ config/icon="res://icon.svg"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 DebugUI="*uid://die3prawtqf4d"
 RunManager="*uid://io88d02vxvvx"
+SaveManager="*uid://dw5r1fqq7cjwu"
+SettingsManager="*uid://sxfbn1t12yn1"
 
 [display]
 

@@ -18,7 +18,7 @@ background_mode = 2
 sky = SubResource("Sky_fsqmu")
 glow_enabled = true
 
-[node name="GameManager" type="Node3D" unique_id=1972504607]
+[node name="GameManager" type="Node3D" unique_id=1972504607 groups=["game_manager"]]
 script = ExtResource("1_phsio")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=93483638]
