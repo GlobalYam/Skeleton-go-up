@@ -4,10 +4,11 @@ extends CharacterBody3D
 
 @export var speed: float = 15
 
+var pause_menu: PauseMenu
 var target_pos
 
 func _ready() -> void:
-	pass
+	pause_menu = get_tree().get_first_node_in_group("pause_menu")
 
 func get_input():
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -32,3 +33,6 @@ func _physics_process(delta):
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact"):
 		%PlayerInteractComponent.interact()
+	if Input.is_action_just_pressed("pause"):
+		if pause_menu != null: 
+			pause_menu.pause()

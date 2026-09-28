@@ -16,9 +16,11 @@ func _ready() -> void:
 func setup_door(data: RoomData) -> void:
 	target_room_data = data
 	is_active = true
-	if icon_sprite and data.reward_icon:
+	if data and icon_sprite and data.reward_icon:
 		icon_sprite.texture = data.reward_icon
 		icon_sprite.visible = true
+	elif icon_sprite:
+		icon_sprite.visible = false
 
 func _on_body_entered(body: Node3D) -> void:
 	if not is_active and not body.is_in_group("player"):
