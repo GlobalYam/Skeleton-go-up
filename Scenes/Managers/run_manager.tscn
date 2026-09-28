@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://io88d02vxvvx"]
 
 [ext_resource type="Script" uid="uid://c1mw8t4nfsvih" path="res://Scripts/Utility/Generation/run_manager.gd" id="1_jt2q2"]
-[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Utility/Generation/room_data.gd" id="2_m4puq"]
+[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Resources/room_data.gd" id="2_m4puq"]
 [ext_resource type="Resource" uid="uid://dm61x2brtetsm" path="res://Resources/Rooms/Boss/01Boss.tres" id="3_ik88v"]
 [ext_resource type="Resource" uid="uid://bbr5ihnaldfgi" path="res://Resources/Rooms/Combat/01Combat.tres" id="4_md30n"]
 [ext_resource type="Resource" uid="uid://bgqyw71xjm0tn" path="res://Resources/Rooms/Combat/02Combat.tres" id="5_l4pwh"]

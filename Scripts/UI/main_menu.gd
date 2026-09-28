@@ -8,8 +8,8 @@ func _ready() -> void:
 	tween.tween_property(skeleton, "rotation:y", TAU, 4.0).as_relative()
 
 func _on_play_button_pressed() -> void:
-	#TODO: Add Saveloading
 	get_tree().change_scene_to_packed(game)
+	
 
 func _on_settings_button_pressed() -> void:
 	#TODO: Make settings

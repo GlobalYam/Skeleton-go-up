@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bqwg6b7qno62w" path="res://Scenes/Levels/Rooms/Boss/01_boss_room.tscn" id="1_0emu1"]
 [ext_resource type="Texture2D" uid="uid://7p8b5mdegitw" path="res://Assets/Easter eggs/SkeletonSmokin.jpg" id="1_2fpk4"]
-[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Utility/Generation/room_data.gd" id="1_q0nh5"]
+[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Resources/room_data.gd" id="1_q0nh5"]
 
 [resource]
 script = ExtResource("1_q0nh5")

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://kk02gtpji627" path="res://Assets/Easter eggs/ImScaredOfTheDark.jpg" id="1_3m0pl"]
 [ext_resource type="PackedScene" uid="uid://co45lm65rpgmo" path="res://Scenes/Levels/Rooms/Combat/02_combat_room.tscn" id="2_3m0pl"]
-[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Utility/Generation/room_data.gd" id="3_up8v8"]
+[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Resources/room_data.gd" id="3_up8v8"]
 
 [resource]
 script = ExtResource("3_up8v8")

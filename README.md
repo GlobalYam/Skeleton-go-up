@@ -42,6 +42,10 @@ The app boots into a `MainMenu`, which launches a `GameManager` world that hosts
 | `PhantomCameraManager` | PhantomCamera addon | Camera manager singleton |
 | `DebugUI` | `Scenes/Utility/debug_ui.tscn` | On-screen debug log (see [Debug UI](#debug-ui-on-screen-console)) |
 | `RunManager` | `Scenes/Managers/run_manager.tscn` | Run/depth state + room selection; emits `room_change_requested` for `GameManager` to act on (see [Run & room generation](#run--room-generation)) |
+| `SaveManager` | `Scripts/Managers/save_manager.gd` | Serialises a `SaveGame` to `user://save_slot_<n>.tres` (see [Stats & save system](#stats--save-system)) |
+| `SettingsManager` | `Scripts/Managers/settings_manager.gd` | `ConfigFile` at `user://settings.cfg` — **currently inert**, see [docs](docs/save-and-stats.md#4-settings-settingsmanager) |
+
+> `SaveManager` and `SettingsManager` are **script** autoloads — they point straight at a `.gd` and have no backing `.tscn`, unlike `RunManager`. Both simply `extends Node`.
 
 > `DebugUI` and `RunManager` are **autoload node names, not `class_name` classes**. They resolve as global identifiers at runtime, which is why they will not resolve inside a `--script` harness that replaces the main loop.
 
@@ -86,7 +90,15 @@ Scripts/
     Enemies/                   Enemy base, AI state machine, ability system
     NPC/shopkeeper.gd          Shopkeeper interaction + dialogue handler
   Components/                  InteractComponent / PlayerInteractComponent
-  Managers/game_manager.gd     GameManager logic — swaps rooms + repositions the player
+  Managers/
+    game_manager.gd            GameManager logic — swaps rooms + repositions the player
+    save_manager.gd            SaveManager autoload — reads/writes SaveGame to user://
+    settings_manager.gd        SettingsManager autoload — ConfigFile at user://settings.cfg
+  Resources/                   Every serialisable Resource, in one place
+    SaveGame.gd                SaveGame   — root save object
+    PlayerData.gd              PlayerData — player stat block
+    GameData.gd                GameData   — lifetime stat block
+    room_data.gd               RoomData   — moved here from Scripts/Utility/Generation/
   UI/
     main_menu.gd               Title screen logic (3D backdrop tween, Play/Quit)
     pause_menu.gd              Pause overlay logic (pause/resume, back to main menu)
@@ -94,7 +106,9 @@ Scripts/
   Utility/
     debug_ui.gd                DebugUI autoload script
     state.gd                   Generic enemy State base
-    Generation/                RunManager, RoomData, BaseRoom, Door3D
+    Generation/                RunManager, BaseRoom, Door3D
+docs/
+  save-and-stats.md            Detailed stats + save/load reference and known problems
 state/                         Empty directory (unused)
 ```
 
@@ -106,6 +120,7 @@ state/                         Empty directory (unused)
 - `kanban_tasks_data.kanban` — leftover Kanban board data from the removed `kanban_tasks` plugin (orphaned — the file is no longer read by any plugin)
 - `project_time_tracker.json` — dev-time tracking data (gitignored)
 - `icon.svg` — project icon
+- `README.md` — this file; see `docs/save-and-stats.md` for the save/stats deep dive
 
 ---
 
@@ -202,7 +217,7 @@ Button signals are wired in the scene file to `_on_play_button_pressed`, `_on_se
 - **Resume** → `resume()`. **Settings** → `DebugUI` stub. **Quit** → unpause, then `change_scene_to_file(MAIN_MENU_SCENE)`.
 - It is found via `get_tree().get_first_node_in_group("pause_menu")` (cached on `Player` in `_ready`), not via a hard node path.
 
-> The Quit button going to the main menu is a *session*-level exit, not a "leave the run" action — there is no save system yet, so in-progress run state is lost.
+> The Quit button going to the main menu is a *session*-level exit, not a "leave the run" action — `pause_menu.gd` still carries a `#TODO: Add saving`, and in-progress run state is lost.
 
 ### Player camera
 
@@ -212,11 +227,13 @@ The player scene uses **PhantomCamera3D**: an isometric-style follow camera (`fo
 
 **`player_script.gd`** (`class_name Player`, `extends CharacterBody3D`) is the player body (root node in `skellington.tscn` is named `Player`, in the **`player`** group):
 
-- `@export var speed` determines move speed (default **15** in code; the dash state overrides it).
+- `@export var move_speed` determines move speed (default **10** in code). This was previously called `speed` with a default of 15 — the rename came with the stat block, and **`player_dash.gd` was not updated**, so the dash is currently broken (see [P1](#p1--dash-is-broken-playerspeed-no-longer-exists)).
+- The player also carries a full **stat block** — `health`, `max_health`, `stamina`, `max_stamina`, `move_speed`, `damage`, `defence`, `crit_chance`, `crit_multi`, and a plain `inventory: Array[String]` — all `@export`ed, all mirrored into a `PlayerData` resource for saving. Only `move_speed` is read by any gameplay code today; see [Stats & save system](#stats--save-system).
 - `get_input()` samples `Input.get_vector("move_left", "move_right", "move_forward", "move_backward")`, converts it to world space via the body's basis, and sets horizontal velocity directly. With no input it lerps velocity back to zero with `move_toward`.
 - The `skeleton` model rotates to face the movement direction (`look_at` toward the movement target).
 - `_physics_process` applies gravity when airborne (using `get_gravity()`) and calls `move_and_slide()`.
 - `_unhandled_input` triggers `%PlayerInteractComponent.interact()` when the `interact` action (`E`) is pressed, and `pause_menu.pause()` when the `pause` action (`Esc`) is pressed (null-guarded, so the player still works if no pause menu is present).
+- `populate_save_data(data: PlayerData)` / `load_form_save_data(data: PlayerData)` copy the stat block in and out of a `PlayerData` resource. Note the `form` typo in the second name — see [P2](#p2--player-stats-are-never-restored-load_form_save_data-typo).
 
 The player scene (`skellington.tscn`) hierarchy:
 ```
@@ -251,7 +268,7 @@ States:
 
 - **`PlayerIdle`** (`player_idle.gd`) — sets velocity to zero on entry, calls `player.get_input()` every physics frame; transitions to `playermove` when velocity becomes non-zero.
 - **`PlayerMove`** (`player_move.gd`) — drives the player via `player.get_input()`; transitions to `playeridle` when velocity is zero, or `playerdash` when `dash` (`Shift`) is pressed.
-- **`PlayerDash`** (`player_dash.gd`) — on entry stores the normal speed, sets `speed = dash_speed` (exported, default **30**) and samples input once. A `dash_timer` accumulates (`dash_timer += 10 * delta`) until it reaches `dash_time` (exported, default **2**), during which the skeleton spins on the spot (`rotate_object_local`). When the timer expires it restores the normal speed, re-samples input, and transitions to `playermove` or `playeridle`. (Placeholder tuning — values are not "game-balanced".)
+- **`PlayerDash`** (`player_dash.gd`) — **currently broken.** On entry it does `normal_speed = player.speed` and `player.speed = dash_speed` (exported, default **30**), but the player property was renamed to `move_speed` and never updated here, so every dash throws a runtime script error and the speed never changes. The intended behaviour is: store the normal speed, boost to `dash_speed`, accumulate `dash_timer += 10 * delta` until it reaches `dash_time` (exported, default **2**) while spinning the skeleton on the spot via `rotate_object_local`, then restore the speed, re-sample input, and transition to `playermove` or `playeridle`. Details in [P1](#p1--dash-is-broken-playerspeed-no-longer-exists).
 
 ### Enemy AI (`Scripts/Characters/Enemies/`)
 
@@ -376,6 +393,54 @@ The player is *not* part of the hub — it lives in the `GameManager`.
 
 `Scenes/Levels/devroom.tscn` is a separate sandbox — flat floor, the player, and one `Slime` enemy — useful for testing combat in isolation. It is **not referenced by anything**; open it manually to use it.
 
+### Stats & save system
+
+Added on branch `SaveLoad-and-PlayerStats`. Full reference, including a worked
+guide for adding new stats, lives in **[`docs/save-and-stats.md`](docs/save-and-stats.md)**.
+
+The data model is complete, but **most of the wiring is not** — the save system
+is currently unreachable and largely inert. Read that document before changing
+any of it.
+
+**Resources** (all in `Scripts/Resources/`, all `extends Resource`):
+
+| Class | File | Fields |
+| --- | --- | --- |
+| `SaveGame` | `SaveGame.gd` | `version: float = 0.1`, `player_data: PlayerData`, `game_data: GameData` |
+| `PlayerData` | `PlayerData.gd` | `health` 10, `max_health` 10, `stamina` 100, `max_stamina` 100, `move_speed` 10, `damage` 1, `defence` 1, `crit_chance` 10, `crit_multi` 1.5, `inventory: Array[String]` |
+| `GameData` | `GameData.gd` | `play_time: float`, `runs_beaten: int`, `killed_enemies: Dictionary` |
+| `RoomData` | `room_data.gd` | moved here from `Scripts/Utility/Generation/`; not part of the save |
+
+`SaveGame` pre-instantiates both sub-resources, so the manager can write into
+them without null checks.
+
+**Managers:**
+
+- **`SaveManager`** (autoload, `Scripts/Managers/save_manager.gd`) — `save_game(slot: int) -> bool` and `load_game(slot: int) -> bool`, writing `user://save_slot_<slot>.tres` via `ResourceSaver`/`ResourceLoader` with `CACHE_MODE_REPLACE`. It bridges to gameplay through the `"player"` and `"game_manager"` groups, calling `populate_save_data(...)` and `load_from_save_data(...)` on whatever it finds there, each guarded by `has_method`. Holds one `SaveGame` instance in `current_save`.
+- **`SettingsManager`** (autoload, `Scripts/Managers/settings_manager.gd`) — `ConfigFile` at `user://settings.cfg` with `audio/master_volume` and `graphics/fullscreen`. **Entirely inert:** it reads the values and discards them, and `save_settings()` overwrites them with hardcoded constants. See [P5](docs/save-and-stats.md#p5--settingsmanager-is-entirely-inert).
+
+**How to use it:**
+
+```gdscript
+SaveManager.save_game(0)   # → user://save_slot_0.tres, returns bool
+SaveManager.load_game(0)   # → restores, returns bool
+```
+
+Both are null-guarded and method-guarded, so they are safe to call when the
+player or manager does not exist — calling `save_game` from the main menu writes
+a file containing default `GameData` rather than crashing.
+
+**Three things to know before you rely on it:**
+
+1. **Nothing calls it.** There is no save/load UI; `main_menu.gd` still has `#TODO: Add Saveloading` and `pause_menu.gd` has `#TODO: Add saving`.
+2. **Player stats are never restored on load** — the player method is misspelled `load_form_save_data` while the manager looks for `load_from_save_data`, so the guarded call is skipped and the failure is completely silent. See [P2](docs/save-and-stats.md#p2--player-stats-are-never-restored-load_form_save_data-typo).
+3. **Run progress is not saved at all.** `RunManager.current_depth` and `current_room` are not in `GameData`, so a load resumes in the hub at depth 1 regardless of how far you got. See [P4](docs/save-and-stats.md#p4--run-progress-is-not-part-of-the-save-at-all).
+
+Saves live in `user://`, which is per-machine and not synced:
+`~/.local/share/godot/app_userdata/NumbersGoUp/` on Linux,
+`%APPDATA%\Godot\app_userdata\NumbersGoUp\` on Windows,
+`~/Library/Application Support/Godot/app_userdata/NumbersGoUp/` on macOS.
+
 ---
 
 ## Conventions & gotchas
@@ -421,8 +486,47 @@ func _on_quit_button_pressed() -> void:
 
 ### Cross-references between classes
 
-- `class_name` gives a global type. Autoload **node names** (`DebugUI`, `RunManager`) give a global *value* — neither resolves inside a `--script` harness, because that replaces the main loop. If you write throwaway test scripts, they will report spurious `Identifier not found` for these.
-- `RoomType` is duplicated as an enum in **both** `room_data.gd` and `run_manager.gd`. They must stay in sync by hand.
+- `class_name` gives a global type. Autoload **node names** (`DebugUI`, `RunManager`, `SaveManager`, `SettingsManager`) give a global *value* — neither resolves inside a `--script` harness, because that replaces the main loop. If you write throwaway test scripts, they will report spurious `Identifier not found` for these.
+- `RoomType` is duplicated as an enum in **both** `Scripts/Resources/room_data.gd` and `Scripts/Utility/Generation/run_manager.gd`. They must stay in sync by hand; `RunManager` should reference `RoomData.RoomType`.
+- Script files are snake_case and the filename matches the `class_name` (`save_manager.gd` → `RunManager` is the one deliberate exception, being an autoload). **`SaveGame.gd` is the sole PascalCase script** in `Scripts/` — it resolves fine, but breaks the convention.
+
+### The save bridge is a duck-typed contract
+
+`SaveManager` does not know the concrete types of the nodes it talks to. It
+finds them by group and then probes for methods by **exact string name**:
+
+```gdscript
+var player = get_tree().get_first_node_in_group("player")
+if player and player.has_method("populate_save_data"):
+    player.populate_save_data(current_save.player_data)
+```
+
+This guard is what makes the system fail *silently* rather than loudly: a typo
+in the method name, or forgetting to add the methods to a node at all, produces
+no error — the block is just skipped. When adding a save participant, keep these
+names exact:
+
+| Node group | Required methods | Currently defined? |
+| --- | --- | --- |
+| `player` | `populate_save_data(data: PlayerData)` | ✅ |
+| `player` | `load_from_save_data(data: PlayerData)` | ❌ — defined as `load_form_save_data` |
+| `game_manager` | `populate_save_data(data: GameData)` | ❌ — not implemented |
+| `game_manager` | `load_from_save_data(data: GameData)` | ❌ — not implemented |
+
+Because the lookup is by name and not by type, a `has_method` check on a
+mistyped name is indistinguishable from success at the call site. Consider
+asserting in debug builds once the contract is settled.
+
+### Renaming a property on a shared node
+
+`Player` is a singleton in practice: `GameManager` owns one instance and reuses
+it across every room. Its properties are therefore a de-facto public API
+consumed by the state scripts, the save bridge, and the inspector. When
+`player_script.gd` renamed `speed` → `move_speed` for the stat block,
+`player_dash.gd` was left behind and the dash silently broke at runtime — see
+[P1](#p1--dash-is-broken-playerspeed-no-longer-exists). After renaming a member
+on a node other scripts reach into, grep for the old name; the headless boot
+check will not catch it because it only fires on the input path.
 
 ### Case-sensitive paths
 
@@ -447,7 +551,16 @@ The fastest end-to-end check, which exercises autoloads, the main scene, and eve
 godot --headless --quit-after 120
 ```
 
-Clean output means the whole boot chain — including the `RunManager` autoload and every `RoomData` resource — parsed successfully.
+Clean output means the whole boot chain — including the `RunManager`, `SaveManager` and `SettingsManager` autoloads and every `RoomData` resource — parsed successfully.
+
+> **This check has a blind spot:** it only covers what runs on boot. It will
+> happily report success while the dash is throwing errors every frame, because
+> nothing in it presses a key. Input-path and save-path code has to be
+> exercised manually (or by a headless test that drives the state machine
+> directly). Treat a clean run here as "it loads", not "it works".
+
+If the editor ever starts erroring about missing resources after a move or
+rename, delete `.godot/` and re-import — stale UIDs are the usual culprit.
 
 ---
 
@@ -482,6 +595,8 @@ Third-party licences live next to their assets: `Assets/Slime/Licence.txt`, `Ass
 - Hub and devroom levels, physics layer naming, input map
 - **Procedural run flow (prototype):** `RunManager` autoload backed by a properly wired `run_manager.tscn` (all six room resources in `room_pool`), `RoomData` resources, room scenes, and `Door3D` doors — the **hub door starts a run**; clearing a room spawns two doors to the next (weighted) rooms; the final depth forces a boss room
 - **`GameManager` world scene:** environment/lighting, a `LevelContainer` that hosts the hub, an owned `Player`, and signal-driven room transitions that swap levels *without* loading a new scene
+- **Stat block + save/load data model (scaffolding):** `SaveGame` / `PlayerData` / `GameData` resources, `SaveManager` and `SettingsManager` autoloads, and a `populate_save_data` / `load_from_save_data` bridge on `Player` — see [Stats & save system](#stats--save-system). **The model is in place but the system does not work end to end**; treat the following as known-broken rather than as features.
+- **`room_data.gd` relocated** to `Scripts/Resources/` so every serialisable `Resource` lives together (all six room `.tres` files and `run_manager.tscn` repointed, script `.uid` preserved)
 
 **Placeholder / unfinished (as noted in code):**
 
@@ -496,16 +611,66 @@ Third-party licences live next to their assets: `Assets/Slime/Licence.txt`, `Ass
 - `interact_component.gd` declares `var parent = Node3D` (assigning the *class* to the variable) and only gets a real value in `_ready`; any `interact()` call before `_ready` would fail
 - `state.gd` and `player_state.gd` still duplicate the same base-state concept
 - `PlayerIdle`/`PlayerMove`/`PlayerDash` reach the player through `$"../.."` and `$"../../skeleton"` — they only work at that exact position in the tree
-- Player dash values (speed 30, duration 2 s) are placeholder-tuned, and `player_script.gd`'s `speed` default (15) is only used if the scene doesn't override it
-- No save/load, no numbers-go-up/incremental gameplay; quitting to the main menu discards the run
+- Player dash values (speed 30, duration 2 s) are placeholder-tuned, and `move_speed` dropped from the old `speed` default of 15 to 10 — an unannounced change to how fast the player walks
+- No numbers-go-up/incremental gameplay; quitting to the main menu discards the run
 - `kanban_tasks_data.kanban` is an orphaned leftover from the removed `kanban_tasks` plugin (the board is now tracked by `Todo_Manager`, which reads TODO/HACK/FIXME comments in scripts)
 - `Scenes/Utility/StateMachines/`, `Scripts/Levels/` and `state/` are empty directories
 - Some `phantom_camera` **addon example** scenes reference a `player_character_body_2d_4.3.gd` that isn't in the repo — third-party sample content, not loaded by this game
 
+---
+
+## Known problems
+
+Nothing in this section has been fixed — it is a record of what is currently
+broken, ordered by how likely you are to trip over it. The two headline items
+are regressions introduced by the stat/save work.
+
+### P1 — Dash is broken: `player.speed` no longer exists
+
+`player_script.gd` renamed `speed` → `move_speed` when the stat block landed, but
+`player_dash.gd` still assigns to `player.speed` on lines 14, 15 and 25. GDScript
+treats a write to a non-existent property as a **runtime script error**, not a
+warning, so pressing `Shift` throws the moment the dash state is entered:
+
+```
+SCRIPT ERROR: Invalid assignment of property or key 'speed' with value of type
+'float' on a base object of type 'CharacterBody3D (Player)'.
+```
+
+`dash_speed` is never applied and the error repeats every physics frame until
+the state exits. The headless boot check does not catch this — it only fires on
+input. Fix: rename the three references to `move_speed`.
+
+### P2 — Player stats are never restored: `load_form_save_data` typo
+
+`save_manager.gd` guards the call with `player.has_method("load_from_save_data")`,
+but the player defines `load_form_save_data` ("form", not "from"). `has_method`
+returns `false`, the whole block is skipped, and **loading silently leaves the
+player untouched** — `load_game()` still returns `true` and prints
+`"Game loaded succefully from …"`, so the failure is invisible from outside.
+Saving is unaffected. Fix: rename the method to `load_from_save_data`.
+
+### P3–P12 — Everything else in the save/stat layer
+
+Full detail, with code excerpts and a "how to add a stat" guide, is in
+[`docs/save-and-stats.md`](docs/save-and-stats.md#5-known-problems). In brief:
+
+- **P3** `GameData` is never populated or restored — `GameManager` implements neither `populate_save_data` nor `load_from_save_data`, so `play_time`, `runs_beaten` and `killed_enemies` are dead declarations. The `"game_manager"` group *was* added to the scene, so the lookup succeeds and the `has_method` guard is what fails.
+- **P4** Run progress is not saved at all — `RunManager.current_depth` / `current_room` are not in `GameData`, so a load resumes in the hub at depth 1.
+- **P5** `SettingsManager` is entirely inert — values are read and discarded; `save_settings()` overwrites with hardcoded constants whose values contradict the fallbacks `load_settings()` assumes.
+- **P6** `current_save` is one shared mutable instance allocated once — after a load it *is* the on-disk resource, so a later save to another slot carries fields over; there is no "new game" path.
+- **P7** `SaveGame.version` is written but never validated; no migration hook exists.
+- **P8** A corrupt or wrong-type save file makes `load_game()` return `false` with no message at all.
+- **P9** The stats have no gameplay effect — every field except `move_speed` is read by nothing; there is no health, stamina, damage, crit or inventory behaviour.
+- **P10** Every stat is declared twice (on `Player` and on `PlayerData`) and synced by hand; a stat added to one class only is silently dropped.
+- **P11** `RoomType` is still duplicated between `Scripts/Resources/room_data.gd` and `Scripts/Utility/Generation/run_manager.gd`.
+- **P12** `SaveGame.gd` is the only PascalCase script in `Scripts/`, breaking the filename/`class_name` convention.
+
 ## Development notes
 
-- Current branch: **`Menus`**, branched from `main` after `3ea2978` (merge of PR #3, `AverageKasper/ProceduralGeneration`). Branches: `main`, `Menus`, `ProceduralGeneration`, plus `origin/player_movement` (never merged here).
-- The menu work (`main_menu.tscn`, `pause_menu.tscn` and their scripts) is **not committed yet**.
+- Current branch: **`SaveLoad-and-PlayerStats`**, branched from `Menus` after `8652709` (merge of PR #4, `AverageKasper/Menus`). Branches: `main`, `Menus`, `SaveLoad-and-PlayerStats`, `ProceduralGeneration`, plus `origin/player_movement` (never merged here).
+- The stat/save work is **not committed yet**: `Scripts/Managers/save_manager.gd`, `Scripts/Managers/settings_manager.gd` and the whole `Scripts/Resources/` folder are untracked, and `project.godot` has the two new autoload lines uncommitted.
+- The menu work landed in `61bcc06` / PR #4.
 - Recent history: `c845a4d` swapped the kanban plugin for `Todo_Manager` and moved room transitions into `GameManager`; `375c100` added `run_manager.tscn` and the `game_manager.tscn` world setup; `8a57867` reworked the base-room flow (marker-based doors, boss room); the player controller and state machines were originally imported/adapted from a previous project ("TOTE").
 - `project_time_tracker.json` is filled by the `project-time-tracker` plugin (and is gitignored).
-- Run `godot --headless --quit-after 120` before pushing any change that adds a scene reference.
+- Run `godot --headless --quit-after 120` before pushing any change that adds a scene reference. Remember it only proves the project *loads* — it will not catch [P1](#p1--dash-is-broken-playerspeed-no-longer-exists) or [P2](#p2--player-stats-are-never-restored-load_form_save_data-typo), both of which only fail at runtime on a code path the boot never touches.
