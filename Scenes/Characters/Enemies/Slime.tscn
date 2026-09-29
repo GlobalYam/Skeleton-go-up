@@ -20,7 +20,7 @@ shape = SubResource("BoxShape3D_anga4")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1455767373 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_iurab")
-initial_state = NodePath("EnemyIdle")
+initial_state = NodePath("EnemyFight")
 
 [node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1514615277]
 script = ExtResource("3_rn7sq")

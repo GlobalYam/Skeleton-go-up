@@ -1,7 +1,7 @@
 class_name Enemy
 extends CharacterBody3D
 
-@export var speed = 5
+@export var speed = 2
 
 
 func _ready() -> void:
