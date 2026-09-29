@@ -243,7 +243,7 @@ The player scene uses **PhantomCamera3D**: an isometric-style follow camera (`fo
 
 **`player_script.gd`** (`class_name Player`, `extends CharacterBody3D`) is the player body (root node in `skellington.tscn` is named `Player`, in the **`player`** group):
 
-- `@export var move_speed` determines move speed (default **10** in code). This was previously called `speed` with a default of 15 — the rename came with the stat block. **`player_dash.gd` has since been updated** to use `move_speed` (uncommitted on `Inventory`), so the dash works again; see [P1](#p1--was-dash-broken-by-playerspeed-no-longer-exists).
+- `@export var move_speed` determines move speed (default **10** in code). This was previously called `speed` with a default of 15 — the rename came with the stat block. **`player_dash.gd` has since been updated** to use `move_speed` (uncommitted on `Inventory`), so the dash works again; see [P1](#p1--was-dash-broken-by-playerspeed-no-longer-existing).
 - **Debug code left in `interact`:** pressing `E` also does `max_health += 3` and `DebugUI.print(str(max_health))`. It is committed to `main` and ships to players — see [P14](#p14--debug-stat-mutation-shipped-in-the-interact-handler).
 - **Hardcoded save autoload:** `_ready()` calls `SaveManager.load_game(1)` unconditionally, so every single player spawn silently reads `user://save_slot_1.tres`. There is no load UI and no way to start a new game — see [P15](#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready).
 - The player also carries a full **stat block** — `health`, `max_health`, `stamina`, `max_stamina`, `move_speed`, `damage`, `defence`, `crit_chance`, `crit_multi`, and a plain `inventory: Array[String]` — all `@export`ed, all mirrored into a `PlayerData` resource for saving. Only `move_speed` is read by any gameplay code today; see [Stats & save system](#stats--save-system).
@@ -548,7 +548,7 @@ it across every room. Its properties are therefore a de-facto public API
 consumed by the state scripts, the save bridge, and the inspector. When
 `player_script.gd` renamed `speed` → `move_speed` for the stat block,
 `player_dash.gd` was left behind and the dash silently broke at runtime — see
-[P1](#p1--was-dash-broken-by-playerspeed-no-longer-exists). After renaming a member
+[P1](#p1--was-dash-broken-by-playerspeed-no-longer-existing). After renaming a member
 on a node other scripts reach into, grep for the old name; the headless boot
 check will not catch it because it only fires on the input path.
 
@@ -698,7 +698,7 @@ returned `false`, the whole block was skipped, and **loading silently left the
 player untouched** — `load_game()` still returned `true` and printed
 `"Game loaded succefully from …"`. Saving was unaffected. Renamed in `d4d2aec`
 (PR #5); `PlayerData` now genuinely round-trips. The silent-guard design that
-hid this is still there — see [P8](#p8--a-corrupt-save-fails-almost-silently).
+hid this is still there — see [P8](docs/save-and-stats.md#p8--a-corrupt-save-fails-almost-silently).
 
 ### P3–P12 — Everything else in the save/stat layer
 

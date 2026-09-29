@@ -1,14 +1,21 @@
-# Stats & Save System
+# Player Stats & Save System
 
-Reference for the player-stat block and the save/load layer added on branch
-`SaveLoad-and-PlayerStats` and merged into `main` as PR #5 (`8553aa0`).
+Reference for the player-stat block and the save/load layer introduced on branch
+`SaveLoad-and-PlayerStats` (merged as PR #5, `8553aa0`) and **reworked in
+progress on branch `Inventory`**.
 
-**Read this before changing any of it.** The data model is complete, but the
-wiring has several breaks that silently no-op, and the *call sites* are almost
-entirely absent: there is no save/load UI, and the player force-loads a
-hardcoded slot on every spawn. Everything that does not work is listed
-explicitly in [Known problems](#5-known-problems); nothing here is a
-suggestion, it is all verified against the current source on branch `Inventory`.
+**Read this before changing any of it.** The headline: the stat model has just
+been rewritten from a flat list into a **base + bonus → total** design, and the
+rewrite is **half-finished**. The save file format has changed with it
+(`PlayerData` → `PlayerStats`, and its fields are now `base_*`), so **any save
+written by the previous version will not load correctly** and there is no
+version gate to catch it.
+
+The wiring also has several breaks that silently no-op, and the call sites are
+almost entirely absent: there is no save/load UI, and the player force-loads a
+hardcoded slot on every spawn. Everything that does not work is listed in
+[Known problems](#5-known-problems); nothing here is a suggestion, it is all
+verified against the current source.
 
 ---
 
@@ -17,14 +24,35 @@ suggestion, it is all verified against the current source on branch `Inventory`.
 | File | Class | Extends | Role |
 | --- | --- | --- | --- |
 | `Scripts/Resources/save_game.gd` | `SaveGame` | `Resource` | The root object written to disk. Wraps the two blocks below. |
-| `Scripts/Resources/player_data.gd` | `PlayerData` | `Resource` | Per-run / per-character stats. |
+| `Scripts/Resources/player_stats.gd` | `PlayerStats` | `Resource` | The player's stats: base values, equipment bonuses, and computed totals. |
 | `Scripts/Resources/game_data.gd` | `GameData` | `Resource` | Lifetime, cross-run statistics. |
 | `Scripts/Managers/save_manager.gd` | *(none — autoload `SaveManager`)* | `Node` | Reads/writes `SaveGame` to `user://`. |
 | `Scripts/Managers/settings_manager.gd` | *(none — autoload `SettingsManager`)* | `Node` | `ConfigFile` at `user://settings.cfg`. **Inert.** |
+| `Scripts/Managers/inventory_manager.gd` | `InventoryManager` | `Node` | Equipment slots and backpack. **Not an autoload and never instantiated.** |
 
-> `SaveGame.gd` was renamed to `save_game.gd` on `Inventory` to match the
-> project's snake_case convention. If your working tree still shows the
-> PascalCase name, you are on `main`.
+> `SaveGame.gd` was renamed to `save_game.gd` to match the project's snake_case
+> convention, and `player_data.gd` became `player_stats.gd` when its fields were
+> prefixed with `base_`. Both are **uncommitted on `Inventory`**. If your
+> working tree still shows `PlayerData`, you are on `main`.
+
+### The save file format changed — existing saves are now incompatible
+
+This is the single most important thing to know before touching this system.
+
+| | Old (on `main`) | New (on `Inventory`) |
+| --- | --- | --- |
+| Class | `PlayerData` | `PlayerStats` |
+| Field names | `max_health`, `move_speed`, `damage`, … | `base_max_health`, `base_move_speed`, `base_attack`, … |
+| Attack stat | `damage` | `base_attack` |
+| Health/stamina | `health`, `max_health`, `stamina`, `max_stamina` | `base_max_health` only (no stamina at all) |
+| Inventory type | `Array[String]` | `Array[EquipmentData]` |
+| Extra | — | `base_attack_speed`, `base_attack_size`, `base_iframes`, `current_health` |
+
+`SaveGame.version` is **still `1`** and is **still never validated** (see
+[P7](#p7--version-is-never-validated)), so Godot will happily load an old-format
+file into the new class: the resource parses, `SaveGame` type-checks, every field
+silently falls back to its default, and `load_game()` reports success. A player
+who quits on `main` and launches `Inventory` loses their stats with no warning.
 
 `Scripts/Resources/room_data.gd` (`RoomData`) also lives in this folder — it
 was moved here from `Scripts/Utility/Generation/` so that every serialisable
@@ -55,28 +83,217 @@ key, so inside any script you refer to the singleton by the bare name
 ### The object graph
 
 ```
-SaveGame                       ← what actually hits the disk
-├── version: int = 1
-├── player_data: PlayerData    ← populated by the Player node
-│   ├── health / max_health
-│   ├── stamina / max_stamina
-│   ├── move_speed
-│   ├── damage / defence
-│   ├── crit_chance / crit_multi
-│   └── inventory: Array[String]
-└── game_data: GameData        ← populated by the GameManager node
-	├── play_time: float
-	├── runs_beaten: int
-	└── killed_enemies: Dictionary
+SaveGame                       <- what actually hits the disk
+├── version: int = 1           <- written, never read
+├── player_stats: PlayerStats  <- populated by the Player node
+│   ├── base_*                 (9 exported values - see below)
+│   ├── bonus_*                (9 runtime values, recomputed from equipment)
+│   ├── total_*                (9 computed getters, base + bonus)
+│   ├── current_health: float  (runtime only, not exported)
+│   └── inventory: Array[EquipmentData]
+└── game_data: GameData        <- populated by the GameManager node - never, in practice
+    ├── play_time: float
+    ├── runs_beaten: int
+    └── killed_enemies: Dictionary
 ```
 
-`version` was originally `float = 0.1` and is now `int = 1`; it is still never
-read back (see [P7](#p7--version-is-never-validated)).
+`SaveGame` pre-instantiates both sub-resources (`= PlayerStats.new()` /
+`= GameData.new()`), so the manager can write into them without any null checks.
+This is a plain object graph, not a singleton-per-type pattern - there is
+exactly one `SaveGame` instance alive at a time, held by `SaveManager`.
 
-`SaveGame` pre-instantiates both sub-resources (`= PlayerData.new()` /
-`= GameData.new()`), so `save_game()` can write into them without any null
-checks. This is a plain object graph, not a singleton-per-type pattern — there
-is exactly one `SaveGame` instance alive at a time, held by `SaveManager`.
+---
+
+## 1a. How player stats actually work
+
+This section explains the current design end to end. The important thing to
+internalise is that **there are three separate numbers for every stat**, and only
+one of them is reachable from gameplay right now.
+
+### The three-layer model: base -> bonus -> total
+
+`PlayerStats` (`Scripts/Resources/player_stats.gd`) is built around the idea that
+a stat is the sum of what the character *is* and what they are *wearing*.
+
+For each of nine stats there are three fields:
+
+| Layer | Kind | Set by | Exported to the inspector? | Saved? |
+| --- | --- | --- | --- | --- |
+| `base_*` | the character's own value | designer, or loaded from a save | yes | yes |
+| `bonus_*` | what equipment adds | `update_equipment_bonuses()` | no | no |
+| `total_*` | `base_* + bonus_*` | a computed getter | no | no |
+
+The nine stats are: `max_health`, `move_speed`, `attack`, `attack_speed`,
+`attack_size`, `defence`, `crit_chance`, `crit_multi`, `iframes`.
+
+```gdscript
+# base_*  - exported, persisted, and the "true" character value
+@export var base_max_health: float = 10.0
+@export var base_move_speed: float = 10.0
+@export var base_attack: float = 1.0
+@export var base_attack_speed: float = 10.0
+@export var base_attack_size: float = 1.0
+@export var base_defence: float = 1.0
+@export var base_crit_chance: float = 10.0
+@export var base_crit_multi: float = 1.5
+@export var base_iframes: int = 10
+
+# bonus_* - plain vars, never exported, never saved
+var bonus_max_health: float = 0.0
+# ... one per stat, all 0.0
+
+# total_* - read-only computed properties
+var total_max_health: float:
+    get: return base_max_health + bonus_max_health
+# ... one per stat
+```
+
+**Why `total_*` is a getter rather than a stored value:** it can never fall out
+of sync. Because it is recomputed on every access, changing `base_*` or calling
+`update_equipment_bonuses()` is immediately reflected everywhere - there is no
+"recalculate" step to forget. Note that `total_iframes` is typed `float` while
+`base_iframes` and `bonus_iframes` are `int`; it works, but the sum of two ints
+becoming a float is a loose edge.
+
+### How bonuses are computed
+
+`update_equipment_bonuses(equipped_items: Array[EquipmentData])` is the only
+thing that writes the `bonus_*` fields. It **zeroes all nine first**, then loops
+the equipped items and adds each one's contribution:
+
+```gdscript
+func update_equipment_bonuses(equipped_items: Array[EquipmentData]) -> void:
+    bonus_max_health = 0.0
+    # ... all nine reset to 0.0
+
+    for item in equipped_items:
+        if item:
+            bonus_max_health += item.bonus_max_health
+            bonus_move_speed += item.bonus_move_speed
+            # ... etc
+```
+
+The full-reset-then-accumulate pattern means this is safe to call repeatedly with
+a different list - it is **idempotent**, not additive-on-top-of-previous-state.
+That matters because equipping is an action that happens repeatedly; if the
+function only added, bonuses would grow every time the player touched a piece of
+equipment.
+
+**This function currently cannot run.** It reads nine `bonus_*` fields off
+`EquipmentData`, but `EquipmentData` only declares seven, and **four of the nine
+names do not exist**:
+
+| Read by `PlayerStats` | Declared on `EquipmentData`? |
+| --- | --- |
+| `bonus_attack`, `bonus_crit_chance`, `bonus_crit_multi`, `bonus_defence`, `bonus_move_speed` | match |
+| `bonus_max_health` | no - it is called `bonus_health` |
+| `bonus_attack_speed` | no - absent |
+| `bonus_attack_size` | no - absent |
+| `bonus_iframes` | no - absent |
+
+Calling `update_equipment_bonuses()` with any item in the list throws on the first
+item, because reading a non-existent property on a `Resource` is a hard runtime
+error. It survives the headless boot check only because nothing calls it. See
+[P13](../README.md#p13--the-inventory--equipment-layer-is-orphaned-stub-code).
+
+### Where the stats live at runtime: not on the player
+
+A subtlety worth being explicit about: **the `Player` node does not read from
+`PlayerStats` at all.** It keeps its own plain copies:
+
+```gdscript
+# Scripts/Characters/Player/player_script.gd
+@export var max_health: float = 10.0
+@export var move_speed: float = 10.0
+@export var attack: float = 1.0
+# ...
+```
+
+`PlayerStats` is used purely as a **serialisation format** - a bag of fields that
+knows how to be written to and read from disk. The two are kept in sync only by
+the two hand-written bridge methods (section 1b). So the data flow is:
+
+```
+Player's own fields  --populate_save_data()-->  PlayerStats  -->  user://save_slot_N.tres
+        ^                                                              |
+        +-------------- load_from_save_data() <----------------------+
+```
+
+The `total_*` layer, the `bonus_*` layer and the equipment system all sit on the
+`PlayerStats` side of that bridge. **The `Player` never sees them**, so equipping
+a sword today would change `PlayerStats.total_attack` and nothing else - the
+player would not actually hit harder. This is the gap to be aware of when
+planning the equipment feature.
+
+### The one stat that is actually used
+
+Grepping the whole project for reads of the player's stat fields:
+
+- `move_speed` - **the only one.** `player_dash.gd` reads and writes it (dash
+  boost), and `get_input()` uses it to scale velocity.
+
+Everything else - `health`, `max_health`, `stamina`, `max_stamina`, `attack`,
+`attack_speed`, `defence`, `crit_chance`, `crit_multi` - is declared, saved,
+loaded, and then read by nothing. There is no health system, no stamina drain
+(the dash is free), no damage application, and no crit rolls anywhere in the
+project.
+
+The one exception is a bug: `max_health` is *written* by the interact handler
+(see [P14](../README.md#p14--debug-stat-mutation-shipped-in-the-interact-handler)).
+
+### Stat naming changed mid-refactor
+
+The refactor renamed the attack stat from `damage` to `attack`, and cut the old
+`health`/`max_health`/`stamina`/`max_stamina` group down to just `base_max_health`.
+**`PlayerStats` now has no stamina fields at all**, so stamina is a
+`Player`-only concept that cannot be saved. If stamina is meant to survive a
+reload, it needs `base_stamina` / `total_stamina` added to `PlayerStats` and both
+bridge methods updated.
+
+`base_attack_speed`, `base_attack_size` and `base_iframes` are new concepts with
+no counterpart on the `Player` node or in `EquipmentData` - they were added to
+the data model ahead of the gameplay that will use them.
+
+---
+
+## 1b. The save bridge, method by method
+
+The bridge is **duck-typed**: `SaveManager` finds nodes by group and probes for
+methods by exact string name. Both methods must exist on the node, or the block
+is skipped silently.
+
+### `Player.populate_save_data(data: PlayerStats)`
+
+Copies the player's live fields **into** the resource, into the `base_*` slots:
+
+| Player field | to | `PlayerStats` field |
+| --- | --- | --- |
+| `max_health` | -> | `base_max_health` |
+| `move_speed` | -> | `base_move_speed` |
+| `attack_speed` | -> | `base_attack_speed` |
+| `attack` | -> | `base_attack` |
+| `defence` | -> | `base_defence` |
+| `crit_chance` | -> | `base_crit_chance` |
+| `crit_multi` | -> | `base_crit_multi` |
+| `inventory` | -> | `inventory` (via `.duplicate()`) |
+
+It **does not save** `health`, `stamina`, or `max_stamina` - those three fields
+exist on `Player` and are simply dropped. The player's current health is
+therefore always lost, even mid-run.
+
+### `Player.load_from_save_data(data: PlayerStats)`
+
+The exact inverse, copying each `base_*` back onto the matching `Player` field.
+Both method names are correct and symmetric now (this was
+[P2](#p2--was-player-stats-never-restored-load_form_save_data-typo), fixed in
+PR #5).
+
+Note that neither method touches `bonus_*` or `total_*`. Bonuses are recomputed
+at runtime by `update_equipment_bonuses()`, which is correct for a
+"recompute from equipment" design - but it also means **equipped items are not
+saved**. `inventory` holds the backpack `Array[EquipmentData]`; whatever
+`InventoryManager.equipment` holds (the seven equipped slots) has no bridge at
+all, so a load leaves the player unequipped.
 
 ---
 

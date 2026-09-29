@@ -1,11 +1,11 @@
 class_name EquipmentSlot
 enum Type {
 	NONE,
-	MAIN_HAND,
-	OFF_HAND,
+	HAND,
 	HEAD,
 	CHEST,
 	LEGS,
 	SHOES,
-	RINGS
+	RING_1,
+	RING_2
 }

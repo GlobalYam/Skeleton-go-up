@@ -7,11 +7,12 @@ extends CharacterBody3D
 @export var stamina: float = 100.0
 @export var max_stamina: float = 100.0
 @export var move_speed: float = 10.0
-@export var damage: float = 1.0
+@export var attack: float = 1.0
+@export var attack_speed: float = 10.0
 @export var defence: float = 1.0
 @export var crit_chance: float = 10.0
 @export var crit_multi: float = 1.5
-var inventory: Array[String] = []
+var inventory: Array[EquipmentData] = []
 var pause_menu: PauseMenu
 var target_pos
 
@@ -47,27 +48,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pause"):
 		if pause_menu != null: 
 			pause_menu.pause()
-
-func populate_save_data(data: PlayerData) -> void:
-	data.health = health
-	data.max_health = max_health
-	data.stamina = stamina
-	data.max_stamina = max_stamina
-	data.move_speed = move_speed
-	data.damage = damage
-	data.defence = defence
-	data.crit_chance = crit_chance
-	data.crit_multi = crit_multi
+	if Input.is_action_just_pressed("reset"):
+		get_tree().reload_current_scene()
+func populate_save_data(data: PlayerStats) -> void:
+	data.base_max_health = max_health
+	data.base_move_speed = move_speed
+	data.base_attack_speed = attack_speed
+	data.base_attack = attack
+	data.base_defence = defence
+	data.base_crit_chance = crit_chance
+	data.base_crit_multi = crit_multi
 	data.inventory = inventory.duplicate()
 
-func load_from_save_data(data: PlayerData) -> void:
-	health = data.health
-	max_health = data.max_health
-	stamina = data.stamina
-	max_stamina = data.max_stamina
-	move_speed = data.move_speed
-	damage = data.damage
-	defence = data.defence
-	crit_chance = data.crit_chance
-	crit_multi = data.crit_multi
+func load_from_save_data(data: PlayerStats) -> void:
+	max_health = data.base_max_health
+	move_speed = data.base_move_speed
+	attack_speed = data.base_attack_speed
+	attack = data.base_attack
+	defence = data.base_defence
+	crit_chance = data.base_crit_chance
+	crit_multi = data.base_crit_multi
 	inventory = data.inventory.duplicate()
