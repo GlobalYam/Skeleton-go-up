@@ -4,7 +4,7 @@
 [ext_resource type="Material" uid="uid://cmkj8676yvddf" path="res://Assets/Easter eggs/Horse.tres" id="2_6y15h"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vup5"]
-radius = 1.0
+radius = 0.2685547
 
 [sub_resource type="BoxMesh" id="BoxMesh_nc73r"]
 size = Vector3(1, 2, 0.5)

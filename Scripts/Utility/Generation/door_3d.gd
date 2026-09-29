@@ -23,11 +23,11 @@ func setup_door(data: RoomData) -> void:
 		icon_sprite.visible = false
 
 func _on_body_entered(body: Node3D) -> void:
-	if not is_active and not body.is_in_group("player"):
+	if not is_active or not body.is_in_group("player"):
 		return
 	if is_hub_door:
 		RunManager.start_new_run()
 		return
-	is_active = false
 	RunManager.current_depth += 1
 	RunManager.request_room_change(target_room_data)
+	is_active = false

@@ -12,6 +12,12 @@ material_override = ExtResource("2_08lpd")
 use_collision = true
 size = Vector3(10, 1, 10)
 
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1945260234]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, 8, 0.5, 0)
+material_override = ExtResource("2_08lpd")
+use_collision = true
+size = Vector3(10, 1, 10)
+
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
 
 [node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
@@ -19,3 +25,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9185696, 0.62588, -3.56566
 
 [node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64179, 0.5507226, -3.813817)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1031349824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11977318, 4.4347067)
