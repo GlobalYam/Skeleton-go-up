@@ -2,7 +2,6 @@ extends Node
 
 signal room_change_requested(next_room_data: RoomData)
 
-enum RoomType { COMBAT, TREASURE, ELITE, SHOP, BOSS}
 
 #TODO: Automate room pool array by finding the room datas in the filestructure 
 @export var room_pool: Array[RoomData] = []
@@ -14,7 +13,7 @@ var current_room: RoomData
 
 func start_new_run() -> void:
 	current_depth = 1
-	var start_rooms = _get_rooms_by_type(RoomType.COMBAT)
+	var start_rooms = _get_rooms_by_type(RoomData.RoomType.COMBAT)
 	if start_rooms.size() > 0:
 		request_room_change(start_rooms.pick_random())
 
@@ -26,7 +25,7 @@ func get_next_choices(count: int = 2)-> Array[RoomData]:
 	var next_depth = current_depth + 1
 	
 	if next_depth >= max_depth:
-		return [_get_rooms_by_type(RoomType.BOSS).pick_random()]
+		return [_get_rooms_by_type(RoomData.RoomType.BOSS).pick_random()]
 	
 	var choices: Array[RoomData] = []
 	var attempts = 0
@@ -42,19 +41,19 @@ func get_next_choices(count: int = 2)-> Array[RoomData]:
 	return choices
 
 
-func _roll_weighted_type(depth: int) -> RoomType:
+func _roll_weighted_type(depth: int) -> RoomData.RoomType:
 	var roll = randf()
 	
 	if depth < 3:
-		return RoomType.COMBAT
+		return RoomData.RoomType.COMBAT
 	
 	if roll < 0.50:
-		return RoomType.COMBAT
+		return RoomData.RoomType.COMBAT
 	elif roll < 0.75:
-		return RoomType.TREASURE
+		return RoomData.RoomType.TREASURE
 	else:
-		return RoomType.ELITE
+		return RoomData.RoomType.ELITE
 
-func _get_rooms_by_type(type: RoomType) -> Array[RoomData]:
+func _get_rooms_by_type(type: RoomData.RoomType) -> Array[RoomData]:
 	return room_pool.filter(func(r: RoomData): return r.room_type == type)
 	

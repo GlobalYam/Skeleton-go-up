@@ -50,4 +50,5 @@ func load_game(slot: int) -> bool:
 		print("Game loaded succefully from ", file_path)
 		return true
 		
+	push_warning("Something failed")
 	return false

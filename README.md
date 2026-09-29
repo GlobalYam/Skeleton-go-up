@@ -4,6 +4,8 @@
 
 The app boots into a `MainMenu`, which launches a `GameManager` world that hosts a *hub* arena and swaps in procedurally chosen rooms underneath a `LevelContainer`, with the player owned by the manager rather than by individual rooms. A hub door starts a branching, dungeon-style run. The numbers-go-up gameplay itself is not implemented yet.
 
+> **Documentation status:** this file and [`docs/save-and-stats.md`](docs/save-and-stats.md) are verified against the working tree on branch `Inventory`. Where the docs describe a bug, it has been re-checked against the source rather than copied forward — several previously documented problems have since been fixed and are now marked as such, and a few new ones have appeared. See [Known problems](#known-problems).
+
 ---
 
 ## Quick start
@@ -94,14 +96,18 @@ Scripts/
     game_manager.gd            GameManager logic — swaps rooms + repositions the player
     save_manager.gd            SaveManager autoload — reads/writes SaveGame to user://
     settings_manager.gd        SettingsManager autoload — ConfigFile at user://settings.cfg
+    inventory_manager.gd       InventoryManager — STUB, not wired up (see P13)
   Resources/                   Every serialisable Resource, in one place
-    SaveGame.gd                SaveGame   — root save object
-    PlayerData.gd              PlayerData — player stat block
-    GameData.gd                GameData   — lifetime stat block
+    save_game.gd               SaveGame  — root save object
+    player_data.gd             PlayerData — player stat block
+    game_data.gd               GameData   — lifetime stat block
     room_data.gd               RoomData   — moved here from Scripts/Utility/Generation/
+    item_data.gd               ItemData   — item base, for the inventory work (see P13)
+    equipment_data.gd          EquipmentData — ItemData + slot type + stat bonuses
+    equipment_slot.gd          EquipmentSlot — enum only, no Resource behind it
   UI/
     main_menu.gd               Title screen logic (3D backdrop tween, Play/Quit)
-    pause_menu.gd              Pause overlay logic (pause/resume, back to main menu)
+    pause_menu.gd              Pause overlay logic (pause/resume, save, back to main menu)
     game_ui.gd                 GameUI HUD logic (interact icon + dialogue box)
   Utility/
     debug_ui.gd                DebugUI autoload script
@@ -112,7 +118,17 @@ docs/
 state/                         Empty directory (unused)
 ```
 
-> `Scripts/Levels/` also exists but is empty.
+> `Scripts/Levels/` also exists but is empty, as do `Scenes/Utility/StateMachines/` and `state/`. Git does not track empty directories, so they will vanish on a fresh clone — they are safe to delete.
+
+### Not-yet-integrated work
+
+`Scripts/Resources/item_data.gd`, `equipment_data.gd`, `equipment_slot.gd` and
+`Scripts/Managers/inventory_manager.gd` are a **new, unfinished inventory/equipment
+layer**. Nothing references them: no scene instances an `ItemData`, no `.tres`
+item exists, and `InventoryManager` is not registered as an autoload (it is a
+`class_name` only, so it is never instantiated anywhere). `Player.inventory` and
+`PlayerData.inventory` are still plain `Array[String]` and are unrelated to the
+new `Array[ItemData]`. See [P13](#p13--the-inventory--equipment-layer-is-orphaned-stub-code).
 
 ### Root-level files
 
@@ -214,10 +230,10 @@ Button signals are wired in the scene file to `_on_play_button_pressed`, `_on_se
 - It is **hidden and unpausing on `_ready`** — the game always boots unpaused.
 - `pause()` shows it and sets `get_tree().paused = true`; `resume()` hides it and unpauses. `Player._unhandled_input` calls `pause()` on the `pause` action (`Esc`).
 - `process_mode = ALWAYS` is **required**: a paused SceneTree stops GUI input on nodes that inherit pause, so without it the Resume/Settings/Quit buttons would be dead the moment the menu opened.
-- **Resume** → `resume()`. **Settings** → `DebugUI` stub. **Quit** → unpause, then `change_scene_to_file(MAIN_MENU_SCENE)`.
+- **Resume** → `resume()`. **Settings** → `DebugUI` stub. **Quit** → `SaveManager.save_game(1)`, unpause, then `change_scene_to_file(MAIN_MENU_SCENE)`.
 - It is found via `get_tree().get_first_node_in_group("pause_menu")` (cached on `Player` in `_ready`), not via a hard node path.
 
-> The Quit button going to the main menu is a *session*-level exit, not a "leave the run" action — `pause_menu.gd` still carries a `#TODO: Add saving`, and in-progress run state is lost.
+> Quitting saves **slot 1, hardcoded** — there is no slot UI, and the player auto-loads slot 1 on spawn, so it happens to round-trip. The run itself is still discarded: `RunManager.current_depth` / `current_room` are not in the save (see [P4](docs/save-and-stats.md#p4--run-progress-is-not-part-of-the-save-at-all)). Because the pause menu is instanced under the player, quitting mid-run *does* save stats but resumes you in the hub at depth 1.
 
 ### Player camera
 
@@ -227,13 +243,15 @@ The player scene uses **PhantomCamera3D**: an isometric-style follow camera (`fo
 
 **`player_script.gd`** (`class_name Player`, `extends CharacterBody3D`) is the player body (root node in `skellington.tscn` is named `Player`, in the **`player`** group):
 
-- `@export var move_speed` determines move speed (default **10** in code). This was previously called `speed` with a default of 15 — the rename came with the stat block, and **`player_dash.gd` was not updated**, so the dash is currently broken (see [P1](#p1--dash-is-broken-playerspeed-no-longer-exists)).
+- `@export var move_speed` determines move speed (default **10** in code). This was previously called `speed` with a default of 15 — the rename came with the stat block. **`player_dash.gd` has since been updated** to use `move_speed` (uncommitted on `Inventory`), so the dash works again; see [P1](#p1--was-dash-broken-by-playerspeed-no-longer-exists).
+- **Debug code left in `interact`:** pressing `E` also does `max_health += 3` and `DebugUI.print(str(max_health))`. It is committed to `main` and ships to players — see [P14](#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+- **Hardcoded save autoload:** `_ready()` calls `SaveManager.load_game(1)` unconditionally, so every single player spawn silently reads `user://save_slot_1.tres`. There is no load UI and no way to start a new game — see [P15](#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready).
 - The player also carries a full **stat block** — `health`, `max_health`, `stamina`, `max_stamina`, `move_speed`, `damage`, `defence`, `crit_chance`, `crit_multi`, and a plain `inventory: Array[String]` — all `@export`ed, all mirrored into a `PlayerData` resource for saving. Only `move_speed` is read by any gameplay code today; see [Stats & save system](#stats--save-system).
 - `get_input()` samples `Input.get_vector("move_left", "move_right", "move_forward", "move_backward")`, converts it to world space via the body's basis, and sets horizontal velocity directly. With no input it lerps velocity back to zero with `move_toward`.
 - The `skeleton` model rotates to face the movement direction (`look_at` toward the movement target).
 - `_physics_process` applies gravity when airborne (using `get_gravity()`) and calls `move_and_slide()`.
 - `_unhandled_input` triggers `%PlayerInteractComponent.interact()` when the `interact` action (`E`) is pressed, and `pause_menu.pause()` when the `pause` action (`Esc`) is pressed (null-guarded, so the player still works if no pause menu is present).
-- `populate_save_data(data: PlayerData)` / `load_form_save_data(data: PlayerData)` copy the stat block in and out of a `PlayerData` resource. Note the `form` typo in the second name — see [P2](#p2--player-stats-are-never-restored-load_form_save_data-typo).
+- `populate_save_data(data: PlayerData)` / `load_from_save_data(data: PlayerData)` copy the stat block in and out of a `PlayerData` resource. The naming is now symmetric and correct.
 
 The player scene (`skellington.tscn`) hierarchy:
 ```
@@ -268,7 +286,7 @@ States:
 
 - **`PlayerIdle`** (`player_idle.gd`) — sets velocity to zero on entry, calls `player.get_input()` every physics frame; transitions to `playermove` when velocity becomes non-zero.
 - **`PlayerMove`** (`player_move.gd`) — drives the player via `player.get_input()`; transitions to `playeridle` when velocity is zero, or `playerdash` when `dash` (`Shift`) is pressed.
-- **`PlayerDash`** (`player_dash.gd`) — **currently broken.** On entry it does `normal_speed = player.speed` and `player.speed = dash_speed` (exported, default **30**), but the player property was renamed to `move_speed` and never updated here, so every dash throws a runtime script error and the speed never changes. The intended behaviour is: store the normal speed, boost to `dash_speed`, accumulate `dash_timer += 10 * delta` until it reaches `dash_time` (exported, default **2**) while spinning the skeleton on the spot via `rotate_object_local`, then restore the speed, re-sample input, and transition to `playermove` or `playeridle`. Details in [P1](#p1--dash-is-broken-playerspeed-no-longer-exists).
+- **`PlayerDash`** (`player_dash.gd`) — stores `normal_speed = player.move_speed`, boosts to `dash_speed` (exported, default **30**), accumulates `dash_timer += 10 * delta` until it reaches `dash_time` (exported, default **2**) while spinning the skeleton on the spot via `rotate_object_local`, then restores the speed, re-samples input, and transitions to `playermove` or `playeridle`. The three `player.speed` references were renamed to `player.move_speed` on `Inventory` — this fix is **not yet committed**.
 
 ### Enemy AI (`Scripts/Characters/Enemies/`)
 
@@ -336,7 +354,7 @@ The run system is spawned from the hub and runs inside the `GameManager` world (
 
 **`run_manager.gd`** (autoload `RunManager`, `extends Node`) is the single source of run state:
 
-- `RoomType` enum: `COMBAT, TREASURE, ELITE, SHOP, BOSS` (`SHOP` is defined but no shop rooms exist yet).
+- `RoomType` enum lives on `RoomData` (`COMBAT, TREASURE, ELITE, SHOP, BOSS`) and is referenced as `RoomData.RoomType.*`; `SHOP` is defined but no shop rooms exist yet.
 - `signal room_change_requested(next_room_data: RoomData)` — the decoupled way to change rooms. `GameManager` listens and does the actual level swap.
 - `@export room_pool: Array[RoomData]` and `@export max_depth: int = 10`. `room_pool` is populated in **`Scenes/Managers/run_manager.tscn`** with all six room resources; a `#TODO: Automate room pool array by finding the room datas in the filestructure` remains in the script.
 - `start_new_run()` — resets `current_depth` to 1 and requests a **random combat room** from the pool. **Called by the hub door.**
@@ -395,24 +413,30 @@ The player is *not* part of the hub — it lives in the `GameManager`.
 
 ### Stats & save system
 
-Added on branch `SaveLoad-and-PlayerStats`. Full reference, including a worked
-guide for adding new stats, lives in **[`docs/save-and-stats.md`](docs/save-and-stats.md)**.
+Added on branch `SaveLoad-and-PlayerStats`, merged into `main` as PR #5 (`8553aa0`).
+Full reference, including a worked guide for adding new stats, lives in
+**[`docs/save-and-stats.md`](docs/save-and-stats.md)**.
 
-The data model is complete, but **most of the wiring is not** — the save system
-is currently unreachable and largely inert. Read that document before changing
-any of it.
+The data model is complete, but **most of the wiring is still not** — the save
+system is wired to exactly one user action (pause-menu Quit) and one hardcoded
+autoload, with several silent no-ops remaining. Read that document before
+changing any of it.
 
 **Resources** (all in `Scripts/Resources/`, all `extends Resource`):
 
 | Class | File | Fields |
 | --- | --- | --- |
-| `SaveGame` | `SaveGame.gd` | `version: float = 0.1`, `player_data: PlayerData`, `game_data: GameData` |
-| `PlayerData` | `PlayerData.gd` | `health` 10, `max_health` 10, `stamina` 100, `max_stamina` 100, `move_speed` 10, `damage` 1, `defence` 1, `crit_chance` 10, `crit_multi` 1.5, `inventory: Array[String]` |
-| `GameData` | `GameData.gd` | `play_time: float`, `runs_beaten: int`, `killed_enemies: Dictionary` |
+| `SaveGame` | `save_game.gd` | `version: int = 1`, `player_data: PlayerData`, `game_data: GameData` |
+| `PlayerData` | `player_data.gd` | `health` 10, `max_health` 10, `stamina` 100, `max_stamina` 100, `move_speed` 10, `damage` 1, `defence` 1, `crit_chance` 10, `crit_multi` 1.5, `inventory: Array[String]` |
+| `GameData` | `game_data.gd` | `play_time: float`, `runs_beaten: int`, `killed_enemies: Dictionary` |
 | `RoomData` | `room_data.gd` | moved here from `Scripts/Utility/Generation/`; not part of the save |
+| `ItemData` | `item_data.gd` | `id`, `name`, `description`, `icon`, `is_stackable`, `max_stack_size` — unused, see [P13](#p13--the-inventory--equipment-layer-is-orphaned-stub-code) |
+| `EquipmentData` | `equipment_data.gd` | extends `ItemData`; `equipment_slot_type` + seven `bonus_*` stats — unused |
+| `EquipmentSlot` | `equipment_slot.gd` | enum only (`NONE`…`RINGS`); **not** a `Resource` |
 
 `SaveGame` pre-instantiates both sub-resources, so the manager can write into
-them without null checks.
+them without null checks. `version` was `float = 0.1` and is now `int = 1`, but
+is still never read back — see [P7](docs/save-and-stats.md#p7--version-is-never-validated).
 
 **Managers:**
 
@@ -432,8 +456,8 @@ a file containing default `GameData` rather than crashing.
 
 **Three things to know before you rely on it:**
 
-1. **Nothing calls it.** There is no save/load UI; `main_menu.gd` still has `#TODO: Add Saveloading` and `pause_menu.gd` has `#TODO: Add saving`.
-2. **Player stats are never restored on load** — the player method is misspelled `load_form_save_data` while the manager looks for `load_from_save_data`, so the guarded call is skipped and the failure is completely silent. See [P2](docs/save-and-stats.md#p2--player-stats-are-never-restored-load_form_save_data-typo).
+1. **There is no save/load UI.** The only real call site is the pause menu's Quit button, and `Player._ready()` force-loads hardcoded slot 1 every time it spawns. There is no "new game" path, so the first run already starts by reading a save file that may not exist.
+2. **Player stats now round-trip correctly.** The `load_form_save_data` typo is fixed and committed, so `load_from_save_data` is found and applied. `GameData` is still never populated — see [P3](docs/save-and-stats.md#p3--gamedata-is-never-populated-or-restored).
 3. **Run progress is not saved at all.** `RunManager.current_depth` and `current_room` are not in `GameData`, so a load resumes in the hub at depth 1 regardless of how far you got. See [P4](docs/save-and-stats.md#p4--run-progress-is-not-part-of-the-save-at-all).
 
 Saves live in `user://`, which is per-machine and not synced:
@@ -487,8 +511,8 @@ func _on_quit_button_pressed() -> void:
 ### Cross-references between classes
 
 - `class_name` gives a global type. Autoload **node names** (`DebugUI`, `RunManager`, `SaveManager`, `SettingsManager`) give a global *value* — neither resolves inside a `--script` harness, because that replaces the main loop. If you write throwaway test scripts, they will report spurious `Identifier not found` for these.
-- `RoomType` is duplicated as an enum in **both** `Scripts/Resources/room_data.gd` and `Scripts/Utility/Generation/run_manager.gd`. They must stay in sync by hand; `RunManager` should reference `RoomData.RoomType`.
-- Script files are snake_case and the filename matches the `class_name` (`save_manager.gd` → `RunManager` is the one deliberate exception, being an autoload). **`SaveGame.gd` is the sole PascalCase script** in `Scripts/` — it resolves fine, but breaks the convention.
+- `RoomType` was duplicated as an enum in **both** `Scripts/Resources/room_data.gd` and `Scripts/Utility/Generation/run_manager.gd`. That duplication is now removed — `run_manager.gd` references `RoomData.RoomType` throughout (uncommitted on `Inventory`), so `room_data.gd` is the single source of truth.
+- Script files are snake_case and the filename matches the `class_name`. This now holds for every script in `Scripts/`: `SaveGame.gd` has been renamed to `save_game.gd` (uncommitted on `Inventory`). The one remaining exception is `save_manager.gd` → `SaveManager`, which is deliberate, being an autoload.
 
 ### The save bridge is a duck-typed contract
 
@@ -509,7 +533,7 @@ names exact:
 | Node group | Required methods | Currently defined? |
 | --- | --- | --- |
 | `player` | `populate_save_data(data: PlayerData)` | ✅ |
-| `player` | `load_from_save_data(data: PlayerData)` | ❌ — defined as `load_form_save_data` |
+| `player` | `load_from_save_data(data: PlayerData)` | ✅ (was misspelled `load_form_save_data`; fixed in PR #5) |
 | `game_manager` | `populate_save_data(data: GameData)` | ❌ — not implemented |
 | `game_manager` | `load_from_save_data(data: GameData)` | ❌ — not implemented |
 
@@ -524,20 +548,32 @@ it across every room. Its properties are therefore a de-facto public API
 consumed by the state scripts, the save bridge, and the inspector. When
 `player_script.gd` renamed `speed` → `move_speed` for the stat block,
 `player_dash.gd` was left behind and the dash silently broke at runtime — see
-[P1](#p1--dash-is-broken-playerspeed-no-longer-exists). After renaming a member
+[P1](#p1--was-dash-broken-by-playerspeed-no-longer-exists). After renaming a member
 on a node other scripts reach into, grep for the old name; the headless boot
 check will not catch it because it only fires on the input path.
 
+Note that `Player`'s fields are written from unrelated systems, so a stat is not
+private just because it is declared on one script: `player_dash.gd` writes
+`move_speed`, the pause menu triggers a save that reads them, and the interact
+handler increments `max_health` (see [P14](#p14--debug-stat-mutation-shipped-in-the-interact-handler)).
+
 ### Case-sensitive paths
 
-Godot resource paths are case-sensitive on Linux and case-insensitive on Windows/macOS. `Assets/Slime/textures/` and `Assets/Slime/Textures/` are two different folders on disk but collide on other platforms, and they currently ship with **duplicate import UIDs**:
+Godot resource paths are case-sensitive on Linux and case-insensitive on Windows/macOS. `Assets/Slime/textures/` and `Assets/Slime/Textures/` are two different folders on disk but collide on other platforms, and they ship with **duplicate import UIDs**:
 
 ```
-WARNING: editor_file_system/editor_file_system.cpp:1405 - UID duplicate detected between
+WARNING: editor_file_system/editor_file_system.cpp - UID duplicate detected between
   res://Assets/Slime/textures/Slime_Green.png and res://Assets/Slime/Textures/Slime_Green.png
 ```
 
-The lowercase folder is an unreferenced, byte-identical leftover — nothing imports it. Delete it (and keep the capitalised one) to clear the warnings and make the project portable:
+The lowercase folder is **not** a byte-identical copy of the capitalised one. The
+real folder `Textures/` holds seven textures plus `Slime.psd`; the lowercase
+`textures/` holds only three (`Slime_Green`, `Slime_Detailed_Green`,
+`Slime_Eyes`) — but all three carry the *same* `uid://` as their capitalised
+twins, which is what produces the duplicate-UID warning. Nothing references the
+lowercase folder: no scene, resource or import file in `Scenes/` or `Resources/`
+mentions it. It is a genuine leftover and safe to delete (keep the capitalised
+one) to clear the warnings and make the project portable:
 
 ```bash
 git rm -r Assets/Slime/textures
@@ -572,7 +608,9 @@ rename, delete `.godot/` and re-import — stale UIDs are the usual culprit.
 - **Prototype placeholders:** `Assets/Prototype/kenney_prototype-textures/` (Kenney CC0 texture pack: Dark/Green/Light/Orange/Purple/Red), used by `Assets/Materials/PrototypeDark.tres`, `PrototypeGreen.tres`, `PrototypeLight.tres`, `PrototypeOrange.tres`, `PrototypePurple.tres`, `PrototypeRed.tres`.
 - **Easter eggs:** `Assets/Easter eggs/` — `Horse.tres` material (used on a hub platform and on the `Door3D` mesh), `man.png`, `MindBogglingEffects.png`, `ImScaredOfTheDark.jpg`, `SkeletonSmokin.jpg` (the last three double as door reward icons).
 - **UI:** `Assets/2D/UI/InteractButton.png` and `Assets/2D/UI/dialogue_box_style.tres`.
+- **Weapons (unused):** `Assets/KayKit Weapons/gltf/` — a KayKit glTF weapon set (axes, bows, daggers, hammers, shields, staves, fists). Currently **untracked in git** and referenced by nothing; presumably intended as the art for the equipment layer. KayKit is CC0, but no licence file is bundled in the folder the way the other asset packs are — add one before shipping.
 - `Assets/PSX cans/` — unused art drop.
+- `Assets/Slime/textures/` — unreferenced duplicate folder, see [Case-sensitive paths](#case-sensitive-paths).
 
 Third-party licences live next to their assets: `Assets/Slime/Licence.txt`, `Assets/Skeleton2/License.txt`, `Assets/Prototype/kenney_prototype-textures/License.txt`.
 
@@ -583,9 +621,9 @@ Third-party licences live next to their assets: `Assets/Slime/Licence.txt`, `Ass
 **Implemented:**
 
 - **Main menu** with an animated 3D skeleton backdrop in a `SubViewport`, Play / Settings (stub) / Quit
-- **Pause menu** on `Esc` with Resume / Settings (stub) / Quit-to-main-menu
+- **Pause menu** on `Esc` with Resume / Settings (stub) / Quit-to-main-menu; **Quit saves to slot 1** before returning to the menu
 - 3D player controller (WASD movement, gravity, dash state) with skeleton model, collision, and model rotation toward movement
-- Player state machine (Idle / Move / Dash)
+- Player state machine (Idle / Move / Dash) — **dash works again** on `Inventory`
 - Isometric **PhantomCamera3D** follow camera on the player (with `PhantomCameraHost`)
 - Slime enemy with wandering AI, chase ("follow"), and attack states driven by an animation-based ability system
 - Melee ability that spawns a visual at the enemy → player position
@@ -595,25 +633,32 @@ Third-party licences live next to their assets: `Assets/Slime/Licence.txt`, `Ass
 - Hub and devroom levels, physics layer naming, input map
 - **Procedural run flow (prototype):** `RunManager` autoload backed by a properly wired `run_manager.tscn` (all six room resources in `room_pool`), `RoomData` resources, room scenes, and `Door3D` doors — the **hub door starts a run**; clearing a room spawns two doors to the next (weighted) rooms; the final depth forces a boss room
 - **`GameManager` world scene:** environment/lighting, a `LevelContainer` that hosts the hub, an owned `Player`, and signal-driven room transitions that swap levels *without* loading a new scene
-- **Stat block + save/load data model (scaffolding):** `SaveGame` / `PlayerData` / `GameData` resources, `SaveManager` and `SettingsManager` autoloads, and a `populate_save_data` / `load_from_save_data` bridge on `Player` — see [Stats & save system](#stats--save-system). **The model is in place but the system does not work end to end**; treat the following as known-broken rather than as features.
+- **Stat block + save/load (partially working):** `SaveGame` / `PlayerData` / `GameData` resources, `SaveManager` and `SettingsManager` autoloads, and a working `populate_save_data` / `load_from_save_data` bridge on `Player`. **Player stats genuinely save and load now**; `GameData`, run progress, and the settings file do not. See [Stats & save system](#stats--save-system) and [P3](docs/save-and-stats.md#p3--gamedata-is-never-populated-or-restored)–[P15](#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready).
 - **`room_data.gd` relocated** to `Scripts/Resources/` so every serialisable `Resource` lives together (all six room `.tres` files and `run_manager.tscn` repointed, script `.uid` preserved)
+
+**In progress, not integrated:**
+
+- **Inventory / equipment layer:** `ItemData`, `EquipmentData`, `EquipmentSlot` and `InventoryManager` are type declarations and nothing else. No item instances, no autoload, no UI, no connection to `PlayerData.inventory`. See [P13](#p13--the-inventory--equipment-layer-is-orphaned-stub-code).
+- `Assets/KayKit Weapons/` — untracked weapon art, presumably destined for the equipment slots, currently referenced by nothing.
 
 **Placeholder / unfinished (as noted in code):**
 
+- **Debug stat mutation in the interact handler** — `E` adds `+3` to `max_health` and prints it. Committed, and it feeds straight into the save file. See [P14](#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+- **The player hardcodes save slot 1** and force-loads it in `_ready()`, so there is no "new game" path at all. See [P15](#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready).
 - Rooms are geometry-only: no enemies placed yet, so doors spawn immediately; `on_enemy_killed()` has no callers
 - No health, damage, or death system at all — `MeleeAttack.damage` is unused and enemies are never removed, so `BaseRoom.enemies_remaining` can never drop to zero through combat
 - The melee visual spawned by `MeleeAttack` is never freed
-- `01_combat_room.tscn` still contains an instanced `Skellington` player (leftover from the "Add run manager scene" commit) — but the player is now owned by `GameManager`, so entering that room yields **two** player bodies (`GameManager.Player` and `LevelContainer.CombatRoom.Skellington`). This also confuses `BaseRoom._ready`, which counts `enemy`-group nodes globally, and `get_first_node_in_group("player")`, which may return either one
-- Spawn-point naming mismatch: `base_room.tscn`'s marker is called `SpawnPosition` while `game_manager.gd` looks for `SpawnPoint`; only the boss room has a `SpawnPoint` today, so most rooms drop the player at `Vector3.ZERO`
+- `01_combat_room.tscn` still contains an instanced `Skellington` player (leftover from the "Add run manager scene" commit) — but the player is now owned by `GameManager`, so entering that room yields **two** player bodies (`GameManager.Player` and `LevelContainer.CombatRoom.Skellington`). This also confuses `BaseRoom._ready`, which counts `enemy`-group nodes globally, and `get_first_node_in_group("player")`, which may return either one — which matters more now that `SaveManager` writes to whichever player it finds first
+- Spawn markers are missing or misnamed in almost every room: `game_manager.gd` looks for `SpawnPoint`, but only `01_boss_room.tscn` has one; `base_room.tscn` uses `SpawnPosition`; and the three combat rooms, the elite room and the treasure room have **no spawn marker at all**, so entering them drops the player at `Vector3.ZERO`
 - `Door3D._on_body_entered` guards with `if not is_active and not body.is_in_group("player")` — the `and` reads like an intended `or`, meaning active doors trigger on *any* body and used doors can re-trigger from the player
-- `RunManager.room_pool` is filled by hand in `run_manager.tscn` (TODO: automate it by scanning the filesystem); `RoomType.SHOP` is defined in two places but has no shop rooms
+- `RunManager.room_pool` is filled by hand in `run_manager.tscn` (TODO: automate it by scanning the filesystem); `RoomType.SHOP` has no shop rooms
 - Enemy abilities are picked at random — no weighting yet (`ability_container.gd` TODO)
 - `interact_component.gd` declares `var parent = Node3D` (assigning the *class* to the variable) and only gets a real value in `_ready`; any `interact()` call before `_ready` would fail
 - `state.gd` and `player_state.gd` still duplicate the same base-state concept
 - `PlayerIdle`/`PlayerMove`/`PlayerDash` reach the player through `$"../.."` and `$"../../skeleton"` — they only work at that exact position in the tree
 - Player dash values (speed 30, duration 2 s) are placeholder-tuned, and `move_speed` dropped from the old `speed` default of 15 to 10 — an unannounced change to how fast the player walks
-- No numbers-go-up/incremental gameplay; quitting to the main menu discards the run
-- `kanban_tasks_data.kanban` is an orphaned leftover from the removed `kanban_tasks` plugin (the board is now tracked by `Todo_Manager`, which reads TODO/HACK/FIXME comments in scripts)
+- No numbers-go-up/incremental gameplay; quitting to the main menu saves stats but discards the run
+- `kanban_tasks_data.kanban` is an orphaned leftover from the removed `kanban_tasks` plugin (the board is now tracked by `Todo_Manager`, which reads the remaining `#TODO`s in `main_menu.gd`, `ability_container.gd`, `run_manager.gd` and `settings_manager.gd`)
 - `Scenes/Utility/StateMachines/`, `Scripts/Levels/` and `state/` are empty directories
 - Some `phantom_camera` **addon example** scenes reference a `player_character_body_2d_4.3.gd` that isn't in the repo — third-party sample content, not loaded by this game
 
@@ -621,56 +666,121 @@ Third-party licences live next to their assets: `Assets/Slime/Licence.txt`, `Ass
 
 ## Known problems
 
-Nothing in this section has been fixed — it is a record of what is currently
-broken, ordered by how likely you are to trip over it. The two headline items
-are regressions introduced by the stat/save work.
+A record of what is currently broken, ordered by how likely you are to trip over
+it. Items prefixed **FIXED** are resolved in the working tree on `Inventory` but
+are not yet committed — see [Development notes](#development-notes).
 
-### P1 — Dash is broken: `player.speed` no longer exists
+### P1 — Was: dash broken by `player.speed` no longer existing
+
+**Status: FIXED in the working tree, uncommitted.**
 
 `player_script.gd` renamed `speed` → `move_speed` when the stat block landed, but
-`player_dash.gd` still assigns to `player.speed` on lines 14, 15 and 25. GDScript
+`player_dash.gd` kept assigning to `player.speed` on lines 14, 15 and 25. GDScript
 treats a write to a non-existent property as a **runtime script error**, not a
-warning, so pressing `Shift` throws the moment the dash state is entered:
+warning, so pressing `Shift` threw the moment the dash state was entered:
 
 ```
 SCRIPT ERROR: Invalid assignment of property or key 'speed' with value of type
 'float' on a base object of type 'CharacterBody3D (Player)'.
 ```
 
-`dash_speed` is never applied and the error repeats every physics frame until
-the state exits. The headless boot check does not catch this — it only fires on
-input. Fix: rename the three references to `move_speed`.
+All three references are now `player.move_speed` in the working tree. Note this
+regression and its fix were **both** uncommitted for most of its life, so anyone
+checking out `main` gets a broken dash.
 
-### P2 — Player stats are never restored: `load_form_save_data` typo
+### P2 — Was: player stats never restored (`load_form_save_data` typo)
 
-`save_manager.gd` guards the call with `player.has_method("load_from_save_data")`,
-but the player defines `load_form_save_data` ("form", not "from"). `has_method`
-returns `false`, the whole block is skipped, and **loading silently leaves the
-player untouched** — `load_game()` still returns `true` and prints
-`"Game loaded succefully from …"`, so the failure is invisible from outside.
-Saving is unaffected. Fix: rename the method to `load_from_save_data`.
+**Status: FIXED and committed** (`d4d2aec`, PR #5).
+
+`save_manager.gd` guards its call with `player.has_method("load_from_save_data")`,
+while the player defined `load_form_save_data` ("form", not "from"). `has_method`
+returned `false`, the whole block was skipped, and **loading silently left the
+player untouched** — `load_game()` still returned `true` and printed
+`"Game loaded succefully from …"`. Saving was unaffected. Renamed in `d4d2aec`
+(PR #5); `PlayerData` now genuinely round-trips. The silent-guard design that
+hid this is still there — see [P8](#p8--a-corrupt-save-fails-almost-silently).
 
 ### P3–P12 — Everything else in the save/stat layer
 
 Full detail, with code excerpts and a "how to add a stat" guide, is in
 [`docs/save-and-stats.md`](docs/save-and-stats.md#5-known-problems). In brief:
 
-- **P3** `GameData` is never populated or restored — `GameManager` implements neither `populate_save_data` nor `load_from_save_data`, so `play_time`, `runs_beaten` and `killed_enemies` are dead declarations. The `"game_manager"` group *was* added to the scene, so the lookup succeeds and the `has_method` guard is what fails.
+- **P3** `GameData` is never populated or restored — `GameManager` implements neither `populate_save_data` nor `load_from_save_data`, so `play_time`, `runs_beaten` and `killed_enemies` are dead declarations. The `"game_manager"` group *is* on the scene root, so the lookup succeeds and the `has_method` guard is what fails.
 - **P4** Run progress is not saved at all — `RunManager.current_depth` / `current_room` are not in `GameData`, so a load resumes in the hub at depth 1.
 - **P5** `SettingsManager` is entirely inert — values are read and discarded; `save_settings()` overwrites with hardcoded constants whose values contradict the fallbacks `load_settings()` assumes.
-- **P6** `current_save` is one shared mutable instance allocated once — after a load it *is* the on-disk resource, so a later save to another slot carries fields over; there is no "new game" path.
-- **P7** `SaveGame.version` is written but never validated; no migration hook exists.
-- **P8** A corrupt or wrong-type save file makes `load_game()` return `false` with no message at all.
-- **P9** The stats have no gameplay effect — every field except `move_speed` is read by nothing; there is no health, stamina, damage, crit or inventory behaviour.
+- **P6** `current_save` is one shared mutable instance allocated once — after a load it *is* the on-disk resource, so a later save to another slot carries fields over; there is no "new game" path. Aggravated by P15.
+- **P7** `SaveGame.version` has been changed from `float = 0.1` to `int = 1`, but it is still written and never read, so there is no migration hook and no compatibility gate.
+- **P8** A corrupt or wrong-type save makes `load_game()` return `false`. A bare `push_warning("Something failed")` was added in the working tree, which is better than nothing but still says nothing useful.
+- **P9** The stats have no gameplay effect — every field except `move_speed` is read by nothing; there is no health, stamina, damage, crit or inventory behaviour. Worse, `max_health` is mutated by the interact handler — see P14.
 - **P10** Every stat is declared twice (on `Player` and on `PlayerData`) and synced by hand; a stat added to one class only is silently dropped.
-- **P11** `RoomType` is still duplicated between `Scripts/Resources/room_data.gd` and `Scripts/Utility/Generation/run_manager.gd`.
-- **P12** `SaveGame.gd` is the only PascalCase script in `Scripts/`, breaking the filename/`class_name` convention.
+- **P11** `RoomType` was duplicated between `Scripts/Resources/room_data.gd` and `Scripts/Utility/Generation/run_manager.gd`. ✅ FIXED, uncommitted — `run_manager.gd` now uses `RoomData.RoomType` throughout.
+- **P12** `SaveGame.gd` was the only PascalCase script in `Scripts/`. ✅ FIXED, uncommitted — renamed to `save_game.gd`.
+
+### P13 — The inventory / equipment layer is orphaned stub code
+
+The branch's newest work has four files and no users:
+
+| File | Contents | Used by |
+| --- | --- | --- |
+| `Scripts/Resources/item_data.gd` | `ItemData` — `id`, `name`, `description`, `icon`, `is_stackable`, `max_stack_size` | nothing |
+| `Scripts/Resources/equipment_data.gd` | `EquipmentData extends ItemData` — `equipment_slot_type` + 7 `bonus_*` stats | nothing |
+| `Scripts/Resources/equipment_slot.gd` | `class_name EquipmentSlot` + an enum only | referenced by `EquipmentData` |
+| `Scripts/Managers/inventory_manager.gd` | `InventoryManager` — a `stats_changed` signal, `max_inventory_slots = 20`, `inventory: Array[ItemData]` | **nothing instantiates it** |
+
+Concrete problems:
+
+- **`InventoryManager` is never instantiated.** It declares `class_name` and `extends Node` but is **not** in `project.godot`'s `[autoload]` list, and no scene contains it. It cannot run.
+- **Three incompatible inventory representations now coexist:** `Player.inventory: Array[String]`, `PlayerData.inventory: Array[String]` (which is what actually gets saved), and `InventoryManager.inventory: Array[ItemData]`. Nothing bridges them, so any future item system has to pick one and migrate the save format.
+- **`EquipmentSlot` is not a `Resource`** — it is a bare `class_name` with an enum, so it implicitly `extends RefCounted`. That is a legitimate Godot pattern for a type namespace, but it means `equipment_slot_type` cannot be edited as an `Object`-typed export and it will not serialise on its own.
+- **`EquipmentData.bonus_attack` does not match any player stat.** The player calls its attack stat `damage`, and `PlayerData` likewise. The bonus fields will need renaming to `bonus_damage` / `bonus_defence` before they can be summed onto `PlayerData`.
+- **`ItemData.name` shadows a well-known engine property.** `Resource` does not declare `name` today (only `Node` does), so this parses and works — but any code that later treats an `ItemData` as a node, or that passes it somewhere expecting `Object.name`, will be surprised. `display_name` would be safer.
+- **There are no item resources.** No `.tres` implements `ItemData`, and `Assets/KayKit Weapons/` (the likely art source) is untracked and unreferenced.
+
+### P14 — Debug stat mutation shipped in the interact handler
+
+`player_script.gd` `_unhandled_input` contains two lines that look like leftover debugging, and they are **committed to `main`**:
+
+```gdscript
+if Input.is_action_just_pressed("interact"):
+    %PlayerInteractComponent.interact()
+    max_health += 3
+    DebugUI.print(str(max_health))
+```
+
+Every `E` press permanently raises the player's max health by 3 and prints the
+running total to the debug console. Because the pause menu saves on Quit and
+`max_health` is part of `PlayerData`, this **writes into the save file** — talk to
+the shopkeeper a few times and the inflated stat persists. It is also the only
+code in the project that mutates a stat, so it silently invalidates any
+balancing you do against the default of 10.
+
+### P15 — The player hardcodes a save slot and autoloads on every `_ready`
+
+`player_script.gd`:
+
+```gdscript
+func _ready() -> void:
+    pause_menu = get_tree().get_first_node_in_group("pause_menu")
+    SaveManager.load_game(1)
+```
+
+This is committed and has three consequences:
+
+- **There is no "new game" path.** Every session reads `user://save_slot_1.tres` before the player touches a single input, so a first-time player and a returning player are indistinguishable and there is no way to start clean.
+- **The slot is hardcoded to `1`,** and the pause menu's Quit saves to hardcoded `1` too. They happen to agree, so save/load round-trips, but nothing about that is enforced.
+- **It fires on *every* `_ready()`,** not once per session. Combined with the duplicate player in `01_combat_room.tscn` (which is also in the `player` group), entering that room runs the load twice, and the result depends on which player `get_first_node_in_group("player")` happens to return.
+
+There is also an ordering hazard: `Player._ready()` calls into `SaveManager`, which does `get_tree().get_first_node_in_group("player")`. That resolves because the player is already in the tree at its own `_ready`, but it means the save is applied *before* `GameManager._ready()` has wired anything up, and any future bridge on the manager would race it.
+
+---
 
 ## Development notes
 
-- Current branch: **`SaveLoad-and-PlayerStats`**, branched from `Menus` after `8652709` (merge of PR #4, `AverageKasper/Menus`). Branches: `main`, `Menus`, `SaveLoad-and-PlayerStats`, `ProceduralGeneration`, plus `origin/player_movement` (never merged here).
-- The stat/save work is **not committed yet**: `Scripts/Managers/save_manager.gd`, `Scripts/Managers/settings_manager.gd` and the whole `Scripts/Resources/` folder are untracked, and `project.godot` has the two new autoload lines uncommitted.
+- Current branch: **`Inventory`**, branched from `main` at `8553aa0` (merge of PR #5, `AverageKasper/SaveLoad-and-PlayerStats`). Branches: `main`, `Menus`, `SaveLoad-and-PlayerStats`, `ProceduralGeneration`, `Inventory`, plus `origin/player_movement` (never merged here).
+- **The stat/save work is now committed and merged** (PR #5, `8553aa0`) — the older notes claiming it was untracked no longer apply.
+- **Uncommitted work currently in the tree:** the P1 dash fix, the P11 `RoomType` de-duplication, the P12 `SaveGame.gd` → `save_game.gd` rename, and a `push_warning` in `load_game()`.
+- **Untracked work:** `Scripts/Managers/inventory_manager.gd`, `Scripts/Resources/{item,equipment_data,equipment_slot}.gd`, `Scripts/Resources/save_game.gd` and their `.uid` files, and `Assets/KayKit Weapons/`. Note that the P12 rename means `SaveGame.gd` is currently *deleted* from the working tree while `save_game.gd` is *untracked* — that pair must be committed together or the rename looks like a deletion.
 - The menu work landed in `61bcc06` / PR #4.
-- Recent history: `c845a4d` swapped the kanban plugin for `Todo_Manager` and moved room transitions into `GameManager`; `375c100` added `run_manager.tscn` and the `game_manager.tscn` world setup; `8a57867` reworked the base-room flow (marker-based doors, boss room); the player controller and state machines were originally imported/adapted from a previous project ("TOTE").
+- Recent history: `d4d2aec` added the player stats and save scaffolding (PR #5); `c845a4d` swapped the kanban plugin for `Todo_Manager` and moved room transitions into `GameManager`; `375c100` added `run_manager.tscn` and the `game_manager.tscn` world setup; `8a57867` reworked the base-room flow (marker-based doors, boss room); the player controller and state machines were originally imported/adapted from a previous project ("TOTE").
 - `project_time_tracker.json` is filled by the `project-time-tracker` plugin (and is gitignored).
-- Run `godot --headless --quit-after 120` before pushing any change that adds a scene reference. Remember it only proves the project *loads* — it will not catch [P1](#p1--dash-is-broken-playerspeed-no-longer-exists) or [P2](#p2--player-stats-are-never-restored-load_form_save_data-typo), both of which only fail at runtime on a code path the boot never touches.
+- Run `godot --headless --quit-after 120` before pushing any change that adds a scene reference. **It currently passes clean** on this branch (verified against Godot 4.7.2). Remember it only proves the project *loads* — it will not catch P14 (fires on input), P13 (never instantiated), or the spawn-marker gaps in the room scenes, all of which are invisible to a boot that never enters a room.
