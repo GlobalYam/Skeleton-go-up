@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kbkea"]
 [ext_resource type="Material" uid="uid://dx32g27kwg82g" path="res://Assets/Materials/PrototypeRed.tres" id="2_viyim"]
+[ext_resource type="PackedScene" uid="uid://bw4daewcbingn" path="res://Scenes/Characters/Enemies/Slime.tscn" id="3_l21s0"]
 
 [node name="CombatRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_kbkea")
@@ -28,3 +29,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64179, 0.5507226, -3.813817
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=85349072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11977318, 4.4347067)
+
+[node name="Slime" parent="." unique_id=365278649 instance=ExtResource("3_l21s0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.732811, 4.7683716e-07, -0.9794564)

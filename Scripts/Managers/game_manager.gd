@@ -10,7 +10,6 @@ func _on_room_change_requested(data: RoomData) -> void:
 	# 1. Clear existing level nodes under Levels container
 	for child in level_container.get_children():
 		child.queue_free()
-
 	# 2. Instantiate and add the new level room scene
 	var new_level = data.room_scene.instantiate() as BaseRoom
 	level_container.add_child(new_level)

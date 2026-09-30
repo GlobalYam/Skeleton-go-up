@@ -28,6 +28,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if is_hub_door:
 		RunManager.start_new_run()
 		return
+	is_active = false
 	RunManager.current_depth += 1
 	RunManager.request_room_change(target_room_data)
-	is_active = false
+	DebugUI.print(str(RunManager.current_depth) + ":Depth Body to body ")
