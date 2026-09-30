@@ -21,6 +21,8 @@ func pause() -> void:
 	pause_menu.show()
 	get_tree().paused = true
 
+func show_warning() -> void:
+	pass
 func _on_play_button_pressed() -> void:
 	resume()
 
@@ -29,6 +31,8 @@ func _on_settings_button_pressed() -> void:
 
 
 func _on_quit_button_pressed() -> void:
+	if RunManager.is_run_active:
+		show_warning()
 	SaveManager.save_game(1)
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)

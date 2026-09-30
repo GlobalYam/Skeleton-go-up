@@ -20,10 +20,12 @@ func _ready() -> void:
 	DebugUI.print(name)
 
 func on_enemy_killed() -> void:
+	#FIXME: This is never called anywhere. 
 	enemies_remaining -= 1
 	if enemies_remaining <= 0: 
 		on_room_cleared()
 
+#FIXME: Fix icon loading on doors
 func on_room_cleared() -> void:
 	var choices = RunManager.get_next_choices(2)
 	for i in range(choices.size()):

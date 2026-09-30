@@ -7,11 +7,12 @@ var current_save: SaveGame = SaveGame.new()
 
 
 func save_game(slot: int) -> bool:
-	#Populate Player Data
-	var player = get_tree().get_first_node_in_group("player")
-	if player and player.has_method("populate_save_data"):
-		player.populate_save_data(current_save.player_data)
-		print("Saved player stats")
+	# I think this is not needed as the stats change straight in the PlayerStats
+	##Populate Player Data
+	#var player = get_tree().get_first_node_in_group("player")
+	#if player and player.has_method("populate_save_data"):
+		##player.populate_save_data(current_save.player_stats)
+		#print("Saved player stats")
 	#Populate Game Data
 	var game_manager = get_tree().get_first_node_in_group("game_manager")
 	if game_manager and game_manager.has_method("populate_save_data"):
@@ -41,7 +42,7 @@ func load_game(slot: int) -> bool:
 		#Load Player Data
 		var player = get_tree().get_first_node_in_group("player")
 		if player and player.has_method("load_from_save_data"):
-			player.load_from_save_data(current_save.player_data)
+			player.load_from_save_data(current_save.player_stats)
 			print("loaded player stats")
 		#Load Game Data
 		var game_manager = get_tree().get_first_node_in_group("game_manager")

@@ -2,18 +2,13 @@ class_name Player
 extends CharacterBody3D
 @onready var skeleton: Node3D = $skeleton
 
-@export var health: float = 10.0
-@export var max_health: float = 10.0
-@export var stamina: float = 100.0
-@export var max_stamina: float = 100.0
-@export var move_speed: float = 10.0
-@export var damage: float = 1.0
-@export var defence: float = 1.0
-@export var crit_chance: float = 10.0
-@export var crit_multi: float = 1.5
-var inventory: Array[String] = []
+var inventory: Array[EquipmentData] = []
 var pause_menu: PauseMenu
 var target_pos
+@export_category("Player Stats")
+#NOTE: This could be used as a class system if we have time at the end, 
+#each class would have different base stats by creating new PlayerStat Resources
+@export var player_stats: PlayerStats
 
 func _ready() -> void:
 	pause_menu = get_tree().get_first_node_in_group("pause_menu")
@@ -28,11 +23,11 @@ func get_input():
 		target_pos = global_position - look_dir
 		skeleton.look_at(target_pos, Vector3.UP)
 	if direction:
-		velocity.x = direction.x * move_speed
-		velocity.z = direction.z * move_speed
+		velocity.x = direction.x * player_stats.total_move_speed
+		velocity.z = direction.z * player_stats.total_move_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, move_speed)
-		velocity.z = move_toward(velocity.z, 0, move_speed)
+		velocity.x = move_toward(velocity.x, 0, player_stats.total_move_speed)
+		velocity.z = move_toward(velocity.z, 0, player_stats.total_move_speed)
 
 func _physics_process(delta):
 	if not is_on_floor():
@@ -42,32 +37,17 @@ func _physics_process(delta):
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact"):
 		%PlayerInteractComponent.interact()
-		max_health += 3
-		DebugUI.print(str(max_health))
+		if DebugUI.visible:
+			player_stats.base_max_health += 5
+			DebugUI.print(str(player_stats.base_max_health))
 	if Input.is_action_just_pressed("pause"):
 		if pause_menu != null: 
 			pause_menu.pause()
+	if Input.is_action_just_pressed("reset"):
+		get_tree().reload_current_scene()
 
-func populate_save_data(data: PlayerData) -> void:
-	data.health = health
-	data.max_health = max_health
-	data.stamina = stamina
-	data.max_stamina = max_stamina
-	data.move_speed = move_speed
-	data.damage = damage
-	data.defence = defence
-	data.crit_chance = crit_chance
-	data.crit_multi = crit_multi
-	data.inventory = inventory.duplicate()
+#func populate_save_data(stats: PlayerStats) -> void:
+	#stats = player_stats
 
-func load_from_save_data(data: PlayerData) -> void:
-	health = data.health
-	max_health = data.max_health
-	stamina = data.stamina
-	max_stamina = data.max_stamina
-	move_speed = data.move_speed
-	damage = data.damage
-	defence = data.defence
-	crit_chance = data.crit_chance
-	crit_multi = data.crit_multi
-	inventory = data.inventory.duplicate()
+func load_from_save_data(stats: PlayerStats) -> void:
+	player_stats = stats
