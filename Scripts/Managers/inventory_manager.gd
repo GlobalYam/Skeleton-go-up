@@ -3,8 +3,8 @@ extends Node
 
 signal stats_changed
 
-@export var max_inventory_slots: int = 20
-var inventory: Array[ItemData] = []
+@export var max_storage_slots: int = 20
+var storage: Array[ItemData] = []
 
 var equipment: Dictionary = {
 	EquipmentSlot.Type.HAND: null,
@@ -17,7 +17,7 @@ var equipment: Dictionary = {
 }
 
 func _ready() -> void:
-	inventory.resize(max_inventory_slots)
+	storage.resize(max_storage_slots)
 
 
 func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
@@ -47,21 +47,22 @@ func _unequip_to_storage(slot: EquipmentSlot.Type) -> bool:
 	var item = equipment[slot]
 	if item == null:
 		return true
-	var empty_index = inventory.find(null)
+	var empty_index = storage.find(null)
 	if empty_index != -1:
-		inventory[empty_index] = item
+		storage[empty_index] = item
 		equipment[slot] = null
 		return true
 	return false
 
 func get_total_stat_bonuses():
 	var totals = {
-		"health": 0.0,
-		"bonus_health": 0.0,
-		"stamina": 0.0,
-		"move_speed": 0.0,
-		"attack": 0.0,
-		"defence": 0.0,
-		"crit_chance": 0.0,
-		"crit_multi": 0.0,
+		"bonus_max_health": 0.0,
+		"bonus_move_speed": 0.0,
+		"bonus_attack": 0.0,
+		"bonus_attack_speed": 0.0,
+		"bonus_attack_size": 0.0,
+		"bonus_defence": 0.0,
+		"bonus_crit_chance": 0.0,
+		"bonus_crit_multi": 0.0,
+		"bonus_iframes": 0.0,
 	}

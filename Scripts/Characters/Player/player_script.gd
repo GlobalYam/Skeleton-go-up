@@ -46,8 +46,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 
-func populate_save_data(stats: PlayerStats) -> void:
-	stats = player_stats
+#func populate_save_data(stats: PlayerStats) -> void:
+	#stats = player_stats
 
 func load_from_save_data(stats: PlayerStats) -> void:
 	player_stats = stats
