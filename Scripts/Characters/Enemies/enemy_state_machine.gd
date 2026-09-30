@@ -4,11 +4,12 @@ extends Node
 
 var current_state: EnemyState
 var states: Dictionary = { }
-var enemy = get_parent()
+var enemy: Node
 
 func _ready() -> void:
+	enemy = get_parent()
 	for child in get_children():
-		if child is State:
+		if child is EnemyState:
 			states[child.name.to_lower()] = child
 			child.state_transitioned.connect(on_child_transition)
 	

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_hlmug"]
 [ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="3_iurab"]
 [ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/enemy_idle.gd" id="3_rn7sq"]
-[ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/enemy_fight.gd" id="5_ajgfy"]
+[ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/enemy_combat.gd" id="5_ajgfy"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_p52qu"]
 
@@ -20,10 +20,12 @@ shape = SubResource("BoxShape3D_anga4")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1455767373 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_iurab")
-initial_state = NodePath("EnemyFight")
+initial_state = NodePath("EnemyCombat")
 
 [node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1514615277]
 script = ExtResource("3_rn7sq")
 
-[node name="EnemyFight" type="Node" parent="StateMachine" unique_id=1459459770]
+[node name="EnemyCombat" type="Node" parent="StateMachine" unique_id=1459459770]
 script = ExtResource("5_ajgfy")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2054221578]
