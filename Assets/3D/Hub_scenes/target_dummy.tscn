@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cne7h62w70dcw"]
+
+[ext_resource type="PackedScene" uid="uid://ipbw572vrc7t" path="res://Assets/3D/blender_files/training_dummy.blend" id="1_k8eyc"]
+
+[node name="TargetDummy" type="Node3D" unique_id=1968368078]
+
+[node name="training_dummy" parent="." unique_id=1252713237 instance=ExtResource("1_k8eyc")]
