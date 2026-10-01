@@ -244,9 +244,22 @@ marker is now correctly named `SpawnPoint`; it used to be `SpawnPosition`, which
 silently dropped the player at the origin.
 
 `01_combat_room.tscn` is the only room with an enemy: a `Slime` instance at
-`(-10.73, 0, -0.98)`. That x-coordinate is **outside the 10×10 floor**, and
-because enemies apply no gravity, the slime hovers in the void beside the room.
-See [P27](known-problems.md#p11--enemies-have-no-gravity-so-the-slime-hovers-outside-the-room).
+`(-10.73, 0, -0.98)`. That room also carries a **second floor slab**
+(`CSGBox3D2` at `x = -10`), so the spawn point sits on that slab rather than on
+the main floor. The two slabs are adjacent but disconnected.
+
+Two consequences, both verified by running the room:
+
+- **The enemy cannot clear the room** — nothing connects `Enemy.killed` to
+  `BaseRoom.on_enemy_killed()`, so doors never spawn. See
+  [P1](known-problems.md#p1--01_combat_room-is-a-dead-end).
+- **The enemy cannot move.** `EnemyCombat` reads a `speed` that does not exist on
+  `Enemy`, so it throws every physics frame and velocity stays zero. See
+  [P38](known-problems.md#p38--enemycombat-throws-twice-per-frame-missing-speed-and-a-degenerate-look_at).
+
+None of the six run rooms has a `NavigationRegion3D`, so even with both fixed the
+enemy has no mesh to path on — see
+[P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere).
 
 ## The hub
 
@@ -261,9 +274,15 @@ The player is **not** part of the hub — it is owned by `GameManager`.
 
 ## devroom
 
-`Scenes/Levels/devroom.tscn` is a standalone sandbox: flat floor, a player, and
-one Slime. Useful for testing the enemy AI in isolation. It is **referenced by
-nothing**; open it manually from the editor to use it.
+`Scenes/Levels/devroom.tscn` is a standalone sandbox: a floor, four walls, a box,
+a player, and one Slime. Useful for testing the enemy AI in isolation, and it is
+the **only** scene with a baked `NavigationRegion3D` — which makes it the only
+place the enemy's pathfinding can work. It is **referenced by nothing**; open it
+manually from the editor to use it.
+
+The `Slime` and the floor are both parented under the `NavigationRegion3D`, which
+is not the usual arrangement — regions normally contain source geometry, not
+agents.
 
 Note that it contains its own copy of the player scene, so loading it alongside
 `game_manager.tscn` would give you two players sharing one `PlayerStats`

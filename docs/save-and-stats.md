@@ -1,5 +1,9 @@
 # Save system & player stats
 
+> **This page is the reference. To actually fix it, follow
+> [Fixing the save system](fixing-saving.md)** — an ordered, step-by-step guide
+> with code, verification steps, and a risk column per step.
+
 **Read this before changing any of it.** Three things up front:
 
 1. **The save system does not save player stats.** The bridge is commented out on
@@ -224,7 +228,7 @@ anywhere in the project.
 Two writes do happen, and both are bugs:
 
 - `base_max_health` is *incremented* by the player's interact handler — [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
-- `PlayerDash` *tries* to write movement speed and fails silently — [P5](known-problems.md#p5--the-dash-writes-to-a-read-only-getter-and-cannot-start-from-idle).
+- `PlayerDash` *tries* to write movement speed and fails silently — [P5](known-problems.md#p5--the-dash-writes-to-a-read-only-getter).
 
 ## 3. The save bridge is duck-typed, and half disabled
 
@@ -559,28 +563,27 @@ the two default sets should be collapsed into one constant. See
 
 ## 8. Suggested order of work
 
-If picking this up cold, the cheapest path to a save system that does something
-visible is:
+**This section is superseded by [Fixing the save system](fixing-saving.md)**, which
+covers the same ground with full code and a verification procedure. In brief:
 
-1. **Restore the bridge.** Make `populate_save_data` copy field by field into
-   `current_save.player_stats` (the recipe is in
-   [section 3](#what-a-working-bridge-should-look-like)), uncomment the call in
-   `save_manager.gd`, and make `load_from_save_data` `duplicate()` instead of
-   alias. This closes
+1. **Restore the bridge** — make `populate_save_data` copy field by field into
+   `current_save.player_stats`, re-enable the call in `save_manager.gd`, and make
+   `load_from_save_data` `duplicate()` instead of alias. Closes
    [P3](known-problems.md#p3--the-save-system-never-writes-player-stats) and
-   [P8](known-problems.md#p8--player-and-savemanager-share-one-playerstats-object-after-a-load)
-   together — fixing one without the other leaves the round-trip broken.
+   [P10](known-problems.md#p8--player-and-savemanager-share-one-playerstats-object-after-a-load)
+   together; fixing one alone leaves the round trip broken.
 2. **Delete the two debug lines in the interact handler.** Two lines, and it stops
    corrupting real save data.
-3. **Serialise and validate `version`** before any more field renames.
-4. **Move the load out of `Player._ready()`** and behind an explicit menu choice,
-   with a "new game" that allocates a fresh `SaveGame`.
-5. **Decide whether `current_health` is a cache or the source of truth** before a
+3. **Recompute `bonus_*` after every load** — `duplicate()` wipes them.
+4. **Serialise and validate `version`** before any more field renames. This is the
+   one step that invalidates existing saves, so do it once, deliberately.
+5. **Snapshot into a fresh `SaveGame`** per save, so slots stop aliasing each
+   other.
+6. **Move the load out of `Player._ready()`** and behind an explicit menu choice.
+7. **Decide whether `current_health` is a cache or the source of truth** before a
    health system is built on top of it.
-6. **Add the two `GameManager` bridge methods** — after the win condition exists.
-7. **Decide on a room identifier scheme** before the format is baked into
-   shipped saves.
+8. **Add the two `GameManager` bridge methods** — after the win condition exists.
 
 The load checks in
 [Getting started](getting-started.md#verifying-the-project-still-loads) will not
-catch any of items 1–5.
+catch any of items 1–7.

@@ -66,7 +66,7 @@ referencing scene through `ext_resource` entries and instanced nodes, you will g
   `_ready`. Doing only the second works, but leaves a frame where the overlay is
   visible on boot — which is exactly what happened when `visible = false` was
   removed from `pause_menu.tscn`. See
-  [P29](known-problems.md#p29--pause_menutscn-lost-its-visible--false-and-has-an-orphaned-panel).
+  [P29](known-problems.md#p44--pause_menutscn-still-has-no-visible--false).
 - The inverse-condition form (`if visible: pause() else: unpause()`) gets this
   wrong as soon as the node is visible by default. `PauseMenu` uses explicit
   `pause()` / `resume()`, which is the safer shape.
@@ -123,19 +123,32 @@ This is not theoretical — it has bitten twice:
 The current state is the third variant: the method is commented out **and** the
 caller is commented out, so `has_method` now returns `false` and nothing happens.
 
-### `set_references` on enemy states
+### `set_references` on enemy states — removed
 
-`enemy_state_machine.gd` does:
+The old `enemy_state_machine.gd` injected dependencies by duck type:
 
 ```gdscript
 if child.has_method("set_references"):
     child.set_references(enemy, anim_player, ability_container)
 ```
 
-`State` does not declare `set_references`, so a state that forgets to implement
-it is skipped with no warning — and then throws a null dereference the first time
-it touches `enemy` or `anim_player`. See
-[P28](known-problems.md#p28--set_references-is-duck-typed-and-fails-silently-if-a-state-omits-it).
+The base class did not declare `set_references`, so a state that forgot to
+implement it was skipped with no warning, then threw a null dereference the first
+time it touched `enemy`. The enemy rewrite removed the whole pattern along with
+the ability system; states now reach up instead:
+
+```gdscript
+func enter():
+    enemy = get_parent().enemy
+    player = get_tree().get_first_node_in_group("player")
+```
+
+**The lesson still applies to the pattern that replaced it:** neither approach is
+enforced by the type system. `get_parent().enemy` hard-codes the state machine's
+position in the tree and the name of its member, and fails at runtime rather than
+load time. If you add a third kind of state, declare the contract on the base
+class as a no-op so a missing implementation is visible in the type. See
+[P28](known-problems.md#p28--the-set_references-convention-is-gone).
 
 ### `InteractComponent`
 
@@ -264,6 +277,22 @@ them, and both are harmless but confusing when reading a save file:
 - Every save file lists `equipment_data.gd` as an `ext_resource` even when no
   `EquipmentData` is present, because Godot writes the script dependency for the
   class rather than per instance.
+
+### Stray scene files
+
+Editor scratch files sometimes get committed alongside the real scene. There is
+currently one:
+
+```
+Scenes/Characters/Enemies/Slime.tscn1858409884.tmp
+```
+
+A stale pre-rename copy of `Slime.tscn` that references two paths which do not
+exist (`Scenes/Characters/Enemies/enemy_idle.gd` and a `enemy_fight.gd` that
+never existed). Nothing loads it, so it is harmless at runtime — but it
+duplicates a real scene and will mislead the next person grepping for the enemy
+setup. See
+[P42](known-problems.md#p42--a-committed-editor-temp-file).
 
 ## Empty directories
 

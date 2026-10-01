@@ -1,34 +1,42 @@
 # Known problems
 
 Everything currently broken, ordered by how likely you are to trip over it.
-Verified against branch `Inventory` / `a38d196` (Godot 4.7.2). Runtime items were
-confirmed by headless runs rather than by reading alone; those are marked
-**verified**.
+Verified against `4a71fd0` (Godot 4.7.2). Runtime items were confirmed by headless
+runs rather than by reading alone; those are marked **verified**.
+
+> **How to read the numbering.** These are stable identifiers, not a sequence.
+> They were inherited from an earlier register, so the order jumps (P1–P5, then
+> P38, then P7…). Where an ID was reused across passes, the old one is noted.
+> Grouped by area rather than by severity within each group.
+
+> **The enemy AI was rewritten in `9bb0f8a`.** Seven enemy files were deleted and
+> five added, and the ability system is gone entirely. That introduced the three
+> new blockers [P38](known-problems.md#p38--enemycombat-throws-twice-per-frame-missing-speed-and-a-degenerate-look_at)
+> (missing `speed`), [P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere)
+> (no navmesh in any run room) and
+> [P40](known-problems.md#p40--the-enemy-state-machine-has-no-way-back-to-combat)
+> (no transition back to combat). See
+> [The enemy AI rewrite](#the-enemy-ai-rewrite).
 
 Items fixed since the last documentation pass have moved to
 [Resolved problems](#resolved-problems).
 
-> ### About the P-numbers
->
-> The IDs are **stable identifiers, not a sequence.** They were inherited from an
-> earlier register, so the numbering jumps around (P1–P5, then P20, P19, P6…) and
-> a few IDs were reused across passes. Where a problem was renumbered in this
-> pass, the old ID is noted in its heading — for example *"was P17"* — so old
-> links and commit messages still resolve. One ID from the previous register
-> (P13, the orphaned inventory layer) was retired into [Resolved problems](#resolved-problems),
-> because `a38d196` fixed the naming mismatch that made it unrunnable.
-
 ---
 
-## The five that will bite you first
+## The seven that will bite you first
 
 | ID | Problem | Impact |
 | --- | --- | --- |
+| [P38](known-problems.md#p38--enemycombat-throws-twice-per-frame-missing-speed-and-a-degenerate-look_at) | `EnemyCombat` throws twice per frame | ~97 script errors/second; the enemy never moves |
 | [P1](#p1--01_combat_room-is-a-dead-end) | `01_combat_room` can never be cleared | ~1/3 of combat rooms are dead ends — the run is unfinishable |
 | [P2](#p2--room-enemy-counting-counts-the-room-being-freed) | Room enemy count is global, not per-room | An empty room can inherit a count and never spawn doors |
 | [P3](#p3--the-save-system-never-writes-player-stats) | Player stats are never written to a save | Every stat is lost on a fresh install |
 | [P4](#p4--equipping-an-item-changes-no-stats) | Equipping changes nothing | The equipment system has no effect on gameplay |
-| [P5](#p5--the-dash-writes-to-a-read-only-getter-and-cannot-start-from-idle) | The dash is a silent no-op and cannot start from idle | Movement ability silently absent |
+| [P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere) | No run room has a navigation mesh | Enemies cannot path even after P38 is fixed |
+| [P5](#p5--the-dash-writes-to-a-read-only-getter) | The dash writes to a read-only getter | Dash never changes speed |
+
+A step-by-step fix for P3 is in
+[**Fixing the save system**](fixing-saving.md).
 
 ---
 
@@ -203,15 +211,16 @@ gone — not in storage, not equipped.
 **Fix:** see [Wiring `update_equipment_bonuses()`](equipment-bonuses.md) and
 [Finishing the inventory system](inventory.md#finishing-the-inventory-system).
 
-### P5 — The dash writes to a read-only getter, and cannot start from idle
+### P5 — The dash writes to a read-only getter
 
 *(was P16; the failure mode has changed twice)*
 
-Two independent bugs.
+**One bug.** The speed write is silently discarded.
 
-**The speed write is silently discarded.** `total_move_speed` is a getter-only
-property on `PlayerStats`. Assigning to it — with dot syntax or with `set()` — is
-**silently ignored**: no error, no warning.
+`total_move_speed` is a getter-only property on `PlayerStats`
+(`get: return base_move_speed + bonus_move_speed`). GDScript has no setter for
+it, and assigning to it — with dot syntax or with `set()` — is **silently
+ignored**: no error, no warning.
 
 ```gdscript
 func enter():
@@ -220,37 +229,38 @@ func enter():
     stats.total_move_speed = dash_speed     # silently does nothing
 ```
 
-**Verified** by driving the real state machine:
+**Verified** by driving the real state machine with `W` held:
 
 ```
-[S4] pressed dash
-[S4] total_move_speed = 10.0  (dash_speed=30)
-[S4] base_move_speed  = 10.0
-[S5] PlayerDash.normal_speed = 10.0
-[S5] PlayerDash.dash_timer   = 2.0
-[S5] base_move_speed  = 10.0  (unchanged — good, a saved field was not corrupted)
+[C] state=PlayerMove (W still held)
+[C] Shift pressed, W STILL HELD -> state=PlayerMove
+[D] DURING dash: normal_speed =10.0  dash_timer =2.0/ dash_time =2.0
+[D]   total_move_speed =10.0 (dash_speed =30.0)
+[D]   base_move_speed  =10.0 (SAVED field - must stay 10.0)
+[E] after dash: state=PlayerMove  total_move_speed=10.0
 ```
 
-The state *is* entered and exited correctly, `dash_timer` reaches `dash_time`, and
-the skeleton spins. Movement speed never changes. `Player.get_input()` keeps
-reading `10.0`.
+`normal_speed = 10.0` proves the state is entered and the getter is read
+correctly. `total_move_speed` staying at `10.0` for the whole dash is the no-op.
 
-**It cannot be started from a standing state.** `PlayerIdle` has no `dash` check —
-only `PlayerMove` does. **Verified:** pressing `Shift` while stationary leaves the
-state at `PlayerIdle` and changes nothing.
+The state machine itself is fine: the transition, the 0.2 s timer
+(`dash_timer += 10 * delta` against `dash_time = 2`) and the return transition all
+work. What the dash does today is spin the skeleton 20 rad/s. It is a cosmetic
+no-op.
 
-So the dash is currently a cosmetic 0.2 s spin that you cannot trigger unless you
-are already moving. `dash_speed = 30` and `dash_time = 2` are unchanged
-placeholder values and were never the problem.
+`base_move_speed` is correctly left untouched, which matters — it is a **saved**
+field, so a dash that wrote to it would permanently upgrade the character on
+every dash.
+
+> **Not a bug: dashing requires momentum.** `PlayerIdle` has no `dash` check, and
+> that is intentional — pressing `Shift` at a standstill is meant to do nothing.
+> `dash_speed = 30` and `dash_time = 2` are placeholder tuning and were never the
+> problem.
 
 **Fix:** do **not** write to `total_move_speed`, and do **not** write to
-`base_move_speed` — it is a saved field, so a dash that modified it would
-permanently upgrade the character on every dash. Give `Player` a
-`speed_multiplier` that `get_input()` applies, and have `PlayerDash` set and clear
-it. See [Player → PlayerDash](player.md#playerdash).
-
-Add the `dash` check to `PlayerIdle` as well, or gate entry so a dash can start
-from rest.
+`base_move_speed`. Give `Player` a `speed_multiplier` that `get_input()` applies,
+and have `PlayerDash` set and clear it. See
+[Player → PlayerDash](player.md#playerdash).
 
 ### P20 — There is no win condition; the boss room repeats forever
 
@@ -370,6 +380,24 @@ incompatible version). The message names neither the path nor the reason, and a
 (`"Savefile doesnt exist at: …"`). A user staring at a refused load gets no usable
 diagnostic.
 
+### P13 — `GameData` is never populated
+
+`SaveManager` looks for `populate_save_data` / `load_from_save_data` on the node
+in the `game_manager` group. The group **is** on the `GameManager` scene root, so
+the lookup succeeds — but `Scripts/Managers/game_manager.gd` defines neither
+method. Both `has_method` checks fail and `GameData` stays at its defaults
+forever.
+
+Consequently `play_time`, `runs_beaten` and `killed_enemies` are pure
+declarations, and the `game_data` sub-resource in every save file is empty. This
+is the largest remaining gap in the save layer and it is what would make the
+pause menu's Quit button meaningful across sessions.
+
+`runs_beaten` is doubly unreachable: there is no code path that completes a run
+at all, because the boss room loops forever. See
+[P20](#p20--there-is-no-win-condition-the-boss-room-repeats-forever). Fix the win
+condition before wiring the counter, or there will be nothing to count.
+
 ### P15 — The player hardcodes a save slot and autoloads on every `_ready`
 
 ```gdscript
@@ -456,7 +484,7 @@ real evidence: a `user://save_slot_1.tres` on the development machine reads
 
 **The same pattern appears a second time** in `enemy_base._physics_process`, where
 it kills any enemy in the room on `E` with no range check — see
-[P11](#p11--enemies-have-no-gravity-so-the-slime-hovers-outside-the-room).
+[P11](#p11--enemies-apply-gravity-only-in-the-idle-state).
 
 ### P23 — `R` reloads the scene in a shipped build
 
@@ -590,22 +618,203 @@ polish task.
 
 ## Enemies & rooms
 
-### P11 — Enemies have no gravity, so the slime hovers outside the room
+### P38 — `EnemyCombat` throws twice per frame: missing `speed` and a degenerate `look_at`
 
-`Enemy._physics_process()` calls `move_and_slide()` and nothing else — no
-`get_gravity()`, unlike the player. So `velocity.y` stays `0.0` forever and the
-body never falls.
+**The worst live bug in the project, and a two-line fix.** New in `9bb0f8a`.
 
-The slime in `01_combat_room.tscn` is placed at `(-10.73, 0, -0.98)`, and the
-room's floor is a **10×10** `CSGBox3D` — half-extent 5. The spawn point is
-therefore outside the floor entirely.
+```gdscript
+# Scripts/Characters/Enemies/enemy_combat.gd:21
+enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.speed
+```
 
-**Verified:** after 1.3 s of simulation the slime's `global_position` is still
-`(-10.73, 0.0, -0.98)`. It hovers in mid-air beside the room and wanders around
-in the void.
+`Enemy` (`enemy_base.gd`) has no `speed` property, and `enemy` is declared
+`var enemy: Node`, so the access is dynamic and the failure is a runtime error
+rather than a parse error.
 
-**Fix:** add gravity to `enemy_base._physics_process`, and move the slime inside
-the floor.
+**Verified** — entering `01_combat_room` produced **97 identical errors in about
+1.6 seconds**, one per physics frame:
+
+```
+SCRIPT ERROR: Invalid access to property or key 'speed' on a base object of type
+'CharacterBody3D (Enemy)'.
+```
+
+Because the failing line is the last statement in the function, the two lines
+above it do run — but **line 20 fails too**, with its own error, every frame:
+
+```
+ERROR: Node origin and target are in the same position, look_at() failed.
+   at: look_at_from_position (scene/3d/node_3d.cpp:1260)
+   GDScript backtrace (most recent call last):
+       [0] physics_update (res://Scripts/Characters/Enemies/enemy_combat.gd:20)
+```
+
+`get_next_path_position()` returns the agent's own position wherever there is no
+mesh to path on, so `look_at()` is called with the enemy's own location and
+refuses. **This is a second, independent defect in the same function**, and it
+fires even in `devroom.tscn` — the one scene that *does* have a baked navmesh.
+
+So the enemy logs **two** distinct errors per physics frame, not one. Only the
+velocity assignment being lost is what keeps it stationary: `velocity` remains
+`Vector3.ZERO` from line 16, so `move_and_slide()` moves it nowhere.
+
+**Verified:** the slime's `global_position` was byte-identical 1.6 s apart:
+`(-10.73259, 0.500856, -0.979675)`.
+
+**Fix — both lines.** Add the export, and guard the `look_at`:
+
+```gdscript
+# enemy_base.gd
+@export var speed: float = 8.0
+```
+
+```gdscript
+# enemy_combat.gd
+enemy.nav_agent.set_target_position(player.global_position)
+var next_nav_point: Vector3 = enemy.nav_agent.get_next_path_position()
+var to_next := next_nav_point - enemy.global_position
+to_next.y = 0.0
+if to_next.length() > 0.01:                       # guard both look_at and the divide
+    enemy.look_at(Vector3(next_nav_point.x, enemy.global_position.y, next_nav_point.z), Vector3.UP)
+    enemy.velocity = to_next.normalized() * enemy.speed
+```
+
+Note that fixing `speed` alone will **not** make the enemy move — without a
+navmesh the normalised direction is zero anyway. See P39.
+
+### P39 — No run room has a navigation mesh, so enemies cannot path anywhere
+
+`Slime.tscn` has a `NavigationAgent3D` with **every setting at its default** — no
+radius, height, avoidance, `path_desired_distance` or `target_desired_distance`,
+and no `NavigationObstacle3D`.
+
+A `NavigationRegion3D` with a baked `NavigationMesh` exists in exactly one place:
+**`devroom.tscn`.** **Verified** across all six room resources:
+
+```
+Combat/01Combat      NavigationRegion=false enemies=1
+Combat/02Combat      NavigationRegion=false enemies=0
+Treasure/01Treasure  NavigationRegion=false enemies=0
+Elite/01Elite        NavigationRegion=false enemies=0
+Boss/01Boss          NavigationRegion=false enemies=0
+```
+
+So the only room with an enemy has no navigable surface. `get_navigation_map()`
+returns the default world map (non-null), which is why the calls do not throw —
+but there is no mesh in it. `get_next_path_position()` returns the agent's own
+position, so `next_nav_point - enemy.global_position` is zero and the normalised
+velocity is `Vector3.ZERO` **even once P38 is fixed**.
+
+**Fix:** add a `NavigationRegion3D` on each room's floor with a baked
+`NavigationMesh`, and set `target_desired_distance` so the enemy stops at the
+player rather than trying to reach their exact position.
+
+`devroom.tscn` is the working reference — it has the region, the baked mesh, and
+the geometry to bake from. `Scenes/Levels/Rooms/Combat/01_combat_room.tscn` and
+its five siblings have none of the three.
+
+### P40 — The enemy state machine has no way back to combat
+
+`Slime.tscn` sets `initial_state = NodePath("EnemyCombat")`. The **only**
+`state_transitioned.emit` in the entire codebase is `EnemyCombat` → `"enemyidle"`,
+triggered when the enemy is airborne.
+
+Nothing ever emits `"enemycombat"`. Once the enemy lands and `EnemyIdle` zeroes
+its velocity, it stays idle forever — and `EnemyIdle` never checks for the player,
+it does not even use the `player` variable it assigns.
+
+**Verified:** the slime entered in `EnemyCombat` and stayed there through 1.6 s of
+simulation, leaving only if it walked off a ledge.
+
+Both deleted states had logic the rewrite did not carry over:
+
+| Old behaviour | Old file | Still present? |
+| --- | --- | --- |
+| Detect the player within `detect_range` (10) → follow | `EnemyIdle` | **no** |
+| Give up past `max_follow_range` (15) → idle | `EnemyFollow` | **no** |
+| Re-acquire the player → follow | `EnemyFollow` | **no** |
+| Stop past `min_attack_range` (2) → attack | `EnemyFollow` | **no** |
+
+`EnemyCombat` also has **no `exit()`** and no range check, so it chases forever.
+
+**Fix:** add a detection check to `EnemyIdle` that emits `"enemycombat"`, and a
+give-up condition in `EnemyCombat` that emits `"enemyidle"`.
+
+### P41 — The Slime scene is a grey box placeholder
+
+`Slime.tscn` no longer instances the slime model. The whole scene is now:
+
+```
+Slime (CharacterBody3D, Enemy script, groups=["enemy"])
+├── MeshInstance3D          ← default 1×1×1 BoxMesh, no material
+├── CollisionShape3D        ← default 1×1×1 BoxShape3D
+├── StateMachine (initial_state = EnemyCombat)
+│   ├── EnemyIdle
+│   └── EnemyCombat
+└── NavigationAgent3D       ← all defaults
+```
+
+Deleted: the `Slime_fbx.fbx` instance, the concave trimesh collision generated
+from its mesh, the root `AnimationPlayer`, and the `AbilityContainer`. The
+`Assets/Slime/` art is now referenced by **no scene in the project**.
+
+The commit messages (`nuked the slime`, `slime fix`) indicate this is deliberate
+scratch work rather than an accident — but nothing in the game is shippable until
+the model comes back, and the enemy has no animations to drive.
+
+### P42 — A committed editor temp file
+
+`Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` is a 30-line editor scratch
+file that was committed. It is a stale pre-rename copy of `Slime.tscn` and
+references two paths that do not exist:
+
+- `res://Scenes/Characters/Enemies/enemy_idle.gd` (wrong directory)
+- `res://Scripts/Characters/Enemies/enemy_fight.gd` (never existed — the state
+  was renamed to `enemy_combat.gd`)
+
+Nothing loads or imports it, so it is harmless at runtime. It is confusing to
+read, it duplicates a real scene, and it will mislead the next person grepping for
+the enemy setup. `git rm` it.
+
+### P43 — `Scripts/Utility/state.gd` is orphaned
+
+`class_name State` is referenced by **nothing** after the enemy rewrite. It is a
+byte-for-byte duplicate of `enemy_state.gd` (`class_name EnemyState`), which
+replaced it.
+
+There are now two near-identical enemy state bases plus the player's:
+
+| Class | File | Used by |
+| --- | --- | --- |
+| `PlayerState` | `Scripts/Characters/Player/player_state.gd` | the 3 player states |
+| `EnemyState` | `Scripts/Characters/Enemies/enemy_state.gd` | the 2 enemy states |
+| `State` | `Scripts/Utility/state.gd` | **nothing** |
+
+Delete `state.gd`. Unifying the remaining two is a design call — they differ only
+in the signal name and in how states obtain their dependencies (the player states
+use `$"../.."`; the enemy states use `get_parent().enemy`).
+
+### P11 — Enemies apply gravity only in the idle state
+
+`Enemy._physics_process()` still applies no gravity — only `EnemyIdle` does:
+
+```gdscript
+if not enemy.is_on_floor():
+    enemy.velocity += enemy.get_gravity() * _delta
+```
+
+`EnemyCombat` handles the airborne case by transitioning back to idle instead, so
+in practice enemies do fall and land. But gravity is a *state* behaviour rather
+than a property of the body, which is unusual, and any future state that omits the
+airborne check will leave the enemy floating.
+
+**Verified:** the slime rests at `y = 0.500856`, the half-height of its 1×1×1 box
+sitting on a floor slab whose top surface is `y = 0`. The old "slime hovers in
+the void" symptom is resolved — the room gained a second floor slab at `x = -10`
+that the spawn point now sits on.
+
+Moving gravity into `Enemy._physics_process` (as the player does) would make it
+impossible to forget.
 
 ### P21 — The `enemy` group count is global, and `on_enemy_killed` has no callers
 
@@ -617,84 +826,103 @@ The two remaining halves of the old problem are P1 (nothing calls
 `on_enemy_killed`) and P2 (the count is not scoped to the room). Both need
 fixing together.
 
-### P32 — The slime is not on the `Enemy` physics layer
+### P32 — The enemy is not on the `Enemy` physics layer
 
-`Slime.tscn` sets **neither** `collision_layer` nor `collision_mask`, so the slime
+`Slime.tscn` sets **neither** `collision_layer` nor `collision_mask`, so the enemy
 runs on the engine defaults: layer 1 (`World`) and mask 1. The `Enemy` layer
 (bit 3) is declared and named in `project.godot` but nothing sets it.
 
-- The player happens to mask layer 1, so the slime blocks the player.
-- The reverse is not true, so **the slime walks straight through the player**.
-- Any future code that queries the `Enemy` layer — an attack hitbox, a homing
+- The player happens to mask layer 1, so the enemy blocks the player.
+- The reverse is not true, so **the enemy walks straight through the player**.
+- Any code that queries the `Enemy` layer — an attack hitbox, a homing
   projectile, a "find all enemies" query — will find nothing.
 
 Set `collision_layer = 4` and `collision_mask = 125` on the slime root to match the
 player's convention.
 
-### P33 — Enemy abilities are picked at random, and the melee visual leaks
+### P28 — The `set_references` convention is gone
 
-- `AbilityContainer.get_ability()` returns a uniformly random ability. The file
-  carries `#TODO: Make the abilities weighted`. The container's own
-  `cooldown_timer` export is never read — the per-ability cooldown is what
-  actually governs timing.
-- `MeleeAttack.melee_visual_scene` is unassigned in `Slime.tscn`, so `execute()`
-  takes the early-return branch and the attack currently has no visual and no
-  effect. When the export *is* assigned, nothing ever calls `queue_free()` on the
-  instance, so **every swing leaks a node** into `get_tree().current_scene`.
-- `EnemyAttack.enter()` dereferences `ability_container` without a null check. A
-  scene with an `Attack` state and no `AbilityContainer` throws on entry.
-
-### P28 — `set_references` is duck-typed and fails silently if a state omits it
-
-`enemy_state_machine.gd` does:
+The old enemy state machine located each enemy's `AnimationPlayer` and
+`AbilityContainer` and injected them via a duck-typed `set_references()` call.
+The rewrite removed that entirely, and with it the ability system. The new
+convention is for each state to reach up one level:
 
 ```gdscript
-if child.has_method("set_references"):
-    child.set_references(enemy, anim_player, ability_container)
+func enter():
+    enemy = get_parent().enemy
+    player = get_tree().get_first_node_in_group("player")
 ```
 
-`State` does not declare `set_references`, so a state that forgets to implement it
-is skipped with no warning — then throws a null dereference the first time it
-touches `enemy` or `anim_player`. Add `set_references()` to the `State` base as a
-no-op so the contract is visible in the type.
+That is one line shorter and does not require the machine to know what a state
+needs. It does hard-code the state machine's position in the tree and the name of
+its `enemy` member, which is the same trade-off the player states make with
+`$"../.."`. Neither convention is enforced by the type system, so a mislocated
+node fails at runtime rather than load time.
+
+Worth noting for the record: the *old* `has_method("set_references")` guard could
+not tell a state that had the method from one that did nothing — the same silent
+failure mode as the save bridge. That is now moot, but it is why the injection
+approach was abandoned.
 
 ---
 
 ## UI & flow
 
-### P25 — The quit warning is an empty stub, and `is_run_active` is never reset
+### P25 — The quit warning: implemented
+
+*(was an empty stub in the previous pass)*
+
+Resolved in `4a71fd0`. `show_warning()` is gone; `_on_quit_button_pressed` now
+shows a real `QuitWarning` panel with the text *"Are you sure you want to quit? /
+All progress during the run will be lost!"* and two wired buttons — **Go Back**
+restores the button container, **Quit** returns to the main menu without saving.
+See [P29](known-problems.md#p29--the-quit-warning-is-implemented-but-the-run-is-not-discarded-cleanly)
+for what is still imperfect about it.
+
+### P29 — The quit warning is implemented, but the run is not discarded cleanly
+
+*(P25 from the previous pass — now largely fixed)*
+
+`show_warning()` is no longer a stub. `_on_quit_button_pressed` shows a real
+`QuitWarning` panel and returns:
 
 ```gdscript
 func _on_quit_button_pressed() -> void:
     if RunManager.is_run_active:
-        show_warning()          # `pass`
+        quit_warning.show()
+        button_container.hide()
+        return
     SaveManager.save_game(1)
     get_tree().paused = false
     get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 ```
 
-`show_warning()` is empty, so quitting mid-run **silently throws the run away**.
-`RunManager.is_run_active` is set `true` by `start_new_run()` and **never reset**,
-so once a run has started the flag is true forever and the warning path is always
-taken (to no effect).
+The panel has real text, two labelled buttons, and all five signal connections
+wired. `_ready()` now hides the warning and shows the button container, so the
+default state is correct.
 
-The intended dialog is half-built in `pause_menu.tscn`: a `Panel` containing a
-`RichTextLabel` reading `"Monek"` and two unnamed buttons, with no script
-attached. `RunManager.previous_room` is declared and never assigned, which suggests
-an intent to offer "return to the previous room" that was never implemented.
+One thing is still off: `RunManager.is_run_active` is set `true` by
+`start_new_run()` and **never reset**, and `_on_warning_quit_button_pressed` does
+not clear it. So the warning is correct in the sense that it fires whenever a run
+is in progress, but "in progress" is inferred purely from "has a run ever
+started". There is no way back to `false` short of restarting the app.
 
-### P29 — `pause_menu.tscn` lost its `visible = false` and has an orphaned panel
+Also note the discard path deliberately **does not save** — quitting mid-run
+through the warning skips `SaveManager.save_game(1)` entirely, which is the
+correct behaviour, but it means the quit button has two different save
+behaviours depending on which panel you are on.
 
-Two changes in `a38d196` to the pause menu scene:
+### P44 — `pause_menu.tscn` still has no `visible = false`
 
-- **`visible = false` was removed from the root.** Harmless only because `_ready()`
-  calls `pause_menu.hide()` — but it means a frame exists where the overlay is
-  visible on boot, and any future path that shows the menu before `_ready` runs
-  will flash it.
-- The three buttons were re-parented into a new `ButtonContainer` `VBoxContainer`,
-  and an orphaned `Panel` / `"Monek"` `RichTextLabel` / two unnamed buttons were
-  added with no script attached. The signal connections were correctly updated to
-  the new paths.
+`a38d196` removed `visible = false` from the root `Control`. Harmless only because
+`_ready()` calls `pause_menu.hide()` — but a frame exists where the overlay is
+visible on boot, and any future path that shows the menu before `_ready` runs
+will flash it. Restore `visible = false` alongside the existing `_ready()` hide;
+belt and braces costs nothing.
+
+The buttons are correctly re-parented under `ButtonContainer` and all five
+connections are wired. The old orphaned `"Monek"` panel has been replaced by the
+working `QuitWarning` panel.
 
 ### P26 — The door capsule radius fix was reverted
 
@@ -784,17 +1012,46 @@ Kept so the same ground is not covered twice. All verified in the working tree.
 | — | No item resources existed; `Assets/KayKit Weapons/` was referenced by nothing | `a38d196` | `Resources/Items/Weapons/sword.tres` and `Scenes/Items/Weapons/01_sword.tscn` added. **Regression:** see P4 |
 | — | `Assets/KayKit Weapons/` untracked | `8263076` | 95 files committed. **Regression:** `PlayerStats.inventory` is `@export`ed but nothing writes it — see P17 |
 | — | `kanban_tasks_data.kanban` orphaned after the plugin swap | `e123347` | File deleted |
+| P25 | Quit warning was an empty `pass` stub, discarding the run silently | `4a71fd0` | A real `QuitWarning` panel with "Go Back" / "Quit" buttons, correctly wired. Residual: `is_run_active` is never reset — see P29 |
+| P11 (old) | Enemies had no gravity and the slime hovered in the void | `9bb0f8a` | Gravity moved into `EnemyIdle`, and `01_combat_room` gained a second floor slab under the spawn point. **Verified:** the slime now rests at `y = 0.5`. Applying gravity per-state rather than per-body is still fragile — see P11 |
+| P33 (old) | `MeleeAttack` leaked its visual node; abilities were picked at random | `9bb0f8a` | Moot — the whole ability system was deleted in the rewrite. The visual-leak bug cannot recur while the code does not exist |
 
-## Regressions introduced after the last docs pass
+## The enemy AI rewrite
 
-Three fixes were undone by `a38d196`. Worth calling out because they will look
+`9bb0f8a` ("enemy ai improved") replaced the previous enemy implementation. Worth
+recording as a unit, because the rewrite was substantial and its new problems are
+listed above:
+
+| Deleted | Replaced by |
+| --- | --- |
+| `idle.gd` — wander, detect, transition to follow | `enemy_idle.gd` — stand still, apply gravity |
+| `follow.gd` — chase with give-up conditions | `enemy_combat.gd` — `NavigationAgent3D` pathing |
+| `attack.gd` — animation-gated ability execution | *nothing* |
+| `ability_container.gd` | *nothing* |
+| `enemy_ability.gd` | *nothing* |
+| `melee_attack.gd` | *nothing* |
+| `state.gd` (as the enemy base) | `enemy_state.gd` — now orphaned, see P43 |
+
+Net effect: the enemy is simpler and reads better, and it now uses Godot's
+navigation instead of hand-rolled distance checks. But it also lost the enemy's
+entire behaviour vocabulary — detection, give-up, attack — and the replacement
+introduced three new blockers (P38, P39, P40) plus a missing model (P41).
+
+**The ability system is gone, not fixed.** Damage, attack animations, and
+per-enemy attack selection no longer exist in any form. That is a larger gap than
+before the rewrite, not a smaller one.
+
+## Regressions
+
+Fixes that were undone by a later commit. Worth calling out because they look
 like open problems to anyone who remembers the earlier documentation.
 
 | Fixed in | Undone by | Symptom |
 | --- | --- | --- |
 | `e123347` narrowed the `Door3D` capsule to `0.2686` | `a38d196` put it back to `1.0` | Doors feel sticky — [P26](#p26--the-door-capsule-radius-fix-was-reverted) |
-| `e123347` set `visible = false` on the pause menu root | `a38d196` removed it | One frame of visible overlay on boot — [P29](#p29--pause_menutscn-lost-its-visible--false-and-has-an-orphaned-panel) |
+| `e123347` set `visible = false` on the pause menu root | `a38d196` removed it | One frame of visible overlay on boot — [P44](#p44--pause_menutscn-still-has-no-visible--false) |
 | `9839d5a` wired `populate_save_data` (no-op, but called) | `3aad97a` / `a38d196` commented out both sides | Saves now write nothing at all — [P3](#p3--the-save-system-never-writes-player-stats) |
+| the slime had a model, trimesh collision, and animations | `9bb0f8a` replaced the scene with a grey box | The enemy has no visual and no animations — [P41](#p41--the-slime-scene-is-a-grey-box-placeholder) |
 
 ## Where the load checks stop
 

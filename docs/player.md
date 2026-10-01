@@ -188,15 +188,25 @@ func physics_update(_delta: float):
         player_state_transitioned.emit(self, "playermove")
 ```
 
-Note what is **not** here: any check for the `dash` action. You cannot dash from
-a standing start — you have to be moving first. That is a real usability bug, not
-an intended design, and it is why a single `Shift` press on a stationary player
-appears to do absolutely nothing.
+Note what is **not** here: any check for the `dash` action. **That is
+intentional** — dashing requires momentum, so the dash transition lives only in
+`PlayerMove` and pressing `Shift` at a standstill is meant to do nothing.
+
+The one edge case worth knowing: a dash press is only honoured on a physics frame
+where the player is *still* moving. `PlayerMove` checks the idle transition
+first, so if you tap `Shift` and release the movement key on the same frame, it
+emits `"playeridle"`, the machine commits that, and the later `"playerdash"`
+emit is rejected by its `if state != current_state: return` guard. Release the
+movement key a frame later and the dash lands.
 
 ### PlayerMove
 
 Drives the player through `player.get_input()`, then transitions to `playeridle`
 when velocity hits zero, or to `playerdash` when `dash` is pressed.
+
+The two checks are **not** `else if` — a frame can emit both. The idle emit wins
+because the machine processes it first and then rejects the second. The practical
+effect is the edge case described under [PlayerIdle](#playeridle).
 
 ### PlayerDash
 
@@ -213,8 +223,10 @@ func enter():
         player.get_input()
 ```
 
-**The dash currently does nothing, for two independent reasons.** Both were
-confirmed by running the real state machine headlessly:
+**The dash enters and exits correctly, but never changes the player's speed.**
+
+The state machine reaches it correctly from `PlayerMove` while the player is
+moving, and `normal_speed` is captured properly. The single defect is the write:
 
 1. **The speed write is silently discarded.** `total_move_speed` is a
    getter-only property on `PlayerStats` (`get: return base_move_speed +
@@ -222,7 +234,21 @@ confirmed by running the real state machine headlessly:
    whether with `stats.total_move_speed = 30` or `stats.set("total_move_speed", 30)`
    — is **silently ignored**. No error, no warning, the value simply does not
    change. `Player.get_input()` keeps reading `10.0`.
-2. **It cannot be entered from `PlayerIdle`**, per the previous section.
+
+**Verified** driving the real state machine with `W` held:
+
+```
+[C] state=PlayerMove (W still held)
+[C] Shift pressed, W STILL HELD -> state=PlayerMove
+[D] DURING dash: normal_speed =10.0  dash_timer =2.0/ dash_time =2.0
+[D]   total_move_speed =10.0 (dash_speed =30.0)
+[D]   base_move_speed  =10.0 (SAVED field - must stay 10.0)
+[E] after dash: state=PlayerMove  total_move_speed=10.0
+```
+
+`normal_speed = 10.0` proves the state is entered and the getter is read
+correctly. `total_move_speed` staying at `10.0` across the whole dash is the
+no-op.
 
 What the dash *does* do: enter, spin the skeleton 20 rad/s about Y via
 `rotate_object_local`, run `dash_timer += 10 * delta` until it passes `dash_time`
@@ -249,7 +275,7 @@ func get_input():
 Then `PlayerDash` sets `player.speed_multiplier = dash_speed / normal_speed` on
 enter and `1.0` on exit, and leaves `PlayerStats` untouched.
 
-See [P5](known-problems.md#p5--the-dash-writes-to-a-read-only-getter-and-cannot-start-from-idle).
+See [P5](known-problems.md#p5--the-dash-writes-to-a-read-only-getter).
 
 > This is the third time this specific state has been broken. `8263076` renamed
 > `player.speed` → `player.move_speed` and fixed the state; `e123347` deleted

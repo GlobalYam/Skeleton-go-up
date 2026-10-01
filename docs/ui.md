@@ -65,32 +65,59 @@ const MAIN_MENU_SCENE := "res://Scenes/UI/main_menu.tscn"
 That cycle really happened and broke the whole project once. Read the comment
 before changing it.
 
-### The unimplemented quit warning
+### The quit warning
 
-`_on_quit_button_pressed` calls `show_warning()` when
-`RunManager.is_run_active`, and then quits anyway:
+Implemented in `4a71fd0`. Quitting mid-run no longer silently discards the run:
 
 ```gdscript
+@onready var quit_warning: Panel = $HBoxContainer/VBoxContainer/QuitWarning
+@onready var button_container: VBoxContainer = $HBoxContainer/VBoxContainer/ButtonContainer
+
+func _ready() -> void:
+    pause_menu.hide()
+    quit_warning.hide()
+    button_container.show()
+    get_tree().paused = false
+
 func _on_quit_button_pressed() -> void:
     if RunManager.is_run_active:
-        show_warning()          # `pass`
+        quit_warning.show()
+        button_container.hide()
+        return
     SaveManager.save_game(1)
+    get_tree().paused = false
+    get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+
+func _on_warning_return_button_pressed() -> void:
+    button_container.show()
+    quit_warning.hide()
+
+func _on_warning_quit_button_pressed() -> void:
     get_tree().paused = false
     get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 ```
 
-`show_warning()` is an empty stub, so quitting mid-run silently throws the run
-away. `RunManager.is_run_active` is also set `true` by `start_new_run()` and
-**never reset**, so once a run has started the flag is true forever. See
-[P25](known-problems.md#p25--the-quit-warning-is-an-empty-stub-and-is_run_active-is-never-reset).
+The `QuitWarning` panel in the scene is real: a `RichTextLabel` reading *"Are you
+sure you want to quit? / All progress during the run will be lost!"* and two
+labelled buttons, **Go Back** and **Quit**. All five signal connections are wired.
 
-The scene file has an orphaned `Panel` containing a `RichTextLabel` reading
-`"Monek"` and two unnamed buttons — the beginning of that dialog, with no script
-attached. The buttons were also re-parented into a new `ButtonContainer`
-`VBoxContainer`, and the root's `visible = false` was removed. The latter is
-harmless only because `_ready()` hides the menu anyway, but it means a frame
-exists where the menu is visible. See
-[P29](known-problems.md#p29--pause_menutscn-lost-its-visible--false-and-has-an-orphaned-panel).
+Two things are still imperfect:
+
+- **`RunManager.is_run_active` is never reset.** It is set `true` by
+  `start_new_run()` and there is no path back to `false`, so the warning fires
+  for the rest of the session once a run has begun.
+- **The two quit paths behave differently.** The button-container Quit saves; the
+  warning-panel Quit deliberately does not, which is correct — but it means the
+  same user action has two different save semantics depending on which panel is
+  showing.
+
+See
+[P29](known-problems.md#p29--the-quit-warning-is-implemented-but-the-run-is-not-discarded-cleanly).
+
+The pause menu root still has **no `visible = false`** in the scene file. It is
+harmless because `_ready()` hides it, but a frame exists where the overlay is
+visible on boot — see
+[P44](known-problems.md#p44--pause_menutscn-still-has-no-visible--false).
 
 ## GameUI — the player HUD
 
