@@ -2,11 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_hlmug"]
 [ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="3_iurab"]
-[ext_resource type="Script" uid="uid://dr8flol64opiu" path="res://Scripts/Characters/Enemies/idle.gd" id="4_rn7sq"]
-[ext_resource type="Script" uid="uid://2p6mttc68ant" path="res://Scripts/Characters/Enemies/follow.gd" id="5_dmb6u"]
-[ext_resource type="Script" uid="uid://bjyfnxbbylocf" path="res://Scripts/Characters/Enemies/ability_container.gd" id="6_ajgfy"]
-[ext_resource type="Script" uid="uid://dxwnc0btlf305" path="res://Scripts/Characters/Enemies/attack.gd" id="6_p0akf"]
-[ext_resource type="Script" uid="uid://grwwrderi3wh" path="res://Scripts/Characters/Enemies/melee_attack.gd" id="7_p0akf"]
+[ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/enemy_idle.gd" id="3_rn7sq"]
+[ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/enemy_combat.gd" id="5_ajgfy"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_p52qu"]
 
@@ -15,30 +12,20 @@
 [node name="Slime" type="CharacterBody3D" unique_id=365278649 groups=["enemy"]]
 script = ExtResource("1_hlmug")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1825546466]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1007348850]
 mesh = SubResource("BoxMesh_p52qu")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1811772055]
-transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.99999994, 0, -0.99999994, -1.1920929e-07, 0, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1744614274]
 shape = SubResource("BoxShape3D_anga4")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1234567890]
-
-[node name="StateMachine" type="Node" parent="." unique_id=1455767373]
+[node name="StateMachine" type="Node" parent="." unique_id=1455767373 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_iurab")
-initial_state = NodePath("Idle")
+initial_state = NodePath("EnemyCombat")
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=1444952856]
-script = ExtResource("4_rn7sq")
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1514615277]
+script = ExtResource("3_rn7sq")
 
-[node name="Follow" type="Node" parent="StateMachine" unique_id=1805885432]
-script = ExtResource("5_dmb6u")
+[node name="EnemyCombat" type="Node" parent="StateMachine" unique_id=1459459770]
+script = ExtResource("5_ajgfy")
 
-[node name="Attack" type="Node" parent="StateMachine" unique_id=1459459770]
-script = ExtResource("6_p0akf")
-
-[node name="AbilityContainer" type="Node" parent="." unique_id=318583692]
-script = ExtResource("6_ajgfy")
-
-[node name="MeleeAttack" type="Node" parent="AbilityContainer" unique_id=1232600309]
-script = ExtResource("7_p0akf")
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2054221578]
