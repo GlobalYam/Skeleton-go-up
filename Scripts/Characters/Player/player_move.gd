@@ -1,10 +1,10 @@
 extends PlayerState
 class_name PlayerMove
 
-@onready var player: CharacterBody3D = $"../.."
+var player: Player
 
 func enter():
-	pass
+	player = get_parent().player
 
 func physics_update(_delta: float):
 	player.get_input()
