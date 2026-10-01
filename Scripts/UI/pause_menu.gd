@@ -6,11 +6,15 @@ extends Control
 ## pause_menu -> main_menu -> game_manager -> player -> game_ui -> pause_menu
 ## Godot cannot resolve cyclic resource dependencies and fails with "Parse Error: Busy".
 const MAIN_MENU_SCENE := "res://Scenes/UI/main_menu.tscn"
+@onready var quit_warning: Panel = $HBoxContainer/VBoxContainer/QuitWarning
+@onready var button_container: VBoxContainer = $HBoxContainer/VBoxContainer/ButtonContainer
 
 @onready var pause_menu: Control = $"."
 
 func _ready() -> void:
 	pause_menu.hide()
+	quit_warning.hide()
+	button_container.show()
 	get_tree().paused = false
 
 func resume() -> void:
@@ -21,8 +25,7 @@ func pause() -> void:
 	pause_menu.show()
 	get_tree().paused = true
 
-func show_warning() -> void:
-	pass
+
 func _on_play_button_pressed() -> void:
 	resume()
 
@@ -32,7 +35,19 @@ func _on_settings_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	if RunManager.is_run_active:
-		show_warning()
+		quit_warning.show()
+		button_container.hide()
+		return
 	SaveManager.save_game(1)
+	get_tree().paused = false
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+
+
+func _on_warning_return_button_pressed() -> void:
+	button_container.show()
+	quit_warning.hide()
+
+
+func _on_warning_quit_button_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
