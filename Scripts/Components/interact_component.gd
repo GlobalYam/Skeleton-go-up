@@ -1,11 +1,6 @@
 class_name InteractComponent
 extends Area3D
 
-var parent = Node3D
-
-func _ready() -> void:
-	parent = get_parent()
-
-
 func interact():
+	var parent : Node3D = get_parent()
 	parent.on_interact()

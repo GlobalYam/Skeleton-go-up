@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://l1hkqg6kdcou"]
+
+[ext_resource type="Script" uid="uid://dss22i0rugtre" path="res://Scripts/Utility/Generation/door_3d.gd" id="1_3vup5"]
+[ext_resource type="Material" uid="uid://cmkj8676yvddf" path="res://Assets/Easter eggs/Horse.tres" id="2_6y15h"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vup5"]
+radius = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_nc73r"]
+size = Vector3(1, 2, 0.5)
+
+[node name="Door3D" type="Area3D" unique_id=906978927]
+collision_mask = 2
+script = ExtResource("1_3vup5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2011749655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_3vup5")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1315095734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.3)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=662932371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("2_6y15h")
+mesh = SubResource("BoxMesh_nc73r")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

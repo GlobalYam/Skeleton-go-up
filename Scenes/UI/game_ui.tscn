@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://dfgr6pk13guv3" path="res://Assets/2D/UI/InteractButton.png" id="1_3fiko"]
 [ext_resource type="Script" uid="uid://cgsiy5srltxj6" path="res://Scripts/UI/game_ui.gd" id="1_vo2tu"]
+[ext_resource type="StyleBox" uid="uid://bg6b4gfyu2vqn" path="res://Assets/2D/UI/dialogue_box_style.tres" id="3_5b8pf"]
+[ext_resource type="PackedScene" uid="uid://dneihy6fgtklx" path="res://Scenes/UI/pause_menu.tscn" id="4_6w80a"]
 
-[node name="GameUI" type="Control" unique_id=1779677791]
+[node name="GameUI" type="Control" unique_id=1779677791 groups=["game_ui"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,8 +13,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vo2tu")
+duration_per_character = 0.02
 
 [node name="InteractIcon" type="MarginContainer" parent="." unique_id=645914030]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,3 +33,47 @@ layout_mode = 2
 custom_maximum_size = Vector2(192, 108)
 layout_mode = 2
 texture = ExtResource("1_3fiko")
+
+[node name="DialogueBox" type="VBoxContainer" parent="." unique_id=882484694]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopMargin" type="MarginContainer" parent="DialogueBox" unique_id=440132646]
+layout_mode = 2
+theme_override_constants/margin_top = 500
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DialogueBox" unique_id=1225815649]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="LeftMargin" type="MarginContainer" parent="DialogueBox/HBoxContainer" unique_id=2123725259]
+layout_mode = 2
+theme_override_constants/margin_right = 250
+
+[node name="DialogueLabel" type="RichTextLabel" parent="DialogueBox/HBoxContainer" unique_id=917951108]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = ExtResource("3_5b8pf")
+bbcode_enabled = true
+text = "MEow
+mfoemf
+mfoemf"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightMargin" type="MarginContainer" parent="DialogueBox/HBoxContainer" unique_id=67050237]
+layout_mode = 2
+theme_override_constants/margin_right = 250
+
+[node name="BottomMargin" type="MarginContainer" parent="DialogueBox" unique_id=390456599]
+layout_mode = 2
+theme_override_constants/margin_bottom = 20
+
+[node name="PauseMenu" parent="." unique_id=1896897455 instance=ExtResource("4_6w80a")]
+visible = false
+layout_mode = 1

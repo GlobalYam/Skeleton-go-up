@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://qhl1dfc2uht3"]
+
+[ext_resource type="Script" uid="uid://nefp0jjcqfsh" path="res://Scripts/UI/main_menu.gd" id="1_i2xx2"]
+[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="2_o14dv"]
+[ext_resource type="PackedScene" uid="uid://cxpaqw1cwnigy" path="res://Scenes/Managers/game_manager.tscn" id="2_u7lva"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u7lva"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_mrfpk"]
+sky_material = SubResource("ProceduralSkyMaterial_u7lva")
+
+[sub_resource type="Environment" id="Environment_4pqbp"]
+background_mode = 2
+sky = SubResource("Sky_mrfpk")
+glow_enabled = true
+
+[node name="MainMenu" type="Control" unique_id=1896897455]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_i2xx2")
+game = ExtResource("2_u7lva")
+
+[node name="Background" type="Node3D" parent="." unique_id=1269248804]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Background" unique_id=236673488]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Background/SubViewportContainer" unique_id=1567497745]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Background/SubViewportContainer/SubViewport" unique_id=174541628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.3774424)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Background" unique_id=674597422]
+environment = SubResource("Environment_4pqbp")
+
+[node name="skeleton" parent="Background" unique_id=1735733341 instance=ExtResource("2_o14dv")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=729367762]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1207424681]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1709055426]
+layout_mode = 2
+theme_override_constants/margin_bottom = 100
+
+[node name="Label" type="RichTextLabel" parent="HBoxContainer/VBoxContainer" unique_id=1158069574]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 60
+bbcode_enabled = true
+text = "[rainbow][wave]Skeleton Go UP!!!![/wave][/rainbow]
+"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=387581852]
+layout_mode = 2
+theme_override_constants/margin_bottom = 150
+
+[node name="PlayButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=310278696]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Play Game"
+flat = true
+
+[node name="SettingsButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1307330843]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Settings"
+flat = true
+
+[node name="QuitButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1752253770]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Quit"
+flat = true
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

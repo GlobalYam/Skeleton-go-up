@@ -9,7 +9,7 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_anga4"]
 
-[node name="Slime" type="CharacterBody3D" unique_id=365278649]
+[node name="Slime" type="CharacterBody3D" unique_id=365278649 groups=["enemy"]]
 script = ExtResource("1_hlmug")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1007348850]
