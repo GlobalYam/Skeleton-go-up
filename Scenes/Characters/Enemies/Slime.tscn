@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="3_iurab"]
 [ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/enemy_idle.gd" id="3_rn7sq"]
 [ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/enemy_combat.gd" id="5_ajgfy"]
+[ext_resource type="Script" uid="uid://dtsa00rmq1rmt" path="res://Scripts/Characters/Enemies/enemy_attack.gd" id="5_dmb6u"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_p52qu"]
 
@@ -28,4 +29,10 @@ script = ExtResource("3_rn7sq")
 [node name="EnemyCombat" type="Node" parent="StateMachine" unique_id=1459459770]
 script = ExtResource("5_ajgfy")
 
+[node name="EnemyAttack" type="Node" parent="StateMachine" unique_id=614347159]
+script = ExtResource("5_dmb6u")
+
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2054221578]
+target_desired_distance = 3.0
+
+[connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]

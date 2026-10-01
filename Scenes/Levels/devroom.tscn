@@ -16,9 +16,8 @@ sky = SubResource("Sky_a8nb5")
 glow_enabled = true
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ajwad"]
-vertices = PackedVector3Array(-24.117735, 1, -8.257271, -10.617735, 1, -8.257271, -10.617735, 1, -10.257271, -8.367735, 1, -10.507271, -8.367735, 1, -24.00727, -24.117735, 1, -24.00727, 8.382265, 1, -10.507271, 8.382265, 1, -24.00727, 10.382265, 1, -10.507271, 10.632265, 1, -8.757271, 23.882265, 1, -9.007271, 23.882265, 1, -24.00727, -9.617735, 5, -9.507271, -9.617735, 5, 9.742729, 9.632265, 5, 9.742729, 9.632265, 5, -9.507271, -9.367735, 1, -9.257271, -9.367735, 1, 9.492729, 9.382265, 1, 9.492729, 9.382265, 1, -9.257271, 10.632265, 1, 8.992729, 23.882265, 1, 9.242729, -24.117735, 1, 8.492729, -10.617735, 1, 8.492729, -10.617735, 1, 10.492729, -8.367735, 1, 24.24273, -8.367735, 1, 10.742729, -24.117735, 1, 24.24273, 10.382265, 1, 10.742729, 8.382265, 1, 10.742729, 8.382265, 1, 24.24273, 23.882265, 1, 24.24273)
-polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 2), PackedInt32Array(0, 5, 2), PackedInt32Array(2, 5, 4), PackedInt32Array(4, 7, 3), PackedInt32Array(3, 7, 6), PackedInt32Array(10, 9, 8), PackedInt32Array(8, 6, 7), PackedInt32Array(10, 8, 11), PackedInt32Array(11, 8, 7), PackedInt32Array(15, 14, 12), PackedInt32Array(12, 14, 13), PackedInt32Array(19, 18, 16), PackedInt32Array(16, 18, 17), PackedInt32Array(9, 10, 20), PackedInt32Array(20, 10, 21), PackedInt32Array(0, 1, 22), PackedInt32Array(22, 1, 23), PackedInt32Array(22, 23, 24), PackedInt32Array(24, 26, 25), PackedInt32Array(22, 24, 27), PackedInt32Array(27, 24, 25), PackedInt32Array(28, 20, 21), PackedInt32Array(30, 29, 28), PackedInt32Array(21, 31, 28), PackedInt32Array(28, 31, 30), PackedInt32Array(26, 29, 25), PackedInt32Array(25, 29, 30)]
-cell_height = 0.1
+vertices = PackedVector3Array(-23.617735, 1, -8.257271, -11.117735, 1, -8.257271, -11.117735, 1, -10.257271, -10.367735, 1, -11.007271, -8.367735, 1, -11.007271, -8.367735, 1, -23.50727, -23.617735, 1, -23.50727, 8.382265, 1, -11.007271, 8.382265, 1, -23.50727, 11.132265, 1, -10.257271, 11.132265, 1, -8.757271, 23.382265, 1, -9.007271, 10.382265, 1, -11.007271, 23.382265, 1, -23.50727, -9.117735, 5, -9.007271, -9.117735, 5, 9.242729, 9.132265, 5, 9.242729, 9.132265, 5, -9.007271, 11.132265, 1, 8.992729, 23.382265, 1, 9.242729, -8.867735, 1, -8.757271, -8.867735, 1, 8.992729, 8.882265, 1, 8.992729, 8.882265, 1, -8.757271, -23.617735, 1, 8.492729, -11.117735, 1, 8.492729, -8.367735, 1, 23.74273, -8.367735, 1, 11.242729, -10.367735, 1, 11.242729, -11.117735, 1, 10.492729, -23.617735, 1, 23.74273, 11.132265, 1, 10.492729, 10.382265, 1, 11.242729, 8.382265, 1, 11.242729, 8.382265, 1, 23.74273, 23.382265, 1, 23.74273)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(5, 4, 3), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 6), PackedInt32Array(3, 6, 5), PackedInt32Array(5, 8, 4), PackedInt32Array(4, 8, 7), PackedInt32Array(11, 10, 9), PackedInt32Array(12, 7, 8), PackedInt32Array(9, 12, 11), PackedInt32Array(11, 12, 13), PackedInt32Array(13, 12, 8), PackedInt32Array(17, 16, 14), PackedInt32Array(14, 16, 15), PackedInt32Array(10, 11, 18), PackedInt32Array(18, 11, 19), PackedInt32Array(23, 22, 20), PackedInt32Array(20, 22, 21), PackedInt32Array(0, 1, 24), PackedInt32Array(24, 1, 25), PackedInt32Array(28, 27, 26), PackedInt32Array(24, 25, 29), PackedInt32Array(28, 26, 29), PackedInt32Array(29, 26, 30), PackedInt32Array(29, 30, 24), PackedInt32Array(31, 18, 19), PackedInt32Array(34, 33, 32), PackedInt32Array(31, 19, 32), PackedInt32Array(32, 19, 35), PackedInt32Array(32, 35, 34), PackedInt32Array(27, 33, 26), PackedInt32Array(26, 33, 34)]
 agent_radius = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nc73r"]
@@ -60,11 +59,11 @@ shadow_enabled = true
 [node name="Skellington" parent="." unique_id=1593624726 instance=ExtResource("1_62twt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.18169, 1.9969983, 7.0133967)
 
+[node name="Slime" parent="." unique_id=365278649 instance=ExtResource("2_7q4dy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.115833, 1, 8.975014)
+
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=838600333]
 navigation_mesh = SubResource("NavigationMesh_ajwad")
-
-[node name="Slime" parent="NavigationRegion3D" unique_id=365278649 instance=ExtResource("2_7q4dy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.115833, 1, 8.975014)
 
 [node name="Floor" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1295801589]
 
