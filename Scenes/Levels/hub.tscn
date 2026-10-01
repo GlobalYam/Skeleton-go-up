@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bbbw8lmeiwxxy" path="res://Scenes/Characters/NPC/Shopkeeper.tscn" id="4_vo3mv"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="5_7vggk"]
 [ext_resource type="Resource" uid="uid://bbr5ihnaldfgi" path="res://Resources/Rooms/Combat/01Combat.tres" id="6_nc2t7"]
+[ext_resource type="PackedScene" uid="uid://bw4daewcbingn" path="res://Scenes/Characters/Enemies/Slime.tscn" id="8_nc2t7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8wsuj"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -158,6 +159,11 @@ starting_room_data = ExtResource("6_nc2t7")
 
 [node name="Shopkeeper" parent="." unique_id=1288696147 instance=ExtResource("4_vo3mv")]
 transform = Transform3D(1.066643, 0, -1.6918253, 0, 2, 0, 1.6918253, 0, 1.066643, 9.394729, -1.1920929e-07, -6.156164)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1226423556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9100518, 0, 9.581301)
+
+[node name="Slime" parent="." unique_id=365278649 instance=ExtResource("8_nc2t7")]
 
 [editable path="Shopkeeper"]
 [editable path="Shopkeeper/skeleton"]

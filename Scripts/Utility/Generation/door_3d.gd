@@ -3,7 +3,10 @@ extends Area3D
 
 @onready var icon_sprite: Sprite3D = $Sprite3D
 @export var is_hub_door: bool = false
+var is_final_door: bool = false
 @export var starting_room_data: RoomData
+@onready var hub_room: RoomData
+
 
 
 var target_room_data: RoomData
@@ -12,6 +15,10 @@ var is_active: bool = false
 func _ready() -> void:
 	if is_hub_door:
 		setup_door(starting_room_data)
+	if RunManager.current_depth == RunManager.max_depth:
+		is_final_door = true
+		
+		
 
 func setup_door(data: RoomData) -> void:
 	target_room_data = data

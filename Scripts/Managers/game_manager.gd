@@ -3,6 +3,8 @@ extends Node3D
 @onready var level_container: Node3D = $LevelContainer
 @onready var player: Player = $Player
 
+@export var game_data: GameData
+
 func _ready() -> void:
 	RunManager.room_change_requested.connect(_on_room_change_requested)
 
@@ -21,3 +23,10 @@ func _on_room_change_requested(data: RoomData) -> void:
 		player.global_rotation = spawn_point.global_rotation
 	else:
 		player.global_position = Vector3.ZERO
+
+#FIXME: Implement saving of gamedata
+func populate_save_data(data: GameData) -> void:
+	data = data
+
+func load_from_save_data(data: GameData) -> void:
+	game_data = data

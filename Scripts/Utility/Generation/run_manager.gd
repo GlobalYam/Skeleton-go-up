@@ -29,7 +29,6 @@ func get_next_choices(count: int = 2)-> Array[RoomData]:
 	
 	if next_depth >= max_depth:
 		return [_get_rooms_by_type(RoomData.RoomType.BOSS).pick_random()]
-	
 	var choices: Array[RoomData] = []
 	var attempts = 0
 	

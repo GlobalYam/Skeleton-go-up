@@ -1,7 +1,7 @@
 class_name PlayerStats
 extends Resource
 
-signal stats_changed
+
 
 @export var base_max_health: float = 10.0
 @export var base_move_speed: float = 10.0
@@ -12,6 +12,7 @@ signal stats_changed
 @export var base_crit_chance: float = 10.0
 @export var base_crit_multi: float = 1.5
 @export var base_iframes: int = 10
+@export var base_life_steal: float = 0.0
 
 var current_health: float = 10.0
 
@@ -24,6 +25,7 @@ var bonus_defence: float = 0.0
 var bonus_crit_chance: float = 0.0
 var bonus_crit_multi: float = 0.0
 var bonus_iframes: int = 0
+var bonus_life_steal: float = 0.0
 
 @export var inventory: Array[EquipmentData] = []
 
@@ -51,8 +53,11 @@ var total_crit_chance: float:
 var total_crit_multi: float:
 	get: return base_crit_multi + bonus_crit_multi
 
-var total_iframes: float:
+var total_iframes: int:
 	get: return base_iframes + bonus_iframes
+
+var total_life_steal: float:
+	get: return base_life_steal + bonus_life_steal
 
 func update_equipment_bonuses(equipped_items: Array[EquipmentData]) -> void:
 	bonus_max_health = 0.0
@@ -64,6 +69,7 @@ func update_equipment_bonuses(equipped_items: Array[EquipmentData]) -> void:
 	bonus_crit_chance = 0.0
 	bonus_crit_multi = 0.0
 	bonus_iframes = 0.0
+	bonus_life_steal = 0.0
 	
 	for item in equipped_items:
 		if item:
@@ -76,3 +82,4 @@ func update_equipment_bonuses(equipped_items: Array[EquipmentData]) -> void:
 			bonus_crit_chance += item.bonus_crit_chance
 			bonus_crit_multi += item.bonus_crit_multi
 			bonus_iframes += item.bonus_iframes
+			bonus_life_steal += item.bonus_life_steal
