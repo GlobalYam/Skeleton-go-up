@@ -7,7 +7,7 @@ Registered in `project.godot` under `[autoload]`.
 | Autoload | Source | Kind | Role |
 | --- | --- | --- | --- |
 | `PhantomCameraManager` | `addons/phantom_camera` | script | Camera manager singleton |
-| `DebugUI` | `Scenes/Utility/debug_ui.tscn` | scene | On-screen debug log — see [UI → Debug console](ui.md#debug-console) |
+| `DebugUI` | `Scenes/Utility/debug_ui.tscn` | scene | On-screen debug log, toggled with `` ` `` — see [UI → Debug console](ui.md#debug-console) |
 | `RunManager` | `Scenes/Managers/run_manager.tscn` | scene | Run depth, room selection; emits `room_change_requested` |
 | `SaveManager` | `Scripts/Managers/save_manager.gd` | script | Reads/writes `SaveGame` to `user://` |
 | `SettingsManager` | `Scripts/Managers/settings_manager.gd` | script | `ConfigFile` at `user://settings.cfg` — **entirely inert** |
@@ -39,8 +39,9 @@ Boot
                                                              ├─ PlayerInteractComponent
                                                              └─ InventoryManager
 
-In-run:  Esc ─► PauseMenu ─► Quit ─► change_scene_to_file(main_menu) ─► back to Boot
-         clearing a room ─► two Door3D spawn ─► walk into one ─► next room
+In-run:  Esc ─► PauseMenu ─► Quit ─► save_game(1) ─► change_scene_to_file(main_menu) ─► Boot
+         entering a room ─► BaseRoom counts its Enemy children ─► 0 ─► two Door3D spawn
+         (no room has an enemy, so every room clears on entry — see P19)
 ```
 
 The **main scene** is `Scenes/UI/main_menu.tscn` (`run/main_scene="uid://qhl1dfc2uht3"`).
@@ -81,19 +82,36 @@ The scene provides the `WorldEnvironment` (black sky plus glow), a
 `DirectionalLight3D`, and starts with `Hub` already instanced under
 `LevelContainer`.
 
-Three things to know:
+`GameManager` also holds the run's persistent state and accumulates play time:
+
+```gdscript
+@export var game_data: GameData          # -> Resources/game_data.tres, UNUSED
+var accumulated_play_time: float = 0.0
+var enemies_killed_amount: int = 0
+var enemies_killed_dict: Dictionary = {}
+
+func _process(delta: float) -> void:
+    accumulated_play_time += delta
+
+func populate_save_data(data: GameData) -> void: ...
+func load_from_save_data(data: GameData) -> void: ...
+```
+
+Four things to know:
 
 - **The hub is placed by hand**, not by `GameManager` — `_ready()` only listens
   for `room_change_requested`. To change the starting room, edit `LevelContainer`
   in the scene file.
+- **The two plain vars are the source of truth; the `game_data` export is not.**
+  The bridge methods write into the `GameData` *parameter* they are handed — a
+  fresh `GameData.new()` on the snapshot — and read from the node's vars. The
+  exported `.tres` is loaded from disk and then ignored. See
+  [P46](known-problems.md#p46--gamemanagergame_data-is-an-unused-export).
 - **`queue_free()` is deferred, `add_child()` is immediate.** For one frame both
-  rooms are under `LevelContainer` and the outgoing room's enemies are still in
-  the tree. This is the direct cause of
-  [P2](known-problems.md#p2--room-enemy-counting-counts-the-room-being-freed).
-  Calling `remove_child()` before `queue_free()` would close the window.
-- **`GameManager` implements neither `populate_save_data` nor
-  `load_from_save_data`,** so the entire `GameData` half of the save system is
-  dead. See [Save & stats](save-and-stats.md#6-gamedata-is-never-populated).
+  rooms are under `LevelContainer`. Calling `remove_child()` before
+  `queue_free()` would close the window.
+- **`_process` runs even while the tree is paused**, unless the node opts out.
+  `accumulated_play_time` therefore counts time spent in the pause menu.
 
 ## Run & room generation
 
@@ -108,7 +126,7 @@ autoload node is `RunManager`) is the single source of run state.
 | Member | Meaning |
 | --- | --- |
 | `signal room_change_requested(next_room_data: RoomData)` | The decoupled way to change rooms. `GameManager` listens and does the swap |
-| `@export room_pool: Array[RoomData]` | Populated by hand in `run_manager.tscn` with all six room resources. A `#TODO` asks for filesystem scanning instead |
+| `@export room_pool: Array[RoomData]` | Populated by hand in `run_manager.tscn` with seven room resources. A `#TODO` asks for filesystem scanning instead |
 | `@export max_depth: int = 10` | Depth at which the run forces a boss room |
 | `current_depth: int = 1` | Where the player is. `Door3D` increments it |
 | `current_room: RoomData` | The room most recently requested |
@@ -143,13 +161,19 @@ Nothing in the project can ever increment `GameData.runs_beaten`, and there is n
 escape screen. See
 [P20](known-problems.md#p20--there-is-no-win-condition-the-boss-room-repeats-forever).
 
+Two generator gaps: **`RoomType.HUB` (5) is in `room_pool` but unreachable** —
+neither `start_new_run()` nor `_roll_weighted_type()` can return it, and
+`get_next_choices()` can return fewer rooms than `count` without failing, leaving
+spawn markers empty. See
+[P47](known-problems.md#p47--room-generation-cannot-reach-the-hub-and-the-generator-has-dead-members).
+
 ### RoomData
 
 `Scripts/Resources/room_data.gd` (`class_name RoomData`, `extends Resource`) is
 the data container, and the single source of truth for the `RoomType` enum:
 
 ```gdscript
-enum RoomType { COMBAT, TREASURE, ELITE, SHOP, BOSS}
+enum RoomType { COMBAT, TREASURE, ELITE, SHOP, BOSS, HUB}
 
 @export var room_name: String
 @export var room_type: RoomType
@@ -167,16 +191,23 @@ Room resources live in `Resources/Rooms/`:
 | `Treasure/01Treasure.tres` | `1` (Treasure) | `Treasure/01_treasure_room.tscn` | `SkeletonSmokin.jpg` |
 | `Elite/01Elite.tres` | `2` (Elite) | `Elite/01_elite_room.tscn` | `MindBogglingEffects.png` |
 | `Boss/01Boss.tres` | `4` (Boss) | `Boss/01_boss_room.tscn` | `SkeletonSmokin.jpg` |
+| `Hub/Hub.tres` | `5` (Hub) | `Scenes/Levels/hub.tscn` | *none set* |
 
-Two traps:
+`Hub.tres` was added in `5659325` and points at the **hand-placed** hub arena, so
+the hub now has a data representation as well as a scene instance. It is in the
+pool but the generator cannot select it.
+
+Three traps:
 
 - **The three combat `.tres` files never set `room_type`** and rely on the enum
   defaulting to `COMBAT`. "Unset" and "combat" are therefore indistinguishable —
   a room with a typo in its type silently becomes a combat room instead of
   erroring.
-- **`RoomType.SHOP` (3) has no rooms and is never rolled.** `RoomData` was moved
-  to `Scripts/Resources/` from `Scripts/Utility/Generation/` so every serialisable
-  resource sits together; the `.uid` was preserved, so no resource lost identity.
+- **`RoomType.SHOP` (3) has no rooms and is never rolled.** The `Shopkeeper` NPC is
+  the seed of one, but there is no shop room scene.
+- **`RoomData` was moved to `Scripts/Resources/`** from
+  `Scripts/Utility/Generation/` so every serialisable resource sits together; the
+  `.uid` was preserved, so no resource lost identity.
 
 ### BaseRoom
 
@@ -186,18 +217,33 @@ is on every room scene's root.
 - `door_scene` is `preload()`ed from `door_3d.tscn`. A static preload is safe
   here — `Door3D` sits below `BaseRoom` and references nothing back up.
 - On `_ready()` it collects the `Marker3D` children of `DoorSpawnMarkers` into
-  `door_spawners`, sets `enemies_remaining` from
-  `get_tree().get_nodes_in_group("enemy")`, logs its own node name to `DebugUI`,
-  and calls `on_room_cleared()` immediately if there are none.
-- **`on_enemy_killed()` decrements the count and clears the room at zero. It has
-  no callers.** Nothing connects `Enemy.killed` to it —
-  [P1](known-problems.md#p1--01_combat_room-is-a-dead-end).
+  `door_spawners`, then counts and connects its own enemies:
+
+  ```gdscript
+  var enemies = find_children("*", "Enemy", true, false)
+  enemies_remaining = enemies.size()
+  for enemy in enemies:
+      if not enemy.killed.is_connected(on_enemy_killed):
+          enemy.killed.connect(on_enemy_killed)
+
+  if enemies_remaining <= 0:
+      on_room_cleared()
+  DebugUI.print(name)
+  ```
+
+  `find_children` scopes the query to **this room**, so a room no longer inherits
+  the outgoing room's enemy count during the frame it is freed. Note it matches
+  by **`Enemy` class**, not by the `enemy` group — the group on `Slime.tscn` is
+  now vestigial.
+- `on_enemy_killed()` decrements the count and clears the room at zero. It now
+  **has a caller**: the connect above.
 - **`on_room_cleared()`** asks `RunManager.get_next_choices(2)` and instantiates a
   `Door3D` on each available spawn marker, calling `setup_door(choice)`. If fewer
   choices come back than markers exist — as with a forced boss room — the extra
   markers stay empty.
 - There is no teardown logic, so a room being `queue_free()`d can still spawn
   doors or trigger them during the frame it dies.
+- `#FIXME: Fix icon loading on doors` sits on `on_room_cleared`.
 
 ### Door3D
 
@@ -207,8 +253,16 @@ the reward icon, a box mesh with the "Horse" easter-egg material, and
 `collision_mask = 2` (player only). `body_entered` is wired to `_on_body_entered`
 in the scene file.
 
+```gdscript
+@export var is_hub_door: bool = false
+@export var starting_room_data: RoomData
+@onready var hub_room: RoomData          # <-- declared, never assigned; resolves to null
+var is_final_door: bool = false           # <-- set in _ready, read by nobody
+```
+
 Two exports exist for the hub instance: `is_hub_door` and `starting_room_data`.
-`_ready()` calls `setup_door(starting_room_data)` when it is the hub door.
+`_ready()` calls `setup_door(starting_room_data)` when it is the hub door, and
+sets `is_final_door` when `RunManager.current_depth == RunManager.max_depth`.
 `setup_door(data)` marks the door active and shows `data.reward_icon`, hiding the
 sprite if there is none.
 
@@ -224,6 +278,10 @@ The guard is `if not is_active or not body.is_in_group("player")`, so an inactiv
 door ignores everything and an active door only reacts to the player. One residual:
 the hub door never sets `is_active = false`, which is harmless only because
 `start_new_run()` synchronously causes the hub — and this door — to be freed.
+
+`hub_room` and `is_final_door` are dead. `is_final_door` looks like the start of
+a win condition; see
+[P47](known-problems.md#p47--room-generation-cannot-reach-the-hub-and-the-generator-has-dead-members).
 
 > The door capsule radius was narrowed to `0.2686` in `e123347` because a radius
 > of 1.0 made doors feel sticky. It has since been put **back** to `1.0`. See
@@ -243,22 +301,26 @@ it is not in `room_pool` and `GameManager` never instantiates it. Its spawn
 marker is now correctly named `SpawnPoint`; it used to be `SpawnPosition`, which
 silently dropped the player at the origin.
 
-`01_combat_room.tscn` is the only room with an enemy: a `Slime` instance at
-`(-10.73, 0, -0.98)`. That room also carries a **second floor slab**
-(`CSGBox3D2` at `x = -10`), so the spawn point sits on that slab rather than on
-the main floor. The two slabs are adjacent but disconnected.
+`01_combat_room.tscn` **no longer contains an enemy.** The `Slime` instance was
+removed in `5659325` and the hub's was removed in `01bbb2b`. **Verified:**
+`devroom.tscn` is the only scene in the project that instances `Slime.tscn`.
 
-Two consequences, both verified by running the room:
+The practical effect is that **every room clears on entry**: `enemies_remaining`
+is `0`, `on_room_cleared()` fires immediately, and two doors spawn. The run is
+walkable from the hub to the boss and back, with nothing in it. The clearing
+machinery itself is correct and will work the moment an enemy is present — see
+[P19](known-problems.md#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left).
 
-- **The enemy cannot clear the room** — nothing connects `Enemy.killed` to
-  `BaseRoom.on_enemy_killed()`, so doors never spawn. See
-  [P1](known-problems.md#p1--01_combat_room-is-a-dead-end).
-- **The enemy cannot move.** `EnemyCombat` reads a `speed` that does not exist on
-  `Enemy`, so it throws every physics frame and velocity stays zero. See
-  [P38](known-problems.md#p38--enemycombat-throws-twice-per-frame-missing-speed-and-a-degenerate-look_at).
+`01_combat_room.tscn` still carries a **second floor slab** (`CSGBox3D2` at
+`x = -10`), a leftover from when the spawn point had to sit beside the slime. The
+two slabs are adjacent but disconnected.
 
-None of the six run rooms has a `NavigationRegion3D`, so even with both fixed the
-enemy has no mesh to path on — see
+Two consequences are already handled — `BaseRoom` counts its own enemies with
+`find_children` and connects `Enemy.killed`, so a room with an enemy in it clears
+correctly. What is missing is an enemy to put in one.
+
+None of the six run rooms has a `NavigationRegion3D`, so an enemy dropped into one
+could not path even with the `look_at` bug fixed — see
 [P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere).
 
 ## The hub
@@ -267,23 +329,29 @@ enemy has no mesh to path on — see
 `Cube`, six `Wall` static bodies, one extra `StaticBody3D` platform using the
 "Horse" easter-egg material, its own `WorldEnvironment` plus two
 `DirectionalLight3D`s, the **`Door3D` hub door** (`is_hub_door = true`,
-`starting_room_data = Resources/Rooms/Combat/01Combat.tres`), and the
-`Shopkeeper`.
+`starting_room_data = Resources/Rooms/Combat/01Combat.tres`), the `Shopkeeper`,
+and a `SpawnPoint`.
 
-The player is **not** part of the hub — it is owned by `GameManager`.
+The `Slime` that used to stand here was removed in `01bbb2b`. The player is
+**not** part of the hub — it is owned by `GameManager`.
 
 ## devroom
 
 `Scenes/Levels/devroom.tscn` is a standalone sandbox: a floor, four walls, a box,
-a player, and one Slime. Useful for testing the enemy AI in isolation, and it is
-the **only** scene with a baked `NavigationRegion3D` — which makes it the only
-place the enemy's pathfinding can work. It is **referenced by nothing**; open it
-manually from the editor to use it.
+a player, and one Slime. It is **referenced by nothing**; open it manually from
+the editor to use it. It is now the only place where both of the following hold:
 
-The `Slime` and the floor are both parented under the `NavigationRegion3D`, which
-is not the usual arrangement — regions normally contain source geometry, not
-agents.
+- it is the **only** scene with a baked `NavigationRegion3D`, and
+- it is the **only** scene that still contains an enemy.
 
-Note that it contains its own copy of the player scene, so loading it alongside
+So it is the only scene where the enemy's pathfinding can work at all, and the
+only place the `look_at` error can be observed.
+
+Note two things about it. The `Slime` and the floor are both parented **under** the
+`NavigationRegion3D`, which is not the usual arrangement — regions normally contain
+source geometry, not agents — and that parentage is why the agent's next path
+point coincides with its own position, so the `look_at` guard is still needed even
+here. And it contains its own copy of the player scene, so loading it alongside
 `game_manager.tscn` would give you two players sharing one `PlayerStats`
-resource — see [Save & stats → Shared resources](save-and-stats.md#playerstats-is-a-shared-resource).
+resource — see
+[Save & stats → Shared resources](save-and-stats.md#playerstats-is-a-shared-resource).

@@ -1,266 +1,72 @@
 # Known problems
 
 Everything currently broken, ordered by how likely you are to trip over it.
-Verified against `4a71fd0` (Godot 4.7.2). Runtime items were confirmed by headless
-runs rather than by reading alone; those are marked **verified**.
+Verified against `01bbb2b` (Godot 4.7.2). Runtime items were confirmed by
+headless runs rather than by reading alone; those are marked **verified**.
 
 > **How to read the numbering.** These are stable identifiers, not a sequence.
 > They were inherited from an earlier register, so the order jumps (P1–P5, then
 > P38, then P7…). Where an ID was reused across passes, the old one is noted.
 > Grouped by area rather than by severity within each group.
 
-> **The enemy AI was rewritten in `9bb0f8a`.** Seven enemy files were deleted and
-> five added, and the ability system is gone entirely. That introduced the three
-> new blockers [P38](known-problems.md#p38--enemycombat-throws-twice-per-frame-missing-speed-and-a-degenerate-look_at)
-> (missing `speed`), [P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere)
-> (no navmesh in any run room) and
-> [P40](known-problems.md#p40--the-enemy-state-machine-has-no-way-back-to-combat)
-> (no transition back to combat). See
-> [The enemy AI rewrite](#the-enemy-ai-rewrite).
+> **A large batch closed in `5659325` and `01bbb2b`.** The save system, the
+> equipment-to-stats wiring, room enemy counting and the missing `Enemy.speed`
+> were all fixed. Roughly a third of this register moved to
+> [Resolved problems](#resolved-problems). Two of the fixes changed the shape of
+> the run: **no room scene contains an enemy any more**, and there is now **one
+> save slot** with a version gate that erases saves on a version bump.
 
 Items fixed since the last documentation pass have moved to
 [Resolved problems](#resolved-problems).
 
 ---
 
-## The seven that will bite you first
+## The five that will bite you first
 
 | ID | Problem | Impact |
 | --- | --- | --- |
-| [P38](known-problems.md#p38--enemycombat-throws-twice-per-frame-missing-speed-and-a-degenerate-look_at) | `EnemyCombat` throws twice per frame | ~97 script errors/second; the enemy never moves |
-| [P1](#p1--01_combat_room-is-a-dead-end) | `01_combat_room` can never be cleared | ~1/3 of combat rooms are dead ends — the run is unfinishable |
-| [P2](#p2--room-enemy-counting-counts-the-room-being-freed) | Room enemy count is global, not per-room | An empty room can inherit a count and never spawn doors |
-| [P3](#p3--the-save-system-never-writes-player-stats) | Player stats are never written to a save | Every stat is lost on a fresh install |
-| [P4](#p4--equipping-an-item-changes-no-stats) | Equipping changes nothing | The equipment system has no effect on gameplay |
-| [P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere) | No run room has a navigation mesh | Enemies cannot path even after P38 is fixed |
+| [P30a](#p30a--add_item-appends-past-the-backpack-so-max_storage_slots-means-nothing) | `add_item()` appends past the padded slots | `max_storage_slots` is decorative; the array is 20 nulls followed by N items |
+| [P19](#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left) | No combat anywhere in the run | Every room clears on entry; there is nothing to fight |
+| [P17](#p17--equipment-is-not-saved) | Equipment is not saved | Everything you equip is lost on quit |
+| [P14](#p14--debug-stat-mutation-shipped-in-the-interact-handler) | `E` permanently raises max health | Corrupts the save file with real values |
 | [P5](#p5--the-dash-writes-to-a-read-only-getter) | The dash writes to a read-only getter | Dash never changes speed |
-
-A step-by-step fix for P3 is in
-[**Fixing the save system**](fixing-saving.md).
 
 ---
 
 ## Gameplay blockers
 
-### P1 — `01_combat_room` is a dead end
+### P19 — Nothing can kill anything, and no run room has an enemy left
 
-`01_combat_room.tscn` is the only room with an enemy: a `Slime` instance. The
-slime's root **is** in the `enemy` group, so `BaseRoom._ready()` counts it
-correctly:
+This got **worse** in `5659325`, in a way that is easy to miss because it reads
+as a cleanup.
 
-```
-[S2] room = CombatRoom  enemies_remaining = 1  enemy group = 1  DOORS = 0
-```
+The `Slime` instance was removed from `01_combat_room.tscn` and from `hub.tscn`.
+**Verified:** the only scene in the project that instances `Slime.tscn` is
+`devroom.tscn`, which is not referenced by anything.
 
-`BaseRoom.on_room_cleared()` is only called when `enemies_remaining <= 0`, so
-**no doors spawn**. The only path to `enemies_remaining == 0` is
-`on_enemy_killed()`, and nothing calls it.
+So the run now has no combat at all. Every room's `BaseRoom._ready()` finds zero
+`Enemy` children, calls `on_room_cleared()` immediately, and spawns doors. The
+run is walkable from hub to boss and back — and completely empty.
 
-**Verified:** `Enemy.killed` has **zero** signal connections:
+Underneath that, the underlying gap is unchanged:
 
-```
-[S7] -- who is connected to slime.killed? 0
-[S7] after killed signal: enemies_remaining = 1
-[S7] after killed signal: doors = 0
-```
+- There is **no health, no damage and no death** anywhere in the project.
+  `PlayerStats.current_health` is written by nothing and there is no health
+  system.
+- The only removal path for an enemy is the debug block in
+  `Enemy._physics_process`: `E` emits `killed` and `queue_free()`s the enemy,
+  with no range check.
+- `melee_visual_scene` and the entire ability system were deleted in the enemy
+  AI rewrite.
 
-The one thing that *does* remove the enemy is the debug block in
-`enemy_base._physics_process` — press `E` and it `emit`s `killed` and
-`queue_free()`s itself. But since nothing is connected to `killed`, even that
-does not decrement the count.
+To put an enemy back you need three things, in this order: restore a model and
+animations to `Slime.tscn` ([P41](#p41--the-slime-scene-is-a-grey-box-placeholder)),
+give it health and a damage entry point, and add a
+`NavigationRegion3D` to the room it stands in
+([P39](#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere)).
 
-**Net effect: entering `01_combat_room` ends the run.** You cannot clear it, so
-doors never appear and there is no way out. `01Combat` is one of three combat
-rooms and is in the pool from depth 1, so roughly a third of early doors lead
-here.
-
-**Fix — two lines in `BaseRoom._ready()`, both halves matter:**
-
-```gdscript
-func _ready() -> void:
-    for i in door_spawn_markers.get_children():
-        if i is Marker3D:
-            door_spawners.append(i)
-
-    # Scope to this room, and connect the kill signal.
-    var enemies := find_children("*", "Enemy", true, false)
-    enemies_remaining = enemies.size()
-    for enemy in enemies:
-        if not enemy.killed.is_connected(on_enemy_killed):
-            enemy.killed.connect(on_enemy_killed)
-
-    DebugUI.print(name)
-    if enemies_remaining <= 0:
-        on_room_cleared()
-```
-
-Scope the query to `self` (the `find_children` call) or you inherit P2. Connect
-the signal or the room still cannot clear.
-
-### P2 — Room enemy counting counts the room being freed
-
-`BaseRoom._ready()` queries the **whole tree**:
-
-```gdscript
-var enemies = get_tree().get_nodes_in_group("enemy")
-```
-
-`GameManager._on_room_change_requested` calls `queue_free()` on the outgoing room
-and `add_child()` on the incoming one **in the same frame**. `queue_free()` is
-deferred to the end of the frame; `add_child()` is immediate. So the incoming
-room's `_ready()` runs while the outgoing room's enemies are still in the tree.
-
-**Verified** — request `01_combat_room` (1 Slime) and then `01_treasure_room`
-(0 enemies) in the same frame:
-
-```
-[S3] room = TreasureRoom  enemies_remaining = 1  enemy group = 0  DOORS = 0
-[S4] next frame: room = TreasureRoom  enemies_remaining = 1  DOORS = 0
-```
-
-The treasure room inherited the combat room's slime. The group had already
-drained to `0` by the time it was measured, but the count had already been
-captured. And nothing ever re-evaluates it, so **the room never spawns doors and
-never clears** — a permanent softlock in a room with no enemies in it.
-
-A *later* room change, once the previous room is fully gone, works fine:
-
-```
-[S5] room = CombatRoom2  enemies_remaining = 0  DOORS = 2
-```
-
-So this only fires on back-to-back transitions, which is exactly what a run does
-when rooms are entered in quick succession.
-
-**Fix**, as in P1: scope the query with `find_children("*", "Enemy", true, false)`.
-Additionally, in `GameManager`, call `remove_child()` before `queue_free()` to
-close the one-frame window where both rooms are live.
-
-### P3 — The save system never writes player stats
-
-*(was P17)*
-
-Both halves of the player bridge are commented out:
-
-```gdscript
-# save_manager.gd
-# I think this is not needed as the stats change straight in the PlayerStats
-##Populate Player Data
-#var player = get_first_node_in_group("player")
-#if player and player.has_method("populate_save_data"):
-    ##player.populate_save_data(current_save.player_stats)
-    #print("Saved player stats")
-```
-
-```gdscript
-# player_script.gd
-#func populate_save_data(stats: PlayerStats) -> void:
-    #stats = player_stats
-```
-
-**Verified:** `player.has_method("populate_save_data")` returns **`false`**, and on
-a fresh install a save writes an empty stat block:
-
-```
-[S2] set base_max_health=55 base_attack=12 on the PLAYER's stats
-Game Saved to user://save_slot_98.tres
-[S2] saving to slot 98 ... true
-[S3] contains base_max_health? false
-[S3] contains base_attack?    false
-```
-
-`save_game()` returns `true` and prints a reassuring message. Every stat is lost.
-
-The comment's reasoning is wrong: `SaveManager` does not hand the player its own
-resource back, it passes `current_save.player_stats`, which on a fresh install is
-a different object from `average_skeleton.tres`.
-
-This is **worse** than the previous version of this bug. Previously the method
-existed and was a no-op, which meant that on any machine with an existing save the
-aliasing bug cancelled it out and stats *appeared* to persist. With the call site
-gone, that accident can no longer happen.
-
-**Fix:** see
-[What a working bridge should look like](save-and-stats.md#what-a-working-bridge-should-look-like).
-It must be fixed together with P8.
-
-### P4 — Equipping an item changes no stats
-
-`InventoryManager.equip_item()` assigns the item and emits `stats_changed`.
-**Nothing calls `PlayerStats.update_equipment_bonuses()`, and nothing listens to
-`stats_changed`.**
-
-**Verified:**
-
-```
-[T] equip a -> RING_1: true
-[T] equip b -> RING_1: true
-[T] was 'a' put into storage? false
-[T] PlayerStats.total_attack still = 5.0
-```
-
-`update_equipment_bonuses()` itself **works** correctly now — `EquipmentData`
-declares all nine matching `bonus_*` fields, which was fixed in `a38d196`. This
-is purely a missing connection.
-
-There is a related data-loss bug: `equip_item()` **silently overwrites** the
-target slot without returning the displaced item to storage. In the verified run
-above, ring `a` was equipped, then ring `b` was equipped over it, and `a` was
-gone — not in storage, not equipped.
-
-**Fix:** see [Wiring `update_equipment_bonuses()`](equipment-bonuses.md) and
-[Finishing the inventory system](inventory.md#finishing-the-inventory-system).
-
-### P5 — The dash writes to a read-only getter
-
-*(was P16; the failure mode has changed twice)*
-
-**One bug.** The speed write is silently discarded.
-
-`total_move_speed` is a getter-only property on `PlayerStats`
-(`get: return base_move_speed + bonus_move_speed`). GDScript has no setter for
-it, and assigning to it — with dot syntax or with `set()` — is **silently
-ignored**: no error, no warning.
-
-```gdscript
-func enter():
-    stats = player.player_stats
-    normal_speed = stats.total_move_speed   # 10.0, correct read
-    stats.total_move_speed = dash_speed     # silently does nothing
-```
-
-**Verified** by driving the real state machine with `W` held:
-
-```
-[C] state=PlayerMove (W still held)
-[C] Shift pressed, W STILL HELD -> state=PlayerMove
-[D] DURING dash: normal_speed =10.0  dash_timer =2.0/ dash_time =2.0
-[D]   total_move_speed =10.0 (dash_speed =30.0)
-[D]   base_move_speed  =10.0 (SAVED field - must stay 10.0)
-[E] after dash: state=PlayerMove  total_move_speed=10.0
-```
-
-`normal_speed = 10.0` proves the state is entered and the getter is read
-correctly. `total_move_speed` staying at `10.0` for the whole dash is the no-op.
-
-The state machine itself is fine: the transition, the 0.2 s timer
-(`dash_timer += 10 * delta` against `dash_time = 2`) and the return transition all
-work. What the dash does today is spin the skeleton 20 rad/s. It is a cosmetic
-no-op.
-
-`base_move_speed` is correctly left untouched, which matters — it is a **saved**
-field, so a dash that wrote to it would permanently upgrade the character on
-every dash.
-
-> **Not a bug: dashing requires momentum.** `PlayerIdle` has no `dash` check, and
-> that is intentional — pressing `Shift` at a standstill is meant to do nothing.
-> `dash_speed = 30` and `dash_time = 2` are placeholder tuning and were never the
-> problem.
-
-**Fix:** do **not** write to `total_move_speed`, and do **not** write to
-`base_move_speed`. Give `Player` a `speed_multiplier` that `get_input()` applies,
-and have `PlayerDash` set and clear it. See
-[Player → PlayerDash](player.md#playerdash).
+The room-clearing machinery itself is now correct and will work the moment an
+enemy is present — see [Resolved: P1 and P21](#resolved-problems).
 
 ### P20 — There is no win condition; the boss room repeats forever
 
@@ -283,157 +89,79 @@ there is no save-worthy event. `RunManager` would need a `run_completed` signal,
 and something needs to own the actual boss fight — the boss room currently
 contains a red floor and two door markers.
 
-### P19 — Nothing can kill anything
-
-There is no health, no damage and no death anywhere in the project.
-
-- `Enemy` has no health, no damage intake. `MeleeAttack.damage` (10.0) is
-  exported and never used, and `melee_visual_scene` is unassigned in
-  `Slime.tscn`, so `execute()` returns after logging. The attack has no visual and
-  no effect.
-- `PlayerStats.current_health` is written by nothing and there is no health system.
-- Nothing applies damage anywhere.
-- Enemies are never removed, which is what makes P1 happen.
-
-Even with P1 fixed, a combat room is currently a room with an indestructible slime
-in it. This is the single largest gap between "prototype" and "game".
-
 ---
 
 ## Save system
-
-### P6 — `SettingsManager` is entirely inert
-
-`save_settings()` takes no parameters and unconditionally writes hardcoded `0.8`
-and `true`. `load_settings()` reads both into locals and then stops at the
-comment `# Apply loaded values to AudioServer / DisplayServer here`. Nothing is
-ever applied, and no menu button calls it — both menus print `"No Settings Yet"`.
-
-The values it writes also contradict the fallbacks it reads (`1.0` / `false`), so
-any future "apply on boot" code must not trust the file's contents. Collapse the
-two default sets into one constant.
-
-### P7 — `version` is never validated, and never even written
-
-`@export var version: int = 1` on `SaveGame` is never read back, so there is no
-migration hook and no compatibility gate.
-
-It is also **absent from the files entirely**. The value equals the default, and
-Godot omits default-valued properties from `.tres` output, so a real save contains
-no version marker, no timestamp and no build identifier.
-
-This matters more now that saves are being written. Two incompatible format
-changes have already shipped (`PlayerData` → `PlayerStats`, `max_health` →
-`base_max_health`), and an existing save from either deserialises into the
-current class without complaint, resets every renamed field to its default, and
-makes `load_game()` report success.
-
-**Fix is two lines:** set `version` to a value that differs from the default so it
-is serialised, and compare it in `load_game()` before applying the data.
-
-### P8 — Player and `SaveManager` share one `PlayerStats` object after a load
-
-```gdscript
-func load_from_save_data(stats: PlayerStats) -> void:
-    player_stats = stats
-```
-
-This one *does* work, but by **aliasing** rather than copying. After a successful
-load, `player.player_stats` and `SaveManager.current_save.player_stats` are the
-same instance. Consequences:
-
-- **`save_game(2)` after `load_game(1)` writes slot 1's values into slot 2.**
-  **Verified** — loading slot 1, mutating, then saving to slot 99 produced a file
-  containing the mutated values.
-- The object is the one `ResourceLoader` returned under `CACHE_MODE_REPLACE`, so
-  it is also **in the resource cache**. Mutating it mutates the cached resource.
-- `player_stats` is `@export`ed and points at an on-disk `.tres` in the scene.
-  After a load it points somewhere else entirely, and nothing records the
-  divergence.
-
-**Fix:** `duplicate()` on load rather than alias. Must be fixed together with P3 —
-the two are the same mistake in opposite directions.
-
-### P9 — The duck-typed bridge cannot tell a no-op from a no-op that works
-
-Every bridge call is wrapped in a `has_method` guard:
-
-```gdscript
-if player and player.has_method("populate_save_data"):
-    player.populate_save_data(current_save.player_stats)
-```
-
-A `has_method` check can tell you whether a method **exists**. It cannot tell you
-whether it **does anything**. P3 is the third distinct failure of this contract:
-the method was misspelled, then emptied, then removed. Each time `save_game()`
-reported success.
-
-There is no way for a caller to distinguish "wrote the stats" from "wrote nothing".
-Once the contract settles, assert it in debug builds.
-
-### P10 — A corrupt save fails almost silently
-
-`load_game()` ends with `push_warning("Something failed")` if the file exists but
-does not deserialise into a `SaveGame` (hand-edited, truncated, or from an
-incompatible version). The message names neither the path nor the reason, and a
-*missing* file produces a completely different warning
-(`"Savefile doesnt exist at: …"`). A user staring at a refused load gets no usable
-diagnostic.
-
-### P13 — `GameData` is never populated
-
-`SaveManager` looks for `populate_save_data` / `load_from_save_data` on the node
-in the `game_manager` group. The group **is** on the `GameManager` scene root, so
-the lookup succeeds — but `Scripts/Managers/game_manager.gd` defines neither
-method. Both `has_method` checks fail and `GameData` stays at its defaults
-forever.
-
-Consequently `play_time`, `runs_beaten` and `killed_enemies` are pure
-declarations, and the `game_data` sub-resource in every save file is empty. This
-is the largest remaining gap in the save layer and it is what would make the
-pause menu's Quit button meaningful across sessions.
-
-`runs_beaten` is doubly unreachable: there is no code path that completes a run
-at all, because the boss room loops forever. See
-[P20](#p20--there-is-no-win-condition-the-boss-room-repeats-forever). Fix the win
-condition before wiring the counter, or there will be nothing to count.
 
 ### P15 — The player hardcodes a save slot and autoloads on every `_ready`
 
 ```gdscript
 func _ready() -> void:
     pause_menu = get_tree().get_first_node_in_group("pause_menu")
+    inventory.stats_changed.connect(_on_inventory_changed)
     SaveManager.load_game(1)
+    _on_inventory_changed()
 ```
 
 Three consequences:
 
-- **There is no "new game" path.** Every session reads `user://save_slot_1.tres`
-  before the player touches an input, so a first-time player and a returning
-  player are indistinguishable. A brand-new install logs a warning on every boot
-  and carries on.
+- **There is no "new game" path.** Every session reads
+  `user://save_slot_1.tres` before the player touches an input, so a first-time
+  player and a returning player are indistinguishable. A brand-new install logs a
+  warning on every boot and carries on.
 - **The slot is hardcoded to `1`,** and the pause menu's Quit writes to hardcoded
-  `1` too. They agree by coincidence, not by design.
-- **It fires on *every* `_ready()`,** including the `R` reload key (P23) and any
-  future scene that instances a player.
+  `1` too. They agree by coincidence, not by design. (One slot is the current
+  plan — see
+  [Save & stats → One slot](save-and-stats.md#one-slot-by-design) — but the
+  *choice* is not surfaced anywhere the player can act on it.)
+- **It fires on *every* `_ready()`,** including the `R` reload key
+  ([P23](#p23--r-reloads-the-scene-in-a-shipped-build)) and any future scene that
+  instances a player.
 
 There is also an ordering hazard: `Player._ready()` calls into `SaveManager`,
 which does `get_tree().get_first_node_in_group("player")`. That resolves because
 the player is already in the tree at its own `_ready`, but it means the save is
 applied *before* `GameManager._ready()` has wired anything up.
 
+**The version gate makes this worse.** A save whose `version` does not match
+`SaveGame.CURRENT_VERSION` is refused, the player silently continues on the scene
+defaults, and the next quit overwrites the file. A player on an old build loses
+their save silently. See
+[Save & stats → Version gate](save-and-stats.md#version-gate-and-what-it-does-to-your-players).
+
+### P17 — Equipment is not saved
+
+`InventoryManager.storage` and `.equipment` are `@export`ed now, which looks like
+it should be enough. It is not: `@export` only matters if the object itself
+reaches a `ResourceSaver`, and `InventoryManager` is a `Node` hanging off the
+player. The save chain is
+
+```
+SaveGame → player_stats → inventory: Array[EquipmentData]
+```
+
+and **`nothing ever writes that array**. **Verified:** after a full boot, save
+and reload cycle, `player_stats.inventory` is still empty, and a save written
+from the live world contains no equipment at all.
+
+`equipment` is a `Dictionary` keyed by enum ints and will not serialise as itself
+either, so even if the manager were reachable the shape would need flattening.
+
+The fix, plus the `id`-versus-path decision that goes with it, is in
+[Finishing the inventory → persistence](inventory.md#step-4--populate-playerstatsinventory-and-save-equipment).
+
 ### P18 — Run progress is not part of the save
 
-A **design** gap, so adding the `GameManager` bridge methods will not fix it.
+A **design** gap, so adding the `GameManager` bridge methods did not fix it.
 
 `RunManager.current_depth` and `RunManager.current_room` are not in `GameData`,
 and `RunManager` has no save bridge. A loaded save restores your stats but **not
 your position in the dungeon**: `current_depth` falls back to `1` and
 `LevelContainer` keeps the hub.
 
-There is now a visible symptom: the pause menu *does* attempt a save on Quit, so a
-player who quits at depth 7 gets a valid-looking save file that silently puts them
-back in the hub at depth 1. Persisting this needs a room **identifier** (path or
+There is a visible symptom: the pause menu *does* save on Quit, so a player who
+quits at depth 7 gets a valid-looking save file that silently puts them back in
+the hub at depth 1. Persisting this needs a room **identifier** (path or stable
 key), not a `RoomData` resource reference, or you will bake absolute `res://`
 paths into every save.
 
@@ -447,20 +175,18 @@ Two members of the stat block with nothing behind them:
 
 - **`current_health: float = 10.0`** is a plain `var` — not `@export`ed, never
   saved, and **initialised to a hardcoded `10.0` rather than from
-  `base_max_health`**. If `base_max_health` is 166 or a `+40` armour item is
+  `base_max_health`**. If `base_max_health` is 95 or a `+40` armour item is
   equipped, `current_health` is still `10.0`. Any real health work has to decide
   whether this is the source of truth or a cache of nothing.
 - **`signal stats_changed` is declared on `PlayerStats` and never emitted.**
-  `InventoryManager` declares its own identically named signal which *is* emitted
-  but has no listeners, and nothing connects the two.
+  `InventoryManager` declares its own identically named signal, which *is* emitted
+  and *is* connected — but only to recompute bonuses, not to anything a UI could
+  use.
 
-If a HUD stat readout is planned, one of these should be the one that exists. Emit
-`PlayerStats.stats_changed` from `update_equipment_bonuses()` — then it covers both
-equipment changes and `base_*` upgrades.
-
-Related: `total_iframes` is typed `float` while `base_iframes` and `bonus_iframes`
-are `int`. **Verified:** `typeof` reports `int`, `int`, `float`. Harmless today, a
-latent type bug when i-frames are frame counts.
+If a HUD stat readout or an inventory screen is planned, this is the signal to
+hang it on. Emit `PlayerStats.stats_changed` at the end of
+`update_equipment_bonuses()` — then it covers both equipment changes and
+`base_*` upgrades.
 
 ### P14 — Debug stat mutation shipped in the interact handler
 
@@ -474,17 +200,32 @@ if Input.is_action_just_pressed("interact"):
 
 Every `E` press permanently raises max health by 5 and prints the running total.
 
-**The guard does not gate it.** `DebugUI` is a `CanvasLayer`, visible by default,
-and `debug_ui.tscn` never sets `visible = false`, so the condition is always true
-in a normal build.
+**The guard does not gate it.** `DebugUI` is a `CanvasLayer` that is visible by
+default and `debug_ui.tscn` never sets `visible = false`. The `~` key toggles
+visibility, but it starts *on*, so the branch is taken from the first frame of a
+normal build.
 
-Because the pause menu saves on Quit, this writes into the save file. There is
-real evidence: a `user://save_slot_1.tres` on the development machine reads
-`base_max_health = 166.0` against a default of `10.0`.
+Because the pause menu saves on Quit, this writes into the save file. **Verified**
+on a development machine: `user://save_slot_1.tres` reads
+`base_max_health = 95.0` against a default of `10.0` — seventeen `E` presses.
 
-**The same pattern appears a second time** in `enemy_base._physics_process`, where
-it kills any enemy in the room on `E` with no range check — see
-[P11](#p11--enemies-apply-gravity-only-in-the-idle-state).
+Delete these two lines **before** you start verifying save round trips, or your
+test data will be corrupted by the very act of testing it.
+
+**The same pattern appears a second time** in `Enemy._physics_process`, where it
+kills every enemy in the room on `E` with no range check:
+
+```gdscript
+func _physics_process(_delta: float) -> void:
+    if DebugUI.visible:
+        if Input.is_action_just_pressed("interact"):
+            killed.emit()
+            queue_free()
+```
+
+Because no run room contains an enemy ([P19](#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left)),
+that one is currently unreachable outside `devroom` — but it is the only way to
+kill anything, so removing it removes the only way to clear a room.
 
 ### P23 — `R` reloads the scene in a shipped build
 
@@ -493,14 +234,15 @@ if Input.is_action_just_pressed("reset"):
     get_tree().reload_current_scene()
 ```
 
-Added in `9839d5a` alongside the stat refactor. Not in any menu, not gated behind
-a debug flag, live in a release build and undocumented in-game.
+Not in any menu, not gated behind a debug flag, live in a release build and
+undocumented in-game.
 
 It is also destructive in a way that is easy to miss while testing: reloading
 re-instantiates the `Player`, whose `_ready()` calls `SaveManager.load_game(1)`
-(P15), so it silently discards unsaved stat changes — and it resets
-`RunManager.current_depth` *visually* without touching `RunManager`'s state, so the
-hub comes back while the run still thinks you are at depth 7.
+([P15](#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready)), so
+it silently discards unsaved stat changes — and it resets `RunManager.current_depth`
+*visually* without touching `RunManager`'s state, so the hub comes back while the
+run still thinks you are at depth 7.
 
 Gate it behind `OS.is_debug_build()` or remove it.
 
@@ -521,88 +263,129 @@ unhandled event that arrives while the action is held or buffered — mouse moti
 included. The correct form is `if event.is_action_pressed("interact"):`.
 
 Measured: four logical presses of `interact` produced **five** increments of
-`base_max_health` (10.0 → 35.0, not 30.0). With the interact handler on its
-normal path, dialogue and the shopkeeper's animation can double-fire, and `Esc`
-can pause and immediately unpause.
+`base_max_health`. With the interact handler on its normal path, dialogue and the
+shopkeeper's animation can double-fire, and `Esc` can pause and immediately
+unpause.
 
-The same idiom is used in `enemy_base._physics_process`, where it will kill an
-enemy more than once per press.
+The same idiom is used in `Enemy._physics_process`, where it will kill an enemy
+more than once per press.
+
+### P6 — `SettingsManager` is entirely inert
+
+`save_settings()` takes no parameters and unconditionally writes hardcoded `0.8`
+and `true`. `load_settings()` reads both into locals — both now carrying an
+`@warning_ignore("unused_variable")` — and then stops at the comment
+`# Apply loaded values to AudioServer / DisplayServer here`. Nothing is ever
+applied, and no menu button calls it — both menus print `"No Settings Yet"`.
+
+The values it writes also contradict the fallbacks it reads (`1.0` / `false`), so
+any future "apply on boot" code must not trust the file's contents. Collapse the
+two default sets into one constant.
+
+### P9 — The duck-typed bridge cannot tell a no-op from a no-op that works
+
+Every bridge call is wrapped in a `has_method` guard:
+
+```gdscript
+if player and player.has_method("populate_save_data"):
+    player.populate_save_data(snapshot.player_stats)
+```
+
+A `has_method` check can tell you whether a method **exists**. It cannot tell you
+whether it **does anything**. Both methods exist and work today, but P3 was the
+third distinct failure of this contract: the method was misspelled, then emptied,
+then removed. Each time `save_game()` reported success.
+
+There is no way for a caller to distinguish "wrote the stats" from "wrote
+nothing". Once the contract settles, assert it in debug builds.
 
 ---
 
 ## Inventory & equipment
 
-### P16 — `get_total_stat_bonuses()` is a redundant dead stub
+The full plan is in
+[Finishing the inventory system](inventory.md). These are the specific defects.
+
+### P30a — `add_item()` appends past the backpack, so `max_storage_slots` means nothing
+
+**New in `01bbb2b`, and the most consequential inventory bug.**
+
+`storage.resize(max_storage_slots)` pads the array with 20 nulls and
+`_unequip_to_storage()` correctly fills the first null it finds. But the two
+functions added or changed recently both use `storage.append(...)` instead:
 
 ```gdscript
-func get_total_stat_bonuses():
-    var totals = {
-        "bonus_max_health": 0.0,
-        # ... eight more ...
-        "bonus_iframes": 0.0,
-    }
-    # <-- no return, no accumulation
+func add_item(item: ItemData):
+    if item:
+        storage.append(item)
+
+func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
+    ...
+    if equipment[target_slot] != null:
+        storage.append(equipment[target_slot])
 ```
 
-The local is never read and the function returns `null`. **Verified.**
+**Verified:** with a freshly resized 20-slot `storage`, `add_item(sword)` leaves
+`storage.size() == 21` and `storage[0] == null` — the item lands at **index 20**,
+after all the padding. Add 25 items to the same manager and `size` is 45 with
+**20 nulls still sitting at the front**. Equipping two items into the same slot
+takes `size` from 20 to 21.
 
-It is now **redundant**: `PlayerStats.update_equipment_bonuses()` does exactly this
-job with real types instead of string keys. Earlier versions of this dictionary
-contained both `"health"` and `"bonus_health"` as separate keys, which is not a
-decomposition of anything.
+The array is "20 empty slots followed by N items". A UI that iterates `storage`
+will render twenty blank slots before the first real one, and
+`max_storage_slots` is not enforced on any path.
 
-**Delete it rather than finishing it.** Wiring it up as-is would silently produce
-`null` where a stat block is expected.
+Fix: use `storage.find(null)` and write into the index, with a capacity check and
+an explicit `-> bool`. See
+[Finishing the inventory → Step 2](inventory.md#step-2--make-add_item--remove_item-the-real-backpack-api).
 
-### P17 — Equipment cannot be saved
+### P30b — `add_item()` returns `null`, and `equip_item()` throws on a null item
 
-`InventoryManager.storage` and `InventoryManager.equipment` are plain variables,
-**not `@export`ed**, so Godot never serialises them.
+`add_item()` has no `return` statement and no `else`, so it yields `null` on
+success *and* on failure. **Verified:** `add_item(null)` returns `null`. The
+idiomatic caller is therefore wrong:
 
-`PlayerStats.inventory` *is* `@export`ed and therefore would be written — but
-nothing ever populates it, so it is always `[]`. **Verified:** the mechanism works
-when populated; item resources serialise as `ext_resource` path references, which
-is the right behaviour but means moving an item `.tres` breaks every save that
-referenced it.
+```gdscript
+if not inventory.add_item(item):   # null is falsy -> ALWAYS reports failure
+```
 
-`equipment` is a `Dictionary` keyed by enum ints and will not serialise as itself;
-it needs flattening to a save-friendly shape.
+`equip_item()` has no `if item == null` guard, so a null reaches
+`_is_valid_slot_for_item()`. **Verified:**
 
-The save bridge is commented out on both sides anyway (P3), so none of this
-reaches disk today. See
-[Inventory → Persistence](inventory.md#6-persistence).
+```
+SCRIPT ERROR: Invalid access to property or key 'equipment_slot_type' on a base
+object of type 'Nil'.
+          at: InventoryManager._is_valid_slot_for_item (res://Scripts/Managers/inventory_manager.gd:55)
+```
 
-### P37 — Four unbridged inventory containers
+It returns `false` afterwards, but the error is logged every time. Together these
+mean a pickup that fails to resolve its `ItemData` will both look like a failure
+and spam the console.
 
-Four places hold "the player's stuff", and nothing copies between them:
+### P30c — `equip_item()` does not remove the item from `storage`
 
-| Container | Type | Saved? | Used by |
-| --- | --- | --- | --- |
-| `Player.inventory` | `Array[EquipmentData]` | no | **nothing** — dead field |
-| `PlayerStats.inventory` | `Array[EquipmentData]` | yes (`@export`) | nothing — never written |
-| `InventoryManager.storage` | `Array[ItemData]` | no | `unequip_slot` only |
-| `InventoryManager.equipment` | `Dictionary` (7 slots) | no | `equip_item`, `unequip_slot` |
+**Verified:** `add_item(sword)` followed by `equip_item(sword, HAND)` leaves the
+sword in `storage`. `equip_item` never touches `storage` for the incoming item, so
+a pickup-and-equip flow must remove it itself. Forget, and the sword exists in
+both places — two copies from one pickup.
 
-Pick one before adding any item — the full analysis is in
-[Inventory → The four-container problem](inventory.md#the-four-container-problem).
-`Player.inventory` should be deleted outright; it is a third never-read copy of a
-concept that already has three other homes.
+`equip_item()` also lacks a rollback: it appends the displaced item and *then*
+assigns the slot, so it cannot fail cleanly if storage is full. (Today it cannot
+actually be full, because of P30a — which is exactly why the missing rollback is
+not yet visible.)
 
-### P30 — There is no way to put an item into storage
+### P30 — There is still no way to put an item into storage from gameplay
 
-**This is the core gap in the inventory system.** `InventoryManager` has no
-`add_item`, no pickup path, and no drop path. **Verified:** its entire public
-method list is `equip_item`, `unequip_slot`, `_is_valid_slot_for_item`,
-`_unequip_to_storage` and `get_total_stat_bonuses`.
+*Partially closed in `01bbb2b`: `add_item()` now exists. The rest of the gap is
+unchanged.*
 
-`storage` can therefore only ever be written by `unequip_slot()` — the backpack
-can only contain items the player was already wearing. There is no way to pick
-anything up, so there is no gameplay source for equipment at all.
+There is no pickup scene, no `remove_item()`, no drop path, and no
+`RoomData.loot_table`. `BaseRoom` has `DoorSpawnMarkers` and a `SpawnPoint` and
+nothing for items. `InteractComponent` works — the shopkeeper proves the contract
+— but nothing implements `on_interact()` for an item.
 
-`ItemData.is_stackable` and `max_stack_size` are declared and unused, and
+`ItemData.is_stackable`, `max_stack_size` and `icon` are declared and unused, and
 `description` is set on the sword but never displayed.
-
-Full plan: [Finishing the inventory system](inventory.md#finishing-the-inventory-system).
 
 ### P31 — No inventory UI and no item icons
 
@@ -614,62 +397,93 @@ Separately, **there are no item icons in the project.** `ItemData.icon` exists a
 source, but nothing imports or slices it. That is a prerequisite task, not a
 polish task.
 
+### P45 — `InventoryManager` carries two dead, stale `@onready` back-references
+
+```gdscript
+@onready var player: Player = get_tree().get_first_node_in_group("player")
+@onready var player_stats: PlayerStats = player.player_stats
+```
+
+**Both are unused.** **Verified:** the manager's script variables are exactly
+`player`, `player_stats`, `max_storage_slots`, `storage`, `equipment`, and
+nothing in the project reads the first two.
+
+`player_stats` is captured once at `_ready` and never refreshed, so after
+`load_from_save_data()` swaps in a fresh `PlayerStats` it points at the
+**discarded** object. Anyone who starts using it will apply bonuses to a
+resource nobody reads.
+
+`player` is also the ownership inversion the rest of the layer avoids: the player
+owns its `PlayerStats`, the manager owns items. `apply_equipment_bonuses(stats)`
+already takes the stats as an argument, which is the right shape. Delete both.
+
+### P46 — `GameManager.game_data` is an unused export
+
+```gdscript
+@export var game_data: GameData      # -> Resources/game_data.tres
+```
+
+**Verified:** nothing reads or writes it. The bridge methods write into the
+`GameData` **parameter** they are handed — which is the snapshot's own fresh
+`GameData.new()` — and read run state from `accumulated_play_time`,
+`enemies_killed_amount` and `enemies_killed_dict` on the node. The `.tres` is
+loaded from disk and then ignored.
+
+Two related gaps in the same layer:
+
+- **`GameManager.enemies_killed()` has no callers.** It increments
+  `enemies_killed_amount` and is never called.
+- **`enemies_killed_dict` is only ever written by hand.** Nothing in the project
+  produces a per-enemy-type kill tally.
+
+So of the four `GameData` fields, `play_time` has a real source of truth and one
+increment, `runs_beaten` has no producer at all
+([P20](#p20--there-is-no-win-condition-the-boss-room-repeats-forever)), and the
+two enemy-kill fields are dead. Delete the export and either wire the counters or
+drop them.
+
 ---
 
 ## Enemies & rooms
 
-### P38 — `EnemyCombat` throws twice per frame: missing `speed` and a degenerate `look_at`
+### P38 — `EnemyCombat` throws every physics frame: degenerate `look_at`
 
-**The worst live bug in the project, and a two-line fix.** New in `9bb0f8a`.
+**Half fixed in `5659325`, and the remaining half is now the only live error in
+the enemy code.**
 
 ```gdscript
-# Scripts/Characters/Enemies/enemy_combat.gd:21
+# Scripts/Characters/Enemies/enemy_combat.gd:20-21
+enemy.look_at(Vector3(next_nav_point.x, enemy.global_position.y, next_nav_point.z), Vector3.UP)
 enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.speed
 ```
 
-`Enemy` (`enemy_base.gd`) has no `speed` property, and `enemy` is declared
-`var enemy: Node`, so the access is dynamic and the failure is a runtime error
-rather than a parse error.
+`Enemy` now has `var speed = 10`, so the `Invalid access to property or key
+'speed'` error is **gone**. The `look_at` error is not:
 
-**Verified** — entering `01_combat_room` produced **97 identical errors in about
-1.6 seconds**, one per physics frame:
-
-```
-SCRIPT ERROR: Invalid access to property or key 'speed' on a base object of type
-'CharacterBody3D (Enemy)'.
-```
-
-Because the failing line is the last statement in the function, the two lines
-above it do run — but **line 20 fails too**, with its own error, every frame:
+**Verified** — loading `devroom.tscn`, the one scene with a baked navmesh:
 
 ```
 ERROR: Node origin and target are in the same position, look_at() failed.
    at: look_at_from_position (scene/3d/node_3d.cpp:1260)
    GDScript backtrace (most recent call last):
        [0] physics_update (res://Scripts/Characters/Enemies/enemy_combat.gd:20)
+       [1] _physics_process (res://Scripts/Characters/Enemies/enemy_state_machine.gd:30)
 ```
+
+one per physics frame, indefinitely.
 
 `get_next_path_position()` returns the agent's own position wherever there is no
 mesh to path on, so `look_at()` is called with the enemy's own location and
-refuses. **This is a second, independent defect in the same function**, and it
-fires even in `devroom.tscn` — the one scene that *does* have a baked navmesh.
+refuses. It is an independent defect in the same function and it fires **even in
+`devroom.tscn`**, which is the scene that *does* have a navmesh — the agent is
+parented under the region, so the two points coincide.
 
-So the enemy logs **two** distinct errors per physics frame, not one. Only the
-velocity assignment being lost is what keeps it stationary: `velocity` remains
-`Vector3.ZERO` from line 16, so `move_and_slide()` moves it nowhere.
+Note `speed` is a plain `var`, not an `@export`. It is not inspector-tunable and
+not saved, which is fine for a scratch value but will need revisiting.
 
-**Verified:** the slime's `global_position` was byte-identical 1.6 s apart:
-`(-10.73259, 0.500856, -0.979675)`.
-
-**Fix — both lines.** Add the export, and guard the `look_at`:
+**Fix — guard both the `look_at` and the divide:**
 
 ```gdscript
-# enemy_base.gd
-@export var speed: float = 8.0
-```
-
-```gdscript
-# enemy_combat.gd
 enemy.nav_agent.set_target_position(player.global_position)
 var next_nav_point: Vector3 = enemy.nav_agent.get_next_path_position()
 var to_next := next_nav_point - enemy.global_position
@@ -679,9 +493,6 @@ if to_next.length() > 0.01:                       # guard both look_at and the d
     enemy.velocity = to_next.normalized() * enemy.speed
 ```
 
-Note that fixing `speed` alone will **not** make the enemy move — without a
-navmesh the normalised direction is zero anyway. See P39.
-
 ### P39 — No run room has a navigation mesh, so enemies cannot path anywhere
 
 `Slime.tscn` has a `NavigationAgent3D` with **every setting at its default** — no
@@ -689,29 +500,18 @@ radius, height, avoidance, `path_desired_distance` or `target_desired_distance`,
 and no `NavigationObstacle3D`.
 
 A `NavigationRegion3D` with a baked `NavigationMesh` exists in exactly one place:
-**`devroom.tscn`.** **Verified** across all six room resources:
+**`devroom.tscn`**. All six run room scenes under `Scenes/Levels/Rooms/` and the
+hub have none.
 
-```
-Combat/01Combat      NavigationRegion=false enemies=1
-Combat/02Combat      NavigationRegion=false enemies=0
-Treasure/01Treasure  NavigationRegion=false enemies=0
-Elite/01Elite        NavigationRegion=false enemies=0
-Boss/01Boss          NavigationRegion=false enemies=0
-```
-
-So the only room with an enemy has no navigable surface. `get_navigation_map()`
-returns the default world map (non-null), which is why the calls do not throw —
-but there is no mesh in it. `get_next_path_position()` returns the agent's own
-position, so `next_nav_point - enemy.global_position` is zero and the normalised
-velocity is `Vector3.ZERO` **even once P38 is fixed**.
+`get_navigation_map()` returns the default world map (non-null), which is why the
+calls do not throw — but there is no mesh in it. `get_next_path_position()`
+returns the agent's own position, so the normalised velocity is `Vector3.ZERO`
+even with `speed` fixed.
 
 **Fix:** add a `NavigationRegion3D` on each room's floor with a baked
 `NavigationMesh`, and set `target_desired_distance` so the enemy stops at the
-player rather than trying to reach their exact position.
-
-`devroom.tscn` is the working reference — it has the region, the baked mesh, and
-the geometry to bake from. `Scenes/Levels/Rooms/Combat/01_combat_room.tscn` and
-its five siblings have none of the three.
+player rather than trying to reach their exact position. `devroom.tscn` is the
+working reference — region, baked mesh, and the geometry to bake from.
 
 ### P40 — The enemy state machine has no way back to combat
 
@@ -722,9 +522,6 @@ triggered when the enemy is airborne.
 Nothing ever emits `"enemycombat"`. Once the enemy lands and `EnemyIdle` zeroes
 its velocity, it stays idle forever — and `EnemyIdle` never checks for the player,
 it does not even use the `player` variable it assigns.
-
-**Verified:** the slime entered in `EnemyCombat` and stayed there through 1.6 s of
-simulation, leaving only if it walked off a ledge.
 
 Both deleted states had logic the rewrite did not carry over:
 
@@ -762,37 +559,19 @@ The commit messages (`nuked the slime`, `slime fix`) indicate this is deliberate
 scratch work rather than an accident — but nothing in the game is shippable until
 the model comes back, and the enemy has no animations to drive.
 
-### P42 — A committed editor temp file
+### P32 — The enemy is not on the `Enemy` physics layer
 
-`Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` is a 30-line editor scratch
-file that was committed. It is a stale pre-rename copy of `Slime.tscn` and
-references two paths that do not exist:
+`Slime.tscn` sets **neither `collision_layer` nor `collision_mask`**, so the enemy
+runs on the engine defaults: layer 1 (`World`) and mask 1. The `Enemy` layer
+(bit 3) is declared and named in `project.godot` but nothing sets it.
 
-- `res://Scenes/Characters/Enemies/enemy_idle.gd` (wrong directory)
-- `res://Scripts/Characters/Enemies/enemy_fight.gd` (never existed — the state
-  was renamed to `enemy_combat.gd`)
+- The player happens to mask layer 1, so the enemy blocks the player.
+- The reverse is not true, so **the enemy walks straight through the player**.
+- Any code that queries the `Enemy` layer — an attack hitbox, a homing
+  projectile, a "find all enemies" query — will find nothing.
 
-Nothing loads or imports it, so it is harmless at runtime. It is confusing to
-read, it duplicates a real scene, and it will mislead the next person grepping for
-the enemy setup. `git rm` it.
-
-### P43 — `Scripts/Utility/state.gd` is orphaned
-
-`class_name State` is referenced by **nothing** after the enemy rewrite. It is a
-byte-for-byte duplicate of `enemy_state.gd` (`class_name EnemyState`), which
-replaced it.
-
-There are now two near-identical enemy state bases plus the player's:
-
-| Class | File | Used by |
-| --- | --- | --- |
-| `PlayerState` | `Scripts/Characters/Player/player_state.gd` | the 3 player states |
-| `EnemyState` | `Scripts/Characters/Enemies/enemy_state.gd` | the 2 enemy states |
-| `State` | `Scripts/Utility/state.gd` | **nothing** |
-
-Delete `state.gd`. Unifying the remaining two is a design call — they differ only
-in the signal name and in how states obtain their dependencies (the player states
-use `$"../.."`; the enemy states use `get_parent().enemy`).
+Set `collision_layer = 4` and `collision_mask = 125` on the slime root to match
+the player's convention.
 
 ### P11 — Enemies apply gravity only in the idle state
 
@@ -808,37 +587,8 @@ in practice enemies do fall and land. But gravity is a *state* behaviour rather
 than a property of the body, which is unusual, and any future state that omits the
 airborne check will leave the enemy floating.
 
-**Verified:** the slime rests at `y = 0.500856`, the half-height of its 1×1×1 box
-sitting on a floor slab whose top surface is `y = 0`. The old "slime hovers in
-the void" symptom is resolved — the room gained a second floor slab at `x = -10`
-that the spawn point now sits on.
-
 Moving gravity into `Enemy._physics_process` (as the player does) would make it
 impossible to forget.
-
-### P21 — The `enemy` group count is global, and `on_enemy_killed` has no callers
-
-The group fix itself **has landed** — `Slime.tscn`'s root node now carries
-`groups=["enemy"]`, and a Slime is placed in `01_combat_room.tscn`. So
-`enemies_remaining` is non-zero for the first time.
-
-The two remaining halves of the old problem are P1 (nothing calls
-`on_enemy_killed`) and P2 (the count is not scoped to the room). Both need
-fixing together.
-
-### P32 — The enemy is not on the `Enemy` physics layer
-
-`Slime.tscn` sets **neither** `collision_layer` nor `collision_mask`, so the enemy
-runs on the engine defaults: layer 1 (`World`) and mask 1. The `Enemy` layer
-(bit 3) is declared and named in `project.godot` but nothing sets it.
-
-- The player happens to mask layer 1, so the enemy blocks the player.
-- The reverse is not true, so **the enemy walks straight through the player**.
-- Any code that queries the `Enemy` layer — an attack hitbox, a homing
-  projectile, a "find all enemies" query — will find nothing.
-
-Set `collision_layer = 4` and `collision_mask = 125` on the slime root to match the
-player's convention.
 
 ### P28 — The `set_references` convention is gone
 
@@ -849,39 +599,49 @@ convention is for each state to reach up one level:
 
 ```gdscript
 func enter():
-    enemy = get_parent().enemy
+    enemy = get_parent().get_parent()
     player = get_tree().get_first_node_in_group("player")
 ```
 
 That is one line shorter and does not require the machine to know what a state
-needs. It does hard-code the state machine's position in the tree and the name of
-its `enemy` member, which is the same trade-off the player states make with
-`$"../.."`. Neither convention is enforced by the type system, so a mislocated
-node fails at runtime rather than load time.
+needs. Note it no longer goes through the machine's public `enemy` member — it
+skips the parent and takes the grandparent directly.
+
+It does hard-code the state machine's position in the tree, which is the same
+trade-off the player states make with `$"../.."`. Neither convention is enforced
+by the type system, so a mislocated node fails at runtime rather than load time.
 
 Worth noting for the record: the *old* `has_method("set_references")` guard could
 not tell a state that had the method from one that did nothing — the same silent
 failure mode as the save bridge. That is now moot, but it is why the injection
 approach was abandoned.
 
+### P47 — Room generation cannot reach the hub, and the generator has dead members
+
+Two related gaps in `RunManager`:
+
+- **`RoomType.HUB` (5) exists and is unreachable.** `Hub.tres` was added to
+  `room_pool` in `5659325`, but nothing ever requests it. `start_new_run()` picks
+  from `COMBAT` only, and `_roll_weighted_type()` returns `COMBAT`, `TREASURE` or
+  `ELITE` only. So a room type is in the pool that the generator cannot select.
+- **`previous_room` is declared and never used.** No read, no write.
+- **`get_next_choices()` cannot fail.** It retries 20 times and returns whatever it
+  has; a pool with fewer rooms of the rolled type than `count` silently yields
+  fewer doors and the remaining spawn markers stay empty.
+
+`Door3D` picked up two dead members in the same commit:
+`@onready var hub_room: RoomData` (an `@onready` var with no assignment — which
+resolves to `null` and reads as a mistake) and `var is_final_door: bool`, set when
+`RunManager.current_depth == RunManager.max_depth` and read by nobody. The
+`is_final_door` flag looks like the start of a win condition
+([P20](#p20--there-is-no-win-condition-the-boss-room-repeats-forever)); finish it
+or delete it.
+
 ---
 
 ## UI & flow
 
-### P25 — The quit warning: implemented
-
-*(was an empty stub in the previous pass)*
-
-Resolved in `4a71fd0`. `show_warning()` is gone; `_on_quit_button_pressed` now
-shows a real `QuitWarning` panel with the text *"Are you sure you want to quit? /
-All progress during the run will be lost!"* and two wired buttons — **Go Back**
-restores the button container, **Quit** returns to the main menu without saving.
-See [P29](known-problems.md#p29--the-quit-warning-is-implemented-but-the-run-is-not-discarded-cleanly)
-for what is still imperfect about it.
-
-### P29 — The quit warning is implemented, but the run is not discarded cleanly
-
-*(P25 from the previous pass — now largely fixed)*
+### P29 — The quit warning works, but the run is not discarded cleanly
 
 `show_warning()` is no longer a stub. `_on_quit_button_pressed` shows a real
 `QuitWarning` panel and returns:
@@ -916,21 +676,12 @@ behaviours depending on which panel you are on.
 
 `a38d196` removed `visible = false` from the root `Control`. Harmless only because
 `_ready()` calls `pause_menu.hide()` — but a frame exists where the overlay is
-visible on boot, and any future path that shows the menu before `_ready` runs
-will flash it. Restore `visible = false` alongside the existing `_ready()` hide;
-belt and braces costs nothing.
+visible on boot, and any future path that shows the menu before `_ready` runs will
+flash it. Restore `visible = false` alongside the existing `_ready()` hide.
 
 The buttons are correctly re-parented under `ButtonContainer` and all five
 connections are wired. The old orphaned `"Monek"` panel has been replaced by the
 working `QuitWarning` panel.
-
-### P26 — The door capsule radius fix was reverted
-
-`e123347` narrowed the `Door3D` capsule from radius `1.0` to `0.2686` because a
-radius of 1.0 made doors feel sticky to walk into. It has since been put **back**
-to `1.0`. A `collision_mask = 2` `Area3D` with a 1.0 m capsule covers a
-comfortably walkable area, which is presumably why it came back — but it is now a
-documented regression rather than an open question.
 
 ### P34 — `PlayerInteractComponent._on_area_exited` is unconditional
 
@@ -944,8 +695,10 @@ It does not check whether the area that left is the one being tracked. With two
 interactables in range, walking out of one hides the other's prompt and drops the
 tracking for both.
 
-Latent today — the shopkeeper is the only interactable — but it will bite as soon
-as loot is added. Guard it:
+Latent today — the shopkeeper is the only interactable — but it will bite the
+moment a loot pickup is added, which is the first step of
+[finishing the inventory](inventory.md#step-5--give-items-a-way-into-the-world).
+Guard it:
 
 ```gdscript
 func _on_area_exited(area: Area3D) -> void:
@@ -955,10 +708,11 @@ func _on_area_exited(area: Area3D) -> void:
     game_ui.hide_all()
 ```
 
-### P35 — `RoomType.SHOP` has no rooms, and combat rooms rely on an enum default
+### P35 — `RoomType.SHOP` and `RoomType.HUB` have no reachable rooms
 
-- `RoomData.RoomType.SHOP` (3) is defined but **no shop room exists and it is
-  never rolled**.
+- `RoomType.SHOP` (3) is defined but **no shop room exists and it is never rolled**.
+- `RoomType.HUB` (5) has `Hub.tres` in the pool but the generator cannot select
+  it — see [P47](#p47--room-generation-cannot-reach-the-hub-and-the-generator-has-dead-members).
 - The three combat `.tres` files **never set `room_type`** and rely on the enum
   defaulting to `COMBAT`. "Unset" and "combat" are indistinguishable, so a room
   with a typo in its type silently becomes a combat room rather than erroring.
@@ -978,15 +732,100 @@ func _on_area_exited(area: Area3D) -> void:
 - **Every save file lists `equipment_data.gd` as an `ext_resource`** even when no
   `EquipmentData` is present, because Godot writes the script dependency for the
   class rather than per instance. Harmless, but confusing when reading a file.
-- **`RunManager.previous_room` is declared and never used.**
 - **No licence file is bundled for KayKit.** Every other asset pack has one next
   to it. KayKit is CC0, but add the attribution before shipping.
 - **Three empty directories** — `Scripts/Levels/`, `state/`,
   `Scenes/Utility/StateMachines/`. Git does not track empty directories, so they
   will not survive a fresh clone.
-- **`State` and `PlayerState` are near-duplicates** — same signal shape, same four
-  no-op virtuals. `State` additionally never declares `set_references()`. Worth
-  consolidating.
+- **`State` and `EnemyState` are near-duplicates** — same signal shape, same four
+  no-op virtuals. Worth consolidating.
+
+### P42 — A committed editor temp file
+
+`Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` is a 30-line editor scratch
+file that was committed. It is a stale pre-rename copy of `Slime.tscn` and
+references two paths that do not exist:
+
+- `res://Scenes/Characters/Enemies/enemy_idle.gd` (wrong directory)
+- `res://Scripts/Characters/Enemies/enemy_fight.gd` (never existed — the state
+  was renamed to `enemy_combat.gd`)
+
+Nothing loads or imports it, so it is harmless at runtime. It is confusing to
+read, it duplicates a real scene, and it will mislead the next person grepping for
+the enemy setup. `git rm` it.
+
+### P43 — `Scripts/Utility/state.gd` is orphaned
+
+`class_name State` is referenced by **nothing** after the enemy rewrite. It is a
+byte-for-byte duplicate of `enemy_state.gd` (`class_name EnemyState`), which
+replaced it.
+
+There are now two near-identical enemy state bases plus the player's:
+
+| Class | File | Used by |
+| --- | --- | --- |
+| `PlayerState` | `Scripts/Characters/Player/player_state.gd` | the 3 player states |
+| `EnemyState` | `Scripts/Characters/Enemies/enemy_state.gd` | the 2 enemy states |
+| `State` | `Scripts/Utility/state.gd` | **nothing** |
+
+Delete `state.gd`. Unifying the remaining two is a design call — they differ only
+in the signal name and in how states obtain their dependencies (the player states
+use `$"../.."`; the enemy states use `get_parent().get_parent()`).
+
+### P5 — The dash writes to a read-only getter
+
+```gdscript
+func enter():
+    stats = player.player_stats
+    normal_speed = stats.total_move_speed   # 10.0, correct read
+    stats.total_move_speed = dash_speed     # silently does nothing
+```
+
+**One bug.** `total_move_speed` is a getter-only property on `PlayerStats`
+(`get: return base_move_speed + bonus_move_speed`). GDScript has no setter for it,
+and assigning to it — with dot syntax or with `set()` — is **silently ignored**:
+no error, no warning.
+
+**Verified** by driving the real state machine with `W` held:
+
+```
+[C] state=PlayerMove (W still held)
+[C] Shift pressed, W STILL HELD -> state=PlayerMove
+[D] DURING dash: normal_speed =10.0  dash_timer =2.0/ dash_time =2.0
+[D]   total_move_speed =10.0 (dash_speed =30.0)
+[D]   base_move_speed  =10.0 (SAVED field - must stay 10.0)
+[E] after dash: state=PlayerMove  total_move_speed=10.0
+```
+
+`normal_speed = 10.0` proves the state is entered and the getter is read
+correctly. `total_move_speed` staying at `10.0` for the whole dash is the no-op.
+
+The state machine itself is fine: the transition, the 0.2 s timer
+(`dash_timer += 10 * delta` against `dash_time = 2`) and the return transition all
+work. What the dash does today is spin the skeleton 20 rad/s. It is a cosmetic
+no-op.
+
+`base_move_speed` is correctly left untouched, which matters — it is a **saved**
+field, so a dash that wrote to it would permanently upgrade the character on every
+dash.
+
+> **Not a bug: dashing requires momentum.** `PlayerIdle` has no `dash` check, and
+> that is intentional — pressing `Shift` at a standstill is meant to do nothing.
+> `dash_speed = 30` and `dash_time = 2` are placeholder tuning and were never the
+> problem.
+
+**Fix:** do **not** write to `total_move_speed`, and do **not** write to
+`base_move_speed`. Give `Player` a `speed_multiplier` that `get_input()` applies,
+and have `PlayerDash` set and clear it. See
+[Player → PlayerDash](player.md#playerdash).
+
+### P26 — The door capsule radius fix was reverted
+
+`e123347` narrowed the `Door3D` capsule from radius `1.0` to `0.2686` because a
+radius of 1.0 made doors feel sticky to walk into. It has since been put **back**
+to `1.0`. A `collision_mask = 2` `Area3D` with a 1.0 m capsule covers a
+comfortably walkable area, which is presumably why it came back — but it is now a
+documented regression rather than an open question.
 
 ---
 
@@ -994,33 +833,53 @@ func _on_area_exited(area: Area3D) -> void:
 
 Kept so the same ground is not covered twice. All verified in the working tree.
 
+### Closed in `5659325` / `01bbb2b`
+
+| Was | Problem | Fixed in | How |
+| --- | --- | --- | --- |
+| P1 | `01_combat_room` was an inescapable dead end | `5659325`, `01bbb2b` | Two fixes at once: `BaseRoom._ready()` now connects `Enemy.killed` to `on_enemy_killed()`, **and** the `Slime` was removed from the room. The machinery works; the room simply has no enemy in it — see [P19](#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left) |
+| P2 | Room enemy counting raced the room being freed | `5659325` | `find_children("*", "Enemy", true, false)` scopes the query to the room instead of querying the whole tree |
+| P3 | The save system never wrote player stats | `01bbb2b` | `Player.populate_save_data()` restored, copying field by field *into* the parameter; the call site in `SaveManager.save_game()` re-enabled. **Verified:** `base_attack = 42.0` reaches the file |
+| P4 | Equipping an item changed no stats | `5659325`, `01bbb2b` | `get_equipped_items()` / `apply_equipment_bonuses()` added, `Player._on_inventory_changed()` connected to `stats_changed`. **Verified:** the sword yields `total_attack = 11.0` |
+| P4 (data loss) | `equip_item()` silently destroyed the displaced item | `01bbb2b` | The displaced item is appended to storage. **Verified:** ring `a` survives being replaced by ring `b` |
+| P7 | `version` was never validated and never even written | `01bbb2b` | `SaveGame.CURRENT_VERSION = 4` with a deliberately different `@export` default, and a gate in `load_game()`. **Verified:** real saves contain `version = 4` |
+| P8 | Player and `SaveManager` shared one `PlayerStats` after a load | `01bbb2b` | `load_from_save_data()` calls `duplicate(true)`. Slots no longer alias |
+| P10 | A corrupt save failed almost silently | `01bbb2b` | All three failure paths now name the file: `"No save at: …"`, `"Not a SaveGame: …"`, and the version-mismatch message |
+| P13 | `GameData` was never populated | `5659325`, `01bbb2b` | Both `GameManager` bridge methods added; `play_time` accumulated in `_process`. **Verified:** a real save carries `play_time`, `enemies_killed_amount` and `enemies_killed_dict`. Residual: P46 |
+| P16 | `get_total_stat_bonuses()` was a redundant dead stub | `01bbb2b` | Deleted rather than finished — `PlayerStats.update_equipment_bonuses()` does the job with real types |
+| P21 | The `enemy` group count was global and `on_enemy_killed` had no callers | `5659325` | Superseded by the P1/P2 fix: rooms count `Enemy` descendants and connect the signal |
+| P22 (part) | `total_iframes` was `float` while `base_/bonus_iframes` were `int` | `01bbb2b` | `total_iframes` is now `int`. **Verified:** `typeof` reports `int` |
+| P38 (part) | `EnemyCombat` threw `Invalid access to property or key 'speed'` every frame | `5659325` | `var speed = 10` added to `Enemy`. The `look_at` error on the line above remains — see [P38](#p38--enemycombat-throws-every-physics-frame-degenerate-look_at) |
+| P37 (part) | Four unbridged inventory containers | `5659325` | `Player.inventory` is now the `InventoryManager` node reference. Down from four containers to two. The dead `PlayerStats.inventory` is the remaining half |
+
+### Closed earlier
+
 | Was | Problem | Fixed in | How |
 | --- | --- | --- | --- |
 | P12 | `PlayerData` → `PlayerStats`, fields renamed to `base_*`, three-layer base/bonus/total model | `9839d5a`, `e123347` | `Player` reduced to a single `player_stats` reference. Note this caused P5 |
 | P11 (old) | `RoomType` duplicated in `room_data.gd` and `run_manager.gd` | `8263076` | `run_manager.gd` now uses `RoomData.RoomType` throughout; its enum copy is gone |
 | P12 (old) | `SaveGame.gd` was the only PascalCase script | `8263076` | Renamed to `save_game.gd` as a proper git rename, `.uid` preserved |
 | P2 (old) | `load_form_save_data` typo meant loading silently did nothing | `d4d2aec` | Renamed to `load_from_save_data`. The `has_method` guard that hid it is still there — see P9 |
-| P10 (part) | `load_game()` ended in a bare `return false` | `8263076` | A `push_warning` was added. The message is still not useful — the open half is P10 |
+| P10 (part) | `load_game()` ended in a bare `return false` | `8263076` | A `push_warning` was added. Since extended in `01bbb2b` |
 | — | `01_combat_room.tscn` contained a second `Skellington`, spawning two players | `e123347` | Instance removed |
 | — | Five of six rooms had no `SpawnPoint`, dropping the player to `Vector3.ZERO` | `e123347` | `SpawnPoint` added to all six real rooms |
 | — | `base_room.tscn` template's marker was named `SpawnPosition`, not `SpawnPoint` | `a38d196` | Renamed. Copying the template no longer silently drops the player at the origin |
 | — | `Door3D._on_body_entered` guarded with `and` instead of `or`, so an active door fired on any body | `e123347` | Changed to `or`, and `is_active = false` moved before the room-change request so a door cannot be double-entered |
 | — | `interact_component.gd` had `var parent = Node3D` (assigning the *class*) filled in `_ready` | `e123347` | `interact()` now resolves the parent into a local |
-| — | No node was in the `enemy` group, so every room cleared instantly | `a38d196` | `Slime.tscn` root now carries `groups=["enemy"]` and a Slime was placed in `01_combat_room.tscn`. The remaining halves are P1 and P2 |
-| — | `EquipmentData` declared only seven differently-named bonuses (`bonus_health`, `bonus_stamina`) and `update_equipment_bonuses()` threw on the first item | `a38d196` | All nine `bonus_*` fields now match `PlayerStats` exactly. **Verified:** the sword yields `total_attack = 11.0` |
-| — | `InventoryManager` had only a stub and a bare equipment dictionary | `a38d196` | `equip_item()`, `unequip_slot()`, `_is_valid_slot_for_item()` and `_unequip_to_storage()` added and verified working. `inventory` → `storage`, `max_inventory_slots` → `max_storage_slots` |
-| — | No item resources existed; `Assets/KayKit Weapons/` was referenced by nothing | `a38d196` | `Resources/Items/Weapons/sword.tres` and `Scenes/Items/Weapons/01_sword.tscn` added. **Regression:** see P4 |
-| — | `Assets/KayKit Weapons/` untracked | `8263076` | 95 files committed. **Regression:** `PlayerStats.inventory` is `@export`ed but nothing writes it — see P17 |
+| — | No node was in the `enemy` group, so every room cleared instantly | `a38d196` | `Slime.tscn` root carries `groups=["enemy"]`. Rooms now count `Enemy` by class instead, so the group is vestigial |
+| — | `EquipmentData` declared only seven differently-named bonuses and `update_equipment_bonuses()` threw | `a38d196` | All `bonus_*` fields now match `PlayerStats` exactly. `life_steal` added later, taking the count to ten |
+| — | `InventoryManager` had only a stub and a bare equipment dictionary | `a38d196` | `equip_item()`, `unequip_slot()`, `_is_valid_slot_for_item()`, `_unequip_to_storage()` added |
+| — | No item resources existed; `Assets/KayKit Weapons/` was referenced by nothing | `a38d196` | `Resources/Items/Weapons/sword.tres` and `Scenes/Items/Weapons/01_sword.tscn` added |
+| — | `Assets/KayKit Weapons/` untracked | `8263076` | 95 files committed |
 | — | `kanban_tasks_data.kanban` orphaned after the plugin swap | `e123347` | File deleted |
-| P25 | Quit warning was an empty `pass` stub, discarding the run silently | `4a71fd0` | A real `QuitWarning` panel with "Go Back" / "Quit" buttons, correctly wired. Residual: `is_run_active` is never reset — see P29 |
-| P11 (old) | Enemies had no gravity and the slime hovered in the void | `9bb0f8a` | Gravity moved into `EnemyIdle`, and `01_combat_room` gained a second floor slab under the spawn point. **Verified:** the slime now rests at `y = 0.5`. Applying gravity per-state rather than per-body is still fragile — see P11 |
-| P33 (old) | `MeleeAttack` leaked its visual node; abilities were picked at random | `9bb0f8a` | Moot — the whole ability system was deleted in the rewrite. The visual-leak bug cannot recur while the code does not exist |
+| P25 | Quit warning was an empty `pass` stub, discarding the run silently | `4a71fd0` | A real `QuitWarning` panel with "Go Back" / "Quit" buttons, correctly wired. Residual: P29 |
+| P11 (old) | Enemies had no gravity and the slime hovered in the void | `9bb0f8a` | Gravity moved into `EnemyIdle`, and `01_combat_room` gained a second floor slab under the spawn point |
+| P33 (old) | `MeleeAttack` leaked its visual node; abilities were picked at random | `9bb0f8a` | Moot — the whole ability system was deleted in the rewrite |
 
 ## The enemy AI rewrite
 
 `9bb0f8a` ("enemy ai improved") replaced the previous enemy implementation. Worth
-recording as a unit, because the rewrite was substantial and its new problems are
-listed above:
+recording as a unit, because the rewrite was substantial:
 
 | Deleted | Replaced by |
 | --- | --- |
@@ -1030,28 +889,31 @@ listed above:
 | `ability_container.gd` | *nothing* |
 | `enemy_ability.gd` | *nothing* |
 | `melee_attack.gd` | *nothing* |
-| `state.gd` (as the enemy base) | `enemy_state.gd` — now orphaned, see P43 |
+| `state.gd` (as the enemy base) | `enemy_state.gd` — still has an orphan twin, see P43 |
 
-Net effect: the enemy is simpler and reads better, and it now uses Godot's
-navigation instead of hand-rolled distance checks. But it also lost the enemy's
-entire behaviour vocabulary — detection, give-up, attack — and the replacement
-introduced three new blockers (P38, P39, P40) plus a missing model (P41).
+The enemy is simpler and reads better, and it uses Godot's navigation instead of
+hand-rolled distance checks. But it lost the enemy's entire behaviour vocabulary
+— detection, give-up, attack — and the replacement has three open blockers
+([P38](#p38--enemycombat-throws-every-physics-frame-degenerate-look_at),
+[P39](#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere),
+[P40](#p40--the-enemy-state-machine-has-no-way-back-to-combat)) plus a missing
+model ([P41](#p41--the-slime-scene-is-a-grey-box-placeholder)).
 
 **The ability system is gone, not fixed.** Damage, attack animations, and
-per-enemy attack selection no longer exist in any form. That is a larger gap than
-before the rewrite, not a smaller one.
+per-enemy attack selection no longer exist in any form.
 
 ## Regressions
 
-Fixes that were undone by a later commit. Worth calling out because they look
-like open problems to anyone who remembers the earlier documentation.
+Fixes that were undone by a later commit. Worth calling out because they look like
+open problems to anyone who remembers the earlier documentation.
 
 | Fixed in | Undone by | Symptom |
 | --- | --- | --- |
 | `e123347` narrowed the `Door3D` capsule to `0.2686` | `a38d196` put it back to `1.0` | Doors feel sticky — [P26](#p26--the-door-capsule-radius-fix-was-reverted) |
 | `e123347` set `visible = false` on the pause menu root | `a38d196` removed it | One frame of visible overlay on boot — [P44](#p44--pause_menutscn-still-has-no-visible--false) |
-| `9839d5a` wired `populate_save_data` (no-op, but called) | `3aad97a` / `a38d196` commented out both sides | Saves now write nothing at all — [P3](#p3--the-save-system-never-writes-player-stats) |
+| `9839d5a` wired `populate_save_data` (no-op, but called) | `3aad97a` / `a38d196` commented out both sides | Saves wrote nothing at all — **now fixed** in `01bbb2b`, see [Resolved problems](#resolved-problems) |
 | the slime had a model, trimesh collision, and animations | `9bb0f8a` replaced the scene with a grey box | The enemy has no visual and no animations — [P41](#p41--the-slime-scene-is-a-grey-box-placeholder) |
+| `a38d196` padded `storage` to `max_storage_slots` so `find(null)` worked | `01bbb2b` added `add_item()` / displacement paths using `append()` | The padding is bypassed and the cap is unenforced — [P30a](#p30a--add_item-appends-past-the-backpack-so-max_storage_slots-means-nothing) |
 
 ## Where the load checks stop
 
@@ -1062,7 +924,6 @@ godot --headless --quit-after 120
 godot --headless --quit-after 60 res://Scenes/Managers/game_manager.tscn
 ```
 
-Both currently exit `0`. You will see three benign warnings — two stale-UID
-warnings from `Slime_fbx.fbx`, and on a machine without a save,
-`Savefile doesnt exist at: user://save_slot_1.tres` (which is P15 announcing
-itself). See [Getting started](getting-started.md#what-these-checks-cannot-tell-you).
+Both currently exit `0`. See
+[Getting started](getting-started.md#what-these-checks-cannot-tell-you) for what
+that does and does not prove.

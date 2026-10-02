@@ -35,17 +35,45 @@ Defined in `project.godot` under `[input]`.
 | `interact` | `E` | `Player._unhandled_input()` → `PlayerInteractComponent.interact()` |
 | `pause` | `Esc` | `Player._unhandled_input()` → `PauseMenu.pause()` |
 | `reset` | `R` | `Player._unhandled_input()` → `get_tree().reload_current_scene()` |
-| `toggle_console` | `` ` `` (backtick; labelled `§` or `` ` `` depending on layout) | `DebugUI._input()` |
+| `toggle_console` | `` ` `` / `~` | `DebugUI._input()` |
 
-Two of these are development-only and ship in a normal build:
+`toggle_console` is bound to `physical_keycode: 167`, which is
+`KEY_QUOTELEFT` — the backtick / tilde key. Godot reports the key's *name* as
+`"Section"` on a US layout, which is confusing if you are reading
+`project.godot` and cross-checking against the docs. It is the same physical key.
 
+### The debug console is a toggle, not a permanent fixture
+
+**The debug log is not always on screen.** `DebugUI` is a `CanvasLayer` and the
+`toggle_console` action flips its `visible` property:
+
+```gdscript
+func _input(event: InputEvent) -> void:
+    if event.is_action_pressed("toggle_console"):
+        toggle_visibility()
+```
+
+It **starts visible**, so on a fresh boot the log is on screen and `~` hides it.
+This matters beyond aesthetics, because `DebugUI.visible` is the guard on two
+debug behaviours that ship in a normal build:
+
+- `E` adds `+5` to `base_max_health`, permanently. See
+  [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+- `E` kills **every enemy in the room**, with no range check. See
+  [P19](known-problems.md#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left).
+
+Both guards evaluate to `true` from the first frame, so hiding the console does
+**not** disable them — it only hides the log output. Deleting the code is the only
+fix.
+
+Three of these controls are development-only and ship in a release build:
+
+- **`~` toggles the debug log.** Harmless, but undocumented in-game.
 - **`R` reloads the current scene.** Not mentioned in any menu, not gated behind
   a debug flag. Because `Player._ready()` re-runs on reload, it also re-triggers
-  the save load — see
-  [P23 in known problems](known-problems.md#p23--r-reloads-the-scene-in-a-shipped-build).
-- **`E` increments `player_stats.base_max_health` by 5** every press, guarded
-  only by `if DebugUI.visible:` — which is always true. See
-  [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+  the save load, so it silently discards unsaved changes. See
+  [P23](known-problems.md#p23--r-reloads-the-scene-in-a-shipped-build).
+- **`E` mutates a stat**, as above.
 
 The dash currently does not change your speed — it writes to a read-only getter
 and the value is silently discarded. (Dashing requires momentum, so pressing
@@ -82,6 +110,10 @@ Anything you write that queries the `Enemy` layer — an attack hitbox, a homing
 projectile, a "find every enemy" query — will find nothing. See
 [Enemies → Collision](enemies.md#collision).
 
+Note that rooms no longer count enemies by the `enemy` **group** — they count
+`Enemy` **class** descendants with `find_children("*", "Enemy", true, false)`. The
+group on `Slime.tscn` is now vestigial.
+
 ## Editor plugins
 
 All under `addons/` and registered in `project.godot` under `[editor_plugins]`.
@@ -111,29 +143,43 @@ not parsed until you press Play Game. The second command exercises
 `GameManager`, the player, its state machine, and the `SaveManager.load_game(1)`
 call in `Player._ready()`.
 
-Both currently exit `0` and are otherwise silent. The only expected warning is
-the save-file one on a machine that has never saved:
+Both currently exit `0` and are otherwise silent. On a machine with a save, the
+second prints:
 
 ```
-# from the second command, on a machine with no save yet — this is P12
-WARNING: Savefile doesnt exist at: user://save_slot_1.tres
+loaded player stats
+Game loaded succefully from user://save_slot_1.tres
+```
+
+(the typo is in the source). On a machine with no save, you get the warning
+instead:
+
+```
+WARNING: No save at: user://save_slot_1.tres
      at: push_warning (core/variant/variant_utility.cpp:1033)
      GDScript backtrace (most recent call last):
-         [0] load_game (res://Scripts/Managers/save_manager.gd:35)
-         [1] _ready (res://Scripts/Characters/Player/player_script.gd:15)
+         [0] load_game (res://Scripts/Managers/save_manager.gd:30)
+         [1] _ready (res://Scripts/Characters/Player/player_script.gd:19)
 ```
 
-The save warning is not harmless in general — it means there is no save file, so
-the player runs on the scene's default stats. But it does **not** fail the load
-check, and it appears on every boot of a fresh install.
+A version mismatch produces a third message, and is worth recognising because it
+means the player's save was refused and will be overwritten on the next quit:
+
+```
+WARNING: Save at user://save_slot_1.tres is version 3, expected 4 — discarding
+```
+
+Both exit `0` regardless. See
+[Save & stats → Version gate](save-and-stats.md#version-gate-and-what-it-does-to-your-players).
 
 > The two stale-UID warnings about `Slime_fbx.fbx` that used to appear here are
 > **gone** — the enemy scene no longer instances the FBX, so it is not loaded.
 
 ### Loading devroom surfaces a bug the other two miss
 
-`devroom.tscn` is the only scene with a `NavigationRegion3D`, and loading it
-directly shows the enemy AI failing:
+`devroom.tscn` is the only scene with a `NavigationRegion3D`, and it is the only
+scene that still contains a `Slime`, so loading it directly exercises the enemy
+AI:
 
 ```bash
 godot --headless --quit-after 40 res://Scenes/Levels/devroom.tscn
@@ -144,21 +190,14 @@ ERROR: Node origin and target are in the same position, look_at() failed.
    at: look_at_from_position (scene/3d/node_3d.cpp:1260)
    GDScript backtrace (most recent call last):
        [0] physics_update (res://Scripts/Characters/Enemies/enemy_combat.gd:20)
-SCRIPT ERROR: Invalid access to property or key 'speed' on a base object of type
-'CharacterBody3D (Enemy)'.
-          at: EnemyCombat.physics_update (res://Scripts/Characters/Enemies/enemy_combat.gd:21)
+       [1] _physics_process (res://Scripts/Characters/Enemies/enemy_state_machine.gd:30)
 ```
 
-Two errors, repeating every physics frame:
+repeating every physics frame. The `speed` error that used to accompany it is
+fixed; this one is not. See
+[P38](known-problems.md#p38--enemycombat-throws-every-physics-frame-degenerate-look_at).
 
-- **`speed` does not exist** on `Enemy` — the enemy never moves. See
-  [P38](known-problems.md#p38--enemycombat-throws-twice-per-frame-missing-speed-and-a-degenerate-look_at).
-- **`look_at()` fails** because the agent's next path point equals its own
-  position. This is a second, separate defect in the same function, and it fires
-  even where a navmesh exists. Guard the `look_at` with a distance check.
-
-Neither appears in the other two checks, because the run rooms contain no enemy
-until you walk into `01_combat_room` — at which point the first error starts.
+Neither check surfaces it, because no run room contains an enemy any more.
 
 ### What these checks cannot tell you
 
@@ -167,9 +206,12 @@ A clean run means "it loads", not "it works". They will not catch:
 - Anything on the input path — the dash ([P5](known-problems.md#p5--the-dash-writes-to-a-read-only-getter)),
   the debug health mutation ([P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler)),
   or the duplicated input events ([P24](known-problems.md#p24--inputis_action_just_pressed-inside-_unhandled_input-fires-more-than-once)).
-- State bugs — the dead-end combat room ([P1](known-problems.md#p1--01_combat_room-is-a-dead-end))
-  and the room-enemy race ([P2](known-problems.md#p2--room-enemy-counting-counts-the-room-being-freed)).
-- Silent data loss — the save bridge writes nothing ([P3](known-problems.md#p3--the-save-system-never-writes-player-stats)).
+- Data bugs — `add_item()` appending past its own capacity
+  ([P30a](known-problems.md#p30a--add_item-appends-past-the-backpack-so-max_storage_slots-means-nothing)),
+  or equipment not being saved
+  ([P17](known-problems.md#p17--equipment-is-not-saved)).
+- State bugs — room progress and the fact that quitting mid-run does not save the
+  run ([P18](known-problems.md#p18--run-progress-is-not-part-of-the-save)).
 - Anything that only happens after walking through a door.
 
 ### Why a `--script` harness will not work
@@ -177,8 +219,8 @@ A clean run means "it loads", not "it works". They will not catch:
 `--script` replaces the main loop, so the autoload singletons (`DebugUI`,
 `RunManager`, `SaveManager`, `SettingsManager`) do not resolve. Any script that
 compiles against them reports a spurious `Identifier not found: SaveManager`, and
-anything that `load()`s a script touching them fails to compile entirely. Drive
-a real scene instead — which is why every runtime claim in this documentation was
+anything that `load()`s a script touching them fails to compile entirely. Drive a
+real scene instead — which is why every runtime claim in this documentation was
 verified by running `game_manager.tscn`, not by a harness.
 
 ## Assets

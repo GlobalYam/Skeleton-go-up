@@ -52,6 +52,13 @@ player), with `process_mode = 3` (`PROCESS_MODE_ALWAYS`).
 - It is found via `get_tree().get_first_node_in_group("pause_menu")`, cached on
   the player in `_ready`, not by a hard node path.
 
+`SaveManager.save_game(1)` here is the **only** place in the game that writes a
+save, and it is the only place a player can lose progress: if the quit happens
+mid-run it is routed through the warning panel instead, which deliberately does
+not save. See
+[P15](known-problems.md#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready)
+for the load side, which has no UI at all.
+
 The main menu is referenced **by path constant**, not by export:
 
 ```gdscript
@@ -112,7 +119,7 @@ Two things are still imperfect:
   showing.
 
 See
-[P29](known-problems.md#p29--the-quit-warning-is-implemented-but-the-run-is-not-discarded-cleanly).
+[P29](known-problems.md#p29--the-quit-warning-works-but-the-run-is-not-discarded-cleanly).
 
 The pause menu root still has **no `visible = false`** in the scene file. It is
 harmless because `_ready()` hides it, but a frame exists where the overlay is
@@ -138,8 +145,10 @@ visible on boot — see
 Both the icon and the dialogue box are hidden on `_ready`. `hide_all()` clears
 both at once.
 
-This is the natural home for a future inventory or stat HUD, and
-`PlayerStats.stats_changed` already exists as a signal to hang it on — see
+This is the natural home for a future inventory or stat HUD. `PlayerStats`
+declares a `stats_changed` signal that is still never emitted — emitting it at the
+end of `update_equipment_bonuses()` would cover both equipment changes and
+`base_*` upgrades. See
 [P22](known-problems.md#p22--playerstatscurrent_health-and-stats_changed-are-orphaned).
 
 ## The interaction system
@@ -204,9 +213,11 @@ Two limitations:
   left is the one being tracked. With two interactables in range, walking out of
   one hides the other's prompt and drops the tracking for both. Latent today
   because the shopkeeper is the only interactable, but it will bite as soon as
-  loot is added.
+  the first loot pickup is added. See
+  [P34](known-problems.md#p34--playerinteractcomponent_on_area_exited-is-unconditional).
 
-`_ready()` and `_process()` are both empty stubs left in the file.
+`_ready()` and `_process()` are both empty stubs left in the file, both carrying
+`@warning_ignore("unused_parameter")` on `_process` since `01bbb2b`.
 
 ## The shopkeeper
 
@@ -244,19 +255,35 @@ log_duration * 1000`, appends `{text, expires_at}`, rebuilds the `RichTextLabel`
 and starts a cleanup coroutine that awaits `create_timer()` until each entry
 expires.
 
-- `toggle_console` (`` ` ``) flips the whole `CanvasLayer`'s visibility.
-- **The `CanvasLayer` is visible by default** and `debug_ui.tscn` never hides it,
-  so the log is on screen in a normal build. That matters beyond aesthetics: it
-  is the (ineffective) condition guarding the debug stat mutations in
-  [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+- **It is a toggle, not a permanent fixture.** `toggle_console` — the
+  `` ` `` / `~` key — flips the whole `CanvasLayer`'s `visible` property:
+
+  ```gdscript
+  func _input(event: InputEvent) -> void:
+      if event.is_action_pressed("toggle_console"):
+          toggle_visibility()
+  ```
+
+- **It starts visible.** `debug_ui.tscn` never sets `visible = false`, so on a
+  fresh boot the log is on screen and `` ` `` hides it. That starting state matters
+  more than aesthetics: `DebugUI.visible` is the guard on two debug behaviours
+  that ship in a normal build, and both are live from the first frame. Hiding the
+  log does not disable them.
+  - `E` adds `+5` to `base_max_health`, permanently — see
+    [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+  - `E` kills every enemy in the room, with no range check — see
+    [P19](known-problems.md#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left).
+- The input action is bound to `physical_keycode: 167` (`KEY_QUOTELEFT`), which
+  Godot reports as `"Section"` on a US layout. It is the tilde / backtick key.
 - The queue cap is `if _log_queue.size() > 30: remove_at(0)`, checked **before**
   the append, so it peaks at 31 lines.
 - `_timer_active` prevents starting a second cleanup loop; it is reset to `false`
   when the queue drains.
 
 Systems that log to it: enemy initialization, enemy state-machine setup and every
-state transition, ability loading and execution, room initialization (`BaseRoom`
-logs its own node name), door depth changes, and the Settings stubs.
+state transition, room initialization (`BaseRoom` logs its own node name), door
+depth changes, the player's stat mutation, the `GameData`/save messages, and the
+Settings stubs.
 
 The script's own header comment notes it came from an AI assistant and is
 unrelated to the game. The player controller and state machines were originally
@@ -267,11 +294,13 @@ adapted from a previous project referred to as "TOTE".
 There is **no UI at all** for:
 
 - **Inventory or equipment.** No grid, no tooltip, no equip/unequip button. This
-  is the biggest UI gap — see [Inventory](inventory.md#7-ui-layer).
+  is the biggest UI gap — see
+  [Finishing the inventory → Step 6](inventory.md#step-6--add-icons-then-the-ui).
 - **Stats.** No health bar, no numbers, despite `PlayerStats` existing and
-  `GameUI` being the obvious host.
+  `GameUI` being the obvious host. `PlayerStats.stats_changed` is declared and
+  never emitted — emit it and this becomes easy.
 - **Save/load.** The only real call site is the pause menu's Quit button, and the
-  player force-loads slot 1 on spawn. See
-  [P15](known-problems.md#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready).
+  player force-loads slot 1 on spawn. There is one slot by design and no picker.
+  See [Save & stats → One slot](save-and-stats.md#one-slot-by-design).
 - **Settings.** Both menus print `"No Settings Yet"`.
 - **Run progress.** No depth counter, no map, no minimap.

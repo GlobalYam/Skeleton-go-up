@@ -66,7 +66,12 @@ referencing scene through `ext_resource` entries and instanced nodes, you will g
   `_ready`. Doing only the second works, but leaves a frame where the overlay is
   visible on boot — which is exactly what happened when `visible = false` was
   removed from `pause_menu.tscn`. See
-  [P29](known-problems.md#p44--pause_menutscn-still-has-no-visible--false).
+  [P44](known-problems.md#p44--pause_menutscn-still-has-no-visible--false).
+- **A debug overlay that is meant to be off should start off.** `DebugUI` starts
+  visible, so `if DebugUI.visible:` is `true` on the first frame of a release
+  build — and it guards two debug behaviours that ship. A toggle bound to a key
+  does not substitute for `visible = false` in the scene file. See
+  [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
 - The inverse-condition form (`if visible: pause() else: unpause()`) gets this
   wrong as soon as the node is visible by default. `PauseMenu` uses explicit
   `pause()` / `resume()`, which is the safer shape.
@@ -91,7 +96,15 @@ referencing scene through `ext_resource` entries and instanced nodes, you will g
 - **`RoomType` lives on `RoomData`, not on `RunManager`.** It used to be declared
   as two separate enums in `room_data.gd` and `run_manager.gd`; the duplicate was
   removed and `run_manager.gd` now references `RoomData.RoomType` throughout.
-  `room_data.gd` is the single source of truth.
+  `room_data.gd` is the single source of truth. It gained `HUB` in `5659325`, and
+  adding an enum value there means checking every `_get_rooms_by_type()` caller —
+  the generator has no code path that requests it.
+- **`@export` does not mean "saved".** It only affects serialisation if the object
+  itself reaches a `ResourceSaver`. `InventoryManager.storage` and `.equipment`
+  are `@export`ed, but the manager is a `Node` and never reaches one, so neither
+  is in any save file. The only carrier on the save path is
+  `PlayerStats.inventory`. See
+  [P17](known-problems.md#p17--equipment-is-not-saved).
 
 ## Duck-typed contracts fail silently
 
@@ -103,25 +116,35 @@ have the same weakness.
 ```gdscript
 var player = get_tree().get_first_node_in_group("player")
 if player and player.has_method("populate_save_data"):
-    player.populate_save_data(current_save.player_stats)
+    player.populate_save_data(snapshot.player_stats)
 ```
 
 A `has_method` guard can tell you whether a method **exists**. It cannot tell you
 whether it **does anything**. A misspelled name and an empty body are
 indistinguishable at the call site.
 
-This is not theoretical — it has bitten twice:
+This has bitten three times:
 
 1. The method was misspelled `load_form_save_data` (not `from`), so the guard
    failed, loading silently did nothing, and `load_game()` still returned `true`
    and printed a success message.
 2. The method was then "fixed" to a one-liner `stats = player_stats`, which
    rebinds a **parameter** and does nothing at all. The guard passed. The player
-   was never written to. See
-   [P3](known-problems.md#p3--the-save-system-never-writes-player-stats).
+   was never written to.
+3. Both sides were then commented out, so `has_method` returned `false` and
+   nothing happened — while `save_game()` reported success and wrote a file.
 
-The current state is the third variant: the method is commented out **and** the
-caller is commented out, so `has_method` now returns `false` and nothing happens.
+Both methods exist and work today, fixed in `01bbb2b`. The contract is still
+unenforced, so assert it in debug builds once it settles. See
+[P9](known-problems.md#p9--the-duck-typed-bridge-cannot-tell-a-no-op-from-a-no-op-that-works).
+
+**A second rule came out of the same bug: copy, do not alias.** `SaveManager`
+passes `current_save.player_stats` — a completely different object from the
+`PlayerStats` the player holds. `populate_save_data()` therefore copies field by
+field *into* the parameter (`target = player_stats.duplicate(true)` would rebind
+a parameter and be discarded on return), and `load_from_save_data()`
+`duplicate()`s rather than pointing at the save's object. See
+[Save & stats → The save bridge](save-and-stats.md#3-the-save-bridge-is-duck-typed).
 
 ### `set_references` on enemy states — removed
 
@@ -139,16 +162,33 @@ the ability system; states now reach up instead:
 
 ```gdscript
 func enter():
-    enemy = get_parent().enemy
+    enemy = get_parent().get_parent()
     player = get_tree().get_first_node_in_group("player")
 ```
 
 **The lesson still applies to the pattern that replaced it:** neither approach is
-enforced by the type system. `get_parent().enemy` hard-codes the state machine's
-position in the tree and the name of its member, and fails at runtime rather than
-load time. If you add a third kind of state, declare the contract on the base
-class as a no-op so a missing implementation is visible in the type. See
+enforced by the type system. `get_parent().get_parent()` hard-codes the state
+machine's position in the tree, and fails at runtime rather than load time. If you
+add a third kind of state, declare the contract on the base class as a no-op so a
+missing implementation is visible in the type. See
 [P28](known-problems.md#p28--the-set_references-convention-is-gone).
+
+### Ownership goes one way
+
+Related to the above, and worth stating on its own because the project has
+slipped in both directions.
+
+- **`InventoryManager` must not reach for the player.** It carries two dead
+  `@onready` back-references — `player` and `player_stats` — that nothing reads.
+  `player_stats` is captured once and never refreshed, so after a save load it
+  points at the **discarded** object. The right shape already exists:
+  `apply_equipment_bonuses(stats: PlayerStats)` takes the stats as an argument,
+  and `Player` subscribes to `stats_changed`. The player owns its stats; the
+  manager owns items. See
+  [P45](known-problems.md#p45--inventorymanager-carries-two-dead-stale-onready-back-references).
+- **`GameManager`'s two plain vars are the source of truth for run state**, not
+  its `game_data` export. The bridge writes into the parameter it is handed. See
+  [P46](known-problems.md#p46--gamemanagergame_data-is-an-unused-export).
 
 ### `InteractComponent`
 
@@ -201,6 +241,13 @@ menu triggers a save that reads the stats, and the interact handler increments
    (a dash, a buff) somewhere to live that is *not* a saved field. The dash needs
    a multiplier field, not a stat write.
 
+4. **A capacity constant is not a capacity unless every write path enforces it.**
+   `InventoryManager.max_storage_slots` is respected by `_unequip_to_storage()` but
+   bypassed by `add_item()` and by `equip_item()`'s displacement path, both of
+   which `append()`. A GUI that iterates `storage` will render twenty empty slots
+   before the first real item. See
+   [P30a](known-problems.md#p30a--add_item-appends-past-the-backpack-so-max_storage_slots-means-nothing).
+
 ## Read-only properties fail silently
 
 Distinct enough from the above to call out on its own.
@@ -233,7 +280,9 @@ element type as the expected typed array argument.
 ```
 
 GDScript does not narrow untyped arrays at call boundaries even when every element
-is the right type. See [Equipment bonuses](equipment-bonuses.md#trap-1--dictionaryvalues-is-a-hard-type-error).
+is the right type. `InventoryManager.get_equipped_items()` exists to build the
+typed array properly — do not bypass it. See
+[Finishing the inventory → the wiring](inventory.md#the-wiring-to-stats).
 
 ## Case-sensitive paths
 

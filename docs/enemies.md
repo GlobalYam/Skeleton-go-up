@@ -1,22 +1,25 @@
 # Enemies
 
-> **The enemy AI was rewritten.** The old wander / follow / attack state machine
-> and the entire ability system were deleted. Five files are new, six are gone.
-> Verified against `4a71fd0`. If you are looking for `EnemyFollow`,
-> `AbilityContainer` or `MeleeAttack`, they no longer exist — see
+> **The enemy AI was rewritten, and the enemies were then removed from the run.**
+> The old wander / follow / attack state machine and the entire ability system
+> were deleted in `9bb0f8a`. Then `5659325` took the `Slime` out of
+> `01_combat_room.tscn` and `01bbb2b` took it out of `hub.tscn`. **Verified:**
+> `devroom.tscn` is now the only scene that instances an enemy.
+> If you are looking for `EnemyFollow`, `AbilityContainer` or `MeleeAttack`, they
+> no longer exist — see
 > [Resolved problems](known-problems.md#resolved-problems).
 
 `Scripts/Characters/Enemies/`. Five files, about 80 lines total.
 
 | File | Class | Role |
 | --- | --- | --- |
-| `enemy_base.gd` | `Enemy` | The enemy root body, the `NavigationAgent3D` handle, and the `killed` signal |
+| `enemy_base.gd` | `Enemy` | The enemy root body, the `NavigationAgent3D` handle, `speed`, and the `killed` signal |
 | `enemy_state_machine.gd` | *(none)* | Generic `Node` that dispatches to child states |
 | `enemy_state.gd` | `EnemyState` | Abstract enemy-state base |
 | `enemy_idle.gd` | `EnemyIdle` | Stand still, apply gravity |
 | `enemy_combat.gd` | `EnemyCombat` | Path toward the player with `NavigationAgent3D` |
 
-## The critical bug: `EnemyCombat` throws twice every physics frame
+## The remaining bug: `EnemyCombat` throws every physics frame
 
 ```gdscript
 # enemy_combat.gd:20-21
@@ -24,43 +27,50 @@ enemy.look_at(Vector3(next_nav_point.x, enemy.global_position.y, next_nav_point.
 enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.speed
 ```
 
-**`Enemy` has no `speed` property.** `enemy` is declared `var enemy: Node`, so the
-access is dynamic and the failure is a runtime error, not a parse error.
+Two errors used to sit on those two lines. **`speed` is fixed** — `Enemy` now has
+`var speed = 10` — so the `Invalid access to property or key 'speed'` error is
+gone. **The `look_at` failure is not**, and it is an independent defect on the
+line above:
 
-**Verified** — entering `01_combat_room` produced **97 script errors in about
-1.6 seconds**, one per physics frame, and each frame logs *two*:
+**Verified** — loading `devroom.tscn`, the one scene with a baked navmesh:
 
 ```
-SCRIPT ERROR: Invalid access to property or key 'speed' on a base object of type
-'CharacterBody3D (Enemy)'.
-          at: EnemyCombat.physics_update (res://Scripts/Characters/Enemies/enemy_combat.gd:21)
-
 ERROR: Node origin and target are in the same position, look_at() failed.
    at: look_at_from_position (scene/3d/node_3d.cpp:1260)
    GDScript backtrace (most recent call last):
        [0] physics_update (res://Scripts/Characters/Enemies/enemy_combat.gd:20)
+       [1] _physics_process (res://Scripts/Characters/Enemies/enemy_state_machine.gd:30)
 ```
 
-The `look_at` failure is a **separate defect on the line above**, and it is not
-caused by the missing `speed`. `get_next_path_position()` returns the agent's own
-position wherever there is no mesh to path on, so `look_at()` is called with the
-enemy's own location and refuses. It fires even in `devroom.tscn`, the one scene
-that has a baked navmesh.
+one per physics frame, indefinitely.
 
-The consequences:
+`get_next_path_position()` returns the agent's own position wherever there is no
+mesh to path on — **and in `devroom` too**, because the `Slime` is parented
+*under* the `NavigationRegion3D`, so the two points coincide. `look_at()` is
+therefore called with the enemy's own location and refuses.
 
-- `velocity` stays whatever line 16 set it to, `Vector3.ZERO`, so
+Two consequences:
+
+- `velocity` keeps whatever the idle branch set it to, `Vector3.ZERO`, so
   `move_and_slide()` moves the enemy nowhere.
-- **Verified:** the slime's `global_position` was byte-identical 1.6 s apart:
-  `(-10.73259, 0.500856, -0.979675)`.
-- The console and debug log are spammed at 60 Hz.
+- The console is spammed at 60 Hz. (`EnemyBase._ready()` also logs to the debug
+  overlay, so the two interleave.)
 
-**Fix — both lines.** Add the export to `enemy_base.gd` (the deleted
-`EnemyFollow.move_speed` was `8.0`, `EnemyIdle.move_speed` was `5.0`; `8.0` is
-the sensible chase speed), and guard the `look_at` with a distance check. Note
-that fixing `speed` alone will not make the enemy move — without a navmesh the
-normalised direction is zero anyway. See
-[P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere).
+**Fix — guard both the `look_at` and the divide:**
+
+```gdscript
+enemy.nav_agent.set_target_position(player.global_position)
+var next_nav_point: Vector3 = enemy.nav_agent.get_next_path_position()
+var to_next := next_nav_point - enemy.global_position
+to_next.y = 0.0
+if to_next.length() > 0.01:                       # guard both look_at and the divide
+    enemy.look_at(Vector3(next_nav_point.x, enemy.global_position.y, next_nav_point.z), Vector3.UP)
+    enemy.velocity = to_next.normalized() * enemy.speed
+```
+
+See
+[P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere)
+— no run room has a mesh, so fixing this alone will not make an enemy move.
 
 ## Enemy base
 
@@ -70,6 +80,7 @@ extends CharacterBody3D
 
 @onready var nav_agent = $NavigationAgent3D
 signal killed
+var speed = 10
 
 func _ready() -> void:
     DebugUI.print("Enemy " + name + " initialized")
@@ -86,15 +97,19 @@ func _physics_process(_delta: float) -> void:
 `nav_agent` is untyped and assumes every enemy scene has a
 `NavigationAgent3D` at that exact path. `Slime.tscn` does.
 
+`speed` is a plain `var`, not an `@export`. It is not inspector-tunable and not
+saved — fine for a scratch value, but it will need revisiting when the enemy is
+finished.
+
 **There is no health, no damage intake and no death handling.** The only removal
 path is the debug block. Three problems in it:
 
-- **`killed.emit()` has no listeners.** **Verified:**
-  `slime.get_signal_connection_list("killed").size() == 0`. Nothing calls
-  `BaseRoom.on_enemy_killed()`, so a room with an enemy never clears — that is
-  [P1](known-problems.md#p1--01_combat_room-is-a-dead-end), still open.
-- **The guard does not gate anything.** `DebugUI.visible` is always true. See
-  [P16](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+- **It is the only way to kill an enemy**, and `BaseRoom` now listens to `killed`,
+  so it *does* clear the room — which is why it has not been deleted. Anything you
+  build needs a real death path before this can go.
+- **The guard does not gate anything.** `DebugUI` starts visible, so
+  `DebugUI.visible` is `true` on the first frame of a normal build. See
+  [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
 - **It has no range check**, so `E` anywhere kills every enemy in the room, and
   it uses `Input.is_action_just_pressed()` inside `_physics_process`, which
   re-fires on unrelated events.
@@ -111,14 +126,13 @@ else:
     enemy.velocity = Vector3.ZERO
 ```
 
-`EnemyCombat` does not apply gravity; it bounces to `EnemyIdle` when airborne
-instead. That works — the enemy falls, lands, and re-enters combat — but it means
-gravity is a *state* behaviour rather than a property of the body, which is
-unusual. If a future state forgets the airborne check, the enemy floats.
+`EnemyCombat` handles the airborne case by transitioning back to idle instead, so
+in practice enemies do fall and land. But it means gravity is a *state* behaviour
+rather than a property of the body, which is unusual. If a future state forgets
+the airborne check, the enemy floats.
 
-The old `P11`/slime-hovers problem is resolved in practice. **Verified:** the
-slime rests at `y = 0.500856`, which is the half-height of its 1×1×1 box
-`BoxShape3D` sitting on a floor slab whose top surface is `y = 0`.
+Moving gravity into `Enemy._physics_process` (as the player does) would make it
+impossible to forget.
 
 ### Collision
 
@@ -164,15 +178,16 @@ it the `set_references` convention.
 
 ```gdscript
 func enter():
-    enemy = get_parent().enemy
+    enemy = get_parent().get_parent()
     player = get_tree().get_first_node_in_group("player")
 ```
 
-So a state reaches *up one level* to the state machine and takes the body from
-its public `enemy` member. It is one line shorter than the old `set_references`
-dance, and it does not depend on the machine knowing what a state needs — but it
-hard-codes the state machine's position in the tree and its member name, the same
-trade-off the player states make with `$"../.."`.
+So a state skips the state machine entirely and takes the body from the
+grandparent. That is one line shorter than the old `set_references` dance and it
+does not depend on the machine knowing what a state needs — but it hard-codes the
+state machine's position in the tree, which is the same trade-off the player
+states make with `$"../.."`. The machine's public `enemy` member still exists and
+is still set to `get_parent()` in its `_ready()`; nothing reads it any more.
 
 Transition names are the lowercased node names: `EnemyIdle` → `"enemyidle"`,
 `EnemyCombat` → `"enemycombat"`.
@@ -192,7 +207,7 @@ var enemy: Node
 var player = Player
 
 func enter():
-    enemy = get_parent().enemy
+    enemy = get_parent().get_parent()
     player = get_tree().get_first_node_in_group("player")
 
 func physics_update(_delta: float):
@@ -214,7 +229,7 @@ Two notes:
 
 ```gdscript
 func enter():
-    enemy = get_parent().enemy
+    enemy = get_parent().get_parent()
     player = get_tree().get_first_node_in_group("player")
 
 func physics_update(_delta: float):
@@ -228,17 +243,17 @@ func physics_update(_delta: float):
         enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.speed
 ```
 
-Reads well — retarget, take the next path point, face it, move toward it. Four
-problems, two of which are the errors documented above:
+Reads well — retarget, take the next path point, face it, move toward it. Three
+problems:
 
-- **`enemy.speed` does not exist** and `look_at()` is called with the agent's own
-  position. See [the critical bug](#the-critical-bug-enemycombat-throws-twice-every-physics-frame).
+- **`look_at()` is called with the agent's own position.** See
+  [the remaining bug](#the-remaining-bug-enemycombat-throws-every-physics-frame).
 - **It chases forever.** There is no range check, no give-up condition and no
   `exit()`. `EnemyFollow` used to bail out past `max_follow_range` (15) and if
   the player was lost. Neither exists now.
 - **`player` can be `null`.** `get_first_node_in_group("player")` returns null if
-  the player is not in the tree, and `player.global_position` on line 18 then
-  throws. `devroom.tscn` has its own player instance, so this is reachable.
+  the player is not in the tree, and `player.global_position` then throws.
+  `devroom.tscn` has its own player instance, so this is reachable.
 
 ### The state machine is not symmetric
 
@@ -265,22 +280,15 @@ no radius, no height, no avoidance, no `path_desired_distance`, no
 `target_desired_distance`, and no `NavigationObstacle3D`.
 
 **A `NavigationRegion3D` with a baked `NavigationMesh` exists in exactly one
-place: `devroom.tscn`.** **Verified** across all six room resources:
+place: `devroom.tscn`.** No scene under `Scenes/Levels/Rooms/` has one, and
+neither does the hub.
 
-```
-Combat/01Combat      NavigationRegion=false enemies=1
-Combat/02Combat      NavigationRegion=false enemies=0
-Treasure/01Treasure  NavigationRegion=false enemies=0
-Elite/01Elite        NavigationRegion=false enemies=0
-Boss/01Boss          NavigationRegion=false enemies=0
-```
-
-So `01_combat_room` — the only room with an enemy — has **no navigable surface at
-all**. `nav_agent.get_navigation_map()` returns the default world map (non-null),
-which is why the calls do not throw, but there is no mesh in it to path on.
-`get_next_path_position()` returns the agent's own position, so
-`next_nav_point - enemy.global_position` is zero and the normalised velocity is
-`Vector3.ZERO` even once `speed` is fixed.
+`nav_agent.get_navigation_map()` returns the default world map (non-null), which
+is why the calls do not throw, but there is no mesh in it to path on in any run
+room. `get_next_path_position()` returns the agent's own position, so the
+normalised velocity is `Vector3.ZERO` — the enemy stands still, which is also why
+the `look_at` guard is required even in `devroom`, where the agent is parented
+under the region it is pathing on.
 
 Two changes are needed for pathfinding to work in the real rooms: a
 `NavigationRegion3D` on each room's floor with a baked `NavigationMesh`, and
@@ -288,9 +296,14 @@ Two changes are needed for pathfinding to work in the real rooms: a
 to reach their exact position.
 
 In `devroom.tscn` the `Slime` is parented **under** the `NavigationRegion3D`,
-alongside the floor geometry. That is not the usual arrangement — regions
-normally contain source geometry, not agents — but it does keep both in one
-place while baking.
+alongside the floor geometry. That is not the usual arrangement — regions normally
+contain source geometry, not agents — but it does keep both in one place while
+baking.
+
+**And there is currently no enemy to path.** The `Slime` was removed from
+`01_combat_room.tscn` and from the hub, so `devroom` is the only scene where any
+of this is reachable at all. See
+[P19](known-problems.md#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left).
 
 ## The Slime scene is a placeholder
 
@@ -356,35 +369,25 @@ existing `connect` and `emit` call.
 
 ## Placing an enemy in a room
 
-Dropping a `Slime` into a room is not enough. Three things must also be true:
+No room scene currently contains an enemy, so this is the checklist for putting
+one back. Three things must be true, and only the first already is:
 
 1. **The root node must be in the `enemy` group.** `Slime.tscn` satisfies this;
-   the group lives on the root, not the script.
+   the group lives on the root, not the script. Note that `BaseRoom` no longer
+   reads it — it counts `Enemy` **class** descendants — so the group is now
+   vestigial.
 2. **Something must connect `Enemy.killed` to `BaseRoom.on_enemy_killed()`.**
-   Nothing does, which is [P1](known-problems.md#p1--01_combat_room-is-a-dead-end).
+   `BaseRoom._ready()` already does this for every `Enemy` it finds, so this is
+   handled.
 3. **The room needs a `NavigationRegion3D` with a baked mesh.** None of the six
-   run rooms have one.
+   run rooms have one. See
+   [P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere).
 
-Until (2) is fixed, **any room you put an enemy in is a dead end.** The fix, in
-`BaseRoom._ready()`:
+Because (2) is handled, **a room you put an enemy in will clear correctly** —
+press `E` and the enemy emits `killed`, `on_enemy_killed()` decrements to zero,
+and the doors spawn. But it will not *move* (no navmesh, plus the `look_at`
+guard), and `E` kills it from anywhere in the room.
 
-```gdscript
-func _ready() -> void:
-    for i in door_spawn_markers.get_children():
-        if i is Marker3D:
-            door_spawners.append(i)
-
-    # Scope to this room, and connect the kill signal.
-    var enemies := find_children("*", "Enemy", true, false)
-    enemies_remaining = enemies.size()
-    for enemy in enemies:
-        if not enemy.killed.is_connected(on_enemy_killed):
-            enemy.killed.connect(on_enemy_killed)
-
-    DebugUI.print(name)
-    if enemies_remaining <= 0:
-        on_room_cleared()
-```
-
-Scope the query with `find_children` or you inherit
-[P2](known-problems.md#p2--room-enemy-counting-counts-the-room-being-freed).
+That debug block is the only death path in the project. Building a real one is
+the first thing that has to happen before it can be removed — see
+[P19](known-problems.md#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left).
