@@ -52,6 +52,13 @@ player), with `process_mode = 3` (`PROCESS_MODE_ALWAYS`).
 - It is found via `get_tree().get_first_node_in_group("pause_menu")`, cached on
   the player in `_ready`, not by a hard node path.
 
+`SaveManager.save_game(1)` here is the **only** place in the game that writes a
+save, and it is the only place a player can lose progress: if the quit happens
+mid-run it is routed through the warning panel instead, which deliberately does
+not save. See
+[P15](known-problems.md#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready)
+for the load side, which has no UI at all.
+
 The main menu is referenced **by path constant**, not by export:
 
 ```gdscript
@@ -65,32 +72,59 @@ const MAIN_MENU_SCENE := "res://Scenes/UI/main_menu.tscn"
 That cycle really happened and broke the whole project once. Read the comment
 before changing it.
 
-### The unimplemented quit warning
+### The quit warning
 
-`_on_quit_button_pressed` calls `show_warning()` when
-`RunManager.is_run_active`, and then quits anyway:
+Implemented in `4a71fd0`. Quitting mid-run no longer silently discards the run:
 
 ```gdscript
+@onready var quit_warning: Panel = $HBoxContainer/VBoxContainer/QuitWarning
+@onready var button_container: VBoxContainer = $HBoxContainer/VBoxContainer/ButtonContainer
+
+func _ready() -> void:
+    pause_menu.hide()
+    quit_warning.hide()
+    button_container.show()
+    get_tree().paused = false
+
 func _on_quit_button_pressed() -> void:
     if RunManager.is_run_active:
-        show_warning()          # `pass`
+        quit_warning.show()
+        button_container.hide()
+        return
     SaveManager.save_game(1)
+    get_tree().paused = false
+    get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+
+func _on_warning_return_button_pressed() -> void:
+    button_container.show()
+    quit_warning.hide()
+
+func _on_warning_quit_button_pressed() -> void:
     get_tree().paused = false
     get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 ```
 
-`show_warning()` is an empty stub, so quitting mid-run silently throws the run
-away. `RunManager.is_run_active` is also set `true` by `start_new_run()` and
-**never reset**, so once a run has started the flag is true forever. See
-[P25](known-problems.md#p25--the-quit-warning-is-an-empty-stub-and-is_run_active-is-never-reset).
+The `QuitWarning` panel in the scene is real: a `RichTextLabel` reading *"Are you
+sure you want to quit? / All progress during the run will be lost!"* and two
+labelled buttons, **Go Back** and **Quit**. All five signal connections are wired.
 
-The scene file has an orphaned `Panel` containing a `RichTextLabel` reading
-`"Monek"` and two unnamed buttons — the beginning of that dialog, with no script
-attached. The buttons were also re-parented into a new `ButtonContainer`
-`VBoxContainer`, and the root's `visible = false` was removed. The latter is
-harmless only because `_ready()` hides the menu anyway, but it means a frame
-exists where the menu is visible. See
-[P29](known-problems.md#p29--pause_menutscn-lost-its-visible--false-and-has-an-orphaned-panel).
+Two things are still imperfect:
+
+- **`RunManager.is_run_active` is never reset.** It is set `true` by
+  `start_new_run()` and there is no path back to `false`, so the warning fires
+  for the rest of the session once a run has begun.
+- **The two quit paths behave differently.** The button-container Quit saves; the
+  warning-panel Quit deliberately does not, which is correct — but it means the
+  same user action has two different save semantics depending on which panel is
+  showing.
+
+See
+[P29](known-problems.md#p29--the-quit-warning-works-but-the-run-is-not-discarded-cleanly).
+
+The pause menu root still has **no `visible = false`** in the scene file. It is
+harmless because `_ready()` hides it, but a frame exists where the overlay is
+visible on boot — see
+[P44](known-problems.md#p44--pause_menutscn-still-has-no-visible--false).
 
 ## GameUI — the player HUD
 
@@ -111,8 +145,10 @@ exists where the menu is visible. See
 Both the icon and the dialogue box are hidden on `_ready`. `hide_all()` clears
 both at once.
 
-This is the natural home for a future inventory or stat HUD, and
-`PlayerStats.stats_changed` already exists as a signal to hang it on — see
+This is the natural home for a future inventory or stat HUD. `PlayerStats`
+declares a `stats_changed` signal that is still never emitted — emitting it at the
+end of `update_equipment_bonuses()` would cover both equipment changes and
+`base_*` upgrades. See
 [P22](known-problems.md#p22--playerstatscurrent_health-and-stats_changed-are-orphaned).
 
 ## The interaction system
@@ -177,9 +213,11 @@ Two limitations:
   left is the one being tracked. With two interactables in range, walking out of
   one hides the other's prompt and drops the tracking for both. Latent today
   because the shopkeeper is the only interactable, but it will bite as soon as
-  loot is added.
+  the first loot pickup is added. See
+  [P34](known-problems.md#p34--playerinteractcomponent_on_area_exited-is-unconditional).
 
-`_ready()` and `_process()` are both empty stubs left in the file.
+`_ready()` and `_process()` are both empty stubs left in the file, both carrying
+`@warning_ignore("unused_parameter")` on `_process` since `01bbb2b`.
 
 ## The shopkeeper
 
@@ -217,19 +255,35 @@ log_duration * 1000`, appends `{text, expires_at}`, rebuilds the `RichTextLabel`
 and starts a cleanup coroutine that awaits `create_timer()` until each entry
 expires.
 
-- `toggle_console` (`` ` ``) flips the whole `CanvasLayer`'s visibility.
-- **The `CanvasLayer` is visible by default** and `debug_ui.tscn` never hides it,
-  so the log is on screen in a normal build. That matters beyond aesthetics: it
-  is the (ineffective) condition guarding the debug stat mutations in
-  [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+- **It is a toggle, not a permanent fixture.** `toggle_console` — the
+  `` ` `` / `~` key — flips the whole `CanvasLayer`'s `visible` property:
+
+  ```gdscript
+  func _input(event: InputEvent) -> void:
+      if event.is_action_pressed("toggle_console"):
+          toggle_visibility()
+  ```
+
+- **It starts visible.** `debug_ui.tscn` never sets `visible = false`, so on a
+  fresh boot the log is on screen and `` ` `` hides it. That starting state matters
+  more than aesthetics: `DebugUI.visible` is the guard on two debug behaviours
+  that ship in a normal build, and both are live from the first frame. Hiding the
+  log does not disable them.
+  - `E` adds `+5` to `base_max_health`, permanently — see
+    [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+  - `E` kills every enemy in the room, with no range check — see
+    [P19](known-problems.md#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left).
+- The input action is bound to `physical_keycode: 167` (`KEY_QUOTELEFT`), which
+  Godot reports as `"Section"` on a US layout. It is the tilde / backtick key.
 - The queue cap is `if _log_queue.size() > 30: remove_at(0)`, checked **before**
   the append, so it peaks at 31 lines.
 - `_timer_active` prevents starting a second cleanup loop; it is reset to `false`
   when the queue drains.
 
 Systems that log to it: enemy initialization, enemy state-machine setup and every
-state transition, ability loading and execution, room initialization (`BaseRoom`
-logs its own node name), door depth changes, and the Settings stubs.
+state transition, room initialization (`BaseRoom` logs its own node name), door
+depth changes, the player's stat mutation, the `GameData`/save messages, and the
+Settings stubs.
 
 The script's own header comment notes it came from an AI assistant and is
 unrelated to the game. The player controller and state machines were originally
@@ -240,11 +294,13 @@ adapted from a previous project referred to as "TOTE".
 There is **no UI at all** for:
 
 - **Inventory or equipment.** No grid, no tooltip, no equip/unequip button. This
-  is the biggest UI gap — see [Inventory](inventory.md#7-ui-layer).
+  is the biggest UI gap — see
+  [Finishing the inventory → Step 6](inventory.md#step-6--add-icons-then-the-ui).
 - **Stats.** No health bar, no numbers, despite `PlayerStats` existing and
-  `GameUI` being the obvious host.
+  `GameUI` being the obvious host. `PlayerStats.stats_changed` is declared and
+  never emitted — emit it and this becomes easy.
 - **Save/load.** The only real call site is the pause menu's Quit button, and the
-  player force-loads slot 1 on spawn. See
-  [P15](known-problems.md#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready).
+  player force-loads slot 1 on spawn. There is one slot by design and no picker.
+  See [Save & stats → One slot](save-and-stats.md#one-slot-by-design).
 - **Settings.** Both menus print `"No Settings Yet"`.
 - **Run progress.** No depth counter, no map, no minimap.

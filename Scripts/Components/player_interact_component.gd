@@ -10,6 +10,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	pass
 
@@ -21,6 +22,7 @@ func _on_area_entered(area: Area3D) -> void:
 		game_ui.show_interact_icon()
 		print("Current Interactable: " + str(current_interactable))
 
+@warning_ignore("unused_parameter")
 func _on_area_exited(area: Area3D) -> void:
 	current_interactable = null
 	game_ui.hide_all()

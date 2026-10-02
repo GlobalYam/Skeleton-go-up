@@ -12,15 +12,18 @@ func _ready() -> void:
 	for i in door_spawn_markers.get_children():
 		if i is Marker3D:
 			door_spawners.append(i)
-	var enemies = get_tree().get_nodes_in_group("enemy")
-	enemies_remaining = enemies.size()
 	
+	var enemies = find_children("*", "Enemy", true, false)
+	enemies_remaining = enemies.size()
+	for enemy in enemies:
+		if not enemy.killed.is_connected(on_enemy_killed):
+			enemy.killed.connect(on_enemy_killed)
+	 
 	if enemies_remaining <= 0:
 		on_room_cleared()
 	DebugUI.print(name)
 
 func on_enemy_killed() -> void:
-	#FIXME: This is never called anywhere. 
 	enemies_remaining -= 1
 	if enemies_remaining <= 0: 
 		on_room_cleared()

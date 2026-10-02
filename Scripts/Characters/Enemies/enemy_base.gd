@@ -4,8 +4,8 @@ extends CharacterBody3D
 signal killed
 
 @onready var nav_agent = $NavigationAgent3D
-
-var speed = 5
+signal killed
+var speed = 10
 
 func _ready() -> void:
 	DebugUI.print("Enemy " + name + " initialized")

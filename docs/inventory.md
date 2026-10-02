@@ -1,15 +1,43 @@
-# Inventory & equipment
+# Finishing the inventory system
 
-The inventory/equipment layer is **half built**. The data model is sound, the
-manager has working equip/unequip logic, and one real item resource exists — but
-nothing puts items into the backpack, nothing connects the equipment to player
-stats, and nothing is saved.
+The inventory and equipment layer is **wired but empty**. The data model is
+sound, `equip_item()` / `unequip_slot()` work, and equipment bonuses now reach
+`PlayerStats` — but the backpack is unreachable, nothing can be picked up,
+nothing is saved, and there is no screen to look at any of it.
 
-This document covers what exists, what is missing, and an ordered plan to finish
-it. For the specific missing link between equipment and the stat block, see
-**[Wiring `update_equipment_bonuses()`](equipment-bonuses.md)**.
+This document is the guide to finishing it: what exists, what is actually broken
+today, and an ordered plan with code. It is a **plan, not a description** —
+nothing here has been applied.
 
-Everything marked **verified** was confirmed by running Godot 4.7.2 headlessly.
+Everything marked **verified** was confirmed by running Godot 4.7.2 headlessly
+against the working tree.
+
+---
+
+## Where the layer got to
+
+Two commits landed the two pieces that were previously only plans:
+
+| Commit | What it added |
+| --- | --- |
+| `5659325` | `get_equipped_items()` / `apply_equipment_bonuses()` on `InventoryManager`, the `killed` → `on_enemy_killed` connection in `BaseRoom`, `GameData` wiring, `add_item()` |
+| `01bbb2b` | `Player._on_inventory_changed()`, the save bridge restored, `SaveGame.CURRENT_VERSION` = 4, `storage` / `equipment` made `@export`, `get_total_stat_bonuses()` deleted |
+
+So the old two failure modes are gone: **equipping a sword really does raise
+`total_attack` to `11.0`**, and `equip_item()` no longer destroys the item it
+displaces. What is left is everything downstream of "the player has an item".
+
+| | State |
+| --- | --- |
+| Item data model (`ItemData` / `EquipmentData` / `EquipmentSlot`) | ✅ sound |
+| `equip_item()` / `unequip_slot()` slot validation | ✅ works |
+| Equipment → `PlayerStats` bonuses | ✅ works, idempotent |
+| Displaced items survive | ✅ fixed |
+| Backpack reachable from gameplay | ❌ no pickup path, `add_item()` bypasses its own slots |
+| Capacity enforced | ❌ `max_storage_slots` is decorative |
+| Equipment saved | ❌ nothing writes it |
+| Inventory UI | ❌ does not exist |
+| Item icons | ❌ none in the project |
 
 ---
 
@@ -18,11 +46,16 @@ Everything marked **verified** was confirmed by running Godot 4.7.2 headlessly.
 | File | Class | Role |
 | --- | --- | --- |
 | `Scripts/Resources/item_data.gd` | `ItemData` | Base item: identity, presentation, stacking |
-| `Scripts/Resources/equipment_data.gd` | `EquipmentData` | `ItemData` + slot type + nine stat bonuses |
+| `Scripts/Resources/equipment_data.gd` | `EquipmentData` | `ItemData` + slot type + ten stat bonuses |
 | `Scripts/Resources/equipment_slot.gd` | `EquipmentSlot` | An enum of eight slot types. **Not** a `Resource` |
 | `Scripts/Managers/inventory_manager.gd` | `InventoryManager` | Storage array + equipped-slot dictionary |
 | `Resources/Items/Weapons/sword.tres` | `EquipmentData` | The one real item |
 | `Scenes/Items/Weapons/01_sword.tscn` | — | The sword's world model |
+
+`InventoryManager` **is** instantiated — as a plain child node of the player in
+`skellington.tscn`, not as an autoload. So there is exactly one per player, and
+it dies with the player. `Player` reaches it as `@onready var inventory:
+InventoryManager = $InventoryManager`.
 
 ### ItemData
 
@@ -39,15 +72,14 @@ extends Resource
 @export var max_stack_size: int = 1
 ```
 
-`id` exists specifically for saving — see
-[Persistence](#6-persistence). `model` was added in `a38d196` so an item resource
-can point at its own world model.
+`id` exists specifically for saving. `model` was added in `a38d196` so an item
+resource can point at its own world model.
 
 **`name` shadows a well-known engine property.** `Resource` does not declare
 `name` today (only `Node` does), so it parses and works — but any code that later
 treats an `ItemData` as a node, or passes it somewhere expecting `Object.name`,
 will be surprised. `display_name` would be safer. Renaming is a data-file change
-(`sword.tres` sets `name = "sword"`), so it is cheap to do now and expensive later.
+(`sword.tres` sets `name = "sword"`), so it is cheap now and expensive later.
 
 ### EquipmentData
 
@@ -66,25 +98,21 @@ extends ItemData
 @export var bonus_crit_chance: float = 0.0
 @export var bonus_crit_multi: float = 0.0
 @export var bonus_iframes: int = 0
+@export var bonus_life_steal: float = 0.0
 ```
 
-**All nine bonus names match `PlayerStats` exactly.** This is the single most
-important fact about the layer and it was only fixed in `a38d196` — earlier
-versions had seven differently-named fields including a `bonus_health` that
-nothing read and a `bonus_stamina` that had no counterpart, which made
-`update_equipment_bonuses()` throw on the first item.
+**All ten bonus names match `PlayerStats` exactly.** `life_steal` was added in
+`5659325` and there are now **ten** stats, not nine. Keep this true: it is the
+only reason `update_equipment_bonuses()` works at all. It takes three edits to
+add an eleventh stat — `PlayerStats` (three layers), `EquipmentData` (one
+export), and `update_equipment_bonuses()` (one line) — and **all three, or the
+accumulation throws.**
 
 **Verified** — `update_equipment_bonuses()` runs clean against the real sword:
 
 ```
-sword slot_type=1 atk=10.0 atk_spd=1.0
-bonus_attack=10.0  bonus_attack_speed=1.0
-total_attack=11.0   total_attack_speed=11.0
+after equip sword: bonus_attack=10.0  total_attack=11.0  total_attack_speed=11.0
 ```
-
-One type inconsistency remains: `bonus_iframes` is `int` here and `int` on
-`PlayerStats`, but `PlayerStats.total_iframes` is `float`. Harmless today; a
-latent bug when i-frames are frame counts.
 
 ### EquipmentSlot
 
@@ -104,14 +132,14 @@ enum Type {
 
 A bare `class_name` with an enum, so it implicitly `extends RefCounted`. That is
 a legitimate Godot pattern for a type namespace, but two consequences: it cannot
-be edited as an `Object`-typed export, and it will not serialise on its own — which
-is why `equipment` has to be a `Dictionary` rather than an array of typed slots.
+be edited as an `Object`-typed export, and it will not serialise on its own —
+which is why `equipment` has to be a `Dictionary` rather than an array of typed
+slots.
 
-`NONE` (0) is the default for a plain item that is not equipment. **Verified**:
-an item with `equipment_slot_type = NONE` cannot be equipped into any slot, and
-the `equipment` dictionary never gains a key `0` as a result.
+`NONE` (0) is the default for a plain item that is not equipment. **Verified:**
+an item with `equipment_slot_type = NONE` cannot be equipped into any slot.
 
-### InventoryManager
+### InventoryManager, as it actually is
 
 ```gdscript
 class_name InventoryManager
@@ -119,10 +147,13 @@ extends Node
 
 signal stats_changed
 
-@export var max_storage_slots: int = 20
-var storage: Array[ItemData] = []
+@onready var player: Player = get_tree().get_first_node_in_group("player")
+@onready var player_stats: PlayerStats = player.player_stats
 
-var equipment: Dictionary = {
+@export var max_storage_slots: int = 20
+@export var storage: Array[ItemData] = []
+
+@export var equipment: Dictionary = {
     EquipmentSlot.Type.HAND: null,
     EquipmentSlot.Type.HEAD: null,
     EquipmentSlot.Type.CHEST: null,
@@ -131,83 +162,109 @@ var equipment: Dictionary = {
     EquipmentSlot.Type.RING_1: null,
     EquipmentSlot.Type.RING_2: null,
 }
+
+func _ready() -> void:
+    storage.resize(max_storage_slots)
+
+func get_equipped_items() -> Array[EquipmentData]:
+    var equipped: Array[EquipmentData] = []
+    for slot in equipment:
+        var item := equipment[slot] as EquipmentData
+        if item:
+            equipped.append(item)
+    return equipped
+
+func apply_equipment_bonuses(stats: PlayerStats) -> void:
+    if stats:
+        stats.update_equipment_bonuses(get_equipped_items())
+
+func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
+    if not _is_valid_slot_for_item(item, target_slot):
+        return false
+    if equipment[target_slot] != null:
+        storage.append(equipment[target_slot])
+    equipment[target_slot] = item
+    stats_changed.emit()
+    return true
+
+func unequip_slot(slot: EquipmentSlot.Type) -> bool:
+    if equipment.get(slot) == null:
+        return false
+    if _unequip_to_storage(slot):
+        stats_changed.emit()
+        return true
+    return false
+
+func add_item(item: ItemData):
+    if item:
+        storage.append(item)
 ```
 
-It **is** instantiated — as a plain child node of the player in
-`skellington.tscn`, not as an autoload. So there is exactly one per player, and it
-dies with the player.
+That is the whole file. **Verified** public method list: `get_equipped_items`,
+`apply_equipment_bonuses`, `equip_item`, `unequip_slot`, `add_item`. There is no
+`remove_item`, no `has_item`, no `drop`, no `move`.
 
-`_ready()` pads `storage` to `max_storage_slots` with nulls. That padding is load-
-bearing: `Array[ItemData].find(null)` returns `-1` on an empty array but a real
-index on a padded one. **Verified.**
-
-> The fields were renamed between commits: `max_inventory_slots` →
-> `max_storage_slots`, and `inventory: Array[ItemData]` → `storage`. Older
-> documentation still refers to `inventory`.
-
-#### Methods
-
-| Method | Behaviour |
-| --- | --- |
-| `equip_item(item, target_slot) -> bool` | Validates the slot, assigns, emits `stats_changed` |
-| `unequip_slot(slot) -> bool` | Moves the item to the first empty storage slot, emits `stats_changed` |
-| `_is_valid_slot_for_item(item, slot) -> bool` | Exact match, except rings fit either ring slot |
-| `_unequip_to_storage(slot) -> bool` | The storage mechanics; returns `false` if storage is full |
-| `get_total_stat_bonuses()` | **Dead stub.** Builds a dictionary, returns `null` |
-
-**Verified** full method list — there is **nothing** for adding, removing, moving
-or dropping items. `storage` can only ever be written by `unequip_slot()`.
-
-#### What works
+### What works
 
 ```gdscript
 equip_item(hand_sword, EquipmentSlot.Type.HAND)   # -> true
 equip_item(ring,     EquipmentSlot.Type.RING_2)   # -> true  (rings cross-fit)
 equip_item(ring,     EquipmentSlot.Type.CHEST)    # -> false (wrong slot)
-equip_item(none_item, EquipmentSlot.Type.HAND)    # -> false (NONE fits nothing)
-unequip_slot(EquipmentSlot.Type.RING_1)          # -> true, lands at storage[0]
+equip_item(sword,    99)                          # -> false (bad slot number)
 unequip_slot(EquipmentSlot.Type.RING_2)          # -> false (already empty)
+unequip_slot(99)                                  # -> false (bad slot number)
 ```
 
-#### What does not
+**Displacement works.** **Verified:** equip `a` into `RING_1`, then `b` into
+`RING_1` — both return `true`, `RING_1` ends up holding `b`, and `a` **is** in
+storage. The silent item-destroyer that used to live here is fixed.
 
-**`equip_item()` silently destroys whatever was in the target slot.** It
-overwrites without returning the displaced item to storage and without warning.
+**`unequip_slot()` fails cleanly when storage is full.** **Verified:** with all
+20 slots occupied, `unequip_slot(RING_1)` returns `false` and the item stays
+equipped. Correct behaviour — but there is no signal for "you cannot unequip that
+right now", so a UI will appear to do nothing.
 
-**Verified** — equip `a` into `RING_1`, then `b` into `RING_1`: both return
-`true`, `RING_1` ends up holding `b`, and `a` is **not in storage**. It is gone.
+### The wiring to stats
 
-This is the worst bug in the layer, because it is silent and unrecoverable.
-
-**`equip_item()` does not remove the item from `storage`.** **Verified:** after
-equipping, `storage.has(item)` is `false` — because `equip_item` never touched
-storage, not because it moved the item. So a pickup-and-equip flow must remove the
-item itself, and if it does not, the item exists in both places.
-
-**`unequip_slot()` fails cleanly when storage is full.** It returns `false` and
-the item stays equipped. **Verified.** Correct behaviour, but there is no signal
-for "you cannot unequip that right now", so a UI will appear to do nothing.
-
-**`stats_changed` is emitted and nothing listens.** **Verified:** equipping and
-then unequipping leaves `PlayerStats.total_attack` untouched. See
-[Wiring `update_equipment_bonuses()`](equipment-bonuses.md).
-
-**`get_total_stat_bonuses()` returns `null`.** **Verified.** It builds a
-dictionary of nine string keys and falls off the end of the function.
+This part is done and correct. `Player` subscribes and recomputes:
 
 ```gdscript
-func get_total_stat_bonuses():
-    var totals = {
-        "bonus_max_health": 0.0,
-        # ... eight more ...
-        "bonus_iframes": 0.0,
-    }
-    # <-- no return, no accumulation
+# Scripts/Characters/Player/player_script.gd
+@onready var inventory: InventoryManager = $InventoryManager
+
+func _ready() -> void:
+    pause_menu = get_tree().get_first_node_in_group("pause_menu")
+    inventory.stats_changed.connect(_on_inventory_changed)
+    SaveManager.load_game(1)
+    _on_inventory_changed()      # last: load_game may have replaced player_stats
+
+func _on_inventory_changed() -> void:
+    inventory.apply_equipment_bonuses(player_stats)
 ```
 
-It is now **redundant**: `PlayerStats.update_equipment_bonuses()` does exactly
-this job, with real types instead of string keys. Delete it rather than finishing
-it. See [P16](known-problems.md#p16--get_total_stat_bonuses-is-a-redundant-dead-stub).
+and again after a load, because `duplicate()` drops the bonus layer:
+
+```gdscript
+func load_from_save_data(source: PlayerStats) -> void:
+    if source == null:
+        return
+    player_stats = source.duplicate(true) as PlayerStats
+    _on_inventory_changed()
+```
+
+Three properties of this you must not break:
+
+1. **`Dictionary.values()` cannot be passed to `update_equipment_bonuses()`.**
+   The parameter is `Array[EquipmentData]`; `values()` returns an untyped
+   `Array`, and GDScript does not narrow it at a call boundary. It is a hard
+   runtime error, not a coercion. `get_equipped_items()` exists to build the
+   typed array properly.
+2. **`duplicate()` wipes `bonus_*`.** They are plain script variables, not
+   exported properties, so they are not part of stored state. **Verified:** a
+   `PlayerStats` with `total_attack = 11.0` duplicates to `1.0`. That is why
+   `_on_inventory_changed()` is called after `load_game` and not only on change.
+3. **Never write to `total_*`.** They are getter-only. Assignment is silently
+   ignored — **verified**, `total_attack = 999.0` leaves it at `42.0`.
 
 ### The sword
 
@@ -231,110 +288,193 @@ This is the pattern to copy for new items: a stable `id`, a display `name`, a
 description, a slot, bonuses, and a model.
 
 It has **no `icon`**, and `Resources/Items/Weapons/` has no icon assets — so an
-inventory UI has nothing to draw yet. See [UI layer](#7-ui-layer).
+inventory UI has nothing to draw yet.
 
 `Scenes/Items/Weapons/01_sword.tscn` is a bare `Node3D` with a single instanced
-KayKit `sword_A.gltf` child:
-
-```
-01Sword (Node3D)
-└── sword_A2 (sword_A.gltf instance)
-```
-
-No collision shape, no socket or `Marker3D` for the grip, no import preset that
-would make it a weapon in its own right. When you add the visual side, add a
-`Marker3D` the player can parent the model to, so equipping does not require the
-model to live at the origin.
-
-### The four-container problem
-
-Four separate places hold "the player's stuff". Only one of them is saved, and
-nothing copies between them.
-
-| Container | Type | Saved? | Used by |
-| --- | --- | --- | --- |
-| `Player.inventory` | `Array[EquipmentData]` | no | **nothing** — dead field |
-| `PlayerStats.inventory` | `Array[EquipmentData]` | **yes** (`@export`) | nothing — never written |
-| `InventoryManager.storage` | `Array[ItemData]` | no | `unequip_slot` only |
-| `InventoryManager.equipment` | `Dictionary` (7 slots) | no | `equip_item`, `unequip_slot` |
-
-**Pick one before adding any item.** The obvious answer is `InventoryManager` for
-both containers — it is the only one with behaviour — and then persist it
-explicitly. `Player.inventory` should be deleted outright.
-
-`PlayerStats.inventory` is the awkward one: it *is* serialised, which makes it
-tempting to use as the save representation. But a save format should not be the
-runtime model — see [Persistence](#6-persistence).
+KayKit `sword_A.gltf` child. No collision shape, no socket or `Marker3D` for the
+grip, no import preset that would make it a weapon in its own right. When you add
+the visual side, add a `Marker3D` the player can parent the model to, so
+equipping does not require the model to live at the origin.
 
 ---
 
-## Finishing the inventory system
+## What is broken today
 
-Ordered cheapest-value-first. Steps 1–3 are the minimum to make equipment mean
-something; steps 4–7 make it a system.
+### 1. `add_item()` appends past the backpack
 
-### 1. Delete the dead code
+`storage.resize(max_storage_slots)` pads the array with 20 nulls, and
+`_unequip_to_storage()` correctly fills the first null. But `add_item()` uses
+`storage.append(item)` — it never looks for an empty slot.
 
-Three deletions, no risk:
+**Verified:** with a freshly resized 20-slot `storage`, `add_item(sword)` leaves
+`storage.size() == 21` and `storage[0] == null`. The item lands at **index 20**,
+after all the padding. Add 25 items to the same manager and `size` is 45 with
+**20 nulls still sitting at the front**.
 
-- `InventoryManager.get_total_stat_bonuses()` — redundant with
-  `PlayerStats.update_equipment_bonuses()`.
-- `Player.inventory` — a never-read third copy.
-- The two debug lines in the player's interact handler that mutate
-  `base_max_health` — unrelated to inventory but they corrupt save data.
+So the padding is effectively dead: every item is reachable, but the array is
+"20 empty slots followed by N items", and `max_storage_slots` means nothing.
 
-### 2. Stop `equip_item()` from destroying items
+The same applies to `equip_item()`'s displacement path, which also uses
+`storage.append(...)`. **Verified:** equipping two items into `RING_1` takes
+`storage.size()` from 20 to 21.
 
-Give it a displacement path and make the caller explicit about what happens to
-the outgoing item. The minimal correct version:
+### 2. `add_item()` returns `null`, not `false`
 
 ```gdscript
-func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
-    if item == null:
-        return false
-    if not _is_valid_slot_for_item(item, target_slot):
-        return false
-
-    var previous := equipment[target_slot] as EquipmentData
-    # Take the item out of storage first so it cannot be in two places.
-    storage.erase(item)
-    equipment[target_slot] = item
-
-    if previous and previous != item:
-        if not add_item(previous):
-            equipment[target_slot] = previous   # roll back, do not lose it
-            storage.erase(item)
-            return false
-
-    stats_changed.emit()
-    return true
+func add_item(item: ItemData):
+    if item:
+        storage.append(item)
 ```
 
-This needs `add_item()` from step 3, which is why the order matters. Note the
-rollback: an equip that cannot store the displaced item fails cleanly rather than
-eating it.
+No return statement, and no `else`. **Verified:** `add_item(null)` returns
+`null`. The idiomatic caller is therefore wrong:
 
-### 3. Add `add_item()` / `remove_item()` — the missing backpack API
+```gdscript
+if not inventory.add_item(item):   # null == falsy -> ALWAYS reports failure
+    DebugUI.print("backpack full!")
+```
 
-**This is the core gap.** Without it, `storage` is unreachable: the only writer is
-`unequip_slot()`, so the backpack can only ever contain items the player was
-already wearing. There is no way to pick anything up.
+Either return `bool` or document it as `-> void`. Do not leave it ambiguous.
+
+### 3. `equip_item()` throws on a null item
+
+There is no `if item == null` guard, so a null reaches
+`_is_valid_slot_for_item()`. **Verified:**
+
+```
+SCRIPT ERROR: Invalid access to property or key 'equipment_slot_type' on a base
+object of type 'Nil'.
+          at: InventoryManager._is_valid_slot_for_item (res://Scripts/Managers/inventory_manager.gd:55)
+```
+
+It returns `false` afterwards, but the error is logged every time. Combined with
+problem 2 this matters: a pickup that fails to resolve its `ItemData` will spam
+the console.
+
+### 4. `equip_item()` does not remove the item from `storage`
+
+**Verified:** `add_item(sword)` then `equip_item(sword, HAND)` leaves the sword
+in `storage`. `equip_item` never touches `storage` for the incoming item. A
+pickup-and-equip flow must remove the item itself, and if it forgets, the sword
+exists in both places — unequippable duplicates.
+
+### 5. Two dead `@onready` back-references
+
+```gdscript
+@onready var player: Player = get_tree().get_first_node_in_group("player")
+@onready var player_stats: PlayerStats = player.player_stats
+```
+
+**Both are unused** — **verified**, the manager's script variables are exactly
+`player`, `player_stats`, `max_storage_slots`, `storage`, `equipment`, and
+nothing in the project reads the first two.
+
+They are also actively wrong-shaped. `player_stats` is captured once at `_ready`
+and never refreshed, so after `load_from_save_data()` swaps in a fresh object it
+points at the **discarded** one. And `player` is a back-reference from a child to
+its own parent, which is the ownership inversion the layer otherwise avoids: the
+player owns its `PlayerStats`, the manager owns items.
+
+Delete both. `apply_equipment_bonuses(stats)` already takes the stats as an
+argument, which is the right shape.
+
+### 6. `PlayerStats.inventory` is still a dead export
+
+`@export var inventory: Array[EquipmentData] = []` exists on `PlayerStats`,
+`populate_save_data()` copies it, and **nothing ever writes to it**. **Verified:**
+after a full boot, save and reload cycle it is still empty.
+
+It is the *only* thing that could carry equipment through the save, because
+`InventoryManager` is a `Node` — see the next point. Two containers, one of them
+live and one of them dead. See [Persistence](#9-persistence).
+
+### 7. Equipment is not saved
+
+`storage` and `equipment` are `@export`ed now (`01bbb2b`), which looks like it
+should be enough. It is not: `@export` only affects serialisation if the object
+itself reaches a `ResourceSaver`. The chain is
+
+```
+SaveGame (Resource, saved)
+├── player_stats (PlayerStats, saved)
+│   └── inventory (Array[EquipmentData], saved)  <- always []
+└── game_data (GameData, saved)
+```
+
+`InventoryManager` is a `Node` hanging off the player. It is never handed to
+`ResourceSaver`, and `populate_save_data()` does not mention it. **Verified:** a
+save written from the live world contains `player_stats` and `game_data` blocks
+and no equipment at all.
+
+The `equipment` `Dictionary` keyed by enum ints is a second, latent problem: it
+would not survive serialisation as itself even if it were reachable.
+
+### 8. No way to get an item, or get rid of one
+
+There is no pickup scene, no `remove_item()`, no drop, and no room-level loot
+placement. `RoomData` has `reward_icon` and nothing else. `BaseRoom` has
+`DoorSpawnMarkers` and a `SpawnPoint`; an item spawn list would be the natural
+sibling.
+
+The `Shopkeeper` already has six placeholder dialogue lines and a
+`RoomData.RoomType.SHOP` (3) with no rooms behind it. A shop is the other natural
+item source, and it is a natural extension of `add_item()` / `remove_item()` with
+a price.
+
+### 9. `is_stackable` / `max_stack_size` / `icon` are declared and unused
+
+`description` is set on the sword and never displayed. `storage` is in insertion
+order with no sort or filter.
+
+### 10. Only one stat has a consumer
+
+Even with the bonuses correctly applied, `total_attack`, `total_defence`,
+`total_max_health`, `total_crit_chance`, `total_life_steal` and the rest are read
+by **nothing** — there is no health, damage or crit system. The only stat
+gameplay touches is `total_move_speed`, in `Player.get_input()`.
+
+So a +10 attack sword is currently indistinguishable from a +10 attack sword in
+a box. This is the honest reason to finish the layer: without consumers,
+equipment is cosmetic bookkeeping.
+
+---
+
+## The plan
+
+Ordered cheapest-value-first. Steps 1–3 make the backpack real; steps 4–7 make
+it a system.
+
+### Step 1 — Delete the dead code
+
+Four deletions, no behaviour change:
+
+- `InventoryManager.player` and `InventoryManager.player_stats` (the stale
+  `@onready` back-references).
+- The commented-out `#var inventory: Array[EquipmentData] = []` on
+  `player_script.gd`.
+- The two debug lines in `Player._unhandled_input` that add `+5` to
+  `base_max_health` on every `E` press. Unrelated to inventory, but they corrupt
+  the save data you are about to start relying on — and they are in your test
+  path.
+- `Scripts/Utility/state.gd` (`class_name State`, orphaned by the enemy
+  rewrite).
+
+### Step 2 — Make `add_item()` / `remove_item()` the real backpack API
+
+**This is the core gap.** Without a capacity check and a remove path, `storage`
+is a write-only array.
 
 ```gdscript
 func add_item(item: ItemData) -> bool:
     if item == null:
         return false
 
-    # Try to merge into an existing stack.
+    # Try to merge into an existing stack first.
     if item.is_stackable:
         for i in storage.size():
             var existing := storage[i] as ItemData
             if existing == null or existing.id != item.id:
                 continue
-            if existing.max_stack_size <= _stack_size(existing):
-                continue
-            # A full stack of a stackable item cannot be partially filled;
-            # fall through to a fresh slot.
             if _stack_size(existing) + 1 <= existing.max_stack_size:
                 _set_stack_size(existing, _stack_size(existing) + 1)
                 return true
@@ -346,147 +486,196 @@ func add_item(item: ItemData) -> bool:
     return true
 
 func remove_item(item: ItemData, count: int = 1) -> bool:
-    ...
+    for i in storage.size():
+        if storage[i] == item:
+            storage[i] = null
+            return true
+    return false
+
+func is_full() -> bool:
+    return storage.find(null) == -1
 ```
 
-Decide up front whether stacks are **counted** or **duplicated**:
+The two changes that matter are `storage.find(null)` instead of `append()` — so
+the 20-slot padding starts doing its job — and an explicit `bool` return.
 
-- **Counted** — one `ItemData` instance per stack, quantity stored alongside. Needs
-  either a `quantity` field on `ItemData` or a parallel array. This is what
-  `is_stackable` and `max_stack_size` imply, and it keeps the save file small.
-- **Duplicated** — N instances in N slots. Simpler, and needs no new fields, but
-  `max_stack_size` becomes meaningless and the save file grows linearly.
+**Decide up front whether stacks are counted or duplicated.** The existing
+`is_stackable` / `max_stack_size` pair leans strongly toward **counted**: one
+`ItemData` instance per stack, quantity stored alongside, either as a `quantity`
+field on `ItemData` or in a parallel array. That keeps the save file small.
+**Duplicated** is simpler and needs no new fields, but `max_stack_size` becomes
+meaningless and the save grows linearly. Either way, add a `_stack_size()` /
+`_set_stack_size()` pair rather than leaving the quantity implicit.
 
-The existing two fields lean strongly toward counted. Whatever you pick, add a
-`_stack_size()` / `_set_stack_size()` pair rather than leaving it implicit.
-
-### 4. Wire the bonuses to the stats
-
-Full guide in **[Wiring `update_equipment_bonuses()`](equipment-bonuses.md)**. The
-short version:
+Also fix `equip_item()`'s displacement to use the same path, and remove the
+incoming item from `storage`:
 
 ```gdscript
-# inventory_manager.gd
-func get_equipped_items() -> Array[EquipmentData]:
-    var equipped: Array[EquipmentData] = []
+func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
+    if item == null:
+        return false
+    if not _is_valid_slot_for_item(item, target_slot):
+        return false
+
+    var previous := equipment[target_slot] as EquipmentData
+
+    # Take the new item out of storage first so it cannot be in two places.
+    storage.erase(item)
+
+    if previous != null and previous != item:
+        if not add_item(previous):
+            return false            # roll back; do not lose the outgoing item
+
+    equipment[target_slot] = item
+    stats_changed.emit()
+    return true
+```
+
+Note the order and the rollback: displacing an item must not succeed if the
+displaced item cannot be stored. `previous` has to be captured before the
+assignment, and the storage write has to be attempted before the slot write, or
+a failed swap destroys something.
+
+### Step 3 — Verify capacity and displacement
+
+Do not trust "it compiled". Three checks:
+
+1. **Capacity.** Fill `storage` to `max_storage_slots` with real items.
+   `add_item(x)` must return `false`, and `storage.size()` must still be
+   `max_storage_slots`. **This is the check that fails today.**
+2. **Displacement.** Equip `a` into `RING_1`, then `b`. Both return `true`,
+   `RING_1` holds `b`, `a` is in storage, and `storage.size()` is unchanged.
+3. **No duplication.** `add_item(sword)`, then `equip_item(sword, HAND)`.
+   `storage.has(sword)` must be `false`.
+
+The headless boot checks will not catch any of this — they exit `0` today with
+`add_item()` appending past its own capacity.
+
+### Step 4 — Populate `PlayerStats.inventory` and save equipment
+
+`PlayerStats.inventory` is the only container on the save path. Mirror
+`InventoryManager`'s contents into it, and rebuild on load.
+
+```gdscript
+# Scripts/Managers/inventory_manager.gd
+func export_inventory() -> Array[EquipmentData]:
+    var out: Array[EquipmentData] = []
     for slot in equipment:
         var item := equipment[slot] as EquipmentData
         if item:
-            equipped.append(item)
-    return equipped
+            out.append(item)
+    return out
 
-func apply_equipment_bonuses(stats: PlayerStats) -> void:
-    if stats:
-        stats.update_equipment_bonuses(get_equipped_items())
+func restore_inventory(items: Array[EquipmentData]) -> void:
+    for slot in equipment:
+        equipment[slot] = null
+    for item in items:
+        if item and item.equipment_slot_type != EquipmentSlot.Type.NONE:
+            equipment[item.equipment_slot_type] = item
 ```
+
+Then, on the player:
 
 ```gdscript
-# player_script.gd
-func _ready() -> void:
-    pause_menu = get_tree().get_first_node_in_group("pause_menu")
-    inventory.stats_changed.connect(_on_inventory_changed)
-    SaveManager.load_game(1)
-    _on_inventory_changed()      # last: load_game may have replaced player_stats
+# player_script.gd — inside populate_save_data, after the base_* copies
+target.inventory = inventory.export_inventory()
 
-func _on_inventory_changed() -> void:
-    inventory.apply_equipment_bonuses(player_stats)
+# player_script.gd — at the end of load_from_save_data
+inventory.restore_inventory(source.inventory)
+_on_inventory_changed()
 ```
 
-Do **not** pass `equipment.values()` to `update_equipment_bonuses()` — it is a
-hard type error, verified.
+The bonus recompute has to come **after** `restore_inventory`, or a loaded save
+comes back with the right equipment and none of its bonuses.
 
-### 5. Give items a way into the world
-
-A pickup needs three things that do not exist yet:
-
-- **A world representation of an item.** `01_sword.tscn` is a model. A pickup is
-  a `Node3D` with a model, an `InteractComponent`, and a reference to the
-  `ItemData` it grants. Put it in `Scenes/Items/Pickups/` or give
-  `ItemData` a `world_scene` export alongside `model`.
-- **A way to reach the player's inventory.** Either an `add_item()` call on the
-  pickup, or a signal the inventory listens for. Pick one; do not have both.
-- **A place to drop them.** Rooms have no spawn-point list for items. `BaseRoom`
-  has `DoorSpawnMarkers` and a `SpawnPoint`; an item spawn list would be the
-  natural sibling.
-
-Then give the rooms something to spawn. `RoomData` has `reward_icon` and nothing
-else — a `loot_table: Array[ItemData]` or `possible_loot` would let the run
-generator place items without editing each room scene by hand.
-
-The `Shopkeeper` already has six placeholder dialogue lines and a `RoomType.SHOP`
-enum value with no rooms behind it. A shop is the other natural item source, and
-the inventory it would sell is a natural extension of `add_item()` /
-`remove_item()` with a price.
-
-### 6. Persistence
-
-**Nothing about equipment is saved today**, and this is a format decision, not an
-oversight.
-
-- `InventoryManager.storage` and `.equipment` are **plain variables, not
-  `@export`ed**, so Godot never serialises them.
-- `PlayerStats.inventory` **is** `@export`ed and therefore *would* be written — but
-  nothing ever populates it, so it is always `[]`.
-- `InventoryManager` is a **child of the player**, and the save bridge
-  (`populate_save_data` / `load_from_save_data`) is commented out on both sides
-  anyway. See [P3](known-problems.md#p3--the-save-system-never-writes-player-stats).
-
-**Verified** that the mechanism does work when a typed array is populated:
+**Decide the id strategy before you ship this.** Item resources serialise as
+`ext_resource` **path references**, not embedded copies. **Verified:**
 
 ```ini
-[sub_resource type="Resource" id="Resource_s0wt8"]
-script = ExtResource("player_stats.gd")
-base_attack = 3.0
-inventory = Array[ExtResource("equipment_data.gd")]([ExtResource("sword.tres")])
+[sub_resource type="Resource" id="Resource_21pwg"]
+script = ExtResource("4_fl4be")
+inventory = Array[ExtResource("2_871wd")]([ExtResource("3_knb58")])
 ```
 
-Item resources serialise as **`ext_resource` path references**, not embedded
-copies. That is the right behaviour — it means `Resources/Items/Weapons/sword.tres`
-stays the single source of truth and a rebalance propagates to every save.
-
-The consequence to plan for: **moving or renaming an item `.tres` breaks every
-save that referenced it.** `ItemData.id` exists for exactly this reason. Either
-serialise the `id` and resolve it against a registry at load time, or accept the
-path coupling and document it. The `id` route is more work and much more robust;
-if you take it, the resolution step is:
+That is the right behaviour — `sword.tres` stays the single source of truth and a
+rebalance propagates to every save. The consequence to plan for: **moving or
+renaming an item `.tres` breaks every save that referenced it.** Either accept
+the path coupling and document it, or serialise `ItemData.id` and resolve it
+against a registry built by scanning `Resources/Items/` at load time:
 
 ```gdscript
 func item_from_id(id: String) -> ItemData:
-    return ITEM_REGISTRY.get(id, null)   # built once by scanning Resources/Items
+    return ITEM_REGISTRY.get(id, null)
 ```
 
-Finally, `equipment` is a `Dictionary` keyed by enum ints. It will not serialise as
-itself. Flatten it into a save-friendly shape — a `Dictionary` of
-`slot -> item_id`, or a plain `Array` in slot order — and rebuild it on load.
+The `id` route is more work and much more robust. `id` already exists on
+`ItemData` and the sword already sets one (`01sword`), so the field is there
+either way.
 
-### 7. UI layer
+`equipment` is keyed by enum ints and will not serialise as itself — that is why
+this design flattens it into `PlayerStats.inventory` (a flat `Array`) rather than
+persisting the `Dictionary`.
 
-There is none. `GameUI` is the natural host and already has show/hide helpers and a
-typewriter tween to copy.
+### Step 5 — Give items a way into the world
 
-Minimum viable inventory screen:
+A pickup needs three things that do not exist:
 
-- A grid of `storage` slots showing `icon` (or the model's thumbnail) and a stack
-  count.
-- A row of the seven equipment slots, showing what is worn.
-- Drag-to-equip, or click-to-select then click-a-slot.
-- A tooltip with `name`, `description`, and **the actual stat deltas** — which
-  means calling `update_equipment_bonuses()` with hypothetical contents, or
-  computing the delta directly. This is the clearest payoff of wiring the bonuses
-  up: without it the screen has nothing to show.
-- Wire it to `PlayerStats.stats_changed` so it updates on equip, unequip, and
-  `base_*` upgrades alike.
+- **A world representation.** `01_sword.tscn` is a model. A pickup is a `Node3D`
+  with a model, an `InteractComponent`, and a reference to the `ItemData` it
+  grants. Put it in `Scenes/Items/Pickups/`.
+- **A way to reach the inventory.** Either an `add_item()` call on the pickup or
+  a signal the inventory listens for. Pick one; do not have both.
+- **A place to put them.** Rooms have no item spawn list. `BaseRoom` has
+  `DoorSpawnMarkers` and a `SpawnPoint`; an `ItemSpawnMarkers` sibling is the
+  natural shape.
 
-**There are no item icons in the project.** `ItemData.icon` exists and
+Then give the generator something to place. `RoomData` has `reward_icon` and
+nothing else — a `loot_table: Array[ItemData]` would let the run generator place
+items without editing each room scene by hand.
+
+Two bugs to fix in the interaction path before loot exists, both of which are
+documented in [Known problems](known-problems.md):
+
+- `PlayerInteractComponent._on_area_exited()` does not check *which* area left.
+  With two pickups in range, walking out of one hides the other's prompt.
+- The `E` handler in `Player._unhandled_input` uses
+  `Input.is_action_just_pressed()` inside `_unhandled_input`, which re-fires on
+  any unhandled event. Use `event.is_action_pressed("interact")`.
+
+### Step 6 — Add icons, then the UI
+
+There are **no item icons in the project**. `ItemData.icon` exists and
 `Assets/KayKit Weapons/gltf/weapons_bits_texture.png` is a plausible atlas
-source, but nothing imports or slices it. That is a prerequisite task.
+source, but nothing imports or slices it. That is a prerequisite task, not a
+polish task.
 
-### 8. Stacking, sorting and the remaining `ItemData` fields
+`GameUI` is the natural host and already has show/hide helpers and a typewriter
+tween to copy. Minimum viable inventory screen:
 
-- `is_stackable` / `max_stack_size` are declared and unused.
-- `icon` is declared and unused.
-- `description` is declared, set on the sword, and never displayed.
-- There is no sort or filter order for `storage`; it is insertion order.
+- A grid of `storage` slots showing `icon` and a stack count.
+- A row of the seven equipment slots, showing what is worn.
+- Click-to-select then click-a-slot, or drag-to-equip.
+- A tooltip with `name`, `description`, and **the actual stat deltas** — which
+  means calling `update_equipment_bonuses()` on hypothetical contents, or
+  subtracting the current bonus layer. This is the clearest payoff of the wiring
+  that already exists: without it the screen has nothing to show.
+- Wire it to `PlayerStats.stats_changed`. That signal is declared and still never
+  emitted — emit it at the end of `update_equipment_bonuses()` so equipment
+  changes and `base_*` upgrades are one event. See
+  [P22](known-problems.md#p22--playerstatscurrent_health-and-stats_changed-are-orphaned).
+
+`unequip_slot()` returning `false` on a full backpack has no signal, so a UI will
+appear to do nothing. Add one.
+
+### Step 7 — Give the stats something to read
+
+Ten stats, one consumer. `total_move_speed` is read by `Player.get_input()`;
+nothing reads attack, defence, health, crit or life steal, because there is no
+health system, no damage application and no crit roll anywhere in the project.
+
+Until that exists, equipment is bookkeeping. This is the largest single piece of
+remaining work in the game and it is not inventory work — but it is the reason
+finishing the inventory is worth anything.
 
 ---
 
@@ -507,18 +696,20 @@ survives someone reordering the enum.
 
 ## Checklist
 
-- [ ] Delete `get_total_stat_bonuses()`, `Player.inventory`, the debug health mutation
-- [ ] Add `add_item()` / `remove_item()`; decide counted vs duplicated stacks
-- [ ] Make `equip_item()` displace safely and roll back on failure
-- [ ] Connect `stats_changed` → `update_equipment_bonuses()` on the player
-- [ ] Recompute bonuses after any load or `duplicate()`
-- [ ] Add a pickup scene and a way for rooms to place items
-- [ ] Decide the save shape (`id` registry vs path coupling); flatten `equipment`
-- [ ] Restore the save bridge so any of it is written at all
-- [ ] Add icons, then the inventory UI
+- [ ] Delete `InventoryManager.player` / `.player_stats`, `Player.inventory` dead
+      field, the `E` debug mutation, `Scripts/Utility/state.gd`
+- [ ] `add_item()` returns `bool`, uses `storage.find(null)`, respects capacity
+- [ ] Decide counted vs duplicated stacks; add `_stack_size()` / `_set_stack_size()`
+- [ ] `equip_item()` null-guards, removes the incoming item from `storage`, and
+      rolls back when the displaced item cannot be stored
+- [ ] Add `remove_item()` and `is_full()`
+- [ ] `export_inventory()` / `restore_inventory()` around `PlayerStats.inventory`
+- [ ] Recompute bonuses **after** `restore_inventory`, not before
+- [ ] Decide `id` registry vs path coupling for the save format
+- [ ] Add a pickup scene, item spawn markers on `BaseRoom`, and `RoomData.loot_table`
+- [ ] Add icons, then the inventory UI with real stat-delta tooltips
+- [ ] Emit `PlayerStats.stats_changed`
 - [ ] Use the sword as the template; `total_attack` should read `11.0` when worn
 
-The last line is the acceptance test. When the sword is in `HAND` and
-`PlayerStats.total_attack` reads `11.0` (base `1.0` + bonus `10.0`), the layer is
-wired. Everything above that line is about making the sword obtainable, saveable
-and visible.
+The last line is the acceptance test for the *wiring*, and it already passes.
+The lines above it are about making the sword obtainable, saveable and visible.

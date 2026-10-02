@@ -25,7 +25,6 @@ func pause() -> void:
 	pause_menu.show()
 	get_tree().paused = true
 
-
 func _on_play_button_pressed() -> void:
 	resume()
 

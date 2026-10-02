@@ -21,8 +21,8 @@ lives in one `PlayerStats` resource:
 
 ```gdscript
 @onready var skeleton: Node3D = $skeleton
+@onready var inventory: InventoryManager = $InventoryManager
 
-var inventory: Array[EquipmentData] = []      # dead — see Inventory
 var pause_menu: PauseMenu
 var target_pos
 
@@ -39,22 +39,49 @@ resource is exactly the hook a class/archetype system would hang off. The catch
 is that it is a **shared** resource — see
 [Save & stats → Shared resources](save-and-stats.md#playerstats-is-a-shared-resource).
 
+> There is a **commented-out** `var inventory: Array[EquipmentData] = []` directly
+> above these. It was a third, never-read copy of the same concept that
+> `InventoryManager.storage` now owns. `Player.inventory` is the manager node, not
+> an array — see [P37](known-problems.md#resolved-problems). Delete the dead line
+> when convenient.
+
 ### `_ready()`
 
 ```gdscript
 func _ready() -> void:
     pause_menu = get_tree().get_first_node_in_group("pause_menu")
+    inventory.stats_changed.connect(_on_inventory_changed)
     SaveManager.load_game(1)
+    _on_inventory_changed()
 ```
 
-The pause menu is found by group rather than by path, so the player still works
-without one.
+Four things, and the order is load-bearing:
 
-`SaveManager.load_game(1)` is **unconditional and hardcoded**: every player spawn
-reads `user://save_slot_1.tres`, before the player has touched an input. There is
-no new-game path, no slot UI, and it re-fires on the `R` reload key. On a fresh
-install it prints a warning on every single boot and carries on. See
-[P15](known-problems.md#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready).
+1. **The pause menu is found by group** rather than by path, so the player still
+   works without one.
+2. **`stats_changed` is connected before the initial apply,** then the handler is
+   called once by hand. `stats_changed` only fires on *changes*, so without the
+   manual call a player who spawns already wearing a saved item starts with
+   `bonus_* = 0`.
+3. **`load_game(1)` is unconditional and hardcoded.** Every player spawn reads
+   `user://save_slot_1.tres`, before the player has touched an input. There is no
+   new-game path, no slot UI, and it re-fires on the `R` reload key. See
+   [P15](known-problems.md#p15--the-player-hardcodes-a-save-slot-and-autoloads-on-every-_ready).
+4. **`_on_inventory_changed()` runs *after* the load,** because `load_game()` may
+   have replaced `player_stats` with a fresh `duplicate()` — and `duplicate()`
+   wipes the `bonus_*` layer. Recomputing last is the robust order: it does not
+   care whether the load succeeded.
+
+### `_on_inventory_changed()` — the equipment seam
+
+```gdscript
+func _on_inventory_changed() -> void:
+    inventory.apply_equipment_bonuses(player_stats)
+```
+
+The whole equipment-to-stats path is this one line. The player subscribes to its
+own `InventoryManager`; the manager stays ignorant of `PlayerStats`. See
+[Finishing the inventory → the wiring](inventory.md#the-wiring-to-stats).
 
 ### `get_input()` — movement
 
@@ -108,8 +135,10 @@ Three separate problems here, all documented:
   presses produced five health increments. See
   [P24](known-problems.md#p24--inputis_action_just_pressed-inside-_unhandled_input-fires-more-than-once).
 - **The `if DebugUI.visible:` guard does not gate the stat mutation.**
-  `DebugUI` is a `CanvasLayer`, visible by default, and `debug_ui.tscn` never
-  sets `visible = false`, so the branch is always taken in a normal build. See
+  `DebugUI` is a `CanvasLayer` and `debug_ui.tscn` never sets `visible = false`,
+  so it starts visible and the branch is taken on the first frame of a normal
+  build. The `` ` `` key toggles the log, but hiding it does not disable this
+  code. See
   [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
 - **`R` reloads the scene** with no menu entry and no debug gate. See
   [P23](known-problems.md#p23--r-reloads-the-scene-in-a-shipped-build).
@@ -117,18 +146,27 @@ Three separate problems here, all documented:
 ### The save bridge
 
 ```gdscript
-#func populate_save_data(stats: PlayerStats) -> void:
-    #stats = player_stats
+func populate_save_data(target: PlayerStats) -> void:
+    if player_stats == null or target == null or target == player_stats:
+        return
+    # field-by-field copy into target, including base_life_steal
+    target.inventory         = player_stats.inventory.duplicate(true)
 
-func load_from_save_data(stats: PlayerStats) -> void:
-    player_stats = stats
+func load_from_save_data(source: PlayerStats) -> void:
+    if source == null:
+        return
+    player_stats = source.duplicate(true) as PlayerStats
+    _on_inventory_changed()
 ```
 
-**Both halves of the bridge are commented out or absent.** `SaveManager.save_game()`
-no longer even looks for the player. Loading still works, but it *aliases* the
-save manager's object rather than copying it. See
-[Save & stats → The bridge](save-and-stats.md#3-the-save-bridge-is-duck-typed-and-half-disabled)
-and [P3](known-problems.md#p3--the-save-system-never-writes-player-stats).
+**Both halves work.** The write copies field by field *into* the parameter
+(`target` is a parameter — rebinding it would be discarded on return) and
+deliberately leaves out `bonus_*`, which is derived state. The read `duplicate()`s
+rather than aliasing, then recomputes the bonuses.
+
+Two things to remember when you add a stat: **add a line to
+`populate_save_data()`**, and **bump `SaveGame.CURRENT_VERSION`**. See
+[Save & stats → How to add a stat](save-and-stats.md#5-how-to-add-a-stat).
 
 ### Scene hierarchy
 
@@ -151,7 +189,8 @@ Player (CharacterBody3D, Player script, group "player", player_stats = average_s
 ```
 
 `InventoryManager` is instanced here as a plain child node. It is **not** an
-autoload, so it exists once per player. See [Inventory](inventory.md).
+autoload, so it exists once per player, and `Player.inventory` is a typed
+reference to it. See [Finishing the inventory](inventory.md).
 
 ## The player state machine
 
@@ -188,15 +227,25 @@ func physics_update(_delta: float):
         player_state_transitioned.emit(self, "playermove")
 ```
 
-Note what is **not** here: any check for the `dash` action. You cannot dash from
-a standing start — you have to be moving first. That is a real usability bug, not
-an intended design, and it is why a single `Shift` press on a stationary player
-appears to do absolutely nothing.
+Note what is **not** here: any check for the `dash` action. **That is
+intentional** — dashing requires momentum, so the dash transition lives only in
+`PlayerMove` and pressing `Shift` at a standstill is meant to do nothing.
+
+The one edge case worth knowing: a dash press is only honoured on a physics frame
+where the player is *still* moving. `PlayerMove` checks the idle transition
+first, so if you tap `Shift` and release the movement key on the same frame, it
+emits `"playeridle"`, the machine commits that, and the later `"playerdash"`
+emit is rejected by its `if state != current_state: return` guard. Release the
+movement key a frame later and the dash lands.
 
 ### PlayerMove
 
 Drives the player through `player.get_input()`, then transitions to `playeridle`
 when velocity hits zero, or to `playerdash` when `dash` is pressed.
+
+The two checks are **not** `else if` — a frame can emit both. The idle emit wins
+because the machine processes it first and then rejects the second. The practical
+effect is the edge case described under [PlayerIdle](#playeridle).
 
 ### PlayerDash
 
@@ -213,8 +262,10 @@ func enter():
         player.get_input()
 ```
 
-**The dash currently does nothing, for two independent reasons.** Both were
-confirmed by running the real state machine headlessly:
+**The dash enters and exits correctly, but never changes the player's speed.**
+
+The state machine reaches it correctly from `PlayerMove` while the player is
+moving, and `normal_speed` is captured properly. The single defect is the write:
 
 1. **The speed write is silently discarded.** `total_move_speed` is a
    getter-only property on `PlayerStats` (`get: return base_move_speed +
@@ -222,7 +273,21 @@ confirmed by running the real state machine headlessly:
    whether with `stats.total_move_speed = 30` or `stats.set("total_move_speed", 30)`
    — is **silently ignored**. No error, no warning, the value simply does not
    change. `Player.get_input()` keeps reading `10.0`.
-2. **It cannot be entered from `PlayerIdle`**, per the previous section.
+
+**Verified** driving the real state machine with `W` held:
+
+```
+[C] state=PlayerMove (W still held)
+[C] Shift pressed, W STILL HELD -> state=PlayerMove
+[D] DURING dash: normal_speed =10.0  dash_timer =2.0/ dash_time =2.0
+[D]   total_move_speed =10.0 (dash_speed =30.0)
+[D]   base_move_speed  =10.0 (SAVED field - must stay 10.0)
+[E] after dash: state=PlayerMove  total_move_speed=10.0
+```
+
+`normal_speed = 10.0` proves the state is entered and the getter is read
+correctly. `total_move_speed` staying at `10.0` across the whole dash is the
+no-op.
 
 What the dash *does* do: enter, spin the skeleton 20 rad/s about Y via
 `rotate_object_local`, run `dash_timer += 10 * delta` until it passes `dash_time`
@@ -249,7 +314,7 @@ func get_input():
 Then `PlayerDash` sets `player.speed_multiplier = dash_speed / normal_speed` on
 enter and `1.0` on exit, and leaves `PlayerStats` untouched.
 
-See [P5](known-problems.md#p5--the-dash-writes-to-a-read-only-getter-and-cannot-start-from-idle).
+See [P5](known-problems.md#p5--the-dash-writes-to-a-read-only-getter).
 
 > This is the third time this specific state has been broken. `8263076` renamed
 > `player.speed` → `player.move_speed` and fixed the state; `e123347` deleted
@@ -277,11 +342,14 @@ var speed := stats.total_attack
 ```
 
 Read `total_*`, never `base_*` and never `bonus_*`. `total_*` is a computed
-getter, so it cannot drift. `base_*` is the character's own value and may be
-changed by upgrades; `bonus_*` is a cache recomputed from equipment and is
-**reset by `duplicate()`** — see
-[Equipment bonuses](equipment-bonuses.md#trap-2--never-write-to-total_).
+getter, so it cannot drift — and assigning to one is **silently ignored**. `base_*`
+is the character's own value and may be changed by upgrades; `bonus_*` is a cache
+recomputed from equipment and is **reset by `duplicate()`**.
 
 Do not cache a stat on the player node. `player_script.gd` has no stat fields and
 that is deliberate: a second copy is exactly what made the old save system
 unreliable.
+
+**One stat is actually consumed today:** `total_move_speed`, in `get_input()`.
+The other nine have no readers. See
+[Finishing the inventory → Step 7](inventory.md#step-7--give-the-stats-something-to-read).

@@ -3,10 +3,12 @@ extends Node
 
 signal stats_changed
 
-@export var max_storage_slots: int = 20
-var storage: Array[ItemData] = []
+@onready var player: Player = get_tree().get_first_node_in_group("player")
+@onready var player_stats: PlayerStats = player.player_stats
 
-var equipment: Dictionary = {
+@export var max_storage_slots: int = 20
+@export var storage: Array[ItemData] = []
+@export var equipment: Dictionary = {
 	EquipmentSlot.Type.HAND: null,
 	EquipmentSlot.Type.HEAD: null,
 	EquipmentSlot.Type.CHEST: null,
@@ -19,11 +21,24 @@ var equipment: Dictionary = {
 func _ready() -> void:
 	storage.resize(max_storage_slots)
 
+func get_equipped_items() -> Array[EquipmentData]:
+	var equipped: Array[EquipmentData] = []
+	for slot in equipment:
+		var item := equipment[slot] as EquipmentData
+		if item:
+			equipped.append(item)
+	return equipped
+
+func apply_equipment_bonuses(stats: PlayerStats) -> void:
+	if stats:
+		stats.update_equipment_bonuses(get_equipped_items())
 
 func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
 	if not _is_valid_slot_for_item(item, target_slot):
 		return false
-	
+	if equipment[target_slot] != null:
+		storage.append(equipment[target_slot
+		])
 	equipment[target_slot] = item
 	stats_changed.emit()
 	return true
@@ -54,15 +69,6 @@ func _unequip_to_storage(slot: EquipmentSlot.Type) -> bool:
 		return true
 	return false
 
-func get_total_stat_bonuses():
-	var totals = {
-		"bonus_max_health": 0.0,
-		"bonus_move_speed": 0.0,
-		"bonus_attack": 0.0,
-		"bonus_attack_speed": 0.0,
-		"bonus_attack_size": 0.0,
-		"bonus_defence": 0.0,
-		"bonus_crit_chance": 0.0,
-		"bonus_crit_multi": 0.0,
-		"bonus_iframes": 0.0,
-	}
+func add_item(item: ItemData):
+	if item:
+		storage.append(item)

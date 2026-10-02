@@ -8,7 +8,8 @@
 [ext_resource type="Resource" uid="uid://yq6e86pjs4hu" path="res://Resources/Rooms/Combat/03Combat.tres" id="6_n68jq"]
 [ext_resource type="Resource" uid="uid://x5lp1pgyh1l2" path="res://Resources/Rooms/Elite/01Elite.tres" id="7_ygeen"]
 [ext_resource type="Resource" uid="uid://bgaihbbhm5vkw" path="res://Resources/Rooms/Treasure/01Treasure.tres" id="8_c4mpf"]
+[ext_resource type="Resource" uid="uid://blscwcffoa4h5" path="res://Resources/Rooms/Hub/Hub.tres" id="9_m4puq"]
 
 [node name="RunManager" type="Node3D" unique_id=1255314517]
 script = ExtResource("1_jt2q2")
-room_pool = Array[ExtResource("2_m4puq")]([ExtResource("3_ik88v"), ExtResource("4_md30n"), ExtResource("5_l4pwh"), ExtResource("6_n68jq"), ExtResource("7_ygeen"), ExtResource("8_c4mpf")])
+room_pool = Array[ExtResource("2_m4puq")]([ExtResource("3_ik88v"), ExtResource("4_md30n"), ExtResource("5_l4pwh"), ExtResource("6_n68jq"), ExtResource("7_ygeen"), ExtResource("8_c4mpf"), ExtResource("9_m4puq")])

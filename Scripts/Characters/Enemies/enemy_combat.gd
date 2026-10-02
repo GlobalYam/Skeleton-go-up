@@ -5,7 +5,7 @@ var player = Player
 var enemy: Node
 
 func enter():
-	enemy = get_parent().enemy
+	enemy = get_parent().get_parent()
 	player = get_tree().get_first_node_in_group("player")
 
 

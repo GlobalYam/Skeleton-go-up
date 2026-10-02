@@ -12,3 +12,4 @@ extends ItemData
 @export var bonus_crit_chance: float = 0.0
 @export var bonus_crit_multi: float = 0.0
 @export var bonus_iframes: int = 0
+@export var bonus_life_steal: float = 0.0
