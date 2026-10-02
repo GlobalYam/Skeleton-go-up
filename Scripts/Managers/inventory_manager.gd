@@ -1,14 +1,14 @@
 class_name InventoryManager
 extends Node
 
+signal stats_changed
 
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var player_stats: PlayerStats = player.player_stats
 
 @export var max_storage_slots: int = 20
-var storage: Array[ItemData] = []
-
-var equipment: Dictionary = {
+@export var storage: Array[ItemData] = []
+@export var equipment: Dictionary = {
 	EquipmentSlot.Type.HAND: null,
 	EquipmentSlot.Type.HEAD: null,
 	EquipmentSlot.Type.CHEST: null,
@@ -29,20 +29,25 @@ func get_equipped_items() -> Array[EquipmentData]:
 			equipped.append(item)
 	return equipped
 
+func apply_equipment_bonuses(stats: PlayerStats) -> void:
+	if stats:
+		stats.update_equipment_bonuses(get_equipped_items())
+
 func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
 	if not _is_valid_slot_for_item(item, target_slot):
 		return false
 	if equipment[target_slot] != null:
-		storage.append(equipment[target_slot])
+		storage.append(equipment[target_slot
+		])
 	equipment[target_slot] = item
-	player_stats.update_equipment_bonuses(get_equipped_items())
+	stats_changed.emit()
 	return true
 
 func unequip_slot(slot: EquipmentSlot.Type) -> bool:
 	if equipment.get(slot) == null:
 		return false
 	if _unequip_to_storage(slot):
-		player_stats.update_equipment_bonuses(get_equipped_items())
+		stats_changed.emit()
 		return true
 	return false
 

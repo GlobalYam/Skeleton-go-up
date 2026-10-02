@@ -19,7 +19,9 @@ func load_settings() -> void:
 		save_settings()
 		return
 		
+	@warning_ignore("unused_variable")
 	var volume = config.get_value("audio", "master_volume", 1.0)
+	@warning_ignore("unused_variable")
 	var fullscreen = config.get_value("graphics", "fullscreen", false)
 	
 	# Apply loaded values to AudioServer / DisplayServer here

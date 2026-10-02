@@ -5,8 +5,19 @@ extends Node3D
 
 @export var game_data: GameData
 
+var accumulated_play_time: float = 0.0
+var enemies_killed_amount: int = 0
+var enemies_killed_dict: Dictionary = {}
+
+
 func _ready() -> void:
 	RunManager.room_change_requested.connect(_on_room_change_requested)
+
+func _process(delta: float) -> void:
+	accumulated_play_time += delta
+
+func enemies_killed():
+	enemies_killed_amount += 1
 
 func _on_room_change_requested(data: RoomData) -> void:
 	# 1. Clear existing level nodes under Levels container
@@ -24,9 +35,12 @@ func _on_room_change_requested(data: RoomData) -> void:
 	else:
 		player.global_position = Vector3.ZERO
 
-#FIXME: Implement saving of gamedata
 func populate_save_data(data: GameData) -> void:
-	data = data
+	data.play_time = accumulated_play_time
+	data.enemies_killed_amount = enemies_killed_amount
+	data.enemies_killed_dict = enemies_killed_dict.duplicate()
 
 func load_from_save_data(data: GameData) -> void:
-	game_data = data
+	accumulated_play_time = data.play_time
+	enemies_killed_amount = data.enemies_killed_amount
+	enemies_killed_dict = data.enemies_killed_dict.duplicate()

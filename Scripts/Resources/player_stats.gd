@@ -2,6 +2,8 @@ class_name PlayerStats
 extends Resource
 
 
+#NOTE: If adding new stats, remember to put them in the 
+#populate_save_data() function in player_script.gd
 
 @export var base_max_health: float = 10.0
 @export var base_move_speed: float = 10.0
@@ -68,7 +70,7 @@ func update_equipment_bonuses(equipped_items: Array[EquipmentData]) -> void:
 	bonus_defence = 0.0
 	bonus_crit_chance = 0.0
 	bonus_crit_multi = 0.0
-	bonus_iframes = 0.0
+	bonus_iframes = 0
 	bonus_life_steal = 0.0
 	
 	for item in equipped_items:
