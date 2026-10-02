@@ -159,6 +159,9 @@ starting_room_data = ExtResource("6_nc2t7")
 [node name="Shopkeeper" parent="." unique_id=1288696147 instance=ExtResource("4_vo3mv")]
 transform = Transform3D(1.066643, 0, -1.6918253, 0, 2, 0, 1.6918253, 0, 1.066643, 9.394729, -1.1920929e-07, -6.156164)
 
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1226423556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9100518, 0, 9.581301)
+
 [editable path="Shopkeeper"]
 [editable path="Shopkeeper/skeleton"]
 [editable path="Shopkeeper/InteractComponent"]

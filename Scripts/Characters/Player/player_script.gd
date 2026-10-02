@@ -1,23 +1,23 @@
 class_name Player
 extends CharacterBody3D
-@onready var skeleton: Node3D = $skeleton
 
-@export var health: float = 10.0
-@export var max_health: float = 10.0
-@export var stamina: float = 100.0
-@export var max_stamina: float = 100.0
-@export var move_speed: float = 10.0
-@export var damage: float = 1.0
-@export var defence: float = 1.0
-@export var crit_chance: float = 10.0
-@export var crit_multi: float = 1.5
-var inventory: Array[String] = []
+@onready var skeleton: Node3D = $skeleton
+@onready var inventory: InventoryManager = $InventoryManager
+
+#var inventory: Array[EquipmentData] = []
 var pause_menu: PauseMenu
 var target_pos
 
+@export_category("Player Stats")
+#NOTE: This could be used as a class system if we have time at the end, 
+#each class would have different base stats by creating new PlayerStat Resources
+@export var player_stats: PlayerStats
+
 func _ready() -> void:
 	pause_menu = get_tree().get_first_node_in_group("pause_menu")
+	inventory.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
+	_on_inventory_changed()
 
 func get_input():
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -28,46 +28,54 @@ func get_input():
 		target_pos = global_position - look_dir
 		skeleton.look_at(target_pos, Vector3.UP)
 	if direction:
-		velocity.x = direction.x * move_speed
-		velocity.z = direction.z * move_speed
+		velocity.x = direction.x * player_stats.total_move_speed
+		velocity.z = direction.z * player_stats.total_move_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, move_speed)
-		velocity.z = move_toward(velocity.z, 0, move_speed)
+		velocity.x = move_toward(velocity.x, 0, player_stats.total_move_speed)
+		velocity.z = move_toward(velocity.z, 0, player_stats.total_move_speed)
 
 func _physics_process(delta):
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
 
+@warning_ignore("unused_parameter")
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact"):
 		%PlayerInteractComponent.interact()
-		max_health += 3
-		DebugUI.print(str(max_health))
+		if DebugUI.visible:
+			player_stats.base_max_health += 5
+			DebugUI.print(str(player_stats.total_max_health))
 	if Input.is_action_just_pressed("pause"):
-		if pause_menu != null: 
+		if pause_menu != null:
 			pause_menu.pause()
+	if Input.is_action_just_pressed("reset"):
+		get_tree().reload_current_scene()
 
-func populate_save_data(data: PlayerData) -> void:
-	data.health = health
-	data.max_health = max_health
-	data.stamina = stamina
-	data.max_stamina = max_stamina
-	data.move_speed = move_speed
-	data.damage = damage
-	data.defence = defence
-	data.crit_chance = crit_chance
-	data.crit_multi = crit_multi
-	data.inventory = inventory.duplicate()
+func _on_inventory_changed():
+	inventory.apply_equipment_bonuses(player_stats)
 
-func load_from_save_data(data: PlayerData) -> void:
-	health = data.health
-	max_health = data.max_health
-	stamina = data.stamina
-	max_stamina = data.max_stamina
-	move_speed = data.move_speed
-	damage = data.damage
-	defence = data.defence
-	crit_chance = data.crit_chance
-	crit_multi = data.crit_multi
-	inventory = data.inventory.duplicate()
+func populate_save_data(target: PlayerStats) -> void:
+	if player_stats == null or target == null or target == player_stats:
+		print("No save written, something is missing")
+		return
+
+	#NOTE: If adding new stats to the player_stats.gd, they need to be added here aswell
+	target.base_max_health   = player_stats.base_max_health
+	target.base_move_speed   = player_stats.base_move_speed
+	target.base_attack       = player_stats.base_attack
+	target.base_attack_speed = player_stats.base_attack_speed
+	target.base_attack_size  = player_stats.base_attack_size
+	target.base_defence      = player_stats.base_defence
+	target.base_crit_chance  = player_stats.base_crit_chance
+	target.base_crit_multi   = player_stats.base_crit_multi
+	target.base_iframes      = player_stats.base_iframes
+	target.base_life_steal   = player_stats.base_life_steal
+	target.inventory         = player_stats.inventory.duplicate(true)
+
+func load_from_save_data(source: PlayerStats) -> void:
+	if source == null:
+		print("Save not loaded. No source in load_from_save_data.")
+		return
+	player_stats = source.duplicate(true) as PlayerStats
+	_on_inventory_changed()

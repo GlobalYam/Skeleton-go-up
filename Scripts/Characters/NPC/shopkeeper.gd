@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var animation_player: AnimationPlayer = $skeleton/AnimationPlayer
 
 
+
 var game_ui: GameUI
 var dialogue_options: Array = [
 	"Who are you?",

@@ -10,9 +10,12 @@ signal room_change_requested(next_room_data: RoomData)
 var current_depth: int = 1
 var current_room: RoomData
 
+var is_run_active: bool = false
+var previous_room: RoomData
 
 func start_new_run() -> void:
 	current_depth = 1
+	is_run_active = true
 	var start_rooms = _get_rooms_by_type(RoomData.RoomType.COMBAT)
 	if start_rooms.size() > 0:
 		request_room_change(start_rooms.pick_random())
@@ -26,7 +29,6 @@ func get_next_choices(count: int = 2)-> Array[RoomData]:
 	
 	if next_depth >= max_depth:
 		return [_get_rooms_by_type(RoomData.RoomType.BOSS).pick_random()]
-	
 	var choices: Array[RoomData] = []
 	var attempts = 0
 	
