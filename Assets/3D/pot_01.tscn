@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://by7dod8et8v4w"]
+
+[node name="Pot" type="Node3D" unique_id=38588248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01275894, 0)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=975048088]
+transform = Transform3D(0.735, 0, 0, 0, 1.029, 0, 0, 0, 0.735, 0, 0.37142384, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGSphere3D" unique_id=16004813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8475515, 0)
+operation = 2
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGSphere3D" unique_id=1626805686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35302737, 0)
+operation = 2
+radius = 0.1586914
+height = 1.2939453

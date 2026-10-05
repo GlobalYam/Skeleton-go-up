@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b1t84q32ho1di"]
+
+[ext_resource type="PackedScene" uid="uid://bqh54gba21r8s" path="res://Assets/3D/blender_files/arch.blend" id="1_jft8j"]
+
+[node name="Arch" type="Node3D" unique_id=1690111666]
+
+[node name="arch_geo" parent="." unique_id=178347874 instance=ExtResource("1_jft8j")]
