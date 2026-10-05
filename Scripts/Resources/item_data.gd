@@ -2,7 +2,7 @@ class_name ItemData
 extends Resource
 
 @export var id: String = "" #Unique ID for saving
-@export var name: String = ""
+@export var item_name: String = ""
 @export_multiline var description: String = ""
 @export var model: PackedScene
 @export var icon: Texture2D
