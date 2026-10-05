@@ -4,7 +4,6 @@ extends CharacterBody3D
 signal killed
 
 @onready var nav_agent = $NavigationAgent3D
-signal killed
 var speed = 10
 
 func _ready() -> void:
