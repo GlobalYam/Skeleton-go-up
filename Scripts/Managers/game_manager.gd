@@ -28,12 +28,13 @@ func _on_room_change_requested(data: RoomData) -> void:
 	level_container.add_child(new_level)
 
 	# 3. Position player at room spawn point (if spawn point exists)
-	if new_level.has_node("SpawnPoint"):
-		var spawn_point = new_level.get_node("SpawnPoint") as Marker3D
-		player.global_position = spawn_point.global_position
-		player.global_rotation = spawn_point.global_rotation
-	else:
-		player.global_position = Vector3.ZERO
+	if new_level:
+		if new_level.has_node("SpawnPoint"):
+			var spawn_point = new_level.get_node("SpawnPoint") as Marker3D
+			player.global_position = spawn_point.global_position
+			player.global_rotation = spawn_point.global_rotation
+		else:
+			player.global_position = Vector3.ZERO
 
 func populate_save_data(data: GameData) -> void:
 	data.play_time = accumulated_play_time

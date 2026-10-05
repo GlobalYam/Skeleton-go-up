@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://byklddabh6pkn"]
+
+[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Resources/room_data.gd" id="1_sqhcd"]
+[ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="1_uwfn4"]
+[ext_resource type="PackedScene" uid="uid://onylxgonx0qy" path="res://Scenes/Levels/Rooms/Combat/05_combat_room.tscn" id="2_3uxh2"]
+
+[resource]
+script = ExtResource("1_sqhcd")
+room_name = "05Combat"
+room_scene = ExtResource("2_3uxh2")
+reward_icon = ExtResource("1_uwfn4")
+metadata/_custom_type_script = "uid://16wi2ingbg2f"

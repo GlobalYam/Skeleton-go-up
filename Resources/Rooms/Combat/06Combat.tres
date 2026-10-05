@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://cm0fvsaxagu5s"]
+
+[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Resources/room_data.gd" id="1_d3qwo"]
+[ext_resource type="Texture2D" uid="uid://dqsaln2aggqek" path="res://Assets/Easter eggs/Floorboards.jpg" id="1_tu7fb"]
+[ext_resource type="PackedScene" uid="uid://4o1i1e7sb5md" path="res://Scenes/Levels/Rooms/Combat/06_combat_room.tscn" id="2_cwp2s"]
+
+[resource]
+script = ExtResource("1_d3qwo")
+room_name = "06Combat"
+room_scene = ExtResource("2_cwp2s")
+reward_icon = ExtResource("1_tu7fb")
+metadata/_custom_type_script = "uid://16wi2ingbg2f"

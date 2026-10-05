@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://yhhjeed1le5a"]
 
+[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_avwi5"]
 [ext_resource type="PackedScene" uid="uid://dlcue1bvx5c5t" path="res://Assets/3D/frog_statue.gltf" id="1_fsbx1"]
 [ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/pillar.tscn" id="1_ru5yo"]
 
@@ -17,6 +18,7 @@ radius = 1.0
 height = 3.0
 
 [node name="Room01" type="Node3D" unique_id=1732550183]
+script = ExtResource("1_avwi5")
 
 [node name="skelly_size" type="MeshInstance3D" parent="." unique_id=1181757477]
 transform = Transform3D(1.176, 0, 0, 0, 1.054, 0, 0, 0, 1.17, 0, 1.3868899, 0)
@@ -38,6 +40,7 @@ mesh = SubResource("BoxMesh_akqfp")
 
 [node name="back_wall" type="CSGBox3D" parent="." unique_id=1969471745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -22.377243)
+use_collision = true
 size = Vector3(29.9, 13, 1)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="back_wall" unique_id=60810448]
@@ -69,6 +72,7 @@ transform = Transform3D(1100, 0, 0, 0, 1100, 0, 0, 0, 1100, 0, 2, -20)
 
 [node name="floor" type="CSGBox3D" parent="." unique_id=794985910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0, -4.149999)
+use_collision = true
 size = Vector3(29, 1, 44)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="floor" unique_id=85240595]
