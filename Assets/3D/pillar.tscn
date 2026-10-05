@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dx4aj7gktr7bp"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4osbo"]
+top_radius = 1.4799805
+bottom_radius = 1.4799805
+height = 13.660156
+
+[node name="Pillar" type="Node3D" unique_id=1443205138]
+
+[node name="pillar_geo" type="MeshInstance3D" parent="." unique_id=1651430289]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 6.1574106, 0)
+mesh = SubResource("CylinderMesh_4osbo")

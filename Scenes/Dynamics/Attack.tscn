@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://etkopnm4vari"]
+
+[ext_resource type="Script" uid="uid://meb5bqhmd686" path="res://Scripts/Combat/attack.gd" id="1_rsi1w"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lmri6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fqpu"]
+albedo_color = Color(1, 0.09803922, 0.14901961, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_prlg8"]
+size = Vector3(3, 1, 3)
+
+[node name="Attack" type="Area3D" unique_id=942480279]
+collision_layer = 0
+collision_mask = 31
+script = ExtResource("1_rsi1w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1784908474]
+transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1.5, 0, 1, 0)
+mesh = SubResource("PlaneMesh_lmri6")
+surface_material_override/0 = SubResource("StandardMaterial3D_1fqpu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=324628140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_prlg8")

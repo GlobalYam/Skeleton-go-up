@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://4o1i1e7sb5md"]
+
+[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/coffin_01.tscn" id="1_hhyfr"]
+[ext_resource type="PackedScene" uid="uid://by7dod8et8v4w" path="res://Assets/3D/pot_01.tscn" id="2_fhib6"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fhib6"]
+height = 1.6254883
+
+[node name="06CombatRoom" type="Node3D" unique_id=390455568]
+
+[node name="skelly_size" type="MeshInstance3D" parent="." unique_id=496567188]
+transform = Transform3D(1.176, 0, 0, 0, 1.054, 0, 0, 0, 1.17, 0, 0.89767313, 0)
+mesh = SubResource("CylinderMesh_fhib6")
+
+[node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=385155241]
+
+[node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1637891618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081430435, 0.62588, -20.565666)
+
+[node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=182375310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028337479, 0.5507226, -35.813816)
+
+[node name="room" type="CSGBox3D" parent="." unique_id=644625298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(25, 1, 33)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="room" unique_id=722660699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+size = Vector3(25, 11, 33)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="room/CSGBox3D" unique_id=1689750655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5150585, 0.6977539)
+operation = 2
+size = Vector3(25, 15, 32.604492)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="room/CSGBox3D" unique_id=1065828325]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -3.2417445, -16)
+operation = 2
+size = Vector3(3.3691406, 1, 2.501892)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="room/CSGBox3D" unique_id=1388217246]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -2, -16)
+operation = 2
+radius = 1.6845703
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="room/CSGBox3D" unique_id=814435240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.0013385, -19)
+size = Vector3(4, 1, 7)
+
+[node name="Coffin" parent="." unique_id=1482195399 instance=ExtResource("1_hhyfr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 10)
+
+[node name="Coffin2" parent="." unique_id=1543794412 instance=ExtResource("1_hhyfr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 10)
+
+[node name="Coffin3" parent="." unique_id=2085532735 instance=ExtResource("1_hhyfr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="Coffin4" parent="." unique_id=278594032 instance=ExtResource("1_hhyfr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Coffin5" parent="." unique_id=1539195927 instance=ExtResource("1_hhyfr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -10)
+
+[node name="Coffin6" parent="." unique_id=2123259157 instance=ExtResource("1_hhyfr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -10)
+
+[node name="Pot" parent="." unique_id=38588248 instance=ExtResource("2_fhib6")]
+transform = Transform3D(1.725, 0, 0, 0, 1.725, 0, 0, 0, 1.725, -10.493237, -0.01275894, 2.4275522)
+
+[node name="Pot3" parent="." unique_id=50565408 instance=ExtResource("2_fhib6")]
+transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -10.493237, -0.01275894, 15.5193815)
+
+[node name="Pot2" parent="." unique_id=403658814 instance=ExtResource("2_fhib6")]
+transform = Transform3D(1.725, 0, 0, 0, 1.725, 0, 0, 0, 1.725, 11.254766, -0.01275894, 1.1402068)
+
+[node name="SpawnPosition" type="Marker3D" parent="." unique_id=1656170127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081430435, 0.62588, 15.434334)

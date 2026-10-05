@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://btl6a7uxhhk2w" path="res://Scenes/UI/game_ui.tscn" id="8_0xhmk"]
 [ext_resource type="PackedScene" uid="uid://dcofjl5qa8h1s" path="res://Scenes/Components/player_interact_component.tscn" id="8_wppvk"]
 [ext_resource type="Script" uid="uid://dm7ladrod1fhu" path="res://Scripts/Managers/inventory_manager.gd" id="13_yj7pg"]
+[ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="14_jji7m"]
+[ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="15_k7m8l"]
 
 [sub_resource type="Resource" id="Resource_ujfka"]
 script = ExtResource("3_176hj")
@@ -20,11 +22,12 @@ script = ExtResource("3_176hj")
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
 height = 2.25
 
-[node name="Player" type="CharacterBody3D" unique_id=1593624726 groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1593624726 node_paths=PackedStringArray("player_weapon") groups=["player"]]
 collision_layer = 2
 collision_mask = 125
 script = ExtResource("1_pbcyh")
 player_stats = ExtResource("2_ujfka")
+player_weapon = NodePath("WeaponComponent")
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1706154100 node_paths=PackedStringArray("follow_target")]
 transform = Transform3D(0.70710623, -0.541675, 0.45451915, 0, 0.64278734, 0.7660439, -0.70710623, -0.541675, 0.45451915, 8, 12, 8)
@@ -80,5 +83,12 @@ unique_name_in_owner = true
 
 [node name="InventoryManager" type="Node" parent="." unique_id=1261301553]
 script = ExtResource("13_yj7pg")
+
+[node name="WeaponComponent" parent="." unique_id=1411482679 node_paths=PackedStringArray("facing_node") instance=ExtResource("14_jji7m")]
+facing_node = NodePath("../skeleton")
+facing_positive_z = true
+
+[node name="HealthComponent" type="Node" parent="." unique_id=667128695]
+script = ExtResource("15_k7m8l")
 
 [editable path="skeleton"]
