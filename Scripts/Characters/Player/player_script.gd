@@ -12,6 +12,8 @@ var target_pos
 #NOTE: This could be used as a class system if we have time at the end, 
 #each class would have different base stats by creating new PlayerStat Resources
 @export var player_stats: PlayerStats
+# The weapon/attack used by the player
+@export var player_weapon: Weapon
 
 func _ready() -> void:
 	pause_menu = get_tree().get_first_node_in_group("pause_menu")
@@ -51,6 +53,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			pause_menu.pause()
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
+
+# Called by the states that are allowed to attack (idle, move)
+func attack():
+	DebugUI.print("Attack")
+	player_weapon.attack()
 
 func _on_inventory_changed():
 	inventory.apply_equipment_bonuses(player_stats)
