@@ -41,11 +41,15 @@ func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
 	if not _is_valid_slot_for_item(item, target_slot):
 		DebugUI.print("Incorrect slot for item.")
 		return false
-	if equipment[target_slot] != null:
-		if _is_storage_full():
+	
+	var previous := equipment[target_slot] as EquipmentData
+	
+	storage.erase(item)
+	
+	if previous != null and previous != item:
+		if not add_item(previous):
 			return false
-		var valid_slot = _get_empty_storage_slot()
-		storage.set(valid_slot, equipment[target_slot])
+	
 	equipment[target_slot] = item
 	stats_changed.emit()
 	return true
