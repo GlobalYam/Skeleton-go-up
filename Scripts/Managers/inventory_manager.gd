@@ -18,6 +18,7 @@ signal stats_changed
 	EquipmentSlot.Type.RING_2: null,
 }
 
+
 func _ready() -> void:
 	storage.resize(max_storage_slots)
 
@@ -34,11 +35,21 @@ func apply_equipment_bonuses(stats: PlayerStats) -> void:
 		stats.update_equipment_bonuses(get_equipped_items())
 
 func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
-	if not _is_valid_slot_for_item(item, target_slot):
+	if item == null:
+		DebugUI.print("No item.")
 		return false
-	if equipment[target_slot] != null:
-		storage.append(equipment[target_slot
-		])
+	if not _is_valid_slot_for_item(item, target_slot):
+		DebugUI.print("Incorrect slot for item.")
+		return false
+	
+	var previous := equipment[target_slot] as EquipmentData
+	
+	storage.erase(item)
+	
+	if previous != null and previous != item:
+		if not add_item(previous):
+			return false
+	
 	equipment[target_slot] = item
 	stats_changed.emit()
 	return true
@@ -69,6 +80,18 @@ func _unequip_to_storage(slot: EquipmentSlot.Type) -> bool:
 		return true
 	return false
 
-func add_item(item: ItemData):
-	if item:
-		storage.append(item)
+func add_item(item: ItemData) -> bool:
+	if item == null:
+		return false
+	if _is_storage_full():
+		return false
+	var empty_index := _get_empty_storage_slot()
+	storage[empty_index] = item
+	return true
+
+func _get_empty_storage_slot() -> int:
+	var index = storage.find(null)
+	return index
+
+func _is_storage_full() -> bool:
+	return storage.find(null) == -1

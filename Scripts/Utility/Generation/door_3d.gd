@@ -22,7 +22,6 @@ func _ready() -> void:
 
 func setup_door(data: RoomData) -> void:
 	target_room_data = data
-	is_active = true
 	if data and icon_sprite and data.reward_icon:
 		icon_sprite.texture = data.reward_icon
 		icon_sprite.visible = true
@@ -36,6 +35,12 @@ func _on_body_entered(body: Node3D) -> void:
 		RunManager.start_new_run()
 		return
 	is_active = false
+	print("Who is spawning these rooms: ", self)
 	RunManager.current_depth += 1
 	RunManager.request_room_change(target_room_data)
 	DebugUI.print(str(RunManager.current_depth) + ":Depth Body to body ")
+	queue_free()
+
+
+func _on_timer_timeout() -> void:
+	is_active = true

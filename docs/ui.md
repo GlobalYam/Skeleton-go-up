@@ -1,39 +1,46 @@
 # UI & interaction
 
-Four scenes and four scripts, about 120 lines total.
+Four UI scenes, three UI scripts, two interaction components, and one debug
+overlay. About 200 lines of script in total.
 
 | Scene | Script | Class | Group |
 | --- | --- | --- | --- |
 | `Scenes/UI/main_menu.tscn` | `main_menu.gd` | *(none)* | — |
 | `Scenes/UI/pause_menu.tscn` | `pause_menu.gd` | `PauseMenu` | `pause_menu` |
 | `Scenes/UI/game_ui.tscn` | `game_ui.gd` | `GameUI` | `game_ui` |
-| `Scenes/Components/*.tscn` | `interact_component.gd`, `player_interact_component.gd` | `InteractComponent`, `PlayerInteractComponent` | — |
+| `Scenes/Utility/debug_ui.tscn` | `debug_ui.gd` | *(autoload `DebugUI`)* | — |
+| `Scenes/Components/interact_component.tscn` | `interact_component.gd` | `InteractComponent` | — |
+| `Scenes/Components/player_interact_component.tscn` | `player_interact_component.gd` | `PlayerInteractComponent` | — |
+
+---
 
 ## Main menu
 
-`Scripts/UI/main_menu.gd`. A full-rect `Control` that doubles as a 3D showcase.
+`Scripts/UI/main_menu.gd`. A full-rect `Control` that doubles as a 3D showcase,
+and the **main scene** (`run/main_scene`).
 
 - **`Background`** (a `Node3D`) holds a `SubViewportContainer` → `SubViewport`
   (1152×648, `render_target_update_mode = 4` = *Always*) with a `Camera3D` at
-  `y ≈ 7.4` inside it.
+  `z ≈ 7.4` inside it.
 - **The `skeleton` instance and the `WorldEnvironment` are siblings of the
   `SubViewport`, not children of it.** The 3D backdrop is therefore in the same
   world the rest of the scene would use; only the camera is scoped to the
   sub-viewport. It looks correct only because the main menu contains no other
-  camera.
+  camera. Worth knowing before you add one.
 - `_ready()` creates an infinite looping tween rotating the skeleton a full `TAU`
   over 4 seconds.
 - **Play Game** → `change_scene_to_packed(game)`.
 - **Settings** → prints `"No Settings Yet"` to `DebugUI`. A stub.
 - **Quit** → `get_tree().quit()`.
 
-The title label is a `RichTextLabel` using `[rainbow][wave]…[/wave][/rainbow]`
-and reads `Skeleton Go UP!!!!`. Button signals are wired in the scene file to
-`_on_play_button_pressed`, `_on_settings_button_pressed`, `_on_quit_button_pressed`.
+The title label is a `RichTextLabel` using `[rainbow][wave]…[/wave][/rainbow]` and
+reads `Skeleton Go UP!!!!`. All three button signals are wired in the scene file.
 
-`game` is an `@export var game: PackedScene` pointing at `game_manager.tscn`.
-That is a legal static reference because the game manager sits *below* the menu in
-the graph — see [Conventions → Scene dependency cycles](conventions.md#never-create-a-scene-dependency-cycle).
+`game` is an `@export var game: PackedScene` pointing at `game_manager.tscn`. That
+is a legal static reference because the game manager sits *below* the menu in the
+graph — see [Conventions → Scene dependency cycles](conventions.md#never-create-a-scene-dependency-cycle).
+
+---
 
 ## Pause menu
 
@@ -74,11 +81,10 @@ before changing it.
 
 ### The quit warning
 
-Implemented in `4a71fd0`. Quitting mid-run no longer silently discards the run:
-
 ```gdscript
 @onready var quit_warning: Panel = $HBoxContainer/VBoxContainer/QuitWarning
 @onready var button_container: VBoxContainer = $HBoxContainer/VBoxContainer/ButtonContainer
+@onready var pause_menu: Control = $"."
 
 func _ready() -> void:
     pause_menu.hide()
@@ -95,10 +101,6 @@ func _on_quit_button_pressed() -> void:
     get_tree().paused = false
     get_tree().change_scene_to_file(MAIN_MENU_SCENE)
 
-func _on_warning_return_button_pressed() -> void:
-    button_container.show()
-    quit_warning.hide()
-
 func _on_warning_quit_button_pressed() -> void:
     get_tree().paused = false
     get_tree().change_scene_to_file(MAIN_MENU_SCENE)
@@ -111,8 +113,9 @@ labelled buttons, **Go Back** and **Quit**. All five signal connections are wire
 Two things are still imperfect:
 
 - **`RunManager.is_run_active` is never reset.** It is set `true` by
-  `start_new_run()` and there is no path back to `false`, so the warning fires
-  for the rest of the session once a run has begun.
+  `start_new_run()` and there is no path back to `false`, so the warning fires for
+  the rest of the session once a run has begun — including back in the hub if you
+  ever add a way there.
 - **The two quit paths behave differently.** The button-container Quit saves; the
   warning-panel Quit deliberately does not, which is correct — but it means the
   same user action has two different save semantics depending on which panel is
@@ -121,10 +124,24 @@ Two things are still imperfect:
 See
 [P29](known-problems.md#p29--the-quit-warning-works-but-the-run-is-not-discarded-cleanly).
 
-The pause menu root still has **no `visible = false`** in the scene file. It is
-harmless because `_ready()` hides it, but a frame exists where the overlay is
-visible on boot — see
-[P44](known-problems.md#p44--pause_menutscn-still-has-no-visible--false).
+### The pause menu *is* hidden in the scene file
+
+Earlier documentation claimed the root `Control` had no `visible = false` and that
+a frame of visible overlay existed on boot. That is now wrong in the useful
+direction: `game_ui.tscn` sets `visible = false` on the **instance**:
+
+```ini
+[node name="PauseMenu" parent="." instance=ExtResource("4_6w80a")]
+visible = false
+layout_mode = 1
+```
+
+`pause_menu.tscn` itself still has no `visible = false` on its root, so **the scene
+is only safe because of how it is instanced.** If you ever instance it directly,
+restore `visible = false` on the root alongside the existing `_ready()` hide. See
+[P44](known-problems.md#p44--pause_menutscn-relies-on-its-instancer-to-start-hidden).
+
+---
 
 ## GameUI — the player HUD
 
@@ -134,16 +151,22 @@ visible on boot — see
 - **`InteractIcon`** (`MarginContainer` → `CenterContainer` → `TextureRect`
   showing `Assets/2D/UI/InteractButton.png`) with `show_interact_icon()` /
   `hide_interact_icon()`.
-- **`DialogueBox`** (`VBoxContainer` → `HBoxContainer` → `RichTextLabel`) with
+- **`DialogueBox`** (`VBoxContainer` → `TopMargin` → `HBoxContainer` →
+  `RichTextLabel` styled with `dialogue_box_style.tres`) with
   `show_dialogue_box()` / `hide_dialogue_box()`.
 - **`dialogue_label_text(text)`** types the text out with a tween driving
-  `visible_ratio` from `0.0` to `1.0` over `text.length() * duration_per_character`
-  (`duration_per_character` defaults to 0.03 and is overridden to 0.02 in the
-  scene).
+  `visible_ratio` from `0.0` to `1.0` over `text.length() * duration_per_character`.
+  `duration_per_character` defaults to `0.03` and is overridden to `0.02` in the
+  scene.
 - **`PauseMenu`** is instanced here.
+- `hide_all()` clears icon and dialogue box together.
 
-Both the icon and the dialogue box are hidden on `_ready`. `hide_all()` clears
-both at once.
+Both the icon and the dialogue box are hidden on `_ready`. The pause menu
+instance is also `visible = false` in the scene.
+
+The `DialogueLabel` in the scene still carries placeholder text
+(`MEow` / `mfoemf` / `mfoemf`) which is overwritten at runtime but **is** visible
+for one frame before the first interaction.
 
 This is the natural home for a future inventory or stat HUD. `PlayerStats`
 declares a `stats_changed` signal that is still never emitted — emitting it at the
@@ -151,13 +174,13 @@ end of `update_equipment_bonuses()` would cover both equipment changes and
 `base_*` upgrades. See
 [P22](known-problems.md#p22--playerstatscurrent_health-and-stats_changed-are-orphaned).
 
+---
+
 ## The interaction system
 
-Two cooperating `Area3D` components, both `SphereShape3D` with radius 1.5.
+Two cooperating `Area3D` components, both with a `SphereShape3D` of radius 1.5.
 
 ### InteractComponent — on the interactable
-
-`Scripts/Components/interact_component.gd`:
 
 ```gdscript
 class_name InteractComponent
@@ -170,16 +193,16 @@ func interact():
 
 That is the entire contract: **an interactable is any node whose child
 `InteractComponent` has a parent implementing `on_interact()`.** This is a
-duck-typed contract with no `has_method` guard, so a missing `on_interact()`
-throws at the moment of interaction rather than failing to register. See
-[Conventions → Duck-typed contracts](conventions.md#duck-typed-contracts-fail-silently).
+duck-typed contract with no `has_method` guard, so a missing `on_interact()` throws
+at the moment of interaction rather than failing to register — loudly, but late.
+See [Conventions → Duck-typed contracts](conventions.md#duck-typed-contracts-fail-silently).
 
-The component has **no `area_entered` / `area_exited` handlers of its own**. It
-is a purely passive trigger; all detection happens player-side.
+The component has **no `area_entered` / `area_exited` handlers of its own**. It is
+a purely passive trigger; all detection happens player-side.
 
 (This file used to declare `var parent = Node3D` — assigning the *class* to the
-variable — and fill it in `_ready`. Fixed in `e123347`; the parent is now
-resolved into a local.)
+variable — and fill it in `_ready`. Fixed in `e123347`; the parent is now resolved
+into a local.)
 
 ### PlayerInteractComponent — on the player
 
@@ -188,10 +211,15 @@ resolved into a local.)
 `area_exited` signals **are** wired in `player_interact_component.tscn`.
 
 ```gdscript
+var current_interactable : Area3D
+@onready var game_ui: GameUI = $"../GameUI"
+
 func _on_area_entered(area: Area3D) -> void:
+    print("Area entered:" + str(area))
     if area is InteractComponent:
         current_interactable = area
         game_ui.show_interact_icon()
+        print("Current Interactable: " + str(current_interactable))
 
 func _on_area_exited(area: Area3D) -> void:
     current_interactable = null
@@ -204,7 +232,7 @@ func interact() -> void:
         current_interactable = null
 ```
 
-Two limitations:
+Three limitations:
 
 - **Detection is entirely player-side**, so an interactable is only ever noticed
   by whichever player is overlapping it. Relevant if a room ever wrongly contains
@@ -212,12 +240,22 @@ Two limitations:
 - **`_on_area_exited` is unconditional.** It does not check whether the area that
   left is the one being tracked. With two interactables in range, walking out of
   one hides the other's prompt and drops the tracking for both. Latent today
-  because the shopkeeper is the only interactable, but it will bite as soon as
-  the first loot pickup is added. See
+  because the shopkeeper is the only interactable, but it will bite as soon as the
+  first loot pickup is added. See
   [P34](known-problems.md#p34--playerinteractcomponent_on_area_exited-is-unconditional).
+- **`_on_area_entered` overwrites** `current_interactable` unconditionally when a
+  second interactable enters, so the last one in wins with no stack.
 
-`_ready()` and `_process()` are both empty stubs left in the file, both carrying
-`@warning_ignore("unused_parameter")` on `_process` since `01bbb2b`.
+`_ready()` and `_process()` are both empty stubs left in the file.
+
+### Two debug `print()` calls
+
+`_on_area_entered` does `print("Area entered:" + str(area))` and
+`print("Current Interactable: " + str(...))`. These go to the engine log, not to
+`DebugUI`, so they print on **every** area entry, forever. Use `DebugUI.print()`
+or delete them.
+
+---
 
 ## The shopkeeper
 
@@ -229,65 +267,82 @@ CharacterBody3D`. The only current interactable.
 
 var game_ui: GameUI
 var dialogue_options: Array = [ ...six placeholder lines... ]
+
+func _ready() -> void:
+    game_ui = get_tree().get_first_node_in_group("game_ui")
+
+func on_interact() -> void:
+    if game_ui != null:
+        animation_player.play("skeleton-skeleton|taunt")
+        game_ui.dialogue_label_text(dialogue_options.pick_random())
+        game_ui.show_dialogue_box()
 ```
 
-`_ready()` grabs the `GameUI` from the `game_ui` group. `on_interact()` plays the
-`skeleton-skeleton|taunt` animation **and** shows a dialogue box with one of six
-random lines — "I am Mr. Bones, i will eat your bones!", the bread-bank speech,
-"It's dangerous to go alone! Take this.", and so on. All placeholder.
-
 `Shopkeeper.tscn` carries the `InteractComponent` whose parent supplies
-`on_interact()`.
+`on_interact()`, at `collision_layer = 8` (NPC) and `collision_mask = 3`.
+
+All six dialogue lines are placeholder. The shop is a `RoomType.SHOP` (3) with no
+room behind it.
+
+Note the animation name `"skeleton-skeleton|taunt"` is a path into the imported
+`Skeleton2/skeleton.fbx` skeleton — if that import preset changes, the string
+breaks silently and the NPC stops taunting.
+
+---
 
 ## Debug console
 
 `Scripts/Utility/debug_ui.gd`, a `CanvasLayer` registered as the `DebugUI`
-autoload.
+autoload. The file's own header comment notes it came from an AI assistant and is
+unrelated to the game.
 
 ```gdscript
-@export var log_duration: float = 5.0
+@export var log_duration: float = 5.0 # How long a message stays on screen
+
 var _log_queue: Array[Dictionary] = []
 var _timer_active: bool = false
+
+@onready var debug_print_label: RichTextLabel = $DebugPrintLabel
+
+func _input(event: InputEvent) -> void:
+    if event.is_action_pressed("toggle_console"):
+        toggle_visibility()
+
+func toggle_visibility() -> void:
+    visible = !visible
 ```
 
-`DebugUI.print(text)` computes an expiry of `Time.get_ticks_msec() +
-log_duration * 1000`, appends `{text, expires_at}`, rebuilds the `RichTextLabel`,
-and starts a cleanup coroutine that awaits `create_timer()` until each entry
-expires.
+`DebugUI.print(text)` computes an expiry of
+`Time.get_ticks_msec() + log_duration * 1000`, appends `{text, expires_at}`,
+rebuilds the `RichTextLabel`, and starts a cleanup coroutine that awaits
+`create_timer()` until each entry expires.
 
-- **It is a toggle, not a permanent fixture.** `toggle_console` — the
-  `` ` `` / `~` key — flips the whole `CanvasLayer`'s `visible` property:
-
-  ```gdscript
-  func _input(event: InputEvent) -> void:
-      if event.is_action_pressed("toggle_console"):
-          toggle_visibility()
-  ```
-
+- **It is a toggle, not a permanent fixture.** The `` ` `` / `~` key flips the
+  whole `CanvasLayer`'s `visible` property.
 - **It starts visible.** `debug_ui.tscn` never sets `visible = false`, so on a
   fresh boot the log is on screen and `` ` `` hides it. That starting state matters
   more than aesthetics: `DebugUI.visible` is the guard on two debug behaviours
   that ship in a normal build, and both are live from the first frame. Hiding the
   log does not disable them.
   - `E` adds `+5` to `base_max_health`, permanently — see
-    [P14](known-problems.md#p14--debug-stat-mutation-shipped-in-the-interact-handler).
+    [P14](known-problems.md#p14--debug-stat-mutation-ships-in-the-interact-handler).
   - `E` kills every enemy in the room, with no range check — see
-    [P19](known-problems.md#p19--nothing-can-kill-anything-and-no-run-room-has-an-enemy-left).
+    [P19](known-problems.md#p19--the-run-has-no-combat-and-nothing-can-die).
 - The input action is bound to `physical_keycode: 167` (`KEY_QUOTELEFT`), which
   Godot reports as `"Section"` on a US layout. It is the tilde / backtick key.
-- The queue cap is `if _log_queue.size() > 30: remove_at(0)`, checked **before**
-  the append, so it peaks at 31 lines.
+- The queue cap is `if _log_queue.size() > 30: remove_at(0)`, checked **before** the
+  append, so it peaks at 31 lines.
 - `_timer_active` prevents starting a second cleanup loop; it is reset to `false`
   when the queue drains.
+- **The label anchors to the bottom-right** of the viewport and is otherwise
+  unstyled — it has no background and no font size override.
 
 Systems that log to it: enemy initialization, enemy state-machine setup and every
 state transition, room initialization (`BaseRoom` logs its own node name), door
-depth changes, the player's stat mutation, the `GameData`/save messages, and the
-Settings stubs.
+depth changes, player attack spawns, hit detection, the inventory's failed
+equipments, the player's stat mutation, and the Settings stubs.
 
-The script's own header comment notes it came from an AI assistant and is
-unrelated to the game. The player controller and state machines were originally
-adapted from a previous project referred to as "TOTE".
+---
 
 ## What is not built yet
 
@@ -298,9 +353,15 @@ There is **no UI at all** for:
   [Finishing the inventory → Step 6](inventory.md#step-6--add-icons-then-the-ui).
 - **Stats.** No health bar, no numbers, despite `PlayerStats` existing and
   `GameUI` being the obvious host. `PlayerStats.stats_changed` is declared and
-  never emitted — emit it and this becomes easy.
+  never emitted — emit it and this becomes easy. Note that even with a signal,
+  `HealthComponent` is not connected to `PlayerStats`, so there is nothing to
+  display. See [Combat](combat.md).
 - **Save/load.** The only real call site is the pause menu's Quit button, and the
   player force-loads slot 1 on spawn. There is one slot by design and no picker.
   See [Save & stats → One slot](save-and-stats.md#one-slot-by-design).
 - **Settings.** Both menus print `"No Settings Yet"`.
 - **Run progress.** No depth counter, no map, no minimap.
+- **Damage feedback.** `HealthComponent.take_damage` prints to the debug log and
+  does nothing visible — no flash, no knockback, no floating number.
+- **A win screen.** There is no win condition to trigger one — see
+  [P20](known-problems.md#p20--there-is-no-win-condition-the-boss-room-repeats-forever).

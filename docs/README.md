@@ -1,8 +1,14 @@
 # Documentation index
 
-Documentation for **NumbersGoUp**, split by system. Every claim here was
-re-derived from the source at branch `Inventory` / `01bbb2b` and, where noted,
-confirmed by headless Godot 4.7.2 runs.
+Documentation for **NumbersGoUp**, split by system.
+
+Every claim here was re-derived from the source at branch `Inventory`, HEAD
+`db7773e`, plus the one uncommitted `inventory_manager.gd` change in the working
+tree. Where a statement was confirmed by running Godot 4.7.2 headlessly rather
+than by reading it, the doc says so explicitly so you know how much weight to put
+on it.
+
+---
 
 ## Read in this order if you are new
 
@@ -12,24 +18,34 @@ confirmed by headless Godot 4.7.2 runs.
    through them. Read this before adding a room, a door, or a manager.
 3. **[Player](player.md)** — the controller, its state machine, and how gameplay
    code reads player stats.
-4. **[Save & stats](save-and-stats.md)** — the stat resource and the save layer,
-   which now round-trips.
-5. **[Finishing the inventory](inventory.md)** — the equipment guide: what works,
+4. **[Combat](combat.md)** — health, weapons and attacks, and why none of it is
+   reachable yet.
+5. **[Save & stats](save-and-stats.md)** — the stat resource and the save layer.
+6. **[Finishing the inventory](inventory.md)** — the equipment guide: what works,
    what is broken, and the ordered plan for the rest.
+
+[Run generation](run-generation.md) and [Enemies](enemies.md) are reference
+material; read them when you touch those systems.
+
+---
 
 ## Reference
 
 | Document | Covers |
 | --- | --- |
 | [Getting started](getting-started.md) | Requirements, install, input map, physics layers, editor plugins, load verification, asset inventory |
-| [Architecture](architecture.md) | Autoloads, scene flow, `GameManager`, run & room generation, `RoomData`, rooms, doors, the hub, devroom |
+| [Architecture](architecture.md) | Autoloads, scene flow, `GameManager`, the hub, `devroom`, every scene, which scenes are unreferenced |
+| [Run generation](run-generation.md) | `RunManager`, `RoomData`, `BaseRoom`, `Door3D`, depth progression, room scenes, generation defects |
 | [Player](player.md) | `player_script.gd`, the player state machine, Idle/Move/Dash, `PhantomCamera3D`, reading stats from gameplay |
-| [Enemies](enemies.md) | The `NavigationAgent3D`-based enemy AI, its two states, navigation, the placeholder Slime scene, dead code |
+| [Combat](combat.md) | `HealthComponent`, `Weapon`, `Attack`, the hit pipeline, what is missing for a real fight |
+| [Enemies](enemies.md) | The `NavigationAgent3D`-based enemy AI, its three states, navigation, the placeholder Slime scene, dead code |
 | [UI & interaction](ui.md) | Main menu, pause menu, `GameUI` HUD, interact components, shopkeeper dialogue, `DebugUI` |
 | [Save & stats](save-and-stats.md) | `SaveGame`, `PlayerStats` (base/bonus/total), `GameData`, `SaveManager`, `SettingsManager`, the duck-typed bridge, adding a stat, the on-disk format |
-| [Finishing the inventory](inventory.md) | `ItemData`, `EquipmentData`, `EquipmentSlot`, `InventoryManager`, the sword, what is broken, and an ordered plan to finish the layer |
-| [Conventions & gotchas](conventions.md) | Scene dependency cycles, pausing, `class_name` vs autoload names, duck-typed contracts, renaming shared properties, read-only properties, case-sensitive paths |
-| [Known problems](known-problems.md) | The full problem register, resolved items, and regressions |
+| [Finishing the inventory](inventory.md) | `ItemData`, `EquipmentData`, `EquipmentSlot`, `InventoryManager`, the sword, what is broken, an ordered plan to finish the layer |
+| [Conventions & gotchas](conventions.md) | Scene dependency cycles, pausing, `class_name` vs autoload names, duck-typed contracts, renaming shared properties, path casing |
+| [Known problems](known-problems.md) | The full problem register, resolved items, regressions |
+
+---
 
 ## Conventions
 
@@ -43,6 +59,8 @@ confirmed by headless Godot 4.7.2 runs.
   the disagreement is a bug worth filing — see
   [Known problems](known-problems.md).
 
+---
+
 ## Two decisions worth knowing before you read further
 
 - **There is exactly one save slot.** `user://save_slot_1.tres`, hardcoded in
@@ -53,14 +71,19 @@ confirmed by headless Godot 4.7.2 runs.
 - **A version mismatch destroys the save.** `SaveGame.CURRENT_VERSION` is `4`.
   Bump it and every existing file is refused on load, and the next save overwrites
   it with a fresh snapshot of the defaults. There is no migration path. See
-  [Save & stats](save-and-stats.md#version-gate-and-what-it-does-to-your-players).
+  [Version gate](save-and-stats.md#version-gate-and-what-it-does-to-your-players).
+
+---
 
 ## A note on accuracy
 
-Three earlier documentation passes copied forward stale claims. If you find a
-discrepancy between these docs and the source, trust the source and fix the doc.
-Where a statement was confirmed by running the game rather than by reading it,
-the doc says so explicitly so you know how much weight to put on it.
+Earlier documentation passes copied stale claims forward — most damagingly, the
+dash and the inventory capacity were both described as broken for several passes
+after they were fixed, and the entire combat layer was never documented at all.
+
+If you find a discrepancy between these docs and the source, **trust the source
+and fix the doc.** Where a statement was confirmed by running the game rather
+than by reading it, the doc says so explicitly.
 
 Two documents that used to be here have been **removed because the work they
 described is done**: `fixing-saving.md` (the save bridge, the version gate and
@@ -70,5 +93,6 @@ lives in [Save & stats](save-and-stats.md) and
 [Finishing the inventory](inventory.md) as descriptions of what the code does,
 rather than as recipes for changing it.
 
-If you are following a tutorial that mentions `EnemyFollow`, `AbilityContainer`
-or `MeleeAttack`, it predates the enemy AI rewrite in `9bb0f8a`.
+[Run generation](run-generation.md) and [Combat](combat.md) are new: the first
+because run generation had outgrown its section inside `architecture.md`, the
+second because the combat layer had no documentation at all.
