@@ -13,26 +13,32 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_rrvs5")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=729367762]
-z_index = 2
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1330019618]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-alignment = 1
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1207424681]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=729367762]
+z_index = 2
 layout_mode = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1709055426]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1207424681]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1709055426]
 layout_mode = 2
 theme_override_constants/margin_bottom = 100
 
-[node name="Label" type="RichTextLabel" parent="HBoxContainer/VBoxContainer" unique_id=1158069574]
+[node name="Label" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1158069574]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 60
 bbcode_enabled = true
@@ -42,37 +48,42 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=387581852]
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=387581852]
 layout_mode = 2
 theme_override_constants/margin_bottom = 150
 
-[node name="ButtonContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1337696878]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=451402346]
 layout_mode = 2
 
-[node name="ResumeButton" type="Button" parent="HBoxContainer/VBoxContainer/ButtonContainer" unique_id=310278696]
+[node name="ButtonContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1337696878]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ButtonContainer" unique_id=310278696]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Resume"
 flat = true
 
-[node name="SettingsButton" type="Button" parent="HBoxContainer/VBoxContainer/ButtonContainer" unique_id=1307330843]
+[node name="SettingsButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ButtonContainer" unique_id=1307330843]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Settings"
 flat = true
 
-[node name="QuitButton" type="Button" parent="HBoxContainer/VBoxContainer/ButtonContainer" unique_id=1752253770]
+[node name="QuitButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ButtonContainer" unique_id=1752253770]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Quit"
 flat = true
 
-[node name="QuitWarning" type="Panel" parent="HBoxContainer/VBoxContainer" unique_id=1076260302]
+[node name="QuitWarning" type="Panel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1076260302]
+unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(150, 100)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/QuitWarning" unique_id=24523929]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/QuitWarning" unique_id=24523929]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,7 +91,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="WarningLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer" unique_id=1121356941]
+[node name="WarningLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer" unique_id=1121356941]
 layout_mode = 2
 bbcode_enabled = true
 text = "Are you sure you want to quit?
@@ -88,20 +99,29 @@ text = "Are you sure you want to quit?
 fit_content = true
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer" unique_id=794144728]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer" unique_id=794144728]
 layout_mode = 2
 alignment = 1
 
-[node name="WarningReturnButton" type="Button" parent="HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer/HBoxContainer" unique_id=2033291003]
+[node name="WarningReturnButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer/HBoxContainer" unique_id=2033291003]
 layout_mode = 2
 text = "Go Back"
 
-[node name="WarningQuitButton" type="Button" parent="HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer/HBoxContainer" unique_id=1921473581]
+[node name="WarningQuitButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer/HBoxContainer" unique_id=1921473581]
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/ButtonContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer/HBoxContainer/WarningReturnButton" to="." method="_on_warning_return_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer/HBoxContainer/WarningQuitButton" to="." method="_on_warning_quit_button_pressed"]
+[node name="Panel" type="Panel" parent="." unique_id=1908379556]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ButtonContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer/HBoxContainer/WarningReturnButton" to="." method="_on_warning_return_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer/HBoxContainer/WarningQuitButton" to="." method="_on_warning_quit_button_pressed"]

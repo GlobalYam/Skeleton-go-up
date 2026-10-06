@@ -5,7 +5,7 @@ extends Resource
 #NOTE: If adding new stats, remember to put them in the 
 #populate_save_data() function in player_script.gd
 
-@export var base_max_health: float = 10.0
+@export var base_max_health: float = 1.0
 @export var base_move_speed: float = 10.0
 @export var base_attack: float = 1.0
 @export var base_attack_speed: float = 10.0

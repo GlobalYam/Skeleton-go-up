@@ -1,3 +1,4 @@
+class_name HUD
 extends Control
 
 const DIRTY_ASS_BONE = preload("uid://bfw2c6hvbvewk")
@@ -21,6 +22,8 @@ func _ready() -> void:
 			inventory_manager.stats_changed.connect(spawn_health_icons)
 			spawn_health_icons()
 
+func toggle_hud() -> void:
+	visible = !visible
 
 func spawn_health_icons():
 	while health_count < player_stats.total_max_health:
