@@ -26,7 +26,8 @@ func _on_room_change_requested(data: RoomData) -> void:
 	# 2. Instantiate and add the new level room scene
 	var new_level = data.room_scene.instantiate() as BaseRoom
 	level_container.add_child(new_level)
-
+	new_level.room_data = data
+	
 	# 3. Position player at room spawn point (if spawn point exists)
 	if new_level:
 		if new_level.has_node("SpawnPoint"):

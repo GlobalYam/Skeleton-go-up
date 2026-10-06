@@ -35,6 +35,10 @@ func show_dialogue_box() -> void:
 func hide_dialogue_box() -> void:
 	dialogue_box.hide()
 
+func inventory_full():
+	DebugUI.print("Backpack full")
+
+
 func dialogue_label_text(text: String) -> void:
 	dialogue_label.text = text
 	dialogue_label.visible_ratio = 0.0

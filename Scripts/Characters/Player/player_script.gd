@@ -4,7 +4,6 @@ extends CharacterBody3D
 @onready var skeleton: Node3D = $skeleton
 @onready var inventory_manager: InventoryManager = $InventoryManager
 
-#var inventory: Array[EquipmentData] = []
 var target_pos
 
 @export_category("Player Stats")
@@ -41,7 +40,7 @@ func _physics_process(delta):
 
 @warning_ignore("unused_parameter")
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("interact"):
+	if event.is_action_pressed("interact"):
 		%PlayerInteractComponent.interact()
 		if DebugUI.visible:
 			player_stats.base_max_health += 1
@@ -73,11 +72,12 @@ func populate_save_data(target: PlayerStats) -> void:
 	target.base_crit_multi   = player_stats.base_crit_multi
 	target.base_iframes      = player_stats.base_iframes
 	target.base_life_steal   = player_stats.base_life_steal
-	target.inventory         = player_stats.inventory.duplicate(true)
+	target.inventory         = inventory_manager.export_inventory()
 
 func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
 		print("Save not loaded. No source in load_from_save_data.")
 		return
 	player_stats = source.duplicate(true) as PlayerStats
+	inventory_manager.restore_inventory(source.inventory)
 	_on_inventory_changed()

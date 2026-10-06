@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b5buf07bqykvw"]
+
+[ext_resource type="Script" uid="uid://b76bhu41j3mjl" path="res://Scripts/Components/hitbox_component.gd" id="1_deb4x"]
+
+[node name="HitboxComponent" type="Area3D" unique_id=11858911]
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("1_deb4x")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
