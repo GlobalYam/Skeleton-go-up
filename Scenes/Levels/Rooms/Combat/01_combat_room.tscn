@@ -27,4 +27,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9185696, 0.62588, -3.56566
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64179, 0.5507226, -3.813817)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=85349072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11977318, 4.4347067)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.195066, 0.11977318, 2.2814264)
