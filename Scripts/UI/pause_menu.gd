@@ -17,19 +17,12 @@ func _ready() -> void:
 	button_container.show()
 	get_tree().paused = false
 
-func resume() -> void:
-	pause_menu.hide()
-	get_tree().paused = false
-
-func pause() -> void:
-	pause_menu.show()
-	get_tree().paused = true
-
 func toggle_pause():
 	pause_menu.visible = !pause_menu.visible
 	get_tree().paused = !get_tree().paused
-func _on_play_button_pressed() -> void:
-	resume()
+
+func _on_resume_button_pressed() -> void:
+	toggle_pause()
 
 func _on_settings_button_pressed() -> void:
 	DebugUI.print("No Settings Yet")

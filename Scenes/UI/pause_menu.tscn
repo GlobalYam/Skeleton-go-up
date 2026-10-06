@@ -49,7 +49,7 @@ theme_override_constants/margin_bottom = 150
 [node name="ButtonContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1337696878]
 layout_mode = 2
 
-[node name="PlayButton" type="Button" parent="HBoxContainer/VBoxContainer/ButtonContainer" unique_id=310278696]
+[node name="ResumeButton" type="Button" parent="HBoxContainer/VBoxContainer/ButtonContainer" unique_id=310278696]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Resume"
@@ -100,7 +100,7 @@ text = "Go Back"
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/ButtonContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/ButtonContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/QuitWarning/VBoxContainer/HBoxContainer/WarningReturnButton" to="." method="_on_warning_return_button_pressed"]
