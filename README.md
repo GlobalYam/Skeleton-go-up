@@ -158,8 +158,8 @@ The debug log is **not always on screen**. `DebugUI` is a `CanvasLayer` and the
 
 ```gdscript
 func _input(event: InputEvent) -> void:
-    if event.is_action_pressed("toggle_console"):
-        toggle_visibility()
+	if event.is_action_pressed("toggle_console"):
+		toggle_visibility()
 ```
 
 It **starts visible**, so on a fresh boot the log is on and `` ` `` hides it.
