@@ -123,9 +123,10 @@ Named in `project.godot` under `[layer_names]`.
 | 2 | 2 | `Player` | The player `CharacterBody3D`, and `Attack` / `Door3D` masks |
 | 3 | 4 | `Enemy` | **Declared and documented, but nothing sets it** |
 | 4 | 8 | `NPC` | The shopkeeper |
-| 5 | 16 | `Interactable` | Reserved |
+| 5 | 16 | `Interactable` | `InteractComponent` — the player masks it |
 | 6 | 32 | `Loot` | Reserved |
 | 7 | 64 | `Hazard` | Reserved |
+| 8 | 128 | `Components` | `HitboxComponent`, `HurtboxComponent` |
 
 Observed values in the scenes:
 
@@ -136,8 +137,10 @@ Observed values in the scenes:
 | `Slime` (`Slime.tscn`) | *unset* → `1` (World) | *unset* → `1` (World) |
 | `Door3D` | *unset* → `1` | `2` (Player only) |
 | `Attack` (`Attack.tscn`) | `0` | `31` — World, Player, Enemy, NPC, Interactable |
-| `InteractComponent` | *unset* → `1` | *unset* → `1` |
-| `PlayerInteractComponent` | *unset* → `1` | *unset* → `1` |
+| `InteractComponent` | `16` (Interactable) | `0` |
+| `PlayerInteractComponent` | `0` | `16` (Interactable) |
+| `HitboxComponent` | `128` (Components) | `128` |
+| `HurtboxComponent` | `128` (Components) | `128` — **and the node cannot instantiate**, see [P58](known-problems.md#p58--hurtboxcomponent-is-an-area2d-script-on-an-area3d-node) |
 
 Two consequences worth understanding before you write any combat code:
 

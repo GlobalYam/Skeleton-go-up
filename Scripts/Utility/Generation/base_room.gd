@@ -1,17 +1,29 @@
 class_name BaseRoom
 extends Node
 
+@export var room_data: RoomData
+
+@onready var door_spawn_markers: Node3D = get_node_or_null("DoorSpawnMarkers")
+@onready var item_spawn_markers: Node3D = get_node_or_null("ItemSpawnMarkers")
+
 var door_scene: PackedScene = preload("uid://l1hkqg6kdcou")
-@onready var door_spawn_markers: Node3D = $DoorSpawnMarkers
 var door_spawners: Array[Marker3D] = []
+
+var item_pickup: PackedScene = preload("res://Scenes/Components/item_pickup.tscn")
+var item_spawners: Array[Marker3D] = []
 
 var enemies_remaining: int = 0
 
-
 func _ready() -> void:
-	for i in door_spawn_markers.get_children():
-		if i is Marker3D:
-			door_spawners.append(i)
+	if door_spawn_markers != null:
+		for i in door_spawn_markers.get_children():
+			if i is Marker3D:
+				door_spawners.append(i)
+	
+	if item_spawn_markers != null:
+		for i in item_spawn_markers.get_children():
+			if i is Marker3D:
+				item_spawners.append(i)
 	
 	var enemies = find_children("*", "Enemy", true, false)
 	enemies_remaining = enemies.size()

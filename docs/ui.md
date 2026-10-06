@@ -237,16 +237,51 @@ Three limitations:
 - **Detection is entirely player-side**, so an interactable is only ever noticed
   by whichever player is overlapping it. Relevant if a room ever wrongly contains
   a second player — and `devroom.tscn` does contain its own copy of the player.
-- **`_on_area_exited` is unconditional.** It does not check whether the area that
-  left is the one being tracked. With two interactables in range, walking out of
-  one hides the other's prompt and drops the tracking for both. Latent today
-  because the shopkeeper is the only interactable, but it will bite as soon as the
-  first loot pickup is added. See
-  [P34](known-problems.md#p34--playerinteractcomponent_on_area_exited-is-unconditional).
 - **`_on_area_entered` overwrites** `current_interactable` unconditionally when a
-  second interactable enters, so the last one in wins with no stack.
+  second interactable enters, so the last one in wins with no stack. **This is
+  now a live bug**, not latent: `Shopkeeper.tscn` has an empty `ItemPickup` child
+  with its own `InteractComponent`, so a player at the counter has two interactables
+  in range and may track the inert one instead of the shopkeeper. See
+  [P66](known-problems.md#p66--an-empty-itempickup-is-parented-to-the-shopkeeper).
+- **`interact()` no longer clears `current_interactable`** — the assignment is
+  commented out — so one interactable can be triggered repeatedly and the prompt
+  does not return. See
+  [P65](known-problems.md#p65--current_interactable-is-never-cleared-after-an-interaction).
 
 `_ready()` and `_process()` are both empty stubs left in the file.
+
+### The physics layers are now correct
+
+Both components were previously on layer 1 (`World`) with mask 1, and detection
+worked only because of that coincidence. They are now on the reserved
+`Interactable` layer:
+
+| Node | `collision_layer` | `collision_mask` |
+| --- | --- | --- |
+| `InteractComponent` | **16** (`Interactable`) | 0 |
+| `PlayerInteractComponent` | 0 | **16** (`Interactable`) |
+
+**Verified** by instantiating both: `player sees layer16? true`. This is the correct
+arrangement — the `Interactable` layer now means something, and setting a future pickup
+to `Loot` (32) instead will require widening the mask again, deliberately.
+
+Note this is the `Area3D` mask, entirely separate from the player's
+`CharacterBody3D.collision_mask = 125`. Changing the body mask does nothing for
+`area_entered`.
+
+### The interact contract is now silent
+
+```gdscript
+func interact():
+    var parent : Node3D = get_parent()
+    if parent.has_method("on_interact"):    # <- added in the working tree
+        parent.on_interact()
+```
+
+**This is a regression.** An interactable whose parent is missing `on_interact()` now
+does nothing at all, with no error — strictly worse than the throw it replaced, and the
+exact failure mode the save bridge hit three times. See
+[P64](known-problems.md#p64--the-has_method-guard-makes-the-interact-contract-silent).
 
 ### Two debug `print()` calls
 
@@ -280,6 +315,12 @@ func on_interact() -> void:
 
 `Shopkeeper.tscn` carries the `InteractComponent` whose parent supplies
 `on_interact()`, at `collision_layer = 8` (NPC) and `collision_mask = 3`.
+
+**It now also carries an `ItemPickup` child** — a `Node3D` with its own `Model`,
+`InteractComponent` and `CollisionShape3D`, but with **`item` unset**. It is inert, and
+it puts a second `InteractComponent` in the player's range at the counter, which the
+unconditional `_on_area_entered` may then track instead of the shopkeeper. See
+[P66](known-problems.md#p66--an-empty-itempickup-is-parented-to-the-shopkeeper).
 
 All six dialogue lines are placeholder. The shop is a `RoomType.SHOP` (3) with no
 room behind it.
@@ -350,7 +391,7 @@ There is **no UI at all** for:
 
 - **Inventory or equipment.** No grid, no tooltip, no equip/unequip button. This
   is the biggest UI gap — see
-  [Finishing the inventory → Step 6](inventory.md#step-6--add-icons-then-the-ui).
+  [the inventory guide](item-drops-and-inventory-ui.md#part-6--the-inventory-ui).
 - **Stats.** No health bar, no numbers, despite `PlayerStats` existing and
   `GameUI` being the obvious host. `PlayerStats.stats_changed` is declared and
   never emitted — emit it and this becomes easy. Note that even with a signal,

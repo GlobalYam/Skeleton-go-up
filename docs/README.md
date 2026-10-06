@@ -21,8 +21,10 @@ on it.
 4. **[Combat](combat.md)** — health, weapons and attacks, and why none of it is
    reachable yet.
 5. **[Save & stats](save-and-stats.md)** — the stat resource and the save layer.
-6. **[Finishing the inventory](inventory.md)** — the equipment guide: what works,
-   what is broken, and the ordered plan for the rest.
+6. **[Inventory](inventory.md)** — the equipment reference: the data model,
+   `InventoryManager`, and the save design.
+7. **[Item drops, inventory UI, and weapon visuals](item-drops-and-inventory-ui.md)** —
+   the build order for pickups, a screen, and a weapon in the player's hand.
 
 [Run generation](run-generation.md) and [Enemies](enemies.md) are reference
 material; read them when you touch those systems.
@@ -41,7 +43,8 @@ material; read them when you touch those systems.
 | [Enemies](enemies.md) | The `NavigationAgent3D`-based enemy AI, its three states, navigation, the placeholder Slime scene, dead code |
 | [UI & interaction](ui.md) | Main menu, pause menu, `GameUI` HUD, interact components, shopkeeper dialogue, `DebugUI` |
 | [Save & stats](save-and-stats.md) | `SaveGame`, `PlayerStats` (base/bonus/total), `GameData`, `SaveManager`, `SettingsManager`, the duck-typed bridge, adding a stat, the on-disk format |
-| [Finishing the inventory](inventory.md) | `ItemData`, `EquipmentData`, `EquipmentSlot`, `InventoryManager`, the sword, what is broken, an ordered plan to finish the layer |
+| [Inventory](inventory.md) | `ItemData`, `EquipmentData`, `EquipmentSlot`, `InventoryManager`, the sword, the id-registry save design, what is left |
+| [Item drops, inventory UI, and weapon visuals](item-drops-and-inventory-ui.md) | Pickup scenes, physics layers, room and enemy drops, the inventory panel, icons, the hand socket, and saving it all |
 | [Conventions & gotchas](conventions.md) | Scene dependency cycles, pausing, `class_name` vs autoload names, duck-typed contracts, renaming shared properties, path casing |
 | [Known problems](known-problems.md) | The full problem register, resolved items, regressions |
 
@@ -90,8 +93,15 @@ described is done**: `fixing-saving.md` (the save bridge, the version gate and
 the per-save snapshot all landed in `01bbb2b`) and `equipment-bonuses.md` (the
 `InventoryManager` → `PlayerStats` wiring landed in `5659325`). Their content now
 lives in [Save & stats](save-and-stats.md) and
-[Finishing the inventory](inventory.md) as descriptions of what the code does,
+[Inventory](inventory.md) as descriptions of what the code does,
 rather than as recipes for changing it.
+
+The inventory material is split in two: [Inventory](inventory.md) is the
+reference for what the data model, the manager and the save layer *are*, and
+[Item drops, inventory UI, and weapon visuals](item-drops-and-inventory-ui.md)
+is the build order for the parts that do not exist yet. The second document
+assumes three settled decisions — **no stacking**, the **save carries the whole
+inventory**, and **items are identified by `id` through a registry**.
 
 [Run generation](run-generation.md) and [Combat](combat.md) are new: the first
 because run generation had outgrown its section inside `architecture.md`, the

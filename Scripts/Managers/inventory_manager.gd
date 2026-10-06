@@ -2,9 +2,7 @@ class_name InventoryManager
 extends Node
 
 signal stats_changed
-
-@onready var player: Player = get_tree().get_first_node_in_group("player")
-@onready var player_stats: PlayerStats = player.player_stats
+signal inventory_rejected(reason: String)
 
 @export var max_storage_slots: int = 20
 @export var storage: Array[ItemData] = []
@@ -36,19 +34,25 @@ func apply_equipment_bonuses(stats: PlayerStats) -> void:
 
 func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
 	if item == null:
+		inventory_rejected.emit("No item!")
 		DebugUI.print("No item.")
 		return false
 	if not _is_valid_slot_for_item(item, target_slot):
+		inventory_rejected.emit("Incorrect slot for %s!" % [item.item_name])
 		DebugUI.print("Incorrect slot for item.")
 		return false
 	
 	var previous := equipment[target_slot] as EquipmentData
 	
+	if previous != null and previous != item and _is_storage_full():
+		inventory_rejected.emit("Backpack full!")
+		DebugUI.print("Backpack full.")
+		return false
+	
 	storage.erase(item)
 	
 	if previous != null and previous != item:
-		if not add_item(previous):
-			return false
+		add_item(previous)
 	
 	equipment[target_slot] = item
 	stats_changed.emit()
@@ -87,7 +91,31 @@ func add_item(item: ItemData) -> bool:
 		return false
 	var empty_index := _get_empty_storage_slot()
 	storage[empty_index] = item
+	stats_changed.emit()
 	return true
+
+func remove_item(item: ItemData) -> bool:
+	for i in storage.size():
+		if storage[i] == item:
+			storage[i] = null
+			stats_changed.emit()
+			return true
+	return false
+
+func export_inventory() -> Array[EquipmentData]:
+	var out: Array[EquipmentData] = []
+	for slot in equipment:
+		var item := equipment[slot] as EquipmentData
+		if item:
+			out.append(item)
+	return out
+
+func restore_inventory(items: Array[EquipmentData]) -> void:
+	for slot in equipment:
+		equipment[slot] = null
+	for item in items:
+		if item and item.equipment_slot_type != EquipmentSlot.Type.NONE:
+			equipment[item.equipment_slot_type] = item
 
 func _get_empty_storage_slot() -> int:
 	var index = storage.find(null)

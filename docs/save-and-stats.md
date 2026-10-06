@@ -31,7 +31,7 @@ Everything that does not work is listed in
 | `Scripts/Resources/game_data.gd` | `GameData` | `Resource` | Lifetime, cross-run statistics |
 | `Scripts/Managers/save_manager.gd` | *(autoload `SaveManager`)* | `Node` | Reads/writes `SaveGame` to `user://` |
 | `Scripts/Managers/settings_manager.gd` | *(autoload `SettingsManager`)* | `Node` | `ConfigFile` at `user://settings.cfg` — **inert** |
-| `Scripts/Managers/inventory_manager.gd` | `InventoryManager` | `Node` | Equipment slots and backpack — see [Finishing the inventory](inventory.md) |
+| `Scripts/Managers/inventory_manager.gd` | `InventoryManager` | `Node` | Equipment slots and backpack — see [Inventory](inventory.md) |
 | `Scripts/Resources/item_data.gd` | `ItemData` | `Resource` | Item base |
 | `Scripts/Resources/equipment_data.gd` | `EquipmentData` | `ItemData` | Item + slot type + stat bonuses |
 | `Scripts/Resources/equipment_slot.gd` | `EquipmentSlot` | *(implicitly `RefCounted`)* | An enum only — **not** a `Resource` |
@@ -137,7 +137,7 @@ because equipping is an action that happens repeatedly.
 It is called from exactly two places, both in `player_script.gd`:
 `_on_inventory_changed()`, which is connected to `InventoryManager.stats_changed`
 and also invoked by hand after a load. See
-[Finishing the inventory → the wiring](inventory.md#the-wiring-to-stats).
+[Inventory → the wiring](inventory.md#the-wiring-to-stats).
 
 **Note the zeroing hazard:** because this resets `bonus_move_speed`, equipping any
 item *during* a dash silently cancels the dash boost. If you add a second consumer
@@ -625,7 +625,7 @@ two default sets should be collapsed into one constant. See
   [P18](known-problems.md#p18--run-progress-is-not-part-of-the-save).
 - **Equipment is not saved.** `PlayerStats.inventory` is the only carrier on the
   save path and nothing writes it. See
-  [Finishing the inventory → persistence](inventory.md#step-4--populate-playerstatsinventory-and-save-equipment).
+  [Inventory → Saving](inventory.md#saving).
 - **There is no new-game path.** See [One slot, by design](#one-slot-by-design).
 - **The bridge cannot tell a no-op from a no-op that works.** The `has_method`
   guard reports whether a method exists, not whether it does anything. Both

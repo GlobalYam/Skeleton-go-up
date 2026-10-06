@@ -53,7 +53,8 @@ Full documentation lives in [`docs/`](docs/README.md). Start there.
 | [`docs/enemies.md`](docs/enemies.md) | The `NavigationAgent3D` enemy AI, navigation, the placeholder Slime scene |
 | [`docs/ui.md`](docs/ui.md) | Main & pause menus, HUD, interaction/dialogue, debug console |
 | [`docs/save-and-stats.md`](docs/save-and-stats.md) | `SaveGame` / `PlayerStats` / `GameData`, the save bridge, the one save slot, the version gate, adding a stat |
-| [`docs/inventory.md`](docs/inventory.md) | `ItemData` / `EquipmentData` / `EquipmentSlot` / `InventoryManager` — what works, what is broken, and the ordered plan to finish it |
+| [`docs/inventory.md`](docs/inventory.md) | `ItemData` / `EquipmentData` / `EquipmentSlot` / `InventoryManager` — current state, the id-registry save design, and what is left |
+| [`docs/item-drops-and-inventory-ui.md`](docs/item-drops-and-inventory-ui.md) | Build order for pickups, room and enemy drops, the inventory screen, and a weapon in the player's hand |
 | [`docs/conventions.md`](docs/conventions.md) | Scene dependency cycles, pausing, duck typing, renaming shared properties, path casing |
 | [`docs/known-problems.md`](docs/known-problems.md) | The full register: open problems, resolved items, regressions |
 

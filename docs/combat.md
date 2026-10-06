@@ -57,6 +57,68 @@ Everything below is confirmed working by calling `Player.attack()` directly.
 
 ---
 
+## The five that will bite you first
+
+### A second damage path has started, and it does not work
+
+`Scripts/Components/hitbox_component.gd` and `hurtbox_component.gd` (plus their scenes)
+were added as an area-to-area alternative to the `Attack` sensor described below. Both
+are on physics layer 128, which is new as of the current working tree:
+
+```ini
+3d_physics/layer_8="Components"
+```
+
+```gdscript
+class_name HitboxComponent
+extends Area3D
+
+@export var damage: float = 5
+
+func _on_area_entered(area: Area2D) -> void:        # Area2D in a 3D world
+    if area is HurtboxComponent:
+        var attack = Attack.new()
+        attack.damage = damage
+        area.take_damage(attack)
+```
+
+```gdscript
+class_name HurtboxComponent
+extends Area2D                                   # should be Area3D
+
+@export var health_component: HealthComponent
+
+func take_damage(attack: Attack):
+    if health_component:
+        health_component.damage(attack)           # HealthComponent has no damage()
+```
+
+**Nothing instances either component except `01sword.tscn`'s hitbox, and no hurtbox
+exists anywhere in the project**, so this path has never executed. Three defects, all
+confirmed by running Godot:
+
+| | Problem | Error |
+| --- | --- | --- |
+| [P58](known-problems.md#p58--hurtboxcomponent-is-an-area2d-script-on-an-area3d-node) | `extends Area2D` on an `Area3D` node | `Script inherits from native type 'Area2D', so it can't be assigned to an object of type 'Area3D'` |
+| [P59](known-problems.md#p59--hurtbox-calls-a-healthcomponent-method-that-does-not-exist) | `health_component.damage(attack)` | `HealthComponent` only has `take_damage(amount: float)` |
+| [P60](known-problems.md#p60--the-area-entered-handler-on-hitboxcomponent-is-typed-area2d) | `_on_area_entered(area: Area2D)` on an `Area3D` | Type mismatch on the signal |
+
+**The design question is the interesting part.** The two paths disagree about who owns
+damage — `Attack.damage` is `@export var damage := 1` and the existing path never sets
+it, `HitboxComponent.damage` is a `float` defaulting to `5`,
+`HurtboxComponent.take_damage` wants an `Attack` object, and
+`HealthComponent.take_damage` wants a `float`. Three of those four disagree.
+
+The new shape is arguably better — an area-to-area hitbox rather than a sensor swept
+through the world, and the crit roll happens at the point of contact rather than in the
+projectile. But pick **one** representation and converge both paths on **one** function,
+or "what counts as a hit" has two answers in the codebase.
+
+Note also that `Attack.new()` is called without adding the node to the tree, so
+`_ready()` never runs and `hit_bodies` / the `body_entered` connection never exist. That
+is fine if `Attack` is a pure damage descriptor, and a sign that it is being used as a
+struct rather than a node.
+
 ## HealthComponent
 
 `class_name HealthComponent`, `extends Node`.
@@ -311,25 +373,28 @@ subtract — is functional. Every remaining problem is a *wiring* problem.
 | 6 | No defence, no i-frames, no life steal | `total_defence`, `total_iframes`, `total_life_steal` have no consumer |
 | 7 | Enemies never attack | `EnemyAttack` spawns nothing — see [P55](known-problems.md#p55--enemyattack-never-deals-damage) |
 | 8 | The player cannot be damaged | Nothing spawns an `Attack` at the player |
+| 9 | **The new hitbox/hurtbox path does not run** | Fix P58–P60, then pick one damage representation — see [above](#a-second-damage-path-has-started-and-it-does-not-work) |
 
 A minimal working slice, in dependency order:
 
 1. **Fix the input binding** (`16` → `-1` in `project.godot`). One character; the
    whole layer becomes reachable.
-2. **Point `HealthComponent.max_health` at `PlayerStats`.** Add
+2. **Fix the hurtbox dimension** (P58). One line; the node currently cannot instantiate.
+3. **Reconcile the two damage signatures** (P59, P60). Decide float vs `Attack`.
+4. **Point `HealthComponent.max_health` at `PlayerStats`.** Add
    `max_health = player_stats.total_max_health` in `HealthComponent._ready()`, or
    better, make it a method the player calls after every `stats_changed`.
-3. **Add `died` to `HealthComponent` and emit it**, then have `Enemy` connect it to
+5. **Add `died` to `HealthComponent` and emit it**, then have `Enemy` connect it to
    its existing `killed` signal. That completes the death path and lets the debug
    `E`-kills be deleted.
-4. **Put an enemy in a room** — and bake a `NavigationRegion3D` for it, or it
+6. **Put an enemy in a room** — and bake a `NavigationRegion3D` for it, or it
    cannot move. See
    [P19](known-problems.md#p19--the-run-has-no-combat-and-nothing-can-die) and
    [P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere).
-5. **Scale damage from stats.** `spawned_attack.damage = stats.total_attack`.
-6. Then crit, defence, i-frames and life steal.
+7. **Scale damage from stats.** `spawned_attack.damage = stats.total_attack`.
+8. Then crit, defence, i-frames and life steal.
 
-Steps 1–3 are small. Step 4 is the one that is actually work.
+Steps 1–3 are small. Step 6 is the one that is actually work.
 
 ---
 
