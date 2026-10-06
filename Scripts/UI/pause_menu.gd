@@ -9,7 +9,7 @@ const MAIN_MENU_SCENE := "res://Scenes/UI/main_menu.tscn"
 @onready var quit_warning: Panel = $HBoxContainer/VBoxContainer/QuitWarning
 @onready var button_container: VBoxContainer = $HBoxContainer/VBoxContainer/ButtonContainer
 
-@onready var pause_menu: Control = $"."
+@onready var pause_menu: PauseMenu = $"."
 
 func _ready() -> void:
 	pause_menu.hide()
@@ -25,6 +25,9 @@ func pause() -> void:
 	pause_menu.show()
 	get_tree().paused = true
 
+func toggle_pause():
+	pause_menu.visible = !pause_menu.visible
+	get_tree().paused = !get_tree().paused
 func _on_play_button_pressed() -> void:
 	resume()
 

@@ -5,7 +5,6 @@ extends CharacterBody3D
 @onready var inventory: InventoryManager = $InventoryManager
 
 #var inventory: Array[EquipmentData] = []
-var pause_menu: PauseMenu
 var target_pos
 
 @export_category("Player Stats")
@@ -16,7 +15,6 @@ var target_pos
 @export var player_weapon: Weapon
 
 func _ready() -> void:
-	pause_menu = get_tree().get_first_node_in_group("pause_menu")
 	inventory.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
 	_on_inventory_changed()
@@ -48,9 +46,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if DebugUI.visible:
 			player_stats.base_max_health += 5
 			DebugUI.print(str(player_stats.total_max_health))
-	if Input.is_action_just_pressed("pause"):
-		if pause_menu != null:
-			pause_menu.pause()
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 

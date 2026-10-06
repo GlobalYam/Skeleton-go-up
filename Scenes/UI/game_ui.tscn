@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dneihy6fgtklx" path="res://Scenes/UI/pause_menu.tscn" id="4_6w80a"]
 
 [node name="GameUI" type="Control" unique_id=1779677791 groups=["game_ui"]]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
