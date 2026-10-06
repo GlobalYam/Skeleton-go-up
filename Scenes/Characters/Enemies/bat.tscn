@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dyu8awam2u4am"]
+
+[ext_resource type="PackedScene" uid="uid://b5bi3cojq7n3l" path="res://Assets/3D/glb_files/bat.glb" id="1_lmpqs"]
+
+[node name="bat2" unique_id=703568478 instance=ExtResource("1_lmpqs")]
+
+[node name="Skeleton3D" parent="bat" parent_id_path=PackedInt32Array(946017241) index="0" unique_id=1980501884]
+bones/0/position = Vector3(0, 0.032920584, 0)
+bones/0/rotation = Quaternion(0.3935041, 1.0959181e-07, 4.6909335e-08, 0.91932285)
+bones/1/rotation = Quaternion(-0.20128298, -1.16769435e-07, -2.3994794e-08, 0.97953314)
+bones/2/rotation = Quaternion(0.0027202915, 8.569208e-15, -6.074186e-15, 0.9999963)
+bones/3/rotation = Quaternion(-0.3896972, -0.50420284, -0.5119473, 0.57604307)
+bones/4/rotation = Quaternion(0.45291278, 0.6810736, 0.117485926, 0.5632103)
+bones/5/rotation = Quaternion(0.36720297, -0.35072103, -0.57001954, 0.64593685)
+bones/6/rotation = Quaternion(0.36150518, 0.24402852, -0.21548878, 0.87368685)
+bones/7/rotation = Quaternion(-0.38969728, 0.5042027, 0.5119471, 0.57604325)
+bones/8/rotation = Quaternion(0.4529127, -0.6810736, -0.117485955, 0.56321037)
+bones/9/rotation = Quaternion(0.36720297, 0.35072106, 0.5700196, 0.64593685)
+bones/10/rotation = Quaternion(0.36150518, -0.24402851, 0.21548879, 0.87368685)
