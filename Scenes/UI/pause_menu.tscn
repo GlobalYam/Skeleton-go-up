@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsnbxikxi83cg" path="res://Scripts/UI/pause_menu.gd" id="1_rrvs5"]
 
-[node name="PauseMenu" type="Control" unique_id=1896897455 groups=["pause_menu"]]
+[node name="PauseMenu" type="Control" unique_id=1896897455]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
