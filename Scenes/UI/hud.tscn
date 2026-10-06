@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c1mm2jd0d8ayx"]
+
+[ext_resource type="Script" uid="uid://dmqbcbakha10r" path="res://Scripts/UI/hud.gd" id="1_ny26j"]
+
+[node name="HUD" type="Control" unique_id=220481641]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ny26j")
+
+[node name="HealthContainer" type="MarginContainer" parent="." unique_id=1239611170]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 69.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="HealthHbox" type="HBoxContainer" parent="HealthContainer" unique_id=139534852]
+layout_mode = 2

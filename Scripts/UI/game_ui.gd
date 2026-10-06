@@ -4,12 +4,18 @@ extends Control
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var dialogue_box: VBoxContainer = $DialogueBox
 @onready var dialogue_label: RichTextLabel = $DialogueBox/HBoxContainer/DialogueLabel
+@onready var pause_menu: PauseMenu = $PauseMenu
 
 @export var duration_per_character: float = 0.03
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide_interact_icon()
 	hide_dialogue_box()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("pause"):
+		if pause_menu != null:
+			pause_menu.toggle_pause()
 
 func hide_all() -> void:
 	hide_interact_icon()

@@ -2,10 +2,9 @@ class_name Player
 extends CharacterBody3D
 
 @onready var skeleton: Node3D = $skeleton
-@onready var inventory: InventoryManager = $InventoryManager
+@onready var inventory_manager: InventoryManager = $InventoryManager
 
 #var inventory: Array[EquipmentData] = []
-var pause_menu: PauseMenu
 var target_pos
 
 @export_category("Player Stats")
@@ -16,8 +15,7 @@ var target_pos
 @export var player_weapon: Weapon
 
 func _ready() -> void:
-	pause_menu = get_tree().get_first_node_in_group("pause_menu")
-	inventory.stats_changed.connect(_on_inventory_changed)
+	inventory_manager.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
 	_on_inventory_changed()
 
@@ -46,11 +44,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact"):
 		%PlayerInteractComponent.interact()
 		if DebugUI.visible:
-			player_stats.base_max_health += 5
+			player_stats.base_max_health += 1
 			DebugUI.print(str(player_stats.total_max_health))
-	if Input.is_action_just_pressed("pause"):
-		if pause_menu != null:
-			pause_menu.pause()
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 
@@ -60,7 +55,7 @@ func attack():
 	player_weapon.attack()
 
 func _on_inventory_changed():
-	inventory.apply_equipment_bonuses(player_stats)
+	inventory_manager.apply_equipment_bonuses(player_stats)
 
 func populate_save_data(target: PlayerStats) -> void:
 	if player_stats == null or target == null or target == player_stats:

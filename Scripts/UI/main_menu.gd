@@ -6,6 +6,7 @@ extends Control
 func _ready() -> void:
 	var tween := create_tween().set_loops()
 	tween.tween_property(skeleton, "rotation:y", TAU, 4.0).as_relative()
+	print("Save file location for kasper: /home/kasper/.local/share/godot/app_userdata/NumbersGoUp/ ")
 
 func _on_play_button_pressed() -> void:
 	get_tree().change_scene_to_packed(game)
