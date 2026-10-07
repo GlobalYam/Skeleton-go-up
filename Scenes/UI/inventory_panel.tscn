@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dmoesig40wtxn"]
 
 [ext_resource type="Script" uid="uid://cwwu0cp2vv2ou" path="res://Scripts/UI/inventory_panel.gd" id="1_jah84"]
+[ext_resource type="Theme" uid="uid://chl2y11cao8pg" path="res://Assets/2D/UI/inventory_theme.tres" id="1_o3pc6"]
 [ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="2_s6a1j"]
 [ext_resource type="PackedScene" uid="uid://boi7ql048u4l1" path="res://Scenes/UI/slot_widget.tscn" id="3_yfio8"]
 
@@ -11,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_o3pc6")
 script = ExtResource("1_jah84")
 
 [node name="EquipmentHbox" type="HBoxContainer" parent="." unique_id=1840468910]

@@ -4,9 +4,9 @@ extends Node
 signal stats_changed
 signal inventory_rejected(reason: String)
 
-@export var max_storage_slots: int = 20
-@export var storage: Array[ItemData] = []
-@export var equipment: Dictionary = {
+@export var max_storage_slots: int = 16
+var storage: Array[InventoryItem] = []
+var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 	EquipmentSlot.Type.HAND: null,
 	EquipmentSlot.Type.HEAD: null,
 	EquipmentSlot.Type.CHEST: null,
@@ -23,7 +23,7 @@ func _ready() -> void:
 func get_equipped_items() -> Array[EquipmentData]:
 	var equipped: Array[EquipmentData] = []
 	for slot in equipment:
-		var item := equipment[slot] as EquipmentData
+		var item := equipment[slot] as InventoryItem
 		if item:
 			equipped.append(item)
 	return equipped
@@ -32,24 +32,27 @@ func apply_equipment_bonuses(stats: PlayerStats) -> void:
 	if stats:
 		stats.update_equipment_bonuses(get_equipped_items())
 
-func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
+func equip_item(item: InventoryItem, target_slot: EquipmentSlot.Type) -> bool:
 	if item == null:
 		inventory_rejected.emit("No item!")
 		DebugUI.print("No item.")
 		return false
-	if not _is_valid_slot_for_item(item, target_slot):
+	if not _is_valid_slot_for_item(item.data, target_slot):
 		inventory_rejected.emit("Incorrect slot for %s!" % [item.item_name])
 		DebugUI.print("Incorrect slot for item.")
 		return false
 	
-	var previous := equipment[target_slot] as EquipmentData
+	var previous := equipment[target_slot] as InventoryItem
 	
 	if previous != null and previous != item and _is_storage_full():
 		inventory_rejected.emit("Backpack full!")
 		DebugUI.print("Backpack full.")
 		return false
 	
-	storage.erase(item)
+	for i in storage.size():
+		if storage[i] != null and storage[i].data == item:
+			storage[i] = null
+			break
 	
 	if previous != null and previous != item:
 		add_item(previous)
@@ -84,7 +87,7 @@ func _unequip_to_storage(slot: EquipmentSlot.Type) -> bool:
 		return true
 	return false
 
-func add_item(item: ItemData) -> bool:
+func add_item(item: InventoryItem) -> bool:
 	if item == null:
 		return false
 	if _is_storage_full():
@@ -102,15 +105,41 @@ func remove_item(item: ItemData) -> bool:
 			return true
 	return false
 
+static func exhange(container: Array, a: int, b: int) -> InventoryItem:
+	if container == null or a < 0 or b < 0:
+		return null
+	if a >= container.size() or b >= container.size() or a == b:
+		return null
+	
+	var moving: InventoryItem = container[a]
+	if moving == null or not moving.is_valid():
+		return null
+	
+	var destination: InventoryItem = container[b]
+	if destination != null and destination != moving and moving.can_stack_with(destination):
+		var moved: int = mini(
+			destination.data.max_stack_size - destination.quantity,
+			moving.quantity)
+		if moved > 0:
+			destination.quantity += moved
+			moving.quantity -= moved
+			if moving.quantity <= 0:
+				container[a] = null
+			return null if moving.quantity <= 0 else moving
+	
+	container[a] = destination
+	container[b] = moving
+	return null
+
 func export_inventory() -> Array[EquipmentData]:
 	var out: Array[EquipmentData] = []
 	for slot in equipment:
-		var item := equipment[slot] as EquipmentData
+		var item := equipment[slot] as InventoryItem
 		if item:
 			out.append(item)
 	return out
 
-func restore_inventory(items: Array[EquipmentData]) -> void:
+func restore_inventory(items: Array[InventoryItem]) -> void:
 	for slot in equipment:
 		equipment[slot] = null
 	for item in items:

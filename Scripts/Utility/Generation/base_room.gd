@@ -1,7 +1,6 @@
 class_name BaseRoom
 extends Node
 
-@export var room_data: RoomData
 
 @onready var door_spawn_markers: Node3D = get_node_or_null("DoorSpawnMarkers")
 @onready var item_spawn_markers: Node3D = get_node_or_null("ItemSpawnMarkers")
@@ -13,6 +12,7 @@ var item_pickup: PackedScene = preload("res://Scenes/Items/item_pickup.tscn")
 var item_spawners: Array[Marker3D] = []
 
 var enemies_remaining: int = 0
+var room_data: RoomData
 
 func _ready() -> void:
 	if door_spawn_markers != null:
@@ -51,8 +51,12 @@ func on_room_cleared() -> void:
 			door_instance.setup_door(choices[i])
 	
 func _spawn_room_loot() -> void:
-	if room_data == null or room_data.loot_table.is_empty():
-		print("Room data (%s) or loot table (%s) is empty!" % [room_data, room_data.loot_table])
+	if room_data == null:
+		DebugUI.print("RoomData is missing!")
+		print(room_data)
+		return
+	if room_data.loot_table.is_empty():
+		DebugUI.print("Loot table is empty!")
 		return
 	for i in mini(room_data.loot_count, item_spawners.size()):
 		var item = room_data.loot_table.pick_random()

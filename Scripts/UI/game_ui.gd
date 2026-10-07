@@ -1,7 +1,6 @@
 class_name GameUI
 extends Control
 
-@onready var interact_icon: MarginContainer = $InteractIcon
 @onready var dialogue_box: VBoxContainer = $DialogueBox
 @onready var dialogue_label: RichTextLabel = $DialogueBox/HBoxContainer/DialogueLabel
 @onready var pause_menu: PauseMenu = $PauseMenu
@@ -20,14 +19,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			hud.toggle_hud()
 
 func hide_all() -> void:
-	hide_interact_icon()
 	hide_dialogue_box()
 
 func show_interact_icon() -> void:
-	interact_icon.show()
+	hud.show_interact_icon()
 
 func hide_interact_icon() -> void:
-	interact_icon.hide()
+	hud.hide_interact_icon()
 
 func show_dialogue_box() -> void:
 	dialogue_box.show()

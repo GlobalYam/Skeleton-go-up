@@ -38,7 +38,6 @@ func _on_body_entered(body: Node3D) -> void:
 	print("Who is spawning these rooms: ", self)
 	RunManager.current_depth += 1
 	RunManager.request_room_change(target_room_data)
-	DebugUI.print(str(RunManager.current_depth) + ":Depth Body to body ")
 	queue_free()
 
 

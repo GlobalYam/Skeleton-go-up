@@ -3,14 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://b4414xs4o1lhe" path="res://Assets/Skeleton2/skeleton.fbx" id="1_0ovy0"]
 [ext_resource type="Script" uid="uid://s0o3l21pdmmn" path="res://Scripts/Characters/NPC/shopkeeper.gd" id="1_fvi77"]
 [ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="2_v6xev"]
-[ext_resource type="Script" uid="uid://b0gfsfd1hlw5" path="res://Scripts/Items/item_pickup.gd" id="4_fgxap"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nc73r"]
 radius = 0.27294922
 height = 1.2
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_nc73r"]
-size = Vector3(0.5, 0.5, 0.5)
 
 [node name="Shopkeeper" type="CharacterBody3D" unique_id=1288696147]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
@@ -54,16 +50,5 @@ shape = SubResource("CapsuleShape3D_nc73r")
 
 [node name="InteractComponent" parent="." unique_id=323412 instance=ExtResource("2_v6xev")]
 
-[node name="ItemPickup" type="Node3D" parent="." unique_id=1295074866]
-script = ExtResource("4_fgxap")
-
-[node name="Model" type="Node3D" parent="ItemPickup" unique_id=709551521]
-
-[node name="InteractComponent" parent="ItemPickup" unique_id=868533986 instance=ExtResource("2_v6xev")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemPickup" unique_id=1788070331]
-shape = SubResource("BoxShape3D_nc73r")
-
 [editable path="skeleton"]
 [editable path="InteractComponent"]
-[editable path="ItemPickup/InteractComponent"]
