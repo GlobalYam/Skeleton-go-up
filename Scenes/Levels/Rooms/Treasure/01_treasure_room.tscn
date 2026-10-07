@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_myer3"]
 [ext_resource type="Material" uid="uid://bgq5o05wtntur" path="res://Assets/Materials/PrototypePurple.tres" id="2_5drni"]
+[ext_resource type="Resource" uid="uid://bgaihbbhm5vkw" path="res://Resources/Rooms/Treasure/01Treasure.tres" id="2_172in"]
 
 [node name="TreasureRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_myer3")
+room_data = ExtResource("2_172in")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2046629543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)

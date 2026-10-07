@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dmoesig40wtxn"]
+
+[ext_resource type="Script" uid="uid://cwwu0cp2vv2ou" path="res://Scripts/UI/inventory_panel.gd" id="1_jah84"]
+[ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="2_s6a1j"]
+[ext_resource type="PackedScene" uid="uid://boi7ql048u4l1" path="res://Scenes/UI/slot_widget.tscn" id="3_yfio8"]
+
+[node name="InventoryPanel" type="Control" unique_id=1983138231]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jah84")
+
+[node name="EquipmentHbox" type="HBoxContainer" parent="." unique_id=1840468910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EquipmentGrid" type="GridContainer" parent="EquipmentHbox" unique_id=1151315763]
+layout_mode = 2
+
+[node name="SlotWidget" parent="EquipmentHbox/EquipmentGrid" unique_id=1867497748 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+
+[node name="InventoryHbox" type="HBoxContainer" parent="." unique_id=1813955706]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="InventoryGrid" type="GridContainer" parent="InventoryHbox" unique_id=2057922739]
+layout_mode = 2
+columns = 4
+
+[node name="TextureRect2" type="TextureRect" parent="InventoryHbox/InventoryGrid" unique_id=633679920]
+layout_mode = 2
+texture = ExtResource("2_s6a1j")
+
+[node name="TextureRect3" type="TextureRect" parent="InventoryHbox/InventoryGrid" unique_id=1109394034]
+layout_mode = 2
+texture = ExtResource("2_s6a1j")

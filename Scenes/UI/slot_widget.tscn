@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://boi7ql048u4l1"]
+
+[ext_resource type="Script" uid="uid://3utear4x4j8w" path="res://Scripts/UI/slot_widget.gd" id="1_r8ain"]
+
+[node name="SlotWidget" type="Panel" unique_id=1867497748]
+script = ExtResource("1_r8ain")

@@ -1,10 +1,8 @@
 class_name Player
 extends CharacterBody3D
 
-@onready var skeleton: Node3D = $skeleton
-@onready var inventory_manager: InventoryManager = $InventoryManager
 
-var target_pos
+@export var pickup_scene: PackedScene
 
 @export_category("Player Stats")
 #NOTE: This could be used as a class system if we have time at the end, 
@@ -12,6 +10,12 @@ var target_pos
 @export var player_stats: PlayerStats
 # The weapon/attack used by the player
 @export var player_weapon: Weapon
+
+
+@onready var skeleton: Node3D = $skeleton
+@onready var inventory_manager: InventoryManager = $InventoryManager
+
+var target_pos
 
 func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
@@ -38,7 +42,6 @@ func _physics_process(delta):
 		velocity += get_gravity() * delta
 	move_and_slide()
 
-@warning_ignore("unused_parameter")
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		%PlayerInteractComponent.interact()
@@ -53,9 +56,30 @@ func attack():
 	DebugUI.print("Attack")
 	player_weapon.attack()
 
-func _on_inventory_changed():
+#Inventory funtions
+func drop_item(item: ItemData) -> void:
+	var slot = _slot_containing(item)
+	if slot != null:
+		inventory_manager.unequip_slot(slot)
+	
+	if not inventory_manager.remove_item(item):
+		return
+	
+	var pickup := pickup_scene.instantiate() as ItemPickup
+	pickup.item = item
+	get_tree().current_scene.add_child(pickup)
+	pickup.global_position = global_position + Vector3.FORWARD * 1.5
+
+func _slot_containing(item: ItemData) -> EquipmentSlot.Type:
+	for slot in inventory_manager.equipment:
+		if inventory_manager.equipment[slot] == item:
+			return slot
+	return EquipmentSlot.Type.NONE
+
+func _on_inventory_changed() -> void:
 	inventory_manager.apply_equipment_bonuses(player_stats)
 
+#Save and load functions
 func populate_save_data(target: PlayerStats) -> void:
 	if player_stats == null or target == null or target == player_stats:
 		print("No save written, something is missing")

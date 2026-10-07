@@ -42,6 +42,7 @@ func on_enemy_killed() -> void:
 
 #FIXME: Fix icon loading on doors
 func on_room_cleared() -> void:
+	_spawn_room_loot()
 	var choices = RunManager.get_next_choices(2)
 	for i in range(choices.size()):
 		if i < door_spawners.size():
@@ -56,5 +57,5 @@ func _spawn_room_loot() -> void:
 	for i in mini(room_data.loot_count, item_spawners.size()):
 		var item = room_data.loot_table.pick_random()
 		var pickup := item_pickup.instantiate() as ItemPickup
-		item_spawners[i].add_child(pickup)
 		pickup.item = item
+		item_spawners[i].add_child(pickup)

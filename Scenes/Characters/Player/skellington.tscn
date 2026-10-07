@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dhinsy1svsdjw"]
 
 [ext_resource type="Script" uid="uid://bkg8ig73fiaji" path="res://Scripts/Characters/Player/player_script.gd" id="1_pbcyh"]
+[ext_resource type="PackedScene" uid="uid://bip5f1y7kdfk2" path="res://Scenes/Items/item_pickup.tscn" id="2_k2qj0"]
 [ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="2_pbcyh"]
 [ext_resource type="Resource" uid="uid://ddhrox61s82l4" path="res://Resources/Characters/Player/average_skeleton.tres" id="2_ujfka"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_wppvk"]
@@ -26,6 +27,7 @@ height = 2.25
 collision_layer = 2
 collision_mask = 125
 script = ExtResource("1_pbcyh")
+pickup_scene = ExtResource("2_k2qj0")
 player_stats = ExtResource("2_ujfka")
 player_weapon = NodePath("WeaponComponent")
 
