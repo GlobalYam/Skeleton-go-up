@@ -5,6 +5,7 @@ extends Control
 @onready var dialogue_label: RichTextLabel = $DialogueBox/HBoxContainer/DialogueLabel
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var hud: HUD = $HUD
+@onready var dialogue_timer: Timer = %DialogueTimer
 
 
 @export var duration_per_character: float = 0.03
@@ -20,6 +21,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func hide_all() -> void:
 	hide_dialogue_box()
+	hide_interact_icon()
 
 func show_interact_icon() -> void:
 	hud.show_interact_icon()
@@ -29,6 +31,7 @@ func hide_interact_icon() -> void:
 
 func show_dialogue_box() -> void:
 	dialogue_box.show()
+	dialogue_timer.start()
 
 func hide_dialogue_box() -> void:
 	dialogue_box.hide()
@@ -45,3 +48,7 @@ func dialogue_label_text(text: String) -> void:
 	
 	var tween: Tween = create_tween()
 	tween.tween_property(dialogue_label, "visible_ratio", 1.0, total_duration)
+
+
+func _on_dialogue_timer_timeout() -> void:
+	hide_dialogue_box()

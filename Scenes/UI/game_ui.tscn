@@ -64,6 +64,13 @@ theme_override_constants/margin_right = 250
 layout_mode = 2
 theme_override_constants/margin_bottom = 20
 
+[node name="DialogueTimer" type="Timer" parent="DialogueBox" unique_id=1039987597]
+unique_name_in_owner = true
+wait_time = 5.0
+one_shot = true
+
 [node name="PauseMenu" parent="." unique_id=1896897455 instance=ExtResource("4_6w80a")]
 visible = false
 layout_mode = 1
+
+[connection signal="timeout" from="DialogueBox/DialogueTimer" to="." method="_on_dialogue_timer_timeout"]

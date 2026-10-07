@@ -139,12 +139,13 @@ func export_inventory() -> Array[EquipmentData]:
 			out.append(item)
 	return out
 
-func restore_inventory(items: Array[InventoryItem]) -> void:
+func restore_inventory(items: Array[EquipmentData]) -> void:
 	for slot in equipment:
 		equipment[slot] = null
 	for item in items:
 		if item and item.equipment_slot_type != EquipmentSlot.Type.NONE:
-			equipment[item.equipment_slot_type] = item
+			#equipment[item.equipment_slot_type] = item
+			pass
 
 func _get_empty_storage_slot() -> int:
 	var index = storage.find(null)

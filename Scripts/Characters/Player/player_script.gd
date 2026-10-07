@@ -57,12 +57,12 @@ func attack():
 	player_weapon.attack()
 
 #Inventory funtions
-func drop_item(item: ItemData) -> void:
-	var slot = _slot_containing(item)
+func drop_item(item: InventoryItem) -> void:
+	var slot = _slot_containing(item.data)
 	if slot != null:
 		inventory_manager.unequip_slot(slot)
 	
-	if not inventory_manager.remove_item(item):
+	if not inventory_manager.remove_item(item.data):
 		return
 	
 	var pickup := pickup_scene.instantiate() as ItemPickup

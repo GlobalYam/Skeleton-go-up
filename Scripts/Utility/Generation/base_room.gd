@@ -61,5 +61,5 @@ func _spawn_room_loot() -> void:
 	for i in mini(room_data.loot_count, item_spawners.size()):
 		var item = room_data.loot_table.pick_random()
 		var pickup := item_pickup.instantiate() as ItemPickup
-		pickup.item = item
+		pickup.item_data = item
 		item_spawners[i].add_child(pickup)
