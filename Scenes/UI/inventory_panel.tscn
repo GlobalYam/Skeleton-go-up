@@ -2,8 +2,33 @@
 
 [ext_resource type="Script" uid="uid://cwwu0cp2vv2ou" path="res://Scripts/UI/inventory_panel.gd" id="1_jah84"]
 [ext_resource type="Theme" uid="uid://chl2y11cao8pg" path="res://Assets/2D/UI/inventory_theme.tres" id="1_o3pc6"]
-[ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="2_s6a1j"]
 [ext_resource type="PackedScene" uid="uid://boi7ql048u4l1" path="res://Scenes/UI/slot_widget.tscn" id="3_yfio8"]
+[ext_resource type="PackedScene" uid="uid://cvhxv0pi0ee7g" path="res://Scenes/UI/tooltip.tscn" id="4_o3pc6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yfio8"]
+bg_color = Color(0.0627451, 0.07450981, 0.09411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22745098, 0.25490198, 0.32156864, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nc73r"]
+bg_color = Color(0.13333334, 0.15294118, 0.19607843, 1)
+corner_radius_top_left = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1w01q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wig4h"]
+bg_color = Color(0.10980392, 0.1254902, 0.15686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1w01q"]
+bg_color = Color(0.13333334, 0.15294118, 0.19607843, 1)
 
 [node name="InventoryPanel" type="Control" unique_id=1983138231]
 layout_mode = 3
@@ -15,37 +40,328 @@ grow_vertical = 2
 theme = ExtResource("1_o3pc6")
 script = ExtResource("1_jah84")
 
-[node name="EquipmentHbox" type="HBoxContainer" parent="." unique_id=1840468910]
+[node name="Dim" type="ColorRect" parent="." unique_id=321631718]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05882353, 0.07058824, 0.09411765, 0.69411767)
 
-[node name="EquipmentGrid" type="GridContainer" parent="EquipmentHbox" unique_id=1151315763]
-layout_mode = 2
-
-[node name="SlotWidget" parent="EquipmentHbox/EquipmentGrid" unique_id=1867497748 instance=ExtResource("3_yfio8")]
-layout_mode = 2
-
-[node name="InventoryHbox" type="HBoxContainer" parent="." unique_id=1813955706]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1883680409]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-alignment = 2
+mouse_filter = 2
 
-[node name="InventoryGrid" type="GridContainer" parent="InventoryHbox" unique_id=2057922739]
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=909462172]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yfio8")
+
+[node name="Columns" type="HBoxContainer" parent="CenterContainer/Panel" unique_id=1048358174]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="EquipColumn" type="PanelContainer" parent="CenterContainer/Panel/Columns" unique_id=2116115095]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nc73r")
+
+[node name="EquipBox" type="VBoxContainer" parent="CenterContainer/Panel/Columns/EquipColumn" unique_id=102952787]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox" unique_id=642900898]
+layout_mode = 2
+text = "EQUIPPED"
+
+[node name="GearGridContainer" type="HBoxContainer" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox" unique_id=205019078]
+layout_mode = 2
+alignment = 1
+
+[node name="GearGridLeft" type="GridContainer" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer" unique_id=600452400]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Filler" type="Panel" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridLeft" unique_id=1324154250]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1w01q")
+
+[node name="Filler2" type="Panel" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridLeft" unique_id=783839392]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1w01q")
+
+[node name="SlotHand" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridLeft" unique_id=1867497748 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+source = 1
+slot_index = 1
+placeholder = "Hand"
+
+[node name="GearGridCenter" type="GridContainer" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer" unique_id=1771678909]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="SlotHead" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridCenter" unique_id=2053316895 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+source = 1
+slot_index = 2
+placeholder = "Head"
+
+[node name="SlotChest" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridCenter" unique_id=1789154592 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+source = 1
+slot_index = 3
+placeholder = "Chest"
+
+[node name="SlotLegs" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridCenter" unique_id=363250094 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+source = 1
+slot_index = 4
+placeholder = "Legs"
+
+[node name="SlotShoes" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridCenter" unique_id=316355201 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+source = 1
+slot_index = 5
+placeholder = "Shoes"
+
+[node name="GearGridRight" type="GridContainer" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer" unique_id=1760447509]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Filler" type="Panel" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridRight" unique_id=79527336]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_1w01q")
+
+[node name="SlotRing1" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridRight" unique_id=157912584 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+source = 1
+slot_index = 6
+placeholder = "Ring 1"
+
+[node name="SlotRing2" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridRight" unique_id=1931733767 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+source = 1
+slot_index = 7
+placeholder = "Ring 2"
+
+[node name="CenterColumn" type="VBoxContainer" parent="CenterContainer/Panel/Columns" unique_id=172335189]
+custom_minimum_size = Vector2(490, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="CenterContainer/Panel/Columns/CenterColumn" unique_id=1347236610]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="BagPanel" type="PanelContainer" parent="CenterContainer/Panel/Columns/CenterColumn" unique_id=1453442175]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wig4h")
+
+[node name="BagBox" type="VBoxContainer" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel" unique_id=723235546]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox" unique_id=1225757442]
+layout_mode = 2
+text = "Inventory - 16 slots"
+horizontal_alignment = 1
+
+[node name="BagHbox" type="HBoxContainer" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox" unique_id=514889192]
+layout_mode = 2
+alignment = 1
+
+[node name="BagGrid" type="GridContainer" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox" unique_id=739566516]
+unique_name_in_owner = true
 layout_mode = 2
 columns = 4
 
-[node name="TextureRect2" type="TextureRect" parent="InventoryHbox/InventoryGrid" unique_id=633679920]
+[node name="Slot0" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=1477413938 instance=ExtResource("3_yfio8")]
 layout_mode = 2
-texture = ExtResource("2_s6a1j")
 
-[node name="TextureRect3" type="TextureRect" parent="InventoryHbox/InventoryGrid" unique_id=1109394034]
+[node name="Slot1" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=875819154 instance=ExtResource("3_yfio8")]
 layout_mode = 2
-texture = ExtResource("2_s6a1j")
+slot_index = 1
+
+[node name="Slot2" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=23801499 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 2
+
+[node name="Slot3" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=1373557140 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 3
+
+[node name="Slot4" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=1504316023 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 4
+
+[node name="Slot5" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=478810480 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 5
+
+[node name="Slot6" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=1141013056 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 6
+
+[node name="Slot7" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=1435658210 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 7
+
+[node name="Slot8" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=110873189 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 8
+
+[node name="Slot9" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=1966474043 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 9
+
+[node name="Slot10" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=375349610 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 10
+
+[node name="Slot11" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=983885621 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 11
+
+[node name="Slot12" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=307497348 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 12
+
+[node name="Slot13" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=1817463074 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 13
+
+[node name="Slot14" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=2128966137 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 14
+
+[node name="Slot15" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=1917025225 instance=ExtResource("3_yfio8")]
+layout_mode = 2
+slot_index = 15
+
+[node name="Hint" type="Label" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox" unique_id=375729456]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="SheetColumn" type="PanelContainer" parent="CenterContainer/Panel/Columns" unique_id=1393237991]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1w01q")
+
+[node name="SheetBox" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn" unique_id=1755971512]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Heading" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox" unique_id=437558107]
+layout_mode = 2
+text = "MR Skeletlington"
+
+[node name="StatGrid" type="GridContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox" unique_id=1868398194]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MaxHealth" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=1039767579]
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/MaxHealth" unique_id=2015721655]
+layout_mode = 2
+text = "Max health: %s"
+
+[node name="MoveSpeed" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=1456069513]
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/MoveSpeed" unique_id=91536937]
+layout_mode = 2
+text = "Move Speed:  %s"
+
+[node name="Attack" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=141994318]
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/Attack" unique_id=1275103891]
+layout_mode = 2
+text = "Attack:  %s"
+
+[node name="AttackSpeed" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=529138240]
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/AttackSpeed" unique_id=58925241]
+layout_mode = 2
+text = "Attack Speed:  %s"
+
+[node name="AttackSize" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=1506575833]
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/AttackSize" unique_id=1825575895]
+layout_mode = 2
+text = "Attack Size:  %s"
+
+[node name="Defence" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=1635094188]
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/Defence" unique_id=48388629]
+layout_mode = 2
+text = "Defence:  %s"
+
+[node name="CritChance" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=1768073434]
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/CritChance" unique_id=1172493860]
+layout_mode = 2
+text = "Crit Chance:  %s"
+
+[node name="CritMulti" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=1253062445]
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/CritMulti" unique_id=1674395052]
+layout_mode = 2
+text = "Crit Multi:  %s"
+
+[node name="Iframes" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=910204879]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/Iframes" unique_id=50030404]
+layout_mode = 2
+text = "Iframes:  %s"
+
+[node name="Lifesteal" type="VBoxContainer" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid" unique_id=89340025]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox/StatGrid/Lifesteal" unique_id=1018115086]
+layout_mode = 2
+text = "Lifesteal:  %s"
+
+[node name="Loadout" type="Label" parent="CenterContainer/Panel/Columns/SheetColumn/SheetBox" unique_id=757753901]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Tooltip" parent="." unique_id=1936982047 instance=ExtResource("4_o3pc6")]
+unique_name_in_owner = true
+layout_mode = 0

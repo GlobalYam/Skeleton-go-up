@@ -43,7 +43,7 @@ func _ready() -> void:
 	else:
 		_corner.text = placeholder
 	_bind()
-	#refresh(null)
+	refresh(null)
 
 func _bind() -> void:
 	if container == null:
@@ -100,4 +100,12 @@ func _make_slot_style(has_item: bool) -> StyleBoxFlat:
 	style.border_color = _get_border_color()
 	style.set_corner_radius_all(6)
 	return style
-	
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			primary_pressed.emit(self)
+			accept_event()
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			secondary_pressed.emit(self)
+			accept_event()

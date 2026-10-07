@@ -12,6 +12,7 @@ border_color = Color(0.22745098, 0.25490198, 0.32156864, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="SlotWidget" type="Panel" unique_id=1867497748]
 custom_minimum_size = Vector2(72, 72)
