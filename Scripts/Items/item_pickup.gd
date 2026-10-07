@@ -40,4 +40,5 @@ func on_interact():
 	
 
 func _player_inventory() -> InventoryManager:
-	return null
+	var player: Player = get_tree().get_first_node_in_group("player")
+	return player.inventory_manager if player else null

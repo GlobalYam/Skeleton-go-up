@@ -9,7 +9,7 @@ extends Node
 var door_scene: PackedScene = preload("uid://l1hkqg6kdcou")
 var door_spawners: Array[Marker3D] = []
 
-var item_pickup: PackedScene = preload("res://Scenes/Components/item_pickup.tscn")
+var item_pickup: PackedScene = preload("res://Scenes/Items/item_pickup.tscn")
 var item_spawners: Array[Marker3D] = []
 
 var enemies_remaining: int = 0
@@ -49,3 +49,12 @@ func on_room_cleared() -> void:
 			door_spawners[i].add_child(door_instance)
 			door_instance.setup_door(choices[i])
 	
+func _spawn_room_loot() -> void:
+	if room_data == null or room_data.loot_table.is_empty():
+		print("Room data (%s) or loot table (%s) is empty!" % [room_data, room_data.loot_table])
+		return
+	for i in mini(room_data.loot_count, item_spawners.size()):
+		var item = room_data.loot_table.pick_random()
+		var pickup := item_pickup.instantiate() as ItemPickup
+		item_spawners[i].add_child(pickup)
+		pickup.item = item

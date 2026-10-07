@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b4414xs4o1lhe" path="res://Assets/Skeleton2/skeleton.fbx" id="1_0ovy0"]
 [ext_resource type="Script" uid="uid://s0o3l21pdmmn" path="res://Scripts/Characters/NPC/shopkeeper.gd" id="1_fvi77"]
 [ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="2_v6xev"]
-[ext_resource type="Script" uid="uid://b0gfsfd1hlw5" path="res://Scripts/Components/item_pickup.gd" id="4_fgxap"]
+[ext_resource type="Script" uid="uid://b0gfsfd1hlw5" path="res://Scripts/Items/item_pickup.gd" id="4_fgxap"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nc73r"]
 radius = 0.27294922

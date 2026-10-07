@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bip5f1y7kdfk2"]
 
-[ext_resource type="Script" uid="uid://b0gfsfd1hlw5" path="res://Scripts/Components/item_pickup.gd" id="1_g2j8n"]
+[ext_resource type="Script" uid="uid://b0gfsfd1hlw5" path="res://Scripts/Items/item_pickup.gd" id="1_g2j8n"]
 [ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="2_30l0s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nc73r"]
