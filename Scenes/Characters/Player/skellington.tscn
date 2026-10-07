@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhinsy1svsdjw"]
 
 [ext_resource type="Script" uid="uid://bkg8ig73fiaji" path="res://Scripts/Characters/Player/player_script.gd" id="1_pbcyh"]
-[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="2_pbcyh"]
+[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/_old/skeleton.blend" id="2_pbcyh"]
 [ext_resource type="Resource" uid="uid://ddhrox61s82l4" path="res://Resources/Characters/Player/average_skeleton.tres" id="2_ujfka"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_wppvk"]
 [ext_resource type="Script" uid="uid://bddxrobh7qnc3" path="res://Scripts/Characters/Player/player_state_machine.gd" id="3_61dt2"]

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://os0skl1lx03k"
-path.s3tc="res://.godot/imported/base.png-fffcd0d28822351bd43af8a6b6f86f62.s3tc.ctex"
+path.s3tc="res://.godot/imported/base.png-5bd4c5dde0cf1b3090e18498ede9635f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/Skeleton/GameBoyColor/base.png"
-dest_files=["res://.godot/imported/base.png-fffcd0d28822351bd43af8a6b6f86f62.s3tc.ctex"]
+source_file="res://Assets/Skeleton/_old/GameBoyColor/base.png"
+dest_files=["res://.godot/imported/base.png-5bd4c5dde0cf1b3090e18498ede9635f.s3tc.ctex"]
 
 [params]
 

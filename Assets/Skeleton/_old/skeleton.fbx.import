@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://1qtcdn1ija6r"
-path="res://.godot/imported/skeleton.fbx-20c45c32c3c64b1a3221990b37ffc21c.scn"
+path="res://.godot/imported/skeleton.fbx-4c7e797df230a084da44113e62698520.scn"
 
 [deps]
 
-source_file="res://Assets/Skeleton/skeleton.fbx"
-dest_files=["res://.godot/imported/skeleton.fbx-20c45c32c3c64b1a3221990b37ffc21c.scn"]
+source_file="res://Assets/Skeleton/_old/skeleton.fbx"
+dest_files=["res://.godot/imported/skeleton.fbx-4c7e797df230a084da44113e62698520.scn"]
 
 [params]
 
