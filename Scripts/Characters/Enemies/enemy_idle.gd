@@ -14,3 +14,7 @@ func physics_update(_delta: float):
 		enemy.velocity += enemy.get_gravity() * _delta
 	else:
 		enemy.velocity = Vector3.ZERO
+
+
+func _on_health_component_damage_taken() -> void:
+	state_transitioned.emit(self, "enemyhurt")
