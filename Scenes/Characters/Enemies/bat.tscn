@@ -18,7 +18,7 @@ animation = &"die_start"
 animation = &"fly"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pm203"]
-animation = &"neutralpose"
+animation = &"hurt"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_64dyc"]
 animation = &"fly"

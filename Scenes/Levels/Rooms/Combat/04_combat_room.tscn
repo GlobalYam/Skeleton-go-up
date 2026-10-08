@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/pillar.tscn" id="1_ru5yo"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_gy3fa"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
-[ext_resource type="PackedScene" uid="uid://bw4daewcbingn" path="res://Scenes/Characters/Enemies/Slime.tscn" id="6_5ed5t"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="6_5ed5t"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_saldv"]
 height = 3.0
@@ -26,7 +26,7 @@ height = 3.0
 [node name="Room01" type="Node3D" unique_id=1732550183]
 script = ExtResource("1_avwi5")
 
-[node name="Slime" parent="." unique_id=365278649 instance=ExtResource("6_5ed5t")]
+[node name="Bat" parent="." unique_id=365278649 instance=ExtResource("6_5ed5t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.030346, 0)
 
 [node name="platform" type="MeshInstance3D" parent="." unique_id=1321819834]
