@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/coffin_01.tscn" id="1_hhyfr"]
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kp0do"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_0jmyr"]
 [ext_resource type="PackedScene" uid="uid://by7dod8et8v4w" path="res://Assets/3D/pot_01.tscn" id="2_fhib6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kp0do"]
@@ -30,6 +31,7 @@ size = Vector3(25, 11, 33)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5150585, 0.6977539)
 operation = 2
 size = Vector3(25, 15, 32.604492)
+material = ExtResource("2_0jmyr")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="room/CSGBox3D" unique_id=1065828325]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -3.2417445, -16)
