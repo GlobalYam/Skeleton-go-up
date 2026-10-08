@@ -16,7 +16,7 @@ extends Resource
 @export var base_iframes: int = 10
 @export var base_life_steal: float = 0.0
 
-var current_health: float = 10.0
+var current_health: float = 0
 
 var bonus_max_health: float = 0.0
 var bonus_move_speed: float = 0.0
@@ -60,6 +60,9 @@ var total_iframes: int:
 
 var total_life_steal: float:
 	get: return base_life_steal + bonus_life_steal
+
+func _ready():
+	current_health += total_max_health
 
 func update_equipment_bonuses(equipped_items: Array[EquipmentData]) -> void:
 	bonus_max_health = 0.0

@@ -4,7 +4,9 @@ extends CharacterBody3D
 signal killed
 
 @onready var nav_agent = $NavigationAgent3D
-var speed = 10
+
+@export var stats: SlimeStats
+@export var weapon: Weapon
 
 func _ready() -> void:
 	DebugUI.print("Enemy " + name + " initialized")
@@ -17,3 +19,6 @@ func _physics_process(_delta: float) -> void:
 			print("slime death")
 			queue_free()
 	move_and_slide()
+
+func attack():
+	weapon.attack()

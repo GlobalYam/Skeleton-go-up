@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="SlimeStats" format=3 uid="uid://bm5qq8el6gcld"]
+
+[ext_resource type="Script" uid="uid://dcgaybiwxtbp5" path="res://Scripts/Characters/Enemies/slime_stats.gd" id="1_dbpfh"]
+
+[resource]
+script = ExtResource("1_dbpfh")

@@ -1,18 +1,22 @@
 [gd_scene format=3 uid="uid://bw4daewcbingn"]
 
 [ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_hlmug"]
+[ext_resource type="Resource" uid="uid://bm5qq8el6gcld" path="res://Resources/Characters/Enemy/slime_stats.tres" id="2_p0akf"]
 [ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="3_iurab"]
 [ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/enemy_idle.gd" id="3_rn7sq"]
 [ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/enemy_combat.gd" id="5_ajgfy"]
 [ext_resource type="Script" uid="uid://dtsa00rmq1rmt" path="res://Scripts/Characters/Enemies/enemy_attack.gd" id="5_dmb6u"]
 [ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="6_hcomp"]
+[ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="7_p0akf"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_p52qu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_anga4"]
 
-[node name="Slime" type="CharacterBody3D" unique_id=365278649 groups=["enemy"]]
+[node name="Slime" type="CharacterBody3D" unique_id=365278649 node_paths=PackedStringArray("weapon") groups=["enemy"]]
 script = ExtResource("1_hlmug")
+stats = ExtResource("2_p0akf")
+weapon = NodePath("WeaponComponent")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1007348850]
 mesh = SubResource("BoxMesh_p52qu")
@@ -39,5 +43,9 @@ target_desired_distance = 3.0
 [node name="HealthComponent" type="Node" parent="." unique_id=478816648]
 script = ExtResource("6_hcomp")
 metadata/_custom_type_script = "uid://buv4fvj7v60kl"
+
+[node name="WeaponComponent" parent="." unique_id=1411482679 node_paths=PackedStringArray("facing_node") instance=ExtResource("7_p0akf")]
+facing_node = NodePath("")
+facing_positive_z = true
 
 [connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]

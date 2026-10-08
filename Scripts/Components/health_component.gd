@@ -1,12 +1,14 @@
 extends Node
 class_name HealthComponent
 
-@export var max_health := 10.0
-
-var current_health: float
+var current_health
 
 func _ready() -> void:
-	current_health = max_health
+	var parent = get_parent()
+	if parent == get_tree().get_first_node_in_group("player"):
+		current_health = parent.player_stats.current_health
+	else:
+		current_health = parent.stats.current_health
 
 func take_damage(amount: float) -> void:
 	current_health -= amount;

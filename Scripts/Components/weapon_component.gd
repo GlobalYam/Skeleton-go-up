@@ -17,6 +17,7 @@ class_name Weapon
 var can_attack := true
 
 func _ready() -> void:
+	var parent = get_parent()
 	if facing_node == null:
 		facing_node = source
 

@@ -18,7 +18,7 @@ func physics_update(_delta: float):
 		enemy.nav_agent.set_target_position(player.global_position)
 		var next_nav_point = enemy.nav_agent.get_next_path_position()
 		enemy.look_at(Vector3(next_nav_point.x, enemy.global_position.y, next_nav_point.z), Vector3.UP)
-		enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.speed
+		enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.stats.total_move_speed
 
 
 func _on_navigation_agent_3d_target_reached() -> void:
