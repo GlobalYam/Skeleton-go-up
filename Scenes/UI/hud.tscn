@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1mm2jd0d8ayx"]
 
 [ext_resource type="Script" uid="uid://dmqbcbakha10r" path="res://Scripts/UI/hud.gd" id="1_ny26j"]
+[ext_resource type="Texture2D" uid="uid://dfgr6pk13guv3" path="res://Assets/2D/UI/InteractButton.png" id="2_ny26j"]
 
 [node name="HUD" type="Control" unique_id=220481641]
 layout_mode = 3
@@ -23,3 +24,22 @@ theme_override_constants/margin_right = 10
 
 [node name="HealthHbox" type="HBoxContainer" parent="HealthContainer" unique_id=139534852]
 layout_mode = 2
+
+[node name="InteractIcon" type="MarginContainer" parent="." unique_id=1103332927]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 100
+
+[node name="CenterContainer" type="CenterContainer" parent="InteractIcon" unique_id=317644147]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="InteractIcon/CenterContainer" unique_id=1686699751]
+custom_maximum_size = Vector2(192, 108)
+layout_mode = 2
+texture = ExtResource("2_ny26j")

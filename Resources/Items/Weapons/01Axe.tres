@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://copd01ptxs4yt"]
+
+[ext_resource type="PackedScene" uid="uid://bxwrv2abyib68" path="res://Scenes/Items/Weapons/01axe.tscn" id="1_4yarq"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_76ik5"]
+[ext_resource type="Texture2D" uid="uid://d0ljkixp6qehv" path="res://Assets/Easter eggs/MindBogglingEffects.png" id="1_wq8jx"]
+
+[resource]
+script = ExtResource("1_76ik5")
+equipment_slot_type = 1
+bonus_attack = 2.0
+bonus_attack_speed = 3.0
+bonus_attack_size = 3.0
+id = "2"
+item_name = "Axe"
+description = "A viking axe"
+model = ExtResource("1_4yarq")
+icon = ExtResource("1_wq8jx")
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

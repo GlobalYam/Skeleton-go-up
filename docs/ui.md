@@ -239,10 +239,10 @@ Three limitations:
   a second player — and `devroom.tscn` does contain its own copy of the player.
 - **`_on_area_entered` overwrites** `current_interactable` unconditionally when a
   second interactable enters, so the last one in wins with no stack. **This is
-  now a live bug**, not latent: `Shopkeeper.tscn` has an empty `ItemPickup` child
-  with its own `InteractComponent`, so a player at the counter has two interactables
-  in range and may track the inert one instead of the shopkeeper. See
-  [P66](known-problems.md#p66--an-empty-itempickup-is-parented-to-the-shopkeeper).
+  now a live bug**, not latent: `Scenes/Characters/NPC/Shopkeeper.tscn` has an empty
+  `ItemPickup` child with its own `InteractComponent`, so a player at the counter has
+  two interactables in range and may track the inert one instead of the shopkeeper.
+  See [P66](known-problems.md#p66--an-empty-itempickup-is-parented-to-the-shopkeeper).
 - **`interact()` no longer clears `current_interactable`** — the assignment is
   commented out — so one interactable can be triggered repeatedly and the prompt
   does not return. See
@@ -391,7 +391,7 @@ There is **no UI at all** for:
 
 - **Inventory or equipment.** No grid, no tooltip, no equip/unequip button. This
   is the biggest UI gap — see
-  [the inventory guide](item-drops-and-inventory-ui.md#part-6--the-inventory-ui).
+  [the inventory guide](item-drops-and-inventory-ui.md#part-6--the-inventory-ui--⬜-todo).
 - **Stats.** No health bar, no numbers, despite `PlayerStats` existing and
   `GameUI` being the obvious host. `PlayerStats.stats_changed` is declared and
   never emitted — emit it and this becomes easy. Note that even with a signal,

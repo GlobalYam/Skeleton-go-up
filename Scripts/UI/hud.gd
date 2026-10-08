@@ -5,6 +5,7 @@ const DIRTY_ASS_BONE = preload("uid://bfw2c6hvbvewk")
 
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var health_hbox: HBoxContainer = $HealthContainer/HealthHbox
+@onready var interact_icon: MarginContainer = $InteractIcon
 
 var health_count: float = 0
 var player_stats: PlayerStats
@@ -24,6 +25,12 @@ func _ready() -> void:
 
 func toggle_hud() -> void:
 	visible = !visible
+
+func show_interact_icon() -> void:
+	interact_icon.show()
+
+func hide_interact_icon() -> void:
+	interact_icon.hide()
 
 func spawn_health_icons():
 	while health_count < player_stats.total_max_health:
