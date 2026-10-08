@@ -15,9 +15,15 @@
 [ext_resource type="Script" uid="uid://dm7ladrod1fhu" path="res://Scripts/Managers/inventory_manager.gd" id="13_yj7pg"]
 [ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="14_jji7m"]
 [ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="15_k7m8l"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="16_cam3d"]
 
 [sub_resource type="Resource" id="Resource_ujfka"]
 script = ExtResource("3_176hj")
+
+[sub_resource type="Resource" id="Resource_cam3d"]
+script = ExtResource("16_cam3d")
+projection = 1
+size = 20.0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
 height = 2.25
@@ -30,13 +36,14 @@ player_stats = ExtResource("2_ujfka")
 player_weapon = NodePath("WeaponComponent")
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1706154100 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(0.70710623, -0.541675, 0.45451915, 0, 0.64278734, 0.7660439, -0.70710623, -0.541675, 0.45451915, 8, 12, 8)
+transform = Transform3D(0.70710677, -0.54167515, 0.45451954, 0, 0.6427877, 0.7660444, -0.70710677, -0.54167515, 0.45451954, 16, 28, 16)
 top_level = true
 script = ExtResource("2_wppvk")
 follow_mode = 2
 follow_target = NodePath("..")
 tween_resource = SubResource("Resource_ujfka")
-follow_offset = Vector3(8, 12, 8)
+camera_3d_resource = SubResource("Resource_cam3d")
+follow_offset = Vector3(16, 28, 16)
 follow_damping = true
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
@@ -44,8 +51,10 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1843489284]
 physics_interpolation_mode = 1
-transform = Transform3D(0.70710623, -0.541675, 0.45451915, 0, 0.64278734, 0.7660439, -0.70710623, -0.541675, 0.45451915, 8, 12, 8)
+transform = Transform3D(0.70710677, -0.54167515, 0.45451954, 0, 0.6427877, 0.7660444, -0.70710677, -0.54167515, 0.45451954, 16, 28, 16)
 top_level = true
+projection = 1
+size = 20.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1380185247]
 process_priority = 300
@@ -56,7 +65,7 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 [node name="skeleton" parent="." unique_id=1810590077 instance=ExtResource("2_pbcyh")]
 transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 1.1969633, 0)
 
-[node name="CollisionShape3D" parent="skeleton/metarig/Skeleton3D/Cube/StaticBody3D" parent_id_path=PackedInt32Array(1810590077, 1853904274) index="0" unique_id=709598857]
+[node name="CollisionShape3D" parent="skeleton/metarig/Skeleton3D/Cube/StaticBody3D" parent_id_path=PackedInt32Array(1810590077, 913292863) index="0" unique_id=2136656241]
 disabled = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1909874608]
