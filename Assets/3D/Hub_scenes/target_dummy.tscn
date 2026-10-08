@@ -25,22 +25,22 @@ switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ae80x"]
-states/End/position = Vector2(763, 140)
+states/End/position = Vector2(483, 140)
 states/Start/position = Vector2(188, 140)
 states/hit/node = SubResource("AnimationNodeAnimation_jpjwl")
-states/hit/position = Vector2(470, -20)
+states/hit/position = Vector2(344, -20)
 states/idle/node = SubResource("AnimationNodeAnimation_k06nj")
-states/idle/position = Vector2(470, 140)
+states/idle/position = Vector2(344, 140)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_1fjtn"), "idle", "End", SubResource("AnimationNodeStateMachineTransition_3j5hp"), "idle", "hit", SubResource("AnimationNodeStateMachineTransition_vxgsc"), "hit", "idle", SubResource("AnimationNodeStateMachineTransition_xg4tf")]
-graph_offset = Vector2(-120, -147)
+graph_offset = Vector2(-336, -211)
 
 [node name="training_dummy" unique_id=793531259 instance=ExtResource("1_jpjwl")]
 
-[node name="Skeleton3D" parent="arms_rig" parent_id_path=PackedInt32Array(734194302) index="0" unique_id=1540376]
+[node name="Skeleton3D" parent="arms_rig" parent_id_path=PackedInt32Array(59254295) index="0" unique_id=1939215275]
 bones/0/rotation = Quaternion(0.54924995, -0.4975685, -0.49756855, -0.45075014)
 bones/1/rotation = Quaternion(0.56650025, 0.47845197, 0.49257332, -0.4555577)
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(2103895282) index="0" unique_id=1692343451]
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1197242659) index="0" unique_id=1692343451]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")
