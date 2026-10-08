@@ -2,25 +2,30 @@
 
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/Hub_scenes/arch.tscn" id="1_4kf23"]
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_lu774"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_akuda"]
 [ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/pillar.tscn" id="2_e3r5c"]
+[ext_resource type="Texture2D" uid="uid://qa8pje728gp8" path="res://Assets/3D/floor_tiles.png" id="3_1ktcg"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_e2mxs"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_e3r5c"]
-height = 1.6254883
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2bqhe"]
+albedo_texture = ExtResource("3_1ktcg")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_akuda"]
+size = Vector3(1, 1, 0.38891602)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ktcg"]
+size = Vector3(0.36340332, 9.980225, 8.277084)
 
 [node name="05CombatRoom" type="Node3D" unique_id=2089073097]
 script = ExtResource("1_lu774")
-
-[node name="skelly_size" type="MeshInstance3D" parent="." unique_id=1901621799]
-transform = Transform3D(1.176, 0, 0, 0, 1.054, 0, 0, 0, 1.17, 0, 0.89767313, 0)
-mesh = SubResource("CylinderMesh_e3r5c")
 
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=856490184]
 
 [node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1020111771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081430435, 0.62588, -27.565666)
-
-[node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1021335080]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028337479, 0.5507226, -36.813816)
 
 [node name="room" type="CSGCylinder3D" parent="." unique_id=680968941]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -28,68 +33,84 @@ use_collision = true
 radius = 11.0
 height = 1.0
 sides = 10
+material = ExtResource("2_akuda")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="room" unique_id=1825477672]
+[node name="floor_CSGBox3D" type="CSGBox3D" parent="room" unique_id=1825477672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.3906784)
 size = Vector3(34, 1, 15)
+material = SubResource("StandardMaterial3D_2bqhe")
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="room" unique_id=1981910313]
+[node name="floor_CSGCylinder3D" type="CSGCylinder3D" parent="room" unique_id=1981910313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.001970172, -15)
 radius = 11.0
 height = 1.0
 sides = 10
+material = SubResource("StandardMaterial3D_2bqhe")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="room" unique_id=2078185492]
+[node name="floor_CSGBox3D2" type="CSGBox3D" parent="room" unique_id=2078185492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.05011)
 size = Vector3(4, 1, 6.897949)
+material = SubResource("StandardMaterial3D_2bqhe")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="room" unique_id=1901722475]
+[node name="floor_CSGBox3D3" type="CSGBox3D" parent="room" unique_id=1901722475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28.398865)
 size = Vector3(4, 1, 8)
+material = SubResource("StandardMaterial3D_2bqhe")
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="room" unique_id=1189337193]
+[node name="wall_CSGBox3D8" type="CSGBox3D" parent="room" unique_id=1189337193]
 transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -2.057373, 4.52295, -28.955122)
 size = Vector3(0.8852539, 12, 7)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="room" unique_id=68099839]
+[node name="wall_CSGBox3D11" type="CSGBox3D" parent="room" unique_id=68099839]
 transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -2.0549316, 4.52295, 14.044878)
 size = Vector3(0.8901367, 12, 7)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="room" unique_id=484869998]
+[node name="wall_CSGBox3D9" type="CSGBox3D" parent="room" unique_id=484869998]
 transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -3.0839233, 4.52295, -25.955122)
 size = Vector3(2.8321533, 12, 1)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D10" type="CSGBox3D" parent="room" unique_id=814832869]
+[node name="wall_CSGBox3D10" type="CSGBox3D" parent="room" unique_id=814832869]
 transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -3.081604, 4.52295, 10.9591255)
 size = Vector3(2.836792, 12, 1)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="room" unique_id=349927849]
+[node name="wall_CSGBox3D4" type="CSGBox3D" parent="room" unique_id=349927849]
 transform = Transform3D(0.8075373, 0, -0.58981633, 0, 0.7, 0, 0.58981633, 0, 0.8075373, -6.5190625, 4.5243297, 8.806091)
 size = Vector3(7, 12, 1)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="room" unique_id=281468288]
+[node name="wall_CSGBox3D5" type="CSGBox3D" parent="room" unique_id=281468288]
 transform = Transform3D(0.31322566, 0, -0.9496786, 0, 0.7, 0, 0.9496786, 0, 0.31322566, -10.390627, 4.5243297, 3.5230122)
 size = Vector3(7, 12, 1)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="room" unique_id=644676730]
+[node name="wall_CSGBox3D6" type="CSGBox3D" parent="room" unique_id=644676730]
 transform = Transform3D(-0.30106986, 0, -0.9536019, 0, 0.7, 0, 0.9536019, 0, -0.30106986, -10.388887, 4.5243297, -18.358826)
 size = Vector3(7, 12, 1)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="room" unique_id=26961725]
+[node name="wall_CSGBox3D7" type="CSGBox3D" parent="room" unique_id=26961725]
 transform = Transform3D(-0.7999376, 0, -0.600083, 0, 0.7, 0, 0.600083, 0, -0.7999376, -6.61869, 4.5243297, -23.714714)
 size = Vector3(7, 12, 1)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D12" type="CSGBox3D" parent="room" unique_id=1980778560]
+[node name="wall_CSGBox3D12" type="CSGBox3D" parent="room" unique_id=1980778560]
 transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -14.305888, 4.5243297, 0.5770769)
 size = Vector3(6.5825195, 12, 1)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D13" type="CSGBox3D" parent="room" unique_id=775033261]
+[node name="wall_CSGBox3D13" type="CSGBox3D" parent="room" unique_id=775033261]
 transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -14.305888, 4.5243297, -15.422924)
 size = Vector3(6.5825195, 12, 1)
+material = ExtResource("4_e2mxs")
 
-[node name="CSGBox3D14" type="CSGBox3D" parent="room" unique_id=518853518]
+[node name="wall_CSGBox3D14" type="CSGBox3D" parent="room" unique_id=518853518]
 transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -17.540096, 4.4543037, -7.215332)
 size = Vector3(1, 12.17688, 15.430664)
+material = ExtResource("4_e2mxs")
 
 [node name="arch_00" parent="." unique_id=1690111666 instance=ExtResource("1_4kf23")]
 transform = Transform3D(2.44, 0, 0, 0, 2.51625, 0, 0, 0, 1.525, 0, 0, 9.733511)
@@ -185,3 +206,80 @@ transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, -9, 0, 7)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479967486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
+
+[node name="CollisionWall" type="StaticBody3D" parent="." unique_id=895050716]
+transform = Transform3D(0.28984898, 0, 0, 0, 8.837369, 0, 0, 0, 40.581596, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall" unique_id=1056433945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.121475, 0.3603965, -0.1849417)
+shape = SubResource("BoxShape3D_akuda")
+
+[node name="CollisionWall2" type="StaticBody3D" parent="." unique_id=1457349051]
+transform = Transform3D(0.0034994571, 0, 0.99999386, 0, 1, 0, -0.99999386, 0, 0.0034994571, 14.994277, 2.863, 0.6162596)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall2" unique_id=1537591004]
+transform = Transform3D(1.0000062, 0, 3.213063e-08, 0, 1, 0, 8.707866e-08, 0, 1.0000062, 0.31830084, 0, -0.93004894)
+shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="CollisionWall3" type="StaticBody3D" parent="." unique_id=221349969]
+transform = Transform3D(0.0034994571, 0, 0.99999386, 0, 1, 0, -0.99999386, 0, 0.0034994571, 15.048187, 2.863, -14.788837)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall3" unique_id=549514176]
+transform = Transform3D(1.0000062, 0, 3.213063e-08, 0, 1, 0, 8.707866e-08, 0, 1.0000062, 0.31830084, 0, -0.93004894)
+shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="CollisionWall4" type="StaticBody3D" parent="." unique_id=271204060]
+transform = Transform3D(0.94996965, 0, 0.31234214, 0, 1, 0, -0.31234214, 0, 0.94996965, 10.164886, 2.863, -17.232275)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall4" unique_id=1010320911]
+transform = Transform3D(1.0000062, 0, 2.9802322e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000062, 0.3183031, 0, -1.9130993)
+shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="CollisionWall7" type="StaticBody3D" parent="." unique_id=1718969818]
+transform = Transform3D(0.5858019, 0, 0.81045425, 0, 1, 0, -0.81045425, 0, 0.5858019, 7.2329073, 2.863, -22.48181)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall7" unique_id=1250744768]
+transform = Transform3D(1.0000062, 0, 2.9802322e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000062, 0.3183031, 0, -1.9130993)
+shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="CollisionWall10" type="StaticBody3D" parent="." unique_id=451502243]
+transform = Transform3D(0.99998075, 0, -0.006198019, 0, 1, 0, 0.006198019, 0, 0.99998075, 1.8826318, 2.863, -27.638899)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall10" unique_id=1709090932]
+transform = Transform3D(1.0000062, 0, 2.9802322e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000062, 0.3183031, 0, -1.9130993)
+shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="CollisionWall11" type="StaticBody3D" parent="." unique_id=1839470757]
+transform = Transform3D(0.0037495664, 0, 0.99999297, 0, 1, 0, -0.99999297, 0, 0.0037495664, 1.7431188, 2.863, -32.27386)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall11" unique_id=1888310560]
+transform = Transform3D(1.0000062, 0, 2.9802322e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000062, 0.3183031, 0, -1.9130993)
+shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="CollisionWall5" type="StaticBody3D" parent="." unique_id=1911639049]
+transform = Transform3D(0.95125633, 0, -0.30840114, 0, 1, 0, 0.30840114, 0, 0.95125633, 8.997798, 2.863, 5.736087)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall5" unique_id=1413761049]
+transform = Transform3D(1.0000062, 0, 2.9802322e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000062, 0.3183031, 0, -1.9130993)
+shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="CollisionWall6" type="StaticBody3D" parent="." unique_id=2047218674]
+transform = Transform3D(0.58454245, 0, -0.8113631, 0, 1, 0, 0.8113631, 0, 0.58454245, 5.059803, 2.863, 9.0579815)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall6" unique_id=540437958]
+transform = Transform3D(1.0000062, 0, 2.9802322e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000062, 0.3183031, 0, -1.9130993)
+shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="CollisionWall8" type="StaticBody3D" parent="." unique_id=234145082]
+transform = Transform3D(0.9999989, 0, -0.0014606118, 0, 1, 0, 0.0014606118, 0, 0.9999989, 1.8741724, 2.863, 16.522861)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall8" unique_id=541050894]
+transform = Transform3D(1.0000062, 0, 2.9802322e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000062, 0.3183031, 0, -1.9130993)
+shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="CollisionWall9" type="StaticBody3D" parent="." unique_id=1816572017]
+transform = Transform3D(-0.0028157043, 0, -0.99999607, 0, 1, 0, 0.99999607, 0, -0.0028157043, -1.7058673, 2.863, 16.378214)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall9" unique_id=1207693672]
+transform = Transform3D(1.0000062, 0, 2.9802322e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000062, 0.3183031, 0, -1.9130993)
+shape = SubResource("BoxShape3D_1ktcg")

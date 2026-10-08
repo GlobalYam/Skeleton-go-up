@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://0cji1jweiu80"]
-
-[ext_resource type="PackedScene" uid="uid://gllblw72iwwe" path="res://Assets/3D/blender_files/displaybox.blend" id="1_jjait"]
-
-[node name="RingDisplayBox" type="Node3D" unique_id=1654850827]
-
-[node name="displaybox" parent="." unique_id=1915822483 instance=ExtResource("1_jjait")]

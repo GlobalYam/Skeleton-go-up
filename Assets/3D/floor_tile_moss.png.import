@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfxsiwojgkp8j"
-path="res://.godot/imported/base.png-3a0094f9288acd656f181dafe39b7b9a.ctex"
+uid="uid://c7od1dojf0d8f"
+path="res://.godot/imported/floor_tile_moss.png-15941514ca724c02dc3af3cbbba85915.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Skeleton/base.png"
-dest_files=["res://.godot/imported/base.png-3a0094f9288acd656f181dafe39b7b9a.ctex"]
+source_file="res://Assets/3D/floor_tile_moss.png"
+dest_files=["res://.godot/imported/floor_tile_moss.png-15941514ca724c02dc3af3cbbba85915.ctex"]
 
 [params]
 

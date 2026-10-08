@@ -2,18 +2,101 @@
 
 [ext_resource type="PackedScene" uid="uid://b5bi3cojq7n3l" path="res://Assets/3D/glb_files/bat.glb" id="1_lmpqs"]
 
-[node name="bat2" unique_id=703568478 instance=ExtResource("1_lmpqs")]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lmpqs"]
+animation = &"attack"
 
-[node name="Skeleton3D" parent="bat" parent_id_path=PackedInt32Array(946017241) index="0" unique_id=1980501884]
-bones/0/position = Vector3(0, 0.032920584, 0)
-bones/0/rotation = Quaternion(0.3935041, 1.0959181e-07, 4.6909335e-08, 0.91932285)
-bones/1/rotation = Quaternion(-0.20128298, -1.16769435e-07, -2.3994794e-08, 0.97953314)
-bones/2/rotation = Quaternion(0.0027202915, 8.569208e-15, -6.074186e-15, 0.9999963)
-bones/3/rotation = Quaternion(-0.3896972, -0.50420284, -0.5119473, 0.57604307)
-bones/4/rotation = Quaternion(0.45291278, 0.6810736, 0.117485926, 0.5632103)
-bones/5/rotation = Quaternion(0.36720297, -0.35072103, -0.57001954, 0.64593685)
-bones/6/rotation = Quaternion(0.36150518, 0.24402852, -0.21548878, 0.87368685)
-bones/7/rotation = Quaternion(-0.38969728, 0.5042027, 0.5119471, 0.57604325)
-bones/8/rotation = Quaternion(0.4529127, -0.6810736, -0.117485955, 0.56321037)
-bones/9/rotation = Quaternion(0.36720297, 0.35072106, 0.5700196, 0.64593685)
-bones/10/rotation = Quaternion(0.36150518, -0.24402851, 0.21548879, 0.87368685)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b1ib0"]
+animation = &"die_end"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j6w0u"]
+animation = &"die_middle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3k3ox"]
+animation = &"die_start"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_os648"]
+animation = &"fly"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pm203"]
+animation = &"neutralpose"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_64dyc"]
+animation = &"fly"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_x8oqh"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yy7h4"]
+switch_mode = 2
+advance_condition = &"is_grounded"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_delop"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d4h4c"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_exv3u"]
+advance_condition = &"is_moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ame4r"]
+xfade_time = 0.1
+break_loop_at_end = true
+reset = false
+advance_condition = &"is_hurt"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hgomv"]
+xfade_time = 0.3
+reset = false
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_64dyc"]
+switch_mode = 2
+advance_condition = &"attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iewt2"]
+xfade_time = 0.1
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_52si6"]
+advance_condition = &"die"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lmpqs"]
+advance_mode = 2
+advance_condition = &"not_moving"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ae80x"]
+states/End/position = Vector2(446, 337)
+states/Start/position = Vector2(-32, -64)
+states/attack/node = SubResource("AnimationNodeAnimation_lmpqs")
+states/attack/position = Vector2(472, 20)
+states/die_end/node = SubResource("AnimationNodeAnimation_b1ib0")
+states/die_end/position = Vector2(245, 337)
+states/die_middle/node = SubResource("AnimationNodeAnimation_j6w0u")
+states/die_middle/position = Vector2(245, 246)
+states/die_start/node = SubResource("AnimationNodeAnimation_3k3ox")
+states/die_start/position = Vector2(245, 168)
+states/fly/node = SubResource("AnimationNodeAnimation_os648")
+states/fly/position = Vector2(6, 187)
+states/hurt/node = SubResource("AnimationNodeAnimation_pm203")
+states/hurt/position = Vector2(245, -126)
+states/idle/node = SubResource("AnimationNodeAnimation_64dyc")
+states/idle/position = Vector2(245, 20)
+transitions = ["die_start", "die_middle", SubResource("AnimationNodeStateMachineTransition_x8oqh"), "die_middle", "die_end", SubResource("AnimationNodeStateMachineTransition_yy7h4"), "die_end", "End", SubResource("AnimationNodeStateMachineTransition_delop"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_d4h4c"), "idle", "fly", SubResource("AnimationNodeStateMachineTransition_exv3u"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_ame4r"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_hgomv"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_64dyc"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_iewt2"), "idle", "die_start", SubResource("AnimationNodeStateMachineTransition_52si6"), "fly", "idle", SubResource("AnimationNodeStateMachineTransition_lmpqs")]
+graph_offset = Vector2(-308, -298)
+
+[node name="bat" unique_id=703568478 instance=ExtResource("1_lmpqs")]
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(2020693750) index="0" unique_id=257395924]
+root_node = NodePath("../..")
+tree_root = SubResource("AnimationNodeStateMachine_ae80x")
+anim_player = NodePath("..")
+parameters/conditions/attack = false
+parameters/conditions/die = false
+parameters/conditions/is_grounded = false
+parameters/conditions/is_hurt = false
+parameters/conditions/is_moving = false
+parameters/conditions/not_moving = false

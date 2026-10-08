@@ -4,15 +4,10 @@
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kp0do"]
 [ext_resource type="PackedScene" uid="uid://by7dod8et8v4w" path="res://Assets/3D/pot_01.tscn" id="2_fhib6"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_fhib6"]
-height = 1.6254883
+[sub_resource type="BoxShape3D" id="BoxShape3D_kp0do"]
 
 [node name="06CombatRoom" type="Node3D" unique_id=390455568]
 script = ExtResource("1_kp0do")
-
-[node name="skelly_size" type="MeshInstance3D" parent="." unique_id=496567188]
-transform = Transform3D(1.176, 0, 0, 0, 1.054, 0, 0, 0, 1.17, 0, 0.89767313, 0)
-mesh = SubResource("CylinderMesh_fhib6")
 
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=385155241]
 
@@ -79,3 +74,15 @@ transform = Transform3D(1.725, 0, 0, 0, 1.725, 0, 0, 0, 1.725, 11.254766, -0.012
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1656170127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081430435, 0.62588, 15.434334)
+
+[node name="CollisionWall" type="StaticBody3D" parent="." unique_id=1871873348]
+transform = Transform3D(0.28984898, 0, 0, 0, 8.837369, 0, 0, 0, 40.581596, 12.661065, 2.863306, -0.73798895)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall" unique_id=291149730]
+shape = SubResource("BoxShape3D_kp0do")
+
+[node name="CollisionWall2" type="StaticBody3D" parent="." unique_id=39496935]
+transform = Transform3D(-0.0018217223, 0, -40.580795, 0, 8.837369, 0, 0.28984326, 0, -0.25505832, -2.7760763, 2.863306, 16.56907)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall2" unique_id=1813852435]
+shape = SubResource("BoxShape3D_kp0do")

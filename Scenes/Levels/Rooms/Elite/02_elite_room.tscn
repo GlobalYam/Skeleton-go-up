@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_ndn5v"]
 [ext_resource type="Material" uid="uid://dx32g27kwg82g" path="res://Assets/Materials/PrototypeRed.tres" id="2_f3eak"]
-[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/PrototypeDark.tres" id="3_gah63"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_gah63"]
 [ext_resource type="Material" uid="uid://bgq5o05wtntur" path="res://Assets/Materials/PrototypePurple.tres" id="4_miqmn"]
 
 [node name="02Elite" type="Node3D" unique_id=469947491]
