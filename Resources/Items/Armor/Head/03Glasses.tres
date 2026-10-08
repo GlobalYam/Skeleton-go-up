@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="Texture2D" uid="uid://bvk7nthwk8x55" path="res://Assets/2D/UI/ItemIcons/glasses.PNG" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://bdx7n51tiqypf" path="res://Assets/3D/pickups/glasses.glb" id="3_model"]
+
+[resource]
+script = ExtResource("1_equip")
+equipment_slot_type = 2
+bonus_attack = 0.5
+bonus_crit_chance = 10.0
+id = "7"
+item_name = "Glasses"
+description = "Now you can see where the weak spots are."
+model = ExtResource("3_model")
+icon = ExtResource("2_icon")
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

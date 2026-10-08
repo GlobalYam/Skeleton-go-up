@@ -35,7 +35,11 @@ var bonus_crit_multi: float = 0.0
 var bonus_iframes: int = 0
 var bonus_life_steal: float = 0.0
 
-var current_health: float = 0
+# Emits changed so the HUD can follow the player's health
+var current_health: float = 0:
+	set(value):
+		current_health = value
+		emit_changed()
 
 
 var total_max_health: float:
@@ -94,6 +98,7 @@ func update_equipment_bonuses(equipped_items: Array[InventoryItem]) -> void:
 			bonus_crit_multi += item.bonus_crit_multi * stack.quantity
 			bonus_iframes += item.bonus_iframes * stack.quantity
 			bonus_life_steal += item.bonus_life_steal * stack.quantity
+	emit_changed()
 
 static func get_stat_label(key: StringName) -> String:
 	var words := String(key).split("_")

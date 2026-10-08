@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="Texture2D" uid="uid://dtojyjl7enxpo" path="res://Assets/2D/UI/ItemIcons/shoes2.PNG" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://btp18ekcotet0" path="res://Assets/3D/pickups/shoes2.glb" id="3_model"]
+
+[resource]
+script = ExtResource("1_equip")
+equipment_slot_type = 5
+bonus_move_speed = 1.0
+bonus_defence = 2.0
+id = "12"
+item_name = "Boots"
+description = "Sturdy boots. A little slower, a lot tougher."
+model = ExtResource("3_model")
+icon = ExtResource("2_icon")
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"
