@@ -4,6 +4,7 @@
 
 [node name="coffin_00" type="CSGBox3D" parent="." unique_id=1712174142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6938064, 0)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_00" unique_id=990300989]

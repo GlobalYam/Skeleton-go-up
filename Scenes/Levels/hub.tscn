@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccdk0l6vho3e5"]
 
-[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/PrototypeDark.tres" id="1_8wsuj"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="1_8wsuj"]
 [ext_resource type="Material" uid="uid://cmkj8676yvddf" path="res://Assets/Easter eggs/Horse.tres" id="2_3dsna"]
 [ext_resource type="Material" uid="uid://bgq5o05wtntur" path="res://Assets/Materials/PrototypePurple.tres" id="2_j46ia"]
 [ext_resource type="Material" uid="uid://dx32g27kwg82g" path="res://Assets/Materials/PrototypeRed.tres" id="3_3r4m8"]
@@ -165,3 +165,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9100518, 0, 9.581301)
 [editable path="Shopkeeper"]
 [editable path="Shopkeeper/skeleton"]
 [editable path="Shopkeeper/InteractComponent"]
+[editable path="Shopkeeper/ItemPickup/InteractComponent"]
