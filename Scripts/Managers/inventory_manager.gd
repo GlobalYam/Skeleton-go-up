@@ -22,12 +22,12 @@ var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 func _ready() -> void:
 	storage.resize(max_storage_slots)
 
-func get_equipped_items() -> Array[EquipmentData]:
-	var equipped: Array[EquipmentData] = []
+func get_equipped_items() -> Array[InventoryItem]:
+	var equipped: Array[InventoryItem] = []
 	for slot in equipment:
 		var item := equipment[slot] as InventoryItem
 		if item:
-			equipped.append(item.data as EquipmentData)
+			equipped.append(item)
 	return equipped
 
 func apply_equipment_bonuses(stats: PlayerStats) -> void:
@@ -97,12 +97,35 @@ func _unequip_to_storage(slot: EquipmentSlot.Type) -> bool:
 func add_item(item: InventoryItem) -> bool:
 	if item == null:
 		return false
+	if _add_to_existing_stack(item):
+		stats_changed.emit()
+		return true
 	if _is_storage_full():
 		return false
 	var empty_index := _get_empty_storage_slot()
 	storage[empty_index] = item
 	stats_changed.emit()
 	return true
+
+## Merges a stackable item into a stack the player already has, equipped or in storage
+func _add_to_existing_stack(item: InventoryItem) -> bool:
+	if not item.data.is_stackable:
+		return false
+	for stack: InventoryItem in equipment.values() + storage:
+		if stack != null and stack != item and stack.can_stack_with(item) \
+				and stack.quantity + item.quantity <= stack.data.max_stack_size:
+			stack.quantity += item.quantity
+			return true
+	return false
+
+## Equips an item from storage if a slot of its type is empty
+func equip_to_free_slot(item: InventoryItem) -> bool:
+	if item == null or not item.is_equippable():
+		return false
+	for slot: EquipmentSlot.Type in equipment:
+		if equipment[slot] == null and _is_valid_slot_for_item(item.data, slot):
+			return equip_item(item, slot)
+	return false
 
 func remove_item(item: InventoryItem) -> bool:
 	for i in storage.size():

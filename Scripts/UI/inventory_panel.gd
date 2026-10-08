@@ -78,8 +78,8 @@ func preview_delta(candidate: InventoryItem) -> Dictionary:
 		return {}
 	var stats: PlayerStats = player.stats
 	var scratch: PlayerStats = stats.duplicate(true)
-	var list: Array[EquipmentData] = inventory.get_equipped_items()
-	list.append(candidate.data as EquipmentData)
+	var list: Array[InventoryItem] = inventory.get_equipped_items()
+	list.append(candidate)
 	scratch.update_equipment_bonuses(list)
 	
 	var out: Dictionary = {}

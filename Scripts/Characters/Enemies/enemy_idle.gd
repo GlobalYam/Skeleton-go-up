@@ -14,6 +14,8 @@ func physics_update(_delta: float):
 		enemy.velocity += enemy.get_gravity() * _delta
 	else:
 		enemy.velocity = Vector3.ZERO
+		# Idle is only for falling, once the enemy has landed it goes back to chasing
+		state_transitioned.emit(self, "enemycombat")
 
 
 func _on_health_component_damage_taken() -> void:

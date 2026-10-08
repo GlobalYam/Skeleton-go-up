@@ -6,11 +6,19 @@ signal room_change_requested(next_room_data: RoomData)
 #TODO: Automate room pool array by finding the room datas in the filestructure 
 @export var room_pool: Array[RoomData] = []
 @export var max_depth: int = 10
+## Combat rooms the player clears before each treasure room
+@export var combat_rooms_per_treasure: int = 5
 
 var current_depth: int = 1
 var current_room: RoomData
 
 var is_run_active: bool = false
+
+# Kept between runs, since ending a run reloads the scene and the player with it
+const RING_SLOTS: Array[EquipmentSlot.Type] = [EquipmentSlot.Type.RING_1, EquipmentSlot.Type.RING_2]
+var kept_cash: int = 0
+var kept_equipped_rings: Dictionary[EquipmentSlot.Type, InventoryItem] = {}
+var kept_stored_rings: Array[InventoryItem] = []
 var previous_room: RoomData
 
 func start_new_run() -> void:
@@ -20,41 +28,56 @@ func start_new_run() -> void:
 	if start_rooms.size() > 0:
 		request_room_change(start_rooms.pick_random())
 
+## Ends the run and sends the player back to the hub, by reloading the scene the game started in
+func end_run() -> void:
+	keep_player_progress(get_tree().get_first_node_in_group("player"))
+	is_run_active = false
+	current_depth = 1
+	current_room = null
+	get_tree().reload_current_scene()
+
+## Remembers what the player keeps after a run: cash and rings
+func keep_player_progress(player: Player) -> void:
+	if player == null:
+		return
+	kept_cash = player.cash
+	var inventory := player.inventory_manager
+	kept_equipped_rings.clear()
+	for slot in RING_SLOTS:
+		if inventory.equipment[slot] != null:
+			kept_equipped_rings[slot] = inventory.equipment[slot]
+	kept_stored_rings.assign(inventory.storage.filter(
+		func(item: InventoryItem): return item != null and item.get_slot_type() in RING_SLOTS))
+
+## Gives a freshly loaded player back what was kept, called from Player._ready
+func restore_player_progress(player: Player) -> void:
+	player.cash = kept_cash
+	var inventory := player.inventory_manager
+	for slot in kept_equipped_rings:
+		inventory.equipment[slot] = kept_equipped_rings[slot]
+	for item in kept_stored_rings:
+		inventory.add_item(item)
+
 func request_room_change(data: RoomData) -> void:
 	current_room = data
 	room_change_requested.emit(data)
 
 func get_next_choices(count: int = 2)-> Array[RoomData]:
-	var next_depth = current_depth + 1
-	
-	if next_depth >= max_depth:
-		return [_get_rooms_by_type(RoomData.RoomType.BOSS).pick_random()]
-	var choices: Array[RoomData] = []
-	var attempts = 0
-	
-	while choices.size() < count and attempts < 20:
-		attempts += 1
-		var type = _roll_weighted_type(next_depth)
-		var valid_rooms = _get_rooms_by_type(type)
-		if valid_rooms.size() > 0:
-			var selected = valid_rooms.pick_random()
-			if not choices.has(selected):
-				choices.append(selected)
-	return choices
+	var type := _get_room_type(current_depth + 1)
+	var valid_rooms := _get_rooms_by_type(type)
+	# Don't offer the room the player is already in, if there are others
+	var other_rooms := valid_rooms.filter(func(r: RoomData): return r != current_room)
+	if not other_rooms.is_empty():
+		valid_rooms = other_rooms
+	valid_rooms.shuffle()
+	return valid_rooms.slice(0, count)
 
 
-func _roll_weighted_type(depth: int) -> RoomData.RoomType:
-	var roll = randf()
-	
-	if depth < 3:
-		return RoomData.RoomType.COMBAT
-	
-	if roll < 0.50:
-		return RoomData.RoomType.COMBAT
-	elif roll < 0.75:
+## The run loops forever: combat_rooms_per_treasure combat rooms, then one treasure room
+func _get_room_type(depth: int) -> RoomData.RoomType:
+	if depth % (combat_rooms_per_treasure + 1) == 0:
 		return RoomData.RoomType.TREASURE
-	else:
-		return RoomData.RoomType.ELITE
+	return RoomData.RoomType.COMBAT
 
 func _get_rooms_by_type(type: RoomData.RoomType) -> Array[RoomData]:
 	return room_pool.filter(func(r: RoomData): return r.room_type == type)

@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody3D
 
+signal cash_changed(amount: int)
+
 
 @export var pickup_scene: PackedScene
 
@@ -19,12 +21,15 @@ extends CharacterBody3D
 @onready var inventory_manager: InventoryManager = $InventoryManager
 
 var target_pos
+var cash: int = 0
 
 func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
+	RunManager.restore_player_progress(self)
 	_on_inventory_changed()
-	stats.current_health += stats.total_max_health
+	# The stats resource survives a scene reload, so health is set, not added to
+	stats.current_health = stats.total_max_health
 
 ## The movement input as a world-space direction, zero when nothing is pressed
 func get_input() -> Vector3:
@@ -64,7 +69,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			stats.base_max_health += 1
 			DebugUI.print(str(stats.total_max_health))
 	if Input.is_action_just_pressed("reset"):
-		get_tree().reload_current_scene()
+		kill()
+
+## Takes all of the player's remaining health, so they die the normal way
+func kill() -> void:
+	if stats.current_health > 0:
+		$HealthComponent.take_damage(stats.current_health)
 
 # Called by the states that are allowed to attack (idle, move)
 func attack():
@@ -91,6 +101,10 @@ func get_aim_direction(screen_pos := get_viewport().get_mouse_position()) -> Vec
 	# The camera's tilt squashes the vertical screen axis by this factor (sin of its pitch)
 	var tilt := camera.global_basis.z.y
 	return (right * offset.x - forward * offset.y / tilt).normalized()
+
+func add_cash(amount: int) -> void:
+	cash += amount
+	cash_changed.emit(cash)
 
 #Inventory funtions
 func drop_item(item: InventoryItem) -> void:

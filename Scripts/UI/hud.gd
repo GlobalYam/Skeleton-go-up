@@ -6,6 +6,7 @@ const DIRTY_ASS_BONE = preload("uid://bfw2c6hvbvewk")
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var health_hbox: HBoxContainer = $HealthContainer/HealthHbox
 @onready var interact_icon: MarginContainer = $InteractIcon
+@onready var cash_label: Label = $CashLabel
 
 var health_count: float = 0
 var player_stats: PlayerStats
@@ -17,6 +18,8 @@ func _ready() -> void:
 		if not player.is_node_ready():
 			await player.ready
 		player_stats = player.stats
+		player.cash_changed.connect(update_cash)
+		update_cash(player.cash)
 		inventory_manager = player.inventory_manager
 		print(inventory_manager)
 		if inventory_manager:
@@ -31,6 +34,9 @@ func show_interact_icon() -> void:
 
 func hide_interact_icon() -> void:
 	interact_icon.hide()
+
+func update_cash(amount: int) -> void:
+	cash_label.text = "Cash: %d" % amount
 
 func spawn_health_icons():
 	while health_count < player_stats.total_max_health:

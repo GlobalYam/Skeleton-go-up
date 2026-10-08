@@ -5,6 +5,9 @@ extends CharacterBody3D
 
 
 
+## Cash given to the player every time they talk to the shopkeeper
+@export var cash_gift: int = 100
+
 var game_ui: GameUI
 var dialogue_options: Array = [
 	"Who are you?",
@@ -23,6 +26,9 @@ func _ready() -> void:
 	game_ui = get_tree().get_first_node_in_group("game_ui")
 
 func on_interact() -> void:
+	var player: Player = get_tree().get_first_node_in_group("player")
+	if player:
+		player.add_cash(cash_gift)
 	if game_ui != null:
 		animation_player.play("skeleton-skeleton|taunt")
 		game_ui.dialogue_label_text(dialogue_options.pick_random())

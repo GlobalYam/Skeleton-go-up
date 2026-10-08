@@ -2,7 +2,7 @@ class_name Attack
 extends Area3D
 
 @export var lifetime := 0.25
-@export var damage := 1
+@export var damage := 1.0
 
 # Set by the weapon on spawn: the character that made this attack, never damaged by it
 var source: CharacterBody3D

@@ -1,14 +1,22 @@
 extends PlayerState
 class_name PlayerDeath
 
+## Seconds the player lies dead before being sent back to the hub
+@export var respawn_delay := 1.5
+
 var player: Player
 var stun: float
+var respawn_timer: float
 
 func enter():
 	player = get_parent().get_parent()
 	print("augh")
 	player.transform.basis = player.transform.basis.rotated(Vector3.RIGHT, 1.5)
+	respawn_timer = respawn_delay
 
 func physics_update(_delta: float):
 	if player.is_on_floor():
 		player.velocity = Vector3.ZERO
+	respawn_timer -= _delta
+	if respawn_timer <= 0:
+		RunManager.end_run()

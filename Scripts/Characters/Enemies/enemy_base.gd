@@ -7,10 +7,14 @@ signal killed
 
 @export var stats: SlimeStats
 @export var weapon: Weapon
+## Cash the player gets for killing this enemy
+@export var cash_reward: int = 1
 
 func _ready() -> void:
 	DebugUI.print("Enemy " + name + " initialized")
-	stats.current_health += stats.total_max_health
+	# Every enemy needs its own copy, otherwise all enemies of a type share one health pool
+	stats = stats.duplicate()
+	stats.current_health = stats.total_max_health
 
 
 func _physics_process(_delta: float) -> void:
