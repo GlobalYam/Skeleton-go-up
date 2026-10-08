@@ -12,6 +12,9 @@ var target_pos
 @export var player_stats: PlayerStats
 # The weapon/attack used by the player
 @export var player_weapon: Weapon
+## Height above the player's origin of the plane the mouse is aimed on. Mid-body, so pointing at
+## an enemy's feet or head is off by the same small amount
+@export var aim_height := 1.0
 
 func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
@@ -51,8 +54,26 @@ func _unhandled_input(event: InputEvent) -> void:
 # Called by the states that are allowed to attack (idle, move)
 func attack():
 	DebugUI.print("Attack")
-	# The skeleton model's front is +Z, so attack the way the model is looking
-	player_weapon.attack(skeleton.global_basis.z)
+	player_weapon.attack(get_aim_direction())
+
+## World-space direction from the player toward the point under screen_pos, by default the mouse cursor.
+## The point is projected onto a horizontal plane at aim_height, so this works the same
+## for perspective and orthogonal cameras
+func get_aim_direction(screen_pos := get_viewport().get_mouse_position()) -> Vector3:
+	# The skeleton model's front is +Z, used when the cursor can't be projected
+	var model_front := skeleton.global_basis.z
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return model_front
+	var aim_plane := Plane(Vector3.UP, global_position.y + aim_height)
+	var aim_point = aim_plane.intersects_ray(camera.project_ray_origin(screen_pos), camera.project_ray_normal(screen_pos))
+	if aim_point == null:
+		return model_front
+	var direction: Vector3 = aim_point - global_position
+	direction.y = 0
+	if direction.is_zero_approx():
+		return model_front
+	return direction.normalized()
 
 func _on_inventory_changed():
 	inventory_manager.apply_equipment_bonuses(player_stats)
