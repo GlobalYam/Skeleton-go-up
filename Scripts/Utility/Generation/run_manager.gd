@@ -8,6 +8,9 @@ signal room_change_requested(next_room_data: RoomData)
 @export var max_depth: int = 10
 ## Combat rooms the player clears before each treasure room
 @export var combat_rooms_per_treasure: int = 5
+## Every this many rooms deeper into a run, rooms get one more enemy
+@export var rooms_per_extra_enemy: int = 2
+@export var max_extra_enemies: int = 10
 
 var current_depth: int = 1
 var current_room: RoomData
@@ -27,6 +30,11 @@ func start_new_run() -> void:
 	var start_rooms = _get_rooms_by_type(RoomData.RoomType.COMBAT)
 	if start_rooms.size() > 0:
 		request_room_change(start_rooms.pick_random())
+
+## Enemies a room adds on top of the ones placed in it. Grows with depth, which resets when a run ends
+func get_extra_enemy_count() -> int:
+	@warning_ignore("integer_division")
+	return mini((current_depth - 1) / rooms_per_extra_enemy, max_extra_enemies)
 
 ## Ends the run and sends the player back to the hub, by reloading the scene the game started in
 func end_run() -> void:

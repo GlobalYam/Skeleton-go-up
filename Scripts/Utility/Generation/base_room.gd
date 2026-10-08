@@ -12,6 +12,8 @@ var item_pickup: PackedScene = preload("res://Scenes/Items/item_pickup.tscn")
 var item_spawners: Array[Marker3D] = []
 
 var enemies_remaining: int = 0
+## Extra enemies are not spawned closer than this to where the player enters
+@export var min_enemy_distance_to_spawn: float = 10.0
 var room_data: RoomData
 
 func _ready() -> void:
@@ -26,10 +28,14 @@ func _ready() -> void:
 				item_spawners.append(i)
 	
 	var enemies = find_children("*", "Enemy", true, false)
-	enemies_remaining = enemies.size()
+	# Deeper rooms get more enemies, copies of the first one placed in the room
+	var extra_enemies: int = RunManager.get_extra_enemy_count() if not enemies.is_empty() else 0
+	enemies_remaining = enemies.size() + extra_enemies
 	for enemy in enemies:
 		if not enemy.killed.is_connected(on_enemy_killed):
 			enemy.killed.connect(on_enemy_killed)
+	if extra_enemies > 0:
+		_spawn_extra_enemies(enemies[0], extra_enemies)
 	 
 	if enemies_remaining <= 0:
 		on_room_cleared()
@@ -39,6 +45,61 @@ func on_enemy_killed() -> void:
 	enemies_remaining -= 1
 	if enemies_remaining <= 0: 
 		on_room_cleared()
+
+func _spawn_extra_enemies(template: Enemy, count: int) -> void:
+	var enemy_scene: PackedScene = load(template.scene_file_path)
+	var height := template.global_position.y
+	# The room's collision shapes only exist after a couple of physics frames
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var taken: Array[Vector3] = [template.global_position]
+	for i in count:
+		var enemy := enemy_scene.instantiate() as Enemy
+		enemy.killed.connect(on_enemy_killed)
+		add_child(enemy)
+		enemy.global_position = _find_enemy_spot(template.global_position, height, taken)
+		taken.append(enemy.global_position)
+
+## A free spot on the room's navmesh, away from the player's spawn and from other enemies.
+## Falls back to a spot next to the template enemy
+func _find_enemy_spot(fallback: Vector3, height: float, taken: Array[Vector3]) -> Vector3:
+	var region := find_children("*", "NavigationRegion3D", true, false).pop_front() as NavigationRegion3D
+	var spawn_point := get_node_or_null("SpawnPoint") as Node3D
+	if region and region.navigation_mesh and region.navigation_mesh.get_polygon_count() > 0:
+		var navmesh := region.navigation_mesh
+		var vertices := navmesh.get_vertices()
+		var body := BoxShape3D.new()
+		body.size = Vector3(1.2, 1.6, 1.2)
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = body
+		for attempt in 30:
+			# Random point in a random triangle of a random navmesh polygon
+			var polygon := navmesh.get_polygon(randi() % navmesh.get_polygon_count())
+			var corner := 1 + randi() % (polygon.size() - 2)
+			var a := vertices[polygon[0]]
+			var b := vertices[polygon[corner]]
+			var c := vertices[polygon[corner + 1]]
+			var u := randf()
+			var v := randf()
+			if u + v > 1.0:
+				u = 1.0 - u
+				v = 1.0 - v
+			var spot: Vector3 = region.global_transform * (a + (b - a) * u + (c - a) * v)
+			spot.y = height
+			if spawn_point and spot.distance_to(spawn_point.global_position) < min_enemy_distance_to_spawn:
+				continue
+			if taken.any(func(other: Vector3): return other.distance_to(spot) < 2.0):
+				continue
+			var space := get_tree().root.get_world_3d().direct_space_state
+			# There has to be floor right under the spot, or the enemy falls out of the room
+			var floor_query := PhysicsRayQueryParameters3D.create(spot + Vector3.UP * 0.5, spot + Vector3.DOWN * 1.5)
+			if space.intersect_ray(floor_query).is_empty():
+				continue
+			# The navmesh can run through obstacles that were not part of its bake
+			query.transform = Transform3D(Basis.IDENTITY, spot + Vector3.UP * 0.6)
+			if space.intersect_shape(query, 1).is_empty():
+				return spot
+	return fallback + Vector3(2.0, 0, 0).rotated(Vector3.UP, randf() * TAU)
 
 #FIXME: Fix icon loading on doors
 func on_room_cleared() -> void:
