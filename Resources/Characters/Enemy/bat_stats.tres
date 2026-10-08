@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_stats")
-base_max_health = 1.0
+base_max_health = 5.0
 base_move_speed = 7.0

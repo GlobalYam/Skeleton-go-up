@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SlimeStats" format=3]
+
+[ext_resource type="Script" uid="uid://dcgaybiwxtbp5" path="res://Scripts/Characters/Enemies/slime_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+base_max_health = 15.0
+base_move_speed = 6.0
+base_attack = 5.0

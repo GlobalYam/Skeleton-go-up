@@ -7,6 +7,8 @@ signal killed
 
 @export var stats: SlimeStats
 @export var weapon: Weapon
+## Damage the enemy shrugs off before a hit staggers it into its hurt state. 0 means every hit staggers
+@export var stance: float = 0.0
 ## Cash the player gets for killing this enemy
 @export var cash_reward: int = 1
 

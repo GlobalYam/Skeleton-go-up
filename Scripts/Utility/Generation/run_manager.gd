@@ -11,6 +11,8 @@ signal room_change_requested(next_room_data: RoomData)
 ## Every this many rooms deeper into a run, rooms get one more enemy
 @export var rooms_per_extra_enemy: int = 2
 @export var max_extra_enemies: int = 10
+## Combat rooms get one ghost for every this many rooms of depth
+@export var rooms_per_ghost: int = 5
 
 var current_depth: int = 1
 var current_room: RoomData
@@ -35,6 +37,11 @@ func start_new_run() -> void:
 func get_extra_enemy_count() -> int:
 	@warning_ignore("integer_division")
 	return mini((current_depth - 1) / rooms_per_extra_enemy, max_extra_enemies)
+
+## Ghosts a combat room spawns: none on the first floors, then one more every rooms_per_ghost rooms
+func get_ghost_count() -> int:
+	@warning_ignore("integer_division")
+	return current_depth / rooms_per_ghost
 
 ## Ends the run and sends the player back to the hub, by reloading the scene the game started in
 func end_run() -> void:

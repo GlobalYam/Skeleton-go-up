@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
+[ext_resource type="Resource" path="res://Resources/Characters/Enemy/ghost_stats.tres" id="2_stats"]
+[ext_resource type="PackedScene" uid="uid://bevopj81iyi0j" path="res://Scenes/Characters/Enemies/ghost.tscn" id="3_model"]
+[ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="4_machine"]
+[ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/enemy_idle.gd" id="5_idle"]
+[ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/enemy_combat.gd" id="6_combat"]
+[ext_resource type="Script" uid="uid://dtsa00rmq1rmt" path="res://Scripts/Characters/Enemies/enemy_attack.gd" id="7_attack"]
+[ext_resource type="Script" uid="uid://277ws4ldox26" path="res://Scripts/Characters/Enemies/enemy_hurt.gd" id="8_hurt"]
+[ext_resource type="Script" uid="uid://i3w6wpvsl2tf" path="res://Scripts/Characters/Enemies/enemy_death.gd" id="9_death"]
+[ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="10_health"]
+[ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="11_weapon"]
+[ext_resource type="Script" uid="uid://bdwflp3tt7kot" path="res://Scripts/Characters/Enemies/enemy_animation.gd" id="12_anim"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ghost"]
+size = Vector3(1, 2, 1)
+
+[node name="Ghost" type="CharacterBody3D" node_paths=PackedStringArray("weapon") groups=["enemy"]]
+script = ExtResource("1_base")
+stats = ExtResource("2_stats")
+weapon = NodePath("WeaponComponent")
+stance = 5.0
+cash_reward = 2
+
+[node name="Model" parent="." instance=ExtResource("3_model")]
+transform = Transform3D(-1.3, 0, -1e-07, 0, 1.3, 0, 1e-07, 0, -1.3, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_ghost")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_machine")
+initial_state = NodePath("EnemyCombat")
+
+[node name="EnemyIdle" type="Node" parent="StateMachine"]
+script = ExtResource("5_idle")
+
+[node name="EnemyCombat" type="Node" parent="StateMachine"]
+script = ExtResource("6_combat")
+
+[node name="EnemyAttack" type="Node" parent="StateMachine"]
+script = ExtResource("7_attack")
+windup_time = 0.9
+recovery_time = 1.1
+
+[node name="EnemyHurt" type="Node" parent="StateMachine"]
+script = ExtResource("8_hurt")
+
+[node name="EnemyDeath" type="Node" parent="StateMachine"]
+script = ExtResource("9_death")
+despawn_time = 2.0
+tip_over = false
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+target_desired_distance = 3.0
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("10_health")
+
+[node name="WeaponComponent" parent="." instance=ExtResource("11_weapon")]
+
+[node name="EnemyAnimation" type="Node" parent="." node_paths=PackedStringArray("state_machine")]
+script = ExtResource("12_anim")
+state_machine = NodePath("../StateMachine")
+chase_animation = "move"
+death_animation = "death"
+death_end_animation = ""
+
+[connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyIdle" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyCombat" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyAttack" method="_on_health_component_damage_taken"]

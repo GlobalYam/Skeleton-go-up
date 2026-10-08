@@ -40,9 +40,12 @@ script = ExtResource("6_combat")
 
 [node name="EnemyAttack" type="Node" parent="StateMachine" unique_id=1755105551]
 script = ExtResource("7_attack")
+windup_time = 0.35
+recovery_time = 0.8
 
 [node name="EnemyHurt" type="Node" parent="StateMachine" unique_id=191890882]
 script = ExtResource("8_hurt")
+stun_time = 0.15
 
 [node name="EnemyDeath" type="Node" parent="StateMachine" unique_id=81107424]
 script = ExtResource("9_death")

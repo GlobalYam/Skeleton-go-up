@@ -11,6 +11,8 @@ var door_spawners: Array[Marker3D] = []
 var item_pickup: PackedScene = preload("res://Scenes/Items/item_pickup.tscn")
 var item_spawners: Array[Marker3D] = []
 
+var ghost_scene: PackedScene = preload("res://Scenes/Characters/Enemies/ghost_enemy.tscn")
+
 var enemies_remaining: int = 0
 ## Extra enemies are not spawned closer than this to where the player enters
 @export var min_enemy_distance_to_spawn: float = 10.0
@@ -28,14 +30,15 @@ func _ready() -> void:
 				item_spawners.append(i)
 	
 	var enemies = find_children("*", "Enemy", true, false)
-	# Deeper rooms get more enemies, copies of the first one placed in the room
+	# Deeper rooms get more enemies, copies of the ones placed in the room
 	var extra_enemies: int = RunManager.get_extra_enemy_count() if not enemies.is_empty() else 0
-	enemies_remaining = enemies.size() + extra_enemies
+	var ghosts: int = RunManager.get_ghost_count() if not enemies.is_empty() else 0
+	enemies_remaining = enemies.size() + extra_enemies + ghosts
 	for enemy in enemies:
 		if not enemy.killed.is_connected(on_enemy_killed):
 			enemy.killed.connect(on_enemy_killed)
-	if extra_enemies > 0:
-		_spawn_extra_enemies(enemies[0], extra_enemies)
+	if extra_enemies + ghosts > 0:
+		_spawn_extra_enemies(enemies, extra_enemies, ghosts)
 	 
 	if enemies_remaining <= 0:
 		on_room_cleared()
@@ -46,18 +49,28 @@ func on_enemy_killed() -> void:
 	if enemies_remaining <= 0: 
 		on_room_cleared()
 
-func _spawn_extra_enemies(template: Enemy, count: int) -> void:
-	var enemy_scene: PackedScene = load(template.scene_file_path)
-	var height := template.global_position.y
+func _spawn_extra_enemies(placed_enemies: Array, copies: int, ghosts: int) -> void:
+	# Read before any of the placed enemies can die
+	var placed_scenes: Array[PackedScene] = []
+	var taken: Array[Vector3] = []
+	for placed: Enemy in placed_enemies:
+		placed_scenes.append(load(placed.scene_file_path))
+		taken.append(placed.global_position)
+	var fallback := taken[0]
+	# Each copy is a random one of the placed enemies, ghosts come on top of those
+	var scenes: Array[PackedScene] = []
+	for i in copies:
+		scenes.append(placed_scenes.pick_random())
+	for i in ghosts:
+		scenes.append(ghost_scene)
 	# The room's collision shapes only exist after a couple of physics frames
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	var taken: Array[Vector3] = [template.global_position]
-	for i in count:
-		var enemy := enemy_scene.instantiate() as Enemy
+	for scene in scenes:
+		var enemy := scene.instantiate() as Enemy
 		enemy.killed.connect(on_enemy_killed)
 		add_child(enemy)
-		enemy.global_position = _find_enemy_spot(template.global_position, height, taken)
+		enemy.global_position = _find_enemy_spot(fallback, fallback.y, taken)
 		taken.append(enemy.global_position)
 
 ## A free spot on the room's navmesh, away from the player's spawn and from other enemies.
