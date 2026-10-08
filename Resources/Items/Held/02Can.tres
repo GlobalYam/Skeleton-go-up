@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="Texture2D" uid="uid://dfb83t1hrxj0c" path="res://Assets/2D/UI/ItemIcons/can.PNG" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://dpwxmaeumsbxj" path="res://Assets/3D/pickups/can.glb" id="3_model"]
+
+[resource]
+script = ExtResource("1_equip")
+equipment_slot_type = 1
+bonus_move_speed = 2.0
+bonus_attack_speed = 2.0
+id = "14"
+item_name = "Can"
+description = "Pure energy in a can."
+model = ExtResource("3_model")
+icon = ExtResource("2_icon")
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -1,15 +1,19 @@
 class_name HUD
 extends Control
 
-const DIRTY_ASS_BONE = preload("uid://bfw2c6hvbvewk")
+const FULL_BONE = preload("res://Assets/2D/UI/Healt_points_full_bone.png")
+const BROKEN_BONE = preload("res://Assets/2D/UI/Healt_points_half_bone.png")
+# The bones only fill the middle of their 64x64 images, the empty sides are cut off so the icons sit close together
+const HEALTH_BONE_REGION := Rect2(16, 3, 30, 57)
 
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var health_hbox: HBoxContainer = $HealthContainer/HealthHbox
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var cash_label: Label = $CashLabel
 
-var health_count: float = 0
 var player_stats: PlayerStats
+@onready var full_bone := _bone_texture(FULL_BONE)
+@onready var broken_bone := _bone_texture(BROKEN_BONE)
 var inventory_manager: InventoryManager
 
 
@@ -22,9 +26,9 @@ func _ready() -> void:
 		update_cash(player.cash)
 		inventory_manager = player.inventory_manager
 		print(inventory_manager)
-		if inventory_manager:
-			inventory_manager.stats_changed.connect(spawn_health_icons)
-			spawn_health_icons()
+		# Fires when the player's health or max health changes
+		player_stats.changed.connect(update_health)
+		update_health()
 
 func toggle_hud() -> void:
 	visible = !visible
@@ -38,11 +42,28 @@ func hide_interact_icon() -> void:
 func update_cash(amount: int) -> void:
 	cash_label.text = "Cash: %d" % amount
 
-func spawn_health_icons():
-	while health_count < player_stats.total_max_health:
+## One bone per point of max health: whole while the player has it, broken once it is lost
+func update_health() -> void:
+	var max_health := ceili(player_stats.total_max_health)
+	while health_hbox.get_child_count() < max_health:
 		var new_health_icon = TextureRect.new()
-		new_health_icon.texture = DIRTY_ASS_BONE
-		new_health_icon.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+		# Pixel art: shown at its own size and unfiltered so it stays sharp
+		new_health_icon.stretch_mode = TextureRect.STRETCH_KEEP
+		new_health_icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		new_health_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		health_hbox.add_child(new_health_icon)
-		health_count += 1
-	print("Health icons added, Health count and player max health:", health_count, player_stats.total_max_health)
+	while health_hbox.get_child_count() > max_health:
+		var extra_icon := health_hbox.get_child(-1)
+		health_hbox.remove_child(extra_icon)
+		extra_icon.queue_free()
+	
+	for i in health_hbox.get_child_count():
+		var icon := health_hbox.get_child(i) as TextureRect
+		var health_left := player_stats.current_health - i
+		icon.texture = full_bone if health_left >= 0.5 else broken_bone
+
+func _bone_texture(image: Texture2D) -> AtlasTexture:
+	var bone := AtlasTexture.new()
+	bone.atlas = image
+	bone.region = HEALTH_BONE_REGION
+	return bone
