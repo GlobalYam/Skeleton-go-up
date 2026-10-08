@@ -75,7 +75,7 @@ extends Area3D
 
 @export var damage: float = 5
 
-func _on_area_entered(area: Area2D) -> void:        # Area2D in a 3D world
+func _on_area_entered(area: Area3D) -> void:
     if area is HurtboxComponent:
         var attack = Attack.new()
         attack.damage = damage
@@ -84,24 +84,25 @@ func _on_area_entered(area: Area2D) -> void:        # Area2D in a 3D world
 
 ```gdscript
 class_name HurtboxComponent
-extends Area2D                                   # should be Area3D
+extends Area3D
 
 @export var health_component: HealthComponent
 
 func take_damage(attack: Attack):
     if health_component:
-        health_component.damage(attack)           # HealthComponent has no damage()
+        health_component.damage(attack)           # <-- HealthComponent has no damage()
 ```
 
-**Nothing instances either component except `01sword.tscn`'s hitbox, and no hurtbox
-exists anywhere in the project**, so this path has never executed. Three defects, all
-confirmed by running Godot:
+**The 2D/3D mix-up is now fixed** — both scripts are `Area3D` and the handler takes an
+`Area3D`, resolving P58 and P60. **Nothing instances either component except
+`01sword.tscn`'s hitbox, and no hurtbox exists anywhere in the project**, so this path has
+never executed.
 
-| | Problem | Error |
-| --- | --- | --- |
-| [P58](known-problems.md#p58--hurtboxcomponent-is-an-area2d-script-on-an-area3d-node) | `extends Area2D` on an `Area3D` node | `Script inherits from native type 'Area2D', so it can't be assigned to an object of type 'Area3D'` |
-| [P59](known-problems.md#p59--hurtbox-calls-a-healthcomponent-method-that-does-not-exist) | `health_component.damage(attack)` | `HealthComponent` only has `take_damage(amount: float)` |
-| [P60](known-problems.md#p60--the-area-entered-handler-on-hitboxcomponent-is-typed-area2d) | `_on_area_entered(area: Area2D)` on an `Area3D` | Type mismatch on the signal |
+One defect remains, confirmed by reading the callee:
+
+| | Problem |
+| --- | --- |
+| [P59](known-problems.md#p59--hurtbox-calls-a-healthcomponent-method-that-does-not-exist) | `health_component.damage(attack)` — `HealthComponent` only has `take_damage(amount: float)` |
 
 **The design question is the interesting part.** The two paths disagree about who owns
 damage — `Attack.damage` is `@export var damage := 1` and the existing path never sets
@@ -373,14 +374,14 @@ subtract — is functional. Every remaining problem is a *wiring* problem.
 | 6 | No defence, no i-frames, no life steal | `total_defence`, `total_iframes`, `total_life_steal` have no consumer |
 | 7 | Enemies never attack | `EnemyAttack` spawns nothing — see [P55](known-problems.md#p55--enemyattack-never-deals-damage) |
 | 8 | The player cannot be damaged | Nothing spawns an `Attack` at the player |
-| 9 | **The new hitbox/hurtbox path does not run** | Fix P58–P60, then pick one damage representation — see [above](#a-second-damage-path-has-started-and-it-does-not-work) |
+| 9 | **The new hitbox/hurtbox path does not run** | Fix P59, then pick one damage representation — see [above](#a-second-damage-path-has-started-and-it-does-not-work) |
 
 A minimal working slice, in dependency order:
 
 1. **Fix the input binding** (`16` → `-1` in `project.godot`). One character; the
    whole layer becomes reachable.
-2. **Fix the hurtbox dimension** (P58). One line; the node currently cannot instantiate.
-3. **Reconcile the two damage signatures** (P59, P60). Decide float vs `Attack`.
+2. **Reconcile the two damage signatures** (P59). Decide float vs `Attack`.
+3. **Put a hurtbox on something.** None exists in the project, so the path is unexercised.
 4. **Point `HealthComponent.max_health` at `PlayerStats`.** Add
    `max_health = player_stats.total_max_health` in `HealthComponent._ready()`, or
    better, make it a method the player calls after every `stats_changed`.

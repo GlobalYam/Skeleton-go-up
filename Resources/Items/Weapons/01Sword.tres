@@ -1,14 +1,16 @@
-[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dsbuquuvrfn74"]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://b4sf1p233ie7v"]
 
-[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_ju4sm"]
-[ext_resource type="PackedScene" uid="uid://cso3dfp8ynuob" path="res://Scenes/Items/Weapons/01_sword.tscn" id="2_4w1rq"]
+[ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="1_4w1rq"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_11oyl"]
+[ext_resource type="PackedScene" uid="uid://c54g5j46amci6" path="res://Scenes/Items/Weapons/01sword.tscn" id="2_ju4sm"]
 
 [resource]
-script = ExtResource("1_ju4sm")
-weapon_scene = ExtResource("2_4w1rq")
+script = ExtResource("1_11oyl")
 equipment_slot_type = 1
-bonus_attack = 0.5
+bonus_attack = 1.0
 id = "1"
 item_name = "Sword"
-description = "A wooden sword, as simple as they come."
-metadata/_custom_type_script = "uid://cjqcfr3gx7uyh"
+description = "Basic wooden sword"
+model = ExtResource("2_ju4sm")
+icon = ExtResource("1_4w1rq")
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

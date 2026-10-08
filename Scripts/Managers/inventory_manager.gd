@@ -4,9 +4,11 @@ extends Node
 signal stats_changed
 signal inventory_rejected(reason: String)
 
-@export var max_storage_slots: int = 20
-@export var storage: Array[ItemData] = []
-@export var equipment: Dictionary = {
+enum SortMode { NONE, TYPE, NAME}
+
+@export var max_storage_slots: int = 16
+var storage: Array[InventoryItem] = []
+var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 	EquipmentSlot.Type.HAND: null,
 	EquipmentSlot.Type.HEAD: null,
 	EquipmentSlot.Type.CHEST: null,
@@ -23,33 +25,40 @@ func _ready() -> void:
 func get_equipped_items() -> Array[EquipmentData]:
 	var equipped: Array[EquipmentData] = []
 	for slot in equipment:
-		var item := equipment[slot] as EquipmentData
+		var item := equipment[slot] as InventoryItem
 		if item:
-			equipped.append(item)
+			equipped.append(item.data as EquipmentData)
 	return equipped
 
 func apply_equipment_bonuses(stats: PlayerStats) -> void:
 	if stats:
 		stats.update_equipment_bonuses(get_equipped_items())
 
-func equip_item(item: EquipmentData, target_slot: EquipmentSlot.Type) -> bool:
+func equip_item(item: InventoryItem, target_slot: EquipmentSlot.Type) -> bool:
 	if item == null:
 		inventory_rejected.emit("No item!")
 		DebugUI.print("No item.")
 		return false
-	if not _is_valid_slot_for_item(item, target_slot):
-		inventory_rejected.emit("Incorrect slot for %s!" % [item.item_name])
+	if not _is_valid_slot_for_item(item.data, target_slot):
+		inventory_rejected.emit("Incorrect slot for %s!" % [item.data.item_name])
 		DebugUI.print("Incorrect slot for item.")
 		return false
 	
-	var previous := equipment[target_slot] as EquipmentData
+	var previous := equipment[target_slot] as InventoryItem
 	
 	if previous != null and previous != item and _is_storage_full():
 		inventory_rejected.emit("Backpack full!")
 		DebugUI.print("Backpack full.")
 		return false
 	
-	storage.erase(item)
+	for i in storage.size():
+		if storage[i] == item:
+			storage[i] = null
+			break
+		
+	for slot: EquipmentSlot.Type in equipment:
+		if slot != target_slot and equipment[slot] == item:
+			equipment[slot] = null
 	
 	if previous != null and previous != item:
 		add_item(previous)
@@ -64,6 +73,7 @@ func unequip_slot(slot: EquipmentSlot.Type) -> bool:
 	if _unequip_to_storage(slot):
 		stats_changed.emit()
 		return true
+	inventory_rejected.emit("Backpack full!")
 	return false
 
 func _is_valid_slot_for_item(item: EquipmentData, slot: EquipmentSlot.Type) -> bool:
@@ -84,7 +94,7 @@ func _unequip_to_storage(slot: EquipmentSlot.Type) -> bool:
 		return true
 	return false
 
-func add_item(item: ItemData) -> bool:
+func add_item(item: InventoryItem) -> bool:
 	if item == null:
 		return false
 	if _is_storage_full():
@@ -94,7 +104,7 @@ func add_item(item: ItemData) -> bool:
 	stats_changed.emit()
 	return true
 
-func remove_item(item: ItemData) -> bool:
+func remove_item(item: InventoryItem) -> bool:
 	for i in storage.size():
 		if storage[i] == item:
 			storage[i] = null
@@ -102,20 +112,94 @@ func remove_item(item: ItemData) -> bool:
 			return true
 	return false
 
+static func exchange(container: Array, a: int, b: int) -> InventoryItem:
+	if container == null or a < 0 or b < 0:
+		return null
+	if a >= container.size() or b >= container.size() or a == b:
+		return null
+	
+	var moving: InventoryItem = container[a]
+	if moving == null or not moving.is_valid():
+		return null
+	
+	var destination: InventoryItem = container[b]
+	if destination != null and destination != moving and moving.can_stack_with(destination):
+		var moved: int = mini(
+			destination.data.max_stack_size - destination.quantity,
+			moving.quantity)
+		if moved > 0:
+			destination.quantity += moved
+			moving.quantity -= moved
+			if moving.quantity <= 0:
+				container[a] = null
+			return null if moving.quantity <= 0 else moving
+	
+	container[a] = destination
+	container[b] = moving
+	return null
+
+func move(from: int, to: int) -> int:
+	if from < 0 or from >= storage.size() or to < 0 or to >= storage.size():
+		return -1
+	if storage[from] == null:
+		return -1
+	if to == from:
+		return to
+	storage[to] = storage[from]
+	storage[from] = null
+	stats_changed.emit()
+	return to
+
+func sort_in_place(mode: SortMode = SortMode.TYPE) -> void:
+	var present: Array[InventoryItem] = []
+	var slots: Array[int] = []
+	for i in storage.size():
+		if storage[i] != null:
+			present.append(storage[i])
+			slots.append(i)
+	if present.size() < 2:
+		return
+	
+	present.sort_custom(_sort_comparator.bind(mode))
+	for n in present.size():
+		storage[slots[n]] = present[n]
+	stats_changed.emit()
+
+func _sort_comparator(a: InventoryItem, b: InventoryItem, mode: SortMode) -> bool:
+	if a == null or b == null:
+		return false
+	var primary := 0
+	match mode:
+		SortMode.TYPE:
+			primary = a.data.get_slot_type_ord() - b.data.get_slot_type_ord()
+		SortMode.NAME:
+			primary = a.data.item_name.naturalcasecmp_to(b.data.item_name)
+		_:
+			primary = 0
+	if not is_zero_approx(primary):
+		return primary < 0
+	return String(a.data.id) < String(b.data.id)
+	
 func export_inventory() -> Array[EquipmentData]:
 	var out: Array[EquipmentData] = []
 	for slot in equipment:
-		var item := equipment[slot] as EquipmentData
+		var item := equipment[slot] as InventoryItem
 		if item:
-			out.append(item)
+			out.append(item.data as EquipmentData)
 	return out
 
 func restore_inventory(items: Array[EquipmentData]) -> void:
 	for slot in equipment:
 		equipment[slot] = null
 	for item in items:
-		if item and item.equipment_slot_type != EquipmentSlot.Type.NONE:
-			equipment[item.equipment_slot_type] = item
+		if item == null:
+			continue
+		var slot_type: EquipmentSlot.Type = item.equipment_slot_type
+		if slot_type == EquipmentSlot.Type.NONE:
+			continue
+		if slot_type == EquipmentSlot.Type.RING_2 and equipment[EquipmentSlot.Type.RING_1] != null:
+			slot_type = EquipmentSlot.Type.RING_1
+		equipment[slot_type] = InventoryItem.new(item)
 
 func _get_empty_storage_slot() -> int:
 	var index = storage.find(null)

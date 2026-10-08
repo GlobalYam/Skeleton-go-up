@@ -2,9 +2,9 @@
 
 Everything currently broken, ordered by how likely you are to trip over it.
 
-Verified against branch `Inventory` at HEAD `2816433` plus the uncommitted
-working tree, on Godot 4.7.2. Runtime items were confirmed by headless runs
-rather than by reading alone; those are marked **verified**.
+Verified against branch `Inventory` at HEAD `a713c93` (*Implement room loot
+spawning*) on Godot 4.7.2. Runtime items were confirmed by headless runs rather
+than by reading alone; those are marked **verified**.
 
 > **How to read the numbering.** These are stable identifiers, inherited from an
 > earlier register, so the order jumps (P1–P5, then P38, then P7…). Where an ID was
@@ -18,7 +18,7 @@ rather than by reading alone; those are marked **verified**.
 
 ## Status summary
 
-**Fixed in the current working tree** — these were open for several passes:
+**Fixed** — these were open for several passes:
 
 | Was | Now |
 | --- | --- |
@@ -33,21 +33,25 @@ rather than by reading alone; those are marked **verified**.
 | [P24](#p24--inputis_action_just_pressed-inside-_unhandled_input-fires-more-than-once) | **Fixed** — `event.is_action_pressed("interact")` |
 | [P44](#p44--pause_menutscn-relies-on-its-instancer-to-start-hidden) — no `visible = false` | `game_ui.tscn` sets it on the instance; downgraded to a code-health note |
 | [P36](#p36--item-and-resource-housekeeping) — `ItemData.name` shadowed an engine property | Renamed to `item_name` in `a38d196` |
+| [P57](#p57--item_pickup_player_inventory-returns-null) — reach-up was a stub | **Fixed** — a pickup can be collected |
+| [P58](#p58--hurtboxcomponent-is-an-area2d-script-on-an-area3d-node) — `extends Area2D` | **Fixed** — now `Area3D` |
+| [P60](#p60--the-area-entered-handler-on-hitboxcomponent-is-typed-area2d) — 2D param | **Fixed** — now `Area3D` |
+| [P61](#p61--the-treasure-rooms-item-marker-is-misspelled) — singular marker name | **Fixed** — renamed to `ItemSpawnMarkers` |
+| [P62](#p62--item-spawners-are-collected-and-never-used) — no spawn function | **Partly fixed** — `_spawn_room_loot()` written; see P67, P68, P69 |
 
 **Newly found** — none of these were documented before:
 
 | ID | Problem | Impact |
 | --- | --- | --- |
-| [P57](#p57--item_pickup_player_inventory-returns-null) | `_player_inventory()` is a stub | **No pickup can be collected.** Every pickup is inert |
-| [P58](#p58--hurtboxcomponent-is-an-area2d-script-on-an-area3d-node) | `extends Area2D` on an `Area3D` node | **The hurtbox cannot instantiate at all** |
 | [P59](#p59--hurtbox-calls-a-healthcomponent-method-that-does-not-exist) | `health_component.damage(attack)` vs `take_damage(float)` | Throws on first contact |
-| [P60](#p60--the-area-entered-handler-on-hitboxcomponent-is-typed-area2d) | 2D type on a 3D signal | The `is HurtboxComponent` check misfires |
-| [P61](#p61--the-treasure-rooms-item-marker-is-misspelled) | `ItemSpawnMarker` vs the expected `ItemSpawnMarkers` | **The only room with loot has no loot** |
-| [P62](#p62--item-spawners-are-collected-and-never-used) | Nothing instantiates the collected pickups | No pickup ever appears from a room |
-| [P63](#p63--01swordtres-points-at-the-old-script-less-weapon-scene) | `weapon_scene` → `01_sword.tscn` | Spawned sword has no `Handle`, no `BaseWeapon`, no hitbox |
+| [P63](#p63--01swordtres-points-at-a-scene-that-no-longer-exists) | `weapon_scene` → a deleted file | **The sword resource will not load at all.** The game still boots clean |
 | [P64](#p64--the-has_method-guard-makes-the-interact-contract-silent) | Guard added to `InteractComponent.interact()` | A missing `on_interact()` now fails **silently** |
 | [P65](#p65--current_interactable-is-never-cleared-after-an-interaction) | The null assignment is commented out | One interactable triggers repeatedly; prompt never returns |
 | [P66](#p66--an-empty-itempickup-is-parented-to-the-shopkeeper) | Second `InteractComponent` with no `item` | Shadows the shopkeeper's prompt; may block dialogue |
+| [P67](#p67--_spawn_room_loot-is-never-called) | `_spawn_room_loot()` has no caller | **No room ever spawns a pickup** |
+| [P68](#p68--room-loot-assigns-item-after-add_child) | `item` assigned after `add_child()` | Spawned pickups have an **empty model** |
+| [P69](#p69--no-roomdata-resource-sets-a-loot-table) | `loot_table` empty on all ten resources | A correct spawn would still return early |
+| [P70](#p70--nine-room-scenes-have-no-item-spawn-markers) | 9 of 11 scenes lack the container | Those rooms can never hold loot |
 | [P52](#p52--the-attack-input-is-bound-to-a-nonexistent-device) | `attack` is bound to `device=16` | **The player cannot attack at all.** The whole combat layer is unreachable |
 | [P53](#p53--healthcomponent-is-not-wired-to-playerstats-and-never-dies) | `HealthComponent` has an empty death branch and ignores `PlayerStats` | Nothing dies; equipment health bonuses do nothing |
 | [P55](#p55--enemyattack-never-deals-damage) | `EnemyAttack` stands still for 3 seconds | Enemies can be approached but never hurt |
@@ -56,13 +60,18 @@ rather than by reading alone; those are marked **verified**.
 | [P50](#p50--the-door-activation-delay-permanently-strands-a-door-you-are-already-inside) | `body_entered` is dropped during the 0.5 s arm window | A door can be permanently inert |
 | [P54](#p54--movement-is-rotated-45-degrees-from-the-world-axes) | All input directions are 45°-rotated | Works with the fixed camera; breaks the moment the camera moves |
 
-> The pickup chain is now **built but non-functional**. `item_pickup.tscn`, the
-> interact layers, room markers, `RoomData.loot_table` and `WeaponData` all exist,
-> and the layer and cycle work is correct — but
-> [P57](#p57--item_pickup_player_inventory-returns-null) and
-> [P62](#p62--item-spawners-are-collected-and-never-used) mean nothing can be picked
-> up and nothing spawns. **The project still loads clean and exits 0**, so the
-> headless checks cannot tell you any of this.
+> **A pickup can now be collected, but none ever appears.** The reach-up works and
+> the layers are correct, so the interaction chain is sound end to end. What is missing
+> is the *spawn* side: `_spawn_room_loot()` has no caller
+> ([P67](#p67--_spawn_room_loot-is-never-called)), it assigns `item` too late
+> ([P68](#p68--room-loot-assigns-item-after-add_child)), no `RoomData` has a loot table
+> ([P69](#p69--no-roomdata-resource-sets-a-loot-table)), and nine of eleven room scenes
+> have no markers at all ([P70](#p70--nine-room-scenes-have-no-item-spawn-markers)).
+>
+> **The project loads clean and exits 0 throughout**, including with
+> [P63](#p63--01swordtres-points-at-a-scene-that-no-longer-exists) — the sword resource
+> fails to load, but nothing in the boot path touches it. Headless checks cannot tell
+> you any of this.
 
 ---
 
@@ -752,126 +761,141 @@ but nothing imports or slices it. That is a prerequisite task, not a polish task
 
 ## Inventory & equipment
 
-The full plan is in [Inventory](inventory.md).
+The full reference is in [Inventory](inventory.md).
 
 ### P30 — There is still no way to put an item into storage from gameplay
 
-**Largely built. Two defects stand between it and working** — see
-[P57](#p57--item_pickup_player_inventory-returns-null) and
-[P62](#p62--item-spawners-are-collected-and-never-used).
+**Mostly built.** `Scripts/Items/item_pickup.gd` + `Scenes/Items/item_pickup.tscn` exist,
+the reach-up works, `remove_item()` exists, `InteractComponent` is on layer 16, and
+`_spawn_room_loot()` is written.
 
-What now exists: `Scenes/Components/item_pickup.tscn` + `item_pickup.gd`,
-`remove_item()` on the manager, `InteractComponent` on layer 16,
-`ItemSpawnMarkers` on `base_room.tscn`, and `RoomData.loot_table` / `loot_count`.
+**A pickup can now be collected.** What cannot happen yet is a pickup *appearing* — see
+[P67](#p67--_spawn_room_loot-is-never-called),
+[P68](#p68--room-loot-assigns-item-after-add_child),
+[P69](#p69--no-roomdata-resource-sets-a-loot-table) and
+[P70](#p70--nine-room-scenes-have-no-item-spawn-markers).
 
-What still does not: nothing spawns a pickup, and a spawned one cannot be collected.
-`remove_item()` has no caller, so there is no drop path either.
+`remove_item()` still has no caller, so there is no drop path.
 
-`ItemData.is_stackable`, `max_stack_size` and `icon` are declared and unused, and
-`description` is set on the sword but never displayed.
+`ItemData.is_stackable`, `max_stack_size`, `model` and `icon` are declared and unused,
+and `description` is set on the sword but never displayed.
 
-### P57 — `item_pickup._player_inventory()` returns null
+### P67 — `_spawn_room_loot()` is never called
 
-```gdscript
-func _player_inventory() -> InventoryManager:
-    return null
-```
+`Scripts/Utility/Generation/base_room.gd` declares the function and nothing invokes it —
+not `_ready()`, not `on_room_cleared()`, nothing.
 
-The reach-up was never written, so `on_interact()` always takes the `inventory == null`
-branch and returns. **Every pickup in the game is inert.**
+**Verified:** grep finds exactly one hit, the definition. **A function that no one calls
+is indistinguishable from one that is called from somewhere you have not looked for**,
+which is the lesson of
+[P9](#p9--the-duck-typed-bridge-cannot-tell-a-no-op-from-a-no-op-that-works).
 
-**Verified** — instantiating `item_pickup.tscn` in an empty scene:
-
-```
-class          = Node3D / ItemPickup
-_player_inventory() -> <null>
-item is null   = true
-still alive after on_interact = true
-```
+You must also decide *when* loot appears — on entry, or once the room is cleared:
 
 ```gdscript
-func _player_inventory() -> InventoryManager:
-    var player := get_tree().get_first_node_in_group("player") as Player
-    return player.inventory_manager if player else null
+# Option A — present from the moment you enter (a treasure room)
+func _ready() -> void:
+    ...
+    _spawn_room_loot()
+
+# Option B — appears once the room is cleared (a combat room)
+func on_room_cleared() -> void:
+    _spawn_room_loot()
+    var choices = RunManager.get_next_choices(2)
+    ...
 ```
 
-Note the property is `player.inventory_manager` — the `player.inventory` in older docs
-is stale.
+A single room cannot easily do both without a flag on `RoomData`.
 
-**The lesson.** A stub that returns a constant, with no `TODO` and no comment, reads as
-a deliberate decision rather than an unfinished one. This is the same failure as the
-misspelled save bridge in
-[P9](#p9--the-duck-typed-bridge-cannot-tell-a-no-op-from-a-no-op-that-works), which has
-now cost this project three separate times.
-
-### P61 — The treasure room's item marker is misspelled
-
-`BaseRoom` looks for `ItemSpawnMarkers`. `01_treasure_room.tscn` names it
-`ItemSpawnMarker` — singular — so `get_node_or_null` returns `null` and the room
-collects nothing.
-
-**Verified** — both rooms loaded side by side:
-
-```
-== treasure room ==
-  ItemSpawnMarkers found = <Object#null>
-  ItemSpawnMarker  found = ItemSpawnMarker:<Node3D#48117057069>
-  item_spawners.size()   = 0
-  door_spawners.size()   = 2
-== base_room ==
-  item_spawners.size()   = 1
-```
-
-The markers exist in the scene; the room simply cannot see them. Nothing errors.
-
-The same bug class as
-[P49](#p49--three-combat-rooms-name-their-spawn-marker-spawnposition), and the same
-cause: **`get_node_or_null` converts a loud load-time error into a silent runtime
-absence.** Use `$ItemSpawnMarkers`. The container is only "optional" until every room
-that can hold loot has one.
-
-### P62 — `item_spawners` are collected and never used
-
-`BaseRoom._ready()` fills `item_spawners` from the markers. There is no spawn function,
-so the `preload` of `item_pickup.tscn` is also unused. `room_data` is assigned by
-`GameManager` and read by nothing; `RoomData.loot_table` and `loot_count` are declared
-and read by nothing.
-
-**Verified** — `room_data` is `<null>` on a directly-instantiated room, and grep finds
-no reader outside the assignment.
+### P68 — Room loot assigns `item` after `add_child()`
 
 ```gdscript
-func _spawn_room_loot() -> void:
-    if room_data == null or room_data.loot_table.is_empty():
-        return
-    for i in mini(room_data.loot_count, item_spawners.size()):
-        var item := room_data.loot_table.pick_random()
-        var pickup := item_pickup.instantiate() as ItemPickup
-        pickup.item = item                    # set BEFORE add_child, so _ready() sees it
-        item_spawners[i].add_child(pickup)
+# Scripts/Utility/Generation/base_room.gd
+item_spawners[i].add_child(pickup)
+pickup.item = item            # too late — _ready() already ran
 ```
 
-### P63 — `01Sword.tres` points at the old, script-less weapon scene
+`ItemPickup._ready()` calls `_instantiate_model()`, so by the time `item` is assigned the
+model build has already run against `item == null`.
 
-Two weapon scenes exist, differing by one character of filename:
+**Verified** against a stand-in `WeaponData`:
 
-| Scene | Script | Contents |
-| --- | --- | --- |
-| `01_sword.tscn` | **none** | bare `sword_A.gltf` child |
-| `01sword.tscn` | `base_weapon.gd` | `Model`, `Handle`, `HitboxComponent` |
+```
+== order used by BaseRoom._spawn_room_loot() ==
+  Model children = 0  <-- expected 1
 
-`01Sword.tres` resolves to the first. **Verified** — the instantiated scene has no script
-at all, so a spawned sword has no `BaseWeapon` behaviour, no `Handle` to align a hand
-against, and no hitbox.
+== item set before add_child ==
+  Model children = 1
+```
 
-Two files differing only in case are **the same file on Windows and macOS and two
-different files on Linux**, so any rename touching either behaves differently per
-platform — see [Conventions](conventions.md#case-sensitive-paths).
+The pickup is still **collectible** — `on_interact()` reads `item` later and finds it —
+so this is a visual bug: every room-spawned pickup is an invisible, interactable box.
 
-`Resources/Items/Weapons/sword.tres` was also renamed to `01Sword.tres`, which changed
-the resource path and its `id` from `01sword` to `"1"`. Any save written before the
-rename can no longer resolve its sword — which is the concrete argument for the id
-registry in [Inventory → Saving](inventory.md#saving).
+**Fix — set the property first:**
+
+```gdscript
+for i in mini(room_data.loot_count, item_spawners.size()):
+    var item: ItemData = room_data.loot_table.pick_random()
+    var pickup := item_pickup.instantiate() as ItemPickup
+    pickup.item = item              # set BEFORE add_child, so _ready() sees it
+    item_spawners[i].add_child(pickup)
+```
+
+**The general rule: anything `_ready()` depends on must be set before the node enters
+the tree.** This is the same ordering constraint `weapon_component.gd` already respects
+for `Attack`, applied there and missed here.
+
+### P69 — No RoomData resource sets a loot table
+
+`Scripts/Resources/room_data.gd` declares `loot_table: Array[ItemData]` and
+`loot_count: int`. **Verified:** all ten resources in `Resources/Rooms/` leave both at
+their defaults, and `loot_count` is set nowhere in the project.
+
+So even a correctly-called `_spawn_room_loot()` returns immediately on its guard. This is
+content, not code — which is why the feature reads as "not implemented" until one entry
+is filled in.
+
+### P70 — Nine room scenes have no item spawn markers
+
+Only `Scenes/Levels/Rooms/base_room.tscn` (the template) and
+`Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` have `ItemSpawnMarkers`. The other
+nine have none, and `get_node_or_null` returns null for them without error.
+
+Even with a populated loot table, those rooms can hold nothing. Add the container and
+`Marker3D` children, or duplicate `base_room.tscn`'s.
+
+**Once every room has markers, switch `base_room.gd` to `$ItemSpawnMarkers`.** The null
+guard converts a loud load-time error into a silent runtime absence — the same class as
+[P49](#p49--three-combat-rooms-name-their-spawn-marker-spawnposition) and
+[P61](#p61--the-treasure-rooms-item-marker-is-misspelled).
+
+### P63 — `01Sword.tres` points at a scene that no longer exists
+
+`Scenes/Items/Weapons/01_sword.tscn` was deleted in `a713c93` — correctly, since
+`01sword.tscn` (with `base_weapon.gd`, a `Handle` marker and a `HitboxComponent`)
+supersedes it. **`01Sword.tres` was not repointed.**
+
+**Verified:**
+
+```
+ERROR: Cannot open file 'res://Scenes/Items/Weapons/01_sword.tscn'.
+ERROR: res://Resources/Items/Weapons/01Sword.tres:8 - Parse Error:
+       [ext_resource] referenced non-existent resource at:
+       res://Scenes/Items/Weapons/01_sword.tscn.
+```
+
+**The game still boots clean and exits 0**, because nothing in the boot path loads a
+sword. The failure appears the moment the resource is assigned to a pickup or a loot
+table.
+
+**The rule this generalises to: before deleting a resource, `grep` its path across
+`Resources/`, `Scenes/` and the `.tscn` files** — the same discipline the project already
+applies before renaming a property on a shared node. A load check cannot catch it,
+because the only consumer is not on the boot path.
+
+Two other things on that resource: `id = "1"` (changed from `01sword` during the rename)
+is too generic to be a registry key, and `equipment_slot_type = 1` is the raw enum rather
+than `EquipmentSlot.Type.HAND`.
 
 ### P64 — The `has_method` guard makes the interact contract silent
 
@@ -879,7 +903,7 @@ registry in [Inventory → Saving](inventory.md#saving).
 # Scripts/Components/interact_component.gd
 func interact():
     var parent : Node3D = get_parent()
-    if parent.has_method("on_interact"):    # <- added
+    if parent.has_method("on_interact"):
         parent.on_interact()
 ```
 
@@ -896,20 +920,21 @@ the type system catches a missing implementation. Revert the guard.
 ### P65 — `current_interactable` is never cleared after an interaction
 
 ```gdscript
+# Scripts/Components/player_interact_component.gd
 func interact() -> void:
     if current_interactable != null:
         game_ui.hide_interact_icon()
         current_interactable.interact()
-        #current_interactable = null        # <- commented out
+        #current_interactable = null
 ```
 
 The likely motivation is that a successful pickup `queue_free()`s itself, so clearing a
 reference to a dying node seems wrong. The consequences:
 
-- **One interactable can be triggered repeatedly.** `E` twice on the shopkeeper gives
-  two dialogue lines.
-- **The prompt never returns.** `hide_interact_icon()` is called, but only
-  `area_exited` or another `area_entered` brings it back.
+- **One interactable can be triggered repeatedly.** `E` twice on the shopkeeper gives two
+  dialogue lines.
+- **The prompt never returns.** `hide_interact_icon()` is called, but only `area_exited`
+  or another `area_entered` brings it back.
 
 Clear *before* calling, so the dying node is not the one you null:
 
@@ -925,9 +950,9 @@ func interact() -> void:
 
 ### P66 — An empty ItemPickup is parented to the Shopkeeper
 
-`Shopkeeper.tscn` has an `ItemPickup` child with its own `Model`, `InteractComponent`
-and `CollisionShape3D`. **`item` is not set**, so it is inert — but it does put a
-second `InteractComponent` in range of a player standing at the counter, and
+`Scenes/Characters/NPC/Shopkeeper.tscn` has an `ItemPickup` child with its own `Model`,
+`InteractComponent` and `CollisionShape3D`. **`item` is not set**, so it is inert — but
+it does put a second `InteractComponent` in range of a player at the counter, and
 `_on_area_entered` overwrites `current_interactable` unconditionally. Depending on entry
 order the player tracks the **empty pickup** instead of the shopkeeper and gets no
 dialogue.
@@ -941,66 +966,38 @@ There is no inventory screen, no stat readout, and no way to equip by hand.
 already `process_mode = 3`, so a pausing panel inherits working input for free.
 
 Separately, **there are no item icons in the project.** `ItemData.icon` exists and
-`Assets/KayKit Weapons/gltf/weapons_bits_texture.png` is a plausible atlas source,
-but nothing imports or slices it. That is a prerequisite task, not a polish task.
+`Assets/KayKit Weapons/gltf/weapons_bits_texture.png` is a 1024×1024 atlas, but nothing
+imports or slices it. That is a prerequisite task, not a polish task.
 
 ---
 
-## Combat — the new damage path
+## Combat — the hitbox/hurtbox path
 
 `HitboxComponent` / `HurtboxComponent` were added as a second path alongside
-`Weapon → Attack → HealthComponent`. Neither works, and no hurtbox exists anywhere in
-the project, so nothing has run. See
-[Inventory → Hitbox / hurtbox](inventory.md#hitbox--hurtbox) for the design question of
-whether this should replace the existing path.
-
-### P58 — `HurtboxComponent` is an `Area2D` script on an `Area3D` node
-
-`hurtbox_component.gd` declares `extends Area2D`. `hurtbox_component.tscn` creates an
-`Area3D`. Godot refuses:
-
-```
-ERROR: Script inherits from native type 'Area2D', so it can't be assigned to an
-object of type 'Area3D'.
-   at: instance_create (modules/gdscript/gdscript.cpp:419)
-```
-
-**Verified.** Not a warning — the node fails to instantiate, so anything instancing that
-scene gets a null child. `hitbox_component.gd` is correctly `Area3D`; only the hurtbox
-has the wrong dimension. There is no 2D node anywhere in this game.
+`Weapon → Attack → HealthComponent`. **The 3D/2D mix-up is fixed** — both are now
+`Area3D`. No hurtbox exists anywhere in the project, so nothing has run.
 
 ### P59 — Hurtbox calls a HealthComponent method that does not exist
 
 ```gdscript
+# Scripts/Components/hurtbox_component.gd
 func take_damage(attack: Attack):
     if health_component:
         health_component.damage(attack)
 ```
 
-`HealthComponent` has **`take_damage(amount: float)`** — there is no `damage()` method.
-This throws the first time a hurtbox is actually hit.
+`Scripts/Components/health_component.gd` declares `take_damage(amount: float)` — there
+is no `damage()`. This throws the first time a hurtbox is hit.
 
-The shape is also undecided. The existing pipeline is
-`Attack → HealthComponent.take_damage(float)`, and `Attack.damage` is a hardcoded `1`.
-Passing the whole `Attack` is a reasonable direction — it lets the crit roll happen at
-the point of contact — but then `take_damage()` needs a matching overload, or the call
-becomes `take_damage(attack.damage)`. Pick one. See [Combat](combat.md).
-
-### P60 — The area-entered handler on HitboxComponent is typed Area2D
-
-```gdscript
-func _on_area_entered(area: Area2D) -> void:
-```
-
-`HitboxComponent` is an `Area3D`, and `area_entered` passes an `Area3D`. The
-`is HurtboxComponent` check will not behave as intended once
-[P58](#p58--hurtboxcomponent-is-an-area2d-script-on-an-area3d-node) is fixed.
-
-Note also that `Attack.new()` is called without adding the node to the tree, so
-`_ready()` never runs and `hit_bodies` / the `body_entered` connection never exist —
-harmless for a pure data carrier, but it means `Attack` is being used as a struct.
+The shape is undecided. The existing pipeline is `Attack → HealthComponent.take_damage(float)`
+and `Attack.damage` is a hardcoded `1`. Passing the whole `Attack` is a reasonable
+direction — the crit roll then happens at the point of contact — but `take_damage()` needs
+a matching overload, or the call becomes `take_damage(attack.damage)`. Pick one, and
+converge both paths on **one** function. See [Combat](combat.md).
 
 ---
+
+
 
 ## Enemies & rooms
 
@@ -1338,6 +1335,64 @@ the scene is safe standalone.
 
 Kept so the same ground is not covered twice. All verified in the working tree.
 
+### Closed in the current pass
+
+#### P57 — item_pickup._player_inventory() returns null
+
+**RESOLVED.** `Scripts/Items/item_pickup.gd` now implements the reach-up:
+
+```gdscript
+func _player_inventory() -> InventoryManager:
+    var player: Player = get_tree().get_first_node_in_group("player")
+    return player.inventory_manager if player else null
+```
+
+Correct on all three counts: runtime reach-up rather than a static reference, the right
+property name (`player.inventory_manager` — older docs saying `player.inventory` are
+stale), and a null guard so the pickup survives without a player. **A pickup can now be
+collected.**
+
+#### P58 — HurtboxComponent is an Area2D script on an Area3D node
+
+**RESOLVED.** `Scripts/Components/hurtbox_component.gd` is now `extends Area3D`. The
+instantiation error is gone:
+
+```
+ERROR: Script inherits from native type 'Area2D', so it can't be assigned to an
+object of type 'Area3D'.
+```
+
+There is no 2D node anywhere in this game — Forward Plus, 3D physics, Jolt. Worth
+checking the `extends` line against the scene you are instancing into; this one was
+likely carried over from a 2D project.
+
+#### P60 — The area-entered handler on HitboxComponent is typed Area2D
+
+**RESOLVED.** `Scripts/Components/hitbox_component.gd`'s handler is now
+`_on_area_entered(area: Area3D) -> void`, matching the `Area3D` signal it receives.
+
+#### P61 — The treasure room's item marker is misspelled
+
+**RESOLVED.** `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` now names the
+container `ItemSpawnMarkers`, matching what `base_room.gd` looks for:
+
+```
+== treasure room ==
+  ItemSpawnMarkers found = <Object#null>      (was, before the rename)
+== base_room ==
+  item_spawners.size()   = 1
+```
+
+#### P62 — item_spawners are collected and never used
+
+**PARTLY RESOLVED.** `_spawn_room_loot()` now exists in
+`Scripts/Utility/Generation/base_room.gd`. Three things still stop it working:
+
+- [P67](#p67--_spawn_room_loot-is-never-called) — it has no caller
+- [P68](#p68--room-loot-assigns-item-after-add_child) — it assigns `item` after
+  `add_child()`, so spawned pickups get no model
+- [P69](#p69--no-roomdata-resource-sets-a-loot-table) — no resource has a loot table
+
 ### Closed since the last documentation pass
 
 These four were described as open in at least two documentation passes after they
@@ -1623,6 +1678,8 @@ open problems to anyone who remembers the earlier documentation.
 | the interact contract threw loudly on a missing `on_interact()` | working tree added a `has_method` guard | **The same bug the save bridge had three times** — now silent instead of loud — [P64](#p64--the-has_method-guard-makes-the-interact-contract-silent) |
 | `01_sword.tscn` was a distinct, script-less model scene | `01sword.tscn` was added alongside it | Two scenes one character apart, and the `.tres` points at the wrong one — [P63](#p63--01swordtres-points-at-the-old-script-less-weapon-scene) |
 | `sword.tres` was the sword's stable filename | renamed to `01Sword.tres` | Resource path changed; any save written earlier can no longer resolve it — the concrete case for an id registry |
+| `01_sword.tscn` existed and `01Sword.tres` referenced it | `a713c93` deleted the scene without repointing the `.tres` | **The sword resource no longer loads**, and the game still boots clean — [P63](#p63--01swordtres-points-at-a-scene-that-no-longer-exists) |
+| `Scripts/Components/item_pickup.gd` sat beside the other components | `a713c93` moved it to `Scripts/Items/` | Not a regression — a fix. Item code is now in one tree |
 
 ---
 
