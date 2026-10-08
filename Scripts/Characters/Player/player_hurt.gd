@@ -7,7 +7,7 @@ var stun: float
 func enter():
 	player = get_parent().get_parent()
 	player.velocity = Vector3.ZERO
-	stun = 1
+	stun = 0.5
 	print("player hp: " + str(player.stats.current_health))
 
 func physics_update(_delta: float):

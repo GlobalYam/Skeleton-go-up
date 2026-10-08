@@ -8,10 +8,13 @@
 [ext_resource type="Script" uid="uid://dtsa00rmq1rmt" path="res://Scripts/Characters/Enemies/enemy_attack.gd" id="5_dmb6u"]
 [ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="6_hcomp"]
 [ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="7_p0akf"]
+[ext_resource type="Script" uid="uid://277ws4ldox26" path="res://Scripts/Characters/Enemies/enemy_hurt.gd" id="7_ve5og"]
+[ext_resource type="Script" uid="uid://i3w6wpvsl2tf" path="res://Scripts/Characters/Enemies/enemy_death.gd" id="8_j3ghm"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_p52qu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_anga4"]
+size = Vector3(1, 2, 1)
 
 [node name="Slime" type="CharacterBody3D" unique_id=365278649 node_paths=PackedStringArray("weapon") groups=["enemy"]]
 script = ExtResource("1_hlmug")
@@ -22,6 +25,7 @@ weapon = NodePath("WeaponComponent")
 mesh = SubResource("BoxMesh_p52qu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1744614274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_anga4")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1455767373 node_paths=PackedStringArray("initial_state")]
@@ -37,6 +41,12 @@ script = ExtResource("5_ajgfy")
 [node name="EnemyAttack" type="Node" parent="StateMachine" unique_id=614347159]
 script = ExtResource("5_dmb6u")
 
+[node name="EnemyHurt" type="Node" parent="StateMachine" unique_id=2098984217]
+script = ExtResource("7_ve5og")
+
+[node name="EnemyDeath" type="Node" parent="StateMachine" unique_id=1714480700]
+script = ExtResource("8_j3ghm")
+
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2054221578]
 target_desired_distance = 3.0
 
@@ -47,3 +57,6 @@ metadata/_custom_type_script = "uid://buv4fvj7v60kl"
 [node name="WeaponComponent" parent="." unique_id=1411482679 instance=ExtResource("7_p0akf")]
 
 [connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyIdle" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyCombat" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyAttack" method="_on_health_component_damage_taken"]

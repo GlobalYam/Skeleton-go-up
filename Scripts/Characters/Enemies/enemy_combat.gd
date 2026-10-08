@@ -23,3 +23,7 @@ func physics_update(_delta: float):
 
 func _on_navigation_agent_3d_target_reached() -> void:
 	state_transitioned.emit(self, "enemyattack")
+
+
+func _on_health_component_damage_taken() -> void:
+	state_transitioned.emit(self, "enemyhurt")

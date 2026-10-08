@@ -1,7 +1,7 @@
 extends Resource
 class_name SlimeStats
 
-@export var base_max_health: float = 1.0
+@export var base_max_health: float = 2.0
 @export var base_move_speed: float = 10.0
 @export var base_attack: float = 1.0
 @export var base_attack_speed: float = 10.0
