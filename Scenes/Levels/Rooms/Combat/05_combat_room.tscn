@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/pillar.tscn" id="2_e3r5c"]
 [ext_resource type="Texture2D" uid="uid://qa8pje728gp8" path="res://Assets/3D/floor_tiles.png" id="3_1ktcg"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_e2mxs"]
+[ext_resource type="PackedScene" uid="uid://chocjqs0e0n0" path="res://Assets/3D/glb_files/torch.glb" id="7_1ktcg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2bqhe"]
 albedo_texture = ExtResource("3_1ktcg")
@@ -120,6 +121,7 @@ transform = Transform3D(2.44, 0, 0, 0, 2.51625, 0, 0, 0, 1.525, 0, 0, -24.935987
 
 [node name="coffin_00" type="CSGBox3D" parent="." unique_id=812590605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.66731906, -7.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_00" unique_id=1676186200]
@@ -133,6 +135,7 @@ size = Vector3(5, 0.21484375, 2)
 
 [node name="coffin_01" type="CSGBox3D" parent="." unique_id=144820363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.66731906, -3.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_01" unique_id=1815289888]
@@ -146,6 +149,7 @@ size = Vector3(5, 0.21484375, 2)
 
 [node name="coffin_02" type="CSGBox3D" parent="." unique_id=1276690420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.66731906, -7.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_02" unique_id=1636307573]
@@ -155,6 +159,7 @@ size = Vector3(4.466797, 2, 1.40625)
 
 [node name="coffin_03" type="CSGBox3D" parent="." unique_id=293287003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.66731906, -3.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_03" unique_id=445770572]
@@ -168,6 +173,7 @@ size = Vector3(5, 0.21484375, 2)
 
 [node name="coffin_04" type="CSGBox3D" parent="." unique_id=810043454]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.66731906, -11.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_04" unique_id=1495846994]
@@ -181,6 +187,7 @@ size = Vector3(5, 0.21484375, 2)
 
 [node name="coffin_05" type="CSGBox3D" parent="." unique_id=128468764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.66731906, -11.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_05" unique_id=1798328041]
@@ -283,3 +290,9 @@ transform = Transform3D(-0.0028157043, 0, -0.99999607, 0, 1, 0, 0.99999607, 0, -
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall9" unique_id=1207693672]
 transform = Transform3D(1.0000062, 0, 2.9802322e-08, 0, 1, 0, 5.9604645e-08, 0, 1.0000062, 0.3183031, 0, -1.9130993)
 shape = SubResource("BoxShape3D_1ktcg")
+
+[node name="torch2" parent="." unique_id=423591546 instance=ExtResource("7_1ktcg")]
+transform = Transform3D(-1.1764116, 0, 3.4552217, 0, 3.65, 0, -3.4552217, 0, -1.1764116, -9.679154, 3.9857025, 2.128956)
+
+[node name="torch3" parent="." unique_id=1838436129 instance=ExtResource("7_1ktcg")]
+transform = Transform3D(0.9237937, 0, 3.5311623, 0, 3.65, 0, -3.5311623, 0, 0.9237937, -9.273806, 3.9857025, -18.180834)

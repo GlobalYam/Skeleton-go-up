@@ -62,10 +62,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.010179, -4.2216187, 0)
 operation = 2
 size = Vector3(3.9, 4.5567627, 1)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="back_wall" unique_id=1334389412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7419567, 3)
-size = Vector3(29.4, 1.5633545, 5)
-
 [node name="frog_statue" parent="." unique_id=2042111620 instance=ExtResource("1_fsbx1")]
 transform = Transform3D(1100, 0, 0, 0, 1100, 0, 0, 0, 1100, 0, 2, -20)
 
@@ -128,4 +124,10 @@ shape = SubResource("BoxShape3D_wig4h")
 transform = Transform3D(-0.0018217223, 0, -40.580795, 0, 8.837369, 0, 0.28984326, 0, -0.25505832, -0.7766905, 2.863306, 13.463417)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall2" unique_id=948573779]
+shape = SubResource("BoxShape3D_wig4h")
+
+[node name="CollisionWall3" type="StaticBody3D" parent="." unique_id=417536197]
+transform = Transform3D(-0.28984898, 0, 0.023615658, 0, 8.837369, 0, -0.0001686723, 0, -40.581596, -14.128061, 5.48417, -4.8391094)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionWall3" unique_id=49070667]
 shape = SubResource("BoxShape3D_wig4h")
