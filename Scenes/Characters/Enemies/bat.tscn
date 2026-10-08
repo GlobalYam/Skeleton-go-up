@@ -86,11 +86,25 @@ states/hurt/position = Vector2(245, -126)
 states/idle/node = SubResource("AnimationNodeAnimation_64dyc")
 states/idle/position = Vector2(245, 20)
 transitions = ["die_start", "die_middle", SubResource("AnimationNodeStateMachineTransition_x8oqh"), "die_middle", "die_end", SubResource("AnimationNodeStateMachineTransition_yy7h4"), "die_end", "End", SubResource("AnimationNodeStateMachineTransition_delop"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_d4h4c"), "idle", "fly", SubResource("AnimationNodeStateMachineTransition_exv3u"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_ame4r"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_hgomv"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_64dyc"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_iewt2"), "idle", "die_start", SubResource("AnimationNodeStateMachineTransition_52si6"), "fly", "idle", SubResource("AnimationNodeStateMachineTransition_lmpqs")]
-graph_offset = Vector2(-308, -298)
+graph_offset = Vector2(-455, -238)
 
 [node name="bat" unique_id=703568478 instance=ExtResource("1_lmpqs")]
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(2020693750) index="0" unique_id=257395924]
+[node name="Skeleton3D" parent="bat" parent_id_path=PackedInt32Array(1306219382) index="0" unique_id=1020278299]
+bones/0/position = Vector3(0, 0.025644735, 0)
+bones/0/rotation = Quaternion(0.3961799, 1.0945472e-07, 4.6596135e-08, 0.91817296)
+bones/1/rotation = Quaternion(-0.20128298, -1.16769435e-07, -2.3994794e-08, 0.97953314)
+bones/2/rotation = Quaternion(-0.013209798, 8.580625e-15, -5.9270885e-15, 0.9999128)
+bones/3/rotation = Quaternion(-0.32332635, -0.41528454, -0.669426, 0.5242783)
+bones/4/rotation = Quaternion(0.43780112, 0.680973, 0.13878004, 0.5703912)
+bones/5/rotation = Quaternion(0.37699124, -0.3347839, -0.5710801, 0.64781547)
+bones/6/rotation = Quaternion(0.3634035, 0.23956753, -0.21481413, 0.8742998)
+bones/7/rotation = Quaternion(-0.32332656, 0.4152843, 0.6694259, 0.5242784)
+bones/8/rotation = Quaternion(0.43780112, -0.68097305, -0.13878003, 0.5703911)
+bones/9/rotation = Quaternion(0.39216393, 0.34137186, 0.57301575, 0.6335028)
+bones/10/rotation = Quaternion(0.363169, -0.2395269, 0.21484824, 0.8744)
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1735332363) index="0" unique_id=257395924]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")

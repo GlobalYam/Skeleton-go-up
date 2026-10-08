@@ -120,6 +120,7 @@ transform = Transform3D(2.44, 0, 0, 0, 2.51625, 0, 0, 0, 1.525, 0, 0, -24.935987
 
 [node name="coffin_00" type="CSGBox3D" parent="." unique_id=812590605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.66731906, -7.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_00" unique_id=1676186200]
@@ -133,6 +134,7 @@ size = Vector3(5, 0.21484375, 2)
 
 [node name="coffin_01" type="CSGBox3D" parent="." unique_id=144820363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.66731906, -3.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_01" unique_id=1815289888]
@@ -146,6 +148,7 @@ size = Vector3(5, 0.21484375, 2)
 
 [node name="coffin_02" type="CSGBox3D" parent="." unique_id=1276690420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.66731906, -7.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_02" unique_id=1636307573]
@@ -155,6 +158,7 @@ size = Vector3(4.466797, 2, 1.40625)
 
 [node name="coffin_03" type="CSGBox3D" parent="." unique_id=293287003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.66731906, -3.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_03" unique_id=445770572]
@@ -168,6 +172,7 @@ size = Vector3(5, 0.21484375, 2)
 
 [node name="coffin_04" type="CSGBox3D" parent="." unique_id=810043454]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.66731906, -11.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_04" unique_id=1495846994]
@@ -181,6 +186,7 @@ size = Vector3(5, 0.21484375, 2)
 
 [node name="coffin_05" type="CSGBox3D" parent="." unique_id=128468764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.66731906, -11.5)
+use_collision = true
 size = Vector3(5, 1.3701172, 2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="coffin_05" unique_id=1798328041]
