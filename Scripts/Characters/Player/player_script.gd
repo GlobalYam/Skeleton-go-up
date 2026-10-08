@@ -26,13 +26,19 @@ func _ready() -> void:
 	_on_inventory_changed()
 	stats.current_health += stats.total_max_health
 
-func get_input():
+## The movement input as a world-space direction, zero when nothing is pressed
+func get_input() -> Vector3:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var direction := (transform.basis * Vector3(input_dir.x + input_dir.y, 0, input_dir.y - input_dir.x)).normalized()
+	return (transform.basis * Vector3(input_dir.x + input_dir.y, 0, input_dir.y - input_dir.x)).normalized()
+
+## Walks the player in the input direction. Called by the states that are allowed to move (idle, move)
+func move() -> void:
+	var direction := get_input()
 	var look_dir = velocity
 	look_dir.y = 0
 	if look_dir.length() >= 0.01:
-		target_pos = global_position - look_dir
+		# Look from the skeleton's own height so the model turns without tilting
+		target_pos = skeleton.global_position - look_dir
 		skeleton.look_at(target_pos, Vector3.UP)
 	if direction:
 		velocity.x = direction.x * stats.total_move_speed
@@ -40,6 +46,11 @@ func get_input():
 	else:
 		velocity.x = move_toward(velocity.x, 0, stats.total_move_speed)
 		velocity.z = move_toward(velocity.z, 0, stats.total_move_speed)
+
+## Moves the player in a fixed direction at the given speed, ignoring input. Called by the dash state
+func dash(direction: Vector3, speed: float) -> void:
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
 
 func _physics_process(delta):
 	if not is_on_floor():

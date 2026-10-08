@@ -8,7 +8,7 @@ func enter():
 	player.velocity = Vector3.ZERO
 
 func physics_update(_delta: float):
-	player.get_input()
+	player.move()
 	if Input.is_action_just_pressed("attack"):
 		player.attack()
 	if player.velocity != Vector3.ZERO:
