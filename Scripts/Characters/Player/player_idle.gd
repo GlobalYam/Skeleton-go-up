@@ -13,3 +13,7 @@ func physics_update(_delta: float):
 		player.attack()
 	if player.velocity != Vector3.ZERO:
 		player_state_transitioned.emit(self, "playermove")
+
+
+func _on_health_component_damage_taken() -> void:
+	player_state_transitioned.emit(self, "playerhurt")

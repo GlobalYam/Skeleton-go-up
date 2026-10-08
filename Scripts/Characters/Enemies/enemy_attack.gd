@@ -6,7 +6,7 @@ var enemy: Node
 var attack_timer
 
 func enter():
-	enemy = get_parent().enemy
+	enemy = get_parent().get_parent()
 	player = get_tree().get_first_node_in_group("player")
 	attack_timer = 3
 
@@ -17,6 +17,7 @@ func physics_update(_delta: float):
 	elif attack_timer <= 0:
 		state_transitioned.emit(self, "enemycombat")
 	else:
+		enemy.attack(player.global_position - enemy.global_position)
 		attack_timer -= _delta
 		enemy.velocity = Vector3.ZERO
 		

@@ -2,23 +2,36 @@
 
 [ext_resource type="Script" uid="uid://bkg8ig73fiaji" path="res://Scripts/Characters/Player/player_script.gd" id="1_pbcyh"]
 [ext_resource type="PackedScene" uid="uid://bip5f1y7kdfk2" path="res://Scenes/Items/item_pickup.tscn" id="2_k2qj0"]
-[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="2_pbcyh"]
-[ext_resource type="Resource" uid="uid://ddhrox61s82l4" path="res://Resources/Characters/Player/average_skeleton.tres" id="2_ujfka"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="2_i3nol"]
+[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/_old/skeleton.blend" id="2_pbcyh"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_wppvk"]
 [ext_resource type="Script" uid="uid://bddxrobh7qnc3" path="res://Scripts/Characters/Player/player_state_machine.gd" id="3_61dt2"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_176hj"]
+[ext_resource type="Script" uid="uid://ch5mcc36ibxsg" path="res://Scripts/Resources/player_stats.gd" id="3_wccgu"]
 [ext_resource type="Script" uid="uid://bxqpsk77ff6m6" path="res://Scripts/Characters/Player/player_idle.gd" id="4_bgbgr"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_qjlxn"]
 [ext_resource type="Script" uid="uid://byq46xjpvw268" path="res://Scripts/Characters/Player/player_move.gd" id="5_yua4u"]
 [ext_resource type="Script" uid="uid://cf4dpki6d2xba" path="res://Scripts/Characters/Player/player_dash.gd" id="6_scmpe"]
 [ext_resource type="PackedScene" uid="uid://btl6a7uxhhk2w" path="res://Scenes/UI/game_ui.tscn" id="8_0xhmk"]
 [ext_resource type="PackedScene" uid="uid://dcofjl5qa8h1s" path="res://Scenes/Components/player_interact_component.tscn" id="8_wppvk"]
+[ext_resource type="Script" uid="uid://40731a64vhjf" path="res://Scripts/Characters/Player/player_hurt.gd" id="11_7acsu"]
+[ext_resource type="Script" uid="uid://481so3xfaers" path="res://Scripts/Characters/Player/player_death.gd" id="12_fa4gd"]
 [ext_resource type="Script" uid="uid://dm7ladrod1fhu" path="res://Scripts/Managers/inventory_manager.gd" id="13_yj7pg"]
 [ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="14_jji7m"]
 [ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="15_k7m8l"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="16_cam3d"]
+
+[sub_resource type="Resource" id="Resource_7acsu"]
+script = ExtResource("3_wccgu")
+metadata/_custom_type_script = "uid://ch5mcc36ibxsg"
 
 [sub_resource type="Resource" id="Resource_ujfka"]
 script = ExtResource("3_176hj")
+
+[sub_resource type="Resource" id="Resource_cam3d"]
+script = ExtResource("16_cam3d")
+projection = 1
+size = 20.0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
 height = 2.25
@@ -28,17 +41,18 @@ collision_layer = 2
 collision_mask = 125
 script = ExtResource("1_pbcyh")
 pickup_scene = ExtResource("2_k2qj0")
-player_stats = ExtResource("2_ujfka")
+stats = SubResource("Resource_7acsu")
 player_weapon = NodePath("WeaponComponent")
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1706154100 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(0.70710623, -0.541675, 0.45451915, 0, 0.64278734, 0.7660439, -0.70710623, -0.541675, 0.45451915, 8, 12, 8)
+transform = Transform3D(0.70710677, -0.54167515, 0.45451954, 0, 0.6427877, 0.7660444, -0.70710677, -0.54167515, 0.45451954, 16, 28, 16)
 top_level = true
 script = ExtResource("2_wppvk")
 follow_mode = 2
 follow_target = NodePath("..")
 tween_resource = SubResource("Resource_ujfka")
-follow_offset = Vector3(8, 12, 8)
+camera_3d_resource = SubResource("Resource_cam3d")
+follow_offset = Vector3(16, 28, 16)
 follow_damping = true
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
@@ -46,8 +60,10 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1843489284]
 physics_interpolation_mode = 1
-transform = Transform3D(0.70710623, -0.541675, 0.45451915, 0, 0.64278734, 0.7660439, -0.70710623, -0.541675, 0.45451915, 8, 12, 8)
+transform = Transform3D(0.70710677, -0.54167515, 0.45451954, 0, 0.6427877, 0.7660444, -0.70710677, -0.54167515, 0.45451954, 16, 28, 16)
 top_level = true
+projection = 1
+size = 20.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1380185247]
 process_priority = 300
@@ -58,7 +74,7 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 [node name="skeleton" parent="." unique_id=1810590077 instance=ExtResource("2_pbcyh")]
 transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 1.1969633, 0)
 
-[node name="CollisionShape3D" parent="skeleton/metarig/Skeleton3D/Cube/StaticBody3D" parent_id_path=PackedInt32Array(1810590077, 1056127659) index="0" unique_id=1113623416]
+[node name="CollisionShape3D" parent="skeleton/metarig/Skeleton3D/Cube/StaticBody3D" parent_id_path=PackedInt32Array(1810590077, 1853904274) index="0" unique_id=709598857]
 disabled = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1909874608]
@@ -78,6 +94,12 @@ script = ExtResource("5_yua4u")
 [node name="PlayerDash" type="Node" parent="PlayerStateMachine" unique_id=1094631313]
 script = ExtResource("6_scmpe")
 
+[node name="PlayerHurt" type="Node" parent="PlayerStateMachine" unique_id=1978061809]
+script = ExtResource("11_7acsu")
+
+[node name="PlayerDeath" type="Node" parent="PlayerStateMachine" unique_id=1923033276]
+script = ExtResource("12_fa4gd")
+
 [node name="GameUI" parent="." unique_id=1779677791 instance=ExtResource("8_0xhmk")]
 
 [node name="PlayerInteractComponent" parent="." unique_id=815226602 instance=ExtResource("8_wppvk")]
@@ -86,11 +108,13 @@ unique_name_in_owner = true
 [node name="InventoryManager" type="Node" parent="." unique_id=1261301553]
 script = ExtResource("13_yj7pg")
 
-[node name="WeaponComponent" parent="." unique_id=1411482679 node_paths=PackedStringArray("facing_node") instance=ExtResource("14_jji7m")]
-facing_node = NodePath("../skeleton")
-facing_positive_z = true
+[node name="WeaponComponent" parent="." unique_id=1411482679 instance=ExtResource("14_jji7m")]
 
 [node name="HealthComponent" type="Node" parent="." unique_id=667128695]
 script = ExtResource("15_k7m8l")
+
+[connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerIdle" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerMove" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerDash" method="_on_health_component_damage_taken"]
 
 [editable path="skeleton"]

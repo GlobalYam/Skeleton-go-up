@@ -1,17 +1,17 @@
 extends Node
 class_name HealthComponent
 
-@export var max_health := 10.0
+signal damage_taken
 
-var current_health: float
 
 func _ready() -> void:
-	current_health = max_health
+	pass
 
 func take_damage(amount: float) -> void:
-	current_health -= amount;
+	get_parent().stats.current_health -= amount;
 	DebugUI.print("Hit for: " + str(amount));
-	if current_health <= 0:
+	damage_taken.emit()
+	if get_parent().stats.current_health <= 0:
 		pass
 
 ## Finds the HealthComponent among a character's direct children, or null if it has none

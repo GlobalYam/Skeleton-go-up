@@ -35,7 +35,7 @@ var bonus_crit_multi: float = 0.0
 var bonus_iframes: int = 0
 var bonus_life_steal: float = 0.0
 
-var current_health: float = 10.0
+var current_health: float = 0
 
 
 var total_max_health: float:
