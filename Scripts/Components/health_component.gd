@@ -1,6 +1,8 @@
 extends Node
 class_name HealthComponent
 
+signal damage_taken
+
 var current_health
 
 func _ready() -> void:
@@ -13,6 +15,7 @@ func _ready() -> void:
 func take_damage(amount: float) -> void:
 	current_health -= amount;
 	DebugUI.print("Hit for: " + str(amount));
+	damage_taken.emit()
 	if current_health <= 0:
 		pass
 

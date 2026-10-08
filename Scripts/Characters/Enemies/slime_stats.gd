@@ -54,6 +54,3 @@ var total_iframes: int:
 
 var total_life_steal: float:
 	get: return base_life_steal + bonus_life_steal
-
-func _ready():
-	current_health += total_max_health

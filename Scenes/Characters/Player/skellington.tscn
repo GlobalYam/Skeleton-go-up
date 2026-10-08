@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://cf4dpki6d2xba" path="res://Scripts/Characters/Player/player_dash.gd" id="6_scmpe"]
 [ext_resource type="PackedScene" uid="uid://btl6a7uxhhk2w" path="res://Scenes/UI/game_ui.tscn" id="8_0xhmk"]
 [ext_resource type="PackedScene" uid="uid://dcofjl5qa8h1s" path="res://Scenes/Components/player_interact_component.tscn" id="8_wppvk"]
+[ext_resource type="Script" uid="uid://40731a64vhjf" path="res://Scripts/Characters/Player/player_hurt.gd" id="11_7acsu"]
+[ext_resource type="Script" uid="uid://481so3xfaers" path="res://Scripts/Characters/Player/player_death.gd" id="12_fa4gd"]
 [ext_resource type="Script" uid="uid://dm7ladrod1fhu" path="res://Scripts/Managers/inventory_manager.gd" id="13_yj7pg"]
 [ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="14_jji7m"]
 [ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="15_k7m8l"]
@@ -85,6 +87,12 @@ script = ExtResource("5_yua4u")
 [node name="PlayerDash" type="Node" parent="PlayerStateMachine" unique_id=1094631313]
 script = ExtResource("6_scmpe")
 
+[node name="PlayerHurt" type="Node" parent="PlayerStateMachine" unique_id=1978061809]
+script = ExtResource("11_7acsu")
+
+[node name="PlayerDeath" type="Node" parent="PlayerStateMachine" unique_id=1923033276]
+script = ExtResource("12_fa4gd")
+
 [node name="GameUI" parent="." unique_id=1779677791 instance=ExtResource("8_0xhmk")]
 
 [node name="PlayerInteractComponent" parent="." unique_id=815226602 instance=ExtResource("8_wppvk")]
@@ -97,5 +105,9 @@ script = ExtResource("13_yj7pg")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=667128695]
 script = ExtResource("15_k7m8l")
+
+[connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerIdle" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerMove" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerDash" method="_on_health_component_damage_taken"]
 
 [editable path="skeleton"]

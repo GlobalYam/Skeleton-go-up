@@ -20,6 +20,7 @@ func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
 	_on_inventory_changed()
+	player_stats.current_health += player_stats.total_max_health
 
 func get_input():
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
