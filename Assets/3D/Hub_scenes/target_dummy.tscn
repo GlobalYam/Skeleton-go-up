@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bvlqtf8t3nxoc"]
+
+[ext_resource type="PackedScene" uid="uid://clt8u7ho13q23" path="res://Assets/3D/glb_files/training_dummy.glb" id="1_jpjwl"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jpjwl"]
+animation = &"hit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k06nj"]
+animation = &"pose"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1fjtn"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3j5hp"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vxgsc"]
+xfade_time = 0.3
+switch_mode = 2
+advance_condition = &"is_hit"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xg4tf"]
+xfade_time = 0.5
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ae80x"]
+states/End/position = Vector2(763, 140)
+states/Start/position = Vector2(188, 140)
+states/hit/node = SubResource("AnimationNodeAnimation_jpjwl")
+states/hit/position = Vector2(470, -20)
+states/idle/node = SubResource("AnimationNodeAnimation_k06nj")
+states/idle/position = Vector2(470, 140)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_1fjtn"), "idle", "End", SubResource("AnimationNodeStateMachineTransition_3j5hp"), "idle", "hit", SubResource("AnimationNodeStateMachineTransition_vxgsc"), "hit", "idle", SubResource("AnimationNodeStateMachineTransition_xg4tf")]
+graph_offset = Vector2(-120, -147)
+
+[node name="training_dummy" unique_id=793531259 instance=ExtResource("1_jpjwl")]
+
+[node name="Skeleton3D" parent="arms_rig" parent_id_path=PackedInt32Array(734194302) index="0" unique_id=1540376]
+bones/0/rotation = Quaternion(0.54924995, -0.4975685, -0.49756855, -0.45075014)
+bones/1/rotation = Quaternion(0.56650025, 0.47845197, 0.49257332, -0.4555577)
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(2103895282) index="0" unique_id=1692343451]
+root_node = NodePath("../..")
+tree_root = SubResource("AnimationNodeStateMachine_ae80x")
+anim_player = NodePath("..")
+parameters/conditions/is_hit = false
