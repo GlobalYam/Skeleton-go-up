@@ -12,7 +12,7 @@ var target_pos
 @export var player_stats: PlayerStats
 # The weapon/attack used by the player
 @export var player_weapon: Weapon
-## Height above the player's origin of the plane the mouse is aimed on. Mid-body, so pointing at
+## Height above the player's origin that the mouse is aimed from. Mid-body, so pointing at
 ## an enemy's feet or head is off by the same small amount
 @export var aim_height := 1.0
 
@@ -56,24 +56,26 @@ func attack():
 	DebugUI.print("Attack")
 	player_weapon.attack(get_aim_direction())
 
-## World-space direction from the player toward the point under screen_pos, by default the mouse cursor.
-## The point is projected onto a horizontal plane at aim_height, so this works the same
-## for perspective and orthogonal cameras
+## World-space direction from the player toward screen_pos, by default the mouse cursor.
+## Uses the screen offset from the player, corrected for the camera's tilt.
+## Only correct for an orthogonal camera that looks down at an angle (not straight down)
 func get_aim_direction(screen_pos := get_viewport().get_mouse_position()) -> Vector3:
-	# The skeleton model's front is +Z, used when the cursor can't be projected
+	# The skeleton model's front is +Z, used when there is nothing to aim at
 	var model_front := skeleton.global_basis.z
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return model_front
-	var aim_plane := Plane(Vector3.UP, global_position.y + aim_height)
-	var aim_point = aim_plane.intersects_ray(camera.project_ray_origin(screen_pos), camera.project_ray_normal(screen_pos))
-	if aim_point == null:
+	# Measured from the player
+	var offset := screen_pos - camera.unproject_position(global_position + Vector3.UP * aim_height)
+	if offset.is_zero_approx():
 		return model_front
-	var direction: Vector3 = aim_point - global_position
-	direction.y = 0
-	if direction.is_zero_approx():
-		return model_front
-	return direction.normalized()
+	var right := camera.global_basis.x
+	var forward := -camera.global_basis.z
+	forward.y = 0
+	forward = forward.normalized()
+	# The camera's tilt squashes the vertical screen axis by this factor (sin of its pitch)
+	var tilt := camera.global_basis.z.y
+	return (right * offset.x - forward * offset.y / tilt).normalized()
 
 func _on_inventory_changed():
 	inventory_manager.apply_equipment_bonuses(player_stats)
