@@ -11,7 +11,7 @@ func enter():
 	print("ugh")
 
 func physics_update(_delta: float):
-	if player.player_stats.current_health <= 0:
+	if player.stats.current_health <= 0:
 		player_state_transitioned.emit(self, "playerdeath")
 	if stun >= 0:
 		stun -= _delta
