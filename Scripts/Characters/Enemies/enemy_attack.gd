@@ -17,7 +17,7 @@ func physics_update(_delta: float):
 	elif attack_timer <= 0:
 		state_transitioned.emit(self, "enemycombat")
 	else:
-		enemy.attack()
+		enemy.attack(player.global_position - enemy.global_position)
 		attack_timer -= _delta
 		enemy.velocity = Vector3.ZERO
 		

@@ -20,5 +20,5 @@ func _physics_process(_delta: float) -> void:
 			queue_free()
 	move_and_slide()
 
-func attack():
-	weapon.attack()
+func attack(direction: Vector3):
+	weapon.attack(direction)

@@ -44,8 +44,6 @@ target_desired_distance = 3.0
 script = ExtResource("6_hcomp")
 metadata/_custom_type_script = "uid://buv4fvj7v60kl"
 
-[node name="WeaponComponent" parent="." unique_id=1411482679 node_paths=PackedStringArray("facing_node") instance=ExtResource("7_p0akf")]
-facing_node = NodePath("")
-facing_positive_z = true
+[node name="WeaponComponent" parent="." unique_id=1411482679 instance=ExtResource("7_p0akf")]
 
 [connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]

@@ -51,7 +51,8 @@ func _unhandled_input(event: InputEvent) -> void:
 # Called by the states that are allowed to attack (idle, move)
 func attack():
 	DebugUI.print("Attack")
-	player_weapon.attack()
+	# The skeleton model's front is +Z, so attack the way the model is looking
+	player_weapon.attack(skeleton.global_basis.z)
 
 func _on_inventory_changed():
 	inventory_manager.apply_equipment_bonuses(player_stats)

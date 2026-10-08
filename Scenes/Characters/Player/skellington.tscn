@@ -84,9 +84,7 @@ unique_name_in_owner = true
 [node name="InventoryManager" type="Node" parent="." unique_id=1261301553]
 script = ExtResource("13_yj7pg")
 
-[node name="WeaponComponent" parent="." unique_id=1411482679 node_paths=PackedStringArray("facing_node") instance=ExtResource("14_jji7m")]
-facing_node = NodePath("../skeleton")
-facing_positive_z = true
+[node name="WeaponComponent" parent="." unique_id=1411482679 instance=ExtResource("14_jji7m")]
 
 [node name="HealthComponent" type="Node" parent="." unique_id=667128695]
 script = ExtResource("15_k7m8l")
