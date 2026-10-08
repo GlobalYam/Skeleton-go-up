@@ -2,10 +2,8 @@ class_name Player
 extends CharacterBody3D
 
 @onready var skeleton: Node3D = $skeleton
-@onready var inventory: InventoryManager = $InventoryManager
+@onready var inventory_manager: InventoryManager = $InventoryManager
 
-#var inventory: Array[EquipmentData] = []
-var pause_menu: PauseMenu
 var target_pos
 
 @export_category("Player Stats")
@@ -16,8 +14,7 @@ var target_pos
 @export var player_weapon: Weapon
 
 func _ready() -> void:
-	pause_menu = get_tree().get_first_node_in_group("pause_menu")
-	inventory.stats_changed.connect(_on_inventory_changed)
+	inventory_manager.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
 	_on_inventory_changed()
 
@@ -43,14 +40,11 @@ func _physics_process(delta):
 
 @warning_ignore("unused_parameter")
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("interact"):
+	if event.is_action_pressed("interact"):
 		%PlayerInteractComponent.interact()
 		if DebugUI.visible:
-			player_stats.base_max_health += 5
+			player_stats.base_max_health += 1
 			DebugUI.print(str(player_stats.total_max_health))
-	if Input.is_action_just_pressed("pause"):
-		if pause_menu != null:
-			pause_menu.pause()
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 
@@ -60,7 +54,7 @@ func attack():
 	player_weapon.attack()
 
 func _on_inventory_changed():
-	inventory.apply_equipment_bonuses(player_stats)
+	inventory_manager.apply_equipment_bonuses(player_stats)
 
 func populate_save_data(target: PlayerStats) -> void:
 	if player_stats == null or target == null or target == player_stats:
@@ -78,11 +72,12 @@ func populate_save_data(target: PlayerStats) -> void:
 	target.base_crit_multi   = player_stats.base_crit_multi
 	target.base_iframes      = player_stats.base_iframes
 	target.base_life_steal   = player_stats.base_life_steal
-	target.inventory         = player_stats.inventory.duplicate(true)
+	target.inventory         = inventory_manager.export_inventory()
 
 func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
 		print("Save not loaded. No source in load_from_save_data.")
 		return
 	player_stats = source.duplicate(true) as PlayerStats
+	inventory_manager.restore_inventory(source.inventory)
 	_on_inventory_changed()

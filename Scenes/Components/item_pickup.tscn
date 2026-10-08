@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bip5f1y7kdfk2"]
+
+[ext_resource type="Script" uid="uid://b0gfsfd1hlw5" path="res://Scripts/Components/item_pickup.gd" id="1_g2j8n"]
+[ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="2_30l0s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nc73r"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="ItemPickup" type="Node3D" unique_id=132588119]
+script = ExtResource("1_g2j8n")
+
+[node name="Model" type="Node3D" parent="." unique_id=110345787]
+
+[node name="InteractComponent" parent="." unique_id=868533986 instance=ExtResource("2_30l0s")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1617666399]
+shape = SubResource("BoxShape3D_nc73r")
+
+[editable path="InteractComponent"]

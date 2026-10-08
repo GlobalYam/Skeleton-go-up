@@ -331,7 +331,7 @@ element type as the expected typed array argument.
 GDScript does not narrow untyped arrays at call boundaries even when every element
 is the right type. `InventoryManager.get_equipped_items()` exists to build the typed
 array properly — do not bypass it. See
-[Finishing the inventory → the wiring](inventory.md#the-wiring-to-stats).
+[Inventory → the wiring](inventory.md#the-wiring-to-stats).
 
 **Know which of your traps is loud and which is silent.** Read-only properties and
 absent duck-typed methods are silent. Type mismatches and missing node paths are

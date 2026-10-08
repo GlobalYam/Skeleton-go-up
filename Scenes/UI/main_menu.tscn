@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://qhl1dfc2uht3"]
 
 [ext_resource type="Script" uid="uid://nefp0jjcqfsh" path="res://Scripts/UI/main_menu.gd" id="1_i2xx2"]
-[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/skeleton.blend" id="2_o14dv"]
+[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/_old/skeleton.blend" id="2_o14dv"]
 [ext_resource type="PackedScene" uid="uid://cxpaqw1cwnigy" path="res://Scenes/Managers/game_manager.tscn" id="2_u7lva"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u7lva"]

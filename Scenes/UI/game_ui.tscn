@@ -2,10 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dfgr6pk13guv3" path="res://Assets/2D/UI/InteractButton.png" id="1_3fiko"]
 [ext_resource type="Script" uid="uid://cgsiy5srltxj6" path="res://Scripts/UI/game_ui.gd" id="1_vo2tu"]
+[ext_resource type="PackedScene" uid="uid://c1mm2jd0d8ayx" path="res://Scenes/UI/hud.tscn" id="2_lolt2"]
 [ext_resource type="StyleBox" uid="uid://bg6b4gfyu2vqn" path="res://Assets/2D/UI/dialogue_box_style.tres" id="3_5b8pf"]
 [ext_resource type="PackedScene" uid="uid://dneihy6fgtklx" path="res://Scenes/UI/pause_menu.tscn" id="4_6w80a"]
 
 [node name="GameUI" type="Control" unique_id=1779677791 groups=["game_ui"]]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +16,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vo2tu")
 duration_per_character = 0.02
+
+[node name="HUD" parent="." unique_id=220481641 instance=ExtResource("2_lolt2")]
+layout_mode = 1
 
 [node name="InteractIcon" type="MarginContainer" parent="." unique_id=645914030]
 visible = false

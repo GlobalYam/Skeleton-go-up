@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cwjn1ts4vv857"]
+
+[ext_resource type="Script" uid="uid://dpbyxiitfwbd8" path="res://Scripts/Components/hurtbox_component.gd" id="1_leg2g"]
+
+[node name="HurtboxComponent" type="Area3D" unique_id=34945826]
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("1_leg2g")

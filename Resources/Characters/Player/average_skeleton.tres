@@ -5,4 +5,5 @@
 
 [resource]
 script = ExtResource("2_s04dx")
+base_max_health = 1.0
 metadata/_custom_type_script = "uid://ch5mcc36ibxsg"

@@ -6,6 +6,8 @@
 radius = 1.5
 
 [node name="PlayerInteractComponent" type="Area3D" unique_id=815226602]
+collision_layer = 0
+collision_mask = 16
 script = ExtResource("1_oek8a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1716478084]

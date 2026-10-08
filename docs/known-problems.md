@@ -2,10 +2,9 @@
 
 Everything currently broken, ordered by how likely you are to trip over it.
 
-Verified against branch `Inventory` at `db7773e` plus the one uncommitted
-`inventory_manager.gd` change in the working tree, on Godot 4.7.2. Runtime items
-were confirmed by headless runs rather than by reading alone; those are marked
-**verified**.
+Verified against branch `Inventory` at HEAD `2816433` plus the uncommitted
+working tree, on Godot 4.7.2. Runtime items were confirmed by headless runs
+rather than by reading alone; those are marked **verified**.
 
 > **How to read the numbering.** These are stable identifiers, inherited from an
 > earlier register, so the order jumps (P1–P5, then P38, then P7…). Where an ID was
@@ -19,31 +18,51 @@ were confirmed by headless runs rather than by reading alone; those are marked
 
 ## Status summary
 
-**Fixed since the last documentation pass** — these were described as open for
-several passes and are now closed:
+**Fixed in the current working tree** — these were open for several passes:
 
 | Was | Now |
 | --- | --- |
 | [P5](#p5--the-dash-writes-to-a-read-only-getter) — dash never changed speed | Fixed in `bd0575e`; the dash writes `bonus_move_speed` |
 | [P30a](#p30a--add_item-appends-past-the-backpack-so-max_storage_slots-means-nothing) — capacity unenforced | Fixed in `db7773e`; **verified**: 25 attempts, 20 accepted |
 | [P30b](#p30b--add_item-returns-null-and-equip_item-throws-on-a-null-item) — `add_item()` returned `null`, `equip_item()` threw | Fixed in `db7773e` |
-| [P30c](#p30c--equip_item-does-not-remove-the-item-from-storage) — duplicates on pickup-and-equip | Fixed in the working tree, but introduced [P51](#p51--equipping-while-the-backpack-is-full-destroys-the-item) |
+| [P30c](#p30c--equip_item-does-not-remove-the-item-from-storage) — duplicates on pickup-and-equip | Fixed |
+| [P45](#p45--inventorymanager-carries-two-dead-stale-onready-back-references) | Dead `@onready` back-references deleted |
+| [P56](#p56--inventorymanager_ready-crashes-without-a-player-in-the-tree) | Same fix; the manager instantiates anywhere now |
+| [P51](#p51--equipping-while-the-backpack-is-full-destroys-the-item) | **Fixed** — the capacity check is above the first mutation |
+| [P34](#p34--playerinteractcomponent_on_area_exited-is-unconditional) | **Fixed** — guarded on `area != current_interactable` |
+| [P24](#p24--inputis_action_just_pressed-inside-_unhandled_input-fires-more-than-once) | **Fixed** — `event.is_action_pressed("interact")` |
 | [P44](#p44--pause_menutscn-relies-on-its-instancer-to-start-hidden) — no `visible = false` | `game_ui.tscn` sets it on the instance; downgraded to a code-health note |
 | [P36](#p36--item-and-resource-housekeeping) — `ItemData.name` shadowed an engine property | Renamed to `item_name` in `a38d196` |
 
-**Newly found** by this documentation pass — none of these were documented before:
+**Newly found** — none of these were documented before:
 
 | ID | Problem | Impact |
 | --- | --- | --- |
+| [P57](#p57--item_pickup_player_inventory-returns-null) | `_player_inventory()` is a stub | **No pickup can be collected.** Every pickup is inert |
+| [P58](#p58--hurtboxcomponent-is-an-area2d-script-on-an-area3d-node) | `extends Area2D` on an `Area3D` node | **The hurtbox cannot instantiate at all** |
+| [P59](#p59--hurtbox-calls-a-healthcomponent-method-that-does-not-exist) | `health_component.damage(attack)` vs `take_damage(float)` | Throws on first contact |
+| [P60](#p60--the-area-entered-handler-on-hitboxcomponent-is-typed-area2d) | 2D type on a 3D signal | The `is HurtboxComponent` check misfires |
+| [P61](#p61--the-treasure-rooms-item-marker-is-misspelled) | `ItemSpawnMarker` vs the expected `ItemSpawnMarkers` | **The only room with loot has no loot** |
+| [P62](#p62--item-spawners-are-collected-and-never-used) | Nothing instantiates the collected pickups | No pickup ever appears from a room |
+| [P63](#p63--01swordtres-points-at-the-old-script-less-weapon-scene) | `weapon_scene` → `01_sword.tscn` | Spawned sword has no `Handle`, no `BaseWeapon`, no hitbox |
+| [P64](#p64--the-has_method-guard-makes-the-interact-contract-silent) | Guard added to `InteractComponent.interact()` | A missing `on_interact()` now fails **silently** |
+| [P65](#p65--current_interactable-is-never-cleared-after-an-interaction) | The null assignment is commented out | One interactable triggers repeatedly; prompt never returns |
+| [P66](#p66--an-empty-itempickup-is-parented-to-the-shopkeeper) | Second `InteractComponent` with no `item` | Shadows the shopkeeper's prompt; may block dialogue |
 | [P52](#p52--the-attack-input-is-bound-to-a-nonexistent-device) | `attack` is bound to `device=16` | **The player cannot attack at all.** The whole combat layer is unreachable |
 | [P53](#p53--healthcomponent-is-not-wired-to-playerstats-and-never-dies) | `HealthComponent` has an empty death branch and ignores `PlayerStats` | Nothing dies; equipment health bonuses do nothing |
 | [P55](#p55--enemyattack-never-deals-damage) | `EnemyAttack` stands still for 3 seconds | Enemies can be approached but never hurt |
 | [P48](#p48--run-depth-increments-twice-per-room-entry) | Two doors in one frame → depth +2, two rooms in one frame | Run length is wrong; a room is created and destroyed unseen |
 | [P49](#p49--three-combat-rooms-name-their-spawn-marker-spawnposition) | Rooms 04/05/06 use `SpawnPosition` | Player is dumped at the world origin on entry |
 | [P50](#p50--the-door-activation-delay-permanently-strands-a-door-you-are-already-inside) | `body_entered` is dropped during the 0.5 s arm window | A door can be permanently inert |
-| [P51](#p51--equipping-while-the-backpack-is-full-destroys-the-item) | `equip_item()` erases from storage before the capacity check | **Item destruction** (working-tree regression) |
 | [P54](#p54--movement-is-rotated-45-degrees-from-the-world-axes) | All input directions are 45°-rotated | Works with the fixed camera; breaks the moment the camera moves |
-| [P56](#p56--inventorymanager_ready-crashes-without-a-player-in-the-tree) | `@onready` dereferences a null group lookup | The manager cannot be instantiated outside a player |
+
+> The pickup chain is now **built but non-functional**. `item_pickup.tscn`, the
+> interact layers, room markers, `RoomData.loot_table` and `WeaponData` all exist,
+> and the layer and cycle work is correct — but
+> [P57](#p57--item_pickup_player_inventory-returns-null) and
+> [P62](#p62--item-spawners-are-collected-and-never-used) mean nothing can be picked
+> up and nothing spawns. **The project still loads clean and exits 0**, so the
+> headless checks cannot tell you any of this.
 
 ---
 
@@ -454,6 +473,19 @@ by nobody.
 
 ---
 
+### P35 — SHOP and HUB room types have no reachable rooms
+
+- `RoomType.SHOP` (3) is defined but **no shop room exists and it is never rolled**.
+  The `Shopkeeper` has six placeholder dialogue lines and nothing else.
+- `RoomType.HUB` (5) has `Hub.tres` in the pool but the generator cannot select it —
+  and selecting it would crash, because the hub is not a `BaseRoom`. See
+  [P47](#p47--room-generation-cannot-reach-the-hub-and-the-generator-has-dead-members).
+- The six combat `.tres` files **never set `room_type`** and rely on the enum
+  defaulting to `COMBAT`. "Unset" and "combat" are indistinguishable, so a room with a
+  typo in its type silently becomes a combat room rather than erroring.
+
+---
+
 ## Save system
 
 ### P15 — The player hardcodes a save slot and autoloads on every `_ready`
@@ -492,8 +524,21 @@ save silently.
 
 ### P17 — Equipment is not saved
 
-`InventoryManager.storage` and `.equipment` are `@export`ed, which looks like it
-should be enough. It is not: `@export` only matters if the object itself reaches a
+**Half fixed.** `PlayerStats.inventory` is now written and read:
+
+```gdscript
+# player_script.gd
+target.inventory         = inventory_manager.export_inventory()
+...
+inventory_manager.restore_inventory(source.inventory)
+```
+
+`export_inventory()` returns the seven equipped slots only. **`storage` — the backpack
+— is still in no save file.** A player who picks up a sword, walks through a door
+without equipping it, and quits loses it.
+
+`InventoryManager.storage` and `.equipment` are `@export`ed, which looks like it should
+be enough. It is not: `@export` only matters if the object itself reaches a
 `ResourceSaver`, and `InventoryManager` is a `Node` hanging off the player. The save
 chain is
 
@@ -501,16 +546,17 @@ chain is
 SaveGame → player_stats → inventory: Array[EquipmentData]
 ```
 
-and **nothing ever writes that array**. **Verified:** after a full boot, save and
-reload cycle, `player_stats.inventory` is still empty, and
-`populate_save_data()` into a fresh snapshot yields `inventory.size() == 0` while
-`player.inventory` (the node) has a sword equipped.
+`equipment` is also a `Dictionary` keyed by enum ints and would not serialise as itself
+even if the manager were reachable, which is why the design flattens through ids
+instead.
 
-`equipment` is a `Dictionary` keyed by enum ints and would not serialise as itself
-either, so even if the manager were reachable the shape would need flattening.
+**The decision is made:** carry the whole inventory, ids only, via two
+position-indexed string arrays. See [Inventory → Saving](inventory.md#saving).
 
-The fix, plus the `id`-versus-path decision that goes with it, is in
-[Finishing the inventory → Step 4](inventory.md#step-4--populate-playerstatsinventory-and-save-equipment).
+One caveat in the current shape: `restore_inventory()` reconstructs the slot from
+`equipment_slot_type`, so a `NONE` item is silently dropped on load. That is correct for
+items that cannot be equipped, but it means a save cannot carry a non-equipment item in
+an equipment slot at all.
 
 ### P18 — Run progress is not part of the save
 
@@ -619,25 +665,14 @@ Gate it behind `OS.is_debug_build()` or remove it.
 
 ### P24 — `Input.is_action_just_pressed` inside `_unhandled_input` fires more than once
 
-All three checks in `Player._unhandled_input` take an `event` parameter and then
-ignore it:
+**RESOLVED** — `player_script.gd` now uses `event.is_action_pressed("interact")`. See
+[Resolved problems](#p24--inputis_action_just_pressed-inside-_unhandled_input-fires-more-than-once).
 
-```gdscript
-func _unhandled_input(event: InputEvent) -> void:
-    if Input.is_action_just_pressed("interact"):
-        ...
-```
-
-`is_action_just_pressed()` is a global query about the *current input state*, not
-about the event you were handed. Inside `_unhandled_input` it re-fires on **any**
-unhandled event that arrives while the action is held or buffered — mouse motion
-included. The correct form is `if event.is_action_pressed("interact"):`.
-
-With the interact handler on its normal path, dialogue and the shopkeeper's animation
-can double-fire, and `Esc` can pause and immediately unpause.
-
-The same idiom is used in `Enemy._physics_process`, where it will kill an enemy more
-than once per press.
+The same idiom is **still** used in `Enemy._physics_process` (the debug kill block),
+where it will kill an enemy more than once per press. That block should be deleted
+along with the rest of the debug mutations — see
+[P14](#p14--debug-stat-mutation-ships-in-the-interact-handler) and
+[P19](#p19--the-run-has-no-combat-and-nothing-can-die).
 
 ### P6 — `SettingsManager` is entirely inert
 
@@ -669,101 +704,6 @@ There is no way for a caller to distinguish "wrote the stats" from "wrote nothin
 Once the contract settles, assert it in debug builds.
 
 ---
-
-## Inventory & equipment
-
-The full plan is in [Finishing the inventory system](inventory.md).
-
-### P51 — Equipping while the backpack is full destroys the item
-
-**New. This is the one uncommitted change in the working tree**, a rewrite of
-`equip_item()`:
-
-```gdscript
-var previous := equipment[target_slot] as EquipmentData
-storage.erase(item)                        # ← mutation happens here
-if previous != null and previous != item:
-    if not add_item(previous):
-        return false                        # ← item is now in neither place
-equipment[target_slot] = item
-```
-
-`storage.erase(item)` runs **before** the capacity check for the displaced item. If
-`add_item(previous)` fails, `equip_item` returns `false` and the item you were
-equipping is no longer in `storage` and was never put in the slot. **Verified:**
-
-```
-storage full, A equipped in HAND, B in storage[0]
-equip_item(B, HAND) -> false
-HAND is still A
-B still in storage = false          ← B was destroyed
-```
-
-It is even worse than that in the common case, because `erase` frees the one slot
-that the displaced item needs:
-
-```
-storage[0] = null, HAND = A, B in storage[0]
-equip_item(B, HAND) -> false        ← erase(B) re-filled storage[0], so add_item(A) has nowhere to go
-```
-
-So with a full backpack, **no swap ever succeeds**, and each attempt destroys the item
-you tried to equip.
-
-This is a textbook instance of the rule in
-[Conventions → Renaming or removing a property](conventions.md#renaming-or-removing-a-property-on-a-shared-node):
-*validate first, mutate last*. **Fix:**
-
-```gdscript
-var previous := equipment[target_slot] as EquipmentData
-if previous != null and previous != item and _is_storage_full():
-    DebugUI.print("Backpack full.")
-    return false                 # nothing has been mutated yet
-
-storage.erase(item)
-if previous != null and previous != item:
-    add_item(previous)           # cannot fail now
-equipment[target_slot] = item
-stats_changed.emit()
-return true
-```
-
-### P56 — `InventoryManager._ready()` crashes without a player in the tree
-
-**New.** Two dead `@onready` back-references that also make the class
-uninstantiable in isolation:
-
-```gdscript
-@onready var player: Player = get_tree().get_first_node_in_group("player")
-@onready var player_stats: PlayerStats = player.player_stats
-```
-
-`@onready` runs on **`_enter_tree`**, not `_ready`, so adding an `InventoryManager`
-to any tree with no player in the `player` group throws before the script's own
-`_ready()` ever runs. **Verified:**
-
-```
-SCRIPT ERROR: Invalid access to property or key 'player_stats' on a base object of type 'null instance'.
-   at: InventoryManager.@implicit_ready (res://Scripts/Managers/inventory_manager.gd:7)
-```
-
-That makes the manager untestable without a full world, and it will also throw the
-moment a cutscene or a menu tries to show a preview inventory. See
-[P45](#p45--inventorymanager-carries-two-dead-stale-onready-back-references) — the
-fix is the same: delete both fields.
-
-### P45 — `InventoryManager` carries two dead, stale `@onready` back-references
-
-**Both are unused.** **Verified:** nothing in the project reads them. They are the
-cause of [P56](#p56--inventorymanager_ready-crashes-without-a-player-in-the-tree).
-
-`player_stats` is captured once at `_enter_tree` and never refreshed, so after
-`load_from_save_data()` swaps in a fresh `PlayerStats` it points at the **discarded**
-object. Anyone who starts using it will apply bonuses to a resource nobody reads.
-
-`player` is also the ownership inversion the rest of the layer avoids: the player owns
-its `PlayerStats`, the manager owns items. `apply_equipment_bonuses(stats)` already
-takes the stats as an argument, which is the right shape. Delete both.
 
 ### P46 — `GameManager.game_data` is an unused export
 
@@ -807,6 +747,258 @@ There is no inventory screen, no stat readout, and no way to equip by hand.
 Separately, **there are no item icons in the project.** `ItemData.icon` exists and
 `Assets/KayKit Weapons/gltf/weapons_bits_texture.png` is a plausible atlas source,
 but nothing imports or slices it. That is a prerequisite task, not a polish task.
+
+---
+
+## Inventory & equipment
+
+The full plan is in [Inventory](inventory.md).
+
+### P30 — There is still no way to put an item into storage from gameplay
+
+**Largely built. Two defects stand between it and working** — see
+[P57](#p57--item_pickup_player_inventory-returns-null) and
+[P62](#p62--item-spawners-are-collected-and-never-used).
+
+What now exists: `Scenes/Components/item_pickup.tscn` + `item_pickup.gd`,
+`remove_item()` on the manager, `InteractComponent` on layer 16,
+`ItemSpawnMarkers` on `base_room.tscn`, and `RoomData.loot_table` / `loot_count`.
+
+What still does not: nothing spawns a pickup, and a spawned one cannot be collected.
+`remove_item()` has no caller, so there is no drop path either.
+
+`ItemData.is_stackable`, `max_stack_size` and `icon` are declared and unused, and
+`description` is set on the sword but never displayed.
+
+### P57 — `item_pickup._player_inventory()` returns null
+
+```gdscript
+func _player_inventory() -> InventoryManager:
+    return null
+```
+
+The reach-up was never written, so `on_interact()` always takes the `inventory == null`
+branch and returns. **Every pickup in the game is inert.**
+
+**Verified** — instantiating `item_pickup.tscn` in an empty scene:
+
+```
+class          = Node3D / ItemPickup
+_player_inventory() -> <null>
+item is null   = true
+still alive after on_interact = true
+```
+
+```gdscript
+func _player_inventory() -> InventoryManager:
+    var player := get_tree().get_first_node_in_group("player") as Player
+    return player.inventory_manager if player else null
+```
+
+Note the property is `player.inventory_manager` — the `player.inventory` in older docs
+is stale.
+
+**The lesson.** A stub that returns a constant, with no `TODO` and no comment, reads as
+a deliberate decision rather than an unfinished one. This is the same failure as the
+misspelled save bridge in
+[P9](#p9--the-duck-typed-bridge-cannot-tell-a-no-op-from-a-no-op-that-works), which has
+now cost this project three separate times.
+
+### P61 — The treasure room's item marker is misspelled
+
+`BaseRoom` looks for `ItemSpawnMarkers`. `01_treasure_room.tscn` names it
+`ItemSpawnMarker` — singular — so `get_node_or_null` returns `null` and the room
+collects nothing.
+
+**Verified** — both rooms loaded side by side:
+
+```
+== treasure room ==
+  ItemSpawnMarkers found = <Object#null>
+  ItemSpawnMarker  found = ItemSpawnMarker:<Node3D#48117057069>
+  item_spawners.size()   = 0
+  door_spawners.size()   = 2
+== base_room ==
+  item_spawners.size()   = 1
+```
+
+The markers exist in the scene; the room simply cannot see them. Nothing errors.
+
+The same bug class as
+[P49](#p49--three-combat-rooms-name-their-spawn-marker-spawnposition), and the same
+cause: **`get_node_or_null` converts a loud load-time error into a silent runtime
+absence.** Use `$ItemSpawnMarkers`. The container is only "optional" until every room
+that can hold loot has one.
+
+### P62 — `item_spawners` are collected and never used
+
+`BaseRoom._ready()` fills `item_spawners` from the markers. There is no spawn function,
+so the `preload` of `item_pickup.tscn` is also unused. `room_data` is assigned by
+`GameManager` and read by nothing; `RoomData.loot_table` and `loot_count` are declared
+and read by nothing.
+
+**Verified** — `room_data` is `<null>` on a directly-instantiated room, and grep finds
+no reader outside the assignment.
+
+```gdscript
+func _spawn_room_loot() -> void:
+    if room_data == null or room_data.loot_table.is_empty():
+        return
+    for i in mini(room_data.loot_count, item_spawners.size()):
+        var item := room_data.loot_table.pick_random()
+        var pickup := item_pickup.instantiate() as ItemPickup
+        pickup.item = item                    # set BEFORE add_child, so _ready() sees it
+        item_spawners[i].add_child(pickup)
+```
+
+### P63 — `01Sword.tres` points at the old, script-less weapon scene
+
+Two weapon scenes exist, differing by one character of filename:
+
+| Scene | Script | Contents |
+| --- | --- | --- |
+| `01_sword.tscn` | **none** | bare `sword_A.gltf` child |
+| `01sword.tscn` | `base_weapon.gd` | `Model`, `Handle`, `HitboxComponent` |
+
+`01Sword.tres` resolves to the first. **Verified** — the instantiated scene has no script
+at all, so a spawned sword has no `BaseWeapon` behaviour, no `Handle` to align a hand
+against, and no hitbox.
+
+Two files differing only in case are **the same file on Windows and macOS and two
+different files on Linux**, so any rename touching either behaves differently per
+platform — see [Conventions](conventions.md#case-sensitive-paths).
+
+`Resources/Items/Weapons/sword.tres` was also renamed to `01Sword.tres`, which changed
+the resource path and its `id` from `01sword` to `"1"`. Any save written before the
+rename can no longer resolve its sword — which is the concrete argument for the id
+registry in [Inventory → Saving](inventory.md#saving).
+
+### P64 — The `has_method` guard makes the interact contract silent
+
+```gdscript
+# Scripts/Components/interact_component.gd
+func interact():
+    var parent : Node3D = get_parent()
+    if parent.has_method("on_interact"):    # <- added
+        parent.on_interact()
+```
+
+**This is a regression.** The project convention is explicit that a duck-typed contract
+should fail loudly and late rather than silently — see
+[Conventions](conventions.md#duck-typed-contracts-fail-silently). With the guard, an
+interactable whose parent is missing `on_interact()` now **does nothing at all, with no
+error and no log**. That is strictly worse than the throw it replaced, and it is the
+exact pattern the save bridge was bitten by three times.
+
+The documented fix is to declare `on_interact()` as a no-op on a shared base class, so
+the type system catches a missing implementation. Revert the guard.
+
+### P65 — `current_interactable` is never cleared after an interaction
+
+```gdscript
+func interact() -> void:
+    if current_interactable != null:
+        game_ui.hide_interact_icon()
+        current_interactable.interact()
+        #current_interactable = null        # <- commented out
+```
+
+The likely motivation is that a successful pickup `queue_free()`s itself, so clearing a
+reference to a dying node seems wrong. The consequences:
+
+- **One interactable can be triggered repeatedly.** `E` twice on the shopkeeper gives
+  two dialogue lines.
+- **The prompt never returns.** `hide_interact_icon()` is called, but only
+  `area_exited` or another `area_entered` brings it back.
+
+Clear *before* calling, so the dying node is not the one you null:
+
+```gdscript
+func interact() -> void:
+    if current_interactable == null:
+        return
+    var target := current_interactable
+    current_interactable = null
+    game_ui.hide_interact_icon()
+    target.interact()
+```
+
+### P66 — An empty ItemPickup is parented to the Shopkeeper
+
+`Shopkeeper.tscn` has an `ItemPickup` child with its own `Model`, `InteractComponent`
+and `CollisionShape3D`. **`item` is not set**, so it is inert — but it does put a
+second `InteractComponent` in range of a player standing at the counter, and
+`_on_area_entered` overwrites `current_interactable` unconditionally. Depending on entry
+order the player tracks the **empty pickup** instead of the shopkeeper and gets no
+dialogue.
+
+Either give it an item or remove it.
+
+### P31 — No inventory UI and no item icons
+
+There is no inventory screen, no stat readout, and no way to equip by hand.
+`GameUI` is the obvious host and already has the show/hide helpers to copy — and is
+already `process_mode = 3`, so a pausing panel inherits working input for free.
+
+Separately, **there are no item icons in the project.** `ItemData.icon` exists and
+`Assets/KayKit Weapons/gltf/weapons_bits_texture.png` is a plausible atlas source,
+but nothing imports or slices it. That is a prerequisite task, not a polish task.
+
+---
+
+## Combat — the new damage path
+
+`HitboxComponent` / `HurtboxComponent` were added as a second path alongside
+`Weapon → Attack → HealthComponent`. Neither works, and no hurtbox exists anywhere in
+the project, so nothing has run. See
+[Inventory → Hitbox / hurtbox](inventory.md#hitbox--hurtbox) for the design question of
+whether this should replace the existing path.
+
+### P58 — `HurtboxComponent` is an `Area2D` script on an `Area3D` node
+
+`hurtbox_component.gd` declares `extends Area2D`. `hurtbox_component.tscn` creates an
+`Area3D`. Godot refuses:
+
+```
+ERROR: Script inherits from native type 'Area2D', so it can't be assigned to an
+object of type 'Area3D'.
+   at: instance_create (modules/gdscript/gdscript.cpp:419)
+```
+
+**Verified.** Not a warning — the node fails to instantiate, so anything instancing that
+scene gets a null child. `hitbox_component.gd` is correctly `Area3D`; only the hurtbox
+has the wrong dimension. There is no 2D node anywhere in this game.
+
+### P59 — Hurtbox calls a HealthComponent method that does not exist
+
+```gdscript
+func take_damage(attack: Attack):
+    if health_component:
+        health_component.damage(attack)
+```
+
+`HealthComponent` has **`take_damage(amount: float)`** — there is no `damage()` method.
+This throws the first time a hurtbox is actually hit.
+
+The shape is also undecided. The existing pipeline is
+`Attack → HealthComponent.take_damage(float)`, and `Attack.damage` is a hardcoded `1`.
+Passing the whole `Attack` is a reasonable direction — it lets the crit roll happen at
+the point of contact — but then `take_damage()` needs a matching overload, or the call
+becomes `take_damage(attack.damage)`. Pick one. See [Combat](combat.md).
+
+### P60 — The area-entered handler on HitboxComponent is typed Area2D
+
+```gdscript
+func _on_area_entered(area: Area2D) -> void:
+```
+
+`HitboxComponent` is an `Area3D`, and `area_entered` passes an `Area3D`. The
+`is HurtboxComponent` check will not behave as intended once
+[P58](#p58--hurtboxcomponent-is-an-area2d-script-on-an-area3d-node) is fixed.
+
+Note also that `Attack.new()` is called without adding the node to the tree, so
+`_ready()` never runs and `hit_bodies` / the `body_entered` connection never exist —
+harmless for a pure data carrier, but it means `Attack` is being used as a struct.
 
 ---
 
@@ -1057,42 +1249,11 @@ panel you are on.
 
 ### P34 — `PlayerInteractComponent._on_area_exited` is unconditional
 
-```gdscript
-func _on_area_exited(area: Area3D) -> void:
-    current_interactable = null
-    game_ui.hide_all()
-```
+**RESOLVED** — guarded on `area != current_interactable`. See
+[Resolved problems](#p34--playerinteractcomponent_on_area_exited-is-unconditional).
 
-It does not check whether the area that left is the one being tracked. With two
-interactables in range, walking out of one hides the other's prompt and drops the
-tracking for both.
-
-`_on_area_entered` has the mirror problem: it overwrites `current_interactable`
-unconditionally, so the last interactable to enter wins with no stack.
-
-Latent today — the shopkeeper is the only interactable — but it will bite the moment
-a loot pickup is added, which is the first step of
-[finishing the inventory](inventory.md#step-5--give-items-a-way-into-the-world).
-Guard it:
-
-```gdscript
-func _on_area_exited(area: Area3D) -> void:
-    if area != current_interactable:
-        return
-    current_interactable = null
-    game_ui.hide_all()
-```
-
-### P35 — SHOP and HUB room types have no reachable rooms
-
-- `RoomType.SHOP` (3) is defined but **no shop room exists and it is never rolled**.
-  The `Shopkeeper` has six placeholder dialogue lines and nothing else.
-- `RoomType.HUB` (5) has `Hub.tres` in the pool but the generator cannot select it —
-  and selecting it would crash, because the hub is not a `BaseRoom`. See
-  [P47](#p47--room-generation-cannot-reach-the-hub-and-the-generator-has-dead-members).
-- The six combat `.tres` files **never set `room_type`** and rely on the enum
-  defaulting to `COMBAT`. "Unset" and "combat" are indistinguishable, so a room with a
-  typo in its type silently becomes a combat room rather than erroring.
+The sibling `_on_area_entered` overwrite is **not** fixed — see
+[P66](#p66--an-empty-itempickup-is-parented-to-the-shopkeeper).
 
 ---
 
@@ -1182,6 +1343,121 @@ Kept so the same ground is not covered twice. All verified in the working tree.
 These four were described as open in at least two documentation passes after they
 were already fixed. Each gets its own heading because they are the ones most likely
 to still be believed.
+
+#### P51 — Equipping while the backpack is full destroys the item
+
+**RESOLVED.**
+
+`equip_item()` called `storage.erase(item)` **before** the capacity check for the
+displaced item. With a full backpack, `add_item(previous)` returned `false`,
+`equip_item` returned `false` — and the item you tried to equip was gone from storage
+and had never been put in the slot.
+
+**Verified** at the time:
+
+```
+storage full, A equipped in HAND, B sitting in storage[0]
+equip_item(B, HAND) -> false
+HAND is still A
+B still in storage = false        <-- B was destroyed
+```
+
+**Fixed** by moving the check above the first mutation, so every failure path is a plain
+early return rather than a rollback:
+
+```gdscript
+var previous := equipment[target_slot] as EquipmentData
+
+if previous != null and previous != item and _is_storage_full():
+    inventory_rejected.emit("Backpack full!")
+    return false                 # nothing mutated yet
+
+storage.erase(item)
+
+if previous != null and previous != item:
+    add_item(previous)           # cannot fail now
+```
+
+**Verified** — a full bag with `HAND` occupied now returns `false`, emits
+`inventory_rejected("Backpack full!")`, and leaves both items exactly where they were.
+
+The `storage.erase` / `add_item(previous)` pair is load-bearing: the erase frees the
+slot the incoming item came from, which is what lets the displaced item go back into a
+bag that was previously full. Do not reorder those two.
+
+#### P56 — `InventoryManager._ready()` crashes without a player in the tree
+
+**RESOLVED.**
+
+The two `@onready` back-references dereferenced a null group lookup on `_enter_tree`.
+Resolved by deleting them — see
+[P45](#p45--inventorymanager-carries-two-dead-stale-onready-back-references). They were
+also unused and stale after a save load, so deleting was strictly better than fixing.
+
+The correct shape was already in place: `apply_equipment_bonuses(stats)` takes the
+stats as an argument, and `Player` subscribes to `stats_changed`.
+
+#### P45 — `InventoryManager` carries two dead, stale `@onready` back-references
+
+**RESOLVED.**
+
+```gdscript
+# deleted
+@onready var player: Player = get_tree().get_first_node_in_group("player")
+@onready var player_stats: PlayerStats = player.player_stats
+```
+
+Both were unused, both crashed the manager outside a live player, and `player_stats`
+was captured once — so after `load_from_save_data()` swapped in a fresh `PlayerStats` it
+pointed at the **discarded** object. Anyone starting to use it would have applied
+bonuses to a resource nobody read.
+
+Deleted. The manager now reaches the player only through `stats_changed`, and the player
+pushes stats in via `apply_equipment_bonuses(stats)`. See
+[Conventions → Ownership goes one way](conventions.md#ownership-goes-one-way).
+
+#### P34 — `PlayerInteractComponent._on_area_exited` is unconditional
+
+**RESOLVED.**
+
+It did not check whether the area that left was the one being tracked, so with two
+interactables in range walking out of one hid the other's prompt and dropped tracking
+for both.
+
+**Fixed:**
+
+```gdscript
+func _on_area_exited(area: Area3D) -> void:
+    if area != current_interactable:
+        return
+    current_interactable = null
+    game_ui.hide_all()
+```
+
+A debug `print` was left in the early-return branch — remove it.
+
+**The sibling bug it was paired with is not fixed:** `_on_area_entered` still overwrites
+`current_interactable` unconditionally, so the last interactable to enter wins with no
+stack. That is now a live bug rather than a latent one, because
+[the shopkeeper has two interactables in range](#p66--an-empty-itempickup-is-parented-to-the-shopkeeper).
+
+#### P24 — `Input.is_action_just_pressed()` inside `_unhandled_input` fires more than once
+
+**RESOLVED.**
+
+```gdscript
+# before
+if Input.is_action_just_pressed("interact"):
+# after
+if event.is_action_pressed("interact"):
+```
+
+The global query is about the current input state, not the event handed to the handler,
+so it re-fires on any unhandled event — mouse motion included.
+
+**Not fully fixed:** `Player._unhandled_input` still contains the debug stat mutation
+under `if DebugUI.visible:`. See
+[P14](#p14--debug-stat-mutation-ships-in-the-interact-handler).
 
 #### P5 — The dash writes to a read-only getter
 
@@ -1344,6 +1620,9 @@ open problems to anyone who remembers the earlier documentation.
 | `e123347` added `SpawnPoint` to every run room | `934ba3d` added three more rooms copying `SpawnPosition` | The player spawns at the origin in 30 % of the pool — [P49](#p49--three-combat-rooms-name-their-spawn-marker-spawnposition) |
 | `934ba3d` added the door activation delay to stop instant retriggering | — | Introduced a worse bug: a door you are already inside never arms — [P50](#p50--the-door-activation-delay-permanently-strands-a-door-you-are-already-inside) |
 | `bd0575e` made the dash work by writing `bonus_move_speed` | — | Not a regression, but note `update_equipment_bonuses()` **zeroes** `bonus_move_speed`, so equipping during a dash cancels it |
+| the interact contract threw loudly on a missing `on_interact()` | working tree added a `has_method` guard | **The same bug the save bridge had three times** — now silent instead of loud — [P64](#p64--the-has_method-guard-makes-the-interact-contract-silent) |
+| `01_sword.tscn` was a distinct, script-less model scene | `01sword.tscn` was added alongside it | Two scenes one character apart, and the `.tres` points at the wrong one — [P63](#p63--01swordtres-points-at-the-old-script-less-weapon-scene) |
+| `sword.tres` was the sword's stable filename | renamed to `01Sword.tres` | Resource path changed; any save written earlier can no longer resolve it — the concrete case for an id registry |
 
 ---
 

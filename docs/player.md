@@ -85,7 +85,7 @@ func _on_inventory_changed():
 
 The whole equipment-to-stats path is this one line. The player subscribes to its
 own `InventoryManager`; the manager stays ignorant of `PlayerStats`. See
-[Finishing the inventory → the wiring](inventory.md#the-wiring-to-stats).
+[Inventory → the wiring](inventory.md#the-wiring-to-stats).
 
 ### `get_input()` — movement
 
@@ -449,4 +449,4 @@ unreliable.
 The other eight have no readers either. There is no health, damage, crit or
 defence consumer anywhere in the project. See
 [Combat](combat.md) and
-[Finishing the inventory → Step 7](inventory.md#step-7--give-the-stats-something-to-read).
+[the inventory guide](item-drops-and-inventory-ui.md#the-honest-ending).

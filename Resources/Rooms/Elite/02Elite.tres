@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://borib4hvoqity"]
+
+[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Resources/room_data.gd" id="1_dvb5i"]
+[ext_resource type="Texture2D" uid="uid://5hj14w5plnkl" path="res://Assets/Easter eggs/Gooner.jpg" id="1_ytm8b"]
+[ext_resource type="PackedScene" uid="uid://dhcv2ley5i738" path="res://Scenes/Levels/Rooms/Elite/02_elite_room.tscn" id="2_7cfek"]
+
+[resource]
+script = ExtResource("1_dvb5i")
+room_name = "02Elite"
+room_type = 2
+room_scene = ExtResource("2_7cfek")
+reward_icon = ExtResource("1_ytm8b")
+metadata/_custom_type_script = "uid://16wi2ingbg2f"

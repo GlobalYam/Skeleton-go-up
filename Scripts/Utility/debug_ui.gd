@@ -9,6 +9,8 @@ var _timer_active: bool = false
 
 @onready var debug_print_label: RichTextLabel = $DebugPrintLabel
 
+func _ready() -> void:
+	visible = false
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_console"):

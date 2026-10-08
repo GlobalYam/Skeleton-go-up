@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://vhr3p3e3n7gf"]
+
+[ext_resource type="PackedScene" uid="uid://clnfxq1a1too2" path="res://Assets/Skeleton/Skelly.glb" id="1_y0oeb"]
+
+[node name="Skeleton" type="Node3D" unique_id=1659889208]
+
+[node name="Skelly" parent="." unique_id=619152306 instance=ExtResource("1_y0oeb")]
