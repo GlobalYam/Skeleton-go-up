@@ -1,9 +1,8 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://bebxaafhskjkd"]
 
-[ext_resource type="Texture2D" uid="uid://qa8pje728gp8" path="res://Assets/3D/floor_tiles.png" id="1_u7n24"]
+[ext_resource type="Texture2D" uid="uid://bhkmohaavfxbd" path="res://Assets/Prototype/kenney_prototype-textures/PNG/Light/texture_08.png" id="1_u7n24"]
 
 [resource]
 albedo_texture = ExtResource("1_u7n24")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 uv1_world_triplanar = true
