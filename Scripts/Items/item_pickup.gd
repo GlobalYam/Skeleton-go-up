@@ -31,9 +31,9 @@ func on_interact():
 		DebugUI.print("No Inventory To Pick Up To!")
 		return
 	
-	#if not inventory.add_item(item_data):
-		#DebugUI.print("Backpack full: " + item_data.item_name)
-		#return
+	if not inventory.add_item(inventory_item):
+		DebugUI.print("Backpack full: " + item_data.item_name)
+		return
 	
 	is_taken = true
 	DebugUI.print("Picked up: " + item_data.item_name)

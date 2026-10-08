@@ -58,19 +58,19 @@ func attack():
 
 #Inventory funtions
 func drop_item(item: InventoryItem) -> void:
-	var slot = _slot_containing(item.data)
-	if slot != null:
+	var slot = _slot_containing(item)
+	if slot != EquipmentSlot.Type.NONE:
 		inventory_manager.unequip_slot(slot)
 	
-	if not inventory_manager.remove_item(item.data):
+	if not inventory_manager.remove_item(item):
 		return
 	
 	var pickup := pickup_scene.instantiate() as ItemPickup
-	pickup.item = item
+	pickup.item_data = item.data
 	get_tree().current_scene.add_child(pickup)
 	pickup.global_position = global_position + Vector3.FORWARD * 1.5
 
-func _slot_containing(item: ItemData) -> EquipmentSlot.Type:
+func _slot_containing(item: InventoryItem) -> EquipmentSlot.Type:
 	for slot in inventory_manager.equipment:
 		if inventory_manager.equipment[slot] == item:
 			return slot

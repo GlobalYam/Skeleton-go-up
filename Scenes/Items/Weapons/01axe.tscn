@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bxwrv2abyib68"]
+
+[ext_resource type="Script" uid="uid://c7ik5le1dfuii" path="res://Scripts/Items/Weapons/base_weapon.gd" id="1_gf6a2"]
+[ext_resource type="PackedScene" uid="uid://b5buf07bqykvw" path="res://Scenes/Components/hitbox_component.tscn" id="2_3uvpi"]
+[ext_resource type="PackedScene" uid="uid://b8gssspcttd6w" path="res://Assets/KayKit Weapons/gltf/axe_A.gltf" id="2_md0tu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nc73r"]
+radius = 0.27539063
+height = 1.0678711
+
+[node name="01Axe" type="Node3D" unique_id=576592879]
+script = ExtResource("1_gf6a2")
+
+[node name="Model" type="Node3D" parent="." unique_id=702385072]
+
+[node name="axe_A2" parent="Model" unique_id=734351963 instance=ExtResource("2_md0tu")]
+
+[node name="HitboxComponent" parent="." unique_id=11858911 instance=ExtResource("2_3uvpi")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=228226266]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.06323242, 0.5101929, 0)
+shape = SubResource("CapsuleShape3D_nc73r")
+
+[node name="Handle" type="Marker3D" parent="." unique_id=1506802614]

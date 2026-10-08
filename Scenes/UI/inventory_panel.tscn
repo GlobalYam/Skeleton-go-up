@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cwwu0cp2vv2ou" path="res://Scripts/UI/inventory_panel.gd" id="1_jah84"]
 [ext_resource type="Theme" uid="uid://chl2y11cao8pg" path="res://Assets/2D/UI/inventory_theme.tres" id="1_o3pc6"]
 [ext_resource type="PackedScene" uid="uid://boi7ql048u4l1" path="res://Scenes/UI/slot_widget.tscn" id="3_yfio8"]
-[ext_resource type="PackedScene" uid="uid://cvhxv0pi0ee7g" path="res://Scenes/UI/tooltip.tscn" id="4_o3pc6"]
+[ext_resource type="PackedScene" uid="uid://cvhxv0pi0ee7g" path="res://Scenes/UI/item_tooltip.tscn" id="4_o3pc6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yfio8"]
 bg_color = Color(0.0627451, 0.07450981, 0.09411765, 1)
@@ -152,23 +152,18 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_1w01q")
 layout_mode = 2
 source = 1
 slot_index = 6
-placeholder = "Ring 1"
+placeholder = "Ring"
 
 [node name="SlotRing2" parent="CenterContainer/Panel/Columns/EquipColumn/EquipBox/GearGridContainer/GearGridRight" unique_id=1931733767 instance=ExtResource("3_yfio8")]
 layout_mode = 2
 source = 1
 slot_index = 7
-placeholder = "Ring 2"
+placeholder = "Ring"
 
 [node name="CenterColumn" type="VBoxContainer" parent="CenterContainer/Panel/Columns" unique_id=172335189]
 custom_minimum_size = Vector2(490, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
-
-[node name="Header" type="HBoxContainer" parent="CenterContainer/Panel/Columns/CenterColumn" unique_id=1347236610]
-layout_mode = 2
-theme_override_constants/separation = 8
-alignment = 1
 
 [node name="BagPanel" type="PanelContainer" parent="CenterContainer/Panel/Columns/CenterColumn" unique_id=1453442175]
 layout_mode = 2
@@ -179,6 +174,12 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox" unique_id=1225757442]
+layout_mode = 2
+text = "Inventory "
+horizontal_alignment = 1
+
+[node name="CapacityLabel" type="Label" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox" unique_id=508299211]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Inventory - 16 slots"
 horizontal_alignment = 1
@@ -254,6 +255,15 @@ slot_index = 14
 [node name="Slot15" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/BagHbox/BagGrid" unique_id=1917025225 instance=ExtResource("3_yfio8")]
 layout_mode = 2
 slot_index = 15
+
+[node name="Header" type="HBoxContainer" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox" unique_id=1347236610]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Sort" type="Button" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/Header" unique_id=993170826]
+unique_name_in_owner = true
+layout_mode = 2
 
 [node name="Hint" type="Label" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox" unique_id=375729456]
 layout_mode = 2
@@ -362,6 +372,6 @@ unique_name_in_owner = true
 layout_mode = 2
 autowrap_mode = 3
 
-[node name="Tooltip" parent="." unique_id=1936982047 instance=ExtResource("4_o3pc6")]
+[node name="ItemTooltip" parent="." unique_id=1936982047 instance=ExtResource("4_o3pc6")]
 unique_name_in_owner = true
 layout_mode = 0

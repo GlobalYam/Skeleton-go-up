@@ -16,7 +16,13 @@ extends Resource
 @export var base_iframes: int = 10
 @export var base_life_steal: float = 0.0
 
-var current_health: float = 10.0
+@export var inventory: Array[EquipmentData] = []
+
+const STAT_ORDER: Array[StringName] = [
+	&"max_health", &"move_speed", &"attack", &"attack_speed", &"attack_size",
+	&"defence", &"crit_chance", &"crit_multi", &"iframes", &"life_steal",
+]
+const PERCENT_KEYS: Array[StringName] = [&"move_speed", &"crit_chance"]
 
 var bonus_max_health: float = 0.0
 var bonus_move_speed: float = 0.0
@@ -29,7 +35,8 @@ var bonus_crit_multi: float = 0.0
 var bonus_iframes: int = 0
 var bonus_life_steal: float = 0.0
 
-@export var inventory: Array[EquipmentData] = []
+var current_health: float = 10.0
+
 
 var total_max_health: float:
 	get: return base_max_health + bonus_max_health
@@ -85,3 +92,24 @@ func update_equipment_bonuses(equipped_items: Array[EquipmentData]) -> void:
 			bonus_crit_multi += item.bonus_crit_multi
 			bonus_iframes += item.bonus_iframes
 			bonus_life_steal += item.bonus_life_steal
+
+static func get_stat_label(key: StringName) -> String:
+	var words := String(key).split("_")
+	print("ps.gd Words after split: ", words)
+	for i in words.size():
+		words[i] = words[i].capitalize()
+		print("ps.gd Words after capitalize in array: ", words[i])
+	return " ".join(words)
+
+func get_value(key: StringName) -> float:
+	return float(get("total_" + key))
+
+func get_bonus(key: StringName) -> float:
+	return float(get("bonus_" + key))
+
+static func format_signed(amount: float) -> String:
+	var amount_snapped := snappedf(amount, 0.1)
+	return "%+d" % int(amount_snapped) if amount_snapped == floorf(amount_snapped) else "%+.01f" % amount_snapped
+
+static func format_key_value(key: StringName, amount: float) -> String:
+	return "%+0.1f%%" % amount if key in PERCENT_KEYS else format_signed(amount) 

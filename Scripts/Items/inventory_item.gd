@@ -28,8 +28,9 @@ func is_equippable() -> bool:
 	return get_slot_type() != EquipmentSlot.Type.NONE
 
 func get_effective_stats() -> Dictionary:
-	var merged: Dictionary = (data as EquipmentData).get_effective_stats \
-		if data is EquipmentData else {}
+	var merged: Dictionary = {}
+	if data is EquipmentData:
+		merged = (data as EquipmentData).get_effective_stats()
 	for key: StringName in bonus_stats:
 		merged[key] = float(merged.get(key, 0.0) + float(bonus_stats[key]))
 	return merged

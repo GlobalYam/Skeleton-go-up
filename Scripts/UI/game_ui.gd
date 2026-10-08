@@ -6,6 +6,7 @@ extends Control
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var hud: HUD = $HUD
 @onready var dialogue_timer: Timer = %DialogueTimer
+@onready var inventory_panel: InventoryPanel = $InventoryPanel
 
 
 @export var duration_per_character: float = 0.03
@@ -18,10 +19,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		if pause_menu != null:
 			pause_menu.toggle_pause()
 			hud.toggle_hud()
+	if event.is_action_pressed("toggle_inventory"):
+		if inventory_panel.visible == true:
+			hide_inventory_panel()
+			accept_event()
+			return
+		show_inventory_panel()
 
 func hide_all() -> void:
 	hide_dialogue_box()
 	hide_interact_icon()
+	hide_inventory_panel()
 
 func show_interact_icon() -> void:
 	hud.show_interact_icon()
@@ -35,6 +43,14 @@ func show_dialogue_box() -> void:
 
 func hide_dialogue_box() -> void:
 	dialogue_box.hide()
+
+func show_inventory_panel() -> void:
+	get_tree().paused = true
+	inventory_panel.show()
+
+func hide_inventory_panel() -> void:
+	inventory_panel.hide()
+	get_tree().paused = false
 
 func inventory_full():
 	DebugUI.print("Backpack full")
