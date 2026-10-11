@@ -10,6 +10,10 @@ var source: CharacterBody3D
 var velocity := Vector3.ZERO
 # Bodies already hit, so one attack can't damage the same target twice
 var hit_bodies: Array[Node3D] = []
+# Seconds since the attack spawned
+var age := 0.0
+
+@onready var swing: Sprite3D = $Swing
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -17,6 +21,12 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	global_position += velocity * delta
+
+# The swing animation is spread over the attack's lifetime, however long that is
+func _process(delta: float) -> void:
+	age += delta
+	var frame_count := swing.hframes * swing.vframes
+	swing.frame = mini(int(age / lifetime * frame_count), frame_count - 1)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body == source or body in hit_bodies:

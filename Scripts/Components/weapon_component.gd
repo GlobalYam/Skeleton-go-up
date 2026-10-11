@@ -7,6 +7,8 @@ class_name Weapon
 ## Forward speed the attack adds on top of the wielder's velocity
 @export var attack_speed := 1.0
 @export var cooldown := 0.4
+## Colour the attack's swing is tinted with, white leaves it as drawn
+@export var attack_tint := Color.WHITE
 
 @onready var source : CharacterBody3D = get_owner()
 
@@ -36,6 +38,7 @@ func attack(direction := Vector3.ZERO) -> void:
 	get_tree().current_scene.add_child(spawned_attack) 
 	spawned_attack.global_position = source.global_position + forward * attack_distance
 	spawned_attack.look_at(spawned_attack.global_position + forward, Vector3.UP)
+	spawned_attack.swing.modulate = attack_tint
 
 	# Only inherit horizontal velocity, no gravity
 	# this is currently pre-collision velocity so hugging walls makes attacks weird, might not really matter

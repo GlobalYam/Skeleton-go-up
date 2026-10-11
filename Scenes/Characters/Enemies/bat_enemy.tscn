@@ -59,6 +59,7 @@ target_desired_distance = 3.0
 script = ExtResource("10_health")
 
 [node name="WeaponComponent" parent="." unique_id=230195200 instance=ExtResource("11_weapon")]
+attack_tint = Color(1, 0.25, 0.25, 1)
 
 [node name="EnemyAnimation" type="Node" parent="." unique_id=1969377454 node_paths=PackedStringArray("state_machine")]
 script = ExtResource("12_anim")
