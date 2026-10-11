@@ -1,7 +1,7 @@
 extends EnemyState
 class_name EnemyCombat
 
-var player = Player
+var player: Player
 var enemy: Node
 
 func enter():
@@ -14,6 +14,11 @@ func physics_update(_delta: float):
 		state_transitioned.emit(self, "enemyidle")
 	else:
 		enemy.velocity = Vector3.ZERO
+		# The player can enter the level after the enemy does, so it is looked for until found
+		if player == null:
+			player = get_tree().get_first_node_in_group("player")
+		if player == null:
+			return
 		
 		enemy.nav_agent.set_target_position(player.global_position)
 		var next_nav_point = enemy.nav_agent.get_next_path_position()
