@@ -20,6 +20,13 @@ func start_new_run() -> void:
 	if start_rooms.size() > 0:
 		request_room_change(start_rooms.pick_random())
 
+## Ends the run and sends the player back to the hub, by reloading the scene the game started in
+func end_run() -> void:
+	is_run_active = false
+	current_depth = 1
+	current_room = null
+	get_tree().reload_current_scene()
+
 func request_room_change(data: RoomData) -> void:
 	current_room = data
 	room_change_requested.emit(data)

@@ -1,5 +1,8 @@
 extends Node
 
+## Emitted when a state has been entered, the first state included
+signal state_changed(state: EnemyState)
+
 @export var initial_state: EnemyState
 
 var current_state: EnemyState
@@ -16,6 +19,7 @@ func _ready() -> void:
 	if initial_state:
 		initial_state.enter()
 		current_state = initial_state
+		state_changed.emit(current_state)
 	
 	DebugUI.print("Enemy StateMachine initialized with states: " + str(states.keys()))
 
@@ -44,5 +48,6 @@ func on_child_transition(state, new_state_name) -> void:
 	new_state.enter()
 
 	current_state = new_state
+	state_changed.emit(current_state)
 	var debug_text = "Current Enemy State: " + current_state.name
 	DebugUI.print(debug_text)

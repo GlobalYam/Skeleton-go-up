@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://do33to7n4ofmj"]
+
+[ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
+[ext_resource type="Resource" path="res://Resources/Characters/Enemy/bat_stats.tres" id="2_stats"]
+[ext_resource type="PackedScene" uid="uid://dyu8awam2u4am" path="res://Scenes/Characters/Enemies/bat.tscn" id="3_model"]
+[ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="4_machine"]
+[ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/enemy_idle.gd" id="5_idle"]
+[ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/enemy_combat.gd" id="6_combat"]
+[ext_resource type="Script" uid="uid://dtsa00rmq1rmt" path="res://Scripts/Characters/Enemies/enemy_windup.gd" id="7_attack"]
+[ext_resource type="Script" uid="uid://277ws4ldox26" path="res://Scripts/Characters/Enemies/enemy_hurt.gd" id="8_hurt"]
+[ext_resource type="Script" uid="uid://i3w6wpvsl2tf" path="res://Scripts/Characters/Enemies/enemy_death.gd" id="9_death"]
+[ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="10_health"]
+[ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="11_weapon"]
+[ext_resource type="Script" uid="uid://bdwflp3tt7kot" path="res://Scripts/Characters/Enemies/enemy_animation.gd" id="12_anim"]
+[ext_resource type="Script" uid="uid://bsifulg6h7ily" path="res://Scripts/Characters/Enemies/enemy_recovery.gd" id="13_recovery"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bat"]
+size = Vector3(1, 2, 1)
+
+[node name="Bat" type="CharacterBody3D" unique_id=30159407 node_paths=PackedStringArray("weapon") groups=["enemy"]]
+script = ExtResource("1_base")
+stats = ExtResource("2_stats")
+weapon = NodePath("WeaponComponent")
+
+[node name="Model" parent="." unique_id=910223074 instance=ExtResource("3_model")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=453749595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_bat")
+
+[node name="StateMachine" type="Node" parent="." unique_id=2127653036 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_machine")
+initial_state = NodePath("EnemyCombat")
+
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=44079545]
+script = ExtResource("5_idle")
+
+[node name="EnemyCombat" type="Node" parent="StateMachine" unique_id=74954837]
+script = ExtResource("6_combat")
+
+[node name="EnemyWindup" type="Node" parent="StateMachine" unique_id=1755105551]
+script = ExtResource("7_attack")
+
+[node name="EnemyRecovery" type="Node" parent="StateMachine"]
+script = ExtResource("13_recovery")
+
+[node name="EnemyHurt" type="Node" parent="StateMachine" unique_id=191890882]
+script = ExtResource("8_hurt")
+stun_time = 0.15
+
+[node name="EnemyDeath" type="Node" parent="StateMachine" unique_id=81107424]
+script = ExtResource("9_death")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=738438874]
+target_desired_distance = 3.0
+
+[node name="HealthComponent" type="Node" parent="." unique_id=690229019]
+script = ExtResource("10_health")
+
+[node name="WeaponComponent" parent="." unique_id=230195200 instance=ExtResource("11_weapon")]
+
+[node name="EnemyAnimation" type="Node" parent="." unique_id=1969377454 node_paths=PackedStringArray("state_machine")]
+script = ExtResource("12_anim")
+state_machine = NodePath("../StateMachine")
+strike_frame = 20
+
+[connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyIdle" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyCombat" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyWindup" method="_on_health_component_damage_taken"]
+[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyRecovery" method="_on_health_component_damage_taken"]

@@ -16,7 +16,7 @@ func _ready() -> void:
 	if player:
 		if not player.is_node_ready():
 			await player.ready
-		player_stats = player.player_stats
+		player_stats = player.stats
 		inventory_manager = player.inventory_manager
 		print(inventory_manager)
 		if inventory_manager:

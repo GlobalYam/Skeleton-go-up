@@ -7,32 +7,29 @@ class_name Weapon
 ## Forward speed the attack adds on top of the wielder's velocity
 @export var attack_speed := 1.0
 @export var cooldown := 0.4
-## Node whose rotation decides the attack direction, e.g. the character's model. Defaults to the wielder
-@export var facing_node : Node3D
-## Godot's forward is -Z. Enable if the facing node's front is +Z (like the player's skeleton)
-@export var facing_positive_z := false
 
 @onready var source : CharacterBody3D = get_owner()
 
 var can_attack := true
 
-func _ready() -> void:
-	if facing_node == null:
-		facing_node = source
-
-func attack() -> void:
+## direction is the world-space direction the wielder wants to attack in, only the horizontal part is used.
+## Falls back to the wielder's forward (-Z) if no direction is given
+func attack(direction := Vector3.ZERO) -> void:
 	if not can_attack:
 		return
 	can_attack = false
 	get_tree().create_timer(cooldown).timeout.connect(func(): can_attack = true)
 
-	# kinda bad and hacky currently, hopefully changed in the future
-	var forward := facing_node.global_basis.z if facing_positive_z else -facing_node.global_basis.z
-	forward.y = 0
+	var forward := Vector3(direction.x, 0, direction.z)
+	if forward.is_zero_approx():
+		forward = -source.global_basis.z
+		forward.y = 0
 	forward = forward.normalized()
 
 	var spawned_attack : Attack = attack_scene.instantiate()
 	spawned_attack.source = source
+	# Players and enemies both carry their attack stat in stats
+	spawned_attack.damage = source.stats.total_attack
 	
 	# Added to the level, not the wielder, so it stays where it spawned.
 	# Must be in the tree before setting global_position

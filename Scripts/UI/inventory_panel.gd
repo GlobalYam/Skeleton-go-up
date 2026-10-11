@@ -61,7 +61,7 @@ func _refresh_capacity():
 func _refresh_sheet() -> void:
 	if _stat_labels.is_empty():
 		_collect_stat_labels()
-	var stats: PlayerStats = player.player_stats
+	var stats: PlayerStats = player.stats
 	for key: StringName in PlayerStats.STAT_ORDER:
 		var label: Label = _stat_labels.get(key, null)
 		if label == null:
@@ -76,7 +76,7 @@ func _refresh_sheet() -> void:
 func preview_delta(candidate: InventoryItem) -> Dictionary:
 	if candidate == null or not candidate.is_equippable():
 		return {}
-	var stats: PlayerStats = player.player_stats
+	var stats: PlayerStats = player.stats
 	var scratch: PlayerStats = stats.duplicate(true)
 	var list: Array[EquipmentData] = inventory.get_equipped_items()
 	list.append(candidate.data as EquipmentData)
