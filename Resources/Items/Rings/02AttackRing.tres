@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_equip")
+equipment_slot_type = 6
+bonus_attack = 1.0
+id = "5"
+item_name = "Attack Ring"
+description = "A sharp ring. Each one adds a little attack."
+icon = ExtResource("2_icon")
+is_stackable = true
+max_stack_size = 9999
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"
