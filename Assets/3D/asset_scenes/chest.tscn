@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cqgs380k5cawo"]
+
+[ext_resource type="PackedScene" uid="uid://dhc6b63c2pvgj" path="res://Assets/3D/glb_files/chest.glb" id="1_x2sv4"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x2sv4"]
+animation = &"closed"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e3wa2"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vofag"]
+animation = &"open"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m0xu6"]
+animation = &"open_anim"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fl6wi"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_21y56"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xhaqd"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dfekp"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jy7ja"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ae80x"]
+states/Start/position = Vector2(115, 125)
+states/closed/node = SubResource("AnimationNodeAnimation_x2sv4")
+states/closed/position = Vector2(304, 146)
+states/idle/node = SubResource("AnimationNodeAnimation_e3wa2")
+states/idle/position = Vector2(469, 146)
+states/open/node = SubResource("AnimationNodeAnimation_vofag")
+states/open/position = Vector2(577, 53)
+states/open_anim/node = SubResource("AnimationNodeAnimation_m0xu6")
+states/open_anim/position = Vector2(338, 53)
+transitions = ["closed", "idle", SubResource("AnimationNodeStateMachineTransition_fl6wi"), "idle", "closed", SubResource("AnimationNodeStateMachineTransition_21y56"), "closed", "open_anim", SubResource("AnimationNodeStateMachineTransition_xhaqd"), "open_anim", "open", SubResource("AnimationNodeStateMachineTransition_dfekp"), "Start", "closed", SubResource("AnimationNodeStateMachineTransition_jy7ja")]
+graph_offset = Vector2(-193, -87)
+
+[node name="chest" unique_id=475373438 instance=ExtResource("1_x2sv4")]
+
+[node name="Skeleton3D" parent="chest_rig" parent_id_path=PackedInt32Array(2117661382) index="0" unique_id=106028540]
+bones/0/position = Vector3(0, -8.9489535e-05, -0.7675167)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/rotation = Quaternion(0.7071068, -1.1520235e-07, -1.1520235e-07, 0.7071068)
+bones/2/rotation = Quaternion(0.47427693, -0.47427705, -0.5244629, 0.52446294)
+bones/3/rotation = Quaternion(0.47427723, 0.4742773, 0.5244627, 0.5244627)
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(612175813) index="0" unique_id=1525200275]
+root_node = NodePath("../..")
+tree_root = SubResource("AnimationNodeStateMachine_ae80x")
+anim_player = NodePath("..")
