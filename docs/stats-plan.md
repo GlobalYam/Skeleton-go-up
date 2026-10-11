@@ -50,10 +50,10 @@ hooks instead of one.
 class_name ItemEffect
 extends Resource
 
-func modify_stats(_stats: Resource, _stacks: int) -> void:
+func modify_stats(_stats: Resource) -> void:
 	pass
 
-func modify_attack(_attack: Attack, _stacks: int) -> void:
+func modify_attack(_attack: Attack) -> void:
 	pass
 ```
 
@@ -75,8 +75,8 @@ extends ItemEffect
 @export var stat: StringName
 @export var amount: float
 
-func modify_stats(stats: Resource, stacks: int) -> void:
-	stats.set(stat, stats.get(stat) + amount * stacks)
+func modify_stats(stats: Resource) -> void:
+	stats.set(stat, stats.get(stat) + amount)
 ```
 
 ```gdscript
@@ -85,13 +85,32 @@ extends ItemEffect
 
 @export var amount: float
 
-func modify_attack(attack: Attack, stacks: int) -> void:
-	attack.damage += amount * stacks
+func modify_attack(attack: Attack) -> void:
+	attack.damage += amount
 ```
 
 An unusual item is one new script plus one `.tres`, and everything it does is
 readable in that script. More hooks, such as one for when an attack lands, are
 added to `ItemEffect` when the first item needs them.
+
+### Every item exists on its own
+
+There are no stacks. Two health rings are two items, and each one is its own
+entry in the arrays of effects its owner runs. An effect therefore never needs
+to know how many of its item there are: the hook is simply called once per item.
+
+The owner keeps one array of effects per hook. The arrays are rebuilt whenever
+the inventory changes, by walking the equipped items in order and appending
+each item's effects. The hooks then run through their array from first to last,
+so the order of the items is the order their effects apply in.
+
+The head slot will hold an array of items instead of a single one. Each item in
+it adds its effects to the arrays in the order the items sit in the slot.
+
+Stacking in today's code is a placeholder for this. `InventoryItem.quantity`,
+`ItemData.is_stackable`, the merging in `InventoryManager`, and the multiplying
+by stack size in `PlayerStats` all go away, and are marked as placeholders in
+their comments.
 
 ---
 
@@ -121,11 +140,16 @@ A new weapon is one `.tres` file.
 | How items carry behaviour | A list of effects on the item | One script per item |
 | How attacks differ in shape | One attack scene sized by data | One attack scene per weapon |
 | Where enemy attack timing lives | `EnemyStats` | The state nodes |
+| How several of one item work | Each item exists on its own and runs its own effects | Stacks with a quantity |
+| What order effects apply in | The order of the items, slot by slot and within a slot | A fixed order per kind of effect |
 
 Still open:
 
-- **Order of effects.** Adding and multiplying give different results depending
-  on order. Simplest is add-only until an item needs a multiplier.
+- **Adding and multiplying.** Effects apply in item order, so an item that
+  multiplies gives a different result depending on where it sits. Simplest is
+  add-only until an item needs a multiplier.
+- **Which other slots hold arrays.** The head slot will. Whether the rest do the
+  same is not decided.
 - **Whether enemies carry items.** The hooks allow it; nothing needs it yet.
 
 ---
@@ -142,9 +166,10 @@ Each step is small enough to review on its own and leaves the game playable.
 | 4 | `modify_stats`: stats are rebuilt by calling the hook on equipped items. Existing items are converted to `StatBonusEffect`, and the `bonus_*` fields on `EquipmentData` are deleted | Not started |
 | 5 | `modify_attack`: the weapon calls the hook on every new attack. Attack rings become `AttackDamageEffect` | Not started |
 | 6 | Equipping a weapon hands its data to the `Weapon` component | Not started |
-| 7 | Unused stats are removed, current health moves into `HealthComponent`, and the save file stores item ids instead of stats | Not started |
+| 7 | Stacking is removed. Each item is its own entry, and the head slot holds an array of items | Not started |
+| 8 | Unused stats are removed, current health moves into `HealthComponent`, and the save file stores item ids instead of stats | Not started |
 
-Steps 4 to 6 need the inventory changes from `demo1` on the branch first.
+Steps 4 to 7 build on the inventory changes from `demo1`, which are on the branch.
 
 ### Starting point in code
 
@@ -160,6 +185,7 @@ Three pieces of step 2 and step 4 exist as declarations only. Nothing reads them
 
 - New items can keep using the `bonus_max_health` and `bonus_move_speed` fields.
   Step 4 converts them mechanically.
+- Avoid building on stacks or `quantity`. Step 7 removes them.
 - Avoid new code that reads `total_attack`, `total_attack_speed`,
   `total_attack_size`, `total_crit_chance`, `total_crit_multi` or
   `total_life_steal`. Those are the numbers that move.

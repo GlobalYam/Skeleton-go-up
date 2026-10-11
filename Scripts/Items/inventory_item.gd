@@ -5,6 +5,7 @@ extends RefCounted
 @export var data: ItemData
 
 #Quantity in inventory
+# Placeholder: goes away with stacking, once each item exists on its own in its owner's effect arrays
 var quantity: int = 1
 
 #Affixes

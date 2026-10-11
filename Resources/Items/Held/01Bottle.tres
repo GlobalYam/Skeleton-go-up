@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="Texture2D" uid="uid://2d42tsu3jka8" path="res://Assets/2D/UI/ItemIcons/bottle.PNG" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://c5v32skhhiqev" path="res://Assets/3D/pickups/bottle.glb" id="3_model"]
+
+[resource]
+script = ExtResource("1_equip")
+equipment_slot_type = 1
+bonus_max_health = 2.0
+bonus_life_steal = 0.1
+id = "13"
+item_name = "Bottle"
+description = "Something to keep you going."
+model = ExtResource("3_model")
+icon = ExtResource("2_icon")
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -35,6 +35,12 @@ func on_interact():
 		DebugUI.print("Backpack full: " + item_data.item_name)
 		return
 	
+	# A new item is put on straight away if a slot of its kind is free, otherwise it stays in
+	# the backpack. A stacked item has merged into a stack the player already has (placeholder,
+	# see InventoryManager._add_to_existing_stack)
+	if inventory_item in inventory.storage:
+		inventory.equip_to_free_slot(inventory_item)
+	
 	is_taken = true
 	DebugUI.print("Picked up: " + item_data.item_name)
 	queue_free()

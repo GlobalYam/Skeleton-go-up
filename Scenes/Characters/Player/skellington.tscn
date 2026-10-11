@@ -23,7 +23,6 @@
 
 [sub_resource type="Resource" id="Resource_7acsu"]
 script = ExtResource("3_wccgu")
-base_max_health = 6.0
 metadata/_custom_type_script = "uid://ch5mcc36ibxsg"
 
 [sub_resource type="Resource" id="Resource_ujfka"]
