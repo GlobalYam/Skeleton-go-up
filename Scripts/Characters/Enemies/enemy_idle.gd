@@ -1,6 +1,9 @@
 extends EnemyState
 class_name  EnemyIdle
 
+## Starting point for an enemy's behaviour after spawning or taking damage.
+## Falls until it has landed, then goes on to chasing
+
 var enemy: Node
 var player = Player
 
@@ -14,3 +17,8 @@ func physics_update(_delta: float):
 		enemy.velocity += enemy.get_gravity() * _delta
 	else:
 		enemy.velocity = Vector3.ZERO
+		state_transitioned.emit(self, "enemycombat")
+
+
+func _on_health_component_damage_taken() -> void:
+	state_transitioned.emit(self, "enemyhurt")

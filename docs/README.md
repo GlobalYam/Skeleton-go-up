@@ -43,6 +43,7 @@ material; read them when you touch those systems.
 | [Enemies](enemies.md) | The `NavigationAgent3D`-based enemy AI, its three states, navigation, the placeholder Slime scene, dead code |
 | [UI & interaction](ui.md) | Main menu, pause menu, `GameUI` HUD, interact components, shopkeeper dialogue, `DebugUI` |
 | [Save & stats](save-and-stats.md) | `SaveGame`, `PlayerStats` (base/bonus/total), `GameData`, `SaveManager`, `SettingsManager`, the duck-typed bridge, adding a stat, the on-disk format |
+| [Stats, items and weapons: the plan](stats-plan.md) | Where each number lives, item effects as strategies, weapons as items, the steps to get there |
 | [Inventory](inventory.md) | `ItemData`, `EquipmentData`, `EquipmentSlot`, `InventoryManager`, the sword, the id-registry save design, what is left |
 | [Item drops, inventory UI, and weapon visuals](item-drops-and-inventory-ui.md) | Pickup scenes, physics layers, room and enemy drops, the inventory panel, icons, the hand socket, and saving it all |
 | [Conventions & gotchas](conventions.md) | Scene dependency cycles, pausing, `class_name` vs autoload names, duck-typed contracts, renaming shared properties, path casing |

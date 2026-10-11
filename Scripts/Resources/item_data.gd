@@ -8,3 +8,5 @@ extends Resource
 @export var icon: Texture2D
 @export var is_stackable: bool = false
 @export var max_stack_size: int = 1
+## What the item does, see ItemEffect. Not read yet, see docs/stats-plan.md
+@export var effects: Array[ItemEffect] = []
