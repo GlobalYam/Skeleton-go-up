@@ -1,9 +1,13 @@
 extends Node3D
 
 @onready var level_container: Node3D = $LevelContainer
-@onready var player: Player = $Player
-
+@onready var directional_light_3d: DirectionalLight3D = $DirectionalLight3D
+#TODO: Fix the level loading. this is a ducttape solution for now to get the new hub working first -K
+@onready var hub: Node3D = $LevelContainer/Hub
 @export var game_data: GameData
+
+@export var player_scene: PackedScene 
+var player: Player
 
 var accumulated_play_time: float = 0.0
 var enemies_killed_amount: int = 0
@@ -11,6 +15,12 @@ var enemies_killed_dict: Dictionary = {}
 
 
 func _ready() -> void:
+	#Spawn the player
+	print("monke: ", player_scene)
+	if player_scene != null:
+		player = player_scene.instantiate() as Player
+		add_child(player)
+		player.global_position = get_spawn_point().global_position
 	RunManager.room_change_requested.connect(_on_room_change_requested)
 
 func _process(delta: float) -> void:
@@ -19,11 +29,20 @@ func _process(delta: float) -> void:
 func enemies_killed():
 	enemies_killed_amount += 1
 
+func get_spawn_point() -> Marker3D:
+	return hub.get_node_or_null("SpawnPoint")
+
 func _on_room_change_requested(data: RoomData) -> void:
+	if data == null:
+		return
 	# 1. Clear existing level nodes under Levels container
 	for child in level_container.get_children():
 		child.queue_free()
 	# 2. Instantiate and add the new level room scene
+	if data.room_name == "hub":
+		directional_light_3d.visible = false
+	else:
+		directional_light_3d.visible = true
 	var new_level = data.room_scene.instantiate() as BaseRoom
 	new_level.room_data = data
 	level_container.add_child(new_level)

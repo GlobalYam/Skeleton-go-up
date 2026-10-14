@@ -22,16 +22,16 @@ glow_enabled = true
 [node name="GameManager" type="Node3D" unique_id=1972504607 groups=["game_manager"]]
 script = ExtResource("1_phsio")
 game_data = ExtResource("2_6lden")
+player_scene = ExtResource("3_hqrb7")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=93483638]
 environment = SubResource("Environment_phsio")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=628224538]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=380869969]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+visible = false
 shadow_enabled = true
 
 [node name="LevelContainer" type="Node3D" parent="." unique_id=1725111567]
 
 [node name="Hub" parent="LevelContainer" unique_id=1580409516 instance=ExtResource("1_fsqmu")]
-
-[node name="Player" parent="." unique_id=1593624726 instance=ExtResource("3_hqrb7")]

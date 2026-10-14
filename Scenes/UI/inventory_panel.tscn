@@ -263,6 +263,7 @@ alignment = 1
 
 [node name="Sort" type="Button" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox/Header" unique_id=993170826]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="Hint" type="Label" parent="CenterContainer/Panel/Columns/CenterColumn/BagPanel/BagBox" unique_id=375729456]

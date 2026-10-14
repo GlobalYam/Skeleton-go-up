@@ -5,7 +5,7 @@ signal cash_changed(amount: int)
 
 
 @export var pickup_scene: PackedScene
-@export var camera: Camera3D
+@export var camera_3d: Camera3D
 
 @export_category("Player Stats")
 #NOTE: This could be used as a class system if we have time at the end, 

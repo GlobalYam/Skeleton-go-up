@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bpc4fa1qvm7tk"]
+
+[ext_resource type="Material" uid="uid://bgkt660eb6s78" path="res://Assets/Materials/PrototypeOrange.tres" id="1_65uxd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1w01q"]
+size = Vector3(0.26574707, 0.38671875, 0.24157715)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wig4h"]
+transparency = 1
+blend_mode = 2
+albedo_color = Color(1, 0.7490196, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nc73r"]
+top_radius = 0.001
+bottom_radius = 0.1
+height = 0.21966553
+
+[node name="Torch" type="Node3D" unique_id=1784167117]
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1365803776]
+material_override = ExtResource("1_65uxd")
+mesh = SubResource("BoxMesh_1w01q")
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="." unique_id=485400073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34956923, 0)
+light_color = Color(1, 0.7490196, 0, 1)
+omni_range = 7.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=770497298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.303, 0)
+material_override = SubResource("StandardMaterial3D_wig4h")
+mesh = SubResource("CylinderMesh_nc73r")
