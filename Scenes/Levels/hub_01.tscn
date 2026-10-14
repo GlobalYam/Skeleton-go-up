@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://1xgq4aeanwso" path="res://Assets/3D/blender_files/hub_walls.blend" id="1_7v46b"]
 [ext_resource type="PackedScene" uid="uid://bbbw8lmeiwxxy" path="res://Scenes/Characters/NPC/Shopkeeper.tscn" id="3_tlhdx"]
+[ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="4_0rc6h"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/Hub_scenes/arch.tscn" id="5_qmqtj"]
 
 [node name="Hub01" type="Node3D" unique_id=1056206203]
@@ -11,7 +12,7 @@
 [node name="Shopkeeper" parent="." unique_id=1288696147 instance=ExtResource("3_tlhdx")]
 transform = Transform3D(-0.5468201, 0, 0.8372502, 0, 1, 0, -0.8372502, 0, -0.5468201, -2.8814352, 0.3057959, 1.0046787)
 
-[node name="Skeleton3D" parent="Shopkeeper/skeleton/skeleton-skeleton" parent_id_path=PackedInt32Array(1288696147, 108470225, 896819248) index="0" unique_id=534267903]
+[node name="Skeleton3D" parent="Shopkeeper/skeleton/skeleton-skeleton" parent_id_path=PackedInt32Array(1288696147, 108470225, 1356032168) index="0" unique_id=1322542385]
 bones/6/position = Vector3(0.0013780934, 0.0013091881, 0.00032155498)
 bones/6/scale = Vector3(1.0000001, 1.0000001, 1)
 bones/7/position = Vector3(7.541398e-11, 0.0023875907, -2.3200117e-10)
@@ -49,7 +50,9 @@ bones/36/scale = Vector3(1, 1.0000004, 1.0000073)
 [node name="Arch" parent="." unique_id=1690111666 instance=ExtResource("5_qmqtj")]
 transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, 0.17248058, 0, 3.846112)
 
+[node name="Player" parent="." unique_id=1593624726 instance=ExtResource("4_0rc6h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008456707, 4.7683716e-07, -2.6312428)
+
 [editable path="Shopkeeper"]
 [editable path="Shopkeeper/skeleton"]
 [editable path="Shopkeeper/InteractComponent"]
-[editable path="Shopkeeper/ItemPickup/InteractComponent"]
