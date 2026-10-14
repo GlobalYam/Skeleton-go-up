@@ -3,9 +3,8 @@ extends CharacterBody3D
 
 @onready var animation_player: AnimationPlayer = $skeleton/AnimationPlayer
 
-
-
 var game_ui: GameUI
+
 var dialogue_options: Array = [
 	"Who are you?",
 	"I am Mr. Bones, i will eat your bones!", 
@@ -19,10 +18,8 @@ var dialogue_options: Array = [
 	i have been stuck here for 6000 years"
 ]
 
-func _ready() -> void:
-	game_ui = get_tree().get_first_node_in_group("game_ui")
-
 func on_interact() -> void:
+	game_ui = get_tree().get_first_node_in_group("game_ui")
 	if game_ui != null:
 		animation_player.play("skeleton-skeleton|taunt")
 		game_ui.dialogue_label_text(dialogue_options.pick_random())

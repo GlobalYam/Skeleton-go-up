@@ -19,8 +19,8 @@ func _ready() -> void:
 	print("monke: ", player_scene)
 	if player_scene != null:
 		player = player_scene.instantiate() as Player
-		player.global_position = get_spawn_point().global_position
 		add_child(player)
+		player.global_position = get_spawn_point().global_position
 	RunManager.room_change_requested.connect(_on_room_change_requested)
 
 func _process(delta: float) -> void:

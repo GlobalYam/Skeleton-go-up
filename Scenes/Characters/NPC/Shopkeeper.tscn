@@ -8,6 +8,9 @@
 radius = 0.27294922
 height = 1.2
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_fvi77"]
+radius = 1.0
+
 [node name="Shopkeeper" type="CharacterBody3D" unique_id=1288696147]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 collision_layer = 8
@@ -49,6 +52,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("CapsuleShape3D_nc73r")
 
 [node name="InteractComponent" parent="." unique_id=323412 instance=ExtResource("2_v6xev")]
+
+[node name="CollisionShape3D" parent="InteractComponent" index="0" unique_id=1745635803]
+shape = SubResource("SphereShape3D_fvi77")
 
 [editable path="skeleton"]
 [editable path="InteractComponent"]

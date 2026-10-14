@@ -8,7 +8,7 @@ Bugs:
 		it will pause but get destroyed while the game is still paused and the engine is paused
 	Inventory Sort button: you cant close the inventory panel if you click it. Hiding it fixes things, 
 		and can be removed if unnessecary, i think it was left unfinished
-	IMPORTANT, Shopkeeper doesnt work.
+		
 Features:
 	HitStopManager Autoload: 1 function hit_stop(duration: float) which pauses the engine called from healthcomponent 
 		with camera shake and a new camera_3d.gd script, could add character color flash later
