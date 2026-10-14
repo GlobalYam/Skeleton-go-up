@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://do33to7n4ofmj"]
 
 [ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
-[ext_resource type="Resource" path="res://Resources/Characters/Enemy/bat_stats.tres" id="2_stats"]
+[ext_resource type="Resource" uid="uid://dcwn35ljtlgui" path="res://Resources/Characters/Enemy/bat_stats.tres" id="2_stats"]
 [ext_resource type="PackedScene" uid="uid://dyu8awam2u4am" path="res://Scenes/Characters/Enemies/bat.tscn" id="3_model"]
 [ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="4_machine"]
 [ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/enemy_idle.gd" id="5_idle"]
@@ -42,7 +42,7 @@ script = ExtResource("6_combat")
 [node name="EnemyWindup" type="Node" parent="StateMachine" unique_id=1755105551]
 script = ExtResource("7_attack")
 
-[node name="EnemyRecovery" type="Node" parent="StateMachine"]
+[node name="EnemyRecovery" type="Node" parent="StateMachine" unique_id=462617349]
 script = ExtResource("13_recovery")
 
 [node name="EnemyHurt" type="Node" parent="StateMachine" unique_id=191890882]

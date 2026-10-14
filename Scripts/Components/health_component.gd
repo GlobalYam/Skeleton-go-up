@@ -21,6 +21,7 @@ func take_damage(amount: float) -> void:
 			return
 	stance_damage = 0.0
 	damage_taken.emit()
+	HitStopManager.hit_stop(0.08)
 	if get_parent().stats.current_health <= 0:
 		pass
 
