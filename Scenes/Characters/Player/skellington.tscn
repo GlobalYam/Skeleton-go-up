@@ -46,12 +46,12 @@ metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wig4h"]
 height = 2.25
 
-[node name="Player" type="CharacterBody3D" unique_id=1593624726 node_paths=PackedStringArray("camera", "player_weapon") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1593624726 node_paths=PackedStringArray("camera_3d", "player_weapon") groups=["player"]]
 collision_layer = 2
 collision_mask = 125
 script = ExtResource("1_pbcyh")
 pickup_scene = ExtResource("2_k2qj0")
-camera = NodePath("Camera3D")
+camera_3d = NodePath("Camera3D")
 stats = SubResource("Resource_7acsu")
 player_weapon = NodePath("WeaponComponent")
 
