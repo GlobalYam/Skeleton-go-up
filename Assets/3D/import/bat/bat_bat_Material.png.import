@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7agh0tbr8yrn"
-path.s3tc="res://.godot/imported/wall_tiles.png-8d1dda6424008511e201b26d83c5268d.s3tc.ctex"
+uid="uid://dtrwgtaei6lpr"
+path.s3tc="res://.godot/imported/bat_bat_Material.png-b778296d56c5b55ba842acdac4c8c114.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/3D/wall_tiles.png"
-dest_files=["res://.godot/imported/wall_tiles.png-8d1dda6424008511e201b26d83c5268d.s3tc.ctex"]
+source_file="res://Assets/3D/import/bat/bat_bat_Material.png"
+dest_files=["res://.godot/imported/bat_bat_Material.png-b778296d56c5b55ba842acdac4c8c114.s3tc.ctex"]
 
 [params]
 

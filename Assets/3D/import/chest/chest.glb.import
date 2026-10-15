@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://chocjqs0e0n0"
-path="res://.godot/imported/torch.glb-edbaa5347e9282f148055c5c76246199.scn"
+uid="uid://dhc6b63c2pvgj"
+path="res://.godot/imported/chest.glb-6236299ff83865ecd183e25cc6f7762e.scn"
 
 [deps]
 
-source_file="res://Assets/3D/glb_files/torch.glb"
-dest_files=["res://.godot/imported/torch.glb-edbaa5347e9282f148055c5c76246199.scn"]
+source_file="res://Assets/3D/import/chest/chest.glb"
+dest_files=["res://.godot/imported/chest.glb-6236299ff83865ecd183e25cc6f7762e.scn"]
 
 [params]
 
@@ -36,8 +36,8 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
-materials/extract_format=0
+materials/extract=1
+materials/extract_format=2
 materials/extract_path=""
 _subresources={}
 gltf/naming_version=2

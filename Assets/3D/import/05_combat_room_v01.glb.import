@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://clt8u7ho13q23"
-path="res://.godot/imported/training_dummy.glb-2e50c61141c2caa18b9053fa35834efb.scn"
+uid="uid://cbjoh7s1b1jw0"
+path="res://.godot/imported/05_combat_room_v01.glb-e2399d2fecdf6ad4a199e8271914bde9.scn"
 
 [deps]
 
-source_file="res://Assets/3D/glb_files/training_dummy.glb"
-dest_files=["res://.godot/imported/training_dummy.glb-2e50c61141c2caa18b9053fa35834efb.scn"]
+source_file="res://Assets/3D/import/05_combat_room_v01.glb"
+dest_files=["res://.godot/imported/05_combat_room_v01.glb-e2399d2fecdf6ad4a199e8271914bde9.scn"]
 
 [params]
 

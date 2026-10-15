@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bvlqtf8t3nxoc"]
 
-[ext_resource type="PackedScene" uid="uid://clt8u7ho13q23" path="res://Assets/3D/glb_files/training_dummy.glb" id="1_jpjwl"]
+[ext_resource type="PackedScene" uid="uid://clt8u7ho13q23" path="res://Assets/3D/import/target_dummy/training_dummy.glb" id="1_jpjwl"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jpjwl"]
 animation = &"hit"

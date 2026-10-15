@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://whp6y0ue4daw"
-path="res://.godot/imported/hat.glb-3b524a8e89500401b06ad6f7dc7defe8.scn"
+uid="uid://chocjqs0e0n0"
+path="res://.godot/imported/torch.glb-281bf1f2b9231919c8cf2b4a5492d2e6.scn"
 
 [deps]
 
-source_file="res://Assets/3D/glb_files/hat.glb"
-dest_files=["res://.godot/imported/hat.glb-3b524a8e89500401b06ad6f7dc7defe8.scn"]
+source_file="res://Assets/3D/import/torch/torch.glb"
+dest_files=["res://.godot/imported/torch.glb-281bf1f2b9231919c8cf2b4a5492d2e6.scn"]
 
 [params]
 
@@ -36,8 +36,8 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
-materials/extract_format=0
+materials/extract=1
+materials/extract_format=2
 materials/extract_path=""
 _subresources={}
 gltf/naming_version=2

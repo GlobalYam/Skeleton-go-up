@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0lps5kvot4af"
-path.s3tc="res://.godot/imported/Ghost_BaseColor.png-66e4a5ec98502f4d223896440edefaed.s3tc.ctex"
+uid="uid://dihmlh3qu4r20"
+path.s3tc="res://.godot/imported/training_dummy_training_dummy_02_TargetDummy_BaseColor.png-0a27815a44ce20bb805be2844b3d3fcb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "b4fd2298b36dd1b61fdf29259ffe0b8e"
+}
 
 [deps]
 
-source_file="res://Assets/3D/glb_files/Ghost_BaseColor.png"
-dest_files=["res://.godot/imported/Ghost_BaseColor.png-66e4a5ec98502f4d223896440edefaed.s3tc.ctex"]
+source_file="res://Assets/3D/import/target_dummy/training_dummy_training_dummy_02_TargetDummy_BaseColor.png"
+dest_files=["res://.godot/imported/training_dummy_training_dummy_02_TargetDummy_BaseColor.png-0a27815a44ce20bb805be2844b3d3fcb.s3tc.ctex"]
 
 [params]
 

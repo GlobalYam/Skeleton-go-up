@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtrwgtaei6lpr"
-path.s3tc="res://.godot/imported/bat_bat_Material.png-7c7b6c97b4630b63edc60f8c337ae091.s3tc.ctex"
+uid="uid://1xlv004yj3hw"
+path.s3tc="res://.godot/imported/chest_chest_Material.png-b6b2cdd8b402ef5bc6b4c0d3bd84c014.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "906c7774911ad42ba05b53ddbacec665"
+}
 
 [deps]
 
-source_file="res://Assets/3D/glb_files/bat_bat_Material.png"
-dest_files=["res://.godot/imported/bat_bat_Material.png-7c7b6c97b4630b63edc60f8c337ae091.s3tc.ctex"]
+source_file="res://Assets/3D/import/chest/chest_chest_Material.png"
+dest_files=["res://.godot/imported/chest_chest_Material.png-b6b2cdd8b402ef5bc6b4c0d3bd84c014.s3tc.ctex"]
 
 [params]
 

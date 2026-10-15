@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dhc6b63c2pvgj"
-path="res://.godot/imported/chest.glb-995546431f7d3cdd640a5693c14a1823.scn"
+uid="uid://cmcdnjukfdkv5"
+path="res://.godot/imported/displaybox.glb-796c8f922eacf545d60df2d1cd7e2f77.scn"
 
 [deps]
 
-source_file="res://Assets/3D/glb_files/chest.glb"
-dest_files=["res://.godot/imported/chest.glb-995546431f7d3cdd640a5693c14a1823.scn"]
+source_file="res://Assets/3D/import/display_box/displaybox.glb"
+dest_files=["res://.godot/imported/displaybox.glb-796c8f922eacf545d60df2d1cd7e2f77.scn"]
 
 [params]
 
@@ -36,8 +36,8 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=1
-materials/extract_format=2
+materials/extract=0
+materials/extract_format=0
 materials/extract_path=""
 _subresources={}
 gltf/naming_version=2

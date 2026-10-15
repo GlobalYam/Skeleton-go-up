@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqgs380k5cawo"]
 
-[ext_resource type="PackedScene" uid="uid://dhc6b63c2pvgj" path="res://Assets/3D/glb_files/chest.glb" id="1_x2sv4"]
+[ext_resource type="PackedScene" uid="uid://dhc6b63c2pvgj" path="res://Assets/3D/import/chest/chest.glb" id="1_x2sv4"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x2sv4"]
 animation = &"closed"
@@ -25,13 +25,13 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dfekp"]
 switch_mode = 2
-advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jy7ja"]
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ae80x"]
-states/Start/position = Vector2(115, 125)
+states/End/position = Vector2(737, 125)
+states/Start/position = Vector2(119, 146)
 states/closed/node = SubResource("AnimationNodeAnimation_x2sv4")
 states/closed/position = Vector2(304, 146)
 states/idle/node = SubResource("AnimationNodeAnimation_e3wa2")
@@ -44,13 +44,6 @@ transitions = ["closed", "idle", SubResource("AnimationNodeStateMachineTransitio
 graph_offset = Vector2(-193, -87)
 
 [node name="chest" unique_id=475373438 instance=ExtResource("1_x2sv4")]
-
-[node name="Skeleton3D" parent="chest_rig" parent_id_path=PackedInt32Array(2117661382) index="0" unique_id=106028540]
-bones/0/position = Vector3(0, -8.9489535e-05, -0.7675167)
-bones/0/scale = Vector3(1, 1, 1)
-bones/1/rotation = Quaternion(0.7071068, -1.1520235e-07, -1.1520235e-07, 0.7071068)
-bones/2/rotation = Quaternion(0.47427693, -0.47427705, -0.5244629, 0.52446294)
-bones/3/rotation = Quaternion(0.47427723, 0.4742773, 0.5244627, 0.5244627)
 
 [node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(612175813) index="0" unique_id=1525200275]
 root_node = NodePath("../..")

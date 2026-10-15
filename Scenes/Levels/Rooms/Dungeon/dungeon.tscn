@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3wof5nxy15a1"]
 
-[ext_resource type="PackedScene" uid="uid://dnkb853238dw6" path="res://Assets/3D/dungeon_door.tscn" id="1_d2g3r"]
+[ext_resource type="PackedScene" uid="uid://dnkb853238dw6" path="res://Assets/3D/asset_scenes/dungeon_door.tscn" id="1_d2g3r"]
 
 [node name="Dungeon" type="Node3D" unique_id=763719374]
 

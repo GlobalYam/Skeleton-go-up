@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://csuxkpcbleovt"]
+
+[ext_resource type="PackedScene" uid="uid://chocjqs0e0n0" path="res://Assets/3D/import/torch/torch.glb" id="1_3qwku"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_saldv"]
+emission_shape = 2
+emission_sphere_radius = 0.1
+gravity = Vector3(0, 0.01, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 0.009997765
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.009997765
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 0.19999775
+damping_max = 0.1
+scale_min = 0.01
+scale_max = 0.049999997
+collision_mode = 2
+
+[sub_resource type="Gradient" id="Gradient_3qwku"]
+offsets = PackedFloat32Array(0, 0.5542522, 0.8973607, 1)
+colors = PackedColorArray(0.99607843, 0.94509804, 0.078431375, 1, 0.95631546, 0.4979142, 0.23208594, 1, 0.9961568, 0.95582825, 0.9324416, 0.087976515, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d86bf"]
+gradient = SubResource("Gradient_3qwku")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_akqfp"]
+transparency = 2
+alpha_scissor_threshold = 0.897
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_d86bf")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ae80x"]
+material = SubResource("StandardMaterial3D_akqfp")
+
+[node name="torch2" unique_id=423591546 instance=ExtResource("1_3qwku")]
+
+[node name="floating_particles" type="GPUParticles3D" parent="." index="2" unique_id=1477525743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41178915, 0)
+amount = 10
+lifetime = 6.37
+speed_scale = 0.05
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_saldv")
+draw_pass_1 = SubResource("QuadMesh_ae80x")

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cmcdnjukfdkv5"
-path="res://.godot/imported/displaybox.glb-efc546a5f7a3c884dd89bc2d161ee525.scn"
+uid="uid://clt8u7ho13q23"
+path="res://.godot/imported/training_dummy.glb-e5c8ca594b805e945c2e15e5ca4a6b07.scn"
 
 [deps]
 
-source_file="res://Assets/3D/glb_files/displaybox.glb"
-dest_files=["res://.godot/imported/displaybox.glb-efc546a5f7a3c884dd89bc2d161ee525.scn"]
+source_file="res://Assets/3D/import/target_dummy/training_dummy.glb"
+dest_files=["res://.godot/imported/training_dummy.glb-e5c8ca594b805e945c2e15e5ca4a6b07.scn"]
 
 [params]
 

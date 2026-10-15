@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1xlv004yj3hw"
-path.s3tc="res://.godot/imported/chest_chest_Material.png-c20c3eb2ae981b2cd6c97313dfcdc0af.s3tc.ctex"
+uid="uid://ckwaxxtcsgqbl"
+path.s3tc="res://.godot/imported/05_combat_room_v01_wall_rocks_stones_BaseColor.png-ccbe232e654affd72f995f8d4d713d6e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "906c7774911ad42ba05b53ddbacec665"
+"md5": "432cc8466a0c3fa8a0b392b2040047b4"
 }
 
 [deps]
 
-source_file="res://Assets/3D/glb_files/chest_chest_Material.png"
-dest_files=["res://.godot/imported/chest_chest_Material.png-c20c3eb2ae981b2cd6c97313dfcdc0af.s3tc.ctex"]
+source_file="res://Assets/3D/import/05_combat_room_v01_wall_rocks_stones_BaseColor.png"
+dest_files=["res://.godot/imported/05_combat_room_v01_wall_rocks_stones_BaseColor.png-ccbe232e654affd72f995f8d4d713d6e.s3tc.ctex"]
 
 [params]
 

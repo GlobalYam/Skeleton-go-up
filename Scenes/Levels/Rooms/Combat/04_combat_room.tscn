@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://yhhjeed1le5a"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_avwi5"]
-[ext_resource type="PackedScene" uid="uid://dlcue1bvx5c5t" path="res://Assets/3D/frog_statue.gltf" id="1_fsbx1"]
-[ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/pillar.tscn" id="1_ru5yo"]
+[ext_resource type="PackedScene" uid="uid://dlcue1bvx5c5t" path="res://Assets/3D/import/frog_statue.gltf" id="1_fsbx1"]
+[ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/asset_scenes/pillar.tscn" id="1_ru5yo"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_gy3fa"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="6_5ed5t"]

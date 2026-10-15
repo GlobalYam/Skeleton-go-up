@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dlcue1bvx5c5t"
-path="res://.godot/imported/frog_statue.gltf-382ca61f9f11cf62375a690e0bd01ab6.scn"
+uid="uid://jh1i4j0qsaj0"
+path="res://.godot/imported/hat.glb-f5f3859babd35c77fda1db76b7fc0ff8.scn"
 
 [deps]
 
-source_file="res://Assets/3D/frog_statue.gltf"
-dest_files=["res://.godot/imported/frog_statue.gltf-382ca61f9f11cf62375a690e0bd01ab6.scn"]
+source_file="res://Assets/3D/pickups/hat.glb"
+dest_files=["res://.godot/imported/hat.glb-f5f3859babd35c77fda1db76b7fc0ff8.scn"]
 
 [params]
 

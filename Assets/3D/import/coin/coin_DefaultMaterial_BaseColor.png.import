@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qa8pje728gp8"
-path.s3tc="res://.godot/imported/floor_tiles.png-bf296daa3b0dd41aed99e68032ddc4e7.s3tc.ctex"
+uid="uid://bcpbbs5yc50ev"
+path.s3tc="res://.godot/imported/coin_DefaultMaterial_BaseColor.png-22505f0e098b6a19d9a0b0af651c5c37.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/3D/floor_tiles.png"
-dest_files=["res://.godot/imported/floor_tiles.png-bf296daa3b0dd41aed99e68032ddc4e7.s3tc.ctex"]
+source_file="res://Assets/3D/import/coin/coin_DefaultMaterial_BaseColor.png"
+dest_files=["res://.godot/imported/coin_DefaultMaterial_BaseColor.png-22505f0e098b6a19d9a0b0af651c5c37.s3tc.ctex"]
 
 [params]
 

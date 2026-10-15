@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://24ep4etcnrpj"
-path.s3tc="res://.godot/imported/displaybox_displaybox_DefaultMaterial_BaseColor.png-157bc02a4f60de30a08f1f5373b99d8b.s3tc.ctex"
+uid="uid://c7agh0tbr8yrn"
+path.s3tc="res://.godot/imported/wall_tiles.png-20d5e2b4d9e26f4f711a3443d774c712.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "cd05b85ad6300fe7d3bf3ca5778a7f4f"
-}
 
 [deps]
 
-source_file="res://Assets/3D/glb_files/displaybox_displaybox_DefaultMaterial_BaseColor.png"
-dest_files=["res://.godot/imported/displaybox_displaybox_DefaultMaterial_BaseColor.png-157bc02a4f60de30a08f1f5373b99d8b.s3tc.ctex"]
+source_file="res://Assets/2D/tile_textures/wall_tiles.png"
+dest_files=["res://.godot/imported/wall_tiles.png-20d5e2b4d9e26f4f711a3443d774c712.s3tc.ctex"]
 
 [params]
 
