@@ -147,12 +147,13 @@ func populate_save_data(target: PlayerStats) -> void:
 	target.base_crit_multi   = stats.base_crit_multi
 	target.base_iframes      = stats.base_iframes
 	target.base_life_steal   = stats.base_life_steal
-	target.inventory         = inventory_manager.export_inventory()
+	target.equipped_ids      = inventory_manager.export_equipped_ids()
+	target.storage_ids      = inventory_manager.export_storage_ids()
 
 func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
 		print("Save not loaded. No source in load_from_save_data.")
 		return
 	stats = source.duplicate(true) as PlayerStats
-	inventory_manager.restore_inventory(source.inventory)
+	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
 	_on_inventory_changed()
