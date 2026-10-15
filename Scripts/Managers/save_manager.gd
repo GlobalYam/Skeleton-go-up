@@ -36,6 +36,7 @@ func load_game(slot: int) -> bool:
 		return false
 	
 	if res.version != SaveGame.CURRENT_VERSION:
+
 		push_warning("Save at %s is version %d, expected %d — discarding"
 			% [file_path, res.version, SaveGame.CURRENT_VERSION])
 		return false

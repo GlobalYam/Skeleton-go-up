@@ -37,6 +37,7 @@ signal drag_started(widget: SlotWidget)
 var _item: InventoryItem = null
 var _drop_ready := false
 var _cooldown_total: float = 1.0
+var _drag_payload: Variant = null
 
 func _ready() -> void:
 	mouse_entered.connect(func() -> void: hovered.emit(self))
@@ -142,8 +143,9 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	if item == null or not item.is_valid():
 		return null
 	set_drag_preview(_build_preview(item))
+	_drag_payload = {DRAG_KEY: true, "source": self, "item": item}
 	drag_started.emit(self)
-	return {DRAG_KEY: true, "source": self, "item": item}
+	return _drag_payload
 
 func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 	var within := Rect2(Vector2.ZERO, size).has_point(at_position)
@@ -163,7 +165,8 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	if not (data is Dictionary) or not data.has(DRAG_KEY):
 		return
 	_drop_ready = false
-	dropped_on.emit(self)
+	dropped_on.emit(self, data)
+	_drag_payload = null
 	refresh(_item)
 
 func _build_preview(item: InventoryItem) -> Control:
@@ -173,6 +176,7 @@ func _build_preview(item: InventoryItem) -> Control:
 	style.set_border_width_all(2)
 	style.border_color = _get_border_color()
 	style.set_corner_radius_all(6)
+	
 	box.add_theme_stylebox_override("panel", style)
 	box.modulate.a = 0.8
 	

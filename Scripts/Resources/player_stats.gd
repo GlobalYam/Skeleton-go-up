@@ -104,10 +104,8 @@ func update_equipment_bonuses(equipped_items: Array[InventoryItem]) -> void:
 
 static func get_stat_label(key: StringName) -> String:
 	var words := String(key).split("_")
-	print("ps.gd Words after split: ", words)
 	for i in words.size():
 		words[i] = words[i].capitalize()
-		print("ps.gd Words after capitalize in array: ", words[i])
 	return " ".join(words)
 
 func get_value(key: StringName) -> float:

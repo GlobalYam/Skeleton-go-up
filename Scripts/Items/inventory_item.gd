@@ -40,12 +40,6 @@ func can_stack_with(other: InventoryItem) -> bool:
 	return other != null and other.data == data \
 		and affixes.is_empty() and other.affixes.is_empty()
 
-func copy() -> InventoryItem:
-	var clone := InventoryItem.new(data, quantity)
-	clone.bonus_stats = bonus_stats.duplicate()
-	clone.affixes = affixes.duplicate()
-	return clone
-
 func start_cooldown(seconds: float) -> void:
 	cooldown_until_ms = (Time.get_ticks_msec() + int(seconds * 1000.0)) \
 		if seconds > 0.0 else 0
