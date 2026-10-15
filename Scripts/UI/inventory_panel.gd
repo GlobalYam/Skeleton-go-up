@@ -21,8 +21,7 @@ var inventory: InventoryManager
 var _bag_slots: Array[SlotWidget] = []
 var _gear_slots: Array[SlotWidget] = []
 var _stat_labels: Dictionary = {}
-
-var _hovered: int = -1
+var _hovered: SlotWidget = null 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -43,12 +42,40 @@ func refresh():
 		widget.refresh(inventory.equipment.get(widget.equip_slot))
 	_refresh_capacity()
 	_refresh_sheet()
-	if _hovered >= 0:
-		item_tooltip.show_for(_at(_hovered))
+	print(item_tooltip, _hovered, " - inventory_panel.gd:46")
+	if _hovered != null and is_instance_valid(_hovered):
+		_refresh_tooltip()
+	else:
+		_hovered = null
+		item_tooltip.hide()
 
 func _at(index: int) -> InventoryItem:
+	print(inventory.storage[index], " - inventory_panel.gd:49")
 	return inventory.storage[index] if index >= 0 and index < inventory.storage.size() else null
-	
+
+func _item_of(widget: SlotWidget) -> InventoryItem:
+	if widget == null:
+		return null
+	if widget.source == SlotWidget.Source.EQUIPMENT:
+		return inventory.equipment.get(widget.equip_slot) as InventoryItem
+	return _at(widget.slot_index)
+
+func _context_for(widget: SlotWidget, item: InventoryItem) -> Dictionary:
+	var context: Dictionary = {}
+	var worn: bool = widget.source == SlotWidget.Source.EQUIPMENT
+	context["from_equipment"] = worn
+	if item.is_equippable() and not worn:
+		var target := _target_slot_for(item)
+		context["target_slot"] = target
+		context["delta"] = preview_delta(item, target)
+	return context
+
+func _refresh_tooltip() -> void:
+	var item := _item_of(_hovered)
+	if item == null:
+		item_tooltip.hide()
+		return
+	item_tooltip.show_for(item, _context_for(_hovered, item))
 
 func _refresh_capacity():
 	var used: int = 0
@@ -73,21 +100,34 @@ func _refresh_sheet() -> void:
 			PlayerStats.format_key_value(key, total), suffix]
 		label.add_theme_color_override("font_color", Color("7ef29d") if not is_zero_approx(bonus) else Color("e8eaf0"))
 
-func preview_delta(candidate: InventoryItem) -> Dictionary:
+func preview_delta(candidate: InventoryItem, target: EquipmentSlot.Type) -> Dictionary:
 	if candidate == null or not candidate.is_equippable():
 		return {}
-	var stats: PlayerStats = player.stats
-	var scratch: PlayerStats = stats.duplicate(true)
-	var list: Array[InventoryItem] = inventory.get_equipped_items()
+	if target == EquipmentSlot.Type.NONE:
+		return {}
+	var current: InventoryItem = inventory.equipment.get(target) as InventoryItem
+	if current == candidate:
+		return {}
+	
+	var scratch: PlayerStats = player.stats.duplicate() as PlayerStats
+	var list: Array[InventoryItem] = []
+	for slot: EquipmentSlot.Type in inventory.equipment:
+		var worn: InventoryItem = equipment_item(slot)
+		if worn != null and worn != current:
+			list.append(worn)
 	list.append(candidate)
 	scratch.update_equipment_bonuses(list)
 	
 	var out: Dictionary = {}
 	for key: StringName in PlayerStats.STAT_ORDER:
-		var delta: float = scratch.get_bonus(key) - stats.get_bonus(key)
-		if not is_zero_approx(delta):
-			out[key] = delta
+		var change: float = scratch.get_bonus(key) - player.stats.get_bonus(key)
+		if not is_zero_approx(change):
+			out[key] = change
 	return out
+
+func equipment_item(slot: EquipmentSlot.Type) -> InventoryItem:
+	return null
+
 
 func _on_rejected(reason: String) -> void:
 	DebugUI.print(reason)
@@ -152,20 +192,24 @@ func _on_slot_primary(widget: SlotWidget) -> void:
 	refresh()
 
 func _on_slot_secondary(widget: SlotWidget) -> void:
-	pass
+	var item := _item_of(widget)
+	if item == null:
+		return
+	if player.has_method("drop_item"):
+		player.drop_item(item)
+	refresh()
 
 func _on_slot_hovered(widget: SlotWidget) -> void:
 	if widget == null:
 		return
-	_hovered = widget.slot_index
-	item_tooltip.show_for(_at(_hovered))
+	_hovered = widget
+	_refresh_tooltip()
 
 func _on_slot_unhovered(widget: SlotWidget) -> void:
-	if widget == null or widget.slot_index != _hovered:
+	if widget == null or widget != _hovered:
 		return
-	_hovered = -1
-	item_tooltip.hide_tooltip()
-	
+	_hovered = null
+	item_tooltip.hide()
 
 func _on_slot_dropped(widget: SlotWidget, payload: Variant) -> void:
 	if widget == null or not (payload is Dictionary) or not payload.has("source"):

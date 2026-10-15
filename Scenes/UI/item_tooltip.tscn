@@ -3,30 +3,37 @@
 [ext_resource type="Script" uid="uid://bhq6b5n8payeo" path="res://Scripts/UI/item_tooltip.gd" id="1_ruck2"]
 
 [node name="ItemTooltip" type="PanelContainer" unique_id=1183816238]
+z_index = 10
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 script = ExtResource("1_ruck2")
 
-[node name="Title" type="Label" parent="." unique_id=2051582688]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1261578197]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=2051582688]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Subtitle" type="Label" parent="." unique_id=808701164]
+[node name="Subtitle" type="Label" parent="VBoxContainer" unique_id=808701164]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="." unique_id=1267546508]
+[node name="Icon" type="TextureRect" parent="VBoxContainer" unique_id=1267546508]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Description" type="RichTextLabel" parent="." unique_id=626619608]
+[node name="Stats" type="RichTextLabel" parent="VBoxContainer" unique_id=1264238712]
 unique_name_in_owner = true
 layout_mode = 2
+bbcode_enabled = true
 
-[node name="Stats" type="RichTextLabel" parent="." unique_id=1264238712]
+[node name="Description" type="RichTextLabel" parent="VBoxContainer" unique_id=626619608]
 unique_name_in_owner = true
 layout_mode = 2
+bbcode_enabled = true
 
-[node name="Actions" type="Label" parent="." unique_id=1847637925]
+[node name="Actions" type="Label" parent="VBoxContainer" unique_id=1847637925]
 unique_name_in_owner = true
 layout_mode = 2

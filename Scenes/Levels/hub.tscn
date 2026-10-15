@@ -228,50 +228,52 @@ transform = Transform3D(1.8405902, 0, -0.7824497, 0, 2, 0, 0.7824497, 0, 1.84059
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1226423556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4481292, 0.071466506, 5.4116855)
 
-[node name="SwordPickup" parent="." unique_id=49424805 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9307785, 1, 13.364923)
+[node name="Items" type="Node3D" parent="." unique_id=1050819663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4591904, 1.0000005, 0.12955809)
+
+[node name="SwordPickup" parent="Items" unique_id=49424805 instance=ExtResource("7_pickup")]
 item_data = ExtResource("item_Sword")
 
-[node name="AxePickup" parent="." unique_id=514901863 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9307785, 1, 13.364923)
+[node name="AxePickup" parent="Items" unique_id=514901863 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 item_data = ExtResource("item_Axe")
 
-[node name="HelmetPickup" parent="." unique_id=422073319 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.930778, 1, 13.364923)
+[node name="HelmetPickup" parent="Items" unique_id=422073319 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0000005, 0, 0)
 item_data = ExtResource("item_Helmet")
 
-[node name="HatPickup" parent="." unique_id=83342097 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.930778, 1, 13.364923)
+[node name="HatPickup" parent="Items" unique_id=83342097 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0000005, 0, 0)
 item_data = ExtResource("item_Hat")
 
-[node name="GlassesPickup" parent="." unique_id=159408169 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.930778, 1, 13.364923)
+[node name="GlassesPickup" parent="Items" unique_id=159408169 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 item_data = ExtResource("item_Glasses")
 
-[node name="ChestplatePickup" parent="." unique_id=587018074 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.930778, 1, 13.364923)
+[node name="ChestplatePickup" parent="Items" unique_id=587018074 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 item_data = ExtResource("item_Chestplate")
 
-[node name="BeltPickup" parent="." unique_id=1729762650 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06922197, 1, 13.364923)
+[node name="BeltPickup" parent="Items" unique_id=1729762650 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.000001, 0, 0)
 item_data = ExtResource("item_Belt")
 
-[node name="SkirtPickup" parent="." unique_id=85802864 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.9307785, 1, 16.364922)
+[node name="SkirtPickup" parent="Items" unique_id=85802864 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.999999)
 item_data = ExtResource("item_Skirt")
 
-[node name="ShoesPickup" parent="." unique_id=67950375 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9307785, 1, 16.364922)
+[node name="ShoesPickup" parent="Items" unique_id=67950375 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2.999999)
 item_data = ExtResource("item_Shoes")
 
-[node name="BootsPickup" parent="." unique_id=64730352 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.930778, 1, 16.364922)
+[node name="BootsPickup" parent="Items" unique_id=64730352 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0000005, 0, 2.999999)
 item_data = ExtResource("item_Boots")
 
-[node name="BottlePickup" parent="." unique_id=1002135932 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.930778, 1, 16.364922)
+[node name="BottlePickup" parent="Items" unique_id=1002135932 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0000005, 0, 2.999999)
 item_data = ExtResource("item_Bottle")
 
-[node name="CanPickup" parent="." unique_id=1798460696 instance=ExtResource("7_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.930778, 1, 16.364922)
+[node name="CanPickup" parent="Items" unique_id=1798460696 instance=ExtResource("7_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2.999999)
 item_data = ExtResource("item_Can")
