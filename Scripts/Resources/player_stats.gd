@@ -17,6 +17,9 @@ extends Resource
 @export var base_life_steal: float = 0.0
 
 @export var inventory: Array[EquipmentData] = []
+@export var equipped_ids: Array[String] = []
+@export var storage_ids: Array[String] = []
+
 
 const STAT_ORDER: Array[StringName] = [
 	&"max_health", &"move_speed", &"attack", &"attack_speed", &"attack_size",

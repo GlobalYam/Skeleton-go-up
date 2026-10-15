@@ -34,12 +34,14 @@ vertical_alignment = 1
 [node name="Description" type="RichTextLabel" parent="VBoxContainer" unique_id=626619608]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
 bbcode_enabled = true
 fit_content = true
 
 [node name="Stats" type="RichTextLabel" parent="VBoxContainer" unique_id=1264238712]
 unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
 bbcode_enabled = true
 fit_content = true
 autowrap_mode = 0

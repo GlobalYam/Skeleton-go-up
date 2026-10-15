@@ -17,7 +17,7 @@ var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 	EquipmentSlot.Type.RING_1: null,
 	EquipmentSlot.Type.RING_2: null,
 }
-
+var _unknown_ids: PackedStringArray = []
 
 func _ready() -> void:
 	storage.resize(max_storage_slots)
@@ -205,27 +205,66 @@ func _sort_comparator(a: InventoryItem, b: InventoryItem, mode: SortMode) -> boo
 	if not is_zero_approx(primary):
 		return primary < 0
 	return String(a.data.id) < String(b.data.id)
-	
-func export_inventory() -> Array[EquipmentData]:
-	var out: Array[EquipmentData] = []
-	for slot in equipment:
+
+func export_equipped_ids() -> Array[String]:
+	var out: Array[String] = []
+	out.resize(int(EquipmentSlot.Type.RING_2) + 1)
+	for slot: EquipmentSlot.Type in equipment:
 		var item := equipment[slot] as InventoryItem
-		if item:
-			out.append(item.data as EquipmentData)
+		out[int(slot)] = "" if item == null or item.data == null else item.data.id 
 	return out
 
-func restore_inventory(items: Array[EquipmentData]) -> void:
+func export_storage_ids() -> Array[String]:
+	var out: Array[String] = []
+	out.resize(storage.size())
+	for i in storage.size():
+		var item := storage[i]
+		out[i] = "" if item == null or item.data == null else item.data.id
+	return out
+
+func restore_from_ids(equipped: Array[String], stored: Array[String]) -> void:
 	for slot in equipment:
 		equipment[slot] = null
-	for item in items:
-		if item == null:
+	storage.resize(maxi(max_storage_slots, stored.size()))
+	for i in storage.size():
+		storage[i] = null
+	
+	var last_slot: int = int(EquipmentSlot.Type.RING_2)
+	for i in mini(equipped.size(), last_slot + 1):
+		var id: String = equipped[i]
+		if id.is_empty():
 			continue
-		var slot_type: EquipmentSlot.Type = item.equipment_slot_type
-		if slot_type == EquipmentSlot.Type.NONE:
+		var data := ItemRegistery.get_item(id)
+		if data == null:
+			_unknown(id)
 			continue
-		if slot_type == EquipmentSlot.Type.RING_2 and equipment[EquipmentSlot.Type.RING_1] != null:
-			slot_type = EquipmentSlot.Type.RING_1
-		equipment[slot_type] = InventoryItem.new(item)
+		if not data is EquipmentData:
+			push_warning("ItemRegistry: %s is not equipment, not equipping" % id)
+			continue
+		var equipment_data := data as EquipmentData
+		var slot: EquipmentSlot.Type = i
+		if not _is_valid_slot_for_item(equipment_data, slot):
+			push_warning("Item '%s' is not valid for slot %d, skipping" % [id, i])
+			continue
+		equipment[slot] = InventoryItem.new(equipment_data)
+	for i in stored.size():
+		var id: String = stored[i]
+		if id.is_empty():
+			continue
+		var data := ItemRegistery.get_item(id)
+		if data == null:
+			_unknown(id)
+			continue
+		var item := InventoryItem.new(data)
+		if i < storage.size():
+			storage[i] = item
+		elif not add_item(item):
+			push_warning("Bag full while restoring '%s'" % id)
+
+func _unknown(id: String) -> void:
+	push_warning("Save references unknown item id: " + id)
+	_unknown_ids.append(id)
+
 
 func _get_empty_storage_slot() -> int:
 	var index = storage.find(null)
