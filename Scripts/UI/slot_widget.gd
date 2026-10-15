@@ -176,6 +176,7 @@ func _build_preview(item: InventoryItem) -> Control:
 	style.set_border_width_all(2)
 	style.border_color = _get_border_color()
 	style.set_corner_radius_all(6)
+	
 	box.add_theme_stylebox_override("panel", style)
 	box.modulate.a = 0.8
 	

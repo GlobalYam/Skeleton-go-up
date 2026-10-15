@@ -44,15 +44,6 @@ func show_for(item: InventoryItem, context: Dictionary = {}) -> void:
 	show()
 	_follow_cursor()
 
-func build_hints(item: InventoryItem, context: Dictionary) -> Array[String]:
-	var hints: Array[String] = []
-	var worn: bool = bool(context.get("from_equipment", false))
-	if item.is_equippable():
-		hints.append("LMB Unequip" if worn else "LMB Equip")
-	if item.is_equippable() or not worn:
-		hints.append("Drag Move")
-	return hints
-
 func _process(_delta: float) -> void:
 	if visible:
 		_follow_cursor()
