@@ -5,9 +5,9 @@
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_saldv"]
 emission_shape = 2
 emission_sphere_radius = 0.1
-gravity = Vector3(0, 0.01, 0)
+gravity = Vector3(0, 0.03, 0)
 linear_accel_min = -2.2351742e-06
-linear_accel_max = 0.009997765
+linear_accel_max = 0.04999776
 radial_accel_min = -2.2351742e-06
 radial_accel_max = 0.009997765
 tangential_accel_min = -2.2351742e-06
