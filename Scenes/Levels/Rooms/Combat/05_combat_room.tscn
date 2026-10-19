@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_lu774"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_akuda"]
 [ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/asset_scenes/pillar.tscn" id="2_e3r5c"]
-[ext_resource type="Texture2D" uid="uid://qa8pje728gp8" path="res://Assets/2D/tile_textures/floor_tiles.png" id="3_1ktcg"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_e2mxs"]
-[ext_resource type="PackedScene" uid="uid://chocjqs0e0n0" path="res://Assets/3D/glb_files/torch.glb" id="7_1ktcg"]
-[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="8_e2mxs"]
+[ext_resource type="PackedScene" uid="uid://chocjqs0e0n0" path="res://Assets/3D/import/torch/torch.glb" id="7_1ktcg"]
+[ext_resource type="Texture2D" uid="uid://divr5y2sx38r2" path="res://Assets/2D/decals/spiderweb.png" id="8_2bqhe"]
+[ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="8_e2mxs"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_saldv"]
 vertices = PackedVector3Array(8.459904, 0.3728876, 5.810398, 9.959904, 0.3728876, 1.3103981, 9.209904, 0.3728876, 0.8103981, 2.9599037, 0.3728876, 10.060398, -1.0400963, 0.3728876, 10.060398, -1.0400963, 0.3728876, 15.810398, 1.4599037, 0.3728876, 15.810398, 1.4599037, 0.3728876, 10.060398, 16.459904, 0.3728876, -0.4396019, 16.459904, 0.3728876, -14.189602, 10.709904, 0.3728876, -14.189602, 9.459904, 0.3728876, -0.4396019, -3.2900963, 0.3728876, 9.810398, -10.290096, 0.3728876, -0.4396019, -8.290096, 0.3728876, 6.060398, 9.459904, 0.3728876, -14.689602, 9.959904, 0.3728876, -16.439602, 8.459904, 0.3728876, -20.939602, 3.4599037, 0.3728876, -24.689602, -1.0400963, 0.3728876, -25.189602, -3.5400963, 0.3728876, -24.689602, 1.4599037, 0.3728876, -31.689602, -1.0400963, 0.3728876, -31.689602, 1.4599037, 0.3728876, -24.939602, -10.540096, 0.3728876, -14.189602, -16.290096, 0.3728876, -14.189602, -16.290096, 0.3728876, -0.4396019, -8.540096, 0.3728876, -20.689602, -4.0400963, 8.622888, -26.189602, -4.0400963, 8.622888, -25.689602, -2.0400963, 8.622888, -25.939602, -2.0400963, 8.622888, -26.439602, -11.540096, 8.622888, -15.439602, -17.290096, 8.622888, -15.439602, -11.040096, 8.622888, -15.439602, -11.290096, 8.622888, -16.189602, -11.540096, 8.622888, 0.8103981, -11.040096, 8.622888, 1.5603981, -11.290096, 8.622888, 0.5603981, -17.290096, 8.622888, 0.5603981, -9.540096, 8.622888, 6.060398, -9.540096, 8.622888, 6.810398, -8.540096, 8.622888, 7.310398, -3.7900963, 8.622888, 10.810398, -4.5400963, 8.622888, 10.310398, -4.0400963, 8.622888, 11.060398, -2.0400963, 8.622888, 11.310398, -2.0400963, 8.622888, 10.810398)
@@ -18,12 +18,6 @@ size = Vector3(1, 1, 0.38891602)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1ktcg"]
 size = Vector3(0.36340332, 9.980225, 8.277084)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2bqhe"]
-albedo_texture = ExtResource("3_1ktcg")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-uv1_world_triplanar = true
 
 [node name="05CombatRoom" type="Node3D" unique_id=2089073097]
 script = ExtResource("1_lu774")
@@ -127,24 +121,24 @@ material = ExtResource("2_akuda")
 [node name="floor_CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D/room" unique_id=1825477672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.3906784)
 size = Vector3(34, 1, 15)
-material = SubResource("StandardMaterial3D_2bqhe")
+material = ExtResource("2_akuda")
 
 [node name="floor_CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D/room" unique_id=1981910313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.001970172, -15)
 radius = 11.0
 height = 1.0
 sides = 10
-material = SubResource("StandardMaterial3D_2bqhe")
+material = ExtResource("2_akuda")
 
 [node name="floor_CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/room" unique_id=2078185492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.05011)
 size = Vector3(4, 1, 6.897949)
-material = SubResource("StandardMaterial3D_2bqhe")
+material = ExtResource("2_akuda")
 
 [node name="floor_CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/room" unique_id=1901722475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28.398865)
 size = Vector3(4, 1, 8)
-material = SubResource("StandardMaterial3D_2bqhe")
+material = ExtResource("2_akuda")
 
 [node name="wall_CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D/room" unique_id=1189337193]
 transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, -2.057373, 4.52295, -28.955122)
@@ -307,3 +301,9 @@ transform = Transform3D(-1.1764116, 0, 3.4552217, 0, 3.65, 0, -3.4552217, 0, -1.
 
 [node name="torch3" parent="." unique_id=1838436129 instance=ExtResource("7_1ktcg")]
 transform = Transform3D(0.9237937, 0, 3.5311623, 0, 3.65, 0, -3.5311623, 0, 0.9237937, -9.273806, 3.9857025, -18.180834)
+
+[node name="Decal" type="Decal" parent="." unique_id=1636305110]
+transform = Transform3D(5.447695e-08, 1, 5.2060415e-08, 1.246287, -4.3711392e-08, 1.1910033, 1.2910372, 0, -1.1497205, -17.020973, 6.702858, -11.833179)
+size = Vector3(2, 0.14611816, 2)
+texture_albedo = ExtResource("8_2bqhe")
+modulate = Color(1, 1, 1, 0.3529412)
