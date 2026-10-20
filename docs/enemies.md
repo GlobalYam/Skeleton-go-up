@@ -1,533 +1,360 @@
 # Enemies
 
-> **The enemy AI was rewritten, and the enemies were then removed from the run.**
-> The old wander / follow / attack state machine and the entire ability system
-> were deleted in `9bb0f8a`. Then `5659325` took the `Slime` out of
-> `01_combat_room.tscn` and `01bbb2b` took it out of `hub.tscn`. **Verified:**
-> `devroom.tscn` is the only scene in the project that instances an enemy.
-> If you are looking for `EnemyFollow`, `AbilityContainer` or `MeleeAttack`, they
-> no longer exist — see
-> [Resolved problems](known-problems.md#resolved-problems).
+Two enemy scenes exist: the **bat**, which is placed in combat rooms 04, 05,
+and 06, and the **ghost**, which is fully defined but not placed in any room.
+Both use the same `Enemy` body, state machine, navigation agent, `Weapon`, and
+`HealthComponent`. The AI chases the player, winds up, strikes exactly once,
+recovers, staggers when hit, and dies.
 
-`Scripts/Characters/Enemies/`. Six files, about 110 lines total.
+The enemy layer is wrong, the ghost has no home, and the current boss and elite
+rooms contain no enemies at all. Those content gaps are covered in
+[Known problems](known-problems.md#np-003-most-run-rooms-are-empty).
 
-| File | Class | Role |
+---
+
+## Scenes and resources
+
+| Asset | Path | Used by |
 | --- | --- | --- |
-| `enemy_base.gd` | `Enemy` | The enemy root body, the `NavigationAgent3D` handle, `speed`, and the `killed` signal |
-| `enemy_state_machine.gd` | *(none)* | Generic `Node` that dispatches to child states |
-| `enemy_state.gd` | `EnemyState` | Abstract enemy-state base |
-| `enemy_idle.gd` | `EnemyIdle` | Stand still, apply gravity |
-| `enemy_combat.gd` | `EnemyCombat` | Path toward the player with `NavigationAgent3D` |
-| `enemy_attack.gd` | `EnemyAttack` | Stand still for 3 seconds facing the player, then resume |
+| Bat body | `Scenes/Characters/Enemies/bat_enemy.tscn` | Combat rooms 04–06 |
+| Bat model | `Scenes/Characters/Enemies/bat.tscn` | `bat_enemy.tscn` |
+| Bat stats | `Resources/Characters/Enemy/bat_stats.tres` | `bat_enemy.tscn` |
+| Ghost body | `Scenes/Characters/Enemies/ghost_enemy.tscn` | **Nothing** |
+| Ghost model | `Scenes/Characters/Enemies/ghost.tscn` | `ghost_enemy.tscn` |
+| Ghost stats | `Resources/Characters/Enemy/ghost_stats.tres` | `ghost_enemy.tscn` |
+| Base script | `Scripts/Characters/Enemies/enemy_base.gd` | Both bodies |
+| State machine | `Scripts/Characters/Enemies/enemy_state_machine.gd` | Both bodies |
+
+`Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` is an editor temporary
+file, not a usable scene. See
+[NP-047](known-problems.md#np-047-a-committed-editor-temp-file-remains).
+
+Neither enemy scene overrides `collision_layer` or `collision_mask`. They
+therefore sit on layer 1 (World) and mask only layer 1. See
+[NP-010](known-problems.md#np-010-enemies-use-the-world-layer).
 
 ---
 
-## The remaining bug: `EnemyCombat` throws every physics frame
+## Stats
 
-```gdscript
-# enemy_combat.gd:19-21
-var next_nav_point = enemy.nav_agent.get_next_path_position()
-enemy.look_at(Vector3(next_nav_point.x, enemy.global_position.y, next_nav_point.z), Vector3.UP)
-enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.speed
-```
+`EnemyStats` duplicates the player's stat vocabulary, but only a few fields are
+read by the AI or damage code.
 
-Two errors used to sit on those two lines. **`speed` is fixed** — `Enemy` now has
-`var speed = 10` — so the `Invalid access to property or key 'speed'` error is
-gone. **The `look_at` failure is not**, and it is an independent defect on the
-line above:
+### Bat
 
-**Verified** — loading `devroom.tscn`, the one scene with a baked navmesh:
+| Field | Value | Read? |
+| --- | --- | --- |
+| `base_max_health` | 5 | Yes |
+| `base_move_speed` | 7 | Yes, chase speed |
+| `base_attack` | 1 (default) | Yes, `total_attack` |
+| `windup_time` | 0.35 s | Yes |
+| `recovery_time` | 0.25 s | Yes |
+| `base_attack_speed` | 10 | No |
+| `base_attack_size` | 1 | No |
+| `base_defence` | 1 | No |
+| `base_crit_chance` | 10 | No |
+| `base_crit_multi` | 1.5 | No |
+| `base_iframes` | 10 | No |
+| `base_life_steal` | 0 | No |
 
-```
-ERROR: Node origin and target are in the same position, look_at() failed.
-   at: look_at_from_position (scene/3d/node_3d.cpp:1260)
-   GDScript backtrace (most recent call last):
-       [0] physics_update (res://Scripts/Characters/Enemies/enemy_combat.gd:20)
-       [1] _physics_process (res://Scripts/Characters/Enemies/enemy_state_machine.gd:30)
-```
+### Ghost
 
-one per physics frame, indefinitely.
+| Field | Value | Read? |
+| --- | --- | --- |
+| `base_max_health` | 15 | Yes |
+| `base_move_speed` | 6 | Yes |
+| `base_attack` | 5 | Yes |
+| `windup_time` | 0.6 (default) | Yes |
+| `recovery_time` | 1.2 (default) | Yes |
+| `stance` | 5.0 (scene override) | Yes |
+| `cash_reward` | 2 (scene override) | Yes |
+| `despawn_time` | 2.0 (scene override) | Yes |
+| weapon `attack_distance` | 3.0 (scene override) | Yes |
+| weapon `attack_speed` | 1.5 (scene override) | Yes |
 
-`get_next_path_position()` returns the agent's own position wherever there is no
-mesh to path on — **and in `devroom` too**, because the `Slime` is parented
-*under* the `NavigationRegion3D`, so the two points coincide. `look_at()` is
-therefore called with the enemy's own location and refuses.
+The bat uses the defaults `stance = 0.0`, `cash_reward = 1`, and
+`despawn_time = 1.5`. Its scene overrides the hurt state's `stun_time` to 0.15;
+the ghost uses the default 1.0.
 
-Two consequences:
-
-- `velocity` keeps whatever the idle branch set it to, `Vector3.ZERO`, so
-  `move_and_slide()` moves the enemy nowhere.
-- The console is spammed at 60 Hz. (`Enemy._ready()` also logs to the debug
-  overlay, so the two interleave.)
-
-**Fix — guard both the `look_at` and the divide:**
-
-```gdscript
-enemy.nav_agent.set_target_position(player.global_position)
-var next_nav_point: Vector3 = enemy.nav_agent.get_next_path_position()
-var to_next := next_nav_point - enemy.global_position
-to_next.y = 0.0
-if to_next.length() > 0.01:                       # guard both look_at and the divide
-    enemy.look_at(Vector3(next_nav_point.x, enemy.global_position.y, next_nav_point.z), Vector3.UP)
-    enemy.velocity = to_next.normalized() * enemy.speed
-```
-
-See
-[P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere)
-— no run room has a mesh, so fixing this alone will not make an enemy move.
+`Enemy._ready()` duplicates the assigned `EnemyStats` before setting
+`current_health = total_max_health`. The duplication is deliberate: without it,
+all bats of a type would share one health pool.
 
 ---
 
-## Enemy base
+## The `Enemy` body
 
-```gdscript
-class_name Enemy
-extends CharacterBody3D
+`Enemy` extends `CharacterBody3D` and has:
 
-signal killed
-
-@onready var nav_agent = $NavigationAgent3D
-var speed = 10
-
-func _ready() -> void:
-    DebugUI.print("Enemy " + name + " initialized")
-
-func _physics_process(_delta: float) -> void:
-    if DebugUI.visible:
-        if Input.is_action_just_pressed("interact"):
-            killed.emit()
-            print("slime death")
-            queue_free()
-    move_and_slide()
-```
-
-`nav_agent` is untyped and assumes every enemy scene has a `NavigationAgent3D` at
-that exact path. `Slime.tscn` does.
-
-`speed` is a plain `var`, not an `@export`. It is not inspector-tunable and not
-saved — fine for a scratch value, but it will need revisiting when the enemy is
-finished.
-
-**The only removal path for an enemy is the debug block.** Three problems in it:
-
-- **It is the only way to kill an enemy**, and `BaseRoom` listens to `killed`,
-  so it *does* clear the room — which is why it has not been deleted. Anything you
-  build needs a real death path before this can go.
-- **The guard does not gate anything.** `DebugUI` starts visible, so
-  `DebugUI.visible` is `true` on the first frame of a normal build. See
-  [P14](known-problems.md#p14--debug-stat-mutation-ships-in-the-interact-handler).
-- **It has no range check**, so `E` anywhere kills every enemy in the room, and
-  it uses `Input.is_action_just_pressed()` inside `_physics_process`, which
-  re-fires on unrelated events.
-
-### The enemy does have a health component now
-
-`Slime.tscn` carries a `HealthComponent` child, so **a player attack in
-`devroom` will reduce its `current_health`** — once the attack key works. See
-[Combat](combat.md).
-
-What that does *not* give you is a death: `HealthComponent.take_damage()` has an
-empty `if current_health <= 0: pass`, and nothing connects `HealthComponent` to
-`Enemy.killed`. So an enemy can be knocked to `-4` health and still be standing
-there, still counting toward `BaseRoom.enemies_remaining`, still blocking the
-door. That one missing connection is the whole of
-[P53](known-problems.md#p53--healthcomponent-is-not-wired-to-playerstats-and-never-dies).
-
-### Gravity
-
-Gravity lives in `EnemyIdle`, **not** in `Enemy`:
-
-```gdscript
-# enemy_idle.gd
-if not enemy.is_on_floor():
-    enemy.velocity += enemy.get_gravity() * _delta
-else:
-    enemy.velocity = Vector3.ZERO
-```
-
-`EnemyCombat` handles the airborne case by transitioning back to idle, so in
-practice enemies do fall and land. But it means gravity is a *state* behaviour
-rather than a property of the body, which is unusual. `EnemyAttack` has **no**
-airborne check at all, so an enemy that enters `EnemyAttack` while airborne would
-float. If a future state forgets the check, the enemy floats.
-
-Moving gravity into `Enemy._physics_process` (as the player does) would make it
-impossible to forget. See
-[P11](known-problems.md#p11--enemies-apply-gravity-only-in-some-states).
-
-### Collision
-
-`Slime.tscn` still sets **neither** `collision_layer` nor `collision_mask`, so the
-enemy runs on the engine defaults: layer 1 (`World`) and mask 1. The `Enemy` layer
-(bit 3) is declared and named in `project.godot` but nothing sets it. The
-consequence is unchanged: the enemy **walks through the player**, and any code
-querying the `Enemy` layer finds nothing.
-
-One thing does work *because* of this: `Attack`'s mask is `31`, which includes
-layer 1, so player attacks do reach the slime. Move the slime to the proper
-`Enemy` layer and that connection breaks unless you update `Attack`'s mask too.
-See [P32](known-problems.md#p32--the-enemy-is-not-on-the-enemy-physics-layer).
-
----
-
-## The enemy state machine
-
-`enemy_state_machine.gd` is a generic `Node`:
-
-```gdscript
-@export var initial_state: EnemyState
-var current_state: EnemyState
-var states: Dictionary = { }
-var enemy: Node          # <- set to get_parent() in _ready
-
-func _ready() -> void:
-    enemy = get_parent()
-    for child in get_children():
-        if child is EnemyState:
-            states[child.name.to_lower()] = child
-            child.state_transitioned.connect(on_child_transition)
-    if initial_state:
-        initial_state.enter()
-        current_state = initial_state
-    DebugUI.print("Enemy StateMachine initialized with states: " + str(states.keys()))
-```
-
-It registers `EnemyState` children by lowercased name, connects their
-`state_transitioned` signal, enters `initial_state`, and logs the registered names
-plus every transition to `DebugUI`. `_process` → `update()` and
-`_physics_process` → `physics_update()` are forwarded to the current state.
-
-**It no longer auto-wires dependencies.** The old version located the enemy's
-`AnimationPlayer` and `AbilityContainer` and called
-`set_references(enemy, anim, abilities)` on every state. That is gone, and with it
-the `set_references` convention.
-
-**The new convention is reach-up, and it is not consistent.** Each state resolves
-its enemy differently:
-
-| State | How it gets the enemy |
+| Member | Purpose |
 | --- | --- |
-| `EnemyIdle.enter()` | `get_parent().enemy` — through the state machine's public member |
-| `EnemyAttack.enter()` | `get_parent().enemy` — same |
-| `EnemyCombat.enter()` | `get_parent().get_parent()` — skips the machine |
+| `signal killed` | Emitted once when the enemy dies; `BaseRoom` listens |
+| `@export var stats: EnemyStats` | Health, speed, attack, timing |
+| `@export var weapon: Weapon` | The shared attack spawner |
+| `@export var stance: float` | Damage absorbed before a stagger |
+| `@export var cash_reward: int` | Cash added to the player on death |
+| `@onready var nav_agent` | `$NavigationAgent3D` |
+| `_physics_process()` | `move_and_slide()` and the debug kill key |
+| `attack(direction)` | Forwards to `weapon.attack(direction)` |
 
-All three then do
-`player = get_tree().get_first_node_in_group("player")`.
+The root is in the `enemy` group in both scenes, but no gameplay code queries
+that group. Room clearing uses the `Enemy` **class**, not the group.
 
-So the machine's public `enemy` member *is* still read — by two of three states —
-and one state bypasses it. Pick one. `get_parent().enemy` is the more robust of
-the two, because it fails differently if the machine moves, but nothing enforces
-it. See [P28](known-problems.md#p28--the-set_references-convention-is-gone).
+### Debug kill
 
-Three of the four states also initialise their player reference with a class
-rather than an instance:
-
-```gdscript
-var player = Player      # assigns the GDScript class object, not a node
-```
-
-That works — it is overwritten in `enter()` — but calling `enemy_attack.gd`
-outside the tree throws at `enter()`, **verified**:
-
-```
-SCRIPT ERROR: Invalid access to property or key 'enemy' on a base object of type 'null instance'.
-   at: EnemyAttack.enter (res://Scripts/Characters/Enemies/enemy_attack.gd:9)
-```
-
-Transition names are the lowercased node names: `EnemyIdle` → `"enemyidle"`,
-`EnemyCombat` → `"enemycombat"`, `EnemyAttack` → `"enemyattack"`.
+When `DebugUI.visible` is true, pressing `interact` (`E`) inside
+`Enemy._physics_process()` emits `killed` and calls `queue_free()` directly.
+This does **not** go through the death state, award cash, or play an animation.
+It exists so a developer can clear a room, and it ships in normal builds. See
+[NP-023](known-problems.md#np-023-debug-console-cheats-ship-enabled).
 
 ---
 
-## States
+## State machine
 
-`enemy_state.gd` (`class_name EnemyState`, `extends Node`) is the abstract base:
-signal `state_transitioned` plus no-op `enter` / `exit` / `update` /
-`physics_update`. It is a byte-for-byte duplicate of `Scripts/Utility/state.gd`
-(`class_name State`), which is now **orphaned** — nothing references it. See
-[P43](known-problems.md#p43--scriptsutilitystategd-is-orphaned).
+`enemy_state_machine.gd` is a plain `Node` on the body:
 
-### EnemyIdle
+1. `enemy = get_parent()` (the enemy body).
+2. Every child that is an `EnemyState` is stored under its lower-case node name.
+3. Each state's `state_transitioned` signal is connected.
+4. The exported `initial_state` is entered.
+5. `_process` and `_physics_process` call the current state's matching method.
+6. A transition is accepted only from the current state and only to a known
+   lower-case name.
 
-```gdscript
-var enemy: Node
-var player = Player
+Both enemy scenes set `initial_state = EnemyCombat`, **not** `EnemyIdle`. Idle is
+only used as a recovery state for airborne enemies and after a stagger.
 
-func enter():
-    enemy = get_parent().enemy
-    player = get_tree().get_first_node_in_group("player")
+### States
 
-func physics_update(_delta: float):
-    if not enemy.is_on_floor():
-        enemy.velocity += enemy.get_gravity() * _delta
-    else:
-        enemy.velocity = Vector3.ZERO
-```
-
-Two notes:
-
-- **`player` is assigned and never used.** The old `EnemyIdle` used it to detect
-  the player within `detect_range` and transition to follow. That check is gone.
-- Idle applies gravity. Nothing else reliably does.
-
-### EnemyCombat
-
-```gdscript
-var player = Player
-var enemy: Node
-
-func enter():
-    enemy = get_parent().get_parent()
-    player = get_tree().get_first_node_in_group("player")
-
-func physics_update(_delta: float):
-    if !enemy.is_on_floor():
-        state_transitioned.emit(self, "enemyidle")
-    else:
-        enemy.velocity = Vector3.ZERO
-        enemy.nav_agent.set_target_position(player.global_position)
-        var next_nav_point = enemy.nav_agent.get_next_path_position()
-        enemy.look_at(Vector3(next_nav_point.x, enemy.global_position.y, next_nav_point.z), Vector3.UP)
-        enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.speed
-
-func _on_navigation_agent_3d_target_reached() -> void:
-    state_transitioned.emit(self, "enemyattack")
-```
-
-Reads well — retarget, take the next path point, face it, move toward it. Four
-problems:
-
-- **`look_at()` is called with the agent's own position.** See
-  [the remaining bug](#the-remaining-bug-enemycombat-throws-every-physics-frame).
-- **It chases forever.** There is no range check, no give-up condition and no
-  `exit()`. `EnemyFollow` used to bail out past `max_follow_range` (15) and if the
-  player was lost. Neither exists now.
-- **`player` can be `null`.** `get_first_node_in_group("player")` returns null if
-  the player is not in the tree, and `player.global_position` then throws on the
-  same frame. `devroom.tscn` has its own player instance, so this is reachable if
-  you ever remove it.
-- **`velocity` is assigned twice**, the first assignment being dead. Harmless,
-  but the `Vector3.ZERO` line reads as though something depends on it.
-
-### EnemyAttack
-
-```gdscript
-var player = Player
-var enemy: Node
-var attack_timer
-
-func enter():
-    enemy = get_parent().enemy
-    player = get_tree().get_first_node_in_group("player")
-    attack_timer = 3
-
-func physics_update(_delta: float):
-    if !enemy.is_on_floor():
-        state_transitioned.emit(self, "enemyidle")
-    elif attack_timer <= 0:
-        state_transitioned.emit(self, "enemycombat")
-    else:
-        attack_timer -= _delta
-        enemy.velocity = Vector3.ZERO
-        enemy.nav_agent.set_target_position(player.global_position)
-        enemy.look_at(Vector3(player.global_position.x, enemy.global_position.y, player.global_position.z), Vector3.UP)
-```
-
-**It never deals damage.** It sets `velocity` to zero, faces the player, and waits
-three seconds. There is no `Weapon`, no `Attack` instantiation and no
-`HealthComponent` call anywhere in the enemy code. It is a wind-up animation
-stub. See
-[P55](known-problems.md#p55--enemyattack-never-deals-damage).
-
-It also re-asserts the nav target every frame while it stands still, which is
-pointless and is what causes the `look_at` error to persist after the enemy
-arrives.
-
----
-
-## The state machine has no way back from idle
-
-The transition graph, as it actually is:
-
-```
-              _ready() / initial_state
-                      │
-                      ▼
-              ┌───────────────┐
-   airborne ─►│  EnemyCombat  │──── target_reached ───┐
-              └───────┬───────┘                       │
-                      │                        ┌──────▼───────┐
-                      │ 3 s elapsed            │ EnemyAttack  │
-                      └────────────────────────┤  (no damage) │
-                                               └──────┬───────┘
-                                                      │ 3 s elapsed
-   airborne ─────────────────────────────────────────┘
-                      │
-                      ▼  ── no edge out ──►  ┌──────────────┐
-                                             │   EnemyIdle  │
-                                             └──────────────┘
-```
-
-`Slime.tscn` sets `initial_state = NodePath("EnemyCombat")`. `EnemyCombat` emits
-`"enemyidle"` when airborne and `"enemyattack"` from
-`_on_navigation_agent_3d_target_reached`, which **is** wired in the scene file:
-
-```
-[connection signal="target_reached" from="NavigationAgent3D"
-             to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
-```
-
-`EnemyAttack` emits `"enemycombat"` after its three seconds. So combat ↔ attack is
-a working loop.
-
-**The missing edge is idle → combat.** `EnemyIdle` never checks for the player, and
-does not even use the `player` variable it assigns. So once an enemy lands it is
-idle forever.
-
-Both deleted states had logic the rewrite did not carry over:
-
-| Old behaviour | Old file | Still present? |
+| State | Script | Behaviour |
 | --- | --- | --- |
-| Detect the player within `detect_range` (10) → follow | `EnemyIdle` | **no** |
-| Give up past `max_follow_range` (15) → idle | `EnemyFollow` | **no** |
-| Re-acquire the player → follow | `EnemyFollow` | **no** |
-| Stop past `min_attack_range` (2) → attack | `EnemyFollow` | **replaced by `target_reached`** |
+| `EnemyCombat` | `enemy_combat.gd` | Chase the player with `NavigationAgent3D` |
+| `EnemyWindup` | `enemy_windup.gd` | Stop, face the player, wait `windup_time` |
+| `EnemyRecovery` | `enemy_recovery.gd` | Strike once, stand still for `recovery_time` |
+| `EnemyHurt` | `enemy_hurt.gd` | Stop, wait `stun_time`, check for death |
+| `EnemyDeath` | `enemy_death.gd` | Emit `killed`, award cash, remove collision, despawn |
+| `EnemyIdle` | `enemy_idle.gd` | Fall to the floor, then enter combat |
 
-**Fix:** add a detection check to `EnemyIdle` that emits `"enemycombat"`, and a
-give-up condition in `EnemyCombat` that emits `"enemyidle"`. See
-[P40](known-problems.md#p40--the-enemy-state-machine-has-no-way-back-from-idle).
+```text
+            target_reached
+EnemyCombat ───────────────► EnemyWindup
+    ▲                            │ windup_time
+    │                            ▼
+    └──── recovery_time ─── EnemyRecovery
+                                 │ enter
+                                 └── strike once
+
+Any of Combat / Windup / Recovery / Idle
+    damage_taken ───────────► EnemyHurt
+                                  │ stun_time
+                                  ▼
+                              EnemyIdle
+                                  │ landed
+                                  ▼
+                              EnemyCombat
+
+EnemyHurt with health <= 0 ──► EnemyDeath ──► killed + despawn
+```
+
+`EnemyIdle` is connected to damage too, but it transitions out as soon as it
+lands. `EnemyDeath` is not connected to damage; the health check in
+`EnemyHurt` is the death trigger.
+
+### Combat
+
+`EnemyCombat.enter()` caches the body and looks up the first node in the
+`player` group.
+
+Each physics frame:
+
+- If the body is not on the floor, transition to `EnemyIdle`.
+- Otherwise zero velocity.
+- Look up the player again if it was null (the player may enter after the
+  enemy).
+- With no player, stand still.
+- Set the navigation target to the player's position.
+- Get the next path position.
+- `look_at` that point at the enemy's own height.
+- Move toward it at `stats.total_move_speed`.
+
+When the `NavigationAgent3D` emits `target_reached`, the scene connection sends
+the enemy to `EnemyWindup`. The agent's `target_desired_distance` is 3.0 m, so
+"reached" means within 3 m, not touching.
+
+### Windup
+
+`EnemyWindup`:
+
+- returns to idle if it leaves the floor;
+- stops horizontal movement;
+- keeps turning toward the player for the whole windup;
+- adds physics delta to a local timer;
+- enters `EnemyRecovery` at `stats.windup_time`.
+
+It does not re-check range. A player who runs away during the windup is still
+swung at.
+
+### Recovery
+
+`EnemyRecovery` is the **only** state that attacks:
+
+- caches the body;
+- zeroes velocity;
+- resets its timer;
+- computes a direction to the player, or zero if there is no player;
+- calls `enemy.attack(direction)` immediately on entry;
+- keeps the body still while the timer runs;
+- returns to `EnemyCombat` at `stats.recovery_time`.
+
+Because the strike happens on entry, an enemy staggered during windup never
+attacks. The weapon's own cooldown can still suppress the strike if it has not
+finished; no attack is queued.
+
+### Hurt
+
+`EnemyHurt`:
+
+- caches the body and zeroes velocity;
+- sets `stun = stun_time`;
+- every physics frame checks `current_health <= 0` first and transitions to
+  `EnemyDeath`;
+- otherwise counts the stun down and transitions to `EnemyIdle` when it ends.
+
+`EnemyIdle` falls to the floor and then resumes combat. There are no i-frames:
+another hit can re-enter hurt immediately.
+
+### Death
+
+`EnemyDeath.enter()`:
+
+1. Sets `collision_layer = 0` so the body cannot be hit or block movement.
+2. Emits `killed`, which decrements the room's enemy count.
+3. Finds the player and calls `player.add_cash(cash_reward)`.
+4. Starts a despawn timer and frees the body when it expires.
+
+The body is still visible while it despawns. There is no loot drop, death sound,
+or score counter. `GameManager.enemies_killed()` exists but is never called, so
+kill statistics stay zero. See
+[NP-030](known-problems.md#np-030-kill-and-run-statistics-never-update).
+
+The despawn timer uses `SceneTree.create_timer()` defaults and therefore
+continues while paused. See
+[NP-020](known-problems.md#np-020-attack-and-despawn-timers-expire-while-paused).
 
 ---
 
 ## Navigation
 
-`Slime.tscn` has a `NavigationAgent3D` with **almost every setting at its default**
-— the only non-default is `target_desired_distance = 3.0`. No radius, no height,
-no avoidance, no `path_desired_distance`, and no `NavigationObstacle3D`.
+Chasing relies on `NavigationAgent3D` and a baked navigation mesh. The three
+combat rooms that currently contain a bat each have a `NavigationRegion3D` with
+a baked mesh. Empty rooms do not.
 
-**A `NavigationRegion3D` with a baked `NavigationMesh` exists in exactly one
-place: `devroom.tscn`.** No scene under `Scenes/Levels/Rooms/` has one, and
-neither does the hub.
+Consequences:
 
-`nav_agent.get_navigation_map()` returns the default world map (non-null), which
-is why the calls do not throw, but there is no mesh in it to path on in any run
-room. `get_next_path_position()` returns the agent's own position, so the
-normalised velocity is `Vector3.ZERO` — the enemy stands still, which is also why
-the `look_at` guard is required even in `devroom`, where the agent is parented
-under the region it is pathing on.
+- An enemy placed in a room without a navigation region will not find a path;
+  `get_next_path_position()` returns the current position and the enemy stands
+  still (or logs `look_at` errors).
+- The agent must be able to reach the room's playable floor. Walls and props
+  affect the bake.
+- The agent target distance is 3.0 m. The attack reach is the weapon's
+  `attack_distance` (1.5 m for the bat, 3.0 m for the ghost), so the current
+  bats strike from the edge of their approach.
+- `EnemyCombat` and `EnemyWindup` call `look_at` with the next path point or the
+  player's position. If either point has the same horizontal position as the
+  enemy, Godot logs
+  `ERROR: Node origin and target are in the same position, look_at() failed.`
+  This is reproducible with the bat when the navigation target coincides with
+  its own position. See
+  [NP-024](known-problems.md#np-024-enemy-chase-can-spam-look-at-errors).
 
-Two changes are needed for pathfinding to work in the real rooms: a
-`NavigationRegion3D` on each room's floor with a baked `NavigationMesh`, and
-`target_desired_distance` tuned so the enemy stops at the player instead of trying
-to reach their exact position.
+### Physical collision
 
-In `devroom.tscn` the `Slime` is parented **under** the `NavigationRegion3D`,
-alongside the floor geometry. That is not the usual arrangement — regions normally
-contain source geometry, not agents — but it does keep both in one place while
-baking.
+Because enemy bodies are layer 1 / mask 1 and the player is layer 2 / mask 125:
 
-**And there is currently no enemy to path.** See
-[P19](known-problems.md#p19--the-run-has-no-combat-and-nothing-can-die).
+- the player's mask includes layer 1, so the player is physically blocked by
+  the enemy;
+- the enemy's mask does not include the player, so the enemy does not collide
+  with the player;
+- attacks still connect because both attacks use mask 31.
 
----
-
-## The Slime scene is a placeholder
-
-```
-Slime (CharacterBody3D, Enemy script, groups=["enemy"],
-       collision_layer/mask unset → 1/1)
-├── MeshInstance3D          ← default 1×1×1 BoxMesh, no material
-├── CollisionShape3D        ← default 1×1×1 BoxShape3D
-├── StateMachine (initial_state = EnemyCombat)
-│   ├── EnemyIdle
-│   ├── EnemyCombat
-│   └── EnemyAttack
-├── NavigationAgent3D       ← defaults, target_desired_distance = 3.0
-└── HealthComponent         ← health_component.gd on a bare Node
-```
-
-**The real slime was deleted.** `Slime.tscn` used to instance
-`Assets/Slime/Slime_fbx.fbx` with the model's concave trimesh collision, a root
-`AnimationPlayer`, and an `AbilityContainer` holding a `MeleeAttack`. All of it is
-gone, replaced by an untextured grey box. `initial_state` is now `EnemyCombat`, and
-the `HealthComponent` was added in `4107b10`.
-
-There is no `Assets/Slime/` folder any more — the art and its licence file went
-with the scene. `Assets/3D/Hub_scenes/target_dummy.tscn` is the closest existing
-prop if you want something humanoid.
-
-This is clearly deliberate scratch work — the commit messages are `nuked the
-slime` and `slime fix` — but it means:
-
-- The enemy is a **grey cube**, not a slime.
-- The animation system is **gone from the enemy entirely**. `MeleeAttack` was the
-  only thing that drove it, and so was the only consumer of the FBX animations.
-
-Do not build on top of this without restoring the model. See
-[P41](known-problems.md#p41--the-slime-scene-is-a-grey-box-placeholder).
-
-### A committed editor temp file
-
-`Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` is an editor scratch file
-that **is committed**. It is a stale copy of `Slime.tscn` from before the rename:
-
-- it references `enemy_idle.gd` at the wrong path
-  (`res://Scenes/Characters/Enemies/enemy_idle.gd`);
-- it references `res://Scripts/Characters/Enemies/enemy_fight.gd`, a script that
-  never existed — the state was renamed to `enemy_combat.gd`;
-- its state node is still named `EnemyFight`.
-
-Nothing loads it and nothing imports it, so it is harmless at runtime — but it is
-confusing to read, it duplicates a real scene, and it will confuse the next
-person grepping for the enemy setup. `git rm` it. See
-[P42](known-problems.md#p42--a-committed-editor-temp-file).
+This is a layer bug, not a design choice. See
+[NP-010](known-problems.md#np-010-enemies-use-the-world-layer).
 
 ---
 
-## Dead code
+## Animation
 
-`Scripts/Utility/state.gd` (`class_name State`) is referenced by **nothing**.
-It is a byte-for-byte duplicate of `enemy_state.gd` (`class_name EnemyState`),
-which replaced it as the enemy state base.
+`EnemyAnimation` is a separate node on each enemy. On ready it searches the
+enemy for an `AnimationTree`, activates it, and switches it to **manual**
+processing. `_process` advances the tree by `delta * speed`, and the state
+machine's `state_changed` signal picks the animation:
 
-There are three near-identical state base classes in the project:
+| State | Animation | Speed |
+| --- | --- | --- |
+| `EnemyWindup` | attack, cut to start | scaled so the strike frame lands at the end of windup |
+| `EnemyRecovery` | attack, continuing | scaled so the last frame lands at the end of recovery |
+| `EnemyCombat` | move | 1.0 |
+| `EnemyHurt` | hurt | 1.0 |
+| `EnemyDeath` | death start, then optional death end | 1.0 |
+| Everything else | idle | 1.0 |
 
-| Class | File | Signal | Used by |
-| --- | --- | --- | --- |
-| `PlayerState` | `Scripts/Characters/Player/player_state.gd` | `player_state_transitioned` | the 3 player states |
-| `EnemyState` | `Scripts/Characters/Enemies/enemy_state.gd` | `state_transitioned` | the 3 enemy states |
-| `State` | `Scripts/Utility/state.gd` | `state_transitioned` | **nothing** |
+`strike_frame` is an exported frame number. At 0, the animation is split
+proportionally between windup and recovery. The bat uses frame 20; the ghost
+uses 34. The exported animation names must exist in the model's tree.
 
-`State` can be deleted outright. Unifying the remaining two is a design call —
-they differ in the signal name and in how states obtain their dependencies (the
-player states use `get_parent().player`; the enemy states split between
-`get_parent().enemy` and `get_parent().get_parent()`). Unifying them means picking
-**one** signal name, which touches every existing `connect` and `emit` call.
+The player has no equivalent animation controller. See
+[NP-013](known-problems.md#np-013-player-animation-playback-is-absent).
 
 ---
 
-## Placing an enemy in a room
+## Enemy catalogue
 
-No room scene currently contains an enemy, so this is the checklist for putting
-one back. Four things must be true, and only the first two already are:
+| Enemy | Health | Speed | Attack | Windup | Recovery | Stance | Cash | Placed? |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bat | 5 | 7 | 1 | 0.35 s | 0.25 s | 0 | 1 | Combat 04, 05, 06 |
+| Ghost | 15 | 6 | 5 | 0.6 s | 1.2 s | 5 | 2 | **No** |
 
-1. **The root node must use `enemy_base.gd`** so `find_children("*", "Enemy", …)`
-   finds it. (The `enemy` *group* on `Slime.tscn` is vestigial — `BaseRoom` counts
-   by class, not by group.)
-2. **The room needs a `NavigationRegion3D` with a baked mesh.** None of the run
-   rooms have one. See
-   [P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere).
-3. **`HealthComponent.died` must reach `Enemy.killed`.** Not implemented — see
-   [P53](known-problems.md#p53--healthcomponent-is-not-wired-to-playerstats-and-never-dies).
-4. **The room's spawn marker must be named `SpawnPoint`.** Three rooms get this
-   wrong — see
-   [P49](known-problems.md#p49--three-combat-rooms-name-their-spawn-marker-spawnposition).
+The ghost's `attack_distance` (3.0), `attack_speed` (1.5), red tint, death
+animation name, and 2.0 s despawn are scene overrides. It also has a larger
+model scale. It is otherwise the same AI.
 
-`BaseRoom._ready()` already connects `Enemy.killed` to `on_enemy_killed()` for
-every `Enemy` it finds, so **a room you put an enemy in will clear correctly** the
-moment something can emit `killed` — press `E` today and it does. But the enemy
-will not *move* (no navmesh, plus the `look_at` guard), and `E` kills it from
-anywhere in the room.
+---
 
-That debug block is the only death path in the project. Building a real one is the
-first thing that has to happen before it can be removed.
+## Adding or changing an enemy
+
+1. Duplicate `bat_enemy.tscn` or `ghost_enemy.tscn` in the FileSystem dock.
+2. Duplicate the matching `EnemyStats` resource if the numbers differ.
+3. Assign `stats`, `weapon`, `HealthComponent`, and `NavigationAgent3D` on the
+   root. The state machine expects all state nodes to remain children of
+   `StateMachine`.
+4. Keep `initial_state` set. Changing it to `EnemyIdle` makes the enemy fall
+   first and then chase; the current scenes start in combat.
+5. Set `stance`, `cash_reward`, and the hurt state's `stun_time` on the scene.
+6. Place the scene under a room that has a baked `NavigationRegion3D`.
+7. Test in the full game, not only with **Play Scene**: room counting, loot,
+   and doors depend on `BaseRoom` and `RunManager`.
+
+Enemy scenes are found recursively as class `Enemy` by
+`BaseRoom.find_children("*", "Enemy", true, false)`. A body without the
+`Enemy` class is invisible to room clearing.
+
+For the complete room workflow, see [Adding a room](guides/adding-rooms.md).
+
+---
+
+## Known enemy limitations
+
+- Enemies use the World layer and collide one-sidedly with the player.
+- Only three run rooms contain an enemy; elite and boss rooms are empty.
+- The ghost is unused.
+- Navigation is only baked in the bat rooms.
+- `look_at` errors can spam when the navigation point coincides with the body.
+- No enemy health bar, aggro indicator, patrol, ranged attack, or group AI.
+- Enemy attack can damage other enemies.
+- Debug `E` kills bypass cash, animation, and death state.
+- Cash is saved nowhere and has no use yet.
+
+The complete register is in [Known problems](known-problems.md).
+
+*China #1*

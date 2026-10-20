@@ -1,482 +1,489 @@
-# Conventions & gotchas
+# Conventions and gotchas
 
-Patterns this project relies on, and the mistakes it has actually made. Each
-"gotcha" section describes something that broke or nearly broke here.
+This page records the patterns the project actually uses, the constraints that
+are easy to break, and the checks that catch the mistakes this codebase has
+already made. It is written for someone adding content or changing a system
+without rewriting the project.
 
----
-
-## Never create a scene dependency cycle
-
-This is the most dangerous mistake available in this project, and it has broken the
-whole project once. Godot's text resource loader cannot resolve a cycle; the second
-file to be parsed fails with:
-
-```
-ERROR: scene/resources/resource_format_text.cpp:293 - Parse Error: Busy. [Resource file res://…]
-ERROR: Failed loading resource: res://…
-```
-
-Because autoloads load at boot, one cycle can take down the entire game — every
-unrelated scene in the cycle reports the error, which makes it look catastrophic.
-**`Parse Error: Busy` always means a cycle, never a syntax error.**
-
-The rule: **if scene A would be reachable from scene B, A must not statically
-reference B.** Static references come from `@export var x: PackedScene` /
-`: Resource` fields, `preload()`, and instanced child nodes.
-
-### The cycle that shipped
-
-```
-pause_menu → main_menu → game_manager → skellington(player) → game_ui → pause_menu
-```
-
-`PauseMenu` was instanced inside the player *and* held an
-`@export var main_menu: PackedScene` pointing back at the main menu, which loads the
-game manager, which contains the player. The fix was to reference it by path at
-runtime instead:
-
-```gdscript
-const MAIN_MENU_SCENE := "res://Scenes/UI/main_menu.tscn"
-
-func _on_quit_button_pressed() -> void:
-    get_tree().paused = false
-    get_tree().change_scene_to_file(MAIN_MENU_SCENE)
-```
-
-`load()` / `change_scene_to_file()` at runtime cannot form a cycle — nothing is
-being parsed at that point.
-
-### The legal directions
-
-Keep `@export var x: PackedScene` only when the target genuinely sits *below* the
-referencing node:
-
-| Reference | Legal? | Why |
-| --- | --- | --- |
-| `MainMenu` → `GameManager` | ✅ | one direction only |
-| `GameManager` → `hub.tscn`, `skellington.tscn` | ✅ | children of the world root |
-| `GameUI` → `PauseMenu` | ✅ | pause menu sits under the HUD |
-| `BaseRoom` → `Door3D` | ✅ | `Door3D` references nothing back up |
-| `weapon_component.gd` → `Attack.tscn` | ✅ | a `preload` of a leaf scene |
-| `PauseMenu` → `main_menu.tscn` | ❌ | **this is the one that broke** — use the path constant |
-
-### Checking for a cycle
-
-No tooling required. If you can draw a path from the new target back to the
-referencing scene through `ext_resource` entries and instanced nodes, you will get
-`Parse Error: Busy`.
-
-One easy trap to spot for: **an `@export`ed `PackedScene` on a node that lives
-*inside* the scene you would point it at.** `HealthComponent` on the player is
-fine. A `PlayerStats` asset on the player that referenced the player scene would not
-be.
+The guides for the two common content tasks are
+[Adding a room](guides/adding-rooms.md) and
+[Adding an item](guides/adding-items.md).
 
 ---
 
-## Pausing
+## Engine and project assumptions
 
-- Anything that must keep working while `get_tree().paused == true` needs
-  `process_mode = PROCESS_MODE_ALWAYS` (3) or `WHEN_PAUSED` (2). A paused
-  SceneTree stops input and processing on nodes that inherit pause, so an
-  un-annotated pause menu is unusable — every button is dead the moment it opens.
-  `PauseMenu` correctly sets `PROCESS_MODE_ALWAYS`.
-- A full-screen overlay should start `visible = false` **and** hide itself in
-  `_ready`. Doing both is belt and braces; doing only the second leaves a frame
-  where the overlay is visible on boot. `pause_menu.tscn` relies on its instancer
-  (`game_ui.tscn` sets `visible = false` on the instance), which works but is
-  fragile — see
-  [P44](known-problems.md#p44--pause_menutscn-relies-on-its-instancer-to-start-hidden).
-- **A debug overlay that is meant to be off should start off.** `DebugUI` starts
-  visible, so `if DebugUI.visible:` is `true` on the first frame of a release build —
-  and it guards two debug behaviours that ship. A toggle bound to a key does not
-  substitute for `visible = false` in the scene file. See
-  [P14](known-problems.md#p14--debug-stat-mutation-ships-in-the-interact-handler).
-- The inverse-condition form (`if visible: pause() else: unpause()`) gets this wrong
-  as soon as the node is visible by default. `PauseMenu` uses explicit `pause()` /
-  `resume()`, which is the safer shape.
-- **Unpause before `change_scene_to_*`**, or the incoming scene's `_ready` tweens and
-  animations start frozen. `PauseMenu` does this on both quit paths.
-- **`GameManager._process` is not paused**, so `accumulated_play_time` counts time
-  spent sitting in the pause menu. If that is wrong, set
-  `process_mode = PROCESS_MODE_PAUSABLE` on the node.
+- **Godot 4.7.2**, standard build, GDScript only.
+- Renderer: **Forward+**.
+- Physics: **Jolt Physics**.
+- Main scene: `res://Scenes/UI/main_menu.tscn`.
+- Project name: `NumbersGoUp`; folder: `numbers-go-up`.
+- The game is a prototype. Systems are allowed to be partial, but the docs and
+  the issue register must say so.
+
+Do not commit `.godot/`, `.import/`, exported builds, or editor temporary files.
+Do not edit `addons/` unless you are updating a vendored plugin; those files are
+third-party and are not part of the game's conventions.
 
 ---
 
-## Cross-references between classes
+## Folder layout
 
-- **`class_name` gives a global type. An autoload node name gives a global value.**
-  Neither resolves inside a `--script` harness, because `--script` replaces the main
-  loop. A throwaway test script touching `SaveManager` will report
-  `Identifier not found`, and any script that `load()`s one that does will fail to
-  compile entirely. Drive a real scene to test runtime behaviour.
-- `DebugUI` and `RunManager` are **autoload node names, not `class_name` classes**.
-  `SaveManager` and `SettingsManager` are also bare names with no `class_name` —
-  referring to `save_manager.gd`'s class by name will not work.
-- **Script files are snake_case and the filename matches the `class_name`**
-  (`save_game.gd` → `SaveGame`, `enemy_base.gd` → `Enemy`). This holds for every
-  script in `Scripts/`. The exceptions are deliberate: autoload scripts, whose node
-  name is their identity (`save_manager.gd` → `SaveManager`), and
-  `settings_manager.gd` → `SettingsManager`.
-- **`RoomType` lives on `RoomData`, not on `RunManager`.** It used to be declared as
-  two separate enums in `room_data.gd` and `run_manager.gd`; the duplicate was
-  removed and `run_manager.gd` now references `RoomData.RoomType` throughout.
-  `room_data.gd` is the single source of truth. Adding an enum value there means
-  checking every `_get_rooms_by_type()` caller — and remembering that the generator
-  has no code path that requests `HUB`.
-- **`@export` does not mean "saved".** It only affects serialisation if the object
-  itself reaches a `ResourceSaver`. `InventoryManager.storage` and `.equipment` are
-  `@export`ed, but the manager is a `Node` and never reaches one, so neither is in
-  any save file. The only carrier on the save path is `PlayerStats.inventory`. See
-  [P17](known-problems.md#p17--equipment-is-not-saved).
-
----
-
-## Duck-typed contracts fail silently
-
-Three places in this project look up behaviour by name rather than by type, and all
-three have the same weakness.
-
-### The save bridge
-
-```gdscript
-var player = get_tree().get_first_node_in_group("player")
-if player and player.has_method("populate_save_data"):
-    player.populate_save_data(snapshot.player_stats)
-```
-
-A `has_method` guard can tell you whether a method **exists**. It cannot tell you
-whether it **does anything**. A misspelled name and an empty body are
-indistinguishable at the call site.
-
-This has bitten three times:
-
-1. The method was misspelled `load_form_save_data` (not `from`), so the guard
-   failed, loading silently did nothing, and `load_game()` still returned `true` and
-   printed a success message.
-2. The method was then "fixed" to a one-liner `stats = player_stats`, which rebinds
-   a **parameter** and does nothing at all. The guard passed. The player was never
-   written to.
-3. Both sides were then commented out, so `has_method` returned `false` and nothing
-   happened — while `save_game()` reported success and wrote a file.
-
-Both methods exist and work today, fixed in `01bbb2b`. The contract is still
-unenforced, so assert it in debug builds once it settles. See
-[P9](known-problems.md#p9--the-duck-typed-bridge-cannot-tell-a-no-op-from-a-no-op-that-works).
-
-**A second rule came out of the same bug: copy, do not alias.** `SaveManager` passes
-`current_save.player_stats` — a completely different object from the `PlayerStats`
-the player holds. `populate_save_data()` therefore copies field by field *into* the
-parameter (`target = player_stats.duplicate(true)` would rebind a parameter and be
-discarded on return), and `load_from_save_data()` `duplicate()`s rather than
-pointing at the save's object. See
-[Save & stats → The save bridge](save-and-stats.md#3-the-save-bridge-is-duck-typed).
-
-### `HealthComponent.find_on()` — duck typing in the hot path
-
-```gdscript
-static func find_on(character: Node) -> HealthComponent:
-    for child in character.get_children():
-        if child is HealthComponent:
-            return child
-    return null
-```
-
-This is a **silent** contract: an enemy whose `HealthComponent` is nested one level
-deeper is simply invisible to every attack, with no warning. It works today because
-both users put the component at the root. If you nest it, add a `push_warning` on
-the miss. See [Combat → `find_on()`](combat.md#find_on-only-looks-at-direct-children).
-
-### `InteractComponent`
-
-```gdscript
-func interact():
-    var parent : Node3D = get_parent()
-    parent.on_interact()
-```
-
-This contract has **no guard at all**. An interactable whose parent lacks
-`on_interact()` throws at the moment of interaction, deep inside input handling,
-with no indication of which interactable was at fault. That is arguably better than
-the silent variants — it fails loudly — but the failure point is late.
-
-**When adding a participant to a duck-typed contract**, keep the names exact and
-consider declaring the method on a base class as a no-op so a missing implementation
-shows up in the type.
-
-### `set_references` on enemy states — removed
-
-The old `enemy_state_machine.gd` injected dependencies by duck type:
-
-```gdscript
-if child.has_method("set_references"):
-    child.set_references(enemy, anim_player, ability_container)
-```
-
-The base class did not declare `set_references`, so a state that forgot to implement
-it was skipped with no warning, then threw a null dereference the first time it
-touched `enemy`. The enemy rewrite removed the whole pattern along with the ability
-system; states now reach up instead — **inconsistently**:
-
-| State | Reach-up |
+| Path | Contents |
 | --- | --- |
-| `EnemyIdle.enter()` | `get_parent().enemy` |
-| `EnemyAttack.enter()` | `get_parent().enemy` |
-| `EnemyCombat.enter()` | `get_parent().get_parent()` |
+| `Assets/` | Models, materials, textures, UI art, effects, Easter eggs |
+| `Resources/` | `.tres` resources for rooms, items, enemies, player, game data |
+| `Scenes/` | Scenes grouped by feature: characters, components, levels, UI, utility |
+| `Scripts/` | GDScript grouped by feature |
+| `addons/` | Vendored editor plugins |
+| `docs/` | This documentation |
+| `project.godot` | Input map, autoloads, layers, plugins, renderer |
 
-**The lesson still applies to the pattern that replaced it:** neither approach is
-enforced by the type system, and the three states do not even agree with each
-other. If you add a fourth kind of state, declare the contract on the base class as a
-no-op. See
-[P28](known-problems.md#p28--the-set_references-convention-is-gone).
+Resource discovery is folder-based, not list-based:
 
-### Ownership goes one way
+- every `RoomData` `.tres`/`.res` under `Resources/Rooms/` is scanned into the
+  run pool;
+- every `ItemData` `.tres` under `Resources/Items/` is registered by ID.
 
-Related to the above, and worth stating on its own because the project has slipped
-in both directions.
-
-- **`InventoryManager` must not reach for the player.** It carries two dead
-  `@onready` back-references — `player` and `player_stats` — that nothing reads, and
-  that make it crash when instantiated outside a player context. `player_stats` is
-  captured once and never refreshed, so after a save load it points at the
-  **discarded** object. The right shape already exists:
-  `apply_equipment_bonuses(stats: PlayerStats)` takes the stats as an argument, and
-  `Player` subscribes to `stats_changed`. The player owns its stats; the manager owns
-  items. See
-  [P45](known-problems.md#p45--inventorymanager-carries-two-dead-stale-onready-back-references).
-- **`GameManager`'s plain vars are the source of truth for run state**, not its
-  `game_data` export. The bridge writes into the parameter it is handed. See
-  [P46](known-problems.md#p46--gamemanagergame_data-is-an-unused-export).
-- **`Attack.source` is `get_owner()`.** That works only because `WeaponComponent` is
-  a child of the wielder inside an instanced scene. Move the component to a
-  different owner and `source` becomes `null`.
+Moving a resource out of those roots makes it disappear from the game. The
+exported `RunManager.room_pool` array in the inspector is overwritten at startup;
+editing it has no runtime effect.
 
 ---
 
-## Renaming or removing a property on a shared node
+## GDScript style in this project
 
-`Player` is a singleton in practice: `GameManager` owns one instance and reuses it
-across every room. Its properties are a de-facto public API consumed by the state
-scripts, the save bridge, and the inspector.
+Observed and expected:
 
-**This has gone wrong four times on the same field.**
+- **Tabs** for indentation, as in the existing scripts.
+- `snake_case` for files, functions, variables, signals, and node names.
+- `PascalCase` for `class_name` types and scene root names.
+- `SCREAMING_SNAKE_CASE` for constants.
+- `@export` for values that designers should tune in the inspector.
+- `@onready` for child lookups.
+- `class_name` on reusable types (`Player`, `Enemy`, `BaseRoom`, `RoomData`,
+  `ItemData`, `InventoryManager`, `EquipmentData`, and so on).
+- Autoload scripts generally do **not** declare a `class_name`; they are
+  addressed through the autoload name (`RunManager`, `SaveManager`, `DebugUI`,
+  `ItemRegistery`, `HitStopManager`, `SettingsManager`).
+- Signals use past-tense or event names: `damage_taken`, `cash_changed`,
+  `stats_changed`, `state_changed`, `room_change_requested`,
+  `inventory_rejected`, `killed`.
+- Debug output goes through `DebugUI.print()` for in-game logs and `print()` for
+  boot-time or diagnostic output.
+- Comments explain intent and known hacks. Several `TODO`/`FIXME` comments mark
+  real gaps; do not delete them without addressing the gap.
 
-| Commit | Change | Consequence |
+There is no formatter-enforced style beyond the GDQuest formatter plugin. Match
+the surrounding file rather than reformatting unrelated code.
+
+### Names that are easy to get wrong
+
+| Correct name | Common mistake |
+| --- | --- |
+| `ItemRegistery` | `ItemRegistry` (the autoload is misspelled everywhere) |
+| `SpawnPoint` | `SpawnPosition` (all current rooms use `SpawnPoint`) |
+| `DoorSpawnMarkers` | Any other parent name |
+| `ItemSpawnMarkers` | Any other parent name |
+| `EquipmentSlot.Type.RING_1` / `RING_2` | `RING1` / `RING2` |
+| `room_type` | `type` (reserved/shadowing) |
+
+The `ItemRegistery` spelling is part of the public autoload API. Renaming it
+requires changing the autoload registration and every call site together.
+
+---
+
+## Scene ownership
+
+Keep these ownership rules intact:
+
+- **One player.** The first node in the `player` group is the player for
+  interaction, HUD, save, hit stop, and camera. A second player breaks the
+  assumptions.
+- **One game manager.** Save and room loading use the first node in the
+  `game_manager` group.
+- **The player owns the UI.** `GameUI` is a child of `skellington.tscn`, not a
+  separate autoload. It is recreated with the player.
+- **The game manager owns the level.** `LevelContainer` holds the hub and then
+  the current room. Room changes free its children.
+- **`BaseRoom` owns room clear logic.** Every run-room root must have
+  `base_room.gd`. `GameManager` casts the instantiated root to `BaseRoom` and
+  then assigns `room_data`; a root without the script causes a null access.
+- **The hub is not a `BaseRoom`.** It is a hand-built scene with its own door,
+  shopkeeper, pickups, and spawn point. It is loaded directly by
+  `GameManager`, not selected from the room pool.
+- **Rooms are added after `room_data` is assigned.** This ordering is what lets
+  `BaseRoom._ready()` spawn loot.
+- **Rooms do not own the player or UI.** They only provide geometry, markers,
+  enemies, and optional navigation.
+
+### Avoid static scene dependency cycles
+
+This project has already broken once with a cycle:
+
+```text
+pause_menu → main_menu → game_manager → player → game_ui → pause_menu
+```
+
+Godot cannot resolve a cycle between text resources. The second file fails with:
+
+```text
+ERROR: scene/resources/resource_format_text.cpp - Parse Error: Busy.
+ERROR: Failed loading resource: res://...
+```
+
+Because autoloads load at boot, one cycle can look like a project-wide failure.
+
+Rules:
+
+- If scene A can reach scene B, do not give B a static `@export PackedScene` or
+  `preload()` pointing back to A.
+- Prefer runtime lookup by group, autoload, or path string for back-references.
+  `PauseMenu` loads the main menu via
+  `res://Scenes/UI/main_menu.tscn` for exactly this reason.
+- `class_name` alone does not create a scene dependency; a `preload` or an
+  exported `PackedScene` does.
+- When adding a new global reference, ask which scene will instantiate it and
+  which scene it can reach.
+
+---
+
+## Autoloads
+
+The autoload order in `project.godot` is:
+
+| Order | Autoload | Role |
 | --- | --- | --- |
-| `8263076` | `player.speed` → `player.move_speed` | `player_dash.gd` left assigning to the dead `player.speed`; runtime error on every dash |
-| `e123347` | `move_speed` deleted from `Player`, moved into `PlayerStats` as `base_move_speed` / `total_move_speed` | `player_dash.gd` not updated; the error landed **before** the state emitted its transition, so the player **softlocked** |
-| `3aad97a` | `player_dash.gd` re-pointed at `player.player_stats` | now assigns to `total_move_speed`, a getter-only property — **silently ignored**, so the dash does nothing |
-| `bd0575e` | dash writes `bonus_move_speed` instead | **fixed** |
+| 1 | `PhantomCameraManager` | Camera plugin singleton |
+| 2 | `DebugUI` | Hidden log overlay |
+| 3 | `RunManager` | Room pool, depth, choices, run state |
+| 4 | `SaveManager` | Save/load one slot |
+| 5 | `SettingsManager` | Inert settings file |
+| 6 | `HitStopManager` | Time freeze and camera shake |
+| 7 | `ItemRegistery` | Item ID registry |
 
-The recurring cause is writing to shared state from a state. See
-[Conventions → Read-only properties](#read-only-properties-fail-silently) and
-[Player → PlayerDash](player.md#playerdash).
+Order matters at startup. The room and item scans run in `_ready`; the player
+loads the save when the game scene is created, after autoloads are ready.
 
-Note also that a field on a shared node is **not private just because it is declared
-on one script**: `player_dash.gd` reaches for movement speed, the pause menu
-triggers a save that reads the stats, and the interact handler increments
-`base_max_health`.
-
-**The rules that follow:**
-
-1. `grep` for the old name across `Scripts/` **and** `Resources/` **and** the scene
-   files before you commit a rename.
-2. Re-run the affected state machine **by hand**. The headless boot checks will not
-   catch it — see
-   [Verifying the project](getting-started.md#verifying-the-project-still-loads).
-3. Do not write to another node's or a resource's data from a state. `PlayerStats`
-   exposes `total_*` as read-only and `bonus_*` as the non-saved layer precisely so
-   there is a safe place for a temporary modifier. `base_*` is the saved layer — a
-   dash that wrote there would permanently upgrade the character on every dash.
-4. **A capacity constant is not a capacity unless every write path enforces it.**
-   That is how `max_storage_slots` was unenforced for several commits: one function
-   respected it and two others bypassed it. Every function that writes to `storage`
-   must check capacity *before* it mutates anything. See
-   [P51](known-problems.md#p51--equipping-while-the-backpack-is-full-destroys-the-item).
-5. **Mutate last, validate first.** The current `equip_item()` erases the incoming
-   item from storage and *then* tries to store the displaced one. Every failure path
-   after a mutation has to be a rollback.
+Do not put scene-specific state in an autoload unless it must survive a scene
+reload. `RunManager` and `SaveManager` survive; player stats and inventory do
+not.
 
 ---
 
-## Read-only properties fail silently
+## Resource identity and UIDs
 
-Distinct enough from the above to call out on its own.
+Godot 4 stores resource UIDs in `.uid` files and in `.tscn`/`.tres` references.
+The project uses UIDs extensively.
 
-`PlayerStats.total_*` are declared with a `get` and no `set`. Assigning to them is
-**silently discarded** — no error, no warning, no log. Both spellings were verified:
+- Move and rename scenes/resources through the **FileSystem dock**, not the OS
+  file manager, so Godot updates references.
+- Do not hand-edit UIDs.
+- Do not delete a `.uid` file for a script that is still referenced.
+- Do not reuse an item `id` after deleting an item; saves use IDs as their only
+  item reference.
+- Do not rename `RoomData.room_name` expecting a save migration; run state is
+  not saved, but logs and the hub check use it.
+- Keep item resources under `Resources/Items/` and room resources under
+  `Resources/Rooms/`; the scans are recursive but rooted there.
+- `.tres` is preferred. The item registry ignores `.res`; the room scan accepts
+  both.
 
-```gdscript
-stats.total_attack = 999.0          # silently ignored
-stats.set("total_attack", 999.0)    # silently ignored
-print(stats.total_attack)           # unchanged
-```
-
-This is much worse than a crash. A crash at least tells you where to look. The
-dash's `stats.total_move_speed = dash_speed` ran for several commits in a released
-build, silently doing nothing.
-
-**When something appears to have no effect, check whether you are writing to a
-getter-only property first.**
-
-The mirror image of this trap: `Array` type annotations. Passing
-`Dictionary.values()` (an untyped `Array`) to a parameter declared
-`Array[EquipmentData]` is a **hard error**, not a coercion:
-
-```
-SCRIPT ERROR: Invalid type in function 'update_equipment_bonuses' in base
-'Resource (PlayerStats)'. The array of argument 1 (Array) does not have the same
-element type as the expected typed array argument.
-```
-
-GDScript does not narrow untyped arrays at call boundaries even when every element
-is the right type. `InventoryManager.get_equipped_items()` exists to build the typed
-array properly — do not bypass it. See
-[Inventory → the wiring](inventory.md#the-wiring-to-stats).
-
-**Know which of your traps is loud and which is silent.** Read-only properties and
-absent duck-typed methods are silent. Type mismatches and missing node paths are
-loud. Debug a silent one by adding a print, not by reading the traceback.
+When a resource is duplicated in the editor, give it a new `id` and a new
+`room_name`, then update the scene/resource references. Duplicating a scene does
+not automatically update an exported `PackedScene` field elsewhere.
 
 ---
 
-## Input is a place where the engine will not tell you
+## Physics layers and collision
 
-Three separate input defects live in this project, and **none of them produces an
-error**:
+Layer values from `project.godot`:
 
-1. **The `attack` action is bound to `"device":16`** while every other action uses
-   `"device":-1`. Real keyboard events arrive on device `0`, so the action can never
-   fire. Nothing is logged; the whole combat layer is simply unreachable. See
-   [P52](known-problems.md#p52--the-attack-input-is-bound-to-a-nonexistent-device).
-2. **`Input.is_action_just_pressed()` inside `_unhandled_input`** is a query about
-   the *current* input state, not about the event you were handed, so it re-fires on
-   any unhandled event — mouse motion included. Use `event.is_action_pressed(...)`.
-   See
-   [P24](known-problems.md#p24--inputis_action_just_pressed-inside-_unhandled_input-fires-more-than-once).
-3. **`body_entered` fires once per entry.** A door with a 0.5 s activation delay
-   ignores entries during that window and never retries, because the body never
-   re-enters the area. See
-   [P50](known-problems.md#p50--the-door-activation-delay-permanently-strands-a-door-you-are-already-inside).
+| Layer | Bit value | Name | Current use |
+| --- | --- | --- | --- |
+| 1 | 1 | World | World geometry; enemy bodies by default |
+| 2 | 2 | Player | Player body |
+| 3 | 4 | Enemy | Named but unused by enemy scenes |
+| 4 | 8 | NPC | Shopkeeper body |
+| 5 | 16 | Interactable | `InteractComponent` areas |
+| 6 | 32 | Loot | Reserved; pickups do not use it |
+| 7 | 64 | Hazard | Reserved |
+| 8 | 128 | Components | Legacy hitbox/hurtbox areas |
 
-**Always check a new input action's `device` field, and never rely on a one-shot
-signal firing for something that may already be overlapping.**
+Concrete current masks:
 
----
+- Player body: layer 2, mask 125 (World, Enemy, NPC, Interactable, Loot,
+  Hazard).
+- Enemy body: layer 1, mask 1 (the default).
+- Attack: layer 0, mask 31 (World, Player, Enemy, NPC, Interactable).
+- Interactable area: layer 16, mask 0.
+- Player interaction area: layer 0, mask 16.
+- Door: layer 1 (default), mask 2 (Player).
+- Shopkeeper body: layer 8, mask 3 (World, Player).
 
-## Case-sensitive paths
+Rules:
 
-Godot resource paths are case-sensitive on Linux and case-insensitive on
-Windows/macOS.
-
-The `Assets/Slime/` folder that used to hold the duplicated `textures/` and
-`Textures/` directories **no longer exists** — the enemy art was deleted along with
-the scene that used it, so that collision is resolved by deletion.
-
-What remains worth knowing:
-
-- `Assets/PSX cans/` has a **space** in the directory name and is nested one level
-  deep (`Assets/PSX cans/Assets/…`). Any path you build by string concatenation has
-  to be exact. It is currently unreferenced.
-- `Assets/KayKit Weapons/` and `Assets/Easter eggs/` also contain spaces, and both
-  *are* referenced from scenes and resources. So spaces in paths are normal here —
-  just do not retype them by hand.
-- `scenes/`, `assets/`, `Scripts/Characters/enemies/` — all wrong. Godot will not
-  tell you on Windows; it will fail on the next Linux or CI machine.
+- Set a body's layer to what it **is**, and its mask to what it should collide
+  with. Enemies should be layer 3 and mask World + Player, not layer 1.
+- Interaction areas use layer 5 and no mask; the player detector uses mask 5.
+- Attack masks should include only intended damage targets. The current 31 is
+  broad and lets attacks hit unintended characters.
+- Test physical collision separately from attack collision. The enemy layer bug
+  makes the player blocked by enemies while enemies pass through the player.
+- See [NP-010](known-problems.md#np-010-enemies-use-the-world-layer) and
+  [NP-016](known-problems.md#np-016-attacks-can-damage-unintended-characters).
 
 ---
 
-## Resource identity and `.uid`
+## Pausing, process modes, and timers
 
-Every `.gd` file in `Scripts/` has a matching `.gd.uid`. Those files are what let
-Godot keep track of a script across renames — which is why the `SaveGame.gd` →
-`save_game.gd` rename and the `player_data.gd` → `player_stats.gd` rename both
-survived without breaking any resource reference. **Do not delete `.uid` files.**
+`GameUI` and `PauseMenu` use `process_mode = Always` (3). Their children inherit
+it, so the HUD, inventory, tooltips, and pause buttons keep processing while
+`SceneTree.paused = true`. The player, enemies, attacks, and world nodes use the
+default pausable mode and stop.
 
-If the editor starts erroring about missing resources after a move or rename, delete
-`.godot/` and re-import — stale UIDs are the usual cause.
+Consequences and rules:
 
-Two unrelated leftover references are currently carried by files that do not need
-them, and both are harmless but confusing when reading a save file:
+- Opening the inventory sets `SceneTree.paused = true`; closing it sets it back
+  to false. Do not set `paused` from two different UI nodes without a shared
+  state check.
+- `PauseMenu.toggle_pause()` and `GameUI.show_inventory_panel()` both own the
+  pause flag. Their overlap is a known bug:
+  [NP-005](known-problems.md#np-005-pause-and-inventory-overlays-can-desynchronise).
+- `SceneTree.create_timer(seconds)` uses `process_always = true` by default, so
+  it continues while the tree is paused unless you pass `false`. Attack
+  lifetime, weapon cooldown, and enemy despawn timers use the default and expire
+  during pause. See
+  [NP-020](known-problems.md#np-020-attack-and-despawn-timers-expire-while-paused).
+- A node `Timer` follows its node's process mode. The dialogue timer is under
+  `GameUI`, so it runs while paused.
+- Hit stop sets `Engine.time_scale = 0`. The hit-stop timer explicitly ignores
+  time scale; most gameplay timers do not. Do not confuse pause with hit stop.
+- UI animations and tweens use scaled time. A hit stop also freezes them unless
+  their node ignores time scale.
 
-- `Resources/Characters/Player/average_skeleton.tres` has an `ext_resource` to
-  `equipment_data.gd` that it never uses.
-- Every save file lists `equipment_data.gd` as an `ext_resource` even when no
-  `EquipmentData` is present, because Godot writes the script dependency for the
-  class rather than per instance.
-
-### Stray scene files
-
-Editor scratch files sometimes get committed alongside the real scene. There is
-currently one:
-
-```
-Scenes/Characters/Enemies/Slime.tscn1858409884.tmp
-```
-
-A stale pre-rename copy of `Slime.tscn` that references two paths which do not exist
-(`Scenes/Characters/Enemies/enemy_idle.gd` and an `enemy_fight.gd` that never
-existed). Nothing loads it, so it is harmless at runtime — but it duplicates a real
-scene and will mislead the next person grepping for the enemy setup. See
-[P42](known-problems.md#p42--a-committed-editor-temp-file).
+When adding a new timed action, decide explicitly whether it should pause, run
+in real time, or use physics delta.
 
 ---
 
-## Empty directories
+## Save and versioning
 
-`Scripts/Levels/`, `state/` and `Scenes/Utility/StateMachines/` are all empty. Git
-does not track empty directories, so they will not exist on a fresh clone. They are
-safe to delete.
+The save is a `SaveGame` resource with:
 
-`SkeletonGoUp.txt` in the repo root holds the author's own note about the
-room-generation depth bug. It is gitignored, which means that finding is not recorded
-anywhere except [Run generation](run-generation.md) and
-[P48](known-problems.md#p48--run-depth-increments-twice-per-room-entry).
+- `version` (currently **5**);
+- `player_stats` (base stats plus item ID arrays);
+- `game_data` (play time and lifetime counters).
+
+Rules:
+
+- Bump `SaveGame.CURRENT_VERSION` whenever the on-disk shape changes.
+- The loader rejects a mismatched version without migration. If you need to keep
+  old saves, implement a migration before bumping, or document that saves are
+  discarded.
+- Add a new stat to **all** of:
+  - `PlayerStats` (exported base field),
+  - `EquipmentData` (matching `bonus_*` field) if equipment can change it,
+  - `Player.populate_save_data()` (copy it to the save),
+  - any UI that should show it,
+  - `PlayerStats.STAT_ORDER` if it should appear in the sheet/tooltip.
+- Add a new saved field to `SaveGame`/`GameData` and both populate/load paths.
+- Item IDs are permanent keys. Never reuse an ID.
+- Quantities, affixes, and cooldowns are not saved; adding them requires changing
+  the ID-array format and the version.
+- There is one hardcoded slot (`1`). A slot picker is a feature, not a rename.
+- Save only on explicit Quit outside a run. There is no autosave. See
+  [Save and stats](save-and-stats.md).
+
+### Save-related checks
+
+1. Save with items equipped and stored.
+2. Relaunch and verify both arrays.
+3. Save a stack of 2+ and check the quantity survives (it currently does not).
+4. Change a version number and verify the mismatch is reported.
+5. Try an unknown ID and confirm the warning.
+6. Try more than 16 stored items and confirm the UI limit.
 
 ---
 
-## Code that came from elsewhere
+## Room content contract
 
-Not all of this code was written for this project, which explains a few
-inconsistencies:
+A run-room scene must satisfy all of these:
 
-- The player controller and both state machines were adapted from a previous project
-  referred to as "TOTE". The state machines' lack of error handling and the
-  inconsistent reach-up in the enemy states both come from there.
-- `Scripts/Utility/debug_ui.gd` carries a header comment noting it came from an AI
-  assistant and is unrelated to the game.
-- `addons/phantom_camera/` contains **example scenes** referencing a
-  `player_character_body_2d_4.3.gd` that is not in the repo. Third-party sample
-  content; not loaded by this game.
-- The shopkeeper's dialogue is six placeholder lines.
-- The combat layer (`4107b10`) is noticeably better-commented than the rest of the
-  codebase — it uses `##` docstrings and explains *why*. Match it if you extend it.
+- Root is a `Node3D` with `Scripts/Utility/Generation/base_room.gd`.
+- A direct child `SpawnPoint` (`Marker3D`) exists. Missing it places the player
+  at `Vector3.ZERO`.
+- A direct child `DoorSpawnMarkers` (`Node3D`) contains at least two
+  `Marker3D` children for two choices.
+- Optional direct child `ItemSpawnMarkers` (`Node3D`) contains `Marker3D`
+  children; `loot_count` is capped by this count.
+- Enemies are descendants with the `Enemy` class and a `killed` signal.
+- If enemies chase, a `NavigationRegion3D` has a baked navigation mesh covering
+  the playable floor.
+- The scene is referenced by a `RoomData` resource under `Resources/Rooms/`.
+- `RoomData.room_type` matches the intended roll. The default is `COMBAT` (0).
+- `RoomData.room_scene` points at the scene.
+- `reward_icon` is optional; a missing icon hides the door icon.
+- The scene is not the hub unless it is deliberately handled as the hub.
 
-These are the places where style diverges from the rest of the codebase. Treat them
-as foreign code when refactoring.
+Room clear behaviour:
+
+- On ready, `BaseRoom` counts every descendant of class `Enemy` and connects
+  `killed`.
+- Zero enemies clears immediately.
+- On clear, it spawns loot and requests two choices from `RunManager`.
+- It creates one door per available marker, up to the number of choices.
+- An enemy added after `_ready` is not counted.
+- A room with zero door markers traps the player.
+
+See [Run generation](run-generation.md) and
+[NP-038](known-problems.md#np-038-room-pool-has-an-inspector-scan-mismatch-and-includes-the-hub).
 
 ---
 
-## Things that are not conventions but will still bite you
+## Item content contract
 
-- **`@onready` runs on `_enter_tree`, not `_ready`.** That is why
-  `InventoryManager`'s two back-references crash the moment the node enters a tree
-  without a player, even though the script's own `_ready()` never uses them.
-- **`Node._ready()` fires children-first.** `InventoryManager` and `GameUI` are
-  children of `Player`, so their `_ready()` runs *before* `Player._ready()`. That is
-  why `Player._ready()` can safely `connect()` to `inventory.stats_changed`.
-- **`queue_free()` is deferred; `add_child()` is immediate.** Every frame after a
-  room change, both the outgoing and the incoming room exist under
-  `LevelContainer`. If two changes land in one frame, the first room is created and
-  destroyed without ever being drawn. See
-  [P48](known-problems.md#p48--run-depth-increments-twice-per-room-entry).
-- **`duplicate(true)` on a `Resource` copies exported properties only.** Plain script
-  variables like `bonus_*` and `HealthComponent.current_health` do not survive. See
-  [Save & stats](save-and-stats.md#three-type-traps).
-- **A `Resource` shared between two node instances is one object.** Loading
-  `devroom.tscn` next to `game_manager.tscn` gives you two players sharing one
-  `PlayerStats`, and after a save load the scene's exported reference and the live
-  one are different objects with nothing recording the split.
-- **`get_tree().current_scene` is the scene that was loaded last.** `Weapon.attack()`
-  adds `Attack` nodes there, not to the wielder — deliberate, so the attack does not
-  inherit the player's motion, but it means an in-flight attack is freed by a scene
-  change rather than by the player dying.
+- Resource extends `ItemData` or `EquipmentData` (not `WeaponData` unless you
+  are implementing weapon data).
+- `id` is unique, non-empty, and permanent.
+- `item_name`, `description`, `icon`, and `model` are set.
+- `equipment_slot_type` is correct for equippable items; `NONE` means the item
+  cannot be equipped.
+- `is_stackable` and `max_stack_size` are deliberate. Stacking is a placeholder
+  and loses quantity on save.
+- Bonuses use the correct `bonus_*` fields. Only max health, move speed, and
+  attack currently affect gameplay.
+- `effects` are not called; do not rely on them.
+- The resource lives under `Resources/Items/` and is `.tres`.
+- It is made obtainable through a hub `ItemPickup`, a room `loot_table`, or a
+  future shop. Creating the resource alone does not place it.
+- Pickup models are visual only. Equipped models are not attached to the player.
+- Tooltips read the resource, so a missing icon/name is visible immediately.
+
+See [Inventory](inventory.md) and [Adding an item](guides/adding-items.md).
+
+---
+
+## Signals and groups
+
+Groups used by current code:
+
+| Group | Members | Used by |
+| --- | --- | --- |
+| `player` | Player | Interaction, HUD, save, hit stop, enemies, doors |
+| `game_manager` | GameManager | Save/load |
+| `game_ui` | GameUI | Shopkeeper dialogue |
+| `item_pickup` | Every `ItemPickup` | `GameManager` clears them on room change |
+| `enemy` | Enemy scenes | Declared, not queried by gameplay |
+
+Signals are the normal way to cross scene boundaries. Prefer connecting to a
+signal over hardcoding a node path into another scene. The current room clear
+path is a good example: `Enemy.killed` → `BaseRoom.on_enemy_killed`.
+
+When connecting:
+
+- guard against duplicate connections (`is_connected`) when a node may be
+  re-entered;
+- remember that a freed emitter disconnects automatically;
+- do not rely on dictionary iteration order for gameplay decisions. Equipment
+  order happens to be insertion order and is used for auto-equip.
+
+---
+
+## Debugging
+
+- `DebugUI.print()` adds a five-second line to the hidden console. It is not a
+  substitute for a visible error message.
+- The console toggle is the **Section** key (physical keycode 167), not the
+  backtick/grave key. See [UI](ui.md#debug-console).
+- With the console visible, `E` adds max health and kills enemies. Do not leave
+  it open while testing normal balance.
+- Headless boot is the fastest smoke test:
+
+  ```bash
+  godot --headless --path . --quit-after 5
+  ```
+
+  It should print `Loaded 11 rooms into the pool.`,
+  `ItemRegistry: 14 items`, and the main-menu save-path line, then exit 0.
+- Play the **full game**, not only a room scene, when testing rooms, loot,
+  doors, saving, or run depth. A room scene has no `RunManager` room request and
+  no `room_data` unless loaded through the game manager, so loot will not spawn.
+- The debug console is the only in-game log. If a message is missing, the
+  console is probably hidden.
+
+---
+
+## Testing checklist before committing
+
+1. `godot --headless --path . --quit-after 5` exits 0 with the expected counts.
+2. Main menu → Play → hub loads; player is at `SpawnPoint`, not the origin.
+3. Pick up an item with `E`; it appears in the bag or equips.
+4. Open and close inventory with `Tab`; pause and resume with `Esc`; do not
+   leave the tree in the wrong pause state.
+5. Start a run; confirm the first room and doors.
+6. Clear a bat room; confirm doors appear and the room does not re-clear twice.
+7. Enter a door; depth increases and the old room is freed.
+8. Die or press `R`; the game scene reloads and the hub returns.
+9. Quit from the hub; relaunch; equipment and base stats persist.
+10. Check the debug console for new errors, especially `look_at` failures.
+11. `git status` shows only the files you intended to change.
+12. Update [Known problems](known-problems.md) if you fixed or introduced an
+   issue.
+
+---
+
+## Documentation rules
+
+- The source is the authority. If a document and the source disagree, fix the
+  document or add an issue; do not quietly change behaviour to match prose.
+- Mark features clearly as **implemented**, **partial/dormant**, or **planned**.
+  The [stats roadmap](stats-planDS.md) is planned, not current.
+- Record defects with a stable `NP-###` ID and a heading anchor. Do not renumber
+  an existing issue; add a new one.
+- Keep editor guides editor-only: no code or scene file changes.
+- Do not edit vendored addon documentation.
+- Re-run the smoke checks after moving resources or changing autoloads.
+
+---
+
+## Repository hygiene
+
+- Do not commit `.godot/`, imported caches, crash logs, or exported builds.
+- Remove editor temporary files. `Scenes/Characters/Enemies/Slime.tscn1858409884.tmp`
+  is a committed example of what not to keep. See
+  [NP-047](known-problems.md#np-047-a-committed-editor-temp-file-remains).
+- Do not leave the project on a broken scene dependency cycle.
+- Do not rename autoloads, item IDs, or save fields without checking every
+  reference and the save implications.
+- Do not modify `addons/` for game features; put project code under `Scripts/`.
+- Keep documentation changes separate from gameplay changes when possible.
+
+---
+
+## Gotchas with concrete precedent
+
+| Gotcha | Precedent |
+| --- | --- |
+| Static resource cycle | `PauseMenu` used to export the main menu; see the cycle section |
+| Scene cast to `BaseRoom` | A room root without the script nulls in `GameManager` |
+| Missing `SpawnPoint` | Player placed at `Vector3.ZERO` |
+| One door marker | Combat room 05 shows only one of two choices |
+| No navigation bake | Enemies cannot path in a new room |
+| Enemy not class `Enemy` | Room ignores it and clears immediately |
+| Enemy added after ready | Not counted; room may clear early |
+| Room scene not under `Resources/Rooms/` | Never enters the pool |
+| Item not under `Resources/Items/` | Not registered; save ID cannot restore |
+| Duplicate item ID | First scanned file wins, silently |
+| `.res` item | Ignored by the registry |
+| Renamed item ID | Existing save loses the item |
+| Paused timer default | Attack despawns while paused |
+| Editing the exported room pool | Overwritten by the folder scan |
+| Editing `WeaponData` | Has no effect; `Weapon` does not read it |
+| Hiding `Sort` | No sort UI; `sort_in_place()` is not called |
+
+When in doubt, read the relevant script and run the full game once. The
+documentation and the issue register are only useful if they match what the
+project actually does.
+
+*China #1*

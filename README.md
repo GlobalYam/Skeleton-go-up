@@ -1,92 +1,68 @@
 # NumbersGoUp
 
-A 3D Godot prototype: player movement, a hand-rolled combat layer, enemy AI,
-NPC interaction, a procedural room-generation run flow, and a menu shell around
-it all.
+A first-person-to-isometric 3D dungeon prototype made in **Godot 4.7.2**. The game
+boots into a main menu, loads a persistent character, starts runs from a hub, and
+swaps rooms underneath a player-owned camera as you walk through doors.
 
-The app boots into a **main menu**, which launches a **`GameManager` world** that
-hosts a *hub* arena and swaps procedurally chosen rooms underneath a
-`LevelContainer`, with the player owned by the manager rather than by individual
-rooms. A hub door starts a branching, dungeon-style run that descends through
-combat / treasure / elite rooms toward a boss.
+The combat and inventory foundations exist, but the game is **not yet a complete
+numbers-go-up loop**:
 
-The "numbers go up" loop — killing things, loot, equipment stat bonuses, health,
-death, and a win condition — **is not playable yet**. The framework those systems
-plug into mostly exists and is worth reading: equipping the sword really does
-raise `PlayerStats.total_attack` from `1.0` to `11.0`, the dash really does triple
-your speed, and the save layer really does round-trip. What is missing is the
-loop that connects them.
+- only three of the ten run rooms contain an enemy;
+- the boss room is empty and repeats forever;
+- death and quitting a run both discard the run;
+- most item stats are displayed but do not affect combat;
+- the save system stores stats and item IDs, not run progress, health, cash, or
+  stack quantities.
+
+This documentation describes the repository as it actually is at branch
+`RoomGeneration`, commit `09a7711`. At the time of writing the working tree
+contains documentation changes only; no script, scene, or resource was edited.
+The old docs were stale in several important places; see
+[Corrections](#corrections-to-older-docs).
 
 ---
 
 ## Quick start
 
-1. Install **Godot 4.7+** (standard build; no C#). Developed and verified against
-   **4.7.2**.
-2. **Import** → select `project.godot`.
-3. Let the import finish (the first import compiles the addons; it takes a
-   minute).
-4. Press **F5**. The main menu appears — click **Play Game**.
+1. Install **Godot 4.7.2** (standard build, no C# required). The project declares
+   Forward+ and Jolt Physics.
+2. Open Godot, choose **Import**, and select `project.godot`.
+3. Let the first import finish. It compiles the editor addons and can take a
+   minute.
+4. Press **F5**. The main menu appears. Click **Play Game**.
 
-`.godot/` is gitignored. If the editor complains about missing resources after a
-move or rename, delete `.godot/` and re-import — stale UIDs are the usual cause.
+The main scene is `Scenes/UI/main_menu.tscn`. **Play Game** loads
+`Scenes/Managers/game_manager.tscn`, which owns the hub, the player, and the room
+container.
 
-Before pushing anything, run the load checks in
-[Getting started → Verifying the project](docs/getting-started.md#verifying-the-project-still-loads).
-They exit `0`, and they will not catch anything on the input path — including the
-fact that **the attack key does not work at all** (see
-[P52](docs/known-problems.md#p52--the-attack-input-is-bound-to-a-nonexistent-device)).
+If resources appear missing after moving or renaming files, close the editor,
+delete `.godot/`, and re-import. `.godot/` is generated and gitignored.
 
 ---
 
-## Documentation
+## Controls
 
-Full documentation lives in [`docs/`](docs/README.md). Start there.
+All bindings come from `project.godot`.
 
-| Document | What it covers |
-| --- | --- |
-| [`docs/getting-started.md`](docs/getting-started.md) | Install, controls, physics layers, editor plugins, verifying the project, assets |
-| [`docs/architecture.md`](docs/architecture.md) | Autoloads, scene flow, the `GameManager` world, the hub, `devroom`, scene inventory |
-| [`docs/run-generation.md`](docs/run-generation.md) | `RunManager`, `RoomData`, `BaseRoom`, `Door3D`, depth progression, every room scene, the generation bugs |
-| [`docs/player.md`](docs/player.md) | Player controller, state machine, dash, camera, how gameplay reads stats |
-| [`docs/combat.md`](docs/combat.md) | `HealthComponent`, `Weapon`, `Attack`, the damage flow, and the four things standing between it and a fight |
-| [`docs/enemies.md`](docs/enemies.md) | The `NavigationAgent3D` enemy AI, navigation, the placeholder Slime scene |
-| [`docs/ui.md`](docs/ui.md) | Main & pause menus, HUD, interaction/dialogue, debug console |
-| [`docs/save-and-stats.md`](docs/save-and-stats.md) | `SaveGame` / `PlayerStats` / `GameData`, the save bridge, the one save slot, the version gate, adding a stat |
-| [`docs/inventory.md`](docs/inventory.md) | `ItemData` / `EquipmentData` / `EquipmentSlot` / `InventoryManager` — current state, the id-registry save design, and what is left |
-| [`docs/item-drops-and-inventory-ui.md`](docs/item-drops-and-inventory-ui.md) | Build order for pickups, room and enemy drops, the inventory screen, and a weapon in the player's hand |
-| [`docs/conventions.md`](docs/conventions.md) | Scene dependency cycles, pausing, duck typing, renaming shared properties, path casing |
-| [`docs/known-problems.md`](docs/known-problems.md) | The full register: open problems, resolved items, regressions |
+| Action | Input | What it does |
+| --- | --- | --- |
+| Move | `W` `A` `S` `D` | Camera-relative horizontal movement |
+| Dash | `Space` | Short speed burst while moving |
+| Attack | Left mouse button | Swings the player's weapon toward the cursor |
+| Interact | `E` | Picks up loot, talks to the shopkeeper |
+| Pause | `Esc` | Opens/closes the pause menu |
+| Inventory | `Tab` or `I` | Opens/closes the inventory; pauses the game |
+| Debug console | `§` (physical key 167) | Shows/hides the debug log |
+| Reset / kill player | `R` | Immediately kills the player and respawns at the hub |
 
----
+`attack` is bound to mouse button 1 with `device = -1`, so it works on all
+pointing devices. It is **not** the broken keyboard binding described in older
+versions of the README.
 
-## The four things that will bite you first
-
-1. **The attack key does nothing.**
-   `project.godot` binds the `attack` action to `device=16`. Real keyboard events
-   arrive on device `0`, so `Input.is_action_just_pressed("attack")` is never
-   true and the entire `Weapon` → `Attack` → `HealthComponent` chain is
-   unreachable from input. The code underneath it works. Change the one number.
-   → [P52](docs/known-problems.md#p52--the-attack-input-is-bound-to-a-nonexistent-device)
-
-2. **Every room clears the instant you walk in.**
-   No room scene contains an enemy any more, so `enemies_remaining` is `0` and the
-   doors spawn immediately. `devroom.tscn` is the only scene that still holds an
-   enemy, and the only one with a navigation mesh.
-   → [P19](docs/known-problems.md#p19--the-run-has-no-combat-and-nothing-can-die)
-
-3. **`E` permanently corrupts your save.**
-   Every `E` press adds `+5` to `base_max_health`, and the pause menu saves on
-   quit. The guard is `if DebugUI.visible:`, and the debug overlay starts visible.
-   The committed development save reads `base_max_health = 125.0` against a default
-   of `10.0`.
-   → [P14](docs/known-problems.md#p14--debug-stat-mutation-ships-in-the-interact-handler)
-
-4. **Run depth counts two per room.**
-   Two doors spawn per room, and if the player triggers both in the same frame the
-   depth increments twice and two rooms are instantiated in one frame — the first
-   is destroyed before it is ever drawn.
-   → [P48](docs/known-problems.md#p48--run-depth-increments-twice-per-room-entry)
+While the debug console is visible, `E` also adds `+1` to `base_max_health`, and
+`E` tells every loaded enemy to die. The console starts **hidden**, so those
+debug behaviours are dormant on a normal launch, but they still ship in the
+build. See [Known problems](docs/known-problems.md).
 
 ---
 
@@ -94,112 +70,98 @@ Full documentation lives in [`docs/`](docs/README.md). Start there.
 
 | Area | State |
 | --- | --- |
-| Main menu with an animated 3D `SubViewport` backdrop | Working |
-| Pause menu, including a real mid-run quit warning | Working |
-| WASD controller with model rotation and gravity | Working (all directions are skewed 45° — [P54](docs/known-problems.md#p54--movement-is-rotated-45-degrees-from-the-world-axes)) |
-| Idle ↔ Move ↔ Dash state machine | Working |
-| Dash speed boost | **Working as of `bd0575e`** — it adds `bonus_move_speed`, a writable field |
-| Isometric `PhantomCamera3D` follow camera | Working |
-| Interact prompt + typewriter dialogue with the shopkeeper | Working |
-| `DebugUI` log with its `` ` `` toggle | Working |
-| Procedural run flow: depth tracking, weighted room selection, doors | Working, with the depth bug above |
-| `GameManager` world with signal-driven room swapping | Working |
-| `PlayerStats` base / bonus / total model | Working |
-| Equipment bonuses reaching the stat block | Working — sword gives `total_attack = 11.0` |
-| `InventoryManager` capacity, slot validation, displace-and-store | Working |
-| `SaveGame` with a working bridge, version gate, fresh snapshot per save | Working |
-| `HealthComponent` / `Weapon` / `Attack` | Code works, **unreachable from input** |
+| Main menu, animated 3D backdrop, Play and Quit | Working |
+| Hub with shopkeeper dialogue and item pickups | Working |
+| Player movement, camera, model turning, gravity | Working, with movement aligned to the isometric camera |
+| Idle / Move / Dash / Hurt / Death state machine | Working, though hurt stun and dash duration are not what the constants suggest |
+| Mouse attack, weapon cooldown, attack hitbox, health damage | Working |
+| Enemy chase, windup, attack, hurt, death, cash reward | Working for the bat; the ghost is not placed in any run room |
+| Room generation, weighted choices, door spawning, depth tracking | Working, but the pool and depth logic are incomplete |
+| Room clear detection and loot spawning | Working, but only combat rooms 04–06 contain enemies |
+| Inventory screen, equipment slots, tooltips, auto-equip | Working; drag/drop only exchanges bag slots, gear slots are click-only |
+| Equipment bonuses for max health, move speed, and attack | Working |
+| Save/load of base stats and equipped/stored item IDs | Working, with a small and lossy format |
+| Settings | Not implemented; buttons only write to the debug log |
+| Win condition | Not implemented; the boss repeats |
+| Run resume, cash persistence, kill statistics | Not implemented or not wired |
 
-## What does not
+## What does not work yet
 
-| Area | State |
+- **No boss or elite enemies.** Combat rooms 01–03, both elite rooms, the boss
+  room, and the treasure room spawn no enemies and therefore clear immediately.
+- **No win condition.** `RunManager` sends a boss again after every boss room,
+  forever, and `is_final_door` is never read.
+- **No run save.** Quitting during a run is warned about, then the run is
+  discarded without saving. The pause menu's warning quit path also leaves
+  `RunManager.is_run_active` true.
+- **Combat statistics.** Defence, crit chance, crit multiplier, i-frames,
+  life steal, attack speed, and attack size are surfaced in the UI but not read
+  by the damage pipeline.
+- **Weapons are mostly cosmetic.** Equipping a weapon changes `total_attack`,
+  but the player's `Weapon` component uses one fixed scene and one fixed
+  cooldown; `WeaponData` is unused.
+- **Equipment visuals.** Equipped models are not attached to the player.
+
+The complete, itemized register is [docs/known-problems.md](docs/known-problems.md).
+
+---
+
+## Documentation
+
+Start at [docs/README.md](docs/README.md).
+
+| Document | Contents |
 | --- | --- |
-| Attacking | `attack` is bound to a nonexistent device — [P52](docs/known-problems.md#p52--the-attack-input-is-bound-to-a-nonexistent-device) |
-| Enemies in the run | No room has one — [P19](docs/known-problems.md#p19--the-run-has-no-combat-and-nothing-can-die) |
-| Anything dying | `HealthComponent.take_damage` has an empty `if current_health <= 0: pass` — [P53](docs/known-problems.md#p53--healthcomponent-is-not-wired-to-playerstats-and-never-dies) |
-| Damage scaling | `Attack.damage` is a hardcoded `1` — [P52](docs/known-problems.md#p52--the-attack-input-is-bound-to-a-nonexistent-device) |
-| Enemies attacking | `EnemyAttack` stands still for 3 seconds — [P55](docs/known-problems.md#p55--enemyattack-never-deals-damage) |
-| Win condition | The boss room repeats forever — [P20](docs/known-problems.md#p20--there-is-no-win-condition-the-boss-room-repeats-forever) |
-| Equipment persistence | Nothing writes `PlayerStats.inventory` — [P17](docs/known-problems.md#p17--equipment-is-not-saved) |
-| Run persistence | `current_depth` is not in the save — [P18](docs/known-problems.md#p18--run-progress-is-not-part-of-the-save) |
-| Inventory UI, item icons | Do not exist — [P31](docs/known-problems.md#p31--no-inventory-ui-and-no-item-icons) |
-| Settings | `SettingsManager` is inert — [P6](docs/known-problems.md#p6--settingsmanager-is-entirely-inert) |
-
-The complete register, including resolved items and regressions, is in
-[`docs/known-problems.md`](docs/known-problems.md).
-
----
-
-## Two decisions worth knowing about saving
-
-**There is one save slot.** `user://save_slot_1.tres`, hardcoded in both
-`Player._ready()` (which loads it) and the pause menu's Quit button (which writes
-it). Multiple saves are not implemented and are not planned right now. That is a
-deliberate choice, not an oversight: the path template already takes a slot index
-and `save_game()` already snapshots into a fresh `SaveGame`, so slots cannot
-alias. There is also no "new game" choice — every session loads before you touch
-an input.
-
-**A version mismatch destroys the save.** `SaveGame.CURRENT_VERSION` is `4`. It is
-written to the file (the `@export` default is deliberately a different value,
-because Godot omits default-valued properties from `.tres` output) and checked
-before anything is applied. On a mismatch the load is refused with a warning, the
-player carries on on the scene's default stats, and **the next save overwrites the
-file**. There is no migration path, so treat a version bump as a
-content-incompatibility event rather than a routine field change.
-
-Details in [Save & stats](docs/save-and-stats.md).
-
----
-
-## The debug console is a toggle, and it gates real behaviour
-
-The debug log is **not always on screen**. `DebugUI` is a `CanvasLayer` and the
-`` ` `` / `~` key flips its visibility:
-
-```gdscript
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_console"):
-		toggle_visibility()
-```
-
-It **starts visible**, so on a fresh boot the log is on and `` ` `` hides it.
-That starting state matters: `DebugUI.visible` is the guard on two debug
-behaviours that ship in a normal build, and it evaluates to `true` on the first
-frame. Hiding the log does not disable them.
-
-- `E` permanently adds `+5` to `base_max_health` and writes it to the save file.
-- `E` kills every enemy in the room, with no range check.
-
-Both need the code deleted, not the console hidden. See
-[UI → Debug console](docs/ui.md#debug-console) and
-[P14](docs/known-problems.md#p14--debug-stat-mutation-ships-in-the-interact-handler).
+| [Getting started](docs/getting-started.md) | Install, controls, layers, autoloads, editor plugins, headless checks |
+| [Architecture](docs/architecture.md) | Scene flow, ownership, autoloads, scene inventory, folder map |
+| [Run generation](docs/run-generation.md) | Room pool, depth, weighted choice, `BaseRoom`, doors, spawn markers |
+| [Player](docs/player.md) | Controller, state machine, camera, attack, save/inventory hooks |
+| [Combat](docs/combat.md) | Health, weapon, attacks, hit detection, damage and death |
+| [Enemies](docs/enemies.md) | Enemy scenes, state machine, navigation, animation, rewards |
+| [UI](docs/ui.md) | Menu, HUD, inventory screen, pause, interaction, debug console |
+| [Save and stats](docs/save-and-stats.md) | `PlayerStats`, `GameData`, save format, version gate, load timing |
+| [Inventory](docs/inventory.md) | Item resources, equipment, stacking, manager behaviour, item catalog |
+| [Conventions](docs/conventions.md) | Naming, scene ownership, layers, resource identity, testing |
+| [Known problems](docs/known-problems.md) | Current issue register with severity and evidence |
+| [Stats roadmap](docs/stats-planDS.md) | Intended item-effect and weapon model; clearly not implemented |
+| [Developer notes](docs/kaspers-notes.md) | Design ideas and observations kept from the original notes |
+| [Adding rooms](docs/guides/adding-rooms.md) | Editor workflow for a complete new room |
+| [Adding items](docs/guides/adding-items.md) | Editor workflow for item resources, pickups, and loot |
 
 ---
 
 ## Repository state
 
-- Branch **`Inventory`**, HEAD `db7773e` ("Inventory improvements").
-- **There is one uncommitted change** in the working tree:
-  `Scripts/Managers/inventory_manager.gd` rewrites `equip_item()` to remove the
-  incoming item from storage and to store the displaced item. It fixes a real
-  duplication bug but introduces a new one — a failed swap now *destroys* the item
-  you were equipping. See
-  [P51](docs/known-problems.md#p51--equipping-while-the-backpack-is-full-destroys-the-item).
-- The commits after `01bbb2b` added the entire combat layer
-  (`HealthComponent`, `Weapon`, `Attack`, `attack` input), three more combat
-  rooms, and the door activation delay.
-- If you are following a tutorial that mentions `EnemyFollow`, `AbilityContainer`
-  or `MeleeAttack`, it predates the enemy AI rewrite in `9bb0f8a`. See
-  [Resolved problems](docs/known-problems.md#resolved-problems).
+- Branch: `RoomGeneration`
+- HEAD: `09a7711` (`Merge branch 'main' into RoomGeneration`)
+- Working tree: documentation changes only (uncommitted)
+- Engine: Godot 4.7.2, Forward+, Jolt Physics
+- Save version: `5`
+- Save slot: `user://save_slot_1.tres` (hardcoded)
 
-### Naming: three different names are in play
+The remote is `AverageKasper/skeleton-go-up`, the folder and project name are
+`numbers-go-up` / `NumbersGoUp`, and the in-game title is
+`Skeleton Go UP!!!!`. Changing `config/name` changes the `user://` directory and
+orphans existing saves.
 
-| Where | Name |
-| --- | --- |
-| GitHub remote | `AverageKasper/skeleton-go-up` |
-| Folder / `config/name` | `numbers-go-up` / `NumbersGoUp` |
-| In-game title (`main_menu.tscn`, `pause_menu.tscn`) | `Skeleton Go UP!!!!` |
+## Corrections to older docs
 
-`config/name` is baked into every `user://` save path, so changing it orphans
-existing saves. Pick one set of names before shipping.
+The previous documentation was not reliable. In particular:
+
+- **Attack works.** It is bound to the left mouse button, not a nonexistent
+  keyboard device.
+- **The debug console starts hidden,** not visible.
+- **`HealthComponent` does damage and both the player and enemies can die.**
+- **The inventory UI exists.** Equipment, bag, tooltips, bag-to-bag drag/drop,
+  and auto-equip are present; gear slots are click-only.
+- **The currently documented branch and save version are wrong.** The project
+  is on `RoomGeneration`, save version `5`.
+- **All room scenes use `SpawnPoint`.** The old `SpawnPosition` typo and the
+  resulting origin spawn are no longer present.
+- **Only combat rooms 04, 05, and 06 contain an enemy.** The other seven run
+  rooms — combat 01–03, elite 01–02, boss, and treasure — are empty.
+
+Use the source and this documentation together. Where they disagree, the source
+wins and the discrepancy belongs in [Known problems](docs/known-problems.md).
+
+*China #1*

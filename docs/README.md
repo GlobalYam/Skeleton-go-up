@@ -1,109 +1,146 @@
-# Documentation index
+# NumbersGoUp documentation
 
-Documentation for **NumbersGoUp**, split by system.
+This is the documentation index for **NumbersGoUp**, a Godot 4.7.2 isometric
+dungeon prototype. Everything here was re-derived from the source on branch
+`RoomGeneration` at commit `09a7711`. Runtime claims were checked by launching
+the project headlessly with Godot 4.7.2. Documentation edits do not change the
+game.
 
-Every claim here was re-derived from the source at branch `Inventory`, HEAD
-`db7773e`, plus the one uncommitted `inventory_manager.gd` change in the working
-tree. Where a statement was confirmed by running Godot 4.7.2 headlessly rather
-than by reading it, the doc says so explicitly so you know how much weight to put
-on it.
+The project is a prototype, not a finished game. The documentation separates
+three things everywhere:
 
----
+- **Implemented** — the source does this today.
+- **Partially implemented / dormant** — the code exists but is unused, hidden,
+  or only works in a narrow case.
+- **Planned** — a design that is written down but not built. The main example is
+  the [stats roadmap](stats-planDS.md).
 
-## Read in this order if you are new
-
-1. **[Getting started](getting-started.md)** — install, controls, layers, how to
-   verify the project still loads.
-2. **[Architecture](architecture.md)** — what the scenes are and how a run flows
-   through them. Read this before adding a room, a door, or a manager.
-3. **[Player](player.md)** — the controller, its state machine, and how gameplay
-   code reads player stats.
-4. **[Combat](combat.md)** — health, weapons and attacks, and why none of it is
-   reachable yet.
-5. **[Save & stats](save-and-stats.md)** — the stat resource and the save layer.
-6. **[Inventory](inventory.md)** — the equipment reference: the data model,
-   `InventoryManager`, and the save design.
-7. **[Item drops, inventory UI, and weapon visuals](item-drops-and-inventory-ui.md)** —
-   the build order for pickups, a screen, and a weapon in the player's hand.
-
-[Run generation](run-generation.md) and [Enemies](enemies.md) are reference
-material; read them when you touch those systems.
+If the source and a document disagree, the source wins. Record the disagreement
+in the [issue register](known-problems.md) rather than silently "fixing" the
+document.
 
 ---
 
-## Reference
+## Read in this order
 
-| Document | Covers |
+1. **[Getting started](getting-started.md)** — install, run, controls, project
+   settings, autoloads, layers, and a smoke test.
+2. **[Architecture](architecture.md)** — scene flow, ownership, autoloads, and a
+   map of every significant scene.
+3. **[Run generation](run-generation.md)** — how a run starts, how rooms are
+   chosen, and how doors, enemies, and loot are wired.
+4. **[Player](player.md)** — movement, camera, state machine, attack, death, and
+   the save/inventory bridges.
+5. **[Combat](combat.md)** — health, weapons, attacks, hit detection, damage,
+   death, and hit stop.
+6. **[Enemies](enemies.md)** — bat and ghost scenes, AI states, navigation,
+   animation, rewards, and enemy-layer problems.
+7. **[UI](ui.md)** — menu, HUD, inventory screen, tooltips, pause, interaction,
+   shopkeeper, and the debug console.
+8. **[Save and stats](save-and-stats.md)** — the stat model, save format, version
+   gate, load timing, and exactly what is not saved.
+9. **[Inventory](inventory.md)** — item resources, slots, equipment bonuses,
+   stacking, drag/drop, the registry, and the full item catalogue.
+10. **[Conventions](conventions.md)** — naming, scene ownership, resource
+    identity, layers, pausing, testing, and documentation rules.
+11. **[Known problems](known-problems.md)** — the current issue register, with
+    stable IDs, severity, evidence, and workarounds.
+12. **[Stats roadmap](stats-planDS.md)** — the intended item-effect and weapon
+    model. This is a plan, not a description of current behaviour.
+13. **[Developer notes](kaspers-notes.md)** — the original working notes,
+    preserved and checked against the current tree.
+
+## Editor guides
+
+These are task-oriented, step-by-step guides for the two most common content
+changes. They deliberately use only the Godot editor and no project code.
+
+- **[Adding a room](guides/adding-rooms.md)** — scene structure, markers,
+  navigation, the `RoomData` resource, loot, and testing.
+- **[Adding an item](guides/adding-items.md)** — item/equipment/weapon resources,
+  IDs, icons, models, hub placement, loot tables, and save compatibility.
+
+---
+
+## Current state at a glance
+
+| Area | State |
 | --- | --- |
-| [Getting started](getting-started.md) | Requirements, install, input map, physics layers, editor plugins, load verification, asset inventory |
-| [Architecture](architecture.md) | Autoloads, scene flow, `GameManager`, the hub, `devroom`, every scene, which scenes are unreferenced |
-| [Run generation](run-generation.md) | `RunManager`, `RoomData`, `BaseRoom`, `Door3D`, depth progression, room scenes, generation defects |
-| [Player](player.md) | `player_script.gd`, the player state machine, Idle/Move/Dash, `PhantomCamera3D`, reading stats from gameplay |
-| [Combat](combat.md) | `HealthComponent`, `Weapon`, `Attack`, the hit pipeline, what is missing for a real fight |
-| [Enemies](enemies.md) | The `NavigationAgent3D`-based enemy AI, its three states, navigation, the placeholder Slime scene, dead code |
-| [UI & interaction](ui.md) | Main menu, pause menu, `GameUI` HUD, interact components, shopkeeper dialogue, `DebugUI` |
-| [Save & stats](save-and-stats.md) | `SaveGame`, `PlayerStats` (base/bonus/total), `GameData`, `SaveManager`, `SettingsManager`, the duck-typed bridge, adding a stat, the on-disk format |
-| [Stats, items and weapons: the plan](stats-plan.md) | Where each number lives, item effects as strategies, weapons as items, the steps to get there |
-| [Inventory](inventory.md) | `ItemData`, `EquipmentData`, `EquipmentSlot`, `InventoryManager`, the sword, the id-registry save design, what is left |
-| [Item drops, inventory UI, and weapon visuals](item-drops-and-inventory-ui.md) | Pickup scenes, physics layers, room and enemy drops, the inventory panel, icons, the hand socket, and saving it all |
-| [Conventions & gotchas](conventions.md) | Scene dependency cycles, pausing, `class_name` vs autoload names, duck-typed contracts, renaming shared properties, path casing |
-| [Known problems](known-problems.md) | The full problem register, resolved items, regressions |
+| Main menu, Play/Quit, animated backdrop | Working |
+| Hub, shopkeeper dialogue, 12 static item pickups | Working |
+| Player movement, fixed isometric camera, dash, attack | Working |
+| Player and enemy health, damage, death, cash reward | Working for the placed bat |
+| Run generation, weighted room choice, doors, depth | Working but content-incomplete |
+| Room clearing and loot spawning | Working; only the treasure room has loot |
+| Inventory screen, equipment, tooltips, auto-equip | Working; drag/drop only exchanges bag slots |
+| Stats: max health, move speed, attack | Affect gameplay |
+| Stats: defence, crit, i-frames, life steal, attack speed, attack size | Display/data only |
+| Save/load of base stats and item IDs | Working, lossy |
+| Run save/resume, cash persistence, kill statistics | Not implemented |
+| Boss, win condition, shop | Not implemented |
+| Settings | Placeholder buttons only |
+
+The run pool contains 11 `RoomData` resources, but only combat rooms 04, 05, and
+06 contain an enemy (one bat each). Empty rooms clear immediately and offer
+doors. The boss room is empty and the boss is chosen again after every boss
+room, forever. There is no win screen.
 
 ---
 
-## Conventions
+## Documentation map
 
-- **Filenames are snake_case and match the `class_name`** (`save_game.gd` →
-  `SaveGame`). The only exceptions are autoloads, where the node name is the
-  script's identity (`save_manager.gd` → `SaveManager`).
-- **Paths and type names are case-sensitive in GDScript.** `PlayerStats` is not
-  `Playerstats`.
-- **Comments describe intent; problems are documented, not worked around in
-  code.** Where the code and this documentation disagree, the code is wrong and
-  the disagreement is a bug worth filing — see
-  [Known problems](known-problems.md).
-
----
-
-## Two decisions worth knowing before you read further
-
-- **There is exactly one save slot.** `user://save_slot_1.tres`, hardcoded in
-  both `Player._ready()` and the pause menu's Quit button. Multiple saves are
-  not implemented and are not planned right now — the format already carries a
-  slot index in its path template, so converting later is a matter of adding a
-  picker. See [Save & stats](save-and-stats.md#one-slot-by-design).
-- **A version mismatch destroys the save.** `SaveGame.CURRENT_VERSION` is `4`.
-  Bump it and every existing file is refused on load, and the next save overwrites
-  it with a fresh snapshot of the defaults. There is no migration path. See
-  [Version gate](save-and-stats.md#version-gate-and-what-it-does-to-your-players).
+| Document | Answers |
+| --- | --- |
+| [Getting started](getting-started.md) | How do I open and verify the project? |
+| [Architecture](architecture.md) | Which scene owns what, and how does a run flow? |
+| [Run generation](run-generation.md) | Why did this room and these doors appear? |
+| [Player](player.md) | Why does the player move, dash, attack, or die like that? |
+| [Combat](combat.md) | Where does damage come from and what is ignored? |
+| [Enemies](enemies.md) | How does the bat/ghost AI work and why is it placed there? |
+| [UI](ui.md) | Which panel handles which input, and what is a placeholder? |
+| [Save and stats](save-and-stats.md) | What is in the save file and when is it written? |
+| [Inventory](inventory.md) | How do items, slots, bonuses, and IDs work? |
+| [Conventions](conventions.md) | What rules should new content follow? |
+| [Known problems](known-problems.md) | What is broken, missing, or misleading? |
+| [Stats roadmap](stats-planDS.md) | What is the intended item/weapon design? |
+| [Developer notes](kaspers-notes.md) | What did the original author observe? |
+| [Adding a room](guides/adding-rooms.md) | How do I add a complete new room? |
+| [Adding an item](guides/adding-items.md) | How do I add an item and make it obtainable? |
 
 ---
 
-## A note on accuracy
+## Terms used in these docs
 
-Earlier documentation passes copied stale claims forward — most damagingly, the
-dash and the inventory capacity were both described as broken for several passes
-after they were fixed, and the entire combat layer was never documented at all.
+- **Run** — the sequence of rooms started by walking into the hub door.
+- **Depth** — `RunManager.current_depth`; starts at 1 and increments when a run
+  door is entered.
+- **Room pool** — every `RoomData` resource found by recursively scanning
+  `res://Resources/Rooms/` at startup.
+- **Clear** — `BaseRoom.on_room_cleared()`; called when the room has no enemies
+  left, including immediately on entry for an empty room.
+- **Choice** — a `RoomData` returned by `RunManager.get_next_choices()` and
+  attached to a spawned door.
+- **Base stats** — the `base_*` fields on `PlayerStats`, saved to disk.
+- **Bonus stats** — recomputed from equipped item resources whenever the
+  inventory changes; not saved directly.
+- **Total stats** — `base + bonus`, exposed as `total_*` properties.
+- **Dormant** — code or UI that exists but is not reached in normal play.
 
-If you find a discrepancy between these docs and the source, **trust the source
-and fix the doc.** Where a statement was confirmed by running the game rather
-than by reading it, the doc says so explicitly.
+---
 
-Two documents that used to be here have been **removed because the work they
-described is done**: `fixing-saving.md` (the save bridge, the version gate and
-the per-save snapshot all landed in `01bbb2b`) and `equipment-bonuses.md` (the
-`InventoryManager` → `PlayerStats` wiring landed in `5659325`). Their content now
-lives in [Save & stats](save-and-stats.md) and
-[Inventory](inventory.md) as descriptions of what the code does,
-rather than as recipes for changing it.
+## Accuracy notes
 
-The inventory material is split in two: [Inventory](inventory.md) is the
-reference for what the data model, the manager and the save layer *are*, and
-[Item drops, inventory UI, and weapon visuals](item-drops-and-inventory-ui.md)
-is the build order for the parts that do not exist yet. The second document
-assumes three settled decisions — **no stacking**, the **save carries the whole
-inventory**, and **items are identified by `id` through a registry**.
+- The repository was on branch `RoomGeneration`, HEAD `09a7711`, when this
+  documentation was written. The only working-tree changes are documentation
+  files.
+- Older documentation claimed the project was on `Inventory` at `db7773e`, save
+  version 4, and that attack/health/inventory did not work. Those claims are
+  obsolete. See the corrections section in the [root README](../README.md).
+- The docs intentionally do not present the [stats roadmap](stats-planDS.md) as
+  working behaviour. At the time of writing, item `effects` are declared but
+  never called, and `WeaponData` is not read by the `Weapon` component.
+- Runtime observations quoted in the docs come from headless runs of the actual
+  scenes. The issue register says which claims were reproduced and which are
+  source-only.
 
-[Run generation](run-generation.md) and [Combat](combat.md) are new: the first
-because run generation had outgrown its section inside `architecture.md`, the
-second because the combat layer had no documentation at all.
+*China #1*
