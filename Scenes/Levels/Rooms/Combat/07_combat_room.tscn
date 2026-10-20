@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_wo1kp"]
 [ext_resource type="PackedScene" uid="uid://clnfxq1a1too2" path="res://Assets/Skeleton/Skelly.glb" id="2_iwoeb"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_k0k7w"]
+[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="2_lo4rg"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_bg6do"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="4_g6ndp"]
 
@@ -10,6 +11,18 @@
 script = ExtResource("1_wo1kp")
 
 [node name="Model" type="Node3D" parent="." unique_id=1819731907]
+
+[node name="Gargoyle" parent="Model" unique_id=1893705120 instance=ExtResource("2_lo4rg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4903641, -3.6651149)
+
+[node name="Gargoyle2" parent="Model" unique_id=851429987 instance=ExtResource("2_lo4rg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.49, 3.665)
+
+[node name="Gargoyle3" parent="Model" unique_id=386993028 instance=ExtResource("2_lo4rg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.6650574, 1.4903641, -5.7298672e-05)
+
+[node name="Gargoyle4" parent="Model" unique_id=648317192 instance=ExtResource("2_lo4rg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6650574, 1.49, -5.7619083e-05)
 
 [node name="walls" type="CSGBox3D" parent="Model" unique_id=2113017045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1510038, 1.7280579, 25.667702)
@@ -54,26 +67,6 @@ size = Vector3(1, 5.4697266, 19.582703)
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Model" unique_id=555133762]
 use_collision = true
 radius = 6.0253906
-
-[node name="gargoyle" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=63526542]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2614708, -3.6592476)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="gargoyle2" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=1749570288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.261, 3.659)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="gargoyle3" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=621817761]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.659124, 2.2614708, -0.00012369851)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="gargoyle4" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=1353482555]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.659124, 2.261, -0.00012401839)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=1107748136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2614708, -3.6592476)

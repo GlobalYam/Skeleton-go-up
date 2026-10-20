@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://pudvmw7omfsl"]
+
+[node name="Gargoyle" type="Node3D" unique_id=1893705120]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1042256694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(1, 2, 1)

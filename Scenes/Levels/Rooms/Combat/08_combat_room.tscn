@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cshnhm3c0gjgf"]
+
+[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_y3qmm"]
+[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="2_7g5mi"]
+[ext_resource type="PackedScene" uid="uid://clnfxq1a1too2" path="res://Assets/Skeleton/Skelly.glb" id="2_cy6lf"]
+[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_l8c22"]
+[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="4_1jd5j"]
+
+[node name="BaseRoom" type="Node3D" unique_id=469947491]
+script = ExtResource("1_y3qmm")
+
+[node name="Model" type="Node3D" parent="." unique_id=1819731907]
+
+[node name="Coffin" parent="Model" unique_id=1482195399 instance=ExtResource("2_7g5mi")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.504591, 0, -3.5087163)
+
+[node name="Coffin2" parent="Model" unique_id=1213143340 instance=ExtResource("2_7g5mi")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -14.505, 0, 3.509)
+
+[node name="Coffin3" parent="Model" unique_id=595028653 instance=ExtResource("2_7g5mi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.505, 0, 3.509)
+
+[node name="Coffin4" parent="Model" unique_id=378629074 instance=ExtResource("2_7g5mi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.505, 0, -3.5087163)
+
+[node name="Arch" parent="Model" unique_id=1690111666 instance=ExtResource("2_l8c22")]
+transform = Transform3D(1.483273, 0, 0, 0, 1.483273, 0, 0, 0, 1.483273, 0, 0, 18.938704)
+
+[node name="Arch2" parent="Model" unique_id=28615504 instance=ExtResource("2_l8c22")]
+transform = Transform3D(1.483273, 0, 0, 0, 1.483273, 0, 0, 0, 1.483273, -3.1759815, 0, -18.745308)
+
+[node name="Arch3" parent="Model" unique_id=1234142509 instance=ExtResource("2_l8c22")]
+transform = Transform3D(1.483273, 0, 0, 0, 1.483273, 0, 0, 0, 1.483273, 3.176, 0, -18.74513)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Model" unique_id=1940810929]
+transform = Transform3D(-5.1388128e-08, 0, 1.1756233, 0, 1.1756233, 0, -1.1756233, 0, -5.1388128e-08, 0, -0.5956354, 0)
+use_collision = true
+size = Vector3(33.024414, 1, 10.981445)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Model" unique_id=896940570]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.1774176, 0, -1, 0, -4.371139e-08, -11.008072, -0.5956354, 0)
+use_collision = true
+size = Vector3(33.024414, 1, 10.981445)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Model/CSGBox3D4" unique_id=659902615]
+transform = Transform3D(18.650696, 0, 0, 0, 18.650696, 0, 0, 0, 18.650696, 13.501667, 0, -2.473918)
+operation = 2
+use_collision = true
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Model/CSGBox3D4" unique_id=1159918448]
+transform = Transform3D(18.650696, 0, 0, 0, 18.650696, 0, 0, 0, 18.650696, -13.502, 0, -2.474)
+operation = 2
+use_collision = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Model" unique_id=1826283246]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.1771833, 0, 1, 0, -4.371139e-08, 11.008, -0.5957035, 0)
+use_collision = true
+size = Vector3(33.024414, 1, 10.981445)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Model/CSGBox3D5" unique_id=2004699362]
+transform = Transform3D(18.650696, 0, 0, 0, 18.650696, 0, 0, 0, 18.650696, 13.501667, 0, -2.473918)
+operation = 2
+use_collision = true
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Model/CSGBox3D5" unique_id=1091654336]
+transform = Transform3D(18.650696, 0, 0, 0, 18.650696, 0, 0, 0, 18.650696, -13.502, 0, -2.474)
+operation = 2
+use_collision = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Model" unique_id=699790683]
+transform = Transform3D(1.1756233, 0, 0, 0, 1.1756233, 0, 0, 0, 1.1756233, 0, -0.5956354, 0)
+use_collision = true
+size = Vector3(33.024414, 1, 10.981445)
+
+[node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.684881)
+
+[node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9185696, 0.62588, -3.5656667)
+
+[node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64179, 0.5507226, -3.813817)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
+
+[node name="ItemSpawnMarkers" type="Node3D" parent="." unique_id=1492202286]
+
+[node name="ItemSpawn1" type="Marker3D" parent="ItemSpawnMarkers" unique_id=445632863]
+
+[node name="Skelly" parent="." unique_id=683113384 instance=ExtResource("2_cy6lf")]
+transform = Transform3D(1.217268, 0, 0, 0, 1.217268, 0, 0, 0, 1.217268, 0, 0, 0.327)
+
+[node name="Gargoyle4" parent="." unique_id=1286369716 instance=ExtResource("4_1jd5j")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.90481e-05, 0, -18.650696)
+
+[node name="Gargoyle6" parent="." unique_id=1893705120 instance=ExtResource("4_1jd5j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.65082, 0, 0.00012292543)
+
+[node name="Gargoyle7" parent="." unique_id=525134484 instance=ExtResource("4_1jd5j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.650877, 0, 0.000180343)
