@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://dd5mwosfutwaa"]
+
+[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="1_p2vn7"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="1_vxfih"]
+[ext_resource type="PackedScene" uid="uid://cqgs380k5cawo" path="res://Assets/3D/asset_scenes/chest.tscn" id="2_nyuso"]
+[ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="3_v04lm"]
+[ext_resource type="PackedScene" uid="uid://clnfxq1a1too2" path="res://Assets/Skeleton/Skelly.glb" id="4_qta35"]
+[ext_resource type="PackedScene" uid="uid://bbbw8lmeiwxxy" path="res://Scenes/Characters/NPC/Shopkeeper.tscn" id="5_nyuso"]
+[ext_resource type="PackedScene" uid="uid://cmcdnjukfdkv5" path="res://Assets/3D/import/display_box/displaybox.glb" id="6_tbmwr"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="7_vxfih"]
+[ext_resource type="Resource" uid="uid://bbr5ihnaldfgi" path="res://Resources/Rooms/Combat/01Combat.tres" id="8_ulnfe"]
+[ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="10_ulnfe"]
+
+[sub_resource type="Gradient" id="Gradient_v04lm"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5501355, 0.94579947)
+colors = PackedColorArray(0.4584052, 0.45840496, 0.4584049, 1, 0.5489626, 0.5489626, 0.54896253, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ae80x"]
+gradient = SubResource("Gradient_v04lm")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8418803, 0.26495728)
+
+[node name="Node3D" type="Node3D" unique_id=373975904]
+
+[node name="Arch" parent="." unique_id=1690111666 instance=ExtResource("1_p2vn7")]
+transform = Transform3D(1.5884291, 0, 0, 0, 1.6455804, 0, 0, 0, 1.2688594, 0, 0, -20.98556)
+
+[node name="Arch2" parent="." unique_id=1679834425 instance=ExtResource("1_p2vn7")]
+transform = Transform3D(0.88519573, 0, -0.70710677, 0, 1.2968974, 0, 0.88519573, 0, 0.70710677, -6.740857, 0, -5.778348)
+visible = false
+
+[node name="chest" parent="." unique_id=475373438 instance=ExtResource("2_nyuso")]
+transform = Transform3D(0.87970763, 0, 0.47551513, 0, 1, 0, -0.47551513, 0, 0.87970763, -3.8309999, 0, -19.330292)
+
+[node name="training_dummy" parent="." unique_id=793531259 instance=ExtResource("3_v04lm")]
+transform = Transform3D(1.2433914, 0, 1.0069648, 0, 1.5999998, 0, -1.0069648, 0, 1.2433914, -8.139742, 0, -13.2137)
+
+[node name="Skelly" parent="." unique_id=550437572 instance=ExtResource("4_qta35")]
+transform = Transform3D(1.217268, 0, 0, 0, 1.217268, 0, 0, 0, 1.217268, -2.70504, 0, -10.975342)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=507849008]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 4.2159243, 0.5526123, -17.103962)
+size = Vector3(1, 1.3349609, 3.159668)
+
+[node name="Shopkeeper" parent="." unique_id=1288696147 instance=ExtResource("5_nyuso")]
+transform = Transform3D(1.1378394, 0, -1.3031582, 0, 1.73, 0, 1.3031582, 0, 1.1378394, 5.06, 0, -17.995)
+
+[node name="Decal" type="Decal" parent="." unique_id=81856571]
+transform = Transform3D(0.7808056, 0, 0, 0, 0.7808056, 0, 0, 0, 0.7808056, -8.045584, 0, -13.042354)
+size = Vector3(15, 2, 15)
+texture_albedo = SubResource("GradientTexture2D_ae80x")
+
+[node name="Decal2" type="Decal" parent="." unique_id=1584061232]
+transform = Transform3D(0.7271731, 0, 0, 0, 0.7271731, 0, 0, 0, 0.7271731, -3.8761644, 0, -19.343184)
+size = Vector3(5, 2, 5)
+texture_albedo = SubResource("GradientTexture2D_ae80x")
+
+[node name="displaybox" parent="." unique_id=579956343 instance=ExtResource("6_tbmwr")]
+transform = Transform3D(-0.7127768, 0, -0.97033757, 0, 1.203996, 0, 0.97033757, 0, -0.7127768, 5.8965793, 0, -15.524613)
+
+[node name="Door3D" parent="." unique_id=906978927 instance=ExtResource("7_vxfih")]
+transform = Transform3D(1.0000017, 0, 0, 0, 1, 0, 0, 0, 1.0000017, 0.063925266, 2.0531526, -22.916672)
+visible = false
+is_hub_door = true
+starting_room_data = ExtResource("8_ulnfe")
+
+[node name="torch2" parent="." unique_id=423591546 instance=ExtResource("10_ulnfe")]
+transform = Transform3D(1.3065164, 0, 0, 0, 1.3065164, 0, 0, 0, 1.3065164, -1.2502208, 1.3411865, -20.378258)
+
+[node name="torch3" parent="." unique_id=1325680192 instance=ExtResource("10_ulnfe")]
+transform = Transform3D(1.3065164, 0, 0, 0, 1.3065164, 0, 0, 0, 1.3065164, 1.2617002, 1.3411865, -20.378258)
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=558738386]
+transform = Transform3D(-0.44447058, 0, -0.8957935, 0, 1, 0, 0.8957935, 0, -0.44447058, -1.2559884, 1.8293879, -20.376186)
+light_color = Color(1, 0.7490196, 0, 1)
+omni_range = 2.2258995
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="." unique_id=1891301106]
+transform = Transform3D(-0.44447058, 0, -0.8957935, 0, 1, 0, 0.8957935, 0, -0.44447058, 1.2539442, 1.8293879, -20.376186)
+light_color = Color(1, 0.7490196, 0, 1)
+omni_range = 2.2258995
+
+[node name="Room_Geo" type="Node3D" parent="." unique_id=793505642]
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Room_Geo" unique_id=2131446917]
+transform = Transform3D(0.93496, 0, 0, 0, 1, 0, 0, 0, 0.93496, 0, -0.4958496, -11.580601)
+material_override = ExtResource("1_vxfih")
+size = Vector3(16.58374, 1, 14.677353)
+material = ExtResource("1_vxfih")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Room_Geo/CSGBox3D2" unique_id=469607425]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 2.9767454, 0, -6.0728292)
+size = Vector3(10.630249, 1, 6.7950706)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Room_Geo/CSGBox3D2" unique_id=1672507696]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 0.99999803, 0, 0.70710677, 0, 0.70710677, 9.091553, 0.9997554, -8.371858)
+operation = 2
+size = Vector3(11.395386, 3, 4.2109375)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Room_Geo/CSGBox3D2" unique_id=1395736889]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 0.9999922, 0, -0.7071067, 0, 0.7071067, 7.7077737, 0.99975467, 5.960683)
+operation = 2
+size = Vector3(18.417542, 3, 8.244263)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Room_Geo/CSGBox3D2" unique_id=1010546411]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999921, 0, 0, 0, 0.9999999, -1.0623112, 0.9997544, 8.909484)
+operation = 2
+size = Vector3(18.417542, 3, 8.244263)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Room_Geo" unique_id=1728431962]
+transform = Transform3D(0.93496, 0, 0, 0, 0.99999785, 0, 0, 0, 0.93496, 0, -0.4958496, -22.204302)
+material_override = ExtResource("1_vxfih")
+size = Vector3(2.9375, 1, 10.406311)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Room_Geo/CSGBox3D4" unique_id=1450868727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7933887, -4.3756657)
+size = Vector3(2.9414063, 3.2625732, 5.709961)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Room_Geo/CSGBox3D4/CSGBox3D" unique_id=192752993]
+transform = Transform3D(1, 0, 0, 0, 0.9511004, -0.30888176, 0, 0.30888176, 0.9511004, 0, 1.4410787, 0.33288193)
+operation = 2
+size = Vector3(3.6611328, 3.1887817, 6.669922)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Room_Geo" unique_id=1364351073]
+transform = Transform3D(0.66111654, 0, -0.66111654, 0, 0.99999785, 0, 0.66111654, 0, 0.66111654, -8.953232, -0.4958496, -3.5648975)
+visible = false
+size = Vector3(2.9375, 1, 10.406311)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Room_Geo" unique_id=335700038]
+transform = Transform3D(0.9308785, 0, 0.08726631, 0, 1, 0, -0.08726631, 0, 0.9308785, -3.6243074, -0.7597656, -18.721048)
+radius = 2.3833008
+height = 1.4956055
+material = ExtResource("1_vxfih")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Room_Geo" unique_id=401662173]
+transform = Transform3D(0.93496, 0, 0, 0, 0.99999994, 0, 0, 0, 0.93496, -7.7609878, -0.4958496, -12.7712345)
+radius = 6.055176
+height = 0.97558594
+material = ExtResource("1_vxfih")
