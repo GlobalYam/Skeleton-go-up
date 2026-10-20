@@ -1,421 +1,368 @@
 # Combat
 
-`Scripts/Combat/attack.gd`, `Scripts/Components/health_component.gd`,
-`Scripts/Components/weapon_component.gd`, plus three component scenes. This layer
-was added in `4107b10` and has never been documented before.
+Combat is a small, working melee pipeline: a weapon spawns a moving `Area3D`
+swing, the swing damages any body it overlaps, and a `HealthComponent` turns
+that damage into a hurt or death state. It is **not** a stat-driven combat
+system yet. The weapon always uses the same scene, reach, cooldown, and swing;
+equipment only changes the damage number.
 
-The code is small, readable and — where you can reach it — **correct**. It works.
-It is simply not reachable: one line of `project.godot` stops the player from ever
-swinging, and nothing on either side of the hit pipeline is wired to
-`PlayerStats`.
+This page describes the current source. For the intended weapon/effect model,
+see [Stats roadmap](stats-planDS.md). For the player states that call into this
+pipeline, see [Player](player.md).
 
-| File | Class | Role |
+---
+
+## Files and responsibilities
+
+| File | Class | Responsibility |
 | --- | --- | --- |
-| `Scripts/Components/health_component.gd` | `HealthComponent` | Hit points, `take_damage()`, static `find_on()` |
-| `Scripts/Components/weapon_component.gd` | `Weapon` | Spawns `Attack` instances on a cooldown, aims them |
-| `Scripts/Combat/attack.gd` | `Attack` | A moving sensor that damages the first body it enters |
-| `Scenes/Components/health_component.tscn` | — | **Orphan** — nothing instances it |
-| `Scenes/Components/weapon_component.tscn` | — | Instanced by `skellington.tscn` |
-| `Scenes/Dynamics/Attack.tscn` | — | `preload`ed by `weapon_component.gd` |
+| `Scripts/Components/weapon_component.gd` | `Weapon` | Cooldown, aim fallback, spawns and positions an `Attack` |
+| `Scripts/Combat/attack.gd` | `Attack` | Moves the swing, tracks hits, applies damage |
+| `Scripts/Components/health_component.gd` | `HealthComponent` | Subtracts health, emits `damage_taken`, triggers hit stop |
+| `Scenes/Components/weapon_component.tscn` | — | Bare `Node` with the `Weapon` script |
+| `Scenes/Dynamics/Attack.tscn` | — | `Area3D` swing: sprite, shape, defaults |
+| `Scripts/Characters/Player/player_idle.gd` | `PlayerIdle` | Accepts attack input while standing |
+| `Scripts/Characters/Player/player_move.gd` | `PlayerMove` | Accepts attack input while moving |
+| `Scripts/Characters/Enemies/enemy_recovery.gd` | `EnemyRecovery` | Makes the enemy's one attack |
+
+The old `HitboxComponent`/`HurtboxComponent` scenes still exist under
+`Scenes/Components/`, but current characters do not use them for damage. The
+live path is `Attack` → `HealthComponent`. See
+[NP-044](known-problems.md#np-044-legacy-hitboxhurtbox-damage-path-is-broken).
 
 ---
 
-## Why you cannot attack
+## The damage path
 
-The `attack` action in `project.godot` is bound with `"device":16`:
-
-```ini
-attack={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,
-  "window_id":0,...,"keycode":0,"physical_keycode":32,"key_label":0,...)]
-}
+```text
+PlayerIdle / PlayerMove
+    LMB just pressed
+        │
+        ▼
+Player.attack()
+    │  get_aim_direction() from the mouse and the tilted camera
+    ▼
+Weapon.attack(direction)
+    │  cooldown check
+    │  instantiate Attack.tscn into the current scene
+    │  damage = source.stats.total_attack
+    │  position 1.5 m forward, point along direction
+    ▼
+Attack (Area3D)
+    │  moves every physics frame; lives 0.25 s
+    │  body_entered → skip source and already-hit bodies
+    ▼
+HealthComponent.find_on(body)   (direct child only)
+    │
+    ▼
+HealthComponent.take_damage(amount)
+    │  current_health -= amount
+    │  stance check
+    │  damage_taken signal → PlayerHurt / EnemyHurt
+    │  HitStopManager.hit_stop(0.08)
+    ▼
+Hurt state checks current_health <= 0 → Death
 ```
 
-Every other action in the file is bound with `"device":-1`, which means "all
-devices". Real keyboard events arrive on device `0`.
-
-**Verified** by feeding a synthetic key event through `Input.parse_input_event()`
-and asking the InputMap:
-
-```
-move_forward keycode=87  device=-1
-attack      keycode=32  device=16
-interact    keycode=69  device=-1
-
-is_action_just_pressed('attack')       after Space down = false
-is_action_pressed('attack')            after Space down = false
-is_action_just_pressed('move_forward') after W down    = true
-```
-
-So `PlayerIdle.physics_update()` and `PlayerMove.physics_update()` never see the
-action, `Player.attack()` is never called, and the whole layer below is
-unreachable from gameplay. **The fix is to change `16` to `-1`.** See
-[P52](known-problems.md#p52--the-attack-input-is-bound-to-a-nonexistent-device).
-
-Everything below is confirmed working by calling `Player.attack()` directly.
+Damage is instantaneous on overlap. There is no hit scan, projectile, attack
+wind-up for the player, block, dodge window, armour calculation, critical hit,
+or life steal.
 
 ---
 
-## The five that will bite you first
+## The player's weapon
 
-### A second damage path has started, and it does not work
+The player's `WeaponComponent` is an instance of
+`Scenes/Components/weapon_component.tscn` in `skellington.tscn`. The scene
+overrides the script default cooldown:
 
-`Scripts/Components/hitbox_component.gd` and `hurtbox_component.gd` (plus their scenes)
-were added as an area-to-area alternative to the `Attack` sensor described below. Both
-are on physics layer 128, which is new as of the current working tree:
+| Setting | Script default | Player scene | Used? |
+| --- | --- | --- | --- |
+| Attack scene | `Scenes/Dynamics/Attack.tscn` | same | Yes |
+| `attack_distance` | 1.5 m | 1.5 m | Yes |
+| `attack_speed` | 1.0 m/s forward | 1.0 m/s | Yes |
+| `cooldown` | 0.4 s | **0.65 s** | Yes |
+| `attack_tint` | white | white | Yes |
 
-```ini
-3d_physics/layer_8="Components"
-```
+`Weapon.attack()`:
 
-```gdscript
-class_name HitboxComponent
-extends Area3D
+1. Returns immediately if `can_attack` is false.
+2. Starts a one-shot cooldown timer and sets `can_attack = false`.
+3. Uses the horizontal part of the requested direction. If it is zero, it uses
+   the wielder's forward (`-global_basis.z`).
+4. Instantiates `Attack.tscn`, sets `source` to the wielder, sets
+   `damage = source.stats.total_attack`, and adds it to
+   `get_tree().current_scene` (not to the wielder).
+5. Places it `attack_distance` metres forward and points it along the direction.
+6. Tints the swing sprite.
+7. Adds the wielder's horizontal velocity to the attack's forward speed.
 
-@export var damage: float = 5
+The cooldown is per `Weapon` instance. The player's cooldown is **0.65 s** and
+the enemy's default is **0.4 s**. The timer uses `SceneTree.create_timer()` with
+its default pause behaviour, so it continues to run while the tree is paused.
+See [NP-020](known-problems.md#np-020-attack-and-despawn-timers-expire-while-paused).
 
-func _on_area_entered(area: Area3D) -> void:
-    if area is HurtboxComponent:
-        var attack = Attack.new()
-        attack.damage = damage
-        area.take_damage(attack)
-```
+The weapon does **not** read the equipped item, `WeaponData`, `attack_speed`,
+`attack_size`, or any model. A sword, axe, bottle, and bare hands all produce the
+same swing. Only the damage number changes. See
+[NP-014](known-problems.md#np-014-weapondata-is-unused).
 
-```gdscript
-class_name HurtboxComponent
-extends Area3D
+### Aim direction
 
-@export var health_component: HealthComponent
+`Player.get_aim_direction()` converts the mouse position into a world-space
+horizontal vector:
 
-func take_damage(attack: Attack):
-    if health_component:
-        health_component.damage(attack)           # <-- HealthComponent has no damage()
-```
+- It starts from the player's position at `aim_height = 1.0` above the origin.
+- It measures the screen offset from that point to the cursor.
+- It uses the camera's right axis and the horizontal part of its forward axis.
+- It divides the vertical offset by `camera.global_basis.z.y` to correct for the
+  camera's downward tilt.
+- With a zero offset it returns the skeleton model's front (`+Z`).
 
-**The 2D/3D mix-up is now fixed** — both scripts are `Area3D` and the handler takes an
-`Area3D`, resolving P58 and P60. **Nothing instances either component except
-`01sword.tscn`'s hitbox, and no hurtbox exists anywhere in the project**, so this path has
-never executed.
+This math assumes an **orthographic camera looking down at an angle**. The
+current camera is exactly that (orthographic size 20, offset `(16, 28, 16)`).
+A perspective or straight-down camera would make aiming drift from the cursor.
+There is no aim arrow or reticle; an aim indicator is still a TODO in the
+source.
 
-One defect remains, confirmed by reading the callee:
+---
 
-| | Problem |
+## The attack node
+
+`Scenes/Dynamics/Attack.tscn`:
+
+| Property | Value |
 | --- | --- |
-| [P59](known-problems.md#p59--hurtbox-calls-a-healthcomponent-method-that-does-not-exist) | `health_component.damage(attack)` — `HealthComponent` only has `take_damage(amount: float)` |
+| Root | `Area3D`, `collision_layer = 0`, `collision_mask = 31` |
+| Collision shape | `BoxShape3D`, size `(3, 1, 3)`, centred 1 m above the attack origin |
+| Visual | `Sprite3D` with `attack_swing.png`, 6 × 3 frames (18 total) |
+| Script defaults | `lifetime = 0.25`, `damage = 1.0` |
 
-**The design question is the interesting part.** The two paths disagree about who owns
-damage — `Attack.damage` is `@export var damage := 1` and the existing path never sets
-it, `HitboxComponent.damage` is a `float` defaulting to `5`,
-`HurtboxComponent.take_damage` wants an `Attack` object, and
-`HealthComponent.take_damage` wants a `float`. Three of those four disagree.
+`Attack._ready()` connects `body_entered` and starts a lifetime timer.
+`_physics_process()` moves the node by `velocity * delta`. `_process()` advances
+the sprite frame across the lifetime.
 
-The new shape is arguably better — an area-to-area hitbox rather than a sensor swept
-through the world, and the crit roll happens at the point of contact rather than in the
-projectile. But pick **one** representation and converge both paths on **one** function,
-or "what counts as a hit" has two answers in the codebase.
+Collision mask 31 covers physics layers 1–5: World, Player, Enemy, NPC, and
+Interactable. The attack can therefore overlap:
 
-Note also that `Attack.new()` is called without adding the node to the tree, so
-`_ready()` never runs and `hit_bodies` / the `body_entered` connection never exist. That
-is fine if `Attack` is a pure damage descriptor, and a sign that it is being used as a
-struct rather than a node.
+- the player (for enemy attacks),
+- enemy bodies,
+- the shopkeeper body (no `HealthComponent`, so no damage),
+- and other bodies on those layers.
 
-## HealthComponent
+Only `body_entered` is handled; `Area3D` interactables do not produce a body
+event. A body is skipped only when it is the attack's `source` or is already in
+`hit_bodies`. An enemy's swing can damage a **different** enemy, and a player's
+swing can damage any other character in front of it. This is recorded as
+[NP-016](known-problems.md#np-016-attacks-can-damage-unintended-characters).
 
-`class_name HealthComponent`, `extends Node`.
+Each attack can hit several different bodies, but each body at most once. It is
+not destroyed on hit; it remains for the rest of its lifetime.
 
-```gdscript
-@export var max_health := 10.0
+### Damage value
 
-var current_health: float
+`Weapon.attack()` overwrites the attack's `damage` with
+`source.stats.total_attack`:
 
-func _ready() -> void:
-    current_health = max_health
+- Player: `base_attack + equipment bonus` (1 by default, 2 with the sword,
+  3 with the axe).
+- Bat: `EnemyStats.base_attack` (1 by default).
+- Ghost: 5.
 
-func take_damage(amount: float) -> void:
-    current_health -= amount;
-    DebugUI.print("Hit for: " + str(amount));
-    if current_health <= 0:
-        pass
-
-## Finds the HealthComponent among a character's direct children, or null if it has none
-static func find_on(character: Node) -> HealthComponent:
-    for child in character.get_children():
-        if child is HealthComponent:
-            return child
-    return null
-```
-
-**Verified behaviour:**
-
-| Call | Result |
-| --- | --- |
-| `HealthComponent.new().max_health` | `10.0` |
-| `take_damage(4.0)` from full | `current_health == 6.0` |
-| `take_damage(5.0)` from `1.0` | `current_health == -4.0` — **no clamp** |
-| `find_on(character_with_direct_child)` | the component |
-| `find_on(character_with_nested_component)` | `null` |
-
-Four gaps, all in [P53](known-problems.md#p53--healthcomponent-is-not-wired-to-playerstats-and-never-dies):
-
-1. **The `if current_health <= 0: pass` branch is empty.** Nothing dies. There is
-   no `died` signal, no `queue_free()`, no game-over. A defeated enemy keeps its
-   `killed` signal and keeps blocking the room's clear check forever, because
-   `BaseRoom` only decrements on `Enemy.killed` and nothing emits it from damage.
-2. **`current_health` is not clamped**, so it runs negative. Any UI reading it will
-   show `-4 / 10`.
-3. **`max_health` is unrelated to `PlayerStats`.** The player has a
-   `HealthComponent` whose `max_health` is the hardcoded `10.0`, and a
-   `PlayerStats` whose `base_max_health` is also `10.0` — they are two different
-   numbers that happen to agree. Equipping a `+40` health chest does nothing to
-   the component the `Attack` actually damages. And the debug `E` handler
-   increments `base_max_health` without touching `max_health`, so it has no effect
-   on survival at all. `HealthComponent` needs to read `player_stats.total_max_health`.
-4. **Healing does not exist**, and there is no `is_dead` query.
-
-### `find_on()` only looks at direct children
-
-That is the documented contract ("among a character's direct children") and it
-works, but it means the component must be a **direct** child of the character root.
-Both current users satisfy it:
-
-- `skellington.tscn` → `Player/HealthComponent`
-- `Slime.tscn` → `Slime/HealthComponent`
-
-If you ever nest it — say, under a `Visuals` or `Rig` node for tidiness — every
-attack will silently stop finding it. There is no `push_warning` for that case.
-
-### `health_component.tscn` is an orphan
-
-Both users attach `health_component.gd` to a **bare `Node`** created in the scene,
-instead of instancing `Scenes/Components/health_component.tscn`. That means
-`max_health` is set per-instance in the scene file rather than from one shared
-default, and the scene has no referrers at all. Instantiating the scene instead
-would be a small improvement with no behavioural change.
+There is no attack stat on `WeaponData` in the live path. Enemy stats and player
+stats use the same `Weapon` component.
 
 ---
 
-## Weapon
+## Health and death
 
-`class_name Weapon`, `extends Node`. On the player as `WeaponComponent`, wired
-to `Player.player_weapon` by node path.
+`HealthComponent` is a `Node` child of the character. It expects its parent to
+have a `stats` object with `current_health`. `take_damage(amount)`:
 
-```gdscript
-@export var attack_scene : PackedScene = preload("res://Scenes/Dynamics/Attack.tscn")
+1. Subtracts `amount` from `parent.stats.current_health`.
+2. Logs the hit to `DebugUI`.
+3. Applies the optional stance rule (see below).
+4. Emits `damage_taken`.
+5. Calls `HitStopManager.hit_stop(0.08)`.
+6. Does nothing special at zero health; the character's hurt state notices and
+   transitions to death.
 
-@export var attack_distance := 1.5
-## Forward speed the attack adds on top of the wielder's velocity
-@export var attack_speed := 1.0
-@export var cooldown := 0.4
-## Node whose rotation decides the attack direction, e.g. the character's model. Defaults to the wielder
-@export var facing_node : Node3D
-## Godot's forward is -Z. Enable if the facing node's front is +Z (like the player's skeleton)
-@export var facing_positive_z := false
+There is no clamp at zero. Health can go negative if a large hit lands.
 
-@onready var source : CharacterBody3D = get_owner()
+### Stance
 
-var can_attack := true
+`Enemy.stance` lets an enemy absorb a number of damage points before it
+staggers:
 
-func _ready() -> void:
-    if facing_node == null:
-        facing_node = source
+- `HealthComponent` accumulates `stance_damage`.
+- A hit below the threshold still reduces health but does **not** emit
+  `damage_taken`, so the enemy stays in its current state and does not enter
+  `EnemyHurt`.
+- Once accumulated damage reaches the stance value, the signal fires and the
+  accumulator resets.
+- A hit that brings health to zero or below always fires the signal.
 
-func attack() -> void:
-    if not can_attack:
-        return
-    can_attack = false
-    get_tree().create_timer(cooldown).timeout.connect(func(): can_attack = true)
+The bat has `stance = 0.0` (every hit staggers). The ghost has `stance = 5.0`
+(five damage before it staggers). Because a stance-absorbed hit does not emit
+`damage_taken`, it also does **not** trigger hit stop.
 
-    var forward := facing_node.global_basis.z if facing_positive_z else -facing_node.global_basis.z
-    forward.y = 0
-    forward = forward.normalized()
+### Player hurt and death
 
-    var spawned_attack : Attack = attack_scene.instantiate()
-    spawned_attack.source = source
-    get_tree().current_scene.add_child(spawned_attack)
-    spawned_attack.global_position = source.global_position + forward * attack_distance
-    spawned_attack.look_at(spawned_attack.global_position + forward, Vector3.UP)
+The player's idle, move, and dash states connect `HealthComponent.damage_taken`
+to their hurt transition. `PlayerHurt` then:
 
-    var inherited_velocity := Vector3(source.velocity.x, 0, source.velocity.z)
-    spawned_attack.velocity = inherited_velocity + forward * attack_speed
-    DebugUI.print("Attack Confirm")
-```
+- zeroes velocity;
+- checks health;
+- if health is above zero, waits for its stun timer;
+- if health is zero or below, transitions to `PlayerDeath`.
 
-**Verified defaults on the player's instance:**
-`cooldown = 0.4`, `attack_distance = 1.5`, `attack_speed = 1.0`,
-`facing_positive_z = true`, `facing_node = Player/skeleton`.
+`PlayerHurt.stun` is a typed float that is never assigned. The intended
+`stun = 0.12` is commented out, so the state lasts one physics frame. There are
+no i-frames. See
+[NP-011](known-problems.md#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames).
 
-The spawn sequence is correct and the ordering matters in two places:
+`PlayerDeath` falls over, waits 1.5 seconds, and calls `RunManager.end_run()`.
+That reloads the game scene, so the run and any unsaved progress are lost. See
+[NP-001](known-problems.md#np-001-no-run-save-or-resume).
 
-- **`get_tree().current_scene.add_child(...)` before setting `global_position`.** A
-  node's `global_position` is only meaningful once it has a transform relative to
-  a parent in the tree. Setting it on an orphan logs an error.
-- **`add_child` to `current_scene`, not to the wielder.** The comment says it
-  plainly: the attack must stay where it spawned rather than inheriting the
-  player's motion. In-game `current_scene` is the `GameManager`, so attacks are
-  siblings of the player under the world root.
+### Enemy hurt and death
 
-### Aiming
+Enemy hurt and death are described in [Enemies](enemies.md). For combat
+purposes:
 
-`facing_node` defaults to the wielder and the player points it at
-`../skeleton`. `facing_positive_z = true` is set **because** `skeleton.blend` is
-imported pre-rotated 180° on Y, so the model's front is `+Z` while Godot's
-convention is `-Z`. That is the same fact `Player.get_input()` compensates for
-with its negated `look_at`.
-
-The attack inherits the wielder's **horizontal** velocity, so a running attack
-travels further. The comment notes this uses pre-collision velocity, which means
-hugging a wall makes attacks behave oddly. Noted, not fixed.
-
-### Things to know about `Weapon`
-
-- **`source` is `get_owner()`.** That works because `WeaponComponent` is a child
-  of the wielder inside an instanced scene, so `get_owner()` returns the scene
-  root. Move the component to a different owner — a global `WeaponManager`, say —
-  and `source` becomes `null`, which then makes every `Attack` damage its own
-  wielder's target list.
-- **The cooldown is a `SceneTreeTimer` with a lambda**, not a member variable, so
-  it survives `queue_free()` of the wielder harmlessly. It also means there is no
-  way to *cancel* a cooldown, and no `attack_cancelled` signal.
-- **Nothing here reads `PlayerStats`.** `cooldown`, `attack_distance` and
-  `attack_speed` are all fixed numbers on the component. `total_attack_speed`,
-  `total_attack_size` and `total_attack` have no consumer. See
-  [P52](known-problems.md#p52--the-attack-input-is-bound-to-a-nonexistent-device).
-- **`Attack.damage` is never set.** It stays at its scene default of `1` for every
-  swing by every weapon. **Verified**: two swings against a `5.0`-health dummy took
-  it to `4.0` then `3.0`.
+- every hit that emits `damage_taken` sends the enemy to `EnemyHurt`;
+- the bat's hurt stun is 0.15 s; the ghost uses the 1.0 s default;
+- reaching zero health in `EnemyHurt` transitions to `EnemyDeath`;
+- `EnemyDeath` emits `killed`, removes collision, awards cash, and frees the
+  body after a delay.
 
 ---
 
-## Attack
+## Hit stop and camera shake
 
-`class_name Attack`, `extends Area3D`. `preload`ed by `Weapon`, spawned at runtime.
+`HealthComponent` calls the `HitStopManager` autoload after a hit that emits
+`damage_taken`:
 
-```gdscript
-@export var lifetime := 0.25
-@export var damage := 1
-
-# Set by the weapon on spawn: the character that made this attack, never damaged by it
-var source: CharacterBody3D
-# Set by the weapon on spawn: the wielder's velocity + the attack's own forward speed
-var velocity := Vector3.ZERO
-# Bodies already hit, so one attack can't damage the same target twice
-var hit_bodies: Array[Node3D] = []
-
-func _ready() -> void:
-    body_entered.connect(_on_body_entered)
-    get_tree().create_timer(lifetime).timeout.connect(queue_free)
-
-func _physics_process(delta: float) -> void:
-    global_position += velocity * delta
-
-func _on_body_entered(body: Node3D) -> void:
-    if body == source or body in hit_bodies:
-        return
-    hit_bodies.append(body)
-    DebugUI.print("Hit " + body.name)
-    var health := HealthComponent.find_on(body)
-    if health:
-        health.take_damage(damage)
+```text
+HitStopManager.hit_stop(0.08)
+    Engine.time_scale = 0
+    camera_3d.shake_on()          # noise amplitude 50
+    await timer(0.08, ignore_time_scale)
+    camera_3d.shake_off()         # amplitude 0
+    Engine.time_scale = 1
 ```
 
-Scene composition: a 3×3 `PlaneMesh` scaled `(1.5, 1, 1.5)` with an unlit-ish
-red material, a `BoxShape3D` of `Vector3(3, 1, 3)` centred at `y = 1`,
-`collision_layer = 0` and `collision_mask = 31`.
+This freezes **all** scaled gameplay, not just the attacker or victim. The
+shake is positional noise on the Phantom Camera rig. There is no hit flash,
+knockback, damage number, or hit sound.
 
-Design notes worth keeping:
-
-- **`collision_layer = 0`** makes the attack a pure sensor: it cannot be blocked
-  and cannot be queried by anything testing an attack layer. Correct.
-- **`collision_mask = 31`** covers World, Player, Enemy, NPC and Interactable. It
-  currently reaches the enemy only because the Slime sits on the `World` layer
-  rather than the `Enemy` layer — see
-  [Enemies → Collision](enemies.md#collision).
-- **`hit_bodies` deduplicates.** `body_entered` fires once per entry, but an
-  attack that passes through a body and out again would otherwise hit it twice if
-  the shapes overlapped on re-entry. `body in hit_bodies` is an O(n) linear scan,
-  which is fine for the two or three bodies an attack ever sees.
-- **`self-exclusion via `source`.** The wielder is never damaged by its own swing,
-  even though the mask includes the Player layer.
-- **It moves in `_physics_process` by setting `global_position` directly** rather
-  than using an `AnimatableBody3D` or a `CharacterBody3D`. It passes through
-  geometry; that is intended.
-- **The lifetime timer is a `SceneTreeTimer`,** so an attack in flight during a
-  scene change still cleans itself up.
-
-### Verified behaviour
-
-Driving the real `game_manager.tscn` world and calling `Player.attack()`
-directly:
-
-```
-Attack nodes added under GameManager  = 1   (lifetime 0.25s, so it is gone next frame)
-dummy health after one attack          = 4.0   (from 5.0)
-dummy health after two attacks         = 3.0
-can_attack immediately after attack()  = false
-second attack during cooldown          -> 0 new Attack nodes
-Attack defaults: lifetime=0.25 damage=1 layer=0 mask=31
-```
-
-So the pipeline end to end — input hook → weapon → spawn → sensor → health →
-subtract — is functional. Every remaining problem is a *wiring* problem.
+The hit-stop timer ignores time scale, so it ends in real time. Two overlapping
+hit stops both run their own coroutines; the last one to finish sets
+`Engine.time_scale` back to 1. Absorbed stance damage does not start hit stop.
 
 ---
 
-## The wiring that is missing
+## Pause behaviour
 
-| # | Gap | Where it should go |
+Pausing (`Esc` or the inventory) sets `SceneTree.paused = true`. The player,
+enemies, attacks, and world stop processing. Several timers do not:
+
+- the attack lifetime timer (`create_timer` default `process_always = true`);
+- the weapon cooldown timer;
+- enemy despawn timers;
+- the dialogue timer is a `Timer` node under the always-processing UI, so it
+  also continues.
+
+An attack spawned just before pausing can therefore be freed while the game is
+paused, and the cooldown can expire. This is the bug the original notes called
+"Pause Destroyal". It is tracked as
+[NP-020](known-problems.md#np-020-attack-and-despawn-timers-expire-while-paused).
+
+Hit stop is separate from pause: hit stop changes `Engine.time_scale`, while
+pause changes `SceneTree.paused`.
+
+---
+
+## What combat does and does not use
+
+| Number | Where it lives | Read by damage code? |
 | --- | --- | --- |
-| 1 | `Attack.damage` is a hardcoded `1` | `Weapon.attack()` should set `spawned_attack.damage = player_stats.total_attack` |
-| 2 | `cooldown` / `attack_distance` are fixed | Derive from `total_attack_speed` / `total_attack_size` |
-| 3 | No crit roll | `total_crit_chance` / `total_crit_multi` have no consumer |
-| 4 | `HealthComponent.max_health` ignores `PlayerStats` | Set it from `total_max_health` |
-| 5 | Nothing dies | `take_damage` needs a `died` signal; `Enemy` should emit `killed` |
-| 6 | No defence, no i-frames, no life steal | `total_defence`, `total_iframes`, `total_life_steal` have no consumer |
-| 7 | Enemies never attack | `EnemyAttack` spawns nothing — see [P55](known-problems.md#p55--enemyattack-never-deals-damage) |
-| 8 | The player cannot be damaged | Nothing spawns an `Attack` at the player |
-| 9 | **The new hitbox/hurtbox path does not run** | Fix P59, then pick one damage representation — see [above](#a-second-damage-path-has-started-and-it-does-not-work) |
+| Max health | `PlayerStats.base_max_health` / `EnemyStats.base_max_health` | Yes, for initial health and HUD |
+| Current health | `stats.current_health` | Yes |
+| Attack | `PlayerStats.base_attack` / `EnemyStats.base_attack` | Yes, as `total_attack` |
+| Move speed | `PlayerStats` / `EnemyStats` | Movement and chase only |
+| Attack speed | Player and enemy stats | **No** |
+| Attack size | Player and enemy stats | **No** |
+| Defence | Player and enemy stats | **No** |
+| Crit chance | Player and enemy stats | **No** |
+| Crit multiplier | Player and enemy stats | **No** |
+| I-frames | Player and enemy stats | **No** |
+| Life steal | Player and enemy stats | **No** |
+| Weapon reach/cooldown/swing | `Weapon` and `Attack.tscn` | Yes, but fixed |
+| `WeaponData` fields | `Resources/Items/**` | **No** |
 
-A minimal working slice, in dependency order:
-
-1. **Fix the input binding** (`16` → `-1` in `project.godot`). One character; the
-   whole layer becomes reachable.
-2. **Reconcile the two damage signatures** (P59). Decide float vs `Attack`.
-3. **Put a hurtbox on something.** None exists in the project, so the path is unexercised.
-4. **Point `HealthComponent.max_health` at `PlayerStats`.** Add
-   `max_health = player_stats.total_max_health` in `HealthComponent._ready()`, or
-   better, make it a method the player calls after every `stats_changed`.
-5. **Add `died` to `HealthComponent` and emit it**, then have `Enemy` connect it to
-   its existing `killed` signal. That completes the death path and lets the debug
-   `E`-kills be deleted.
-6. **Put an enemy in a room** — and bake a `NavigationRegion3D` for it, or it
-   cannot move. See
-   [P19](known-problems.md#p19--the-run-has-no-combat-and-nothing-can-die) and
-   [P39](known-problems.md#p39--no-run-room-has-a-navigation-mesh-so-enemies-cannot-path-anywhere).
-7. **Scale damage from stats.** `spawned_attack.damage = stats.total_attack`.
-8. Then crit, defence, i-frames and life steal.
-
-Steps 1–3 are small. Step 6 is the one that is actually work.
+Only the player's `total_max_health`, `total_move_speed`, and `total_attack` are
+read by gameplay. The equipment UI displays the other bonuses, but combat
+ignores them. See
+[NP-015](known-problems.md#np-015-only-three-player-stats-affect-gameplay).
 
 ---
 
-## Where combat code should live
+## Editor-tunable values
 
-| Thing | Where |
+No code changes are needed to tune the existing numbers:
+
+| What | Where |
 | --- | --- |
-| Damage numbers, hitboxes | `Scripts/Combat/attack.gd` |
-| Attack cadence and aiming | `Scripts/Components/weapon_component.gd` |
-| Hit points and death | `Scripts/Components/health_component.gd` |
-| A reusable sword/axe component | `Scenes/Components/` — instance `weapon_component.tscn` per weapon type |
-| Per-weapon stat overrides | `@export` on `Weapon`, or a `Resource` per weapon (there is no weapon resource yet) |
+| Player swing cooldown | `WeaponComponent` in `Scenes/Characters/Player/skellington.tscn` (`0.65`) |
+| Enemy swing cooldown | `WeaponComponent` in the enemy scene (`0.4` default) |
+| Spawn distance / forward speed / tint | `WeaponComponent` on the character |
+| Swing shape, lifetime, sprite frames | `Scenes/Dynamics/Attack.tscn` and `attack.gd` defaults |
+| Player base damage / health / speed | Inline `PlayerStats` in `skellington.tscn` |
+| Bat and ghost health, speed, damage, timings | `Resources/Characters/Enemy/*.tres` |
+| Enemy stagger threshold | `stance` on the enemy scene |
+| Enemy cash reward | `cash_reward` on the enemy scene |
+| Hit-stop duration | Hardcoded `0.08` in `HealthComponent.take_damage()` |
+| Camera shake strength | `amplitude` on `Camera3D` (`50`) |
 
-Two structural notes if you extend this:
+Because `WeaponData` is not read, changing attack values on an item resource
+does nothing. Create or edit `WeaponData` only if you are implementing that
+system.
 
-- **`Weapon` is a `Node`, not a `Resource`.** Every weapon in the game is
-  therefore a scene instance rather than a data resource, which makes per-weapon
-  tuning scene-editing. `ItemData.model` points at a `PackedScene`, so a
-  `WeaponData : Resource` with `id`, `cooldown`, `attack_distance`, `attack_speed`
-  and a `scene` reference would slot in cleanly if you want data-driven weapons.
-- **`Scripts/Combat/attack.gd` is alone in its folder.** If the combat layer grows
-  a projectile or an area-buff, move it next to `weapon_component.gd` or accept
-  the folder.
+---
+
+## Verifying combat
+
+1. Start the game and pick up the sword in the hub (auto-equips if the hand slot
+   is empty).
+2. Enter the hub door and follow doors until a combat room with a bat appears
+   (combat rooms 04–06).
+3. Hit the bat three times with the sword (5 health, 2 damage per hit). Without
+   equipment it takes five hits (1 damage).
+4. Confirm the bat enters hurt, dies, awards cash, and the room opens doors.
+5. Pause during a swing and wait: the swing is freed while paused even though
+   the screen is frozen.
+6. Open the debug console to see `Attack Confirm`, `Hit for`, and hit-stop
+   camera messages. See [UI](ui.md#debug-console).
+
+The ghost scene uses the same pipeline but is not placed in any current room.
+Its 5 stance means it does not stagger until it has taken 5 damage, and its
+15 health and 5 attack make it much tougher than the bat.
+
+---
+
+## Known combat limitations
+
+- Equipped weapons do not change reach, cooldown, swing, or visuals.
+- Attack speed, size, defence, crit, i-frames, and life steal are unused.
+- No blocking, dodging, parrying, knockback, or damage types.
+- No enemy health bar or damage numbers.
+- Attacks can hit unintended characters on layers 1–5.
+- Timers expire during pause.
+- Player and enemy attacks use the same red/white swing sprite with only a tint
+  difference.
+- No sound or hit VFX beyond the sprite and camera shake.
+
+The full register is in [Known problems](known-problems.md).
+
+*China #1*

@@ -1,329 +1,362 @@
 # Architecture
 
-Everything about which scenes exist, how they hang together, and what owns what.
-Run *generation* — `RunManager`, `RoomData`, `BaseRoom`, `Door3D` — has its own
-document: [Run generation](run-generation.md).
+This page describes what owns what, how the game moves from the menu to a run
+and back, and which scenes are actually used. It is a map of the current code,
+not a proposed architecture.
 
 ---
 
-## Autoloads
+## High-level flow
 
-Registered in `project.godot` under `[autoload]`.
+```text
+Main menu (Scenes/UI/main_menu.tscn)
+    │  Play Game
+    ▼
+Game manager (Scenes/Managers/game_manager.tscn)
+    ├─ Hub (Scenes/Levels/hub.tscn) under LevelContainer
+    ├─ Player (Scenes/Characters/Player/skellington.tscn)
+    └─ LevelContainer
+           │  hub door entered
+           ▼
+      RunManager.start_new_run()
+           │  room_change_requested
+           ▼
+      GameManager clears LevelContainer and item pickups
+           │  instantiates room_scene as BaseRoom
+           ▼
+      BaseRoom counts enemies
+           ├─ enemies remain → wait for killed signals
+           └─ none → on_room_cleared()
+                         ├─ spawn room loot
+                         └─ spawn doors for RunManager.get_next_choices()
+           │  door entered
+           ▼
+      depth += 1, request target room
+           │  repeat until death or quit
+           ▼
+      Player death → RunManager.end_run() → reload game_manager scene
+           │  hub + player recreated, last save loaded
+           ▼
+      Hub again
+```
 
-| Autoload | Source | Kind | Role |
-| --- | --- | --- | --- |
-| `PhantomCameraManager` | `addons/phantom_camera` | script | Camera manager singleton |
-| `DebugUI` | `Scenes/Utility/debug_ui.tscn` | scene | On-screen debug log, toggled with `` ` `` — see [UI → Debug console](ui.md#debug-console) |
-| `RunManager` | `Scenes/Managers/run_manager.tscn` | scene | Run depth, room pool, room selection; emits `room_change_requested` |
-| `SaveManager` | `Scripts/Managers/save_manager.gd` | script | Reads/writes `SaveGame` to `user://` |
-| `SettingsManager` | `Scripts/Managers/settings_manager.gd` | script | `ConfigFile` at `user://settings.cfg` — **entirely inert** |
-
-Autoloads load before the main scene, which is why one dependency cycle between
-them and the scene tree can take down the whole game. See
-[Conventions → Scene dependency cycles](conventions.md#never-create-a-scene-dependency-cycle).
-
-Two things about autoload naming bite repeatedly:
-
-- **`DebugUI` and `RunManager` are autoload node names, not `class_name`
-  classes.** They resolve as global identifiers at runtime and nothing else.
-- **Script autoloads have no backing scene.** `SaveManager` and
-  `SettingsManager` point straight at a `.gd` that `extends Node`; that is valid
-  and requires nothing else. Note `RunManager`'s scene root is a `Node3D` while
-  its script is `extends Node` — harmless, since it holds no 3D state.
+There is no return-to-hub door during a run. A run ends only by death or by
+quitting to the main menu.
 
 ---
 
-## Scene flow
+## Autoloads and global state
 
-```
-Boot
- └─ MainMenu  (main scene)                    ── Play Game ──┐
-      │ 3D skeleton spins in a SubViewport                  │
-      │ Settings = no-op stub                               ▼
-      └──────────────────────────────────────────► GameManager (world root)
-                                                        ├─ WorldEnvironment (black sky + glow)
-                                                        ├─ DirectionalLight3D
-                                                        ├─ LevelContainer
-                                                        │    └─ Hub  (hand-placed, not a BaseRoom)
-                                                        │         ├─ Environment/Ground, Cube, Walls
-                                                        │         ├─ Environment/Door3D  (is_hub_door)
-                                                        │         ├─ Shopkeeper → InteractComponent
-                                                        │         └─ SpawnPoint
-                                                        └─ Player (skellington)
-                                                             ├─ PhantomCamera3D / Camera3D
-                                                             ├─ skeleton
-                                                             ├─ CollisionShape3D
-                                                             ├─ PlayerStateMachine
-                                                             │    ├─ PlayerIdle
-                                                             │    ├─ PlayerMove
-                                                             │    └─ PlayerDash
-                                                             ├─ GameUI
-                                                             │    └─ PauseMenu
-                                                             ├─ PlayerInteractComponent  (%PlayerInteractComponent)
-                                                             ├─ InventoryManager
-                                                             ├─ WeaponComponent           → player_weapon
-                                                             └─ HealthComponent
-
-In-run:  Esc ─► PauseMenu ─► Quit ─► save_game(1) ─► change_scene_to_file(main_menu) ─► Boot
-         hub door ─► RunManager.start_new_run() ─► request_room_change ─► GameManager swaps LevelContainer
-         in a room: BaseRoom counts its Enemy children ─► 0 ─► two Door3D spawn
-```
-
-The **main scene** is `Scenes/UI/main_menu.tscn` (`run/main_scene="uid://qhl1dfc2uht3"`).
-`game_manager.tscn` is *not* the main scene — it is what the menu swaps into on
-**Play Game**.
-
-Only two things replace the whole SceneTree:
-
-| From | To | Call |
+| Autoload | Owns | Persists across scene changes? |
 | --- | --- | --- |
-| `MainMenu` | `game_manager.tscn` | `get_tree().change_scene_to_packed(game)` — `game` is an `@export var game: PackedScene` |
-| `PauseMenu` | `main_menu.tscn` | `get_tree().change_scene_to_file(MAIN_MENU_SCENE)` — loaded **by path**, see [Conventions → Scene dependency cycles](conventions.md#never-create-a-scene-dependency-cycle) |
+| `RunManager` | Room pool, `current_depth`, `current_room`, `is_run_active` | Yes |
+| `SaveManager` | `current_save`, save/load functions | Yes |
+| `DebugUI` | On-screen log queue and visibility | Yes |
+| `HitStopManager` | `Engine.time_scale` freeze and camera shake | Yes |
+| `SettingsManager` | `user://settings.cfg` ConfigFile | Yes |
+| `ItemRegistery` | `id → ItemData` dictionary | Yes |
+| `PhantomCameraManager` | Phantom Camera addon singleton | Yes |
 
-Everything else — hub to combat to elite and onward — happens *inside* the
-`GameManager` world by swapping children of `LevelContainer`. The SceneTree root is
-never replaced, and the `Player` node is never re-instantiated.
+### Why `RunManager` state matters
 
----
+`RunManager.is_run_active` is not reset when the player chooses the pause menu's
+"Quit" path during a run. The main menu and the next game scene reuse the same
+autoload instance, so a later pause-menu Quit in the hub can incorrectly show
+the run-loss warning and skip saving. This is tracked as
+[NP-004](known-problems.md#np-004-quit-to-menu-during-a-run-leaves-runmanager-active).
 
-## GameManager — the playable world root
+### Why `SaveManager` state matters
 
-`Scenes/Managers/game_manager.tscn`, scripted by
-`Scripts/Managers/game_manager.gd` (`extends Node3D`, no `class_name`, root node
-in the `game_manager` group).
-
-```gdscript
-@onready var level_container: Node3D = $LevelContainer
-@onready var player: Player = $Player
-
-@export var game_data: GameData          # -> Resources/game_data.tres, never read
-var accumulated_play_time: float = 0.0
-var enemies_killed_amount: int = 0
-var enemies_killed_dict: Dictionary = {}
-```
-
-`_ready()` connects `RunManager.room_change_requested` to
-`_on_room_change_requested(data)`, which:
-
-1. `queue_free()`s every child of `LevelContainer` — the hub, or the previous room.
-2. Instantiates `data.room_scene` and adds it under `LevelContainer`.
-3. If the new room has a child named **`SpawnPoint`**, copies that marker's
-   `global_position` **and** `global_rotation` onto the player. Otherwise the player
-   is placed at `Vector3.ZERO`.
-
-> Step 3 is a **name-sensitive lookup**, and three of the ten rooms use the wrong
-> name. `04`, `05` and `06_combat_room` name their marker `SpawnPosition`, so
-> entering them dumps the player at the world origin. **Verified** for all ten
-> pool entries — see
-> [Run generation → Spawn markers](run-generation.md#spawn-markers-and-the-origin-trap).
-
-The scene provides the `WorldEnvironment` (black sky plus glow), a
-`DirectionalLight3D` with shadows, and starts with `Hub` already instanced under
-`LevelContainer`.
-
-Four things to know:
-
-- **The hub is placed by hand**, not by `GameManager` — `_ready()` only listens for
-  `room_change_requested`. To change the starting room, edit `LevelContainer` in
-  the scene file.
-- **`queue_free()` is deferred, `add_child()` is immediate.** For one frame both
-  the outgoing and the incoming room are under `LevelContainer`. If two room
-  changes are requested in the same frame, the room added by the first is freed
-  before it is ever drawn — which is exactly what
-  [P48](known-problems.md#p48--run-depth-increments-twice-per-room-entry) looks like
-  from the inside.
-- **The `player` reference is a hard node path**, `$Player`. The player is a
-  direct child of `GameManager`, which is why it survives every room swap.
-- **`_process` runs even while the tree is paused** (it is not `PROCESS_MODE_DISABLED`),
-  so `accumulated_play_time` counts time spent sitting in the pause menu.
-
-### `GameManager` as the save bridge target
-
-```gdscript
-func populate_save_data(data: GameData) -> void:
-    data.play_time = accumulated_play_time
-    data.enemies_killed_amount = enemies_killed_amount
-    data.enemies_killed_dict = enemies_killed_dict.duplicate()
-
-func load_from_save_data(data: GameData) -> void:
-    accumulated_play_time = data.play_time
-    enemies_killed_amount = data.enemies_killed_amount
-    enemies_killed_dict = data.enemies_killed_dict.duplicate()
-```
-
-Both work. The bridge methods write into the `GameData` **parameter** they are
-handed — a fresh `GameData.new()` on the save snapshot — and read from the node's
-plain vars. The exported `.tres` is loaded from disk and then ignored. See
-[P46](known-problems.md#p46--gamemanagergame_data-is-an-unused-export).
-
-`enemies_killed()` increments the counter and has no callers;
-`enemies_killed_dict` has no producer at all.
+`SaveManager.current_save` is replaced only by a successful load or save. A
+version-mismatched save returns `false` and leaves the previous/default value in
+place. The player then keeps the stats it received from its scene defaults or
+its previous load.
 
 ---
 
-## Player composition
+## Scene ownership
 
-Full detail in [Player](player.md), but the ownership is worth stating here:
+### `GameManager`
 
-```
-GameManager owns Player
-Player owns PlayerStats (an @exported Resource)
-Player owns InventoryManager
-Player owns WeaponComponent and HealthComponent
-```
+`Scenes/Managers/game_manager.tscn` is the run container.
 
-`Player` is deliberately **thin** — it holds no stat fields of its own. Every
-stat lives on `PlayerStats`, and every read goes through a computed `total_*`
-getter. Do not cache a stat on the player node.
+- Exports `game_data: GameData` and `player_scene: PackedScene`.
+- On `_ready` it instantiates the player, adds it as a child, and places it at
+  the hub's `SpawnPoint`.
+- Connects `RunManager.room_change_requested` to its room-loading method.
+- On a room change it frees every child of `LevelContainer`, frees every node in
+  the `item_pickup` group, then instantiates the requested `RoomData.room_scene`.
+- It sets `new_level.room_data = data` **before** adding the room, so
+  `BaseRoom._ready()` can spawn loot.
+- It positions the player at the new room's direct child `SpawnPoint`, copying
+  position and rotation. Without a `SpawnPoint`, the player is placed at
+  `Vector3.ZERO`.
+- It tracks `accumulated_play_time` and has kill-stat fields, but only play time
+  is populated; nothing calls `enemies_killed()`.
 
----
+The hub is an ordinary child of `LevelContainer`. The first room change frees it.
+The `hub` member still points at the freed node, but `get_spawn_point()` is only
+called during initial `_ready`, before that happens.
 
-## The hub
+### `BaseRoom`
 
-`Scenes/Levels/hub.tscn` is the prototype arena:
+Every run-room scene has `Scripts/Utility/Generation/base_room.gd` on its root.
+`BaseRoom` is a `Node`, not a `Node3D`, so room roots are `Node3D` with the
+script attached.
 
-- A hexagonal `Ground` (`CylinderMesh`, 6 radial segments, scaled 60×60) with a
-  convex collision hull.
-- A `Cube` platform and six `Wall` static bodies, plus one extra `StaticBody3D`.
-- Its own `WorldEnvironment` and **two** `DirectionalLight3D`s.
-- The **`Door3D` hub door** (`is_hub_door = true`,
-  `starting_room_data = Resources/Rooms/Combat/01Combat.tres`), placed by hand
-  under `Environment/` at `z ≈ -13.7`.
-- The `Shopkeeper`, with its `InteractComponent`.
-- A `SpawnPoint`.
+On `_ready` it:
 
-**The hub is not a `BaseRoom`.** Verified: `hub.tscn` has no `base_room.gd`
-script, so it has no `DoorSpawnMarkers`, no enemy counting and no
-`on_room_cleared()`. It is placed statically and its single door is authored by
-hand.
+1. Collects direct `Marker3D` children of `DoorSpawnMarkers` into
+   `door_spawners`.
+2. Collects direct `Marker3D` children of `ItemSpawnMarkers` into
+   `item_spawners`.
+3. Finds all descendants of class `Enemy`, counts them, and connects each
+   `killed` signal to `on_enemy_killed`.
+4. Calls `on_room_cleared()` immediately if the count is zero.
+5. Logs the room root name to `DebugUI`.
 
-That matters because `GameManager` casts the instantiated scene:
+On clear it:
 
-```gdscript
-var new_level = data.room_scene.instantiate() as BaseRoom
-level_container.add_child(new_level)
-```
+1. Spawns up to `min(loot_count, item_spawners.size())` random loot pickups.
+2. Requests two choices from `RunManager`.
+3. Instantiates a door on each available marker, up to the number of choices and
+   markers.
 
-If anything ever requested the hub through the generator, that cast would yield
-`null` and `add_child(null)` would throw. Nothing does — the generator cannot
-roll `RoomType.HUB` — but the `Hub.tres` entry sitting in `room_pool` makes this
-a trap rather than a non-issue. See
-[P47](known-problems.md#p47--room-generation-cannot-reach-the-hub-and-the-generator-has-dead-members).
+Only one loot item is possible in the current treasure room because it has one
+item marker and the default `loot_count` is 1.
 
-The `Slime` that used to stand here was removed in `01bbb2b`. The player is
-**not** part of the hub — it is owned by `GameManager`.
+### `Door3D`
 
-`Scenes/Levels/hub_01.tscn` is an **older, unreferenced** hub layout: real
-geometry (`hub_walls.blend`, `ring_display_box`, `arch`, `training_dummy`) with a
-`SpawnPoint`-less layout and no door. Nothing references it. It is the better
-starting point if you want to replace the prototype arena.
+`Scenes/Utility/Generation/door_3d.tscn` is an `Area3D`.
 
----
+- `is_active` becomes true after a 0.5-second one-shot timer, so a door cannot
+  trigger on the same frame it is created.
+- `setup_door(data)` stores the `RoomData` and copies `reward_icon` to the door's
+  `Sprite3D` if one exists.
+- A normal door increments `RunManager.current_depth`, requests the target room,
+  and frees itself. It acts only on a body in the `player` group.
+- A hub door (`is_hub_door = true`) calls `RunManager.start_new_run()` instead.
+  Its `starting_room_data` is only used to display an icon; `start_new_run()`
+  ignores it and picks a random combat room.
+- `is_final_door` is set when the door is created at `max_depth`, but nothing
+  reads it.
 
-## devroom
+### Player scene
 
-`Scenes/Levels/devroom.tscn` is a standalone sandbox: a `NavigationRegion3D` with
-a baked `NavigationMesh` and the floor/wall geometry parented **inside** it, a box
-obstacle, its own `Player` instance, and one `Slime`.
+`Scenes/Characters/Player/skellington.tscn` owns:
 
-It is **referenced by nothing**; open it manually from the editor. It is now the
-only place where both of the following hold:
+- `Player` body, inline `PlayerStats` subresource, `HealthComponent`,
+  `InventoryManager`, `WeaponComponent`.
+- `PlayerStateMachine` with Idle, Move, Dash, Hurt, and Death states.
+- `PhantomCamera3D`, `Camera3D`, and `PhantomCameraHost`.
+- `GameUI`, which contains HUD, inventory, pause menu, dialogue, and tooltips.
+- `PlayerInteractComponent`.
 
-- it is the **only** scene with a baked `NavigationRegion3D`, and
-- it is the **only** scene that still contains an enemy.
+The player scene is instantiated by `GameManager` and added directly under the
+game manager, not under `LevelContainer`. Room changes do not free the player.
 
-So it is the only scene where enemy pathfinding can work at all, the only place
-the `look_at` error can be observed, and the only place you can currently watch
-`BaseRoom.on_enemy_killed()` fire.
+### UI scene tree
 
-Three things to know about it:
+`Scenes/UI/game_ui.tscn` is a `Control` with `process_mode = ALWAYS`. Its
+children are:
 
-- The `Slime` is parented **under** the `NavigationRegion3D`, which is the
-  backwards arrangement — regions normally contain source geometry, not agents.
-  It is also why the agent's next path point coincides with its own position and
-  the `look_at` guard is still needed even here.
-- It contains **its own copy of the player scene**, so loading it alongside
-  `game_manager.tscn` gives you two players sharing one `PlayerStats` resource —
-  see [Save & stats → Shared resources](save-and-stats.md#playerstats-is-a-shared-resource).
-- The `Slime` now carries a `HealthComponent` child, so a player attack in
-  `devroom` will reduce its `current_health` — once the attack key works. See
-  [Combat](combat.md).
+- `HUD` — health bones, cash, interaction icon.
+- `InventoryPanel` — equipment, bag, stats sheet, tooltip.
+- `DialogueBox` — shopkeeper text and a five-second timer.
+- `PauseMenu` — Resume, Settings, Quit, and run-loss warning.
+
+`PauseMenu` loads the main menu by path string instead of an exported
+`PackedScene`. A static reference would form a cycle:
+`pause_menu → main_menu → game_manager → player → game_ui → pause_menu`.
+Godot cannot resolve that cycle and reports "Parse Error: Busy".
+
+### Hub scene
+
+`Scenes/Levels/hub.tscn` is a hand-built level, not a `BaseRoom`. It contains:
+
+- `SpawnPoint` at the player start.
+- `Shopkeeper` with its own `InteractComponent`.
+- `Door3D` with `is_hub_door = true` and `starting_room_data = 01Combat.tres`.
+- `Items` with 12 `ItemPickup` instances: sword, axe, helmet, hat, glasses,
+  chestplate, belt, skirt, shoes, boots, bottle, can.
+
+Because the hub is not a `BaseRoom`, it has no enemy counting, no loot spawning,
+and no generated doors. Its item pickups are recreated from the scene every time
+the hub is loaded.
 
 ---
 
 ## Scene inventory
 
-Every scene in the project, and what references it.
+### Used scenes
 
-| Scene | Referenced by | Notes |
+| Scene | Used by | Notes |
 | --- | --- | --- |
-| `Scenes/UI/main_menu.tscn` | `run/main_scene`, `pause_menu.gd` (by path) | Main menu |
-| `Scenes/UI/pause_menu.tscn` | `game_ui.tscn` | Lives under the player |
-| `Scenes/UI/game_ui.tscn` | `skellington.tscn` | HUD + pause menu host |
-| `Scenes/Managers/game_manager.tscn` | `main_menu.gd` (`@export game`) | World root |
-| `Scenes/Managers/run_manager.tscn` | **autoload** | |
-| `Scenes/Characters/Player/skellington.tscn` | `game_manager.tscn`, `devroom.tscn` | |
-| `Scenes/Characters/NPC/Shopkeeper.tscn` | `hub.tscn`, `hub_01.tscn` | |
-| `Scenes/Characters/Enemies/Slime.tscn` | `devroom.tscn` **only** | Grey box placeholder |
-| `Scenes/Components/health_component.tscn` | **nothing** | The player and slime attach `health_component.gd` as a bare `Node` instead of instancing this |
-| `Scenes/Components/weapon_component.tscn` | `skellington.tscn` | |
-| `Scenes/Components/interact_component.tscn` | `Shopkeeper.tscn` | |
-| `Scenes/Components/player_interact_component.tscn` | `skellington.tscn` | |
-| `Scenes/Dynamics/Attack.tscn` | `weapon_component.gd` (`preload`) | Spawned at runtime |
-| `Scenes/Items/Weapons/01_sword.tscn` | `sword.tres` (`model`) | Not spawned in game |
-| `Scenes/Levels/hub.tscn` | `game_manager.tscn`, `Hub.tres` | The live hub |
-| `Scenes/Levels/Rooms/base_room.tscn` | **nothing** | A template to duplicate, not a room |
-| `Scenes/Levels/Rooms/Combat/01`–`03` | `run_manager.tscn` via `01`–`03Combat.tres` | |
-| `Scenes/Levels/Rooms/Combat/04`–`06` | `run_manager.tscn` via `04`–`06Combat.tres` | Added in `934ba3d`; use `SpawnPosition` |
-| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | `01Treasure.tres` | |
-| `Scenes/Levels/Rooms/Elite/01_elite_room.tscn` | `01Elite.tres` | |
-| `Scenes/Levels/Rooms/Boss/01_boss_room.tscn` | `01Boss.tres` | Contains a red floor and two door markers |
-| `Scenes/Levels/devroom.tscn` | **nothing** | Sandbox |
-| `Scenes/Levels/hub_01.tscn` | **nothing** | Old hub layout |
-| `Scenes/Levels/Rooms/Dungeon/dungeon.tscn` | **nothing** | Four instances of `Assets/3D/dungeon_door.tscn` and some CSG shapes. No script. |
-| `Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` | **nothing** | Committed editor scratch file — [P42](known-problems.md#p42--a-committed-editor-temp-file) |
+| `Scenes/UI/main_menu.tscn` | Main scene | Loads `game_manager.tscn` on Play |
+| `Scenes/Managers/game_manager.tscn` | Main menu | Run container |
+| `Scenes/Managers/run_manager.tscn` | Autoload | Script is the actual state owner |
+| `Scenes/Characters/Player/skellington.tscn` | Game manager | Player, camera, UI |
+| `Scenes/Levels/hub.tscn` | Game manager, `Hub.tres` | Hub |
+| `Scenes/Levels/Rooms/Combat/01–06_combat_room.tscn` | Room resources | 04–06 contain one bat |
+| `Scenes/Levels/Rooms/Elite/01–02_elite_room.tscn` | Room resources | Empty |
+| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One item marker, 11-entry loot table |
+| `Scenes/Levels/Rooms/Boss/01_boss_room.tscn` | Room resource | Empty |
+| `Scenes/Levels/Rooms/Dungeon/dungeon.tscn` | Treasure room | Geometry sub-scene |
+| `Scenes/Characters/Enemies/bat_enemy.tscn` | Combat rooms 04–06 | `Bat` body |
+| `Scenes/Characters/Enemies/ghost_enemy.tscn` | Nothing | Defined but not placed |
+| `Scenes/Characters/Enemies/bat.tscn` | `bat_enemy.tscn` | Animated model |
+| `Scenes/Characters/Enemies/ghost.tscn` | `ghost_enemy.tscn` | Animated model |
+| `Scenes/Characters/NPC/Shopkeeper.tscn` | Hub | Dialogue only |
+| `Scenes/Components/health_component.tscn` | Player/enemy scenes | Node component |
+| `Scenes/Components/weapon_component.tscn` | Player/enemy scenes | Attack spawner |
+| `Scenes/Components/interact_component.tscn` | Pickups, shopkeeper | Area3D |
+| `Scenes/Components/player_interact_component.tscn` | Player | Area3D detector |
+| `Scenes/Dynamics/Attack.tscn` | `Weapon` | Swing sprite and hitbox |
+| `Scenes/Utility/Generation/door_3d.tscn` | Hub and `BaseRoom` | Transition trigger |
+| `Scenes/Items/item_pickup.tscn` | Hub, room loot, player drops | Pickup container |
+| `Scenes/Items/Weapons/01sword.tscn` | Sword item `model` | Visual model used at pickup |
+| `Scenes/Items/Weapons/01axe.tscn` | Axe item `model` | Visual model used at pickup |
+| `Scenes/Items/Armor/Head/01hat.tscn` | Hat item `model` | Visual model used at pickup |
+| `Scenes/UI/game_ui.tscn` | Player scene | UI root |
+| `Scenes/UI/hud.tscn` | Game UI | HUD |
+| `Scenes/UI/inventory_panel.tscn` | Game UI | Inventory |
+| `Scenes/UI/item_tooltip.tscn` | Inventory panel | Tooltip |
+| `Scenes/UI/slot_widget.tscn` | Inventory panel | Slot widget |
+| `Scenes/UI/pause_menu.tscn` | Game UI | Pause menu |
+| `Scenes/Utility/debug_ui.tscn` | Autoload | Hidden log |
+| `Scenes/Environment/torch.tscn` | Hub, rooms | Decoration |
 
-Three of those — `health_component.tscn`, `base_room.tscn` and
-`01_sword.tscn`'s lack of a spawn path — are worth calling out:
+### Unused or legacy scenes
 
-- **`health_component.tscn` is an orphan.** `skellington.tscn` and `Slime.tscn`
-  both create a bare `Node` and attach `health_component.gd` to it directly,
-  bypassing the scene. Instancing the scene instead would give you one place to
-  change the component's defaults.
-- **`base_room.tscn` is a template.** Duplicate it when adding a room. It is a
-  10×10 `CSGBox3D` floor with `DoorSpawnMarkers` (two `Marker3D`) and a
-  `SpawnPoint` at the origin.
-- **`01_sword.tscn` is never instantiated.** It exists only as the `model` field
-  on `sword.tres`. Nothing renders the sword in the world or in a hand.
+| Scene | Status |
+| --- | --- |
+| `Scenes/Levels/Rooms/Combat/07_combat_room.tscn` | No `RoomData`; never scanned into the pool |
+| `Scenes/Levels/Rooms/base_room.tscn` | Template scene; not referenced by a `RoomData` |
+| `Scenes/Levels/devroom.tscn` | Legacy test room; not referenced |
+| `Scenes/Levels/hub_01.tscn` | Legacy hub; not referenced |
+| `Scenes/Levels/hub_wip.tscn` | Legacy hub work-in-progress; not referenced |
+| `Scenes/Items/coin.tscn` | Visual only; not referenced |
+| `Scenes/Items/Weapons/base_weapon.tscn` | Template weapon scene; not referenced |
+| `Scenes/Components/hitbox_component.tscn` | Legacy area-to-area damage path; only embedded in unused weapon models |
+| `Scenes/Components/hurtbox_component.tscn` | Legacy; not placed in any current character |
+
+`Scenes/Items/Weapons/01sword.tscn` and `01axe.tscn` are used as **pickup
+models**, not as equipped weapons. Their old `HitboxComponent` children are on
+the Components layer (layer 8) and are inert in the current damage pipeline.
+Do not assume those scenes define weapon damage.
 
 ---
 
-## Script layout
+## Data flow
 
-```
-Scripts/
-├── Characters/
-│   ├── Enemies/       enemy_base, enemy_state, enemy_state_machine,
-│   │                  enemy_idle, enemy_combat, enemy_attack
-│   ├── NPC/           shopkeeper
-│   └── Player/        player_script, player_state, player_state_machine,
-│                      player_idle, player_move, player_dash
-├── Combat/            attack
-├── Components/        health_component, weapon_component,
-│                      interact_component, player_interact_component
-├── Managers/          game_manager, inventory_manager, save_manager,
-│                      settings_manager
-├── Resources/         equipment_data, equipment_slot, game_data, item_data,
-│                      player_stats, room_data, save_game
-├── UI/                game_ui, main_menu, pause_menu
-└── Utility/
-    ├── Generation/    base_room, door_3d, run_manager
-    ├── debug_ui
-    └── state          ← orphaned, see P43
+### Stats and equipment
+
+```text
+PlayerStats (base_*)
+    + equipment bonuses recomputed from equipped InventoryItems
+    = total_* properties
+          ├─ total_max_health → HUD bone count and initial health
+          ├─ total_move_speed → player movement and dash
+          └─ total_attack → Weapon damage
 ```
 
-`Scripts/Combat/attack.gd` is the only script in its folder, and it is a good
-candidate to move next to `weapon_component.gd` if the combat layer grows.
+The other `total_*` properties exist and are displayed, but no combat code reads
+them. See [Save and stats](save-and-stats.md) and
+[Stats roadmap](stats-planDS.md).
 
-`Scripts/Utility/state.gd` (`class_name State`) is referenced by nothing. See
-[P43](known-problems.md#p43--scriptsutilitystategd-is-orphaned).
+### Items
+
+```text
+Resources/Items/**/*.tres
+    │  ItemRegistery scans at startup
+    ▼
+id → ItemData dictionary
+    │  InventoryManager exports/restores IDs
+    ▼
+SaveGame.player_stats.equipped_ids / storage_ids
+```
+
+Item pickups carry a direct `ItemData` reference; the registry is only needed
+for restoring IDs from a save and for ID uniqueness.
+
+### Rooms
+
+```text
+Resources/Rooms/**/*.tres
+    │  RunManager recursively scans at startup
+    ▼
+room_pool: Array[RoomData]
+    │  weighted roll by room_type
+    ▼
+get_next_choices() → Door3D.setup_door()
+    │  player enters door
+    ▼
+GameManager instantiates RoomData.room_scene
+```
+
+`RunManager.room_pool` is also exported on the autoload scene and has 11 entries
+serialized in `run_manager.tscn`, but `_ready()` clears it and rescans the folder.
+Editing the exported array in the inspector has no runtime effect.
+
+---
+
+## Lifecycle and state
+
+| Event | What changes | What is reset |
+| --- | --- | --- |
+| New process | Autoloads created, room/item scans run | All state |
+| Play Game | `game_manager` scene loaded, player loads save | Scene-local state |
+| Hub door entered | `RunManager` depth 1, `is_run_active = true`, random combat room | Hub is freed |
+| Room cleared | Loot and doors spawn | Nothing |
+| Door entered | `current_depth += 1`, next room requested | Current room is freed |
+| Player death | After 1.5 s, `end_run()` reloads game scene | Run depth, room, cash, run loot; last save reloaded |
+| Pause → Quit in hub | Saves, then changes to main menu | Scene state; save persists |
+| Pause → Quit during run → confirm | Changes to main menu **without saving** | Run progress; `is_run_active` stays true |
+| Window close | Nothing explicit | Any unsaved progress |
+
+The death reload is a full scene reload. It does **not** resume the run. The
+player's inventory, health, and cash revert to the last save (or defaults if no
+save exists). This is intentional in the current prototype but is a major
+missing feature, tracked as
+[NP-001](known-problems.md#np-001-no-run-save-or-resume).
+
+---
+
+## Architectural constraints and gotchas
+
+- **Only one player.** `get_tree().get_first_node_in_group("player")` is used
+  throughout. A second player would break interaction, save, hit-stop, and HUD
+  assumptions.
+- **Only one game manager.** Save and room loading use the first node in the
+  `game_manager` group.
+- **Room roots must be `BaseRoom`.** `GameManager` casts the instantiated root to
+  `BaseRoom`; a root without the script causes a null access when `room_data` is
+  assigned.
+- **Room resources are discovered by folder scan.** Adding a resource to the
+  exported pool is not enough and is overwritten.
+- **Item resources are discovered by folder scan.** An item saved elsewhere is
+  not registered and cannot be restored from a save by ID.
+- **The hub is not a room in the generation sense.** It has its own scene, its
+  own door, and no `BaseRoom` script.
+- **UI is `process_mode = ALWAYS`.** The pause menu and game UI continue to
+  process while the tree is paused. The player, enemies, and world do not. This
+  is why the inventory can open while paused; it is also why pause and inventory
+  can get out of sync.
+- **The player's stats resource survives only as long as the player scene.**
+  On death the scene reloads and `_ready` loads the save again. Stats are not an
+  autoload.
+- **No run data is stored on `RunManager` for saving.** Depth, current room, and
+  active flag are session-only.
+
+---
+
+## Where to look next
+
+- For room creation and the exact marker/resource contract, see
+  [Adding a room](guides/adding-rooms.md).
+- For item creation and obtainability, see
+  [Adding an item](guides/adding-items.md).
+- For the layer and enemy issues summarized above, see
+  [Known problems](known-problems.md).
+
+*China #1*
