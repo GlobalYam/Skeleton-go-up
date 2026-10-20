@@ -38,6 +38,9 @@ func _on_room_change_requested(data: RoomData) -> void:
 	# 1. Clear existing level nodes under Levels container
 	for child in level_container.get_children():
 		child.queue_free()
+	for item in get_tree().get_nodes_in_group("item_pickup"):
+		if item != null:
+			item.queue_free()
 	# 2. Instantiate and add the new level room scene
 	if data.room_name == "hub":
 		directional_light_3d.visible = false

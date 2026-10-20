@@ -126,7 +126,9 @@ func preview_delta(candidate: InventoryItem, target: EquipmentSlot.Type) -> Dict
 	return out
 
 func equipment_item(slot: EquipmentSlot.Type) -> InventoryItem:
-	return null
+	if inventory == null or inventory.equipment == null:
+		return null
+	return inventory.equipment.get(slot, null) as InventoryItem
 
 
 func _on_rejected(reason: String) -> void:

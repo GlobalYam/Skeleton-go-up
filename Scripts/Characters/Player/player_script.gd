@@ -154,6 +154,6 @@ func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
 		print("Save not loaded. No source in load_from_save_data.")
 		return
-	stats = source.duplicate(true) as PlayerStats
+	stats = source.duplicate() as PlayerStats
 	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
 	_on_inventory_changed()
