@@ -52,7 +52,8 @@ overrides, so the script defaults apply:
 player scene. It has `base_max_health = 1.0` and is unreferenced. This has misled
 balance checks before; always inspect the player scene's inline resource.
 
-Equipment adds `bonus_*` values on top of these bases. The totals are what
+Equipment adds `bonus_*` values on top of these bases, through the stat
+strategies in the player's `StrategyComponent`. The totals are what
 gameplay reads. See [Save and stats](save-and-stats.md).
 
 ---

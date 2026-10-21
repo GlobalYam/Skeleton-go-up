@@ -30,10 +30,6 @@ func get_equipped_items() -> Array[InventoryItem]:
 			equipped.append(item)
 	return equipped
 
-func apply_equipment_bonuses(stats: PlayerStats) -> void:
-	if stats:
-		stats.update_equipment_bonuses(get_equipped_items())
-
 func equip_item(item: InventoryItem, target_slot: EquipmentSlot.Type) -> bool:
 	if item == null:
 		inventory_rejected.emit("No item!")

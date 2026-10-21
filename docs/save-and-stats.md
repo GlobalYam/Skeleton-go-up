@@ -36,13 +36,13 @@ numbers for each stat:
 | Layer | Fields | Saved? | Source |
 | --- | --- | --- | --- |
 | Base | `base_*` | Yes, all ten | Player scene and save |
-| Bonus | `bonus_*` | **No** | Rebuilt from equipped items |
+| Bonus | `bonus_*` | **No** | Rebuilt by the player's `StrategyComponent` from its stat strategies |
 | Total | `total_*` getters | **No** | `base + bonus` |
 
-The totals are computed properties, not stored fields. `update_equipment_bonuses()`
-resets every bonus to zero, then adds each equipped item's bonus multiplied by
-the stack quantity. It emits `changed` at the end, which refreshes the HUD and
-the inventory sheet.
+The totals are computed properties, not stored fields.
+`StrategyComponent.rebuild_stats()` resets every bonus to zero, then runs each
+stat strategy the player holds (from worn items, in equip order). It emits
+`changed` at the end, which refreshes the HUD and the inventory sheet.
 
 ### Defaults
 

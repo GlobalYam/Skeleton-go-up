@@ -21,11 +21,13 @@ signal cash_changed(amount: int)
 
 @onready var skeleton: Node3D = $skeleton
 @onready var inventory_manager: InventoryManager = $InventoryManager
+@onready var strategy_component: StrategyComponent = $StrategyComponent
 
 var target_pos
 var cash: int = 0
 
 func _ready() -> void:
+	strategy_component.changed.connect(_rebuild_stats)
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
 	_on_inventory_changed()
@@ -127,8 +129,21 @@ func _slot_containing(item: InventoryItem) -> EquipmentSlot.Type:
 			return slot
 	return EquipmentSlot.Type.NONE
 
+## Keeps the strategy component in step with what is worn: an item taken off loses its strategies,
+## a newly worn item adds its own after everything already held, so strategies follow equip order
 func _on_inventory_changed() -> void:
-	inventory_manager.apply_equipment_bonuses(stats)
+	var worn := inventory_manager.get_equipped_items()
+	for source in strategy_component.get_sources(&"run"):
+		if not source in worn:
+			strategy_component.remove_source(source)
+	for item in worn:
+		strategy_component.add_source(item, item.data.strategies, &"run")
+
+## Rebuilds the stats from base with every held stat strategy. Losing max health never leaves
+## more health than the new max
+func _rebuild_stats() -> void:
+	strategy_component.rebuild_stats(stats)
+	stats.current_health = minf(stats.current_health, stats.total_max_health)
 
 #Save and load functions
 func populate_save_data(target: PlayerStats) -> void:
@@ -157,3 +172,5 @@ func load_from_save_data(source: PlayerStats) -> void:
 	stats = source.duplicate() as PlayerStats
 	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
 	_on_inventory_changed()
+	# stats is a new copy, so it needs the bonuses even if no item changed
+	_rebuild_stats()

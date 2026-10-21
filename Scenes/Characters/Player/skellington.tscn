@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="14_jji7m"]
 [ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="15_k7m8l"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="16_cam3d"]
+[ext_resource type="Script" uid="uid://mg0as8of2puy" path="res://Scripts/Components/strategy_component.gd" id="17_strat"]
 
 [sub_resource type="Resource" id="Resource_7acsu"]
 script = ExtResource("3_wccgu")
@@ -129,6 +130,9 @@ cooldown = 0.65
 
 [node name="HealthComponent" type="Node" parent="." unique_id=667128695]
 script = ExtResource("15_k7m8l")
+
+[node name="StrategyComponent" type="Node" parent="." unique_id=1702938461]
+script = ExtResource("17_strat")
 
 [connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerIdle" method="_on_health_component_damage_taken"]
 [connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerMove" method="_on_health_component_damage_taken"]

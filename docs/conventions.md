@@ -283,7 +283,8 @@ Rules:
   discarded.
 - Add a new stat to **all** of:
   - `PlayerStats` (exported base field),
-  - `EquipmentData` (matching `bonus_*` field) if equipment can change it,
+  - `PlayerStats` and `EnemyStats` `bonus_*` fields and `total_*` getters,
+  - the `stat` list in `stat_bonus_strategy.gd` if items can change it,
   - `Player.populate_save_data()` (copy it to the save),
   - any UI that should show it,
   - `PlayerStats.STAT_ORDER` if it should appear in the sheet/tooltip.
@@ -352,9 +353,9 @@ See [Run generation](run-generation.md) and
 - Leave `is_stackable` and `max_stack_size` at their defaults. Stacking is a
   placeholder, loses quantity on save, and is removed by the
   [stats plan](stats-plan.md): identical items never merge.
-- Bonuses use the correct `bonus_*` fields. Only max health, move speed, and
-  attack currently affect gameplay.
-- `effects` are not called; do not rely on them.
+- Bonuses are `StatBonusStrategy` entries in `strategies`. Only max health, move
+  speed, and attack currently affect gameplay.
+- Attack strategies are not built yet; do not add other kinds of strategy.
 - The resource lives under `Resources/Items/` and is `.tres`.
 - It is made obtainable through a hub `ItemPickup`, a room `loot_table`, or a
   future shop. Creating the resource alone does not place it.

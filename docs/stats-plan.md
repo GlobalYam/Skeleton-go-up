@@ -3,7 +3,7 @@
 Items change numbers only through strategies. A strategy is a small resource that
 changes one thing, in the style of Bitlytic's
 [Strategy-GDScript](https://github.com/Bitlytic/Strategy-GDScript). Every
-character keeps the strategies that apply to it in a `StrategyHolder` component,
+character keeps the strategies that apply to it in a `StrategyComponent`,
 tagged with where each one came from, and its weapon reads them when it attacks.
 
 The things that carry strategies come in three kinds with different lifetimes:
@@ -21,8 +21,8 @@ This is a plan, not a description of working code. Agreed 2026-10-21 on branch
 
 | Piece | State | Consequence |
 | --- | --- | --- |
-| `EquipmentData.bonus_*` | Read by `PlayerStats.update_equipment_bonuses()` | The only working item path; three of the ten stats do anything |
-| `ItemData.effects` / `ItemEffect` | Declared, never called, no resource sets them | Replaced by strategies in this plan |
+| Item stats | `StatBonusStrategy` entries in `ItemData.strategies`, run by the player's `StrategyComponent` | Three of the ten stats do anything |
+| `ItemEffect` | Deleted | Replaced by strategies |
 | `WeaponData` | Declared, no `.tres` uses it, `Weapon` ignores it | Every weapon swings the same; only damage changes |
 | `Weapon` component | Owns scene, distance, speed, cooldown and tint; damage from `source.stats.total_attack` | The place attack strategies are applied |
 | `Attack._on_body_entered` | Calls `HealthComponent.take_damage(damage)` | The place hit strategies are applied |
@@ -130,7 +130,7 @@ func apply(stats: Resource) -> void:
 	stats.set("bonus_" + stat, stats.get("bonus_" + stat) + amount)
 ```
 
-Stats are rebuilt from base whenever the holder changes: every `bonus_*` is set
+Stats are rebuilt from base whenever the component changes: every `bonus_*` is set
 to zero, then every stat strategy runs in order. Removing an item is therefore
 just a rebuild without it. After a rebuild, current health is clamped to the new
 max health.
@@ -170,15 +170,15 @@ script and one `.tres`.
 
 ---
 
-## 3. The strategy holder
+## 3. The strategy component
 
-`StrategyHolder` is a component node on every character that has stats: the player
-and every enemy. It is found the way `HealthComponent` is:
-`StrategyHolder.find_on(character)`, which returns null when the character has none,
+`StrategyComponent` (`Scripts/Components/strategy_component.gd`) is a component node
+on every character that has stats: the player and every enemy. It is found the way
+`HealthComponent` is: `StrategyComponent.find_on(character)`, which returns null when the character has none,
 in which case nothing is applied.
 
 ```gdscript
-class_name StrategyHolder
+class_name StrategyComponent
 extends Node
 
 signal changed
@@ -189,10 +189,15 @@ func add_source(source: Variant, strategies: Array[Strategy], group: StringName)
 func remove_source(source: Variant) -> void
 ## Removes every source in a group, such as every run item when a run ends
 func clear_group(group: StringName) -> void
-func get_stat_strategies() -> Array[StatStrategy]
-func get_attack_strategies() -> Array[AttackStrategy]
+func has_source(source: Variant) -> bool
+func get_sources(group: StringName) -> Array
+## except_source leaves one source out, for the equip preview
+func get_stat_strategies(except_source: Variant = null) -> Array[StatStrategy]
+func get_attack_strategies() -> Array[AttackStrategy]      # step 5
 ## Sets every bonus_* on stats to zero, then runs each stat strategy in order
 func rebuild_stats(stats: Resource) -> void
+## The same on any stats and list, used by the equip preview on a scratch copy
+static func apply_stats(stats: Resource, strategies: Array[StatStrategy]) -> void
 ```
 
 ### Sources
@@ -225,18 +230,22 @@ order does not matter.
 ### The player
 
 1. `InventoryManager` signals which item was equipped and which was destroyed.
+   Until step 3, the player instead syncs on `stats_changed`: an item no longer
+   worn is removed, a newly worn one added.
 2. The player calls `add_source(item, item.data.strategies, &"run")` and
    `remove_source(old_item)`.
 3. `RingCollection` does the same for rings, in the `meta` group.
 4. When a run ends, `clear_group(&"run")`.
-5. The holder emits `changed`, and the player calls `rebuild_stats(stats)`.
+5. The component emits `changed`, and the player calls `rebuild_stats(stats)`;
+   current health is clamped to the new max.
 
-This replaces `PlayerStats.update_equipment_bonuses()` and the `stats_changed`
-path. The tooltip's stat compare does the same rebuild on its scratch copy.
+This replaced `PlayerStats.update_equipment_bonuses()`. The equip preview runs
+`apply_stats` on a scratch copy with the held strategies minus the item that would
+come off, plus the candidate's.
 
 ### Enemies
 
-Each enemy scene gets a `StrategyHolder`. The enemy spawner gives each enemy its
+Each enemy scene gets a `StrategyComponent`. The enemy spawner gives each enemy its
 strategies individually, as the source, when it spawns it, for example more
 damage at higher depth or a buff in challenge rooms. An enemy rebuilds its own
 duplicated stats the same way the player does.
@@ -244,8 +253,8 @@ duplicated stats the same way the player does.
 ### Later: a shared character base class
 
 The end goal is a `Character` base class for `Player` and `Enemy`, holding
-`stats`, `weapon` and a typed reference to the holder. That needs team input
-first. The holder stays a component either way; only `find_on` changes, to
+`stats`, `weapon` and a typed reference to the component. That needs team input
+first. It stays a component either way; only `find_on` changes, to
 `return character.strategies`, so no caller has to change.
 
 ---
@@ -254,11 +263,11 @@ first. The holder stays a component either way; only `find_on` changes, to
 
 ### On spawn, in the `Weapon` component
 
-The weapon pulls the strategies from its owner on every attack, as Bitlytic's
+The weapon pulls the strategies from its owner's component on every attack, as Bitlytic's
 weapon reads `player.upgrades`:
 
 1. Spawn the `Attack` and fill in the weapon's own values (damage, tint, velocity).
-2. Copy the holder's attack strategies onto `attack.strategies`.
+2. Copy the component's attack strategies onto `attack.strategies`.
 3. Call `on_spawn(attack)` on each one.
 
 The attack keeps its copy, so an item replaced mid-swing does not change an
@@ -279,13 +288,14 @@ enemies get the same behaviour for free.
 ## 5. Items
 
 - `ItemData.strategies: Array[Strategy]` replaces `effects`. One list in the
-  inspector; the holder sorts it into stat and attack strategies.
-- Every `bonus_*` on `EquipmentData` becomes a `StatBonusStrategy` in that list,
-  and the fields are deleted. `bonus_attack` becomes a stat strategy on `attack`
-  for now and moves to an attack strategy once weapons own their damage.
-- The tooltip reads the stat strategies (`stat` and `amount`) instead of
-  `get_effective_stats()`.
-- `ItemEffect` is deleted.
+  inspector; the component picks the stat and attack strategies out of it. Done.
+- Every `bonus_*` on `EquipmentData` became a `StatBonusStrategy` in that list,
+  embedded in the item's `.tres`, and the fields are deleted. `bonus_attack` is a
+  stat strategy on `attack` for now and moves to an attack strategy once weapons
+  own their damage. Done.
+- `EquipmentData.get_effective_stats()` adds up the item's `StatBonusStrategy`
+  entries, so the tooltip and sheet did not change. Done.
+- `ItemEffect` is deleted. Done.
 - Rings get their own resource, `RingData`, with an id, name, icon, price and
   strategies. They are not `EquipmentData`.
 
@@ -328,9 +338,9 @@ attacks.
 | --- | --- | --- |
 | How items carry behaviour | A list of strategies on the item | One script per item, or fixed bonus fields |
 | Kinds of strategy | Stat strategies and attack strategies (spawn and hit hooks) | One effect class with every hook, or a separate hit strategy class |
-| Where a character keeps strategies | A `StrategyHolder` component, later reached through a `Character` base class | Arrays on the stats resource |
+| Where a character keeps strategies | A `StrategyComponent`, later reached through a `Character` base class | Arrays on the stats resource |
 | How strategies are removed | Each is tagged with its source; removing the source removes them; a group clears a whole run | Rebuilding everything from the inventory |
-| How the weapon gets them | Pulls from the holder on every attack and copies them onto the attack | The owner pushing a list into the weapon |
+| How the weapon gets them | Pulls from the component on every attack and copies them onto the attack | The owner pushing a list into the weapon |
 | When hit strategies run | In `Attack.on_hit`: `modify_hit_damage`, then `take_damage` | Inside `HealthComponent` |
 | Order | Add order: rings and weapon, then run items by pickup; multipliers allowed | A fixed order per kind of strategy |
 | Enemy strategies | Set per enemy by the spawner | Set per enemy scene |
@@ -369,20 +379,19 @@ Each step is small enough to review on its own and leaves the game playable.
 | # | Step | State |
 | --- | --- | --- |
 | 1 | Enemy timing in `EnemyStats`, strike frame on `EnemyAnimation`, tint on the weapon | Done |
-| 2 | `Strategy`, `StatStrategy`, `StatBonusStrategy` and `StrategyHolder` with sources and groups. Holder on the player; every `bonus_*` converted; equip and unequip add and remove sources; tooltip reads strategies; `ItemEffect` deleted | Not started |
+| 2 | `Strategy`, `StatStrategy`, `StatBonusStrategy` and `StrategyComponent` with sources and groups. Component on the player; every `bonus_*` converted; equip and unequip add and remove sources; health clamped; `ItemEffect` deleted | Done |
 | 3 | Run equipment rules: stacking and merging removed, hats stack in the head slot, equipping destroys the old item, pickup by interact, `clear_group(&"run")` when a run ends | Not started |
 | 4 | Rings: `RingData`, `RingCollection` with levels, saved with cash; rings leave the inventory slots. The hub shop comes after | Not started |
-| 5 | `AttackStrategy`: weapon pulls `on_spawn` from the holder; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Not started |
-| 6 | Holder on enemy scenes; the spawner gives each enemy its strategies | Not started, needs the run flow spawner |
+| 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Not started |
+| 6 | Component on enemy scenes; the spawner gives each enemy its strategies | Not started, needs the run flow spawner |
 | 7 | Weapons chosen in the hub: `Weapon` reads `WeaponData`, attack size from the weapon, attack bonus moves to an attack strategy | Not started |
 | 8 | Remove unused stats, move current health into `HealthComponent` | Not started |
 
 ### Working alongside this
 
-- New items can keep using the `bonus_*` fields; step 2 converts them mechanically.
+- Give new items their bonuses as `StatBonusStrategy` entries in `strategies`.
 - Do not build on stacking, `quantity` or `is_stackable`. Step 3 removes them.
 - Do not add rings as `EquipmentData`; step 4 gives them their own resource.
 - Do not add Hand-slot content until the weapon step decides what the slot is.
-- Do not assign `ItemData.effects`; it is deleted in step 2.
 - Keep new per-weapon attack numbers out of the `Weapon` component; they belong in
   `WeaponData` once step 7 lands.

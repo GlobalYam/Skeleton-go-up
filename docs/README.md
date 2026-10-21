@@ -137,8 +137,8 @@ room, forever. There is no win screen.
   version 4, and that attack/health/inventory did not work. Those claims are
   obsolete. See the corrections section in the [root README](../README.md).
 - The docs intentionally do not present the [stats roadmap](stats-plan.md) as
-  working behaviour. At the time of writing, item `effects` are declared but
-  never called, and `WeaponData` is not read by the `Weapon` component.
+  working behaviour. At the time of writing, item stat strategies work, attack
+  strategies are not built, and `WeaponData` is not read by the `Weapon` component.
 - Runtime observations quoted in the docs come from headless runs of the actual
   scenes. The issue register says which claims were reproduced and which are
   source-only.

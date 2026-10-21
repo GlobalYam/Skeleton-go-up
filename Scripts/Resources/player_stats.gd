@@ -3,7 +3,8 @@ extends Resource
 
 
 #NOTE: If adding new stats, remember to put them in the 
-#populate_save_data() function in player_script.gd and to equipment_data.gd
+#populate_save_data() function in player_script.gd and in the stat list of stat_bonus_strategy.gd
+# The bonus_* values are rebuilt by the player's StrategyComponent from the strategies it holds
 
 @export var base_max_health: float = 6.0
 @export var base_move_speed: float = 10.0
@@ -74,36 +75,6 @@ var total_iframes: int:
 
 var total_life_steal: float:
 	get: return base_life_steal + bonus_life_steal
-
-## A stack of an equipped item gives its bonuses once per item in the stack.
-## Placeholder: multiplying by the stack size stands in until items carry effects. Each item will
-## then exist on its own and add its own effects, see docs/stats-plan.md
-func update_equipment_bonuses(equipped_items: Array[InventoryItem]) -> void:
-	bonus_max_health = 0.0
-	bonus_move_speed = 0.0
-	bonus_attack = 0.0
-	bonus_attack_speed = 0.0
-	bonus_attack_size = 0.0
-	bonus_defence = 0.0
-	bonus_crit_chance = 0.0
-	bonus_crit_multi = 0.0
-	bonus_iframes = 0
-	bonus_life_steal = 0.0
-	
-	for stack in equipped_items:
-		var item := stack.data as EquipmentData if stack else null
-		if item:
-			bonus_max_health += item.bonus_max_health * stack.quantity
-			bonus_move_speed += item.bonus_move_speed * stack.quantity
-			bonus_attack += item.bonus_attack * stack.quantity
-			bonus_attack_speed += item.bonus_attack_speed * stack.quantity
-			bonus_attack_size += item.bonus_attack_size * stack.quantity
-			bonus_defence += item.bonus_defence * stack.quantity
-			bonus_crit_chance += item.bonus_crit_chance * stack.quantity
-			bonus_crit_multi += item.bonus_crit_multi * stack.quantity
-			bonus_iframes += item.bonus_iframes * stack.quantity
-			bonus_life_steal += item.bonus_life_steal * stack.quantity
-	emit_changed()
 
 static func get_stat_label(key: StringName) -> String:
 	var words := String(key).split("_")

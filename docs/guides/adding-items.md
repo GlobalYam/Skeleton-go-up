@@ -21,7 +21,7 @@ an item that only changes the three working stats.
 | `WeaponData` | A future weapon that defines its own attack | **Unused and unread**; do not use it for new content yet |
 
 For a weapon today, create an `EquipmentData` with `equipment_slot_type = HAND`
-and `bonus_attack`. It will use the fixed swing, reach, and cooldown of the
+and a `StatBonusStrategy` on `attack`. It will use the fixed swing, reach, and cooldown of the
 player's `Weapon` component. Creating `WeaponData` will not change those values;
 see [NP-014](../known-problems.md#np-014-weapondata-is-unused).
 
@@ -114,7 +114,7 @@ root, and a save restore by ID will not find an item elsewhere.
 | `model` | Recommended | `PackedScene` shown on the ground; missing model makes the pickup invisible |
 | `is_stackable` | No | Default `false`. Only the two rings set `true` today |
 | `max_stack_size` | No | Default `1`. Set above 1 only with `is_stackable = true` |
-| `effects` | No | **Leave empty.** The array exists, but no hook is ever called |
+| `strategies` | No | What the item does. Add `StatBonusStrategy` entries for its bonuses, see below |
 
 A pickup with no `model` is still interactable: the `ItemPickup` scene has its
 own interaction area and collision shape even when the visual holder is empty.
@@ -124,16 +124,23 @@ own interaction area and collision shape even when the visual holder is empty.
 | Field | Notes |
 | --- | --- |
 | `equipment_slot_type` | See the enum table below |
-| `bonus_max_health` | **Works**: adds to `total_max_health` |
-| `bonus_move_speed` | **Works**: adds to `total_move_speed` |
-| `bonus_attack` | **Works**: adds to `total_attack`, which is weapon damage |
-| `bonus_attack_speed` | Displayed only; not read by combat |
-| `bonus_attack_size` | Displayed only; not read by combat |
-| `bonus_defence` | Displayed only; not read by combat |
-| `bonus_crit_chance` | Displayed only; not read by combat |
-| `bonus_crit_multi` | Displayed only; not read by combat |
-| `bonus_iframes` | Displayed only in item data; the stat-sheet row is hidden |
-| `bonus_life_steal` | Displayed in tooltips only; not read by combat |
+
+To give the item a bonus: in the Inspector, open `strategies`, add an element,
+choose **New StatBonusStrategy**, then pick the `stat` and set the `amount`. Add
+one entry per stat. The strategies are saved inside the item's `.tres`.
+
+| `stat` | Effect |
+| --- | --- |
+| `max_health` | **Works**: adds to `total_max_health` |
+| `move_speed` | **Works**: adds to `total_move_speed` |
+| `attack` | **Works**: adds to `total_attack`, which is weapon damage |
+| `attack_speed` | Displayed only; not read by combat |
+| `attack_size` | Displayed only; not read by combat |
+| `defence` | Displayed only; not read by combat |
+| `crit_chance` | Displayed only; not read by combat |
+| `crit_multi` | Displayed only; not read by combat |
+| `iframes` | Displayed only in item data; the stat-sheet row is hidden |
+| `life_steal` | Displayed in tooltips only; not read by combat |
 
 `equipment_slot_type` values:
 
@@ -151,22 +158,22 @@ own interaction area and collision shape even when the visual holder is empty.
 Use `6` for rings. `_is_valid_slot_for_item()` treats both ring values as valid
 for either ring slot, so a ring resource with `6` can occupy slot 1 or 2.
 
-For weapons today, use `HAND` and `bonus_attack`. The Axe's
-`bonus_attack_speed` and `bonus_attack_size` are displayed but have no effect; the
+For weapons today, use `HAND` and a bonus on `attack`. The Axe's
+`attack_speed` and `attack_size` bonuses are displayed but have no effect; the
 player's swing stays identical to the Sword's.
 
 ### What the player actually gets
 
 Only three bonuses change gameplay:
 
-- `bonus_max_health` changes the HUD's bone count and the starting health on the
+- `max_health` changes the HUD's bone count and the starting health on the
   next scene load;
-- `bonus_move_speed` changes walking and dash speed;
-- `bonus_attack` changes weapon damage.
+- `move_speed` changes walking and dash speed;
+- `attack` changes weapon damage.
 
 Two important side effects:
 
-- Changing max health does **not** heal or clamp current health. Equipping a
+- Changing max health does **not** heal; losing max health clamps current health. Equipping a
   +2 health item at full health shows two missing bones immediately. See
   [NP-031](../known-problems.md#np-031-changing-max-health-does-not-clamp-or-heal).
 - Equipping a second item into an occupied slot requires a free bag slot for the
@@ -299,7 +306,7 @@ right-click on a bag item to drop it. See
 - [ ] Class is `EquipmentData` for anything equippable.
 - [ ] `equipment_slot_type` matches the intended slot; rings use `6`.
 - [ ] Only max health, move speed, and attack bonuses are expected to work.
-- [ ] `effects` left empty.
+- [ ] Bonuses are `StatBonusStrategy` entries in `strategies`, one per stat.
 - [ ] `is_stackable` / `max_stack_size` intentional; stack loss on save accepted.
 - [ ] Item placed through a hub pickup, a room loot table, or both.
 - [ ] Loot room has enough markers for the requested `loot_count`.

@@ -109,14 +109,12 @@ func preview_delta(candidate: InventoryItem, target: EquipmentSlot.Type) -> Dict
 	if current == candidate:
 		return {}
 	
+	# Everything the player holds now, minus the item that would come off, plus the candidate
 	var scratch: PlayerStats = player.stats.duplicate() as PlayerStats
-	var list: Array[InventoryItem] = []
-	for slot: EquipmentSlot.Type in inventory.equipment:
-		var worn: InventoryItem = equipment_item(slot)
-		if worn != null and worn != current:
-			list.append(worn)
-	list.append(candidate)
-	scratch.update_equipment_bonuses(list)
+	var held: Array[StatStrategy] = player.strategy_component.get_stat_strategies(current)
+	if not player.strategy_component.has_source(candidate):
+		held.append_array(StrategyComponent.stat_strategies_in(candidate.data.strategies))
+	StrategyComponent.apply_stats(scratch, held)
 	
 	var out: Dictionary = {}
 	for key: StringName in PlayerStats.STAT_ORDER:

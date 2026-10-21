@@ -801,12 +801,12 @@ future fix.
 | Evidence | **Source** |
 | Status | Open |
 
-Equipping or unequipping a max-health item only changes `total_max_health`. It
-does not heal, damage, or clamp `current_health`.
+**Partly fixed on `StrategySystem`:** after every stat rebuild, current health is
+clamped to the new max, so unequipping no longer leaves health above the maximum.
+Equipping still does not heal.
 
 - Equipping +2 max health while at full health leaves current health unchanged,
   so the HUD immediately shows two lost bones.
-- Unequipping can leave current health above the new maximum.
 - The HUD rebuilds its bone count but does not adjust health.
 
 **Impact:** Health items feel like they damage the player on equip. Health can be
@@ -1197,20 +1197,19 @@ icon and numbers.
 | Evidence | **Source** |
 | Status | Open |
 
-`ItemData.effects` is an exported `Array[ItemEffect]`. `ItemEffect` declares
-`modify_stats(stats)` and `modify_attack(attack)`. No item resource assigns any
-effects, and no code calls either hook. `InventoryItem.bonus_stats` is merged
-only by `get_effective_stats()` for tooltips; `PlayerStats.update_equipment_bonuses()`
-reads only `EquipmentData.bonus_*`.
+**Partly fixed on `StrategySystem`.** `ItemEffect` is gone. Items carry
+`strategies: Array[Strategy]`, every item bonus is a `StatBonusStrategy`, and the
+player's `StrategyComponent` runs the stat strategies whenever its stats are
+rebuilt. Attack strategies (per-attack changes, on-hit effects) are not built yet,
+and `InventoryItem.bonus_stats` (affixes) is still merged only for tooltips.
 
-**Impact:** The intended extensible item system does not exist yet. Affixes,
-on-hit effects, conditional bonuses, and per-attack changes are display-only or
-absent.
+**Impact:** Stat changes go through strategies. On-hit effects and per-attack
+changes do not exist yet.
 
-**Workaround:** Use the static `bonus_*` fields for the three stats that work.
+**Workaround:** Use `StatBonusStrategy` for the three stats that work.
 
-**Planned fix:** the [stats plan](stats-plan.md) replaces `ItemEffect` with stat
-and attack strategies kept in a `StrategyHolder` on each character.
+**Planned fix:** attack strategies in the [stats plan](stats-plan.md), kept in the
+same `StrategyComponent`.
 
 **Related:** [NP-014](#np-014-weapondata-is-unused),
 [NP-015](#np-015-only-three-player-stats-affect-gameplay),

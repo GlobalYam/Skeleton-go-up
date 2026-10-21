@@ -1,18 +1,28 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://clynd5fnnx01g"]
 
-[ext_resource type="Script" uid="uid://dq6crth5bxx1a" path="res://Scripts/Resources/item_effect.gd" id="1_lmlbq"]
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_lqx3c"]
 [ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_uiim7"]
 [ext_resource type="PackedScene" uid="uid://c6366l0ggxnhq" path="res://Scenes/Items/Armor/Head/01hat.tscn" id="2_lmlbq"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
+
+[sub_resource type="Resource" id="StatBonusStrategy_max_health"]
+script = ExtResource("stat_bonus_strategy")
+stat = "max_health"
+amount = 1.0
+
+[sub_resource type="Resource" id="StatBonusStrategy_defence"]
+script = ExtResource("stat_bonus_strategy")
+stat = "defence"
+amount = 1.0
 
 [resource]
 script = ExtResource("1_lqx3c")
 equipment_slot_type = 2
-bonus_max_health = 1.0
-bonus_defence = 1.0
 id = "3"
 item_name = "Hat"
 description = "A Green jesus hat"
 model = ExtResource("2_lmlbq")
 icon = ExtResource("1_uiim7")
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_max_health"), SubResource("StatBonusStrategy_defence")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"
