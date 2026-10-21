@@ -9,7 +9,9 @@ UI paths are unfinished.
 
 This page covers item definitions, the manager, pickups, obtainability, and the
 item catalogue. The screen layout and input details are in [UI](ui.md). The
-future design is in [Stats roadmap](stats-plan.md).
+future design is in [Stats roadmap](stats-plan.md): rings become hub purchases
+with levels, run items are lost on death, hats stack in the head slot, other
+slots replace and destroy, and identical items never merge.
 
 ---
 
@@ -259,8 +261,9 @@ Stacking rules:
 - combined quantity must not exceed `max_stack_size`;
 - a stack can merge into an equipped stack as well as a stored one.
 
-The stacking implementation is explicitly a placeholder until each item exists
-as its own effect-bearing instance.
+The stacking implementation is a placeholder and is removed by the
+[stats plan](stats-plan.md): identical items never merge, hats stack as separate
+entries in the head slot, and rings get levels outside the inventory.
 
 ### Equipping
 

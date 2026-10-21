@@ -349,8 +349,9 @@ See [Run generation](run-generation.md) and
 - `item_name`, `description`, `icon`, and `model` are set.
 - `equipment_slot_type` is correct for equippable items; `NONE` means the item
   cannot be equipped.
-- `is_stackable` and `max_stack_size` are deliberate. Stacking is a placeholder
-  and loses quantity on save.
+- Leave `is_stackable` and `max_stack_size` at their defaults. Stacking is a
+  placeholder, loses quantity on save, and is removed by the
+  [stats plan](stats-plan.md): identical items never merge.
 - Bonuses use the correct `bonus_*` fields. Only max health, move speed, and
   attack currently affect gameplay.
 - `effects` are not called; do not rely on them.
