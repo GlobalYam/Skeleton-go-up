@@ -262,7 +262,7 @@ PlayerStats (base_*)
 
 The other `total_*` properties exist and are displayed, but no combat code reads
 them. See [Save and stats](save-and-stats.md) and
-[Stats roadmap](stats-planDS.md).
+[Stats roadmap](stats-plan.md).
 
 ### Items
 

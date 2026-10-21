@@ -123,7 +123,7 @@ Start at [docs/README.md](docs/README.md).
 | [Inventory](docs/inventory.md) | Item resources, equipment, stacking, manager behaviour, item catalog |
 | [Conventions](docs/conventions.md) | Naming, scene ownership, layers, resource identity, testing |
 | [Known problems](docs/known-problems.md) | Current issue register with severity and evidence |
-| [Stats roadmap](docs/stats-planDS.md) | Intended item-effect and weapon model; clearly not implemented |
+| [Stats roadmap](docs/stats-plan.md) | Intended item-effect and weapon model; clearly not implemented |
 | [Developer notes](docs/kaspers-notes.md) | Design ideas and observations kept from the original notes |
 | [Adding rooms](docs/guides/adding-rooms.md) | Editor workflow for a complete new room |
 | [Adding items](docs/guides/adding-items.md) | Editor workflow for item resources, pickups, and loot |

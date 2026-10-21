@@ -184,6 +184,6 @@ These older claims from the notes no longer describe the build:
 - The Sort button is not clickable, so its bug cannot be triggered.
 
 For the current planned item model behind the ring and stat ideas, see
-[Stats, items, and weapons: design target](stats-planDS.md).
+[Stats, items and weapons: the plan](stats-plan.md).
 
 *China #1*

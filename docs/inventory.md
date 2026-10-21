@@ -9,7 +9,7 @@ UI paths are unfinished.
 
 This page covers item definitions, the manager, pickups, obtainability, and the
 item catalogue. The screen layout and input details are in [UI](ui.md). The
-future design is in [Stats roadmap](stats-planDS.md).
+future design is in [Stats roadmap](stats-plan.md).
 
 ---
 
@@ -67,6 +67,7 @@ See [NP-014](known-problems.md#np-014-weapondata-is-unused).
 `modify_stats(stats)` and `modify_attack(attack)`. No current item assigns an
 effect, and no code calls either hook. See
 [NP-043](known-problems.md#np-043-item-effects-are-declared-but-never-executed).
+The [stats plan](stats-plan.md) replaces it with stat and attack strategies.
 
 ### `EquipmentSlot`
 

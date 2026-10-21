@@ -438,7 +438,7 @@ When connecting:
 - The source is the authority. If a document and the source disagree, fix the
   document or add an issue; do not quietly change behaviour to match prose.
 - Mark features clearly as **implemented**, **partial/dormant**, or **planned**.
-  The [stats roadmap](stats-planDS.md) is planned, not current.
+  The [stats roadmap](stats-plan.md) is planned, not current.
 - Record defects with a stable `NP-###` ID and a heading anchor. Do not renumber
   an existing issue; add a new one.
 - Keep editor guides editor-only: no code or scene file changes.

@@ -7,7 +7,7 @@ system yet. The weapon always uses the same scene, reach, cooldown, and swing;
 equipment only changes the damage number.
 
 This page describes the current source. For the intended weapon/effect model,
-see [Stats roadmap](stats-planDS.md). For the player states that call into this
+see [Stats roadmap](stats-plan.md). For the player states that call into this
 pipeline, see [Player](player.md).
 
 ---

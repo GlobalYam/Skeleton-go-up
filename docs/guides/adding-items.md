@@ -8,7 +8,7 @@ an item that only changes the three working stats.
 > **Scope:** this guide changes `.tres` resources and existing scenes through the
 > Godot editor. Do not build a new item system, edit `WeaponData`, or write item
 > effects while following it. Those paths are declared but not executed yet; see
-> [Stats, items, and weapons: design target](../stats-planDS.md).
+> [Stats, items and weapons: the plan](../stats-plan.md).
 
 ---
 

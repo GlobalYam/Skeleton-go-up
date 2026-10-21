@@ -659,7 +659,7 @@ identity do not change. Tuning a `WeaponData` resource has no effect.
 shared swing. Do not create `WeaponData` resources expecting them to work.
 
 **Related:** [NP-015](#np-015-only-three-player-stats-affect-gameplay),
-[Combat](combat.md), [Stats roadmap](stats-planDS.md).
+[Combat](combat.md), [Stats roadmap](stats-plan.md).
 
 ---
 
@@ -691,7 +691,7 @@ change combat.
 
 **Related:** [NP-014](#np-014-weapondata-is-unused),
 [NP-043](#np-043-item-effects-are-declared-but-never-executed),
-[Stats roadmap](stats-planDS.md).
+[Stats roadmap](stats-plan.md).
 
 ---
 
@@ -1209,9 +1209,12 @@ absent.
 
 **Workaround:** Use the static `bonus_*` fields for the three stats that work.
 
+**Planned fix:** the [stats plan](stats-plan.md) replaces `ItemEffect` with stat
+and attack strategies kept in a `StrategyHolder` on each character.
+
 **Related:** [NP-014](#np-014-weapondata-is-unused),
 [NP-015](#np-015-only-three-player-stats-affect-gameplay),
-[Stats roadmap](stats-planDS.md).
+[Stats roadmap](stats-plan.md).
 
 ---
 

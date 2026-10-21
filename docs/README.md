@@ -13,7 +13,7 @@ three things everywhere:
 - **Partially implemented / dormant** — the code exists but is unused, hidden,
   or only works in a narrow case.
 - **Planned** — a design that is written down but not built. The main example is
-  the [stats roadmap](stats-planDS.md).
+  the [stats roadmap](stats-plan.md).
 
 If the source and a document disagree, the source wins. Record the disagreement
 in the [issue register](known-problems.md) rather than silently "fixing" the
@@ -45,7 +45,7 @@ document.
     identity, layers, pausing, testing, and documentation rules.
 11. **[Known problems](known-problems.md)** — the current issue register, with
     stable IDs, severity, evidence, and workarounds.
-12. **[Stats roadmap](stats-planDS.md)** — the intended item-effect and weapon
+12. **[Stats roadmap](stats-plan.md)** — the intended item-strategy and weapon
     model. This is a plan, not a description of current behaviour.
 13. **[Developer notes](kaspers-notes.md)** — the original working notes,
     preserved and checked against the current tree.
@@ -102,7 +102,7 @@ room, forever. There is no win screen.
 | [Inventory](inventory.md) | How do items, slots, bonuses, and IDs work? |
 | [Conventions](conventions.md) | What rules should new content follow? |
 | [Known problems](known-problems.md) | What is broken, missing, or misleading? |
-| [Stats roadmap](stats-planDS.md) | What is the intended item/weapon design? |
+| [Stats roadmap](stats-plan.md) | What is the intended item/weapon design? |
 | [Developer notes](kaspers-notes.md) | What did the original author observe? |
 | [Adding a room](guides/adding-rooms.md) | How do I add a complete new room? |
 | [Adding an item](guides/adding-items.md) | How do I add an item and make it obtainable? |
@@ -136,7 +136,7 @@ room, forever. There is no win screen.
 - Older documentation claimed the project was on `Inventory` at `db7773e`, save
   version 4, and that attack/health/inventory did not work. Those claims are
   obsolete. See the corrections section in the [root README](../README.md).
-- The docs intentionally do not present the [stats roadmap](stats-planDS.md) as
+- The docs intentionally do not present the [stats roadmap](stats-plan.md) as
   working behaviour. At the time of writing, item `effects` are declared but
   never called, and `WeaponData` is not read by the `Weapon` component.
 - Runtime observations quoted in the docs come from headless runs of the actual
