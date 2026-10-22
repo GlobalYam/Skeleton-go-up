@@ -7,6 +7,7 @@ signal room_change_requested(next_room_data: RoomData)
 @export var room_pool: Array[RoomData] = []
 @export var max_depth: int = 10
 
+var current_floor: int = 1
 var current_depth: int = 1
 var current_room: RoomData
 
@@ -19,6 +20,7 @@ func _ready() -> void:
 
 func start_new_run() -> void:
 	current_depth = 1
+	current_floor = 1
 	is_run_active = true
 	var start_rooms = _get_rooms_by_type(RoomData.RoomType.COMBAT)
 	if start_rooms.size() > 0:
@@ -28,12 +30,17 @@ func start_new_run() -> void:
 func end_run() -> void:
 	is_run_active = false
 	current_depth = 1
+	current_floor = 1
 	current_room = null
 	get_tree().reload_current_scene()
 
 func request_room_change(data: RoomData) -> void:
 	current_room = data
 	room_change_requested.emit(data)
+
+func increase_floor() -> void:
+	current_floor += 1
+	current_depth = 1
 
 func get_next_choices(count: int = 2)-> Array[RoomData]:
 	var next_depth = current_depth + 1
@@ -83,7 +90,7 @@ func _recursive_scan(path: String) -> void:
 func _roll_weighted_type(depth: int) -> RoomData.RoomType:
 	var roll = randf()
 	
-	if depth < 1:
+	if depth < 2:
 		return RoomData.RoomType.COMBAT
 	
 	if roll < 0.50:

@@ -7,15 +7,13 @@ var is_final_door: bool = false
 @export var starting_room_data: RoomData
 @onready var hub_room: RoomData
 
-
-
 var target_room_data: RoomData
 var is_active: bool = false
 
 func _ready() -> void:
 	if is_hub_door:
 		setup_door(starting_room_data)
-	if RunManager.current_depth == RunManager.max_depth:
+	if RunManager.current_depth >= RunManager.max_depth:
 		is_final_door = true
 		
 		
@@ -36,6 +34,8 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	is_active = false
 	print("Who is spawning these rooms: ", self)
+	if is_final_door:
+		RunManager.increase_floor()
 	RunManager.current_depth += 1
 	RunManager.request_room_change(target_room_data)
 	queue_free()
