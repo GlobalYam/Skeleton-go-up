@@ -147,5 +147,7 @@ shape = SubResource("BoxShape3D_08lpd")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 3.1225083, -2.2740002)
 shape = SubResource("CylinderShape3D_ejol1")
 
-[node name="Bat" parent="." unique_id=30159407 instance=ExtResource("3_rdth3")]
+[node name="_Enemies" type="Node3D" parent="." unique_id=1304001912]
+
+[node name="Bat" parent="_Enemies" unique_id=30159407 instance=ExtResource("3_rdth3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05909437, 0, -11.868114)
