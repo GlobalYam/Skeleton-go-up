@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://pudvmw7omfsl"]
+
+[node name="Gargoyle" type="Node3D" unique_id=1893705120]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1042256694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7814802, 0)
+size = Vector3(1, 1.5463867, 1)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D" unique_id=1075817577]
+transform = Transform3D(0.14601569, 0.30630922, -0.14181504, -0.3319834, 0.1582544, 0, 0.06102356, 0.12801419, 0.33933157, 0.671932, -0.2503601, 0.26395434)
+height = 2.4101563
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGBox3D" unique_id=1719509800]
+transform = Transform3D(0.08897991, 0.18666053, 0.30413467, -0.23828797, 0.26440293, -0.09256012, -0.26562917, -0.17466083, 0.18491131, 0.79017043, -0.49668917, 0.5506975)
+height = 2.4101563
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="CSGBox3D" unique_id=585678309]
+transform = Transform3D(0.0037498698, 0.12451618, 0.3460334, -0.23828797, 0.26440293, -0.09256011, -0.28011107, -0.2232583, 0.08337244, 0.15216517, -0.14404458, 0.8642457)
+height = 5.6433105
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGBox3D" unique_id=1894432784]
+transform = Transform3D(-0.15635857, -0.32800627, -0.05675696, -0.3319834, 0.1582544, -1.6220454e-08, 0.024422746, 0.051233605, -0.3633677, -0.672, -0.2503601, 0.26395434)
+height = 2.4101563
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGBox3D" unique_id=1472095148]
+transform = Transform3D(0.254149, -0.1713822, 0.20320903, -0.0103382915, 0.27455276, 0.24448182, -0.2656292, -0.17466079, 0.1849113, -0.672, -0.49668917, 0.5506975)
+height = 2.4101563
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="CSGBox3D" unique_id=1947266117]
+transform = Transform3D(0.32494134, -0.10756578, 0.13453685, -0.010338291, 0.27455273, 0.2444818, -0.17194088, -0.21979043, 0.23955357, -0.30728477, -0.1092726, 0.71282846)
+height = 5.2886963
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=704465456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4985294, 0.7685468)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1439371380]
+transform = Transform3D(0.940706, -0.33922276, 0, 0.33922276, 0.940706, 0, 0, 0, 0.22285011, 1.2466902, 1.5072497, 0)
+size = Vector3(1.703186, 1, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=36739044]
+transform = Transform3D(-0.940706, 0.3392228, 1.9482176e-08, 0.3392228, 0.940706, 0, -8.223913e-08, 2.9655798e-08, -0.22285011, -1.247, 1.5072868, 0)
+size = Vector3(1.703186, 1, 1)

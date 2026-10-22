@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://yhhjeed1le5a"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_avwi5"]
-[ext_resource type="PackedScene" uid="uid://dlcue1bvx5c5t" path="res://Assets/3D/import/frog_statue.gltf" id="1_fsbx1"]
 [ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/asset_scenes/pillar.tscn" id="1_ru5yo"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_gy3fa"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="6_5ed5t"]
+[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_876xo"]
 [ext_resource type="Texture2D" uid="uid://dalpdofpefn6o" path="res://Assets/2D/decals/floor_decoration_01.png" id="7_876xo"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_saldv"]
@@ -39,9 +39,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.242, 0, -18.955)
 
 [node name="Pillar2" parent="." unique_id=958923612 instance=ExtResource("1_ru5yo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.242, 0, -18.955)
-
-[node name="frog_statue" parent="." unique_id=2042111620 instance=ExtResource("1_fsbx1")]
-transform = Transform3D(1100, 0, 0, 0, 1100, 0, 0, 0, 1100, 0, 2, -20)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1773115148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81377697, 0)
@@ -167,6 +164,9 @@ mesh = SubResource("CapsuleMesh_ae80x")
 [node name="pot2" type="MeshInstance3D" parent="." unique_id=1558380237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.5, 10)
 mesh = SubResource("CapsuleMesh_ae80x")
+
+[node name="Gargoyle" parent="." unique_id=1893705120 instance=ExtResource("6_876xo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5564687, -22.473652)
 
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=1075517795]
 

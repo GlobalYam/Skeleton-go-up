@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://4o1i1e7sb5md"]
 
-[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/coffin_01.tscn" id="1_hhyfr"]
+[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="1_hhyfr"]
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kp0do"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_0jmyr"]
-[ext_resource type="PackedScene" uid="uid://by7dod8et8v4w" path="res://Assets/3D/pot_01.tscn" id="2_fhib6"]
-[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="5_tsogi"]
+[ext_resource type="PackedScene" uid="uid://by7dod8et8v4w" path="res://Assets/3D/asset_scenes/pot_01.tscn" id="2_fhib6"]
+[ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="5_tsogi"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ae80x"]
 vertices = PackedVector3Array(1.25, 0.49866152, -15, 1.5, 0.49866152, -22, -1.5, 0.49866152, -22, -1.25, 0.49866152, -15, -10.75, 0.49866152, 16, 12, 0.49866152, 16, -10.75, 0.49866152, -15, 12, 0.49866152, -15)

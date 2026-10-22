@@ -3,13 +3,28 @@
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_wo1kp"]
 [ext_resource type="PackedScene" uid="uid://clnfxq1a1too2" path="res://Assets/Skeleton/Skelly.glb" id="2_iwoeb"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_k0k7w"]
+[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="2_lo4rg"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_bg6do"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="4_g6ndp"]
+[ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Scenes/Environment/combat_room_banner.tscn" id="6_os6uc"]
+[ext_resource type="PackedScene" uid="uid://brepq8ykkbkfl" path="res://Scenes/Environment/treasure_room_banner.tscn" id="8_m02dx"]
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_wo1kp")
 
 [node name="Model" type="Node3D" parent="." unique_id=1819731907]
+
+[node name="Gargoyle" parent="Model" unique_id=1893705120 instance=ExtResource("2_lo4rg")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.00031, -3.6651149)
+
+[node name="Gargoyle2" parent="Model" unique_id=851429987 instance=ExtResource("2_lo4rg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9999459, 3.665)
+
+[node name="Gargoyle3" parent="Model" unique_id=386993028 instance=ExtResource("2_lo4rg")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.6650574, 1.00031, -5.7298672e-05)
+
+[node name="Gargoyle4" parent="Model" unique_id=648317192 instance=ExtResource("2_lo4rg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6650574, 0.9999459, -5.7619083e-05)
 
 [node name="walls" type="CSGBox3D" parent="Model" unique_id=2113017045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1510038, 1.7280579, 25.667702)
@@ -55,89 +70,9 @@ size = Vector3(1, 5.4697266, 19.582703)
 use_collision = true
 radius = 6.0253906
 
-[node name="gargoyle" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=63526542]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2614708, -3.6592476)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="gargoyle2" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=1749570288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.261, 3.659)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="gargoyle3" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=621817761]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.659124, 2.2614708, -0.00012369851)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="gargoyle4" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=1353482555]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.659124, 2.261, -0.00012401839)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=1107748136]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2614708, -3.6592476)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="CSGBox3D6" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=898521432]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.261, 3.659)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="CSGBox3D7" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=174671283]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.659124, 2.2614708, -0.00012369851)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="CSGBox3D8" type="CSGBox3D" parent="Model/CSGCylinder3D2" unique_id=31195070]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.659124, 2.261, -0.00012401839)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
 [node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Model" unique_id=560014458]
 use_collision = true
 radius = 6.0253906
-
-[node name="gargoyle" type="CSGBox3D" parent="Model/CSGCylinder3D3" unique_id=23837695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2614708, -3.6592476)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="gargoyle2" type="CSGBox3D" parent="Model/CSGCylinder3D3" unique_id=479913023]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.261, 3.659)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="gargoyle3" type="CSGBox3D" parent="Model/CSGCylinder3D3" unique_id=1018284493]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.659124, 2.2614708, -0.00012369851)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="gargoyle4" type="CSGBox3D" parent="Model/CSGCylinder3D3" unique_id=1953201986]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.659124, 2.261, -0.00012401839)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="Model/CSGCylinder3D3" unique_id=326006294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2614708, -3.6592476)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="CSGBox3D6" type="CSGBox3D" parent="Model/CSGCylinder3D3" unique_id=345411319]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.261, 3.659)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="CSGBox3D7" type="CSGBox3D" parent="Model/CSGCylinder3D3" unique_id=587583444]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.659124, 2.2614708, -0.00012369851)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
-
-[node name="CSGBox3D8" type="CSGBox3D" parent="Model/CSGCylinder3D3" unique_id=167980108]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.659124, 2.261, -0.00012401839)
-use_collision = true
-size = Vector3(1, 2.659668, 1)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="Model/CSGCylinder3D3" unique_id=1460266562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0071411133, 0)
@@ -148,6 +83,12 @@ height = 0.26501465
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 0.7, 0, 1, 0, -4.371139e-08, 0, 2.654016, -32.715096)
 use_collision = true
 size = Vector3(0.8901367, 7.6171875, 7)
+material = ExtResource("4_bg6do")
+
+[node name="wall_CSGBox3D14" type="CSGBox3D" parent="Model" unique_id=994961672]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 0.7, 0, 1, 0, -4.371139e-08, -0.4008484, 6.113218, -32.715096)
+use_collision = true
+size = Vector3(0.8901367, 2.6875, 22.248962)
 material = ExtResource("4_bg6do")
 
 [node name="wall_CSGBox3D12" type="CSGBox3D" parent="Model" unique_id=1638952926]
@@ -202,6 +143,12 @@ material_override = ExtResource("4_g6ndp")
 use_collision = true
 size = Vector3(21.437744, 1, 19.282013)
 
+[node name="CombatRoomBanner" parent="Model" unique_id=697335011 instance=ExtResource("6_os6uc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.792817, 3.3, -32.107075)
+
+[node name="CombatRoomBanner2" parent="Model" unique_id=297706412 instance=ExtResource("6_os6uc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1867437, 3.3, -32.107075)
+
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32.767)
 
@@ -212,6 +159,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.489191, 0.62588, -3.565666
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4693937, 0.5507226, -3.813816)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.925304)
 
 [node name="ItemSpawnMarkers" type="Node3D" parent="." unique_id=1492202286]
 
@@ -219,3 +167,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4693937, 0.5507226, -3.8138
 
 [node name="Skelly" parent="." unique_id=550437572 instance=ExtResource("2_iwoeb")]
 transform = Transform3D(1.217268, 0, 0, 0, 1.217268, 0, 0, 0, 1.217268, -2.70504, 0, -10.975342)
+
+[node name="TreasureRoomBanner" parent="." unique_id=616297690 instance=ExtResource("8_m02dx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0877285, 3.3, -32.235847)
+
+[node name="TreasureRoomBanner2" parent="." unique_id=877758920 instance=ExtResource("8_m02dx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16708, 3.3, -32.235847)
