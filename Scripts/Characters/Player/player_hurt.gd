@@ -11,6 +11,7 @@ func enter():
 	player.velocity = Vector3.ZERO
 	#stun = 0.12
 	print("player hp: " + str(player.stats.current_health))
+	player.set_collision_layer_value(2, false)
 
 func physics_update(_delta: float):
 	if player.stats.current_health <= 0:

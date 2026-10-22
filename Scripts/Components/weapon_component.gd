@@ -35,13 +35,13 @@ func attack(direction := Vector3.ZERO) -> void:
 	
 	# Added to the level, not the wielder, so it stays where it spawned.
 	# Must be in the tree before setting global_position
-	get_tree().current_scene.add_child(spawned_attack) 
+	get_tree().current_scene.add_child(spawned_attack)
 	spawned_attack.global_position = source.global_position + forward * attack_distance
 	spawned_attack.look_at(spawned_attack.global_position + forward, Vector3.UP)
 	spawned_attack.swing.modulate = attack_tint
 
 	# Only inherit horizontal velocity, no gravity
 	# this is currently pre-collision velocity so hugging walls makes attacks weird, might not really matter
-	var inherited_velocity := Vector3(source.velocity.x, 0, source.velocity.z) 
+	var inherited_velocity := Vector3(source.velocity.x, 0, source.velocity.z)
 	spawned_attack.velocity = inherited_velocity + forward * attack_speed
 	DebugUI.print("Attack Confirm")
