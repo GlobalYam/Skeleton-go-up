@@ -5,6 +5,7 @@ var player: Player
 
 func enter():
 	player = get_parent().player
+	player.set_collision_layer_value(2, true)
 
 func physics_update(_delta: float):
 	player.move()

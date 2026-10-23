@@ -18,6 +18,7 @@
 size = Vector3(1, 2, 1)
 
 [node name="Ghost" type="CharacterBody3D" unique_id=1146705824 node_paths=PackedStringArray("weapon") groups=["enemy"]]
+collision_layer = 4
 script = ExtResource("1_base")
 stats = ExtResource("2_stats")
 weapon = NodePath("WeaponComponent")
