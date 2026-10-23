@@ -319,12 +319,15 @@ that holds every strategy applying to it, each tagged with its source and a grou
 On `stats_changed` the player syncs it with what is worn:
 
 - an item no longer worn is removed with `remove_source(item)`;
-- a newly worn item is added with `add_source(item, item.data.strategies, &"run")`,
-  after everything already held, so strategies apply in equip order.
+- a newly worn item is added with
+  `add_source(item, item.data.strategies, StrategyComponent.Group.RUN)`, after
+  everything already held, so strategies apply in equip order.
 
-When the component changes, the player calls `rebuild_stats(stats)`: every
-`bonus_*` is reset to zero, each stat strategy runs in order, and `changed` is
-emitted. Current health is then clamped to the new max health.
+Changing the component does not touch the stats. The player rebuilds once at
+the end of the sync with `rebuild_stats(stats)`: every `bonus_*` is reset to zero and each
+stat strategy runs in order. Current health is then clamped to the new max health.
+Rebuilding once means swapping one max health item for another does not clamp
+health to the lower max in between.
 
 The source is the `InventoryItem`, so two identical items are two sources. A
 stack with `quantity` above 1 counts once; stacking is removed in the next step

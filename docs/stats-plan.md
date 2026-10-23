@@ -130,7 +130,7 @@ func apply(stats: Resource) -> void:
 	stats.set("bonus_" + stat, stats.get("bonus_" + stat) + amount)
 ```
 
-Stats are rebuilt from base whenever the component changes: every `bonus_*` is set
+Stats are rebuilt from base after the component changes: every `bonus_*` is set
 to zero, then every stat strategy runs in order. Removing an item is therefore
 just a rebuild without it. After a rebuild, current health is clamped to the new
 max health.
@@ -181,16 +181,17 @@ in which case nothing is applied.
 class_name StrategyComponent
 extends Node
 
-signal changed
+## How long a source lasts: RUN until the run ends, META across runs
+enum Group { RUN, META }
 
 ## Adds strategies from one source, after everything already held
-func add_source(source: Variant, strategies: Array[Strategy], group: StringName) -> void
+func add_source(source: Variant, strategies: Array[Strategy], group: Group) -> void
 ## Removes every strategy that came from this source
 func remove_source(source: Variant) -> void
 ## Removes every source in a group, such as every run item when a run ends
-func clear_group(group: StringName) -> void
+func clear_group(group: Group) -> void
 func has_source(source: Variant) -> bool
-func get_sources(group: StringName) -> Array
+func get_sources(group: Group) -> Array
 ## except_source leaves one source out, for the equip preview
 func get_stat_strategies(except_source: Variant = null) -> Array[StatStrategy]
 func get_attack_strategies() -> Array[AttackStrategy]      # step 5
@@ -207,10 +208,10 @@ removes exactly its strategies from every array.
 
 | Source | Key | Group | Strategies added |
 | --- | --- | --- | --- |
-| A ring | The ring's id | `meta` | The ring's strategies, once per level |
-| A hat or body item | Its `InventoryItem` | `run` | The item's strategies, once |
-| The weapon | Its `WeaponData` | `meta` | The weapon's strategies, if it has any |
-| An enemy's buffs | The spawner | `run` | Whatever the spawner gives that enemy |
+| A ring | The ring's id | `META` | The ring's strategies, once per level |
+| A hat or body item | Its `InventoryItem` | `RUN` | The item's strategies, once |
+| The weapon | Its `WeaponData` | `META` | The weapon's strategies, if it has any |
+| An enemy's buffs | The spawner | `RUN` | Whatever the spawner gives that enemy |
 
 - A run item's key is the `InventoryItem`, never the `ItemData`: two identical hats
   share one `ItemData` but are two entries.
@@ -232,12 +233,14 @@ order does not matter.
 1. `InventoryManager` signals which item was equipped and which was destroyed.
    Until step 3, the player instead syncs on `stats_changed`: an item no longer
    worn is removed, a newly worn one added.
-2. The player calls `add_source(item, item.data.strategies, &"run")` and
+2. The player calls `add_source(item, item.data.strategies, StrategyComponent.Group.RUN)` and
    `remove_source(old_item)`.
-3. `RingCollection` does the same for rings, in the `meta` group.
-4. When a run ends, `clear_group(&"run")`.
-5. The component emits `changed`, and the player calls `rebuild_stats(stats)`;
-   current health is clamped to the new max.
+3. `RingCollection` does the same for rings, in the `META` group.
+4. When a run ends, `clear_group(StrategyComponent.Group.RUN)`.
+5. Once every source is added and removed, the player calls
+   `rebuild_stats(stats)` and clamps current health to the new max. The component
+   has no `changed` signal: whoever changes it rebuilds once at the end, so a swap
+   or a load never clamps health to an in-between max.
 
 This replaced `PlayerStats.update_equipment_bonuses()`. The equip preview runs
 `apply_stats` on a scratch copy with the held strategies minus the item that would
@@ -380,7 +383,7 @@ Each step is small enough to review on its own and leaves the game playable.
 | --- | --- | --- |
 | 1 | Enemy timing in `EnemyStats`, strike frame on `EnemyAnimation`, tint on the weapon | Done |
 | 2 | `Strategy`, `StatStrategy`, `StatBonusStrategy` and `StrategyComponent` with sources and groups. Component on the player; every `bonus_*` converted; equip and unequip add and remove sources; health clamped; `ItemEffect` deleted | Done |
-| 3 | Run equipment rules: stacking and merging removed, hats stack in the head slot, equipping destroys the old item, pickup by interact, `clear_group(&"run")` when a run ends | Not started |
+| 3 | Run equipment rules: stacking and merging removed, hats stack in the head slot, equipping destroys the old item, pickup by interact, `clear_group(StrategyComponent.Group.RUN)` when a run ends | Not started |
 | 4 | Rings: `RingData`, `RingCollection` with levels, saved with cash; rings leave the inventory slots. The hub shop comes after | Not started |
 | 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Not started |
 | 6 | Component on enemy scenes; the spawner gives each enemy its strategies | Not started, needs the run flow spawner |

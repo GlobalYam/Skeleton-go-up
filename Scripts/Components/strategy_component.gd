@@ -2,41 +2,38 @@ class_name StrategyComponent
 extends Node
 
 ## Keeps every strategy that applies to its character. Each one is tagged with the source it came
-## from (an item, a ring, the spawner) and a group (&"run" or &"meta"), so a source or a whole group
-## can be removed again. Strategies apply in the order their sources were added, see docs/stats-plan.md
+## from (an item, a ring, the spawner) and a group, so a source or a whole group can be removed
+## again. Strategies apply in the order their sources were added, see docs/stats-plan.md
+## Changing the sources does not touch the stats: the owner calls rebuild_stats once it is done
 
-signal changed
+## How long a source lasts: RUN until the run ends (run items, enemy buffs), META across runs (rings, weapon)
+enum Group { RUN, META }
 
 # One entry per source, in the order they were added: {source, group, strategies}
 var _entries: Array[Dictionary] = []
 
 ## Adds the strategies of one source after everything already held. A source already held is left as it is
-func add_source(source: Variant, strategies: Array[Strategy], group: StringName) -> void:
+func add_source(source: Variant, strategies: Array[Strategy], group: Group) -> void:
 	if has_source(source):
 		return
 	_entries.append({"source": source, "group": group, "strategies": strategies.duplicate()})
-	changed.emit()
 
 ## Removes every strategy that came from this source
 func remove_source(source: Variant) -> void:
 	for i in _entries.size():
 		if is_same(_entries[i].source, source):
 			_entries.remove_at(i)
-			changed.emit()
 			return
 
 ## Removes every source in a group, such as every run item when a run ends
-func clear_group(group: StringName) -> void:
-	var before := _entries.size()
+func clear_group(group: Group) -> void:
 	_entries = _entries.filter(func(entry: Dictionary) -> bool: return entry.group != group)
-	if _entries.size() != before:
-		changed.emit()
 
 func has_source(source: Variant) -> bool:
 	return _entries.any(func(entry: Dictionary) -> bool: return is_same(entry.source, source))
 
 ## The sources in a group, in the order they were added
-func get_sources(group: StringName) -> Array:
+func get_sources(group: Group) -> Array:
 	return _entries.filter(func(entry: Dictionary) -> bool: return entry.group == group) \
 		.map(func(entry: Dictionary) -> Variant: return entry.source)
 
