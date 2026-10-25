@@ -22,6 +22,7 @@ func enter():
 		dash_direction = Vector3(skeleton.global_basis.z.x, 0, skeleton.global_basis.z.z).normalized()
 	dash_speed = player.stats.total_move_speed + dash_bonus
 	player.dash(dash_direction, dash_speed)
+	player.set_collision_layer_value(2, false)
 
 func physics_update(_delta: float):
 	dash_timer += 10 * _delta
