@@ -42,13 +42,23 @@ func on_enemy_killed() -> void:
 
 #FIXME: Fix icon loading on doors
 func on_room_cleared() -> void:
+	if room_data == null:
+		return
+	
 	_spawn_room_loot()
+	
 	var choices = RunManager.get_next_choices(2)
+	var advances_floor := RunManager.next_door_advances_floor
+	
+	if choices.is_empty():
+		push_error("BaseRoom: no next rooms were returned")
+		return
+	
 	for i in range(choices.size()):
 		if i < door_spawners.size():
 			var door_instance = door_scene.instantiate() as Door3D
 			door_spawners[i].add_child(door_instance)
-			door_instance.setup_door(choices[i])
+			door_instance.setup_door(choices[i], advances_floor)
 	
 func _spawn_room_loot() -> void:
 	if room_data == null:
