@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="4_1jd5j"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="4_47s1i"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="5_3ahrn"]
+[ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Assets/Skeleton/skeleton.tscn" id="8_1v8m6"]
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_y3qmm")
@@ -42,7 +43,6 @@ size = Vector3(33.024414, 1, 10.981445)
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="Model" unique_id=896940570]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.1774176, 0, -1, 0, -4.371139e-08, -11.008072, -0.5956354, 0)
-visible = false
 material_override = ExtResource("4_47s1i")
 use_collision = true
 size = Vector3(33.024414, 1, 10.981445)
@@ -87,7 +87,7 @@ transform = Transform3D(0.9773352, 0, -0.21169755, 0, 1, 0, 0.21169755, 0, 0.977
 transform = Transform3D(0.9724935, 0, 0.23293027, 0, 1, 0, -0.23293027, 0, 0.9724935, -15.400077, 1.370664, 3.6246367)
 
 [node name="coffin_top3" parent="Model" unique_id=1973254756 instance=ExtResource("5_3ahrn")]
-transform = Transform3D(0.9999325, 0, -0.0116283, 0, 1, 0, 0.0116283, 0, 0.9999325, 14.572452, 1.3782804, -3.5787964)
+transform = Transform3D(-0.9999325, 0, 0.011628212, 0, 1, 0, -0.011628212, 0, -0.9999325, 14.640918, 1.3782804, -3.6609569)
 
 [node name="coffin_top4" parent="Model" unique_id=88446531 instance=ExtResource("5_3ahrn")]
 transform = Transform3D(0.9999325, -1.2953022e-09, -0.011628301, 0.008749152, 0.65870464, 0.7523508, 0.007659616, -0.7524016, 0.65866023, -14.998413, 0.7801749, -5.0281315)
@@ -119,3 +119,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.6
 
 [node name="Gargoyle7" parent="." unique_id=525134484 instance=ExtResource("4_1jd5j")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.650877, 0, 0.000180343)
+
+[node name="Skelly2" parent="." unique_id=948236862 instance=ExtResource("8_1v8m6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3050032, -0.0053254976, 0.08874512)
