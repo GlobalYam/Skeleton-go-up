@@ -3,10 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://d0lps5kvot4af" path="res://Assets/3D/import/ghost/Ghost_BaseColor.png" id="1_vjvxn"]
 
 [resource]
-transparency = 3
-alpha_hash_scale = 0.0
+transparency = 2
+alpha_scissor_threshold = 0.178
 alpha_antialiasing_mode = 2
-alpha_antialiasing_edge = 0.02
+alpha_antialiasing_edge = 0.45
 cull_mode = 2
 shading_mode = 0
 specular_mode = 2
