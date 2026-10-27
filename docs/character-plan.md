@@ -153,8 +153,10 @@ func heal(amount: float) -> void
 - On `StatsComponent.changed`, health is clamped to the new max. Nothing else clamps.
 - Stance moves here from `Enemy.stance` and the `parent.get("stance")` workaround.
 - I-frames: after a hit the component ignores damage for `iframe_time`. The dash
-  sets `invulnerable` instead of switching collision layers (today's i-frames from
-  `main` commit `179d0d1` are replaced; check with its author).
+  sets `invulnerable` instead of switching collision layers. Today every player
+  state switches layer 2 itself: dash, hurt and death turn it off, idle and move
+  turn it back on (started in `main` commit `179d0d1`, spread to all five states
+  by the PlayerModel merge). C2 removes all five calls; check with their authors.
 - The player HUD and enemy health bars listen to `health_changed`. Bosses with
   phases listen to it too.
 - Hit stop and knockback listen to `hit`.
@@ -257,7 +259,7 @@ One stable feature per chunk. Each is reviewed and committed before the next.
 | # | Chunk | Fixes or enables |
 | --- | --- | --- |
 | C1 | `CharacterStats` as data, `StatsComponent` with the strategies; `StrategyComponent` and `EnemyStats` removed | Shared stats between players, the duplicated stat fields, strategies on any character |
-| C2 | `HealthComponent` owns current health, healing, i-frames, stance and the signals; HUD on `health_changed` | One clamp, healing, enemy health bars, i-frames |
+| C2 | `HealthComponent` owns current health, healing, i-frames, stance and the signals; HUD on `health_changed`; the player states stop switching collision layer 2 | One clamp, healing, enemy health bars, i-frames |
 | C3 | Shared `StateMachine` and `State`; hurt and death driven by health signals | States wired by hand, death found by polling |
 | C4 | Thin `Character` base; `Player` and `Enemy` extend it | One way to reach any character's parts |
 | 3 | Run equipment rules (stats plan step 3) | Hats stack, replacing destroys, pickup by interact |
