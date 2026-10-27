@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://1xgq4aeanwso" path="res://Assets/3D/blender_files/hub_walls.blend" id="1_6e5rp"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="1_8wsuj"]
+[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_11n81"]
 [ext_resource type="PackedScene" uid="uid://bpc4fa1qvm7tk" path="res://Scenes/Environment/torch.tscn" id="2_1ft6y"]
 [ext_resource type="Material" uid="uid://cmkj8676yvddf" path="res://Assets/Easter eggs/Horse.tres" id="2_3dsna"]
 [ext_resource type="PackedScene" uid="uid://bbbw8lmeiwxxy" path="res://Scenes/Characters/NPC/Shopkeeper.tscn" id="4_vo3mv"]
@@ -63,6 +64,7 @@ size = Vector3(2.7417603, 1, 10.62262)
 size = Vector3(2.7417603, 1, 3.9622955)
 
 [node name="Hub" type="Node3D" unique_id=1580409516]
+script = ExtResource("1_11n81")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1000547765]
 environment = SubResource("Environment_vo3mv")
@@ -229,7 +231,7 @@ transform = Transform3D(1.8405902, 0, -0.7824497, 0, 2, 0, 0.7824497, 0, 1.84059
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4481292, 0.071466506, 5.4116855)
 
 [node name="Items" type="Node3D" parent="." unique_id=1050819663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4591904, 1.0000005, 0.12955809)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.815659, 1.000001, 5.0773163)
 
 [node name="SwordPickup" parent="Items" unique_id=49424805 instance=ExtResource("7_pickup")]
 item_data = ExtResource("item_Sword")

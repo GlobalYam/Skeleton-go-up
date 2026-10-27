@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 signal cash_changed(amount: int)
 
+@onready var player_model: Node3D = %PlayerModel
 
 @export var pickup_scene: PackedScene
 @export var camera_3d: Camera3D
@@ -18,13 +19,14 @@ signal cash_changed(amount: int)
 ## TODO: aim arrow
 @export var aim_height := 1.0
 
-
-@onready var skeleton: Node3D = $skeleton
+@onready var skeleton: Node3D = %PlayerModel
 @onready var inventory_manager: InventoryManager = $InventoryManager
 @onready var strategy_component: StrategyComponent = $StrategyComponent
 
 var target_pos
 var cash: int = 0
+
+var can_attack: bool = true
 
 func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
@@ -60,6 +62,7 @@ func dash(direction: Vector3, speed: float) -> void:
 	velocity.z = direction.z * speed
 
 func _physics_process(delta):
+	can_attack = player_weapon.can_attack
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
@@ -67,10 +70,7 @@ func _physics_process(delta):
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		%PlayerInteractComponent.interact()
-		if DebugUI.visible:
-			stats.base_max_health += 1
-			DebugUI.print(str(stats.total_max_health))
-	if Input.is_action_just_pressed("reset"):
+	if event.is_action_pressed("reset"):
 		kill()
 
 ## Takes all of the player's remaining health, so they die the normal way
@@ -81,6 +81,7 @@ func kill() -> void:
 # Called by the states that are allowed to attack (idle, move)
 func attack():
 	DebugUI.print("Attack")
+	
 	player_weapon.attack(get_aim_direction())
 
 ## World-space direction from the player toward screen_pos, by default the mouse cursor.

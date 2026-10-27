@@ -166,7 +166,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.5, 10)
 mesh = SubResource("CapsuleMesh_ae80x")
 
 [node name="Gargoyle" parent="." unique_id=1893705120 instance=ExtResource("6_876xo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5564687, -22.473652)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1625838, -20.126295)
 
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=1075517795]
 

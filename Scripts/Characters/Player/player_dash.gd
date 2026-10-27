@@ -1,7 +1,7 @@
 extends PlayerState
 class_name PlayerDash
 
-@onready var skeleton: Node3D = $"../../skeleton"
+@onready var skeleton: Node3D = %PlayerModel
 
 ## Speed added on top of the player's move speed while dashing
 @export var dash_bonus: float = 20

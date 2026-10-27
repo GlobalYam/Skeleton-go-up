@@ -1,0 +1,30 @@
+class_name RunGenerationConfig
+extends Resource
+
+@export_category("Floor Layout")
+## The boss is room N. Also the number of room slots in a floor.
+## Minimum 2: room 1 is always the run's first room.
+@export_range(2, 100, 1) var rooms_per_floor: int = 10
+
+## 0 disables periodic treasure rooms. 5 means depths 5, 10, 15, ...
+@export_range(0, 100, 1) var treasure_every_n_rooms: int = 5
+
+## Optional exact room numbers. If non-empty, overrides the modulo interval.
+@export var treasure_depths: Array[int] = []
+
+## How many treasure rooms to place back-to-back at each treasure trigger.
+@export_range(1, 10, 1) var treasure_rooms_per_trigger: int = 1
+
+## How many treasure rooms to place back-to-back after the boss.
+@export_range(1, 10, 1) var post_boss_treasure_rooms: int = 1
+
+## Chance for an extra random treasure room in a normal slot.
+## Set to 0.0 if the cadence must be exact.
+@export_range(0.0, 0.5, 0.01) var random_treasure_chance: float = 0.0
+
+@export_category("Room Overrides")
+## Optional: force a specific boss resource instead of a random BOSS room.
+@export var boss_room_override: RoomData
+
+## Optional: a special treasure room for the post-boss slot.
+@export var post_boss_treasure_override: RoomData
