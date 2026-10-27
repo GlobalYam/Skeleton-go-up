@@ -5,9 +5,11 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_akuda"]
 [ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/asset_scenes/pillar.tscn" id="2_e3r5c"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_e2mxs"]
-[ext_resource type="PackedScene" uid="uid://chocjqs0e0n0" path="res://Assets/3D/import/torch/torch.glb" id="7_1ktcg"]
+[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="6_4vfef"]
+[ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="7_rt71l"]
 [ext_resource type="Texture2D" uid="uid://divr5y2sx38r2" path="res://Assets/2D/decals/spiderweb.png" id="8_2bqhe"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="8_e2mxs"]
+[ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="9_4vfef"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_saldv"]
 vertices = PackedVector3Array(8.459904, 0.3728876, 5.810398, 9.959904, 0.3728876, 1.3103981, 9.209904, 0.3728876, 0.8103981, 2.9599037, 0.3728876, 10.060398, -1.0400963, 0.3728876, 10.060398, -1.0400963, 0.3728876, 15.810398, 1.4599037, 0.3728876, 15.810398, 1.4599037, 0.3728876, 10.060398, 16.459904, 0.3728876, -0.4396019, 16.459904, 0.3728876, -14.189602, 10.709904, 0.3728876, -14.189602, 9.459904, 0.3728876, -0.4396019, -3.2900963, 0.3728876, 9.810398, -10.290096, 0.3728876, -0.4396019, -8.290096, 0.3728876, 6.060398, 9.459904, 0.3728876, -14.689602, 9.959904, 0.3728876, -16.439602, 8.459904, 0.3728876, -20.939602, 3.4599037, 0.3728876, -24.689602, -1.0400963, 0.3728876, -25.189602, -3.5400963, 0.3728876, -24.689602, 1.4599037, 0.3728876, -31.689602, -1.0400963, 0.3728876, -31.689602, 1.4599037, 0.3728876, -24.939602, -10.540096, 0.3728876, -14.189602, -16.290096, 0.3728876, -14.189602, -16.290096, 0.3728876, -0.4396019, -8.540096, 0.3728876, -20.689602, -4.0400963, 8.622888, -26.189602, -4.0400963, 8.622888, -25.689602, -2.0400963, 8.622888, -25.939602, -2.0400963, 8.622888, -26.439602, -11.540096, 8.622888, -15.439602, -17.290096, 8.622888, -15.439602, -11.040096, 8.622888, -15.439602, -11.290096, 8.622888, -16.189602, -11.540096, 8.622888, 0.8103981, -11.040096, 8.622888, 1.5603981, -11.290096, 8.622888, 0.5603981, -17.290096, 8.622888, 0.5603981, -9.540096, 8.622888, 6.060398, -9.540096, 8.622888, 6.810398, -8.540096, 8.622888, 7.310398, -3.7900963, 8.622888, 10.810398, -4.5400963, 8.622888, 10.310398, -4.0400963, 8.622888, 11.060398, -2.0400963, 8.622888, 11.310398, -2.0400963, 8.622888, 10.810398)
@@ -23,7 +25,7 @@ size = Vector3(0.36340332, 9.980225, 8.277084)
 script = ExtResource("1_lu774")
 
 [node name="Bat" parent="." unique_id=365278649 instance=ExtResource("8_e2mxs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9896622, 0.56162834, -13.046825)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.9896622, 0.56162834, -13.046825)
 
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=856490184]
 
@@ -201,85 +203,38 @@ transform = Transform3D(2.44, 0, 0, 0, 2.51625, 0, 0, 0, 1.525, 0, 0, 9.733511)
 [node name="arch_01" parent="." unique_id=1031861636 instance=ExtResource("1_4kf23")]
 transform = Transform3D(2.44, 0, 0, 0, 2.51625, 0, 0, 0, 1.525, 0, 0, -24.935987)
 
-[node name="coffin_00" type="CSGBox3D" parent="." unique_id=812590605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.66731906, -7.5)
-use_collision = true
-size = Vector3(5, 1.3701172, 2)
+[node name="Coffin" parent="." unique_id=1482195399 instance=ExtResource("6_4vfef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.013187647, -3.5)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="coffin_00" unique_id=1676186200]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-operation = 2
-size = Vector3(4.466797, 2, 1.40625)
+[node name="coffin_top2" parent="Coffin" unique_id=1252085657 instance=ExtResource("7_rt71l")]
+transform = Transform3D(-0.99854755, 0, 0.053876676, 0, 1, 0, -0.053876676, 0, -0.99854755, 0.0066078603, 1.387275, 0.0068510654)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="coffin_00" unique_id=516151480]
-transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0, 0.81250906, 0)
-size = Vector3(5, 0.21484375, 2)
+[node name="Coffin4" parent="." unique_id=1410029721 instance=ExtResource("6_4vfef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, -0.013187647, -3.5)
 
-[node name="coffin_01" type="CSGBox3D" parent="." unique_id=144820363]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.66731906, -3.5)
-use_collision = true
-size = Vector3(5, 1.3701172, 2)
+[node name="coffin_top2" parent="Coffin4" unique_id=1703043006 instance=ExtResource("7_rt71l")]
+transform = Transform3D(0.9919739, 0, 0.1264424, 0, 1, 0, -0.1264424, 0, 0.9919739, -0.9788134, 1.387275, 0.009273506)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="coffin_01" unique_id=1815289888]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-operation = 2
-size = Vector3(4.466797, 2, 1.40625)
+[node name="Coffin5" parent="." unique_id=1142953686 instance=ExtResource("6_4vfef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, -0.013187647, -11.503231)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="coffin_01" unique_id=506112198]
-transform = Transform3D(0.9990706, 0, -0.043104764, 0, 1, 0, 0.043104764, 0, 0.9990706, -0.115356445, 0.81250906, 0)
-size = Vector3(5, 0.21484375, 2)
+[node name="coffin_top2" parent="Coffin5" unique_id=1979389923 instance=ExtResource("7_rt71l")]
+transform = Transform3D(0.9668501, 0, -0.25534433, 0, 1, 0, 0.25534433, 0, 0.9668501, 0.0038989335, 1.387275, 0.0044021253)
 
-[node name="coffin_02" type="CSGBox3D" parent="." unique_id=1276690420]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.66731906, -7.5)
-use_collision = true
-size = Vector3(5, 1.3701172, 2)
+[node name="Coffin6" parent="." unique_id=1036579297 instance=ExtResource("6_4vfef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, -0.013187647, -7.515964)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="coffin_02" unique_id=1636307573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-operation = 2
-size = Vector3(4.466797, 2, 1.40625)
+[node name="Coffin2" parent="." unique_id=294823385 instance=ExtResource("6_4vfef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.013187647, -7.483261)
 
-[node name="coffin_03" type="CSGBox3D" parent="." unique_id=293287003]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.66731906, -3.5)
-use_collision = true
-size = Vector3(5, 1.3701172, 2)
+[node name="coffin_top2" parent="Coffin2" unique_id=1502150149 instance=ExtResource("7_rt71l")]
+transform = Transform3D(0.86522585, 0, 0.5013822, 0, 1, 0, -0.5013822, 0, 0.86522585, -0.001800403, 1.387275, -0.011825742)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="coffin_03" unique_id=445770572]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-operation = 2
-size = Vector3(4.466797, 2, 1.40625)
+[node name="Coffin3" parent="." unique_id=1828966430 instance=ExtResource("6_4vfef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.013187647, -11.498821)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="coffin_03" unique_id=285281346]
-transform = Transform3D(0.992511, 0, 0.12215537, 0, 1, 0, -0.12215537, 0, 0.992511, -0.9720459, 0.81250906, 0)
-size = Vector3(5, 0.21484375, 2)
-
-[node name="coffin_04" type="CSGBox3D" parent="." unique_id=810043454]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.66731906, -11.5)
-use_collision = true
-size = Vector3(5, 1.3701172, 2)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="coffin_04" unique_id=1495846994]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-operation = 2
-size = Vector3(4.466797, 2, 1.40625)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="coffin_04" unique_id=1511634198]
-transform = Transform3D(1, 0, 0, 0, 0.6284168, 0.7778769, 0, -0.7778769, 0.6284168, -0.36868286, 0.18544447, -1.5532398)
-size = Vector3(5, 0.21484375, 2)
-
-[node name="coffin_05" type="CSGBox3D" parent="." unique_id=128468764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.66731906, -11.5)
-use_collision = true
-size = Vector3(5, 1.3701172, 2)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="coffin_05" unique_id=1798328041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-operation = 2
-size = Vector3(4.466797, 2, 1.40625)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="coffin_05" unique_id=670584756]
-transform = Transform3D(0.9659258, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.9659258, 0, 0.81250906, 0)
-size = Vector3(5, 0.21484375, 2)
+[node name="coffin_top2" parent="Coffin3" unique_id=804197044 instance=ExtResource("7_rt71l")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.6290065, 0.77739996, 0, -0.7774, 0.6290065, -0.37492925, 0.80019706, -1.4730254)
 
 [node name="Pillar" parent="." unique_id=1443205138 instance=ExtResource("2_e3r5c")]
 transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, -17, 0, 0)
@@ -296,10 +251,10 @@ transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, -9, 0, 7)
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479967486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
 
-[node name="torch2" parent="." unique_id=423591546 instance=ExtResource("7_1ktcg")]
+[node name="torch4" parent="." unique_id=423591546 instance=ExtResource("9_4vfef")]
 transform = Transform3D(-1.1764116, 0, 3.4552217, 0, 3.65, 0, -3.4552217, 0, -1.1764116, -9.679154, 3.9857025, 2.128956)
 
-[node name="torch3" parent="." unique_id=1838436129 instance=ExtResource("7_1ktcg")]
+[node name="torch2" parent="." unique_id=435646502 instance=ExtResource("9_4vfef")]
 transform = Transform3D(0.9237937, 0, 3.5311623, 0, 3.65, 0, -3.5311623, 0, 0.9237937, -9.273806, 3.9857025, -18.180834)
 
 [node name="Decal" type="Decal" parent="." unique_id=1636305110]
