@@ -22,7 +22,7 @@ func physics_update(_delta: float):
 	if enemy.is_on_floor():
 		enemy.velocity = Vector3.ZERO
 	recovery_timer += _delta
-	if recovery_timer >= enemy.stats.recovery_time:
+	if recovery_timer >= enemy.stats.total.recovery_time:
 		state_transitioned.emit(self, "enemycombat")
 
 

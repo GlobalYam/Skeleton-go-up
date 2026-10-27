@@ -59,7 +59,7 @@ All bindings come from `project.godot`.
 pointing devices. It is **not** the broken keyboard binding described in older
 versions of the README.
 
-While the debug console is visible, `E` also adds `+1` to `base_max_health`, and
+While the debug console is visible, `E` also adds `+1` to `max_health`, and
 `E` tells every loaded enemy to die. The console starts **hidden**, so those
 debug behaviours are dormant on a normal launch, but they still ship in the
 build. See [Known problems](docs/known-problems.md).
@@ -97,7 +97,7 @@ build. See [Known problems](docs/known-problems.md).
 - **Combat statistics.** Defence, crit chance, crit multiplier, i-frames,
   life steal, attack speed, and attack size are surfaced in the UI but not read
   by the damage pipeline.
-- **Weapons are mostly cosmetic.** Equipping a weapon changes `total_attack`,
+- **Weapons are mostly cosmetic.** Equipping a weapon changes `total.attack`,
   but the player's `Weapon` component uses one fixed scene and one fixed
   cooldown; `WeaponData` is unused.
 - **Equipment visuals.** Equipped models are not attached to the player.
@@ -137,7 +137,7 @@ Start at [docs/README.md](docs/README.md).
 - HEAD: `09a7711` (`Merge branch 'main' into RoomGeneration`)
 - Working tree: documentation changes only (uncommitted)
 - Engine: Godot 4.7.2, Forward+, Jolt Physics
-- Save version: `5`
+- Save version: `6` (stats renamed on `StrategySystem`)
 - Save slot: `user://save_slot_1.tres` (hardcoded)
 
 The remote is `AverageKasper/skeleton-go-up`, the folder and project name are

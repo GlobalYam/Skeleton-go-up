@@ -72,7 +72,7 @@ All button signals are connected in the scene file.
 
 ### Health bones
 
-- One bone icon per point of `ceil(total_max_health)`.
+- One bone icon per point of `ceil(total.max_health)`.
 - The icons are `TextureRect`s built at runtime from the full/broken bone
   textures, cropped with an `AtlasTexture` to remove empty side padding.
 - For icon index `i`, `health_left = current_health - i`. If
@@ -351,7 +351,7 @@ There is no on-screen feedback.
 
 When visible, `E` does two extra things:
 
-- Player: adds `+1` to `base_max_health` and prints the new total.
+- Player: adds `+1` to `max_health` and prints the new total.
 - Every enemy: emits `killed` and frees itself (bypassing death state and cash).
 
 Because `E` is also `interact`, pressing it near a pickup or the shopkeeper

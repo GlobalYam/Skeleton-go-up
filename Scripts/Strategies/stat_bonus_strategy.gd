@@ -1,13 +1,18 @@
+@tool
 class_name StatBonusStrategy
 extends StatStrategy
 
 ## Adds a fixed amount to one stat. Every plain item bonus is one of these
+## @tool only so the editor can list the stats in the dropdown below
 
-## Same names as PlayerStats.STAT_ORDER, add new stats to both
-@export_enum("max_health", "move_speed", "attack", "attack_speed", "attack_size",
-		"defence", "crit_chance", "crit_multi", "iframes", "life_steal") var stat: String = "max_health"
+## One of CharacterStats.stat_names(), picked from a dropdown in the inspector
+@export var stat: String = "max_health"
 @export var amount: float = 0.0
 
-func apply(stats: Resource) -> void:
-	var key := "bonus_" + stat
-	stats.set(key, stats.get(key) + amount)
+func apply(stats: CharacterStats) -> void:
+	stats.set(stat, stats.get(stat) + amount)
+
+func _validate_property(property: Dictionary) -> void:
+	if property.name == "stat":
+		property.hint = PROPERTY_HINT_ENUM
+		property.hint_string = ",".join(CharacterStats.stat_names())

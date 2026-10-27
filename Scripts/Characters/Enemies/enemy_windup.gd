@@ -22,7 +22,7 @@ func physics_update(_delta: float):
 		enemy.nav_agent.set_target_position(player.global_position)
 		enemy.look_at(Vector3(player.global_position.x, enemy.global_position.y, player.global_position.z), Vector3.UP)
 	windup_timer += _delta
-	if windup_timer >= enemy.stats.windup_time:
+	if windup_timer >= enemy.stats.total.windup_time:
 		state_transitioned.emit(self, "enemyrecovery")
 
 

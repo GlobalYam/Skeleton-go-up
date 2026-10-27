@@ -37,35 +37,36 @@ therefore sit on layer 1 (World) and mask only layer 1. See
 
 ## Stats
 
-`EnemyStats` duplicates the player's stat vocabulary, but only a few fields are
-read by the AI or damage code.
+Enemies use the same `CharacterStats` resource as the player
+(`bat_stats.tres`, `ghost_stats.tres`), assigned to the `base` of their
+`StatsComponent` node. Only a few fields are read by the AI or damage code.
 
 ### Bat
 
 | Field | Value | Read? |
 | --- | --- | --- |
-| `base_max_health` | 5 | Yes |
-| `base_move_speed` | 7 | Yes, chase speed |
-| `base_attack` | 1 (default) | Yes, `total_attack` |
+| `max_health` | 5 | Yes |
+| `move_speed` | 7 | Yes, chase speed |
+| `attack` | 1 (default) | Yes, `total.attack` |
 | `windup_time` | 0.35 s | Yes |
 | `recovery_time` | 0.25 s | Yes |
-| `base_attack_speed` | 10 | No |
-| `base_attack_size` | 1 | No |
-| `base_defence` | 1 | No |
-| `base_crit_chance` | 10 | No |
-| `base_crit_multi` | 1.5 | No |
-| `base_iframes` | 10 | No |
-| `base_life_steal` | 0 | No |
+| `attack_speed` | 10 | No |
+| `attack_size` | 1 | No |
+| `defence` | 1 | No |
+| `crit_chance` | 10 | No |
+| `crit_multi` | 1.5 | No |
+| `iframes` | 10 | No |
+| `life_steal` | 0 | No |
 
 ### Ghost
 
 | Field | Value | Read? |
 | --- | --- | --- |
-| `base_max_health` | 15 | Yes |
-| `base_move_speed` | 6 | Yes |
-| `base_attack` | 5 | Yes |
-| `windup_time` | 0.6 (default) | Yes |
-| `recovery_time` | 1.2 (default) | Yes |
+| `max_health` | 15 | Yes |
+| `move_speed` | 6 | Yes |
+| `attack` | 5 | Yes |
+| `windup_time` | 0.6 | Yes |
+| `recovery_time` | 1.2 | Yes |
 | `stance` | 5.0 (scene override) | Yes |
 | `cash_reward` | 2 (scene override) | Yes |
 | `despawn_time` | 2.0 (scene override) | Yes |
@@ -76,9 +77,9 @@ The bat uses the defaults `stance = 0.0`, `cash_reward = 1`, and
 `despawn_time = 1.5`. Its scene overrides the hurt state's `stun_time` to 0.15;
 the ghost uses the default 1.0.
 
-`Enemy._ready()` duplicates the assigned `EnemyStats` before setting
-`current_health = total_max_health`. The duplication is deliberate: without it,
-all bats of a type would share one health pool.
+`Enemy._ready()` sets `stats.current_health = stats.total.max_health`. Every
+enemy has its own `StatsComponent`, so bats share their `bat_stats.tres` but not
+their health. The resource is never written to.
 
 ---
 
@@ -89,7 +90,7 @@ all bats of a type would share one health pool.
 | Member | Purpose |
 | --- | --- |
 | `signal killed` | Emitted once when the enemy dies; `BaseRoom` listens |
-| `@export var stats: EnemyStats` | Health, speed, attack, timing |
+| `@onready var stats: StatsComponent` | Health, speed, attack; timing in `stats.base` |
 | `@export var weapon: Weapon` | The shared attack spawner |
 | `@export var stance: float` | Damage absorbed before a stagger |
 | `@export var cash_reward: int` | Cash added to the player on death |
@@ -176,7 +177,7 @@ Each physics frame:
 - Set the navigation target to the player's position.
 - Get the next path position.
 - `look_at` that point at the enemy's own height.
-- Move toward it at `stats.total_move_speed`.
+- Move toward it at `stats.total.move_speed`.
 
 When the `NavigationAgent3D` emits `target_reached`, the scene connection sends
 the enemy to `EnemyWindup`. The agent's `target_desired_distance` is 3.0 m, so
@@ -324,8 +325,9 @@ model scale. It is otherwise the same AI.
 ## Adding or changing an enemy
 
 1. Duplicate `bat_enemy.tscn` or `ghost_enemy.tscn` in the FileSystem dock.
-2. Duplicate the matching `EnemyStats` resource if the numbers differ.
-3. Assign `stats`, `weapon`, `HealthComponent`, and `NavigationAgent3D` on the
+2. Duplicate the matching `CharacterStats` resource if the numbers differ, and
+   assign it to the `StatsComponent` node's `base`.
+3. Assign `weapon`, `HealthComponent`, and `NavigationAgent3D` on the
    root. The state machine expects all state nodes to remain children of
    `StateMachine`.
 4. Keep `initial_state` set. Changing it to `EnemyIdle` makes the enemy fall

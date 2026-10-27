@@ -13,7 +13,7 @@ const HEALTH_BONE_REGION := Rect2(16, 3, 30, 57)
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var cash_label: Label = $CashLabel
 
-var player_stats: PlayerStats
+var player_stats: StatsComponent
 @onready var full_bone := _bone_texture(FULL_BONE)
 @onready var broken_bone := _bone_texture(BROKEN_BONE)
 var inventory_manager: InventoryManager
@@ -46,7 +46,7 @@ func update_cash(amount: int) -> void:
 
 ## One bone per point of max health: whole while the player has it, broken and faded once it is lost
 func update_health() -> void:
-	var max_health := ceili(player_stats.total_max_health)
+	var max_health := ceili(player_stats.total.max_health)
 	while health_hbox.get_child_count() < max_health:
 		var new_health_icon = TextureRect.new()
 		# Pixel art: shown at its own size and unfiltered so it stays sharp

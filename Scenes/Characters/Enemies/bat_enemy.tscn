@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
 [ext_resource type="Resource" uid="uid://dcwn35ljtlgui" path="res://Resources/Characters/Enemy/bat_stats.tres" id="2_stats"]
+[ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
 [ext_resource type="PackedScene" uid="uid://dyu8awam2u4am" path="res://Scenes/Characters/Enemies/bat.tscn" id="3_model"]
 [ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="4_machine"]
 [ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/enemy_idle.gd" id="5_idle"]
@@ -20,7 +21,6 @@ size = Vector3(1, 2, 1)
 [node name="Bat" type="CharacterBody3D" unique_id=30159407 node_paths=PackedStringArray("weapon") groups=["enemy"]]
 collision_layer = 4
 script = ExtResource("1_base")
-stats = ExtResource("2_stats")
 weapon = NodePath("WeaponComponent")
 
 [node name="Model" parent="." unique_id=910223074 instance=ExtResource("3_model")]
@@ -58,6 +58,10 @@ target_desired_distance = 3.0
 
 [node name="HealthComponent" type="Node" parent="." unique_id=690229019]
 script = ExtResource("10_health")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1408817243]
+script = ExtResource("13_stats")
+base = ExtResource("2_stats")
 
 [node name="WeaponComponent" parent="." unique_id=230195200 instance=ExtResource("11_weapon")]
 attack_tint = Color(1, 0.25, 0.25, 1)

@@ -5,7 +5,7 @@ signal killed
 
 @onready var nav_agent = $NavigationAgent3D
 
-@export var stats: EnemyStats
+@onready var stats: StatsComponent = StatsComponent.find_on(self)
 @export var weapon: Weapon
 ## Damage the enemy shrugs off before a hit staggers it into its hurt state. 0 means every hit staggers
 @export var stance: float = 0.0
@@ -14,9 +14,7 @@ signal killed
 
 func _ready() -> void:
 	DebugUI.print("Enemy " + name + " initialized")
-	# Every enemy needs its own copy, otherwise all enemies of a type share one health pool
-	stats = stats.duplicate()
-	stats.current_health = stats.total_max_health
+	stats.current_health = stats.total.max_health
 
 
 func _physics_process(_delta: float) -> void:

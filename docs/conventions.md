@@ -281,13 +281,14 @@ Rules:
 - The loader rejects a mismatched version without migration. If you need to keep
   old saves, implement a migration before bumping, or document that saves are
   discarded.
-- Add a new stat to **all** of:
-  - `PlayerStats` (exported base field),
-  - `PlayerStats` and `EnemyStats` `bonus_*` fields and `total_*` getters,
-  - the `stat` list in `stat_bonus_strategy.gd` if items can change it,
-  - `Player.populate_save_data()` (copy it to the save),
-  - any UI that should show it,
-  - `PlayerStats.STAT_ORDER` if it should appear in the sheet/tooltip.
+- A new stat is one int or float export on `CharacterStats`. The stat sheet order,
+  tooltips, `StatBonusStrategy`'s dropdown and the save all read
+  `CharacterStats.stat_names()`. Also:
+  - give it a default that suits a rough default enemy, and write the player's
+    value into `average_skeleton.tres`;
+  - add it to `CharacterStats.PERCENT_KEYS` if it is shown as a percentage;
+  - add a row to the inventory stat sheet scene if it should be shown there;
+  - bump `SaveGame.CURRENT_VERSION`, since the save shape changes.
 - Add a new saved field to `SaveGame`/`GameData` and both populate/load paths.
 - Item IDs are permanent keys. Never reuse an ID.
 - Quantities, affixes, and cooldowns are not saved; adding them requires changing

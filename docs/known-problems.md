@@ -64,10 +64,10 @@ stable when linking to it.
 | Enemies and content | [NP-003](#np-003-most-run-rooms-are-empty), [NP-019](#np-019-rings-are-unobtainable), [NP-025](#np-025-there-is-no-shop), [NP-039](#np-039-boss-elite-and-shop-rooms-have-no-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-049](#np-049-navigation-is-baked-only-in-the-three-bat-rooms) |
 | Items and inventory | [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one), [NP-017](#np-017-save-omits-volatile-state-and-stack-data), [NP-018](#np-018-hub-pickups-respawn-and-duplicate-items-can-be-farmed), [NP-019](#np-019-rings-are-unobtainable), [NP-021](#np-021-inventory-drag-and-drop-is-incomplete), [NP-022](#np-022-a-restore-can-create-invisible-bag-slots), [NP-032](#np-032-inventory-feedback-is-hidden-in-the-debug-console), [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id), [NP-034](#np-034-stat-sheet-and-tooltip-labels-are-misleading), [NP-035](#np-035-equipment-has-no-visible-model), [NP-043](#np-043-item-effects-are-declared-but-never-executed), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken), [NP-045](#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code), [NP-054](#np-054-saved-equipment-is-stored-by-slot-enum-number), [NP-056](#np-056-the-item-registry-holds-separate-copies-of-every-item) |
 | UI and input | [NP-005](#np-005-pause-and-inventory-overlays-can-desynchronise), [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-settings-are-inert), [NP-032](#np-032-inventory-feedback-is-hidden-in-the-debug-console), [NP-034](#np-034-stat-sheet-and-tooltip-labels-are-misleading), [NP-036](#np-036-doors-spawned-on-the-player-do-not-activate-until-re-entered), [NP-041](#np-041-healthcomponent-assumes-stats-and-a-direct-child-layout), [NP-045](#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code), [NP-051](#np-051-there-is-no-aim-indicator-or-interaction-text) |
-| Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-004](#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), [NP-017](#np-017-save-omits-volatile-state-and-stack-data), [NP-022](#np-022-a-restore-can-create-invisible-bag-slots), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-029](#np-029-cash-has-no-use-and-is-not-saved), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-clamp-or-heal), [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-saving-only-on-a-hub-quit), [NP-054](#np-054-saved-equipment-is-stored-by-slot-enum-number), [NP-055](#np-055-loading-replaces-the-players-stats-object), [NP-056](#np-056-the-item-registry-holds-separate-copies-of-every-item) |
+| Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-004](#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), [NP-017](#np-017-save-omits-volatile-state-and-stack-data), [NP-022](#np-022-a-restore-can-create-invisible-bag-slots), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-029](#np-029-cash-has-no-use-and-is-not-saved), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-clamp-or-heal), [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-saving-only-on-a-hub-quit), [NP-054](#np-054-saved-equipment-is-stored-by-slot-enum-number), [NP-055](#np-055-loading-replaces-the-players-stats-object), [NP-056](#np-056-the-item-registry-holds-separate-copies-of-every-item), [NP-057](#np-057-stats-names-four-different-things) |
 | Repository hygiene | [NP-046](#np-046-main-menu-prints-a-hardcoded-developer-save-path), [NP-047](#np-047-a-committed-editor-temp-file-remains), [NP-048](#np-048-room-and-item-registry-order-is-filesystem-dependent) |
 
-Counts: **1 Critical, 14 High, 23 Medium, 18 Low**.
+Counts: **1 Critical, 14 High, 23 Medium, 19 Low**.
 
 ---
 
@@ -598,7 +598,7 @@ if dash_timer >= dash_time: end
 ```
 
 At 60 physics ticks, the dash ends after about 0.2 seconds. The dash speed is
-`total_move_speed + 20` (30 by default), so it is a short burst, not the
+`total.move_speed + 20` (30 by default), so it is a short burst, not the
 two-second dash the constant suggests.
 
 **Impact:** The intended movement tool is 10× shorter than configured. The
@@ -650,7 +650,7 @@ character animation.
 `WeaponData` declares weapon scene, damage, size, lifetime, distance, forward
 speed, cooldown, swing texture, and tint. No `.tres` in the project uses it; the
 Sword and Axe are plain `EquipmentData`. `Weapon.attack()` reads only the fixed
-`Weapon` component values and sets damage from `stats.total_attack`.
+`Weapon` component values and sets damage from `stats.total.attack`.
 
 **Impact:** Weapons are cosmetic stat sticks. Reach, cooldown, swing, and visual
 identity do not change. Tuning a `WeaponData` resource has no effect.
@@ -675,9 +675,9 @@ shared swing. Do not create `WeaponData` resources expecting them to work.
 `PlayerStats` declares ten base stats and matching equipment bonuses. Gameplay
 reads only:
 
-- `total_max_health` for initial health and the HUD;
-- `total_move_speed` for walking and dash speed;
-- `total_attack` for weapon damage.
+- `total.max_health` for initial health and the HUD;
+- `total.move_speed` for walking and dash speed;
+- `total.attack` for weapon damage.
 
 Attack speed, attack size, defence, crit chance, crit multiplier, i-frames, and
 life steal are saved, displayed, and ignored. Enemy stats have the same unused
@@ -1199,7 +1199,7 @@ icon and numbers.
 
 **Partly fixed on `StrategySystem`.** `ItemEffect` is gone. Items carry
 `strategies: Array[Strategy]`, every item bonus is a `StatBonusStrategy`, and the
-player's `StrategyComponent` runs the stat strategies whenever its stats are
+player's `StatsComponent` runs the stat strategies whenever its stats are
 rebuilt. Attack strategies (per-attack changes, on-hit effects) are not built yet,
 and `InventoryItem.bonus_stats` (affixes) is still merged only for tooltips.
 
@@ -1209,7 +1209,7 @@ changes do not exist yet.
 **Workaround:** Use `StatBonusStrategy` for the three stats that work.
 
 **Planned fix:** attack strategies in the [stats plan](stats-plan.md), kept in the
-same `StrategyComponent`.
+same `StatsComponent`.
 
 **Related:** [NP-014](#np-014-weapondata-is-unused),
 [NP-015](#np-015-only-three-player-stats-affect-gameplay),
@@ -1321,7 +1321,7 @@ the scene.
 `DebugUI` starts hidden, but the cheats are compiled into normal builds:
 
 - `Player._unhandled_input()`: when `DebugUI.visible`, `E` adds `+1` to
-  `base_max_health` and prints the total.
+  `max_health` and prints the total.
 - `Enemy._physics_process()`: when `DebugUI.visible`, `E` emits `killed` and
   `queue_free()` for every loaded enemy, bypassing death state, cash, and
   animation.
@@ -1410,7 +1410,7 @@ recover an older save without manipulating the filesystem.
 | Status | Open |
 
 `SaveManager.load_game()` compares the file's `version` against
-`SaveGame.CURRENT_VERSION` (currently **5**). Any mismatch logs a warning,
+`SaveGame.CURRENT_VERSION` (currently **6**). Any mismatch logs a warning,
 returns `false`, and leaves the player on scene defaults. There is no migration,
 backup, or prompt. The next save overwrites the old file.
 
@@ -1611,6 +1611,51 @@ checks such as counting hats of one kind would be too.
 **Workaround:** Compare items by `id`, not by reference.
 
 **Related:** [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id).
+
+---
+
+## NP-057: "Stats" names four different things
+
+| | |
+| --- | --- |
+| Severity | **Low** |
+| Area | Save / stats naming |
+| Evidence | **Source + resource** (branch `StrategySystem`, after C1) |
+| Status | Open |
+
+The word "stats" is used for four different things, which makes it hard to tell
+what the player actually uses:
+
+| Name now | What it really is |
+| --- | --- |
+| `player.stats` (`StatsComponent`) | The node that holds the stat sheets and applies items |
+| `CharacterStats` | One sheet of stat numbers |
+| `PlayerStats` / `SaveGame.player_stats` | The player's save record: a stat sheet plus item ids |
+| `average_skeleton.tres` | The player's starting sheet, under an unrelated name |
+
+The player's `StatsComponent` points its `base` at `average_skeleton.tres`. That
+file is a `PlayerStats`, so the starting sheet carries empty item-id fields that
+only the save uses. The HUD's `player_stats` variable holds the `StatsComponent`.
+
+**Impact:** No gameplay effect. Developers mix up the save record, the starting
+sheet and the component, and look for the player's numbers in the wrong file.
+
+**Fix:** Keep "stats" for the component and its sheets only:
+
+1. Rename `PlayerStats` to `PlayerSaveData` (`player_save_data.gd`) and
+   `SaveGame.player_stats` to `SaveGame.player`. It holds a `stats: CharacterStats`
+   field plus the item ids instead of extending `CharacterStats`.
+2. Rename `average_skeleton.tres` to `Resources/Characters/Player/player_stats.tres`
+   and make it a plain `CharacterStats`, like `bat_stats.tres`.
+3. Rename the HUD's `player_stats` variable to `stats`.
+
+The rule is then: `X_stats.tres` is a character's starting sheet, `.stats` on a
+character is its `StatsComponent`, and anything saved is `...SaveData`. Step 1
+changes the save layout and touches `save_game.gd` and `SaveManager`, so agree
+it with the save system's owner and bump `SaveGame.CURRENT_VERSION`.
+
+**Related:** [Save and stats](save-and-stats.md),
+[NP-055](#np-055-loading-replaces-the-players-stats-object).
 
 ---
 

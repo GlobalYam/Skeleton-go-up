@@ -68,9 +68,9 @@ See [NP-014](known-problems.md#np-014-weapondata-is-unused).
 ### Strategies
 
 `Scripts/Strategies/`. `Strategy` is the shared base. `StatStrategy` has one hook,
-`apply(stats)`, called every time the holder's stats are rebuilt.
+`apply(sheet)`, called on the holder's `total` stat sheet every time it is rebuilt.
 `StatBonusStrategy` is the generic one every current item uses: it adds `amount`
-to `bonus_<stat>`. Attack strategies are not built yet. See the
+to one stat of the sheet. Attack strategies are not built yet. See the
 [stats plan](stats-plan.md).
 
 ### `EquipmentSlot`
@@ -314,18 +314,18 @@ There is no drop-to-ground fallback for a full bag.
 
 ### Bonuses
 
-The player has a `StrategyComponent` (`Scripts/Components/strategy_component.gd`)
-that holds every strategy applying to it, each tagged with its source and a group.
+The player's `StatsComponent` (`Scripts/Components/stats_component.gd`, reached as
+`player.stats`) holds every strategy applying to it, each tagged with its source and a group.
 On `stats_changed` the player syncs it with what is worn:
 
 - an item no longer worn is removed with `remove_source(item)`;
 - a newly worn item is added with
-  `add_source(item, item.data.strategies, StrategyComponent.Group.RUN)`, after
+  `add_source(item, item.data.strategies, StatsComponent.Group.RUN)`, after
   everything already held, so strategies apply in equip order.
 
 Changing the component does not touch the stats. The player rebuilds once at
-the end of the sync with `rebuild_stats(stats)`: every `bonus_*` is reset to zero and each
-stat strategy runs in order. Current health is then clamped to the new max health.
+the end of the sync with `stats.rebuild()`: `stats.base` is copied into `stats.total`
+and each stat strategy runs on it in order. Current health is then clamped to the new max health.
 Rebuilding once means swapping one max health item for another does not clamp
 health to the lower max in between.
 

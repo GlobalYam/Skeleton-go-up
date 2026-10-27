@@ -69,7 +69,7 @@ remains in `player_hurt.gd`.
 **Note status: not implemented. This is design intent.**
 
 The current game has no depth-based damage scaling. Enemy damage is a fixed value
-on each `EnemyStats` resource:
+on each enemy's `CharacterStats` resource:
 
 - bat: 1 damage, 5 health;
 - ghost: 5 damage, 15 health, but the ghost is not placed in any room.
@@ -82,7 +82,7 @@ damage, health, or count as the run goes deeper. See
 and [NP-039](known-problems.md#np-039-boss-elite-and-shop-rooms-have-no-encounters).
 
 The "1 bone = 2 health" idea is also not the current HUD rule. The HUD uses one
-bone per point of `total_max_health`, and the player starts at 6. See
+bone per point of `total.max_health`, and the player starts at 6. See
 [UI](ui.md#hud).
 
 ### Rings

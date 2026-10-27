@@ -45,7 +45,7 @@ Player.attack()
 Weapon.attack(direction)
     │  cooldown check
     │  instantiate Attack.tscn into the current scene
-    │  damage = source.stats.total_attack
+    │  damage = source.stats.total.attack
     │  position 1.5 m forward, point along direction
     ▼
 Attack (Area3D)
@@ -91,7 +91,7 @@ overrides the script default cooldown:
 3. Uses the horizontal part of the requested direction. If it is zero, it uses
    the wielder's forward (`-global_basis.z`).
 4. Instantiates `Attack.tscn`, sets `source` to the wielder, sets
-   `damage = source.stats.total_attack`, and adds it to
+   `damage = source.stats.total.attack`, and adds it to
    `get_tree().current_scene` (not to the wielder).
 5. Places it `attack_distance` metres forward and points it along the direction.
 6. Tints the swing sprite.
@@ -162,11 +162,11 @@ not destroyed on hit; it remains for the rest of its lifetime.
 ### Damage value
 
 `Weapon.attack()` overwrites the attack's `damage` with
-`source.stats.total_attack`:
+`source.stats.total.attack`:
 
-- Player: `base_attack + equipment bonus` (1 by default, 2 with the sword,
+- Player: `attack + equipment bonus` (1 by default, 2 with the sword,
   3 with the axe).
-- Bat: `EnemyStats.base_attack` (1 by default).
+- Bat: `attack` in `bat_stats.tres` (1 by default).
 - Ghost: 5.
 
 There is no attack stat on `WeaponData` in the live path. Enemy stats and player
@@ -287,10 +287,10 @@ pause changes `SceneTree.paused`.
 
 | Number | Where it lives | Read by damage code? |
 | --- | --- | --- |
-| Max health | `PlayerStats.base_max_health` / `EnemyStats.base_max_health` | Yes, for initial health and HUD |
-| Current health | `stats.current_health` | Yes |
-| Attack | `PlayerStats.base_attack` / `EnemyStats.base_attack` | Yes, as `total_attack` |
-| Move speed | `PlayerStats` / `EnemyStats` | Movement and chase only |
+| Max health | `CharacterStats.max_health`, through `stats.total.max_health` | Yes, for initial health and HUD |
+| Current health | `stats.current_health` on the `StatsComponent` | Yes |
+| Attack | `CharacterStats.attack` | Yes, as `total.attack` |
+| Move speed | `CharacterStats.move_speed` | Movement and chase only |
 | Attack speed | Player and enemy stats | **No** |
 | Attack size | Player and enemy stats | **No** |
 | Defence | Player and enemy stats | **No** |
@@ -301,7 +301,7 @@ pause changes `SceneTree.paused`.
 | Weapon reach/cooldown/swing | `Weapon` and `Attack.tscn` | Yes, but fixed |
 | `WeaponData` fields | `Resources/Items/**` | **No** |
 
-Only the player's `total_max_health`, `total_move_speed`, and `total_attack` are
+Only the player's `total.max_health`, `total.move_speed`, and `total.attack` are
 read by gameplay. The equipment UI displays the other bonuses, but combat
 ignores them. See
 [NP-015](known-problems.md#np-015-only-three-player-stats-affect-gameplay).

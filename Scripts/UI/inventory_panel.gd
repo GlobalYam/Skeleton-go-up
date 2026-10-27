@@ -88,16 +88,16 @@ func _refresh_capacity():
 func _refresh_sheet() -> void:
 	if _stat_labels.is_empty():
 		_collect_stat_labels()
-	var stats: PlayerStats = player.stats
-	for key: StringName in PlayerStats.STAT_ORDER:
+	var stats: StatsComponent = player.stats
+	for key: StringName in CharacterStats.stat_names():
 		var label: Label = _stat_labels.get(key, null)
 		if label == null:
 			continue
-		var total: float = stats.get_value(key)
+		var total: float = stats.total.get(key)
 		var bonus: float = stats.get_bonus(key)
-		var suffix := PlayerStats.format_key_value(key, bonus) if not is_zero_approx(bonus) else ""
-		label.text = "%s: %s %s" % [PlayerStats.get_stat_label(key),
-			PlayerStats.format_key_value(key, total), suffix]
+		var suffix := CharacterStats.format_key_value(key, bonus) if not is_zero_approx(bonus) else ""
+		label.text = "%s: %s %s" % [CharacterStats.get_stat_label(key),
+			CharacterStats.format_key_value(key, total), suffix]
 		label.add_theme_color_override("font_color", Color("7ef29d") if not is_zero_approx(bonus) else Color("e8eaf0"))
 
 func preview_delta(candidate: InventoryItem, target: EquipmentSlot.Type) -> Dictionary:
@@ -110,15 +110,16 @@ func preview_delta(candidate: InventoryItem, target: EquipmentSlot.Type) -> Dict
 		return {}
 	
 	# Everything the player holds now, minus the item that would come off, plus the candidate
-	var scratch: PlayerStats = player.stats.duplicate() as PlayerStats
-	var held: Array[StatStrategy] = player.strategy_component.get_stat_strategies(current)
-	if not player.strategy_component.has_source(candidate):
-		held.append_array(StrategyComponent.stat_strategies_in(candidate.data.strategies))
-	StrategyComponent.apply_stats(scratch, held)
+	# A sheet of its own, so the player's stats are not touched
+	var preview := CharacterStats.new()
+	var held: Array[StatStrategy] = player.stats.get_stat_strategies(current)
+	if not player.stats.has_source(candidate):
+		held.append_array(StatsComponent.stat_strategies_in(candidate.data.strategies))
+	StatsComponent.apply_strategies(preview, player.stats.base, held)
 	
 	var out: Dictionary = {}
-	for key: StringName in PlayerStats.STAT_ORDER:
-		var change: float = scratch.get_bonus(key) - player.stats.get_bonus(key)
+	for key: StringName in CharacterStats.stat_names():
+		var change: float = float(preview.get(key)) - float(player.stats.total.get(key))
 		if not is_zero_approx(change):
 			out[key] = change
 	return out
@@ -167,7 +168,7 @@ static func _stat_entry_name(key: StringName) -> String:
 
 func _collect_stat_labels() -> void:
 	_stat_labels.clear()
-	for key: StringName in PlayerStats.STAT_ORDER:
+	for key: StringName in CharacterStats.stat_names():
 		var entry := stat_grid.get_node_or_null(_stat_entry_name(key))
 		if entry == null:
 			continue

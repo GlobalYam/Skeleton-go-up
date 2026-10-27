@@ -37,8 +37,9 @@ together for things that move.
 | How characters share code | Components that work on any node, plus a thin `Character` base class | A thick base class with the logic in it, or components only |
 | Stat data | `CharacterStats`, a resource that is never changed at runtime; `.tres` files stay shared templates | Duplicating the stats resource per character and remembering to do it |
 | One stats class | `CharacterStats` for every character and prop; `EnemyStats` is removed; values that do not apply are 0 (the player's windup) | Separate player and enemy stats classes |
-| `PlayerStats` | Stays, extends `CharacterStats`, and keeps only the save fields, so old saves load unchanged (checked headless) | Renaming it, which would change the save format |
-| Stats at runtime | `StatsComponent`, a node holding the base stats, the strategy sources, the bonuses and the totals | The `StrategyComponent` node next to a separate stats resource |
+| `PlayerStats` | Stays, extends `CharacterStats`, and keeps only the save fields. Still the save record | Renaming it |
+| Stats at runtime | `StatsComponent`, a node holding two `CharacterStats` sheets, `base` and `total`, and the strategy sources | The `StrategyComponent` node next to a separate stats resource |
+| Stat layers | Two sheets of one class: `stats.base.max_health` and `stats.total.max_health`; the bonus is `total - base` when the UI needs it. A stat is one export on `CharacterStats`, nothing else (decided 2026-10-27 during C1) | `base_*`, `bonus_*` and `total_*` versions of every stat, each listed by hand |
 | When stats are rebuilt | The code that changes the sources calls `rebuild()` once when it is done; there is no automatic rebuild per change | A `changed` signal per add or remove (that clamped health on in-between values) |
 | Strategy groups | `enum Group { RUN, META }` | `&"run"` / `&"meta"` names, where a typo is silent |
 | Damageable props | Carry the same `StatsComponent` and `HealthComponent` as characters; a crate just sets its max health | Health only, with its own max health number |
@@ -63,17 +64,26 @@ it during play, so one `.tres` can be shared by every bat.
 class_name CharacterStats
 extends Resource
 
-## The ten base_* values (max_health, move_speed, defence and the rest)
-@export var base_max_health: float = 6.0
+## One export per stat, no prefix: every int or float export is a stat
+@export var max_health: float = 6.0
+@export var move_speed: float = 10.0
 ...
-## Same names as StatBonusStrategy's dropdown
-const STAT_ORDER: Array[StringName] = [...]
+@export var windup_time: float = 0.0
+@export var recovery_time: float = 0.0
+
+## The stats, read from this script's exports in declaration order. The stat sheet,
+## tooltips, StatBonusStrategy's dropdown and the save use it
+static func stat_names() -> Array[StringName]
+## Copies every stat from another sheet
+func copy_from(other: CharacterStats) -> void
 ```
 
+- A new stat is one export here. Nothing else lists the stats.
 - `PlayerStats extends CharacterStats` and keeps only `equipped_ids`,
   `storage_ids` and `inventory`. It is still the save record (`SaveGame.player_stats`).
+  The save copies `stats.base` with `copy_from`; the rename from `base_*` bumped
+  the save version to 6.
 - `bat_stats.tres` and `ghost_stats.tres` switch their script to `CharacterStats`.
-  Their property names do not change.
 - `windup_time` and `recovery_time` move to `CharacterStats` in C1 and on to
   `WeaponData` in W1, see [section 6](#6-weapons).
 - The attack stats (`attack`, `attack_speed`, `attack_size`) stay until W1, which
@@ -94,13 +104,13 @@ signal changed
 ## How long a source lasts: RUN until the run ends, META across runs
 enum Group { RUN, META }
 
+## The starting sheet, shared and never written to
 @export var base: CharacterStats
+## base after every held stat strategy ran: what gameplay reads
+var total: CharacterStats
 
-var bonus_max_health: float
-...
-var total_max_health: float:
-	get: return base.base_max_health + bonus_max_health
-...
+## total minus base for one stat, for the stat sheet
+func get_bonus(key: StringName) -> float
 
 func add_source(source: Variant, strategies: Array[Strategy], group: Group) -> void
 func remove_source(source: Variant) -> void
@@ -110,18 +120,23 @@ func get_sources(group: Group) -> Array
 func get_stat_strategies(except_source: Variant = null) -> Array[StatStrategy]
 func get_attack_strategies() -> Array[AttackStrategy]
 
-## Resets every bonus_*, runs each stat strategy in order, then emits changed once
+## Copies base into total, runs each stat strategy on total in order, then emits changed once
 func rebuild() -> void
+## The same on any sheet, for the equip preview
+static func apply_strategies(sheet: CharacterStats, from: CharacterStats, strategies: Array[StatStrategy]) -> void
 ```
 
 - The strategy API is today's `StrategyComponent`, moved unchanged. The
   `StrategyComponent` node is deleted.
-- The `total_*` getters keep their names, so `character.stats.total_move_speed`
-  reads the same when `stats` is this component.
+- Gameplay reads `character.stats.total.move_speed`. `total` is rebuilt in place,
+  so a reference to it stays valid.
+- A stat strategy gets the `total` sheet and changes it directly, such as
+  `sheet.max_health += 2`. Windup and recovery are on the sheet, so strategies can
+  change them too.
 - Adding and removing sources does not touch the stats. Whoever changes the
   sources calls `rebuild()` once at the end, so a swap never shows an in-between value.
-- The equip preview runs the same strategies on a scratch `StatsComponent` that is
-  never added to the tree.
+- The equip preview runs the same strategies on a `CharacterStats` of its own with
+  `apply_strategies` and compares it with `total`.
 
 ## 3. `HealthComponent`: everything about health
 

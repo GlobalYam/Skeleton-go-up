@@ -31,7 +31,7 @@ func attack(direction := Vector3.ZERO) -> void:
 	var spawned_attack : Attack = attack_scene.instantiate()
 	spawned_attack.source = source
 	# Players and enemies both carry their attack stat in stats
-	spawned_attack.damage = source.stats.total_attack
+	spawned_attack.damage = source.stats.total.attack
 	
 	# Added to the level, not the wielder, so it stays where it spawned.
 	# Must be in the tree before setting global_position

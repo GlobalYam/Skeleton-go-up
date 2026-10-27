@@ -20,7 +20,7 @@ func enter():
 	if dash_direction.is_zero_approx():
 		# The skeleton model's front is +Z
 		dash_direction = Vector3(skeleton.global_basis.z.x, 0, skeleton.global_basis.z.z).normalized()
-	dash_speed = player.stats.total_move_speed + dash_bonus
+	dash_speed = player.stats.total.move_speed + dash_bonus
 	player.dash(dash_direction, dash_speed)
 	player.set_collision_layer_value(2, false)
 

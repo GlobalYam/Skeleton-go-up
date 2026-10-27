@@ -145,7 +145,7 @@ item marker and the default `loot_count` is 1.
 
 `Scenes/Characters/Player/skellington.tscn` owns:
 
-- `Player` body, inline `PlayerStats` subresource, `HealthComponent`,
+- `Player` body, `StatsComponent` (stats from `average_skeleton.tres`), `HealthComponent`,
   `InventoryManager`, `WeaponComponent`.
 - `PlayerStateMachine` with Idle, Move, Dash, Hurt, and Death states.
 - `PhantomCamera3D`, `Camera3D`, and `PhantomCameraHost`.
@@ -252,15 +252,15 @@ Do not assume those scenes define weapon damage.
 ### Stats and equipment
 
 ```text
-PlayerStats (base_*)
-    + equipment bonuses recomputed from equipped InventoryItems
-    = total_* properties
-          ├─ total_max_health → HUD bone count and initial health
-          ├─ total_move_speed → player movement and dash
-          └─ total_attack → Weapon damage
+stats.base (the player's PlayerStats)
+    + stat strategies of the equipped InventoryItems, run in equip order
+    = stats.total
+          ├─ total.max_health → HUD bone count and initial health
+          ├─ total.move_speed → player movement and dash
+          └─ total.attack → Weapon damage
 ```
 
-The other `total_*` properties exist and are displayed, but no combat code reads
+The other stats on `stats.total` exist and are displayed, but no combat code reads
 them. See [Save and stats](save-and-stats.md) and
 [Stats roadmap](stats-plan.md).
 

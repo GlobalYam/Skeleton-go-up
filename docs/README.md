@@ -123,10 +123,11 @@ room, forever. There is no win screen.
   left, including immediately on entry for an empty room.
 - **Choice** — a `RoomData` returned by `RunManager.get_next_choices()` and
   attached to a spawned door.
-- **Base stats** — the `base_*` fields on `PlayerStats`, saved to disk.
-- **Bonus stats** — recomputed from equipped item resources whenever the
-  inventory changes; not saved directly.
-- **Total stats** — `base + bonus`, exposed as `total_*` properties.
+- **Base stats** — `stats.base`, the starting `CharacterStats` sheet; the
+  player's is saved to disk.
+- **Total stats** — `stats.total`, the base after every stat strategy ran; what
+  gameplay reads. Rebuilt whenever the equipment changes, not saved.
+- **Bonus** — `total` minus `base` for one stat, shown in the inventory sheet.
 - **Dormant** — code or UI that exists but is not reached in normal play.
 
 ---
