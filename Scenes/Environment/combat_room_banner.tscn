@@ -5,16 +5,12 @@
 
 [node name="banner" unique_id=1898102527 instance=ExtResource("1_7mrxb")]
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(40705137) index="0" unique_id=224572011]
-bones/0/rotation = Quaternion(0.19716334, -8.921012e-07, -1.7941129e-07, 0.98037076)
-bones/1/rotation = Quaternion(-0.55381125, -7.279176e-08, 1.0563111e-06, 0.83264226)
-bones/2/rotation = Quaternion(-0.55381125, 6.683439e-07, 6.601943e-07, 0.83264226)
-bones/3/rotation = Quaternion(-0.55381125, 2.5600768e-14, 2.156621e-07, 0.8326423)
-bones/4/rotation = Quaternion(-0.55381125, 2.5600768e-14, 2.1566207e-07, 0.83264226)
-bones/5/rotation = Quaternion(-0.55381125, 2.5600768e-14, 2.156621e-07, 0.8326423)
-bones/6/rotation = Quaternion(-0.55381125, -8.533589e-15, 2.1566203e-07, 0.83264226)
-bones/7/rotation = Quaternion(-0.55381125, 8.533589e-15, 2.1566203e-07, 0.83264226)
-bones/8/rotation = Quaternion(-0.55381125, 0, 2.1566203e-07, 0.8326423)
+[node name="Armature" parent="." index="0" unique_id=40705137]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Armature" index="0" unique_id=224572011]
+bones/0/rotation = Quaternion(0.7071068, -6.43441e-07, -6.43441e-07, 0.7071068)
 
 [node name="Plane_004" parent="Armature/Skeleton3D" index="0" unique_id=401564639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.6833465e-09, -0.19865182)
 surface_material_override/0 = ExtResource("2_h3u8x")

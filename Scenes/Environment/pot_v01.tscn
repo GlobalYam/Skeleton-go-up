@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://br5jxhi7easam"]
+
+[ext_resource type="PackedScene" uid="uid://p4uf6qdr3rj4" path="res://Assets/3D/import/pots/pot_v01.fbx" id="1_fl1u8"]
+[ext_resource type="Material" uid="uid://dbliehv1lxrpr" path="res://Assets/3D/import/pots/pots_1_2.tres" id="2_80orc"]
+
+[node name="pot_v01" unique_id=1469729929 instance=ExtResource("1_fl1u8")]
+
+[node name="pot_v01" parent="." index="0" unique_id=1723034804]
+surface_material_override/0 = ExtResource("2_80orc")

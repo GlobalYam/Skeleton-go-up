@@ -6,6 +6,8 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="6_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_876xo"]
+[ext_resource type="PackedScene" uid="uid://br5jxhi7easam" path="res://Scenes/Environment/pot_v01.tscn" id="6_yh70u"]
+[ext_resource type="PackedScene" uid="uid://h1uq2jhd0gae" path="res://Scenes/Environment/pot_v02.tscn" id="8_fatx5"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_saldv"]
 height = 3.0
@@ -27,7 +29,7 @@ height = 3.0
 script = ExtResource("1_avwi5")
 
 [node name="Bat" parent="." unique_id=365278649 instance=ExtResource("6_5ed5t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.030346, 0)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.030346, -14.480757)
 
 [node name="platform" type="MeshInstance3D" parent="." unique_id=1321819834]
 transform = Transform3D(7.210231, 0, 0, 0, 1, 0, 0, 0, 7.210231, 0, 0.64953613, -21.366861)
@@ -140,16 +142,11 @@ size = Vector3(4, 1, 9)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -24)
 size = Vector3(4, 1, 9)
 
-[node name="pot" type="MeshInstance3D" parent="." unique_id=705138493]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1.5, -9)
-mesh = SubResource("CapsuleMesh_ae80x")
+[node name="pot_v01" parent="." unique_id=1469729929 instance=ExtResource("6_yh70u")]
+transform = Transform3D(-0.93903124, 0, 0.343832, 0, 1, 0, -0.343832, 0, -0.93903124, -12.849342, 0.4985518, -9)
 
 [node name="pot4" type="MeshInstance3D" parent="." unique_id=658343935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -17)
-mesh = SubResource("CapsuleMesh_ae80x")
-
-[node name="pot3" type="MeshInstance3D" parent="." unique_id=1100264575]
-transform = Transform3D(0.575, 0, 0, 0, 0.575, 0, 0, 0, 0.575, -13, 1.1119804, -7)
 mesh = SubResource("CapsuleMesh_ae80x")
 
 [node name="pot5" type="MeshInstance3D" parent="." unique_id=1859839098]
@@ -177,3 +174,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0283375, 0.5507226, -25.81
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=662422780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
+
+[node name="pot_v02" parent="." unique_id=109998462 instance=ExtResource("8_fatx5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.716085, 0.5, -6.853845)

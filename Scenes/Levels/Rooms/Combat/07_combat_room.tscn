@@ -144,10 +144,10 @@ use_collision = true
 size = Vector3(21.437744, 1, 19.282013)
 
 [node name="CombatRoomBanner" parent="Model" unique_id=697335011 instance=ExtResource("6_os6uc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.792817, 3.3, -32.107075)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.792817, 5.1133957, -32.107075)
 
 [node name="CombatRoomBanner2" parent="Model" unique_id=297706412 instance=ExtResource("6_os6uc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1867437, 3.3, -32.107075)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1867437, 5.1133957, -32.107075)
 
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32.767)
@@ -169,7 +169,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.925304)
 transform = Transform3D(1.217268, 0, 0, 0, 1.217268, 0, 0, 0, 1.217268, -2.70504, 0, -10.975342)
 
 [node name="TreasureRoomBanner" parent="." unique_id=616297690 instance=ExtResource("8_m02dx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0877285, 3.3, -32.235847)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0877285, 5.1231394, -32.235847)
 
 [node name="TreasureRoomBanner2" parent="." unique_id=877758920 instance=ExtResource("8_m02dx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16708, 3.3, -32.235847)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.16708, 5.1231394, -32.235847)
