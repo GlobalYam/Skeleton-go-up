@@ -66,10 +66,7 @@ func _physics_process(delta):
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		%PlayerInteractComponent.interact()
-		if DebugUI.visible:
-			stats.base_max_health += 1
-			DebugUI.print(str(stats.total_max_health))
-	if Input.is_action_just_pressed("reset"):
+	if event.is_action_pressed("reset"):
 		kill()
 
 ## Takes all of the player's remaining health, so they die the normal way
