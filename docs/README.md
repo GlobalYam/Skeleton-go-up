@@ -46,7 +46,9 @@ document.
 11. **[Known problems](known-problems.md)** — the current issue register, with
     stable IDs, severity, evidence, and workarounds.
 12. **[Stats roadmap](stats-plan.md)** — the intended item-strategy and weapon
-    model. This is a plan, not a description of current behaviour.
+    model. This is a plan, not a description of current behaviour. Its companion,
+    the **[Character plan](character-plan.md)**, covers how players, enemies and
+    props share stats, health, attacks and the state machine.
 13. **[Developer notes](kaspers-notes.md)** — the original working notes,
     preserved and checked against the current tree.
 
@@ -103,6 +105,7 @@ room, forever. There is no win screen.
 | [Conventions](conventions.md) | What rules should new content follow? |
 | [Known problems](known-problems.md) | What is broken, missing, or misleading? |
 | [Stats roadmap](stats-plan.md) | What is the intended item/weapon design? |
+| [Character plan](character-plan.md) | How will players, enemies and props share stats, health and weapons? |
 | [Developer notes](kaspers-notes.md) | What did the original author observe? |
 | [Adding a room](guides/adding-rooms.md) | How do I add a complete new room? |
 | [Adding an item](guides/adding-items.md) | How do I add an item and make it obtainable? |

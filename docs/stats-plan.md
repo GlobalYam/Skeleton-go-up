@@ -11,7 +11,10 @@ rings that last between runs, run items that are lost on death, and weapons chos
 in the hub.
 
 This is a plan, not a description of working code. Agreed 2026-10-21 on branch
-`StrategySystem`. For what the code does today, read
+`StrategySystem`. On 2026-10-23 the [character plan](character-plan.md) changed
+where some pieces live: strategies move from `StrategyComponent` into a
+`StatsComponent`, current health into `HealthComponent`, and attack numbers into
+`WeaponData`. Where the two plans differ, the character plan wins. For what the code does today, read
 [Save and stats](save-and-stats.md), [Combat](combat.md) and
 [Inventory](inventory.md).
 
@@ -172,6 +175,10 @@ script and one `.tres`.
 
 ## 3. The strategy component
 
+> **Moving.** In chunk C1 of the [character plan](character-plan.md) this API moves
+> unchanged into `StatsComponent`, which also holds the bonuses and totals, and the
+> `StrategyComponent` node is deleted. The rules below still apply.
+
 `StrategyComponent` (`Scripts/Components/strategy_component.gd`) is a component node
 on every character that has stats: the player and every enemy. It is found the way
 `HealthComponent` is: `StrategyComponent.find_on(character)`, which returns null when the character has none,
@@ -253,12 +260,11 @@ strategies individually, as the source, when it spawns it, for example more
 damage at higher depth or a buff in challenge rooms. An enemy rebuilds its own
 duplicated stats the same way the player does.
 
-### Later: a shared character base class
+### The shared character base class
 
-The end goal is a `Character` base class for `Player` and `Enemy`, holding
-`stats`, `weapon` and a typed reference to the component. That needs team input
-first. It stays a component either way; only `find_on` changes, to
-`return character.strategies`, so no caller has to change.
+Decided 2026-10-23: a thin `Character` base class that only holds typed references
+to its components, with all behaviour in components that also work on props. See
+the [character plan](character-plan.md).
 
 ---
 
@@ -270,7 +276,8 @@ The weapon pulls the strategies from its owner's component on every attack, as B
 weapon reads `player.upgrades`:
 
 1. Spawn the `Attack` and fill in the weapon's own values (damage, tint, velocity).
-2. Copy the component's attack strategies onto `attack.strategies`.
+2. Copy the character's attack strategies onto `attack.strategies`, followed by
+   the weapon's own strategies (from its `WeaponData`).
 3. Call `on_spawn(attack)` on each one.
 
 The attack keeps its copy, so an item replaced mid-swing does not change an
@@ -306,14 +313,16 @@ enemies get the same behaviour for free.
 
 ## 6. Weapons
 
-A weapon is chosen in the hub. `WeaponData` holds the values that describe how it
-attacks.
+Weapons are planned in detail in the [character plan](character-plan.md#6-weapons).
+In short:
 
-- The `Weapon` component keeps no numbers of its own. It holds one `WeaponData`
-  and reads from it when it spawns an attack; attack strategies then change the
-  result.
-- The player's `WeaponData` is the one chosen in the hub, with a bare-hands default.
-  An enemy's is set in its scene.
+- `WeaponData` holds every attack number: damage, size, lifetime, distance,
+  forward speed, cooldown, windup, recovery, look, and a flag for ranged attacks
+  that break on walls. It also has its own attack strategies.
+- Each `WeaponComponent` holds one `WeaponData` and its own cooldown. The player has
+  a primary and a secondary, both chosen in the hub; a boss can have several.
+- Character stats no longer hold attack numbers. Item and ring bonuses to attack
+  become attack strategies that apply to every weapon.
 - There is one attack scene, sized from the weapon's `attack_size`. A new weapon
   is one `.tres` file.
 
@@ -324,13 +333,13 @@ attacks.
 | Number | Home | Changed by |
 | --- | --- | --- |
 | Max health, move speed, other character stats | The stats resource: `base_*` in the `.tres`, `bonus_*` rebuilt | Stat strategies from rings and run items |
-| Current health | The stats resource, later `HealthComponent` | Damage and healing |
+| Current health | The stats resource; `HealthComponent` from chunk C2 | Damage and healing |
 | Ring levels | `RingCollection`, saved | Buying a ring in the hub |
 | Cash | Saved with the rings | Kills during a run, spent in the hub |
 | Damage, size, lifetime, forward speed, swing sprite, tint | The `Attack`, filled from the weapon when it spawns | Attack strategies, `on_spawn` |
 | Damage one target takes | Worked out per hit | Attack strategies, `modify_hit_damage` |
-| Cooldown, spawn distance | The weapon (`WeaponData` after the weapon step) | Nothing yet |
-| Windup, recovery | `EnemyStats` | A different stats resource per enemy variant |
+| Cooldown, spawn distance | `WeaponData` from chunk W1, per weapon | Attack strategies |
+| Windup, recovery | `EnemyStats`; `CharacterStats` from C1; `WeaponData` from W1 | A different weapon per enemy or attack |
 | Strike frame | `EnemyAnimation` on the enemy scene | Set by hand per enemy |
 
 ---
@@ -341,7 +350,7 @@ attacks.
 | --- | --- | --- |
 | How items carry behaviour | A list of strategies on the item | One script per item, or fixed bonus fields |
 | Kinds of strategy | Stat strategies and attack strategies (spawn and hit hooks) | One effect class with every hook, or a separate hit strategy class |
-| Where a character keeps strategies | A `StrategyComponent`, later reached through a `Character` base class | Arrays on the stats resource |
+| Where a character keeps strategies | A `StatsComponent` (from C1, replacing `StrategyComponent`), reached through the thin `Character` base class | Arrays on the stats resource |
 | How strategies are removed | Each is tagged with its source; removing the source removes them; a group clears a whole run | Rebuilding everything from the inventory |
 | How the weapon gets them | Pulls from the component on every attack and copies them onto the attack | The owner pushing a list into the weapon |
 | When hit strategies run | In `Attack.on_hit`: `modify_hit_damage`, then `take_damage` | Inside `HealthComponent` |
@@ -353,7 +362,7 @@ attacks.
 | Hats | Any number stack in the head slot, as separate entries | One hat |
 | Other body slots | One item; a new one destroys the old | Swapping back to the bag |
 | Picking up | Press interact | Walking over it |
-| Weapons | Chosen in the hub, `WeaponData` not an item | An item in the hand slot |
+| Weapons | Chosen in the hub, `WeaponData` not an item; a primary and a secondary `WeaponComponent` for the player | An item in the hand slot |
 
 ### Still open
 
@@ -371,13 +380,14 @@ attacks.
 - **Order after loading.** Only matters if run items are saved mid-run.
 - **Unused stats.** Defence, crit, i-frames and life steal need a strategy or a
   combat step before they mean anything. Removing them is cleaner than showing them.
-- **The `Character` base class.** Waiting on the team.
 
 ---
 
 ## Steps
 
 Each step is small enough to review on its own and leaves the game playable.
+Chunks C1 to C4 of the [character plan](character-plan.md#order) come before step
+3; that page has the full order.
 
 | # | Step | State |
 | --- | --- | --- |
@@ -385,10 +395,10 @@ Each step is small enough to review on its own and leaves the game playable.
 | 2 | `Strategy`, `StatStrategy`, `StatBonusStrategy` and `StrategyComponent` with sources and groups. Component on the player; every `bonus_*` converted; equip and unequip add and remove sources; health clamped; `ItemEffect` deleted | Done |
 | 3 | Run equipment rules: stacking and merging removed, hats stack in the head slot, equipping destroys the old item, pickup by interact, `clear_group(StrategyComponent.Group.RUN)` when a run ends | Not started |
 | 4 | Rings: `RingData`, `RingCollection` with levels, saved with cash; rings leave the inventory slots. The hub shop comes after | Not started |
-| 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Not started |
-| 6 | Component on enemy scenes; the spawner gives each enemy its strategies | Not started, needs the run flow spawner |
-| 7 | Weapons chosen in the hub: `Weapon` reads `WeaponData`, attack size from the weapon, attack bonus moves to an attack strategy | Not started |
-| 8 | Remove unused stats, move current health into `HealthComponent` | Not started |
+| 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Not started. Part of chunk W1 in the character plan |
+| 6 | The spawner gives each enemy its strategies, through `enemy.stats` (no scene change after C1) | Not started, needs the run flow spawner |
+| 7 | Weapons chosen in the hub: `Weapon` reads `WeaponData`, attack size from the weapon, attack bonus moves to an attack strategy | Not started. Chunk W1 (one weapon) and W2 (secondary weapon, hub choice) in the character plan |
+| 8 | ~~Remove unused stats, move current health into `HealthComponent`~~ | Dropped: current health moves in chunk C2; unused stats stay an open point |
 
 ### Working alongside this
 
@@ -397,4 +407,6 @@ Each step is small enough to review on its own and leaves the game playable.
 - Do not add rings as `EquipmentData`; step 4 gives them their own resource.
 - Do not add Hand-slot content until the weapon step decides what the slot is.
 - Keep new per-weapon attack numbers out of the `Weapon` component; they belong in
-  `WeaponData` once step 7 lands.
+  `WeaponData` once chunk W1 lands.
+- Do not add new code that reads `StrategyComponent`, `EnemyStats` or
+  `stats.current_health`; chunks C1 and C2 replace them.

@@ -124,6 +124,7 @@ Start at [docs/README.md](docs/README.md).
 | [Conventions](docs/conventions.md) | Naming, scene ownership, layers, resource identity, testing |
 | [Known problems](docs/known-problems.md) | Current issue register with severity and evidence |
 | [Stats roadmap](docs/stats-plan.md) | Intended item-effect and weapon model; clearly not implemented |
+| [Character plan](docs/character-plan.md) | Planned shared components for players, enemies and props; weapons; chunk order |
 | [Developer notes](docs/kaspers-notes.md) | Design ideas and observations kept from the original notes |
 | [Adding rooms](docs/guides/adding-rooms.md) | Editor workflow for a complete new room |
 | [Adding items](docs/guides/adding-items.md) | Editor workflow for item resources, pickups, and loot |
