@@ -49,6 +49,9 @@ transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -16.
 [node name="Coffin2" parent="_Meshes" unique_id=396683427 instance=ExtResource("3_y075r")]
 transform = Transform3D(-0.52490926, 0, 1.9298886, 0, 2, 0, -1.9298886, 0, -0.52490926, -16.213058, 0, -5.5789304)
 
+[node name="Coffin4" parent="_Meshes" unique_id=1354950196 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.43926266, -0.22040443, 3.969694, -1.7938849, 3.575189, 2.3523958e-07, -3.5481017, -1.7802935, -0.49145678, -23.195827, -1.6089172, -11.77094)
+
 [node name="Pillar" parent="_Meshes" unique_id=1443205138 instance=ExtResource("2_m18bl")]
 transform = Transform3D(4.647909, 0, 0, 0, 4.647909, 0, 0, 0, 4.647909, -15, -28.382023, -15)
 
@@ -78,6 +81,12 @@ material_override = ExtResource("2_08lpd")
 use_collision = true
 size = Vector3(30, 1, 30)
 
+[node name="Floor2" type="CSGBox3D" parent="_Meshes/Floor" unique_id=1271496162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.685823, 0, 0)
+material_override = ExtResource("2_08lpd")
+use_collision = true
+size = Vector3(30, 1, 30)
+
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Meshes/Floor" unique_id=1777292305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.564477, 0)
 radius = 11.0
@@ -91,8 +100,11 @@ radius = 8.0
 height = 20.0
 sides = 18
 
-[node name="Coffin4" parent="_Meshes" unique_id=1354950196 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.43926266, -0.22040443, 3.969694, -1.7938849, 3.575189, 2.3523958e-07, -3.5481017, -1.7802935, -0.49145678, -23.195827, -1.6089172, -11.77094)
+[node name="Coffin5" parent="_Meshes" unique_id=795617707 instance=ExtResource("3_y075r")]
+transform = Transform3D(-3.4261298, -1.7190931, 2.335713, -2.0130913, 4.012065, 2.4584938e-07, -2.0876536, -1.0474998, -3.833229, -30.796825, 4.2083654, -0.31250477)
+
+[node name="coffin_top4" parent="_Meshes" unique_id=1668759092 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(-2.127736, -1.449561, 1.3471968, -1.890464, 2.0737317, -0.75446314, -0.5850735, -1.4289298, -2.4615595, -28.12959, 3.0041409, -9.949175)
 
 [node name="_Collissions" type="Node3D" parent="." unique_id=166834345]
 visible = false
