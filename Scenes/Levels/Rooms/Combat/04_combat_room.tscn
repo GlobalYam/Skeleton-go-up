@@ -6,7 +6,6 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="6_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_876xo"]
-[ext_resource type="Texture2D" uid="uid://dalpdofpefn6o" path="res://Assets/2D/decals/floor_decoration_01.png" id="7_876xo"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_saldv"]
 height = 3.0
@@ -178,20 +177,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0283375, 0.5507226, -25.81
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=662422780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
-
-[node name="Node3D" type="Node3D" parent="." unique_id=238117737]
-transform = Transform3D(2.9451456, 0, 0, 0, 2.9451456, 0, 0, 0, 2.9451456, 0, 0, -2.7126842)
-
-[node name="Decal" type="Decal" parent="Node3D" unique_id=639747010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5407715, 0)
-size = Vector3(2, 3.081543, 7.3415527)
-texture_albedo = ExtResource("7_876xo")
-upper_fade = 0.007104937
-lower_fade = 0.031533595
-
-[node name="Decal2" type="Decal" parent="Node3D" unique_id=1805793113]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5407715, 0)
-size = Vector3(2, 3.081543, 7.3415527)
-texture_albedo = ExtResource("7_876xo")
-upper_fade = 0.007104937
-lower_fade = 0.031533595
