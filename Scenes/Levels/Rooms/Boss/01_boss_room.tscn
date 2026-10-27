@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_bjdc4"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_ekbj4"]
+[ext_resource type="PackedScene" uid="uid://cwvxnnn4ioaso" path="res://Assets/3D/asset_scenes/pillar_2.tscn" id="2_wipix"]
+[ext_resource type="PackedScene" uid="uid://dsal4mliwt24h" path="res://Assets/3D/asset_scenes/pillar_damaged.tscn" id="3_gbvvc"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="3_k4ukw"]
+[ext_resource type="PackedScene" uid="uid://rx5oksh2sjvq" path="res://Assets/3D/asset_scenes/pillar_destroyed.tscn" id="4_0cp3m"]
 [ext_resource type="PackedScene" uid="uid://c5wohpo6566ib" path="res://Scenes/Characters/Enemies/ghost_enemy.tscn" id="4_de8hr"]
 [ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Assets/Skeleton/skeleton.tscn" id="5_4gd3c"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="5_de8hr"]
@@ -28,6 +31,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64179, 0.5507226, -3.813817
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 23.093271)
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1106173384]
+
+[node name="pillar_2" parent="_Meshes" unique_id=1875788524 instance=ExtResource("2_wipix")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, -10)
+
+[node name="pillar_damaged" parent="_Meshes" unique_id=1163181106 instance=ExtResource("3_gbvvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13230145, 1, 15.575596)
+
+[node name="pillar_destroyed" parent="_Meshes" unique_id=673610387 instance=ExtResource("4_0cp3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9227357, 1.7889516, 14.268312)
 
 [node name="foreboding_statue" parent="_Meshes" unique_id=1893705120 instance=ExtResource("6_k4ukw")]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0.18563843, -23.520512, -45.603714)

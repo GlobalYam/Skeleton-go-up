@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_44xah"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_08lpd"]
+[ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/asset_scenes/pillar.tscn" id="2_m18bl"]
+[ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="2_xbsa1"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="3_rdth3"]
+[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="3_y075r"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
 vertices = PackedVector3Array(-14.5, 0.5, -1, -8.25, 0.5, -0.75, -8, 0.5, -3, -4, 0.5, -7.5, 0, 0.5, -8.25, 0, 0.5, -14.5, -9.75, 0.5, -14.5, -10, 0.5, -12.75, -6.25, 0.5, -5.75, -11.25, 0.5, -11, -12.75, 0.5, -10, -14.5, 0.5, -9.75, 8, 0.5, -3, 8.25, 0.5, 0.75, 14.5, 0.5, 1, 4, 0.5, -7.5, 10, 0.5, -12.75, 9.75, 0.5, -14.5, 12.75, 0.5, -10, 11, 0.5, -11.25, 6.5, 0.5, -5.5, 14.5, 0.5, -9.75, -8, 0.5, 3, 0, 0.5, 14.5, 0, 0.5, 8.25, -4, 0.5, 7.5, -10, 0.5, 12.75, -9.75, 0.5, 14.5, -12.75, 0.5, 10, -11.25, 0.5, 11, -6.5, 0.5, 5.5, -14.5, 0.5, 9.75, 8, 0.5, 3, 4, 0.5, 7.5, 9.75, 0.5, 14.5, 10, 0.5, 12.75, 6.25, 0.5, 5.75, 11, 0.5, 11.25, 12.75, 0.5, 10, 14.5, 0.5, 9.75)
@@ -31,15 +34,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28475046, 14.854632)
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1259615954]
 
+[node name="coffin_top2" parent="_Meshes" unique_id=1252085657 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(-0.65365726, 1.6392815, -3.5896368, 0.2936767, 3.6486652, 1.6127607, 3.9352877, 0, -0.71659875, -21.501856, 5.2101746, 5.871795)
+
+[node name="coffin_top3" parent="_Meshes" unique_id=1923902794 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(0.8672363, 3.5106163, -0.8512918, -3.5799468, 0.95226145, 0.2800034, 0.48280936, 0.75497997, 3.6052907, -4.9224334, -7.6634464, -0.47433853)
+
+[node name="Coffin3" parent="_Meshes" unique_id=1482195399 instance=ExtResource("3_y075r")]
+transform = Transform3D(5.2453663e-07, 0, 4, 0, 4, 0, -4, 0, 5.2453663e-07, -23.195827, -1.6089172, 6.9763703)
+
+[node name="Coffin" parent="_Meshes" unique_id=182528880 instance=ExtResource("3_y075r")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -16.213058, 0, 5.7346015)
+
+[node name="Coffin2" parent="_Meshes" unique_id=396683427 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.52490926, 0, 1.9298886, 0, 2, 0, -1.9298886, 0, -0.52490926, -16.213058, 0, -5.5789304)
+
+[node name="Pillar" parent="_Meshes" unique_id=1443205138 instance=ExtResource("2_m18bl")]
+transform = Transform3D(4.647909, 0, 0, 0, 4.647909, 0, 0, 0, 4.647909, -15, -28.382023, -15)
+
+[node name="Pillar2" parent="_Meshes" unique_id=877628142 instance=ExtResource("2_m18bl")]
+transform = Transform3D(4.647909, 0, 0, 0, 4.647909, 0, 0, 0, 4.647909, 15, -28.382, -15)
+
+[node name="Pillar3" parent="_Meshes" unique_id=1963141452 instance=ExtResource("2_m18bl")]
+transform = Transform3D(4.647909, 0, 0, 0, 4.647909, 0, 0, 0, 4.647909, -15, -28.382, 15)
+
 [node name="CSGCylinder3D5" type="CSGCylinder3D" parent="_Meshes" unique_id=1335639257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -15)
-use_collision = true
-radius = 5.0
-height = 40.0
-sides = 16
-
-[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="_Meshes" unique_id=79849705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -15)
+visible = false
 use_collision = true
 radius = 5.0
 height = 40.0
@@ -49,13 +70,6 @@ sides = 16
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -9.760132, 15)
 radius = 5.0
 height = 20.479736
-sides = 16
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Meshes" unique_id=985560576]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 15)
-use_collision = true
-radius = 5.0
-height = 40.0
 sides = 16
 
 [node name="Floor" type="CSGBox3D" parent="_Meshes" unique_id=2046629543]
@@ -76,6 +90,9 @@ operation = 2
 radius = 8.0
 height = 20.0
 sides = 18
+
+[node name="Coffin4" parent="_Meshes" unique_id=1354950196 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.43926266, -0.22040443, 3.969694, -1.7938849, 3.575189, 2.3523958e-07, -3.5481017, -1.7802935, -0.49145678, -23.195827, -1.6089172, -11.77094)
 
 [node name="_Collissions" type="Node3D" parent="." unique_id=166834345]
 visible = false
