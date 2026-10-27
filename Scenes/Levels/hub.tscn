@@ -231,7 +231,7 @@ transform = Transform3D(1.8405902, 0, -0.7824497, 0, 2, 0, 0.7824497, 0, 1.84059
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4481292, 0.071466506, 5.4116855)
 
 [node name="Items" type="Node3D" parent="." unique_id=1050819663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4591904, 1.0000005, 0.12955809)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.815659, 1.000001, 5.0773163)
 
 [node name="SwordPickup" parent="Items" unique_id=49424805 instance=ExtResource("7_pickup")]
 item_data = ExtResource("item_Sword")
