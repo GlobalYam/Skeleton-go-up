@@ -42,9 +42,6 @@ graph_offset = Vector2(-341, -81)
 bones/0/rotation = Quaternion(0.54924995, -0.4975685, -0.49756855, -0.45075014)
 bones/1/rotation = Quaternion(0.56650025, 0.47845197, 0.49257332, -0.4555577)
 
-[node name="Skelepro_001" parent="." index="4" unique_id=1396588778]
-transform = Transform3D(1.419385, -3.2034078e-17, -1.6322339e-18, 3.2034075e-17, 1.4120339, 0.14426865, -1.6322162e-18, -0.14426865, 1.4120339, 7.271709e-12, 0.9531628, 0.2099944)
-
 [node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(2067642132) index="0" unique_id=1692343451]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
