@@ -6,7 +6,8 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gto3b"]
 render_priority = 0
 shader = ExtResource("2_ww6ti")
-shader_parameter/ColorParameter = Color(0.8509804, 0.43529412, 0, 1)
+shader_parameter/color = Color(3.7598429, 1.2103559, 0, 1)
+shader_parameter/anim_speed = Vector2(0, 0.418)
 
 [node name="Node3D" type="Node3D" unique_id=1268232340]
 
