@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://coxvw26i0avre"]
+
+[ext_resource type="ArrayMesh" uid="uid://c0gqaplsjdplm" path="res://Assets/3D/import/fireball/fireball_meshobj.obj" id="1_0y7kn"]
+[ext_resource type="Shader" uid="uid://cswxldyo2itg4" path="res://Assets/3D/import/fireball/fireball_shader.tres" id="2_ww6ti"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gto3b"]
+render_priority = 0
+shader = ExtResource("2_ww6ti")
+shader_parameter/ColorParameter = Color(0.8509804, 0.43529412, 0, 1)
+
+[node name="Node3D" type="Node3D" unique_id=1268232340]
+
+[node name="FireballMeshobj" type="MeshInstance3D" parent="." unique_id=338062596]
+cast_shadow = 0
+mesh = ExtResource("1_0y7kn")
+surface_material_override/0 = SubResource("ShaderMaterial_gto3b")
