@@ -1,3 +1,17 @@
-[gd_scene format=3 uid="uid://dsal4mliwt24h"]
+[gd_scene format=3 uid="uid://45ew17o42l0y"]
 
-[node name="PillarDamaged" type="Node3D" unique_id=1680968863]
+[ext_resource type="PackedScene" uid="uid://d1x86fxryg46g" path="res://Assets/3D/import/pillars/pillar_damaged.fbx" id="1_iv7u5"]
+[ext_resource type="Texture2D" uid="uid://chuo3sb4y78s7" path="res://Assets/3D/import/pillars/pillar_damaged_pillar_01_DefaultMaterial_BaseColor.png" id="2_wy1mf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wy1mf"]
+shading_mode = 0
+albedo_texture = ExtResource("2_wy1mf")
+texture_filter = 2
+
+[node name="pillar_damaged" unique_id=122302565 instance=ExtResource("1_iv7u5")]
+
+[node name="pillar_03" parent="." index="0" unique_id=1048113324]
+surface_material_override/0 = SubResource("StandardMaterial3D_wy1mf")
+
+[node name="pillar_03-col" parent="." index="1" unique_id=1417161949]
+visible = false

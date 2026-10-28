@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://dx4aj7gktr7bp"]
-
-[ext_resource type="PackedScene" uid="uid://do02vu5hhxc4p" path="res://Assets/3D/import/pillars/pillar_1.glb" id="1_2nwsb"]
-
-[node name="Pillar" type="Node3D" unique_id=1443205138]
-
-[node name="pillar_1" parent="." unique_id=2056674868 instance=ExtResource("1_2nwsb")]
-transform = Transform3D(2.945, 0, 0, 0, 2.945, 0, 0, 0, 2.945, 3.3880782, 0, 0)

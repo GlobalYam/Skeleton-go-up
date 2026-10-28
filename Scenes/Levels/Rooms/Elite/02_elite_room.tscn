@@ -2,13 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_ndn5v"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_4vpxw"]
+[ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="2_6ghrq"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_miqmn"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_gah63"]
+[ext_resource type="PackedScene" uid="uid://cwqkt6n62onxr" path="res://Assets/3D/asset_scenes/pillar_destroyed.tscn" id="3_tw0f7"]
+[ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="4_0jnva"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="5_4vpxw"]
 [ext_resource type="PackedScene" uid="uid://c5wohpo6566ib" path="res://Scenes/Characters/Enemies/ghost_enemy.tscn" id="6_obex4"]
 [ext_resource type="PackedScene" uid="uid://5dtfjrd0r5cp" path="res://Assets/3D/asset_scenes/rampart_wall.tscn" id="7_ict1k"]
 [ext_resource type="PackedScene" uid="uid://gjjcivv14o5q" path="res://Assets/3D/asset_scenes/rampart_tower.tscn" id="8_f86ld"]
 [ext_resource type="PackedScene" uid="uid://dnkb853238dw6" path="res://Assets/3D/asset_scenes/dungeon_door.tscn" id="9_ict1k"]
+[ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="12_064u1"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
 vertices = PackedVector3Array(-4.4999995, 0.5, -14.5, -4.4999995, 0.5, 32.25, 4.5000005, 0.5, 32.25, 4.5000005, 0.5, -14.5)
@@ -33,6 +37,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.819393, 0.5507226, -10.06
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1417097339]
 
+[node name="torch2" parent="_Meshes" unique_id=423591546 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -4.022214, 2.5317278, 23.363798)
+
+[node name="torch3" parent="_Meshes" unique_id=1277758113 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -4.0222135, 2.5317278, 32.015602)
+
+[node name="pillar_destroyed" parent="_Meshes" unique_id=1191019354 instance=ExtResource("3_tw0f7")]
+transform = Transform3D(2.3849761e-08, 0, 2, 0, 2, 0, -2, 0, 2.3849761e-08, -5.163768, -0.017386913, -6.7197886)
+
+[node name="pillar_01" parent="_Meshes" unique_id=613522275 instance=ExtResource("4_0jnva")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -4.8849187, 1.4305115e-06, -14.906612)
+
 [node name="rampart_tower" parent="_Meshes" unique_id=1762843504 instance=ExtResource("8_f86ld")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5110416, 43)
 
@@ -55,10 +71,10 @@ use_collision = true
 size = Vector3(7.090332, 19.569336, 53.41491)
 
 [node name="Wall2" type="CSGBox3D" parent="_Meshes/Wall" unique_id=1713916932]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -30.204224, 0, 23.117594)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -22.801432, 0, 23.117594)
 material_override = ExtResource("3_gah63")
 use_collision = true
-size = Vector3(7.090332, 19.569336, 53.543514)
+size = Vector3(7.090332, 19.569336, 38.73793)
 
 [node name="greeble" type="CSGBox3D" parent="_Meshes/Wall" unique_id=1986200385]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 3.0834541, 8.941252, -7.097641)
@@ -91,7 +107,7 @@ material_override = ExtResource("3_gah63")
 size = Vector3(23.637512, 11.119141, 14.506409)
 
 [node name="DungeonDoor" parent="_Meshes" unique_id=206758089 instance=ExtResource("9_ict1k")]
-transform = Transform3D(2.7553165, 0, 0, 0, 2.7553165, 0, 0, 0, 2.7553165, -0.35804462, 0.042496204, -14.6592655)
+transform = Transform3D(2.7553165, 0, 0, 0, 2.7553165, 0, 0, 0, 2.7553165, -0.09178686, 0.042496204, -14.6592655)
 
 [node name="rampart_wall" parent="_Meshes" unique_id=950236552 instance=ExtResource("7_ict1k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.043, 5.5422177, 0.2430582, 34.060997)
@@ -153,16 +169,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -41.848175)
 [node name="rampart_wall10" parent="_Meshes/rampart_wall2" unique_id=1013498011 instance=ExtResource("7_ict1k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -47.062416)
 
+[node name="pillar_02" parent="_Meshes" unique_id=1740870117 instance=ExtResource("4_0jnva")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4.748652, 1.4305115e-06, -14.906612)
+
+[node name="pillar_03" parent="_Meshes" unique_id=769536593 instance=ExtResource("4_0jnva")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -4.8849187, 1.4305115e-06, 23.33754)
+
+[node name="pillar_04" parent="_Meshes" unique_id=78509009 instance=ExtResource("4_0jnva")]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, -4.8849187, 1.4305115e-06, 32.027126)
+
+[node name="torch4" parent="_Meshes" unique_id=1922836745 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -4.022215, 2.5317278, -6.734498)
+
 [node name="_Enemies" type="Node3D" parent="." unique_id=362435584]
 
 [node name="Gargoyle3" parent="_Enemies" unique_id=1893705120 instance=ExtResource("5_4vpxw")]
 transform = Transform3D(-0.99999976, 0, 0.0006612221, 0, 1, 0, -0.0006612221, 0, -0.99999976, -0.013379812, 0.3539517, 43.247227)
 
 [node name="Gargoyle" parent="_Enemies" unique_id=682105960 instance=ExtResource("5_4vpxw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5597274, 0.27404144, -13.700478)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5597274, 0.27404144, -13.070592)
 
 [node name="Gargoyle2" parent="_Enemies" unique_id=331257977 instance=ExtResource("5_4vpxw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.389119, 0.27404144, -13.700478)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.389119, 0.27404144, -13.064927)
+
+[node name="training_dummy" parent="_Enemies" unique_id=793531259 instance=ExtResource("12_064u1")]
+transform = Transform3D(1.7320505, 0, 1.0000005, 0, 2, 0, -1.0000005, 0, 1.7320505, -2.7523432, 2.861023e-06, 37.76093)
+
+[node name="training_dummy4" parent="_Enemies" unique_id=830795591 instance=ExtResource("12_064u1")]
+transform = Transform3D(0.99999946, 0, 1.7320513, 0, 2, 0, -1.7320513, 0, 0.99999946, -5.3582945, 2.861023e-06, 40.2982)
 
 [node name="Ghost" parent="_Enemies" unique_id=1146705824 instance=ExtResource("6_obex4")]
 transform = Transform3D(-0.99977386, 0, 0.02126566, 0, 1, 0, -0.02126566, 0, -0.99977386, -0.1963377, 0.5000019, -9.06181)
