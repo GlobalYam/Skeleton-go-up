@@ -67,8 +67,8 @@ transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0.58335817)
 [node name="Gargoyle" type="MeshInstance3D" parent="gargoyle_static" unique_id=256499848]
 mesh = SubResource("ArrayMesh_rorsk")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="gargoyle_static/Gargoyle" unique_id=1608864]
+[node name="StaticBody3D" type="StaticBody3D" parent="gargoyle_static/Gargoyle" unique_id=1325351285]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.3841858e-07, 0.70612955, -0.056985497)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="gargoyle_static/Gargoyle/StaticBody3D" unique_id=1132436437]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="gargoyle_static/Gargoyle/StaticBody3D" unique_id=452027515]
 shape = SubResource("CapsuleShape3D_l0iyb")

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://4o1i1e7sb5md"]
 
+[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="1_hhyfr"]
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kp0do"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_0jmyr"]
 [ext_resource type="PackedScene" uid="uid://by7dod8et8v4w" path="res://Assets/3D/asset_scenes/pot_01.tscn" id="2_fhib6"]
-[ext_resource type="PackedScene" uid="uid://bl26u7860es8i" path="res://Assets/3D/asset_scenes/coffin_bottom.tscn" id="4_shpfa"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="5_tsogi"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ae80x"]
@@ -55,25 +55,22 @@ radius = 1.6845703
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.0013385, -19)
 size = Vector3(4, 1, 7)
 
-[node name="coffin8" parent="." unique_id=1147588792 instance=ExtResource("4_shpfa")]
+[node name="Coffin" parent="." unique_id=1482195399 instance=ExtResource("1_hhyfr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 10)
 
-[node name="coffin2" parent="." unique_id=387730434 instance=ExtResource("4_shpfa")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 10)
-
-[node name="coffin3" parent="." unique_id=1136598138 instance=ExtResource("4_shpfa")]
+[node name="Coffin2" parent="." unique_id=1543794412 instance=ExtResource("1_hhyfr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 10)
 
-[node name="coffin4" parent="." unique_id=218261583 instance=ExtResource("4_shpfa")]
+[node name="Coffin3" parent="." unique_id=2085532735 instance=ExtResource("1_hhyfr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
 
-[node name="coffin5" parent="." unique_id=1234264056 instance=ExtResource("4_shpfa")]
+[node name="Coffin4" parent="." unique_id=278594032 instance=ExtResource("1_hhyfr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
 
-[node name="coffin6" parent="." unique_id=1665943359 instance=ExtResource("4_shpfa")]
+[node name="Coffin5" parent="." unique_id=1539195927 instance=ExtResource("1_hhyfr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -10)
 
-[node name="coffin7" parent="." unique_id=961824493 instance=ExtResource("4_shpfa")]
+[node name="Coffin6" parent="." unique_id=2123259157 instance=ExtResource("1_hhyfr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -10)
 
 [node name="Pot" parent="." unique_id=38588248 instance=ExtResource("2_fhib6")]

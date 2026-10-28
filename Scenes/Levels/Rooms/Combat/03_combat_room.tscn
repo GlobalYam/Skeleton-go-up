@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_44xah"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_08lpd"]
-[ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/asset_scenes/pillar.tscn" id="2_m18bl"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="2_xbsa1"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="3_rdth3"]
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="3_y075r"]
@@ -52,15 +51,6 @@ transform = Transform3D(-0.52490926, 0, 1.9298886, 0, 2, 0, -1.9298886, 0, -0.52
 
 [node name="Coffin4" parent="_Meshes" unique_id=1354950196 instance=ExtResource("3_y075r")]
 transform = Transform3D(0.27454808, -0.085095026, 3.9896595, -0.09201933, 3.997892, 0.09160299, -3.9895055, -0.0980688, 0.27244598, -23.51659, 0.11530167, -13.083548)
-
-[node name="Pillar" parent="_Meshes" unique_id=1443205138 instance=ExtResource("2_m18bl")]
-transform = Transform3D(4.647909, 0, 0, 0, 4.647909, 0, 0, 0, 4.647909, -15, -28.382023, -15)
-
-[node name="Pillar2" parent="_Meshes" unique_id=877628142 instance=ExtResource("2_m18bl")]
-transform = Transform3D(4.647909, 0, 0, 0, 4.647909, 0, 0, 0, 4.647909, 15, -28.382, -15)
-
-[node name="Pillar3" parent="_Meshes" unique_id=1963141452 instance=ExtResource("2_m18bl")]
-transform = Transform3D(4.647909, 0, 0, 0, 4.647909, 0, 0, 0, 4.647909, -15, -28.382, 15)
 
 [node name="CSGCylinder3D5" type="CSGCylinder3D" parent="_Meshes" unique_id=1335639257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -15)
