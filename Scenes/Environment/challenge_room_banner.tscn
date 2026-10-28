@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://danuhau7v0rfe"]
 
 [ext_resource type="PackedScene" uid="uid://b2r0qgjjuho5y" path="res://Assets/3D/import/banners/banner.glb" id="1_kj04t"]
+[ext_resource type="PackedScene" uid="uid://euwtjx25a757" path="res://Assets/3D/import/banners/banner_rod.tscn" id="2_m2xux"]
 [ext_resource type="Material" uid="uid://bb4qk2s8pt17n" path="res://Assets/3D/import/banners/challenge_banner.tres" id="2_p3kmf"]
 
 [node name="banner" unique_id=1898102527 instance=ExtResource("1_kj04t")]
 
-[node name="Armature" parent="." index="0" unique_id=40705137]
+[node name="banner_rod2" parent="." index="0" unique_id=1153747556 instance=ExtResource("2_m2xux")]
+
+[node name="Armature" parent="." index="1" unique_id=40705137]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 
 [node name="Skeleton3D" parent="Armature" index="0" unique_id=224572011]
