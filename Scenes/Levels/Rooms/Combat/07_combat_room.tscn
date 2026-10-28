@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Scenes/Environment/combat_room_banner.tscn" id="6_os6uc"]
 [ext_resource type="PackedScene" uid="uid://brepq8ykkbkfl" path="res://Scenes/Environment/treasure_room_banner.tscn" id="8_m02dx"]
 [ext_resource type="Material" uid="uid://d2oqro40vur4n" path="res://Assets/Materials/door.tres" id="9_ikxdb"]
+[ext_resource type="ArrayMesh" uid="uid://dm4fxqbh1lpc3" path="res://Assets/3D/import/combat_rooms/07_combat_room.mtl.obj" id="10_ktfor"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ktfor"]
 
@@ -31,41 +32,49 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6
 
 [node name="walls" type="CSGBox3D" parent="Model" unique_id=2113017045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1510038, 1.7280579, 25.667702)
+visible = false
 size = Vector3(1, 5.4697266, 4.71167)
 material = ExtResource("4_bg6do")
 
 [node name="walls2" type="CSGBox3D" parent="Model" unique_id=222048386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.100125, 1.7280579, -26.470554)
+visible = false
 material_override = ExtResource("4_bg6do")
 size = Vector3(1, 5.4697266, 13.5060425)
 
 [node name="walls7" type="CSGBox3D" parent="Model" unique_id=189737415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.675687, 1.7280579, -37.682346)
+visible = false
 material_override = ExtResource("4_bg6do")
 size = Vector3(1, 5.4697266, 9.7691345)
 
 [node name="walls8" type="CSGBox3D" parent="Model" unique_id=1393415445]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.251748, 1.7280579, -37.682346)
+visible = false
 material_override = ExtResource("4_bg6do")
 size = Vector3(1, 5.4697266, 9.7691345)
 
 [node name="walls3" type="CSGBox3D" parent="Model" unique_id=642101]
 transform = Transform3D(0.3826209, 0, 0.9239054, 0, 1, 0, -0.9239054, 0, 0.3826209, -10.36157, 1.7280579, 20.663038)
+visible = false
 material_override = ExtResource("4_bg6do")
 size = Vector3(1, 5.4697266, 16.25232)
 
 [node name="walls4" type="CSGBox3D" parent="Model" unique_id=1406652323]
 transform = Transform3D(0.3826834, 0, -0.92387944, 0, 1, 0, 0.92387944, 0, 0.3826834, -14.322704, 1.7280579, -18.711657)
+visible = false
 material_override = ExtResource("4_bg6do")
 size = Vector3(1, 5.4697266, 7.6491547)
 
 [node name="walls5" type="CSGBox3D" parent="Model" unique_id=872231441]
 transform = Transform3D(0.92387944, 0, 0.38268343, 0, 1, 0, -0.38268343, 0, 0.92387944, -21.254496, 1.7280579, 8.874969)
+visible = false
 material_override = ExtResource("4_bg6do")
 size = Vector3(1, 5.4697266, 19.582703)
 
 [node name="walls6" type="CSGBox3D" parent="Model" unique_id=2052127153]
 transform = Transform3D(0.9238794, 0, -0.3826834, 0, 1, 0, 0.3826834, 0, 0.9238794, -21.33501, 1.7280579, -8.652235)
+visible = false
 material_override = ExtResource("4_bg6do")
 size = Vector3(1, 5.4697266, 19.582703)
 
@@ -164,3 +173,8 @@ transform = Transform3D(1.2270321, 0, 0, 0, -8.2660925e-08, -2.1592956, 0, 1.891
 material_override = ExtResource("9_ikxdb")
 transparency = 1.0
 mesh = SubResource("PlaneMesh_ktfor")
+
+[node name="07CombatRoom_mtl" type="MeshInstance3D" parent="." unique_id=1543014509]
+mesh = ExtResource("10_ktfor")
+surface_material_override/0 = ExtResource("4_g6ndp")
+surface_material_override/1 = ExtResource("4_bg6do")

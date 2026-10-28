@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="4_1jd5j"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="4_47s1i"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="5_3ahrn"]
+[ext_resource type="ArrayMesh" uid="uid://bb1grdfeq4nxa" path="res://Assets/3D/import/combat_rooms/08_combat_room.obj" id="7_1v8m6"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="8_f8srw"]
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_y3qmm")
@@ -114,3 +116,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.6
 
 [node name="Gargoyle7" parent="." unique_id=525134484 instance=ExtResource("4_1jd5j")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.650877, 0, 0.000180343)
+
+[node name="08CombatRoom" type="MeshInstance3D" parent="." unique_id=930985957]
+mesh = ExtResource("7_1v8m6")
+surface_material_override/0 = ExtResource("4_47s1i")
+surface_material_override/1 = ExtResource("8_f8srw")

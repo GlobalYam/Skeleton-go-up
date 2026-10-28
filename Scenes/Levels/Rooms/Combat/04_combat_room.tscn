@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_876xo"]
 [ext_resource type="PackedScene" uid="uid://br5jxhi7easam" path="res://Scenes/Environment/pot_v01.tscn" id="6_yh70u"]
 [ext_resource type="PackedScene" uid="uid://h1uq2jhd0gae" path="res://Scenes/Environment/pot_v02.tscn" id="8_fatx5"]
+[ext_resource type="ArrayMesh" uid="uid://iwve46oh5dhj" path="res://Assets/3D/import/combat_rooms/04_combat_room.obj" id="9_fatx5"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_saldv"]
 height = 3.0
@@ -43,6 +44,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.242, 0, -18.955)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1773115148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81377697, 0)
+visible = false
 navigation_mesh = SubResource("NavigationMesh_saldv")
 
 [node name="side_wall2" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=527910281]
@@ -177,3 +179,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
 
 [node name="pot_v02" parent="." unique_id=109998462 instance=ExtResource("8_fatx5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.716085, 0.5, -6.853845)
+
+[node name="04CombatRoom" type="MeshInstance3D" parent="." unique_id=717268589]
+mesh = ExtResource("9_fatx5")
+surface_material_override/0 = ExtResource("5_5ed5t")
+surface_material_override/1 = ExtResource("3_gy3fa")
