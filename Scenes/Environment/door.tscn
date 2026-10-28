@@ -2,12 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="1_ao6xv"]
 [ext_resource type="Material" uid="uid://d2oqro40vur4n" path="res://Assets/Materials/door.tres" id="2_24jfw"]
-[ext_resource type="Material" uid="uid://bpqqhqicdm17o" path="res://Assets/Materials/door_hallway.tres" id="3_q6vgv"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_ae80x"]
-size = Vector3(1.4838257, 2.852417, 4.1853027)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vhbs2"]
 render_priority = 1
@@ -19,6 +15,8 @@ stencil_compare = 5
 [sub_resource type="BoxMesh" id="BoxMesh_saldv"]
 size = Vector3(6.7539063, 3.3695679, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_akqfp"]
+
 [node name="Door" type="Node3D" unique_id=1838685819]
 
 [node name="Arch" parent="." unique_id=1690111666 instance=ExtResource("1_ao6xv")]
@@ -29,22 +27,11 @@ material_override = ExtResource("2_24jfw")
 transparency = 1.0
 mesh = SubResource("PlaneMesh_ae80x")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2032070616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0527066, -1.4434605, -2.1237884)
-material_override = ExtResource("3_q6vgv")
-mesh = SubResource("BoxMesh_ae80x")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1633621656]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5920497, 1.1777153, -2.1237884)
-material_override = ExtResource("3_q6vgv")
-mesh = SubResource("BoxMesh_ae80x")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1923093569]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4092848, 1.1777153, -2.1237884)
-material_override = ExtResource("3_q6vgv")
-mesh = SubResource("BoxMesh_ae80x")
-
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=240216341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.677491, -0.52228)
 material_override = SubResource("StandardMaterial3D_vhbs2")
 mesh = SubResource("BoxMesh_saldv")
+
+[node name="box_placeholder" type="MeshInstance3D" parent="." unique_id=1560713230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5000743, -3)
+mesh = SubResource("BoxMesh_akqfp")

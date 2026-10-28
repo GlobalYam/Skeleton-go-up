@@ -2,12 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_y3qmm"]
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="2_7g5mi"]
-[ext_resource type="PackedScene" uid="uid://clnfxq1a1too2" path="res://Assets/Skeleton/Skelly.glb" id="2_cy6lf"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_l8c22"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="4_1jd5j"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="4_47s1i"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="5_3ahrn"]
-[ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Assets/Skeleton/skeleton.tscn" id="8_1v8m6"]
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_y3qmm")
@@ -108,9 +106,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.68725)
 
 [node name="ItemSpawn1" type="Marker3D" parent="ItemSpawnMarkers" unique_id=445632863]
 
-[node name="Skelly" parent="." unique_id=683113384 instance=ExtResource("2_cy6lf")]
-transform = Transform3D(1.217268, 0, 0, 0, 1.217268, 0, 0, 0, 1.217268, 0, 0, 0.327)
-
 [node name="Gargoyle4" parent="." unique_id=1286369716 instance=ExtResource("4_1jd5j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.90481e-05, 0, -17.766813)
 
@@ -119,6 +114,3 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.6
 
 [node name="Gargoyle7" parent="." unique_id=525134484 instance=ExtResource("4_1jd5j")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.650877, 0, 0.000180343)
-
-[node name="Skelly2" parent="." unique_id=948236862 instance=ExtResource("8_1v8m6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3050032, -0.0053254976, 0.08874512)
