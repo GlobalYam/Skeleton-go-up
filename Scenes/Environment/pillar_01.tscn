@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cb474wvt0ms7v"]
+
+[ext_resource type="PackedScene" uid="uid://ddkwt6ilhg2x4" path="res://Assets/3D/import/pillars/pillar_01.fbx" id="1_w3bbc"]
+[ext_resource type="Texture2D" uid="uid://by0rcmc4c646l" path="res://Assets/3D/import/pillars/pillar_1_pillar_02_DefaultMaterial_BaseColor.png" id="2_qhxdp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qhxdp"]
+shading_mode = 0
+albedo_texture = ExtResource("2_qhxdp")
+texture_filter = 2
+
+[node name="pillar_01" unique_id=613522275 instance=ExtResource("1_w3bbc")]
+
+[node name="pillar_v01" parent="." index="0" unique_id=497761976]
+surface_material_override/0 = SubResource("StandardMaterial3D_qhxdp")
