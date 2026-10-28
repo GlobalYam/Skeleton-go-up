@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://yhhjeed1le5a"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_avwi5"]
-[ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/asset_scenes/pillar.tscn" id="1_ru5yo"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_gy3fa"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="6_5ed5t"]
@@ -9,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://br5jxhi7easam" path="res://Scenes/Environment/pot_v01.tscn" id="6_yh70u"]
 [ext_resource type="PackedScene" uid="uid://h1uq2jhd0gae" path="res://Scenes/Environment/pot_v02.tscn" id="8_fatx5"]
 [ext_resource type="ArrayMesh" uid="uid://iwve46oh5dhj" path="res://Assets/3D/import/combat_rooms/04_combat_room.obj" id="9_fatx5"]
+[ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Scenes/Environment/pillar_01.tscn" id="9_sla8y"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_saldv"]
 height = 3.0
@@ -35,12 +35,6 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1
 [node name="platform" type="MeshInstance3D" parent="." unique_id=1321819834]
 transform = Transform3D(7.210231, 0, 0, 0, 1, 0, 0, 0, 7.210231, 0, 0.64953613, -21.366861)
 mesh = SubResource("CylinderMesh_saldv")
-
-[node name="Pillar" parent="." unique_id=1443205138 instance=ExtResource("1_ru5yo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.242, 0, -18.955)
-
-[node name="Pillar2" parent="." unique_id=958923612 instance=ExtResource("1_ru5yo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.242, 0, -18.955)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1773115148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81377697, 0)
@@ -184,3 +178,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.716085, 0.5, -6.853845)
 mesh = ExtResource("9_fatx5")
 surface_material_override/0 = ExtResource("5_5ed5t")
 surface_material_override/1 = ExtResource("3_gy3fa")
+
+[node name="pillar_01" parent="." unique_id=613522275 instance=ExtResource("9_sla8y")]
+transform = Transform3D(1.4709126, 0, 2.5476954, 0, 2.9418252, 0, -2.5476954, 0, 1.4709126, 4.1991014, 0, -18.956627)
+
+[node name="pillar_02" parent="." unique_id=1878333669 instance=ExtResource("9_sla8y")]
+transform = Transform3D(-2.0801845, 0, -2.0801845, 0, 2.9418252, 0, 2.0801845, 0, -2.0801845, -4.199, 0, -18.957)

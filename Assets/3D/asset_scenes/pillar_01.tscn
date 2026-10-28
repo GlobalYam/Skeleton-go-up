@@ -12,3 +12,6 @@ texture_filter = 2
 
 [node name="pillar_v01" parent="." index="0" unique_id=497761976]
 surface_material_override/0 = SubResource("StandardMaterial3D_qhxdp")
+
+[node name="pillar_v01-col" parent="." index="1" unique_id=16682317]
+visible = false

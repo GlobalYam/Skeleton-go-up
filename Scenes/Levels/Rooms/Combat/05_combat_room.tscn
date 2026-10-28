@@ -3,11 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="1_4kf23"]
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_lu774"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_akuda"]
-[ext_resource type="PackedScene" uid="uid://dx4aj7gktr7bp" path="res://Assets/3D/asset_scenes/pillar.tscn" id="2_e3r5c"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_e2mxs"]
-[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="6_4vfef"]
+[ext_resource type="PackedScene" uid="uid://bl26u7860es8i" path="res://Assets/3D/asset_scenes/coffin_bottom.tscn" id="6_rt71l"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="7_rt71l"]
 [ext_resource type="Texture2D" uid="uid://divr5y2sx38r2" path="res://Assets/2D/decals/spiderweb.png" id="8_2bqhe"]
+[ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Scenes/Environment/pillar_01.tscn" id="8_4vfef"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="8_e2mxs"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="9_4vfef"]
 
@@ -203,50 +203,50 @@ transform = Transform3D(2.44, 0, 0, 0, 2.51625, 0, 0, 0, 1.525, 0, 0.5, 9.733511
 [node name="arch_01" parent="NavigationRegion3D/room" unique_id=1031861636 instance=ExtResource("1_4kf23")]
 transform = Transform3D(2.44, 0, 0, 0, 2.51625, 0, 0, 0, 1.525, 0, 0.5, -24.935987)
 
-[node name="Coffin" parent="NavigationRegion3D/room" unique_id=1482195399 instance=ExtResource("6_4vfef")]
+[node name="coffin2" parent="NavigationRegion3D/room" unique_id=1147588792 instance=ExtResource("6_rt71l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.48681235, -3.5)
 
-[node name="coffin_top2" parent="NavigationRegion3D/room/Coffin" unique_id=1252085657 instance=ExtResource("7_rt71l")]
-transform = Transform3D(-0.99854755, 0, 0.053876676, 0, 1, 0, -0.053876676, 0, -0.99854755, 0.0066078603, 1.387275, 0.0068510654)
+[node name="coffin_top2" parent="NavigationRegion3D/room/coffin2" unique_id=1252085657 instance=ExtResource("7_rt71l")]
+transform = Transform3D(-0.99854755, 0, 0.053876676, 0, 1, 0, -0.053876676, 0, -0.99854755, 0.0066080093, 1.387275, 0.006850958)
 
-[node name="Coffin4" parent="NavigationRegion3D/room" unique_id=1410029721 instance=ExtResource("6_4vfef")]
+[node name="coffin3" parent="NavigationRegion3D/room" unique_id=746972495 instance=ExtResource("6_rt71l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, 0.48681235, -3.5)
 
-[node name="coffin_top2" parent="NavigationRegion3D/room/Coffin4" unique_id=1703043006 instance=ExtResource("7_rt71l")]
-transform = Transform3D(0.9919739, 0, 0.1264424, 0, 1, 0, -0.1264424, 0, 0.9919739, -0.9788134, 1.387275, 0.009273506)
+[node name="coffin_top2" parent="NavigationRegion3D/room/coffin3" unique_id=1703043006 instance=ExtResource("7_rt71l")]
+transform = Transform3D(0.9919739, 0, 0.1264424, 0, 1, 0, -0.1264424, 0, 0.9919739, -0.9788132, 1.387275, 0.009273529)
 
-[node name="Coffin5" parent="NavigationRegion3D/room" unique_id=1142953686 instance=ExtResource("6_4vfef")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, 0.48681235, -11.503231)
-
-[node name="coffin_top2" parent="NavigationRegion3D/room/Coffin5" unique_id=1979389923 instance=ExtResource("7_rt71l")]
-transform = Transform3D(0.9668501, 0, -0.25534433, 0, 1, 0, 0.25534433, 0, 0.9668501, 0.0038989335, 1.387275, 0.0044021253)
-
-[node name="Coffin6" parent="NavigationRegion3D/room" unique_id=1036579297 instance=ExtResource("6_4vfef")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, 0.48681235, -7.515964)
-
-[node name="Coffin2" parent="NavigationRegion3D/room" unique_id=294823385 instance=ExtResource("6_4vfef")]
+[node name="coffin4" parent="NavigationRegion3D/room" unique_id=519258128 instance=ExtResource("6_rt71l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.48681235, -7.483261)
 
-[node name="coffin_top2" parent="NavigationRegion3D/room/Coffin2" unique_id=1502150149 instance=ExtResource("7_rt71l")]
-transform = Transform3D(0.86522585, 0, 0.5013822, 0, 1, 0, -0.5013822, 0, 0.86522585, -0.001800403, 1.387275, -0.011825742)
+[node name="coffin_top2" parent="NavigationRegion3D/room/coffin4" unique_id=1502150149 instance=ExtResource("7_rt71l")]
+transform = Transform3D(0.86522585, 0, 0.5013822, 0, 1, 0, -0.5013822, 0, 0.86522585, -0.0018005371, 1.387275, -0.0118255615)
 
-[node name="Coffin3" parent="NavigationRegion3D/room" unique_id=1828966430 instance=ExtResource("6_4vfef")]
+[node name="coffin5" parent="NavigationRegion3D/room" unique_id=2102211194 instance=ExtResource("6_rt71l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, 0.48681235, -11.503231)
+
+[node name="coffin_top2" parent="NavigationRegion3D/room/coffin5" unique_id=1979389923 instance=ExtResource("7_rt71l")]
+transform = Transform3D(0.9668501, 0, -0.25534433, 0, 1, 0, 0.25534433, 0, 0.9668501, 0.0038986206, 1.387275, 0.0044021606)
+
+[node name="coffin6" parent="NavigationRegion3D/room" unique_id=1493902190 instance=ExtResource("6_rt71l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, 0.48681235, -7.515964)
+
+[node name="coffin7" parent="NavigationRegion3D/room" unique_id=383861364 instance=ExtResource("6_rt71l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.48681235, -11.498821)
 
-[node name="coffin_top2" parent="NavigationRegion3D/room/Coffin3" unique_id=804197044 instance=ExtResource("7_rt71l")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.6290065, 0.77739996, 0, -0.7774, 0.6290065, -0.37492925, 0.80019706, -1.4730254)
+[node name="coffin_top2" parent="NavigationRegion3D/room/coffin7" unique_id=804197044 instance=ExtResource("7_rt71l")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.6290065, 0.77739996, 0, -0.7774, 0.6290065, -0.37492943, 0.80019706, -1.4730253)
 
-[node name="Pillar" parent="NavigationRegion3D/room" unique_id=1443205138 instance=ExtResource("2_e3r5c")]
-transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, -17, 0.5, 0)
+[node name="pillar_01" parent="NavigationRegion3D/room" unique_id=613522275 instance=ExtResource("8_4vfef")]
+transform = Transform3D(2.6840105, 0, 0, 0, 2.6840103, 0, 0, 0, 2.6840105, -8.1, 0, 6.032)
 
-[node name="Pillar2" parent="NavigationRegion3D/room" unique_id=210146038 instance=ExtResource("2_e3r5c")]
-transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, -17, 0.5, -15)
+[node name="pillar_03" parent="NavigationRegion3D/room" unique_id=974320941 instance=ExtResource("8_4vfef")]
+transform = Transform3D(2.6840105, 0, 0, 0, 2.6840103, 0, 0, 0, 2.6840105, -15.830742, 0, -1.1384571)
 
-[node name="Pillar3" parent="NavigationRegion3D/room" unique_id=1304725487 instance=ExtResource("2_e3r5c")]
-transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, -9, 0.5, -22)
+[node name="pillar_04" parent="NavigationRegion3D/room" unique_id=612472149 instance=ExtResource("8_4vfef")]
+transform = Transform3D(2.6840105, 0, 0, 0, 2.6840103, 0, 0, 0, 2.6840105, -15.830742, 0, -13.707518)
 
-[node name="Pillar4" parent="NavigationRegion3D/room" unique_id=1554020383 instance=ExtResource("2_e3r5c")]
-transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, -9, 0.5, 7)
+[node name="pillar_02" parent="NavigationRegion3D/room" unique_id=415488371 instance=ExtResource("8_4vfef")]
+transform = Transform3D(2.6840105, 0, 0, 0, 2.6840103, 0, 0, 0, 2.6840105, -8.1, 0, -20.541)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479967486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
