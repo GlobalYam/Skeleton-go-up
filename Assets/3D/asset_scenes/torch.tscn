@@ -35,6 +35,7 @@ albedo_texture = SubResource("GradientTexture2D_d86bf")
 
 [sub_resource type="QuadMesh" id="QuadMesh_ae80x"]
 material = SubResource("StandardMaterial3D_akqfp")
+size = Vector2(5, 5)
 
 [node name="torch2" unique_id=423591546 instance=ExtResource("1_3qwku")]
 
