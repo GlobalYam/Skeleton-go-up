@@ -1,4 +1,4 @@
-extends PlayerState
+extends State
 class_name PlayerDeath
 
 ## Seconds the player lies dead before being sent back to the hub

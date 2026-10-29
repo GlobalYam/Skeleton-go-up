@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://dcwn35ljtlgui" path="res://Resources/Characters/Enemy/bat_stats.tres" id="2_stats"]
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
 [ext_resource type="PackedScene" uid="uid://dyu8awam2u4am" path="res://Scenes/Characters/Enemies/bat.tscn" id="3_model"]
-[ext_resource type="Script" uid="uid://detw60oqxxylc" path="res://Scripts/Characters/Enemies/enemy_state_machine.gd" id="4_machine"]
+[ext_resource type="Script" uid="uid://cvc67mo72g78j" path="res://Scripts/Utility/state_machine.gd" id="4_machine"]
 [ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/enemy_idle.gd" id="5_idle"]
 [ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/enemy_combat.gd" id="6_combat"]
 [ext_resource type="Script" uid="uid://dtsa00rmq1rmt" path="res://Scripts/Characters/Enemies/enemy_windup.gd" id="7_attack"]
@@ -30,9 +30,11 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_bat")
 
-[node name="StateMachine" type="Node" parent="." unique_id=2127653036 node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=2127653036 node_paths=PackedStringArray("initial_state", "hurt_state", "death_state")]
 script = ExtResource("4_machine")
 initial_state = NodePath("EnemyCombat")
+hurt_state = NodePath("EnemyHurt")
+death_state = NodePath("EnemyDeath")
 
 [node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=44079545]
 script = ExtResource("5_idle")
@@ -72,7 +74,3 @@ state_machine = NodePath("../StateMachine")
 strike_frame = 20
 
 [connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
-[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyIdle" method="_on_health_component_staggered"]
-[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyCombat" method="_on_health_component_staggered"]
-[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyWindup" method="_on_health_component_staggered"]
-[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyRecovery" method="_on_health_component_staggered"]

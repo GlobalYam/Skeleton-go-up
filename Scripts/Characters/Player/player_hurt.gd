@@ -1,4 +1,4 @@
-extends PlayerState
+extends State
 class_name PlayerHurt
 
 var player: Player
@@ -14,9 +14,7 @@ func enter():
 	player.set_collision_layer_value(2, false)
 
 func physics_update(_delta: float):
-	if player.health.is_dead():
-		player_state_transitioned.emit(self, "playerdeath")
 	if stun >= 0:
 		stun -= _delta
 	else:
-		player_state_transitioned.emit(self, "playeridle")
+		state_transitioned.emit(self, "playeridle")

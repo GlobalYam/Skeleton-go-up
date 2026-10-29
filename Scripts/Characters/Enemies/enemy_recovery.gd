@@ -1,4 +1,4 @@
-extends EnemyState
+extends State
 class_name EnemyRecovery
 
 var enemy: Enemy
@@ -24,7 +24,3 @@ func physics_update(_delta: float):
 	recovery_timer += _delta
 	if recovery_timer >= enemy.stats.total.recovery_time:
 		state_transitioned.emit(self, "enemycombat")
-
-
-func _on_health_component_staggered() -> void:
-	state_transitioned.emit(self, "enemyhurt")

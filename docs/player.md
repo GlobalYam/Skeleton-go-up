@@ -125,15 +125,18 @@ orthographic view; see [Combat](combat.md).
 
 ## State machine
 
-`PlayerStateMachine` connects each state's `player_state_transitioned` signal.
-The initial state is `PlayerIdle`. States are looked up by lower-case node name.
+`PlayerStateMachine` is the shared `StateMachine`
+(`Scripts/Utility/state_machine.gd`, see [Enemies](enemies.md#state-machine)).
+The initial state is `PlayerIdle`, `hurt_state` is `PlayerHurt` and
+`death_state` is `PlayerDeath`. States are looked up by lower-case node name.
+The machine switches to Hurt on `HealthComponent.staggered` (unless already hurt
+or dead) and to Death on `died`, from any state.
 
 ### Idle
 
 - Zeroes velocity on entry.
 - Left mouse button (`attack`) calls `Player.attack()`.
 - Any movement input transitions to `Move`.
-- `HealthComponent.staggered` transitions to `Hurt`.
 
 ### Move
 
@@ -141,7 +144,6 @@ The initial state is `PlayerIdle`. States are looked up by lower-case node name.
 - Left mouse button attacks.
 - If velocity becomes exactly `Vector3.ZERO`, transitions to `Idle`.
 - `Space` transitions to `Dash`.
-- `HealthComponent.staggered` transitions to `Hurt`.
 
 ### Dash
 
@@ -157,7 +159,8 @@ The initial state is `PlayerIdle`. States are looked up by lower-case node name.
 - During the dash the skeleton spins around its local Y axis at 20 rad/s.
 - At the end it calls `move()` and transitions to `Idle` or `Move`.
 - There are no i-frames and no pass-through of enemies. The code has a TODO for
-  both. Taking damage transitions straight to `Hurt`.
+  both. Collision layer 2 is off during the dash, so attacks do not reach the
+  player.
 - `Engine.time_scale` hit stop still affects the dash because it uses physics
   delta.
 
@@ -167,9 +170,8 @@ The initial state is `PlayerIdle`. States are looked up by lower-case node name.
 - **There is no effective stun.** The `stun` field is a typed float and starts
   at `0.0`; the intended `stun = 0.12` is commented out. On the next physics
   frame `stun` becomes negative and the state transitions to `Idle`.
-- If health is `<= 0`, transitions to `Death`.
-- Only one hurt transition is connected from `HealthComponent`; the Hurt state
-  itself has no damage connection, so repeated hits rely on the health check.
+- Staggers while in Hurt are ignored; a killing hit goes to `Death` from the
+  machine.
 - No i-frames on exit.
 
 ### Death

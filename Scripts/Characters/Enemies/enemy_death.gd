@@ -1,4 +1,4 @@
-extends EnemyState
+extends State
 class_name EnemyDeath
 
 ## Seconds the body stays in the level before it is removed

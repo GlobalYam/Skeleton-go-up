@@ -7,7 +7,7 @@ extends Node
 ## The enemy's stats own the timing: the attack animation is played faster or slower so that it
 ## reaches its strike point when the windup ends and its last frame when the recovery ends
 
-@export var state_machine: Node
+@export var state_machine: StateMachine
 
 @export_group("Animation names")
 @export var idle_animation := "idle"
@@ -46,7 +46,7 @@ func _process(delta: float) -> void:
 	if animation_tree:
 		animation_tree.advance(delta * speed)
 
-func _on_state_changed(state: EnemyState) -> void:
+func _on_state_changed(state: State) -> void:
 	speed = 1.0
 	# start() cuts straight to an animation. travel() is only used for the looping ones,
 	# since it waits for the tree's own transitions and those are tied to conditions

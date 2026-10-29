@@ -58,11 +58,10 @@ HealthComponent.find_on(body)   (direct child only)
 HealthComponent.take_damage(amount)
     │  current_health -= amount (never below 0)
     │  health_changed, hit
-    │  stance check → staggered signal → PlayerHurt / EnemyHurt
-    │                 HitStopManager.hit_stop(0.08)
-    │  died signal at 0 (nothing listens yet)
-    ▼
-Hurt state checks health.is_dead() → Death
+    │  at 0: died signal → StateMachine → PlayerDeath / EnemyDeath
+    │        HitStopManager.hit_stop(0.08)
+    │  else stance check → staggered signal → StateMachine → PlayerHurt / EnemyHurt
+    │                      HitStopManager.hit_stop(0.08)
 ```
 
 Damage is instantaneous on overlap. There is no hit scan, projectile, attack
@@ -189,18 +188,18 @@ and reads max health and stance from the `StatsComponent` next to it.
 | `is_dead()` | `current_health <= 0` |
 | `health_changed(current, max_health)` | After every change to current or max health. The HUD listens |
 | `hit(amount)` | Every hit that got through. Nothing listens yet |
-| `staggered` | Enough damage to interrupt the owner, see [Stance](#stance) |
-| `died` | Once, when health reaches 0. Nothing listens yet; the hurt state still polls `is_dead()` |
+| `staggered` | Enough damage to interrupt the owner, see [Stance](#stance). Not sent for a killing hit |
+| `died` | Once, when health reaches 0. The `StateMachine` switches to its death state |
 
 `take_damage(amount)`:
 
 1. Subtracts `amount` from `current_health`, stopping at 0.
 2. Logs the hit to `DebugUI`.
 3. Emits `health_changed` and `hit`.
-4. Applies the stance rule; on a stagger emits `staggered` and calls
-   `HitStopManager.hit_stop(0.08)`.
-5. At zero health emits `died`. The character's hurt state notices and
-   transitions to death.
+4. At zero health emits `died`, calls `HitStopManager.hit_stop(0.08)` and stops.
+   The character's `StateMachine` switches to its death state.
+5. Otherwise applies the stance rule; on a stagger emits `staggered` and calls
+   `HitStopManager.hit_stop(0.08)`. The `StateMachine` switches to its hurt state.
 
 When the stats change (an item is equipped or removed), `HealthComponent` clamps
 health to the new max and emits `health_changed`. This is the only clamp.
@@ -217,7 +216,7 @@ damage points before it staggers. It is a stat, so strategies can change it:
   `EnemyHurt`.
 - Once accumulated damage reaches the stance value, the signal fires and the
   accumulator resets.
-- A hit that brings health to zero or below always fires the signal.
+- A killing hit sends `died` instead.
 
 The player and the bat have the default `stance = 0.0` (every hit staggers).
 `ghost_stats.tres` sets `stance = 5.0` (five damage before it staggers). A
@@ -225,13 +224,9 @@ stance-absorbed hit does **not** trigger hit stop.
 
 ### Player hurt and death
 
-The player's idle, move, and dash states connect `HealthComponent.staggered`
-to their hurt transition. `PlayerHurt` then:
-
-- zeroes velocity;
-- checks health;
-- if health is above zero, waits for its stun timer;
-- if health is zero or below, transitions to `PlayerDeath`.
+The player's `StateMachine` switches to `PlayerHurt` on `staggered` and to
+`PlayerDeath` on `died`. `PlayerHurt` zeroes velocity and waits for its stun
+timer.
 
 `PlayerHurt.stun` is a typed float that is never assigned. The intended
 `stun = 0.12` is commented out, so the state lasts one physics frame. The only
@@ -249,9 +244,9 @@ That reloads the game scene, so the run and any unsaved progress are lost. See
 Enemy hurt and death are described in [Enemies](enemies.md). For combat
 purposes:
 
-- every hit that emits `staggered` sends the enemy to `EnemyHurt`;
+- every hit that emits `staggered` sends the enemy to `EnemyHurt` (unless it is already hurt);
 - the bat's hurt stun is 0.15 s; the ghost uses the 1.0 s default;
-- reaching zero health in `EnemyHurt` transitions to `EnemyDeath`;
+- reaching zero health sends the enemy to `EnemyDeath` from any state;
 - `EnemyDeath` emits `killed`, removes collision, awards cash, and frees the
   body after a delay.
 

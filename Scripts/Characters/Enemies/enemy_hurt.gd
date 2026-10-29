@@ -1,4 +1,4 @@
-extends EnemyState
+extends State
 class_name EnemyHurt
 
 ## Seconds the enemy is stunned after a hit before it goes back to idle
@@ -13,8 +13,6 @@ func enter():
 	stun = stun_time
 
 func physics_update(_delta: float):
-	if enemy.health.is_dead():
-		state_transitioned.emit(self, "enemydeath")
 	if stun >= 0:
 		stun -= _delta
 	else:

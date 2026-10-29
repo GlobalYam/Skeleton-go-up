@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="2_i3nol"]
 [ext_resource type="PackedScene" uid="uid://bip5f1y7kdfk2" path="res://Scenes/Items/item_pickup.tscn" id="2_k2qj0"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_wppvk"]
-[ext_resource type="Script" uid="uid://bddxrobh7qnc3" path="res://Scripts/Characters/Player/player_state_machine.gd" id="3_61dt2"]
+[ext_resource type="Script" uid="uid://cvc67mo72g78j" path="res://Scripts/Utility/state_machine.gd" id="3_61dt2"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_176hj"]
 [ext_resource type="Resource" uid="uid://ddhrox61s82l4" path="res://Resources/Characters/Player/average_skeleton.tres" id="3_stats"]
 [ext_resource type="Script" uid="uid://bxqpsk77ff6m6" path="res://Scripts/Characters/Player/player_idle.gd" id="4_bgbgr"]
@@ -262,9 +262,11 @@ anim_player = NodePath("../AnimationPlayer")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0)
 shape = SubResource("CapsuleShape3D_wig4h")
 
-[node name="PlayerStateMachine" type="Node" parent="." unique_id=753315686 node_paths=PackedStringArray("initial_state")]
+[node name="PlayerStateMachine" type="Node" parent="." unique_id=753315686 node_paths=PackedStringArray("initial_state", "hurt_state", "death_state")]
 script = ExtResource("3_61dt2")
 initial_state = NodePath("PlayerIdle")
+hurt_state = NodePath("PlayerHurt")
+death_state = NodePath("PlayerDeath")
 
 [node name="PlayerIdle" type="Node" parent="PlayerStateMachine" unique_id=1988217139]
 script = ExtResource("4_bgbgr")
@@ -299,8 +301,5 @@ script = ExtResource("15_k7m8l")
 script = ExtResource("17_stats")
 base = ExtResource("3_stats")
 
-[connection signal="staggered" from="HealthComponent" to="PlayerStateMachine/PlayerIdle" method="_on_health_component_staggered"]
-[connection signal="staggered" from="HealthComponent" to="PlayerStateMachine/PlayerMove" method="_on_health_component_staggered"]
-[connection signal="staggered" from="HealthComponent" to="PlayerStateMachine/PlayerDash" method="_on_health_component_staggered"]
 
 [editable path="PlayerModel"]

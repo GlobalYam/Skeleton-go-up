@@ -9,7 +9,7 @@ class_name HealthComponent
 signal health_changed(current: float, max_health: float)
 ## Every hit that got through, for hit feedback
 signal hit(amount: float)
-## Enough damage since the last stagger to interrupt the owner. A killing hit always staggers
+## Enough damage since the last stagger to interrupt the owner. Not sent for a killing hit, which sends died
 signal staggered
 ## Once, when health reaches 0
 signal died
@@ -39,14 +39,16 @@ func take_damage(amount: float) -> void:
 	DebugUI.print("Hit for: " + str(amount))
 	health_changed.emit(current_health, stats.total.max_health)
 	hit.emit(amount)
+	if is_dead():
+		died.emit()
+		HitStopManager.hit_stop(0.08)
+		return
 	# Hits smaller than the stance add up until they are enough to stagger
 	_stance_damage += amount
-	if _stance_damage >= stats.total.stance or is_dead():
+	if _stance_damage >= stats.total.stance:
 		_stance_damage = 0.0
 		staggered.emit()
 		HitStopManager.hit_stop(0.08)
-	if is_dead():
-		died.emit()
 
 ## Adds health, never above max
 func heal(amount: float) -> void:

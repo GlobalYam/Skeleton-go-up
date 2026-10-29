@@ -1,4 +1,4 @@
-extends EnemyState
+extends State
 class_name EnemyWindup
 
 var player: Player
@@ -24,7 +24,3 @@ func physics_update(_delta: float):
 	windup_timer += _delta
 	if windup_timer >= enemy.stats.total.windup_time:
 		state_transitioned.emit(self, "enemyrecovery")
-
-
-func _on_health_component_staggered() -> void:
-	state_transitioned.emit(self, "enemyhurt")

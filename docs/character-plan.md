@@ -148,7 +148,7 @@ extends Node
 signal health_changed(current: float, max_health: float)
 ## Every hit that got through, for hit feedback
 signal hit(amount: float)
-## Enough damage since the last stagger to interrupt the owner. A killing hit always staggers
+## Enough damage since the last stagger to interrupt the owner. Not sent for a killing hit
 signal staggered
 ## Once, when health reaches 0
 signal died
@@ -182,7 +182,6 @@ Later:
 - `take_damage` gets the `Attack` (W1), so `hit` can carry it for knockback.
 - Hit stop and knockback move to listeners on `hit`.
 - Life steal calls `heal()`.
-- C3 routes `staggered` and `died` to the hurt and death states.
 
 ## 4. The shared state machine
 
@@ -198,6 +197,18 @@ idle, combat, windup and recovery.
 The machine connects to its owner's `HealthComponent`. `staggered` switches to
 `hurt_state`, `died` switches to `death_state`. No state wires damage in the
 `.tscn` any more, and the hurt state no longer checks health every frame.
+
+Built in C3:
+
+- `StateMachine` is `Scripts/Utility/state_machine.gd`; `State` reuses the unused
+  `Scripts/Utility/state.gd`. `PlayerState`, `EnemyState` and the two old machines
+  are gone. Node names did not change, so transition names stay the same.
+- A stagger while already in the hurt state is ignored, as before.
+- A killing hit sends only `died` (C2 also sent `staggered` so the hurt state
+  could find the death), so it goes straight to death without a hurt frame.
+- The machine exposes `character`; states that read `get_parent().player` or
+  `.enemy` now read `get_parent().character`. The rest still use
+  `get_parent().get_parent()` until C4.
 
 Enemies share one set of states with small differences between kinds. Ranged
 enemies use the same states; their attack is the difference (see W1).

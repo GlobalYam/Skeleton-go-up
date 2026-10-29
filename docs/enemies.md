@@ -23,7 +23,7 @@ rooms contain no enemies at all. Those content gaps are covered in
 | Ghost model | `Scenes/Characters/Enemies/ghost.tscn` | `ghost_enemy.tscn` |
 | Ghost stats | `Resources/Characters/Enemy/ghost_stats.tres` | `ghost_enemy.tscn` |
 | Base script | `Scripts/Characters/Enemies/enemy_base.gd` | Both bodies |
-| State machine | `Scripts/Characters/Enemies/enemy_state_machine.gd` | Both bodies |
+| State machine | `Scripts/Utility/state_machine.gd` (shared with the player) | Both bodies |
 
 `Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` is an editor temporary
 file, not a usable scene. See
@@ -114,15 +114,23 @@ It exists so a developer can clear a room, and it ships in normal builds. See
 
 ## State machine
 
-`enemy_state_machine.gd` is a plain `Node` on the body:
+`StateMachine` (`Scripts/Utility/state_machine.gd`) is shared by the player and
+every enemy. Its states extend `State` (`Scripts/Utility/state.gd`).
 
-1. `enemy = get_parent()` (the enemy body).
-2. Every child that is an `EnemyState` is stored under its lower-case node name.
-3. Each state's `state_transitioned` signal is connected.
+1. `character = get_parent()` (the player or enemy body). States reach it as
+   `get_parent().character`.
+2. Every child that is a `State` is stored under its lower-case node name, and
+   its `state_transitioned` signal is connected.
+3. It connects to the character's `HealthComponent`: `staggered` switches to the
+   exported `hurt_state` (ignored while already hurt or dead), `died` switches to
+   the exported `death_state` from any state. No state wires damage itself.
 4. The exported `initial_state` is entered.
 5. `_process` and `_physics_process` call the current state's matching method.
 6. A transition is accepted only from the current state and only to a known
-   lower-case name.
+   lower-case name. `change_to(state)` switches directly.
+7. Every change emits `state_changed(state)`, which `EnemyAnimation` listens to.
+
+Both enemy scenes set `hurt_state = EnemyHurt` and `death_state = EnemyDeath`.
 
 Both enemy scenes set `initial_state = EnemyCombat`, **not** `EnemyIdle`. Idle is
 only used as a recovery state for airborne enemies and after a stagger.
@@ -134,7 +142,7 @@ only used as a recovery state for airborne enemies and after a stagger.
 | `EnemyCombat` | `enemy_combat.gd` | Chase the player with `NavigationAgent3D` |
 | `EnemyWindup` | `enemy_windup.gd` | Stop, face the player, wait `windup_time` |
 | `EnemyRecovery` | `enemy_recovery.gd` | Strike once, stand still for `recovery_time` |
-| `EnemyHurt` | `enemy_hurt.gd` | Stop, wait `stun_time`, check for death |
+| `EnemyHurt` | `enemy_hurt.gd` | Stop, wait `stun_time` |
 | `EnemyDeath` | `enemy_death.gd` | Emit `killed`, award cash, remove collision, despawn |
 | `EnemyIdle` | `enemy_idle.gd` | Fall to the floor, then enter combat |
 
@@ -147,7 +155,7 @@ EnemyCombat ───────────────► EnemyWindup
                                  │ enter
                                  └── strike once
 
-Any of Combat / Windup / Recovery / Idle
+Any state but Hurt and Death
     staggered ──────────────► EnemyHurt
                                   │ stun_time
                                   ▼
@@ -156,7 +164,8 @@ Any of Combat / Windup / Recovery / Idle
                                   ▼
                               EnemyCombat
 
-EnemyHurt with health <= 0 ──► EnemyDeath ──► killed + despawn
+Any state
+    died ───────────────────► EnemyDeath ──► killed + despawn
 ```
 
 `EnemyIdle` is connected to damage too, but it transitions out as soon as it
@@ -219,9 +228,9 @@ finished; no attack is queued.
 
 - caches the body and zeroes velocity;
 - sets `stun = stun_time`;
-- every physics frame checks `health.is_dead()` first and transitions to
-  `EnemyDeath`;
-- otherwise counts the stun down and transitions to `EnemyIdle` when it ends.
+- counts the stun down and transitions to `EnemyIdle` when it ends.
+
+Death comes from the machine on `died`, not from this state.
 
 `EnemyIdle` falls to the floor and then resumes combat. There are no i-frames:
 another hit can re-enter hurt immediately.
@@ -330,7 +339,7 @@ model scale. It is otherwise the same AI.
    assign it to the `StatsComponent` node's `base`.
 3. Assign `weapon`, `HealthComponent`, and `NavigationAgent3D` on the
    root. The state machine expects all state nodes to remain children of
-   `StateMachine`.
+   `StateMachine`, and needs `hurt_state` and `death_state` set.
 4. Keep `initial_state` set. Changing it to `EnemyIdle` makes the enemy fall
    first and then chase; the current scenes start in combat.
 5. Set `stance` in the enemy's stats `.tres`; set `cash_reward` and the hurt
