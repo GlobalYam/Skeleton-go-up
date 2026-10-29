@@ -8,6 +8,7 @@ radius = 0.010698333
 height = 0.03139173
 
 [node name="pot_v01" unique_id=1469729929 instance=ExtResource("1_fl1u8")]
+transform = Transform3D(0.57982016, 0, 0, 0, 0.57982016, 0, 0, 0, 0.57982016, 0, 0, 0)
 
 [node name="pot_v01" parent="." index="0" unique_id=1723034804]
 surface_material_override/0 = ExtResource("2_80orc")
