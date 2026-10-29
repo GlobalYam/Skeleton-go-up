@@ -23,7 +23,7 @@ rooms contain no enemies at all. Those content gaps are covered in
 | Ghost model | `Scenes/Characters/Enemies/ghost.tscn` | `ghost_enemy.tscn` |
 | Ghost stats | `Resources/Characters/Enemy/ghost_stats.tres` | `ghost_enemy.tscn` |
 | Base script | `Scripts/Characters/Enemies/enemy_base.gd` | Both bodies |
-| State machine | `Scripts/Characters/Enemies/enemy_state_machine.gd` | Both bodies |
+| State machine | `Scripts/Utility/state_machine.gd` (shared with the player) | Both bodies |
 
 `Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` is an editor temporary
 file, not a usable scene. See
@@ -37,36 +37,38 @@ therefore sit on layer 1 (World) and mask only layer 1. See
 
 ## Stats
 
-`EnemyStats` duplicates the player's stat vocabulary, but only a few fields are
-read by the AI or damage code.
+Enemies use the same `CharacterStats` resource as the player
+(`bat_stats.tres`, `ghost_stats.tres`), assigned to the `base` of their
+`StatsComponent` node. Only a few fields are read by the AI or damage code.
 
 ### Bat
 
 | Field | Value | Read? |
 | --- | --- | --- |
-| `base_max_health` | 5 | Yes |
-| `base_move_speed` | 7 | Yes, chase speed |
-| `base_attack` | 1 (default) | Yes, `total_attack` |
+| `max_health` | 5 | Yes |
+| `move_speed` | 7 | Yes, chase speed |
+| `attack` | 1 (default) | Yes, `total.attack` |
 | `windup_time` | 0.35 s | Yes |
 | `recovery_time` | 0.25 s | Yes |
-| `base_attack_speed` | 10 | No |
-| `base_attack_size` | 1 | No |
-| `base_defence` | 1 | No |
-| `base_crit_chance` | 10 | No |
-| `base_crit_multi` | 1.5 | No |
-| `base_iframes` | 10 | No |
-| `base_life_steal` | 0 | No |
+| `attack_speed` | 10 | No |
+| `attack_size` | 1 | No |
+| `defence` | 1 | No |
+| `crit_chance` | 10 | No |
+| `crit_multi` | 1.5 | No |
+| `iframes` | 10 | No |
+| `life_steal` | 0 | No |
+| `stance` | 0 (default) | Yes, every hit staggers |
 
 ### Ghost
 
 | Field | Value | Read? |
 | --- | --- | --- |
-| `base_max_health` | 15 | Yes |
-| `base_move_speed` | 6 | Yes |
-| `base_attack` | 5 | Yes |
-| `windup_time` | 0.6 (default) | Yes |
-| `recovery_time` | 1.2 (default) | Yes |
-| `stance` | 5.0 (scene override) | Yes |
+| `max_health` | 15 | Yes |
+| `move_speed` | 6 | Yes |
+| `attack` | 5 | Yes |
+| `windup_time` | 0.6 | Yes |
+| `recovery_time` | 1.2 | Yes |
+| `stance` | 5.0 | Yes |
 | `cash_reward` | 2 (scene override) | Yes |
 | `despawn_time` | 2.0 (scene override) | Yes |
 | weapon `attack_distance` | 3.0 (scene override) | Yes |
@@ -76,22 +78,24 @@ The bat uses the defaults `stance = 0.0`, `cash_reward = 1`, and
 `despawn_time = 1.5`. Its scene overrides the hurt state's `stun_time` to 0.15;
 the ghost uses the default 1.0.
 
-`Enemy._ready()` duplicates the assigned `EnemyStats` before setting
-`current_health = total_max_health`. The duplication is deliberate: without it,
-all bats of a type would share one health pool.
+`Enemy._ready()` calls `health.fill()`. Every enemy has its own
+`StatsComponent` and `HealthComponent`, so bats share their `bat_stats.tres` but
+not their health. The resource is never written to.
 
 ---
 
 ## The `Enemy` body
 
-`Enemy` extends `CharacterBody3D` and has:
+`Enemy` extends `Character` (`Scripts/Characters/character.gd`), which gives it
+`stats`, `health` and `state_machine`. It has:
 
 | Member | Purpose |
 | --- | --- |
 | `signal killed` | Emitted once when the enemy dies; `BaseRoom` listens |
-| `@export var stats: EnemyStats` | Health, speed, attack, timing |
+| `stats: StatsComponent` (from `Character`) | Max health, speed, attack, stance, timing |
+| `health: HealthComponent` (from `Character`) | Current health, damage, stagger, death |
+| `state_machine: StateMachine` (from `Character`) | The enemy's states |
 | `@export var weapon: Weapon` | The shared attack spawner |
-| `@export var stance: float` | Damage absorbed before a stagger |
 | `@export var cash_reward: int` | Cash added to the player on death |
 | `@onready var nav_agent` | `$NavigationAgent3D` |
 | `_physics_process()` | `move_and_slide()` and the debug kill key |
@@ -112,15 +116,23 @@ It exists so a developer can clear a room, and it ships in normal builds. See
 
 ## State machine
 
-`enemy_state_machine.gd` is a plain `Node` on the body:
+`StateMachine` (`Scripts/Utility/state_machine.gd`) is shared by the player and
+every enemy. Its states extend `State` (`Scripts/Utility/state.gd`).
 
-1. `enemy = get_parent()` (the enemy body).
-2. Every child that is an `EnemyState` is stored under its lower-case node name.
-3. Each state's `state_transitioned` signal is connected.
+1. `character = get_parent()` (the player or enemy body). States reach it as
+   `get_parent().character`.
+2. Every child that is a `State` is stored under its lower-case node name, and
+   its `state_transitioned` signal is connected.
+3. It connects to the character's `HealthComponent`: `staggered` switches to the
+   exported `hurt_state` (ignored while already hurt or dead), `died` switches to
+   the exported `death_state` from any state. No state wires damage itself.
 4. The exported `initial_state` is entered.
 5. `_process` and `_physics_process` call the current state's matching method.
 6. A transition is accepted only from the current state and only to a known
-   lower-case name.
+   lower-case name. `change_to(state)` switches directly.
+7. Every change emits `state_changed(state)`, which `EnemyAnimation` listens to.
+
+Both enemy scenes set `hurt_state = EnemyHurt` and `death_state = EnemyDeath`.
 
 Both enemy scenes set `initial_state = EnemyCombat`, **not** `EnemyIdle`. Idle is
 only used as a recovery state for airborne enemies and after a stagger.
@@ -132,7 +144,7 @@ only used as a recovery state for airborne enemies and after a stagger.
 | `EnemyCombat` | `enemy_combat.gd` | Chase the player with `NavigationAgent3D` |
 | `EnemyWindup` | `enemy_windup.gd` | Stop, face the player, wait `windup_time` |
 | `EnemyRecovery` | `enemy_recovery.gd` | Strike once, stand still for `recovery_time` |
-| `EnemyHurt` | `enemy_hurt.gd` | Stop, wait `stun_time`, check for death |
+| `EnemyHurt` | `enemy_hurt.gd` | Stop, wait `stun_time` |
 | `EnemyDeath` | `enemy_death.gd` | Emit `killed`, award cash, remove collision, despawn |
 | `EnemyIdle` | `enemy_idle.gd` | Fall to the floor, then enter combat |
 
@@ -145,8 +157,8 @@ EnemyCombat ───────────────► EnemyWindup
                                  │ enter
                                  └── strike once
 
-Any of Combat / Windup / Recovery / Idle
-    damage_taken ───────────► EnemyHurt
+Any state but Hurt and Death
+    staggered ──────────────► EnemyHurt
                                   │ stun_time
                                   ▼
                               EnemyIdle
@@ -154,7 +166,8 @@ Any of Combat / Windup / Recovery / Idle
                                   ▼
                               EnemyCombat
 
-EnemyHurt with health <= 0 ──► EnemyDeath ──► killed + despawn
+Any state
+    died ───────────────────► EnemyDeath ──► killed + despawn
 ```
 
 `EnemyIdle` is connected to damage too, but it transitions out as soon as it
@@ -176,7 +189,7 @@ Each physics frame:
 - Set the navigation target to the player's position.
 - Get the next path position.
 - `look_at` that point at the enemy's own height.
-- Move toward it at `stats.total_move_speed`.
+- Move toward it at `stats.total.move_speed`.
 
 When the `NavigationAgent3D` emits `target_reached`, the scene connection sends
 the enemy to `EnemyWindup`. The agent's `target_desired_distance` is 3.0 m, so
@@ -217,9 +230,9 @@ finished; no attack is queued.
 
 - caches the body and zeroes velocity;
 - sets `stun = stun_time`;
-- every physics frame checks `current_health <= 0` first and transitions to
-  `EnemyDeath`;
-- otherwise counts the stun down and transitions to `EnemyIdle` when it ends.
+- counts the stun down and transitions to `EnemyIdle` when it ends.
+
+Death comes from the machine on `died`, not from this state.
 
 `EnemyIdle` falls to the floor and then resumes combat. There are no i-frames:
 another hit can re-enter hurt immediately.
@@ -324,13 +337,15 @@ model scale. It is otherwise the same AI.
 ## Adding or changing an enemy
 
 1. Duplicate `bat_enemy.tscn` or `ghost_enemy.tscn` in the FileSystem dock.
-2. Duplicate the matching `EnemyStats` resource if the numbers differ.
-3. Assign `stats`, `weapon`, `HealthComponent`, and `NavigationAgent3D` on the
+2. Duplicate the matching `CharacterStats` resource if the numbers differ, and
+   assign it to the `StatsComponent` node's `base`.
+3. Assign `weapon`, `HealthComponent`, and `NavigationAgent3D` on the
    root. The state machine expects all state nodes to remain children of
-   `StateMachine`.
+   `StateMachine`, and needs `hurt_state` and `death_state` set.
 4. Keep `initial_state` set. Changing it to `EnemyIdle` makes the enemy fall
    first and then chase; the current scenes start in combat.
-5. Set `stance`, `cash_reward`, and the hurt state's `stun_time` on the scene.
+5. Set `stance` in the enemy's stats `.tres`; set `cash_reward` and the hurt
+   state's `stun_time` on the scene.
 6. Place the scene under a room that has a baked `NavigationRegion3D`.
 7. Test in the full game, not only with **Play Scene**: room counting, loot,
    and doors depend on `BaseRoom` and `RunManager`.

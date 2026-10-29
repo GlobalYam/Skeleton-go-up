@@ -76,7 +76,7 @@ binding and it is not broken in the current tree.
 The debug console starts hidden (`DebugUI.visible = false`). When it is made
 visible with the toggle key:
 
-- `E` adds `+1` to the player's `base_max_health` (a permanent stat change for
+- `E` adds `+1` to the player's `max_health` (a permanent stat change for
   the current session, and it can be saved).
 - Every loaded enemy checks `E` and kills itself. One press can clear the room.
 - Room and inventory messages become visible, but only for five seconds each.
@@ -155,8 +155,8 @@ player scene.
 
 ## First launch and save location
 
-On first launch there is no save. The player scene's inline `PlayerStats`
-subresource supplies the defaults:
+On first launch there is no save. The player's stats come from
+`Resources/Characters/Player/average_skeleton.tres`:
 
 | Stat | Default |
 | --- | --- |
@@ -188,10 +188,8 @@ The project name is part of that path. Changing `config/name` in
 missing. The slot number is hardcoded to `1` in both the player load and the
 pause-menu save, so there is exactly one slot.
 
-`Resources/Characters/Player/average_skeleton.tres` exists but is **not** the
-stats resource used by the player scene. It sets `base_max_health = 1.0` and is
-unreferenced. Do not use it as a balance reference without checking the player
-scene first.
+The defaults in `character_stats.gd` are a rough default enemy. Balance the
+player in `average_skeleton.tres`, not there.
 
 ---
 
@@ -259,8 +257,7 @@ Important resource roots:
 - `Resources/Items/` — recursively scanned at startup; every `ItemData` found is
   registered by `id`.
 - `Resources/Characters/Enemy/` — `bat_stats.tres`, `ghost_stats.tres`.
-- `Resources/Characters/Player/average_skeleton.tres` — unused default-looking
-  resource.
+- `Resources/Characters/Player/average_skeleton.tres` — the player's stats.
 
 ---
 

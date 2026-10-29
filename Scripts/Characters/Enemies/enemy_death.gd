@@ -1,4 +1,4 @@
-extends EnemyState
+extends State
 class_name EnemyDeath
 
 ## Seconds the body stays in the level before it is removed
@@ -8,7 +8,7 @@ var enemy: Enemy
 var stun: float
 
 func enter():
-	enemy = get_parent().get_parent()
+	enemy = get_parent().character
 	# Dead bodies can't be hit or block anyone, but still rest on the floor
 	enemy.collision_layer = 0
 	# Tells the room this enemy is gone, see BaseRoom.on_enemy_killed

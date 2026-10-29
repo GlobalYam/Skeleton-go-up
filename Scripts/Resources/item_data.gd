@@ -9,5 +9,5 @@ extends Resource
 # Placeholder: stacking stands in until items carry effects, see docs/stats-plan.md
 @export var is_stackable: bool = false
 @export var max_stack_size: int = 1
-## What the item does, see ItemEffect. Not read yet, see docs/stats-plan.md
-@export var effects: Array[ItemEffect] = []
+## What the item does while worn, see Strategy and docs/stats-plan.md
+@export var strategies: Array[Strategy] = []

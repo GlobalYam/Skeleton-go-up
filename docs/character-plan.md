@@ -1,0 +1,324 @@
+# Characters, health and weapons: the plan
+
+How the player, enemies and damageable props share their core parts: stats,
+strategies, health, attacking, hit feedback and the state machine. It builds on
+the [stats plan](stats-plan.md), which covers items, rings and strategies, and
+changes where some of that plan's pieces live.
+
+This is a plan, not a description of working code. Agreed 2026-10-23 on branch
+`StrategySystem`, after the team agreed to a shared base class "or a similar
+unifying system". For what the code does today, read [Combat](combat.md),
+[Player](player.md), [Enemies](enemies.md) and [Save and stats](save-and-stats.md).
+
+---
+
+## The idea
+
+Behaviour lives in **components that work on any node**: a player, an enemy, a
+crate or a turret. A thin `Character` base class only wires those components
+together for things that move.
+
+| Today | Problem |
+| --- | --- |
+| `PlayerStats` and `EnemyStats` repeat the same ten stats | Adding a stat means editing both, and more |
+| The player's stats resource is shared between player instances when there is no save (checked headless) | Bonuses and debug changes carry into the next run |
+| Strategies live in a `StrategyComponent` on the player only | Enemies and props would each need it wired separately |
+| Each state connects `damage_taken` by hand in the `.tscn` (11 connections); the hurt state polls health to find death | A new state without the connection ignores hits and cannot die |
+| Health is a field on the stats, changed directly by `HealthComponent` | No healing, i-frames or health signal for enemy health bars |
+| `HealthComponent`, `Weapon` and enemy states reach into `owner.stats` without checking | Anything without stats fails silently or crashes |
+| The player and enemy state machines are near line-for-line copies | Fixes have to be made twice |
+
+---
+
+## Decisions
+
+| Decision | Choice | Instead of |
+| --- | --- | --- |
+| How characters share code | Components that work on any node, plus a thin `Character` base class | A thick base class with the logic in it, or components only |
+| Stat data | `CharacterStats`, a resource that is never changed at runtime; `.tres` files stay shared templates | Duplicating the stats resource per character and remembering to do it |
+| One stats class | `CharacterStats` for every character and prop; `EnemyStats` is removed; values that do not apply are 0 (the player's windup) | Separate player and enemy stats classes |
+| `PlayerStats` | Stays, extends `CharacterStats`, and keeps only the save fields. Still the save record | Renaming it |
+| Stats at runtime | `StatsComponent`, a node holding two `CharacterStats` sheets, `base` and `total`, and the strategy sources | The `StrategyComponent` node next to a separate stats resource |
+| Stat layers | Two sheets of one class: `stats.base.max_health` and `stats.total.max_health`; the bonus is `total - base` when the UI needs it. A stat is one export on `CharacterStats`, nothing else (decided 2026-10-27 during C1) | `base_*`, `bonus_*` and `total_*` versions of every stat, each listed by hand |
+| When stats are rebuilt | The code that changes the sources calls `rebuild()` once when it is done; there is no automatic rebuild per change | A `changed` signal per add or remove (that clamped health on in-between values) |
+| Strategy groups | `enum Group { RUN, META }` | `&"run"` / `&"meta"` names, where a typo is silent |
+| Damageable props | Carry the same `StatsComponent` and `HealthComponent` as characters; a crate just sets its max health | Health only, with its own max health number |
+| Current health | Owned by `HealthComponent`; max health comes from the stats | A field on the stats resource |
+| Clamping health | `HealthComponent` clamps when the stats change. The only clamp | Every caller clamping after a rebuild |
+| Hit feedback | `HealthComponent` owns i-frames and stagger, and emits `hit`; hit stop and knockback listen to it | The attack or each hurt state deciding |
+| Hurt and death | One shared state machine listens to `staggered` and `died` and switches to the character's hurt and death states | Each state wiring `damage_taken`, the hurt state polling health |
+| The state machine | One `StateMachine` and `State` for player and enemies; the states themselves stay different | Two copies of the machine |
+| Weapons | A `WeaponComponent` per weapon, each with its own `WeaponData` and cooldown; the player has a primary and a secondary | One weapon per character with its numbers on the component |
+| Attack numbers | Live on `WeaponData`, including windup and recovery; character stats do not hold attack numbers | Attack, attack speed and size as character stats |
+| Save system | Not changed by this plan; only the two save functions on the player read through the new names. Save issues are recorded as NP-053 to NP-056 for whoever owns the save system | Fixing the save flow here |
+| Step 8 of the stats plan | Dropped: current health moves to `HealthComponent` in chunk C2 | A separate late step |
+
+---
+
+## 1. `CharacterStats`: the data
+
+A resource holding the numbers a character or prop starts with. Nothing writes to
+it during play, so one `.tres` can be shared by every bat.
+
+```gdscript
+class_name CharacterStats
+extends Resource
+
+## One export per stat, no prefix: every int or float export is a stat
+@export var max_health: float = 6.0
+@export var move_speed: float = 10.0
+...
+@export var windup_time: float = 0.0
+@export var recovery_time: float = 0.0
+
+## The stats, read from this script's exports in declaration order. The stat sheet,
+## tooltips, StatBonusStrategy's dropdown and the save use it
+static func stat_names() -> Array[StringName]
+## Copies every stat from another sheet
+func copy_from(other: CharacterStats) -> void
+```
+
+- A new stat is one export here. Nothing else lists the stats.
+- `PlayerStats extends CharacterStats` and keeps only `equipped_ids`,
+  `storage_ids` and `inventory`. It is still the save record (`SaveGame.player_stats`).
+  The save copies `stats.base` with `copy_from`; the rename from `base_*` bumped
+  the save version to 6.
+- `bat_stats.tres` and `ghost_stats.tres` switch their script to `CharacterStats`.
+- `windup_time` and `recovery_time` move to `CharacterStats` in C1 and on to
+  `WeaponData` in W1, see [section 6](#6-weapons).
+- The attack stats (`attack`, `attack_speed`, `attack_size`) stay until W1, which
+  moves attack numbers to the weapon. The unused stats are removed later (see the
+  stats plan's "Unused stats").
+
+## 2. `StatsComponent`: the stats at runtime
+
+A node on every character and damageable prop. Other components find it with
+`StatsComponent.find_on(owner)`.
+
+```gdscript
+class_name StatsComponent
+extends Node
+
+signal changed
+
+## How long a source lasts: RUN until the run ends, META across runs
+enum Group { RUN, META }
+
+## The starting sheet, shared and never written to
+@export var base: CharacterStats
+## base after every held stat strategy ran: what gameplay reads
+var total: CharacterStats
+
+## total minus base for one stat, for the stat sheet
+func get_bonus(key: StringName) -> float
+
+func add_source(source: Variant, strategies: Array[Strategy], group: Group) -> void
+func remove_source(source: Variant) -> void
+func clear_group(group: Group) -> void
+func has_source(source: Variant) -> bool
+func get_sources(group: Group) -> Array
+func get_stat_strategies(except_source: Variant = null) -> Array[StatStrategy]
+func get_attack_strategies() -> Array[AttackStrategy]
+
+## Copies base into total, runs each stat strategy on total in order, then emits changed once
+func rebuild() -> void
+## The same on any sheet, for the equip preview
+static func apply_strategies(sheet: CharacterStats, from: CharacterStats, strategies: Array[StatStrategy]) -> void
+```
+
+- The strategy API is today's `StrategyComponent`, moved unchanged. The
+  `StrategyComponent` node is deleted.
+- Gameplay reads `character.stats.total.move_speed`. `total` is rebuilt in place,
+  so a reference to it stays valid.
+- A stat strategy gets the `total` sheet and changes it directly, such as
+  `sheet.max_health += 2`. Windup and recovery are on the sheet, so strategies can
+  change them too.
+- Adding and removing sources does not touch the stats. Whoever changes the
+  sources calls `rebuild()` once at the end, so a swap never shows an in-between value.
+- The equip preview runs the same strategies on a `CharacterStats` of its own with
+  `apply_strategies` and compares it with `total`.
+
+## 3. `HealthComponent`: everything about health
+
+```gdscript
+class_name HealthComponent
+extends Node
+
+## After every change to current or max health
+signal health_changed(current: float, max_health: float)
+## Every hit that got through, for hit feedback
+signal hit(amount: float)
+## Enough damage since the last stagger to interrupt the owner. Not sent for a killing hit
+signal staggered
+## Once, when health reaches 0
+signal died
+
+var current_health: float
+
+func is_dead() -> bool
+## Sets health to full, called by the owner once its max health is known
+func fill() -> void
+func take_damage(amount: float) -> void
+func heal(amount: float) -> void
+```
+
+Built in C2:
+
+- Current health lives here. Max health is read from the `StatsComponent`.
+- On `StatsComponent.changed`, health is clamped to the new max. Nothing else clamps.
+- Stance is a stat, `CharacterStats.stance`, so strategies can change it like
+  windup and recovery. It replaced `Enemy.stance` and the `parent.get("stance")`
+  workaround. The ghost's 5 is in `ghost_stats.tres`.
+- Damage and healing are ignored once dead, so `died` is sent once.
+- Hit stop still runs inside `take_damage`, on staggering hits only, as before.
+- The player HUD listens to `health_changed`. Enemy health bars and bosses with
+  phases can listen to it too.
+- I-frames stay as they are: every player state switches collision layer 2
+  itself (dash, hurt and death turn it off, idle and move turn it back on). The
+  `iframes` stat is not read.
+
+Later:
+
+- `take_damage` gets the `Attack` (W1), so `hit` can carry it for knockback.
+- Hit stop and knockback move to listeners on `hit`.
+- Life steal calls `heal()`.
+
+## 4. The shared state machine
+
+The player and enemy state machines become one `StateMachine` with one `State`
+base. The states stay different: the player has idle, move and dash; enemies have
+idle, combat, windup and recovery.
+
+```gdscript
+@export var hurt_state: State
+@export var death_state: State
+```
+
+The machine connects to its owner's `HealthComponent`. `staggered` switches to
+`hurt_state`, `died` switches to `death_state`. No state wires damage in the
+`.tscn` any more, and the hurt state no longer checks health every frame.
+
+Built in C3:
+
+- `StateMachine` is `Scripts/Utility/state_machine.gd`; `State` reuses the unused
+  `Scripts/Utility/state.gd`. `PlayerState`, `EnemyState` and the two old machines
+  are gone. Node names did not change, so transition names stay the same.
+- A stagger while already in the hurt state is ignored, as before.
+- A killing hit sends only `died` (C2 also sent `staggered` so the hurt state
+  could find the death), so it goes straight to death without a hurt frame.
+- The machine exposes `character`; since C4 every state reads its body as
+  `get_parent().character`.
+
+Enemies share one set of states with small differences between kinds. Ranged
+enemies use the same states; their attack is the difference (see W1).
+
+## 5. `Character`: the thin base class
+
+```gdscript
+class_name Character
+extends CharacterBody3D
+
+@onready var stats: StatsComponent = StatsComponent.find_on(self)
+@onready var health: HealthComponent = HealthComponent.find_on(self)
+@onready var state_machine: StateMachine = StateMachine.find_on(self)
+```
+
+- `Player` and `Enemy` extend it. It holds typed references to the components and
+  nothing else.
+
+Built in C4 (`Scripts/Characters/character.gd`):
+
+- `StateMachine.character` is typed `Character`, and `StateMachine.find_on()`
+  matches the other components.
+- Every state reaches its body as `get_parent().character`.
+- `Weapon.source` and `Attack.source` are typed `Character`, so `source.stats` is
+  checked by the editor.
+- No shared movement helpers yet: the player and enemies share no movement code.
+  They go here when they do.
+- Props do not use it; they carry the components they need.
+- Weapons are referenced by the subclass: the player has a primary and a
+  secondary, an enemy usually one, a boss as many as it needs.
+
+## 6. Weapons
+
+### `WeaponData`
+
+A resource describing one weapon. It stops extending `EquipmentData`: weapons are
+not inventory items.
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `weapon_name`, `icon` | For the hub choice |
+| `damage` | Damage of one hit, before strategies |
+| `attack_size` | Width and length of the hitbox and swing |
+| `attack_lifetime`, `attack_distance`, `attack_forward_speed` | How the attack moves |
+| `cooldown` | Seconds before this weapon can attack again |
+| `windup_time`, `recovery_time` | Attack timing, 0 for an instant player swing. Moved from the stats |
+| `swing_texture`, `attack_tint` | Look |
+| `destroy_on_environment` | The attack is freed when it touches a wall or the floor, for ranged attacks |
+| `strategies` | Attack strategies that belong to this weapon only |
+
+### `WeaponComponent`
+
+- Holds one `WeaponData` and its own cooldown, timed by the component itself
+  rather than a scene tree timer.
+- `attack(direction)` spawns the attack from the weapon's numbers, then copies the
+  character's attack strategies (from the `StatsComponent`) followed by the
+  weapon's own strategies onto it, and calls their `on_spawn`.
+- `set_weapon(data)` swaps the weapon, for the hub.
+- A character can have several. Each has its own cooldown, so a primary and a
+  secondary never block each other.
+
+### Player and bosses
+
+- The player has a primary and a secondary `WeaponComponent`. `attack` uses the
+  primary; a new `secondary_attack` input uses the secondary. Both are chosen in
+  the hub with `set_weapon`.
+- Remembering the hub choice between sessions needs the save system (the chosen
+  weapon ids), so it waits for whoever owns it. Until then the scene's weapons are
+  the default.
+- A boss has as many `WeaponComponent`s as it has attacks; its states pick one.
+- `EnemyAnimation` reads windup and recovery from the weapon the enemy is using.
+
+### Character attack stats
+
+Character stats no longer hold attack numbers. What `attack`, `attack_speed` and
+`attack_size` did becomes attack strategies on items and rings (for example "+1
+damage", "-10% cooldown"), which apply to every weapon the character uses.
+
+### The Hand slot and the hand items
+
+With weapons chosen in the hub, the Hand slot has no weapon to hold. What happens
+to the slot and to the Bottle, Can, Sword and Axe items is still open (see the
+stats plan).
+
+---
+
+## Order
+
+One stable feature per chunk. Each is reviewed and committed before the next.
+
+| # | Chunk | Fixes or enables |
+| --- | --- | --- |
+| C1 | `CharacterStats` as data, `StatsComponent` with the strategies; `StrategyComponent` and `EnemyStats` removed | Shared stats between players, the duplicated stat fields, strategies on any character |
+| C2 | `HealthComponent` owns current health, healing and the signals; stance becomes a stat; HUD on `health_changed`. I-frames stay as the collision-layer switching | One clamp, healing, enemy health bars |
+| C3 | Shared `StateMachine` and `State`; hurt and death driven by health signals | States wired by hand, death found by polling |
+| C4 | Thin `Character` base; `Player` and `Enemy` extend it | One way to reach any character's parts |
+| 3 | Run equipment rules (stats plan step 3) | Hats stack, replacing destroys, pickup by interact |
+| 4 | Rings (stats plan step 4) | Meta progression |
+| W1 | `WeaponData` drives `WeaponComponent`; windup and recovery move to it; `AttackStrategy` with `on_spawn` and `Attack.on_hit` (stats plan steps 5 and 7) | Weapons that differ, attack strategies, ranged attacks |
+| 6 | The enemy spawner adds strategies to `enemy.stats` (stats plan step 6) | Enemy buffs by depth |
+| W2 | A secondary `WeaponComponent` on the player, the `secondary_attack` input, choosing weapons in the hub | Secondary attacks. Expected late in development |
+
+---
+
+## Still open
+
+- **Order of chunks 3 and 4 against W1.** The table above keeps the stats plan's
+  order; W1 could move earlier if weapons matter more than rings.
+- **I-frame time.** An export on `HealthComponent` or the `iframes` stat.
+- **The Hand slot** and the Bottle, Can, Sword and Axe items.
+- **Saving the hub weapon choice.** Needs the save system's owner.
+- **Knockback.** Who applies it (a listener on `hit`, or an attack strategy) and
+  where resistance lives.
+- **Life steal** needs the damage actually dealt, which `Attack.on_hit` returns.

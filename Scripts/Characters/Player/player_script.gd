@@ -1,5 +1,5 @@
 class_name Player
-extends CharacterBody3D
+extends Character
 
 signal cash_changed(amount: int)
 
@@ -8,10 +8,8 @@ signal cash_changed(amount: int)
 @export var pickup_scene: PackedScene
 @export var camera_3d: Camera3D
 
-@export_category("Player Stats")
-#NOTE: This could be used as a class system if we have time at the end, 
-#each class would have different base stats by creating new PlayerStat Resources
-@export var stats: PlayerStats
+#NOTE: This could be used as a class system if we have time at the end,
+#each class would have different base stats by giving the StatsComponent a different PlayerStats
 # The weapon/attack used by the player
 @export var player_weapon: Weapon
 ## Height above the player's origin that the mouse is aimed from. Mid-body, so pointing at
@@ -31,8 +29,8 @@ func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
 	_on_inventory_changed()
-	# The stats resource survives a scene reload, so health is set, not added to
-	stats.current_health = stats.total_max_health
+	# Every new player starts at full health, after the save has set its max
+	health.fill()
 
 ## The movement input as a world-space direction, zero when nothing is pressed
 func get_input() -> Vector3:
@@ -49,11 +47,11 @@ func move() -> void:
 		target_pos = skeleton.global_position - look_dir
 		skeleton.look_at(target_pos, Vector3.UP)
 	if direction:
-		velocity.x = direction.x * stats.total_move_speed
-		velocity.z = direction.z * stats.total_move_speed
+		velocity.x = direction.x * stats.total.move_speed
+		velocity.z = direction.z * stats.total.move_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, stats.total_move_speed)
-		velocity.z = move_toward(velocity.z, 0, stats.total_move_speed)
+		velocity.x = move_toward(velocity.x, 0, stats.total.move_speed)
+		velocity.z = move_toward(velocity.z, 0, stats.total.move_speed)
 
 ## Moves the player in a fixed direction at the given speed, ignoring input. Called by the dash state
 func dash(direction: Vector3, speed: float) -> void:
@@ -74,8 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Takes all of the player's remaining health, so they die the normal way
 func kill() -> void:
-	if stats.current_health > 0:
-		$HealthComponent.take_damage(stats.current_health)
+	health.take_damage(health.current_health)
 
 # Called by the states that are allowed to attack (idle, move)
 func attack():
@@ -128,26 +125,28 @@ func _slot_containing(item: InventoryItem) -> EquipmentSlot.Type:
 			return slot
 	return EquipmentSlot.Type.NONE
 
+## Keeps the strategy component in step with what is worn: an item taken off loses its strategies,
+## a newly worn item adds its own after everything already held, so strategies follow equip order.
+## The stats are rebuilt once at the end, so a swap never clamps health to an in-between max
+## (HealthComponent clamps on every rebuild)
 func _on_inventory_changed() -> void:
-	inventory_manager.apply_equipment_bonuses(stats)
+	var worn := inventory_manager.get_equipped_items()
+	for source in stats.get_sources(StatsComponent.Group.RUN):
+		if not source in worn:
+			stats.remove_source(source)
+	for item in worn:
+		if not stats.has_source(item):
+			stats.add_source(item, item.data.strategies, StatsComponent.Group.RUN)
+	stats.rebuild()
 
 #Save and load functions
 func populate_save_data(target: PlayerStats) -> void:
-	if stats == null or target == null or target == stats:
+	if stats == null or target == null or target == stats.base:
 		print("No save written, something is missing")
 		return
 
-	#NOTE: If adding new stats to the player_stats.gd, they need to be added here aswell
-	target.base_max_health   = stats.base_max_health
-	target.base_move_speed   = stats.base_move_speed
-	target.base_attack       = stats.base_attack
-	target.base_attack_speed = stats.base_attack_speed
-	target.base_attack_size  = stats.base_attack_size
-	target.base_defence      = stats.base_defence
-	target.base_crit_chance  = stats.base_crit_chance
-	target.base_crit_multi   = stats.base_crit_multi
-	target.base_iframes      = stats.base_iframes
-	target.base_life_steal   = stats.base_life_steal
+	# Every stat, so a new stat in CharacterStats is saved without changes here
+	target.copy_from(stats.base)
 	target.equipped_ids      = inventory_manager.export_equipped_ids()
 	target.storage_ids      = inventory_manager.export_storage_ids()
 
@@ -155,6 +154,6 @@ func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
 		print("Save not loaded. No source in load_from_save_data.")
 		return
-	stats = source.duplicate() as PlayerStats
+	stats.base = source.duplicate() as PlayerStats
 	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
 	_on_inventory_changed()

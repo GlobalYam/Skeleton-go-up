@@ -5,7 +5,7 @@ extends Area3D
 @export var damage := 1.0
 
 # Set by the weapon on spawn: the character that made this attack, never damaged by it
-var source: CharacterBody3D
+var source: Character
 # Set by the weapon on spawn: the wielder's velocity + the attack's own forward speed
 var velocity := Vector3.ZERO
 # Bodies already hit, so one attack can't damage the same target twice

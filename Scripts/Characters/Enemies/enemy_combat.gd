@@ -1,11 +1,11 @@
-extends EnemyState
+extends State
 class_name EnemyCombat
 
 var player: Player
-var enemy: Node
+var enemy: Enemy
 
 func enter():
-	enemy = get_parent().get_parent()
+	enemy = get_parent().character
 	player = get_tree().get_first_node_in_group("player")
 
 
@@ -23,12 +23,8 @@ func physics_update(_delta: float):
 		enemy.nav_agent.set_target_position(player.global_position)
 		var next_nav_point = enemy.nav_agent.get_next_path_position()
 		enemy.look_at(Vector3(next_nav_point.x, enemy.global_position.y, next_nav_point.z), Vector3.UP)
-		enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.stats.total_move_speed
+		enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.stats.total.move_speed
 
 
 func _on_navigation_agent_3d_target_reached() -> void:
 	state_transitioned.emit(self, "enemywindup")
-
-
-func _on_health_component_damage_taken() -> void:
-	state_transitioned.emit(self, "enemyhurt")

@@ -1,4 +1,4 @@
-extends PlayerState
+extends State
 class_name PlayerDeath
 
 ## Seconds the player lies dead before being sent back to the hub
@@ -9,7 +9,7 @@ var stun: float
 var respawn_timer: float
 
 func enter():
-	player = get_parent().get_parent()
+	player = get_parent().character
 	print("player-death")
 	player.transform.basis = player.transform.basis.rotated(Vector3.RIGHT, 1.5)
 	respawn_timer = respawn_delay

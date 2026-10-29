@@ -3,15 +3,26 @@
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://bvk7nthwk8x55" path="res://Assets/2D/UI/ItemIcons/glasses.PNG" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://bdx7n51tiqypf" path="res://Assets/3D/pickups/glasses.glb" id="3_model"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
+
+[sub_resource type="Resource" id="StatBonusStrategy_attack"]
+script = ExtResource("stat_bonus_strategy")
+stat = "attack"
+amount = 0.5
+
+[sub_resource type="Resource" id="StatBonusStrategy_crit_chance"]
+script = ExtResource("stat_bonus_strategy")
+stat = "crit_chance"
+amount = 10.0
 
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 2
-bonus_attack = 0.5
-bonus_crit_chance = 10.0
 id = "7"
 item_name = "Glasses"
 description = "Now you can see where the weak spots are."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_attack"), SubResource("StatBonusStrategy_crit_chance")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

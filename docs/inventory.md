@@ -9,7 +9,9 @@ UI paths are unfinished.
 
 This page covers item definitions, the manager, pickups, obtainability, and the
 item catalogue. The screen layout and input details are in [UI](ui.md). The
-future design is in [Stats roadmap](stats-planDS.md).
+future design is in [Stats roadmap](stats-plan.md): rings become hub purchases
+with levels, run items are lost on death, hats stack in the head slot, other
+slots replace and destroy, and identical items never merge.
 
 ---
 
@@ -28,7 +30,7 @@ future design is in [Stats roadmap](stats-planDS.md).
 | `icon` | `Texture2D` | Inventory and tooltip icon |
 | `is_stackable` | `bool` | Allows merging identical items |
 | `max_stack_size` | `int` | Maximum quantity per stack |
-| `effects` | `Array[ItemEffect]` | **Declared, never called** |
+| `strategies` | `Array[Strategy]` | What the item does while worn. Stat strategies work; attack strategies are not built yet |
 
 ### `EquipmentData`
 
@@ -37,19 +39,22 @@ future design is in [Stats roadmap](stats-planDS.md).
 | Field | Type | Purpose |
 | --- | --- | --- |
 | `equipment_slot_type` | `EquipmentSlot.Type` | Hand, Head, Chest, Legs, Shoes, Ring 1, Ring 2, or NONE |
-| `bonus_max_health` | `float` | Added to the player's max health |
-| `bonus_move_speed` | `float` | Added to move speed |
-| `bonus_attack` | `float` | Added to weapon damage |
-| `bonus_attack_speed` | `float` | Displayed/saved, not used |
-| `bonus_attack_size` | `float` | Displayed/saved, not used |
-| `bonus_defence` | `float` | Displayed/saved, not used |
-| `bonus_crit_chance` | `float` | Displayed/saved, not used |
-| `bonus_crit_multi` | `float` | Displayed/saved, not used |
-| `bonus_iframes` | `int` | Hidden in sheet, not used |
-| `bonus_life_steal` | `float` | Hidden in sheet, not used |
 
-`get_effective_stats()` returns only non-zero bonuses. `get_slot_type_ord()`
-returns the enum value, used for sorting.
+Item bonuses are `StatBonusStrategy` entries in `strategies`, each with a `stat`
+and an `amount`, embedded in the item's `.tres`:
+
+| `stat` | Gameplay |
+| --- | --- |
+| `max_health` | Added to the player's max health |
+| `move_speed` | Added to move speed |
+| `attack` | Added to weapon damage |
+| `attack_speed`, `attack_size`, `defence`, `crit_chance`, `crit_multi` | Displayed, not used |
+| `iframes`, `life_steal` | Hidden in sheet, not used |
+| `stance` | No sheet row; damage shrugged off before a stagger |
+
+`get_effective_stats()` adds up the item's `StatBonusStrategy` entries per stat,
+skipping zeros; the tooltip uses it. `get_slot_type_ord()` returns the enum value,
+used for sorting.
 
 ### `WeaponData`
 
@@ -61,12 +66,13 @@ It adds `weapon_scene`, `damage`, `attack_size`, `attack_lifetime`,
 component never reads it.** The two weapon items are plain `EquipmentData`.
 See [NP-014](known-problems.md#np-014-weapondata-is-unused).
 
-### `ItemEffect`
+### Strategies
 
-`Scripts/Resources/item_effect.gd`, extends `Resource`, declares
-`modify_stats(stats)` and `modify_attack(attack)`. No current item assigns an
-effect, and no code calls either hook. See
-[NP-043](known-problems.md#np-043-item-effects-are-declared-but-never-executed).
+`Scripts/Strategies/`. `Strategy` is the shared base. `StatStrategy` has one hook,
+`apply(sheet)`, called on the holder's `total` stat sheet every time it is rebuilt.
+`StatBonusStrategy` is the generic one every current item uses: it adds `amount`
+to one stat of the sheet. Attack strategies are not built yet. See the
+[stats plan](stats-plan.md).
 
 ### `EquipmentSlot`
 
@@ -258,8 +264,9 @@ Stacking rules:
 - combined quantity must not exceed `max_stack_size`;
 - a stack can merge into an equipped stack as well as a stored one.
 
-The stacking implementation is explicitly a placeholder until each item exists
-as its own effect-bearing instance.
+The stacking implementation is a placeholder and is removed by the
+[stats plan](stats-plan.md): identical items never merge, hats stack as separate
+entries in the head slot, and rings get levels outside the inventory.
 
 ### Equipping
 
@@ -308,19 +315,25 @@ There is no drop-to-ground fallback for a full bag.
 
 ### Bonuses
 
-`apply_equipment_bonuses(stats)` calls
-`stats.update_equipment_bonuses(get_equipped_items())`. The player connects
-`stats_changed` to that call.
+The player's `StatsComponent` (`Scripts/Components/stats_component.gd`, reached as
+`player.stats`) holds every strategy applying to it, each tagged with its source and a group.
+On `stats_changed` the player syncs it with what is worn:
 
-`update_equipment_bonuses()`:
+- an item no longer worn is removed with `remove_source(item)`;
+- a newly worn item is added with
+  `add_source(item, item.data.strategies, StatsComponent.Group.RUN)`, after
+  everything already held, so strategies apply in equip order.
 
-- resets all ten bonuses to zero;
-- iterates equipped stacks;
-- adds `item.bonus_* * stack.quantity` for every key;
-- emits `changed`.
+Changing the component does not touch the stats. The player rebuilds once at
+the end of the sync with `stats.rebuild()`: `stats.base` is copied into `stats.total`
+and each stat strategy runs on it in order. Current health is then clamped to the new max health.
+Rebuilding once means swapping one max health item for another does not clamp
+health to the lower max in between.
 
-It does **not** read `InventoryItem.bonus_stats` or `ItemData.effects`, so
-per-instance affixes and effect resources have no gameplay effect.
+The source is the `InventoryItem`, so two identical items are two sources. A
+stack with `quantity` above 1 counts once; stacking is removed in the next step
+of the [stats plan](stats-plan.md). `InventoryItem.bonus_stats` (affixes) is still
+tooltip-only.
 
 ### Saving IDs
 
