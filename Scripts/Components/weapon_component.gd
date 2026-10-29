@@ -10,7 +10,7 @@ class_name Weapon
 ## Colour the attack's swing is tinted with, white leaves it as drawn
 @export var attack_tint := Color.WHITE
 
-@onready var source : CharacterBody3D = get_owner()
+@onready var source: Character = get_owner()
 
 var can_attack := true
 

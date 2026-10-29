@@ -2,10 +2,10 @@ extends State
 class_name EnemyCombat
 
 var player: Player
-var enemy: Node
+var enemy: Enemy
 
 func enter():
-	enemy = get_parent().get_parent()
+	enemy = get_parent().character
 	player = get_tree().get_first_node_in_group("player")
 
 

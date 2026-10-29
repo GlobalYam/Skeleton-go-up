@@ -1,5 +1,5 @@
 class_name Player
-extends CharacterBody3D
+extends Character
 
 signal cash_changed(amount: int)
 
@@ -10,8 +10,6 @@ signal cash_changed(amount: int)
 
 #NOTE: This could be used as a class system if we have time at the end,
 #each class would have different base stats by giving the StatsComponent a different PlayerStats
-@onready var stats: StatsComponent = StatsComponent.find_on(self)
-@onready var health: HealthComponent = HealthComponent.find_on(self)
 # The weapon/attack used by the player
 @export var player_weapon: Weapon
 ## Height above the player's origin that the mouse is aimed from. Mid-body, so pointing at

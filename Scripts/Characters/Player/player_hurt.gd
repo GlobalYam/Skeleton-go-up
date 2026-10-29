@@ -7,7 +7,7 @@ var stun: float
 ## TODO: i-frames on exit
 
 func enter():
-	player = get_parent().get_parent()
+	player = get_parent().character
 	player.velocity = Vector3.ZERO
 	#stun = 0.12
 	print("player hp: " + str(player.health.current_health))

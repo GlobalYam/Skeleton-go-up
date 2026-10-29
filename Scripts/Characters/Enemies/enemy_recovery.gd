@@ -7,7 +7,7 @@ var recovery_timer: float
 # The one place an enemy strikes. This state is only entered from a finished windup,
 # so an enemy that is staggered or killed while winding up never attacks
 func enter():
-	enemy = get_parent().get_parent()
+	enemy = get_parent().character
 	enemy.velocity = Vector3.ZERO
 	recovery_timer = 0.0
 	var player: Player = get_tree().get_first_node_in_group("player")

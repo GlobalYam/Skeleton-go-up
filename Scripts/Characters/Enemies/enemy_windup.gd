@@ -6,7 +6,7 @@ var enemy: Enemy
 var windup_timer: float
 
 func enter():
-	enemy = get_parent().get_parent()
+	enemy = get_parent().character
 	player = get_tree().get_first_node_in_group("player")
 	windup_timer = 0.0
 

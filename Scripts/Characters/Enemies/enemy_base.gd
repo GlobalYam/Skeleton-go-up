@@ -1,12 +1,10 @@
 class_name Enemy
-extends CharacterBody3D
+extends Character
 
 signal killed
 
 @onready var nav_agent = $NavigationAgent3D
 
-@onready var stats: StatsComponent = StatsComponent.find_on(self)
-@onready var health: HealthComponent = HealthComponent.find_on(self)
 @export var weapon: Weapon
 ## Cash the player gets for killing this enemy
 @export var cash_reward: int = 1

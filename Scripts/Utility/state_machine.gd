@@ -18,7 +18,7 @@ signal state_changed(state: State)
 var current_state: State
 var states: Dictionary = {}
 ## The player or enemy this machine moves
-@onready var character: Node = get_parent()
+@onready var character: Character = get_parent()
 
 func _ready() -> void:
 	for child in get_children():
@@ -65,3 +65,10 @@ func _on_staggered() -> void:
 func _on_died() -> void:
 	if death_state and current_state != death_state:
 		change_to(death_state)
+
+## Finds the StateMachine among a character's direct children, or null if it has none
+static func find_on(character: Node) -> StateMachine:
+	for child in character.get_children():
+		if child is StateMachine:
+			return child
+	return null

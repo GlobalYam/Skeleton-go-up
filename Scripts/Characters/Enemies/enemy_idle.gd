@@ -4,8 +4,8 @@ class_name  EnemyIdle
 ## Starting point for an enemy's behaviour after spawning or taking damage.
 ## Falls until it has landed, then goes on to chasing
 
-var enemy: Node
-var player = Player
+var enemy: Enemy
+var player: Player
 
 func enter():
 	enemy = get_parent().character

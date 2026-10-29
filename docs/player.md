@@ -1,7 +1,7 @@
 # Player
 
 The player scene is `Scenes/Characters/Player/skellington.tscn`. It is a
-`CharacterBody3D` in the `player` group with its stats in `average_skeleton.tres`,
+`Character` (a `CharacterBody3D`, see `Scripts/Characters/character.gd`) in the `player` group with its stats in `average_skeleton.tres`,
 a fixed isometric camera, a state machine, a weapon component, an inventory
 manager, health, interaction, and the entire game UI.
 
@@ -11,7 +11,7 @@ manager, health, interaction, and the entire game UI.
 
 | Node | Role |
 | --- | --- |
-| `Player` (`CharacterBody3D`) | Movement, stats, cash, save bridge, input |
+| `Player` (`Character`) | Movement, stats, cash, save bridge, input |
 | `average_skeleton.tres` (`PlayerStats`) | Base stats, on the `StatsComponent`; listed below |
 | `PhantomCamera3D` | Follow camera rig, orthographic, offset `(16, 28, 16)` |
 | `Camera3D` | Actual camera, `top_level`, orthographic size `20` |

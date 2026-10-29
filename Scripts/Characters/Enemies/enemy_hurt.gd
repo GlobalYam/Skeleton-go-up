@@ -8,7 +8,7 @@ var enemy: Enemy
 var stun: float
 
 func enter():
-	enemy = get_parent().get_parent()
+	enemy = get_parent().character
 	enemy.velocity = Vector3.ZERO
 	stun = stun_time
 

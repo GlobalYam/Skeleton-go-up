@@ -206,9 +206,8 @@ Built in C3:
 - A stagger while already in the hurt state is ignored, as before.
 - A killing hit sends only `died` (C2 also sent `staggered` so the hurt state
   could find the death), so it goes straight to death without a hurt frame.
-- The machine exposes `character`; states that read `get_parent().player` or
-  `.enemy` now read `get_parent().character`. The rest still use
-  `get_parent().get_parent()` until C4.
+- The machine exposes `character`; since C4 every state reads its body as
+  `get_parent().character`.
 
 Enemies share one set of states with small differences between kinds. Ranged
 enemies use the same states; their attack is the difference (see W1).
@@ -221,11 +220,21 @@ extends CharacterBody3D
 
 @onready var stats: StatsComponent = StatsComponent.find_on(self)
 @onready var health: HealthComponent = HealthComponent.find_on(self)
-@onready var state_machine: StateMachine = ...
+@onready var state_machine: StateMachine = StateMachine.find_on(self)
 ```
 
 - `Player` and `Enemy` extend it. It holds typed references to the components and
-  shared movement helpers, and nothing else.
+  nothing else.
+
+Built in C4 (`Scripts/Characters/character.gd`):
+
+- `StateMachine.character` is typed `Character`, and `StateMachine.find_on()`
+  matches the other components.
+- Every state reaches its body as `get_parent().character`.
+- `Weapon.source` and `Attack.source` are typed `Character`, so `source.stats` is
+  checked by the editor.
+- No shared movement helpers yet: the player and enemies share no movement code.
+  They go here when they do.
 - Props do not use it; they carry the components they need.
 - Weapons are referenced by the subclass: the player has a primary and a
   secondary, an enemy usually one, a boss as many as it needs.

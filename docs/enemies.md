@@ -86,13 +86,15 @@ not their health. The resource is never written to.
 
 ## The `Enemy` body
 
-`Enemy` extends `CharacterBody3D` and has:
+`Enemy` extends `Character` (`Scripts/Characters/character.gd`), which gives it
+`stats`, `health` and `state_machine`. It has:
 
 | Member | Purpose |
 | --- | --- |
 | `signal killed` | Emitted once when the enemy dies; `BaseRoom` listens |
-| `@onready var stats: StatsComponent` | Max health, speed, attack, stance, timing |
-| `@onready var health: HealthComponent` | Current health, damage, stagger, death |
+| `stats: StatsComponent` (from `Character`) | Max health, speed, attack, stance, timing |
+| `health: HealthComponent` (from `Character`) | Current health, damage, stagger, death |
+| `state_machine: StateMachine` (from `Character`) | The enemy's states |
 | `@export var weapon: Weapon` | The shared attack spawner |
 | `@export var cash_reward: int` | Cash added to the player on death |
 | `@onready var nav_agent` | `$NavigationAgent3D` |
