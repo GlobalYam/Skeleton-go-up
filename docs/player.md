@@ -1,7 +1,7 @@
 # Player
 
 The player scene is `Scenes/Characters/Player/skellington.tscn`. It is a
-`CharacterBody3D` in the `player` group with an inline `PlayerStats` resource,
+`Character` (a `CharacterBody3D`, see `Scripts/Characters/character.gd`) in the `player` group with its stats in `average_skeleton.tres`,
 a fixed isometric camera, a state machine, a weapon component, an inventory
 manager, health, interaction, and the entire game UI.
 
@@ -11,8 +11,8 @@ manager, health, interaction, and the entire game UI.
 
 | Node | Role |
 | --- | --- |
-| `Player` (`CharacterBody3D`) | Movement, stats, cash, save bridge, input |
-| `PlayerStats` inline subresource | Base stats; defaults listed below |
+| `Player` (`Character`) | Movement, stats, cash, save bridge, input |
+| `average_skeleton.tres` (`PlayerStats`) | Base stats, on the `StatsComponent`; listed below |
 | `PhantomCamera3D` | Follow camera rig, orthographic, offset `(16, 28, 16)` |
 | `Camera3D` | Actual camera, `top_level`, orthographic size `20` |
 | `PhantomCameraHost` | Applies the Phantom Camera rig |
@@ -23,7 +23,7 @@ manager, health, interaction, and the entire game UI.
 | `PlayerInteractComponent` | 1.5 m sphere detecting interactables |
 | `InventoryManager` | Equipment and 16-slot storage |
 | `WeaponComponent` | Spawns the attack |
-| `HealthComponent` | Applies damage to `PlayerStats.current_health` |
+| `HealthComponent` | Current health: damage, healing, stagger, death |
 
 The player body is on layer 2 (Player) and masks 125: World, Enemy, NPC,
 Interactable, Loot, and Hazard. It does not mask the Components layer.
@@ -32,8 +32,8 @@ Interactable, Loot, and Hazard. It does not mask the Components layer.
 
 ## Default stats
 
-The player scene contains an inline `PlayerStats` subresource with no property
-overrides, so the script defaults apply:
+The player's `StatsComponent` uses `Resources/Characters/Player/average_skeleton.tres`,
+which writes out every stat:
 
 | Stat | Base | Read by gameplay? |
 | --- | --- | --- |
@@ -48,12 +48,12 @@ overrides, so the script defaults apply:
 | I-frames | 10 | No |
 | Life steal | 0 | No |
 
-`Resources/Characters/Player/average_skeleton.tres` is **not** used by the
-player scene. It has `base_max_health = 1.0` and is unreferenced. This has misled
-balance checks before; always inspect the player scene's inline resource.
+The defaults in `character_stats.gd` are a rough default enemy, not the player's
+numbers. Balance the player in `average_skeleton.tres`.
 
-Equipment adds `bonus_*` values on top of these bases. The totals are what
-gameplay reads. See [Save and stats](save-and-stats.md).
+Equipment changes these through the stat strategies in the player's
+`StatsComponent` (`player.stats`): `stats.base` holds the numbers above,
+`stats.total` the numbers after the strategies, which is what gameplay reads. See [Save and stats](save-and-stats.md).
 
 ---
 
@@ -83,7 +83,7 @@ make movement disagree with the screen. The player body itself never yaws; the
 
 Movement details:
 
-- Horizontal velocity is set directly to `direction * total_move_speed`.
+- Horizontal velocity is set directly to `direction * total.move_speed`.
   There is no acceleration.
 - When there is no input, velocity is moved toward zero by the full move speed
   once per physics frame. In practice the player stops almost immediately.
@@ -125,15 +125,18 @@ orthographic view; see [Combat](combat.md).
 
 ## State machine
 
-`PlayerStateMachine` connects each state's `player_state_transitioned` signal.
-The initial state is `PlayerIdle`. States are looked up by lower-case node name.
+`PlayerStateMachine` is the shared `StateMachine`
+(`Scripts/Utility/state_machine.gd`, see [Enemies](enemies.md#state-machine)).
+The initial state is `PlayerIdle`, `hurt_state` is `PlayerHurt` and
+`death_state` is `PlayerDeath`. States are looked up by lower-case node name.
+The machine switches to Hurt on `HealthComponent.staggered` (unless already hurt
+or dead) and to Death on `died`, from any state.
 
 ### Idle
 
 - Zeroes velocity on entry.
 - Left mouse button (`attack`) calls `Player.attack()`.
 - Any movement input transitions to `Move`.
-- `damage_taken` transitions to `Hurt`.
 
 ### Move
 
@@ -141,7 +144,6 @@ The initial state is `PlayerIdle`. States are looked up by lower-case node name.
 - Left mouse button attacks.
 - If velocity becomes exactly `Vector3.ZERO`, transitions to `Idle`.
 - `Space` transitions to `Dash`.
-- `damage_taken` transitions to `Hurt`.
 
 ### Dash
 
@@ -150,14 +152,15 @@ The initial state is `PlayerIdle`. States are looked up by lower-case node name.
 - Locks direction and speed on entry:
   - direction is the current input direction;
   - if no input, the skeleton's front (`+Z`) is used;
-  - speed is `total_move_speed + 20` (30 by default).
+  - speed is `total.move_speed + 20` (30 by default).
 - The timer is advanced by `10 * delta` and compared to `dash_time = 2`. This
   makes the dash last **about 0.2 seconds**, not 2 seconds. This is tracked as
   [NP-012](known-problems.md#np-012-dash-lasts-about-02-seconds).
 - During the dash the skeleton spins around its local Y axis at 20 rad/s.
 - At the end it calls `move()` and transitions to `Idle` or `Move`.
 - There are no i-frames and no pass-through of enemies. The code has a TODO for
-  both. Taking damage transitions straight to `Hurt`.
+  both. Collision layer 2 is off during the dash, so attacks do not reach the
+  player.
 - `Engine.time_scale` hit stop still affects the dash because it uses physics
   delta.
 
@@ -167,9 +170,8 @@ The initial state is `PlayerIdle`. States are looked up by lower-case node name.
 - **There is no effective stun.** The `stun` field is a typed float and starts
   at `0.0`; the intended `stun = 0.12` is commented out. On the next physics
   frame `stun` becomes negative and the state transitions to `Idle`.
-- If health is `<= 0`, transitions to `Death`.
-- Only one hurt transition is connected from `HealthComponent`; the Hurt state
-  itself has no damage connection, so repeated hits rely on the health check.
+- Staggers while in Hurt are ignored; a killing hit goes to `Death` from the
+  machine.
 - No i-frames on exit.
 
 ### Death
@@ -231,12 +233,12 @@ The player's `WeaponComponent` is instantiated from
 
 The `Weapon` does **not** read `WeaponData`, the equipped weapon resource, or
 the player's attack speed/size stats. Equipping a sword or axe only changes
-`total_attack`; reach, cooldown, swing size, and visuals stay the same. This is
+`total.attack`; reach, cooldown, swing size, and visuals stay the same. This is
 the largest gap between the inventory and combat systems. See
 [NP-014](known-problems.md#np-014-weapondata-is-unused).
 
 The weapon spawns `Attack.tscn` into the current scene, sets its damage to
-`source.stats.total_attack`, positions it 1.5 m forward, points it along the
+`source.stats.total.attack`, positions it 1.5 m forward, points it along the
 aim direction, and gives it inherited horizontal velocity plus 1.0 forward
 speed. See [Combat](combat.md) for the hit pipeline.
 
@@ -247,7 +249,7 @@ speed. See [Combat](combat.md) for the hit pipeline.
 `E` is handled in `Player._unhandled_input()`:
 
 1. Calls `%PlayerInteractComponent.interact()`.
-2. If `DebugUI.visible`, also adds `+1` to `base_max_health` and prints the new
+2. If `DebugUI.visible`, also adds `+1` to `max_health` and prints the new
    total.
 
 `PlayerInteractComponent` is an `Area3D` with a 1.5 m sphere on mask 16
@@ -281,13 +283,13 @@ Limitations:
    `_on_inventory_changed()`.
 2. Calls `SaveManager.load_game(1)`.
 3. Applies equipment bonuses again.
-4. Sets `stats.current_health = stats.total_max_health`.
+4. Calls `health.fill()` to start at full health.
 
-`load_from_save_data(source)` duplicates the saved `PlayerStats` into `stats`,
+`load_from_save_data(source)` makes a copy of the saved `PlayerStats` the `stats.base`,
 restores equipped and stored item IDs through `InventoryManager`, and applies
-bonuses. If the save is missing or rejected, the inline defaults remain.
+bonuses. If the save is missing or rejected, the numbers from `average_skeleton.tres` remain.
 
-`populate_save_data(target)` copies every `base_*` stat and exports equipped and
+`populate_save_data(target)` copies every stat of `stats.base` (`copy_from`) and exports equipped and
 stored item IDs. It does **not** copy:
 
 - current health;

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kbkea"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_6jn1s"]
+[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_l4s08"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_laatv"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="4_l4s08"]
 
@@ -12,15 +13,18 @@ script = ExtResource("1_kbkea")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.068117)
 
 [node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9912953, 0, -0.27599144)
 
 [node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.612083, 0, -0.5513592)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=85349072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 18.687729)
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1918244100]
+
+[node name="Arch" parent="_Meshes" unique_id=1690111666 instance=ExtResource("2_l4s08")]
+transform = Transform3D(1.4488888, 0, 0.38822857, 0, 1.5, 0, -0.38822857, 0, 1.4488888, -5.8715434, -0.48953074, -18.84813)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="_Meshes" unique_id=259793651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
@@ -102,6 +106,9 @@ size = Vector3(53.8125, 24.911621, 52.61206)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30145267, 14.282923, -1.2971802)
 operation = 2
 size = Vector3(59.40857, 19.365997, 63.766968)
+
+[node name="Arch2" parent="_Meshes" unique_id=477234005 instance=ExtResource("2_l4s08")]
+transform = Transform3D(1.4488888, 0, -0.3882286, 0, 1.5, 0, 0.3882286, 0, 1.4488888, 5.903276, -0.48953074, -19.011782)
 
 [node name="_Collissions" type="Node3D" parent="." unique_id=1557604839]
 visible = false

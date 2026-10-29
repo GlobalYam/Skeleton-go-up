@@ -147,10 +147,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1867437, 5.1133957, -32.10
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32.767)
 
 [node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.489191, 0.62588, -3.5656662)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.489191, 0.62588, 1.390913)
 
 [node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4693937, 0.5507226, -3.813816)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4693937, 0.5507226, 1.1427631)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.925304)

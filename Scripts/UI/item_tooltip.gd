@@ -68,22 +68,22 @@ func _place_near(target: Vector2) -> void:
 func _build_stats(item: InventoryItem, context: Dictionary = {}) -> String:
 	var lines: Array[String] = []
 	var effective: Dictionary = item.get_effective_stats()
-	for key: StringName in PlayerStats.STAT_ORDER:
+	for key: StringName in CharacterStats.stat_names():
 		var amount: float = float(effective.get(key, 0.0))
 		if is_zero_approx(amount):
 			continue
-		lines.append("%s : %s" % [PlayerStats.get_stat_label(key), PlayerStats.format_key_value(key, amount)])
+		lines.append("%s : %s" % [CharacterStats.get_stat_label(key), CharacterStats.format_key_value(key, amount)])
 	
 	var delta: Dictionary = context.get("delta", {}) as Dictionary
 	var change_lines: Array[String] = []
-	for key: StringName in PlayerStats.STAT_ORDER:
+	for key: StringName in CharacterStats.stat_names():
 		if not delta.has(key):
 			continue
 		var change: float = float(delta[key])
 		if is_zero_approx(change):
 			continue
-		change_lines.append("%s : %s" % [PlayerStats.get_stat_label(key),
-				PlayerStats.format_key_value(key, change)])
+		change_lines.append("%s : %s" % [CharacterStats.get_stat_label(key),
+				CharacterStats.format_key_value(key, change)])
 	
 	if not change_lines.is_empty():
 		if not lines.is_empty():

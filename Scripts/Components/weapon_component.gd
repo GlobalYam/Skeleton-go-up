@@ -10,7 +10,7 @@ class_name Weapon
 ## Colour the attack's swing is tinted with, white leaves it as drawn
 @export var attack_tint := Color.WHITE
 
-@onready var source : CharacterBody3D = get_owner()
+@onready var source: Character = get_owner()
 
 var can_attack := true
 
@@ -31,7 +31,7 @@ func attack(direction := Vector3.ZERO) -> void:
 	var spawned_attack : Attack = attack_scene.instantiate()
 	spawned_attack.source = source
 	# Players and enemies both carry their attack stat in stats
-	spawned_attack.damage = source.stats.total_attack
+	spawned_attack.damage = source.stats.total.attack
 	
 	# Added to the level, not the wielder, so it stays where it spawned.
 	# Must be in the tree before setting global_position

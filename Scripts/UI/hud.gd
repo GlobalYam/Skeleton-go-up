@@ -13,7 +13,8 @@ const HEALTH_BONE_REGION := Rect2(16, 3, 30, 57)
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var cash_label: Label = $CashLabel
 
-var player_stats: PlayerStats
+var player_stats: StatsComponent
+var player_health: HealthComponent
 @onready var full_bone := _bone_texture(FULL_BONE)
 @onready var broken_bone := _bone_texture(BROKEN_BONE)
 var inventory_manager: InventoryManager
@@ -24,13 +25,14 @@ func _ready() -> void:
 		if not player.is_node_ready():
 			await player.ready
 		player_stats = player.stats
+		player_health = player.health
 		player.cash_changed.connect(update_cash)
 		update_cash(player.cash)
 		inventory_manager = player.inventory_manager
 		print(inventory_manager)
 		# Fires when the player's health or max health changes
-		player_stats.changed.connect(update_health)
-		update_health()
+		player_health.health_changed.connect(update_health)
+		update_health(player_health.current_health, player_stats.total.max_health)
 
 func toggle_hud() -> void:
 	visible = !visible
@@ -45,8 +47,8 @@ func update_cash(amount: int) -> void:
 	cash_label.text = "Cash: %d" % amount
 
 ## One bone per point of max health: whole while the player has it, broken and faded once it is lost
-func update_health() -> void:
-	var max_health := ceili(player_stats.total_max_health)
+func update_health(current: float, maximum: float) -> void:
+	var max_health := ceili(maximum)
 	while health_hbox.get_child_count() < max_health:
 		var new_health_icon = TextureRect.new()
 		# Pixel art: shown at its own size and unfiltered so it stays sharp
@@ -61,7 +63,7 @@ func update_health() -> void:
 	
 	for i in health_hbox.get_child_count():
 		var icon := health_hbox.get_child(i) as TextureRect
-		var health_left := player_stats.current_health - i
+		var health_left := current - i
 		var is_lost := health_left < 0.5
 		icon.texture = broken_bone if is_lost else full_bone
 		icon.modulate.a = LOST_BONE_ALPHA if is_lost else 1.0

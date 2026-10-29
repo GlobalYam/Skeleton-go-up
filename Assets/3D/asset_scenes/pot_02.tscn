@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://h1uq2jhd0gae"]
+
+[ext_resource type="PackedScene" uid="uid://cq13ehajg3q31" path="res://Assets/3D/import/pots/pot_v02.fbx" id="1_e0ilg"]
+[ext_resource type="Material" uid="uid://dbliehv1lxrpr" path="res://Assets/3D/import/pots/pots_1_2.tres" id="2_x7jis"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uhcbt"]
+radius = 0.010367582
+height = 0.020735163
+
+[node name="pot_v02" unique_id=109998462 instance=ExtResource("1_e0ilg")]
+
+[node name="pot_v02" parent="." index="0" unique_id=1776640570]
+material_override = ExtResource("2_x7jis")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1355772461]
+transform = Transform3D(-4.371139e-06, -100, 0, -1.1920929e-05, 5.2108036e-13, 99.99999, -99.99999, 4.3711384e-06, -1.1920929e-05, 0, 1.0175247, -2.1443066e-07)
+shape = SubResource("CapsuleShape3D_uhcbt")

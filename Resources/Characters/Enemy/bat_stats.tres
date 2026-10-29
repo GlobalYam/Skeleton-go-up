@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="EnemyStats" format=3 uid="uid://dcwn35ljtlgui"]
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://dcwn35ljtlgui"]
 
-[ext_resource type="Script" uid="uid://dcgaybiwxtbp5" path="res://Scripts/Resources/enemy_stats.gd" id="1_stats"]
+[ext_resource type="Script" uid="uid://cpi6egt0b2pi2" path="res://Scripts/Resources/character_stats.gd" id="1_stats"]
 
 [resource]
 script = ExtResource("1_stats")
-base_max_health = 5.0
-base_move_speed = 7.0
+max_health = 5.0
+move_speed = 7.0
 windup_time = 0.35
 recovery_time = 0.25

@@ -66,7 +66,7 @@ Observed and expected:
 - Autoload scripts generally do **not** declare a `class_name`; they are
   addressed through the autoload name (`RunManager`, `SaveManager`, `DebugUI`,
   `ItemRegistery`, `HitStopManager`, `SettingsManager`).
-- Signals use past-tense or event names: `damage_taken`, `cash_changed`,
+- Signals use past-tense or event names: `health_changed`, `cash_changed`,
   `stats_changed`, `state_changed`, `room_change_requested`,
   `inventory_rejected`, `killed`.
 - Debug output goes through `DebugUI.print()` for in-game logs and `print()` for
@@ -281,12 +281,14 @@ Rules:
 - The loader rejects a mismatched version without migration. If you need to keep
   old saves, implement a migration before bumping, or document that saves are
   discarded.
-- Add a new stat to **all** of:
-  - `PlayerStats` (exported base field),
-  - `EquipmentData` (matching `bonus_*` field) if equipment can change it,
-  - `Player.populate_save_data()` (copy it to the save),
-  - any UI that should show it,
-  - `PlayerStats.STAT_ORDER` if it should appear in the sheet/tooltip.
+- A new stat is one int or float export on `CharacterStats`. The stat sheet order,
+  tooltips, `StatBonusStrategy`'s dropdown and the save all read
+  `CharacterStats.stat_names()`. Also:
+  - give it a default that suits a rough default enemy, and write the player's
+    value into `average_skeleton.tres`;
+  - add it to `CharacterStats.PERCENT_KEYS` if it is shown as a percentage;
+  - add a row to the inventory stat sheet scene if it should be shown there;
+  - bump `SaveGame.CURRENT_VERSION`, since the save shape changes.
 - Add a new saved field to `SaveGame`/`GameData` and both populate/load paths.
 - Item IDs are permanent keys. Never reuse an ID.
 - Quantities, affixes, and cooldowns are not saved; adding them requires changing
@@ -349,11 +351,12 @@ See [Run generation](run-generation.md) and
 - `item_name`, `description`, `icon`, and `model` are set.
 - `equipment_slot_type` is correct for equippable items; `NONE` means the item
   cannot be equipped.
-- `is_stackable` and `max_stack_size` are deliberate. Stacking is a placeholder
-  and loses quantity on save.
-- Bonuses use the correct `bonus_*` fields. Only max health, move speed, and
-  attack currently affect gameplay.
-- `effects` are not called; do not rely on them.
+- Leave `is_stackable` and `max_stack_size` at their defaults. Stacking is a
+  placeholder, loses quantity on save, and is removed by the
+  [stats plan](stats-plan.md): identical items never merge.
+- Bonuses are `StatBonusStrategy` entries in `strategies`. Only max health, move
+  speed, and attack currently affect gameplay.
+- Attack strategies are not built yet; do not add other kinds of strategy.
 - The resource lives under `Resources/Items/` and is `.tres`.
 - It is made obtainable through a hub `ItemPickup`, a room `loot_table`, or a
   future shop. Creating the resource alone does not place it.
@@ -438,7 +441,7 @@ When connecting:
 - The source is the authority. If a document and the source disagree, fix the
   document or add an issue; do not quietly change behaviour to match prose.
 - Mark features clearly as **implemented**, **partial/dormant**, or **planned**.
-  The [stats roadmap](stats-planDS.md) is planned, not current.
+  The [stats roadmap](stats-plan.md) is planned, not current.
 - Record defects with a stable `NP-###` ID and a heading anchor. Do not renumber
   an existing issue; add a new one.
 - Keep editor guides editor-only: no code or scene file changes.

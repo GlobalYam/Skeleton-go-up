@@ -28,26 +28,35 @@ Missing functionality is tracked under
 
 ---
 
-## `PlayerStats`: base, bonus, total
+## Stats: two sheets of the same class
 
-`PlayerStats` is a `Resource` assigned to the player scene. It holds three
-numbers for each stat:
+`CharacterStats` (`Scripts/Resources/character_stats.gd`) is one stat sheet: an
+exported number for each stat (`max_health`, `move_speed`, `attack`, …, `stance`,
+plus `windup_time` and `recovery_time`). Every int or float export on it is a stat;
+`CharacterStats.stat_names()` reads the list from the script. `PlayerStats`
+extends it and adds the inventory fields the save needs.
 
-| Layer | Fields | Saved? | Source |
-| --- | --- | --- | --- |
-| Base | `base_*` | Yes, all ten | Player scene and save |
-| Bonus | `bonus_*` | **No** | Rebuilt from equipped items |
-| Total | `total_*` getters | **No** | `base + bonus` |
+`StatsComponent` (`Scripts/Components/stats_component.gd`) is a node on the
+player and on every enemy, reached as `player.stats`. It holds two sheets:
 
-The totals are computed properties, not stored fields. `update_equipment_bonuses()`
-resets every bonus to zero, then adds each equipped item's bonus multiplied by
-the stack quantity. It emits `changed` at the end, which refreshes the HUD and
-the inventory sheet.
+| Sheet | What it is | Saved? |
+| --- | --- | --- |
+| `stats.base` | The starting numbers: the player's `average_skeleton.tres` or an enemy's `.tres`. Nothing writes to it during play | Yes, for the player |
+| `stats.total` | `base` after every held stat strategy ran. What gameplay reads, e.g. `stats.total.move_speed` | **No** |
+
+`StatsComponent.rebuild()` copies `base` into `total`, then runs each stat
+strategy the player holds (from worn items, in equip order) on `total`. It emits
+`changed` once at the end, which refreshes the HUD and the inventory sheet.
+`total` is rebuilt in place, so a reference to it stays valid. What items add to
+a stat, shown green in the inventory sheet, is `stats.get_bonus(key)`: `total`
+minus `base`. The component also holds current health until chunk C2.
 
 ### Defaults
 
-The inline `PlayerStats` in `skellington.tscn` has no overrides, so the script
-defaults apply:
+The player's `StatsComponent` uses `Resources/Characters/Player/average_skeleton.tres`,
+a `PlayerStats` with every stat written out. The defaults in `character_stats.gd`
+are a rough default enemy (max health 1, move speed 5, windup and recovery 0.5)
+and only fill in what an enemy's `.tres` leaves out. The player's numbers:
 
 | Stat | Default | Read by gameplay? | Shown in UI? | Saved? |
 | --- | --- | --- | --- | --- |
@@ -62,33 +71,29 @@ defaults apply:
 | I-frames | 10 | No | Hidden row | Yes |
 | Life steal | 0 | No | Hidden row | Yes |
 
-Only `total_max_health`, `total_move_speed`, and `total_attack` are read by
+Only `total.max_health`, `total.move_speed`, and `total.attack` are read by
 gameplay. The other seven travel through equipment, saves, and the UI without
 affecting combat. See
 [NP-015](known-problems.md#np-015-only-three-player-stats-affect-gameplay).
 
-`Resources/Characters/Player/average_skeleton.tres` is an unused
-`PlayerStats` resource with `base_max_health = 1.0`. It is not referenced by the
-player scene. Do not use it as a balance reference.
+Godot does not save a value that equals the script default, so re-saving
+`average_skeleton.tres` in the editor drops lines such as `attack = 1.0`. The
+numbers stay the same.
 
 ### Current health
 
-`current_health` is a plain script variable with a setter that emits `changed`.
-It is **not exported**, so it is not written to the save. On every load the
-player sets:
+`current_health` lives on the `HealthComponent`, which emits
+`health_changed(current, max_health)` after every change. It is not part of the
+stats resource, so it is not written to the save. When the player is created it
+calls `health.fill()`.
 
-```text
-stats.current_health = stats.total_max_health
-```
-
-There is no clamp when max health changes. Equipping a +2 health item raises the
-maximum but does not heal; unequipping it can leave current health above the new
-maximum. See
+After every stats rebuild `HealthComponent` clamps current health to the new
+maximum. Equipping a +2 health item raises the maximum but does not heal. See
 [NP-031](known-problems.md#np-031-changing-max-health-does-not-clamp-or-heal).
 
 ### Formatting
 
-`PlayerStats.format_key_value()`:
+`CharacterStats.format_key_value()`:
 
 - formats `move_speed` and `crit_chance` as percentages (`%+0.1f%%`);
 - formats other values through `format_signed()`, which snaps to 0.1 and prints
@@ -106,7 +111,7 @@ misleading. See
 
 | Field | Type | Contents |
 | --- | --- | --- |
-| `version` | `int` | `SaveGame.CURRENT_VERSION` = **5** |
+| `version` | `int` | `SaveGame.CURRENT_VERSION` = **6** (5 had the stats as `base_*`) |
 | `player_stats` | `PlayerStats` | Base stats plus equipped/storage item IDs |
 | `game_data` | `GameData` | Play time, kill stats, runs beaten |
 
@@ -230,7 +235,7 @@ There is no autosave. Nothing saves when:
 
 Consequences:
 
-- The first launch has no save; stats stay at scene defaults until the player
+- The first launch has no save; stats stay at `average_skeleton.tres` until the player
   quits from the pause menu in the hub.
 - A player who dies loses everything gained since the last manual save.
 - A player who closes the window loses the same progress.
@@ -253,7 +258,7 @@ failed write is silent except for engine output. See
 1. Connects `InventoryManager.stats_changed` to `_on_inventory_changed()`.
 2. Calls `SaveManager.load_game(1)`.
 3. Calls `_on_inventory_changed()` to apply equipment bonuses.
-4. Sets `current_health = total_max_health`.
+4. Calls `health.fill()`.
 
 `SaveManager.load_game(1)`:
 
@@ -272,16 +277,16 @@ failed write is silent except for engine output. See
 2. `inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)`.
 3. Applies equipment bonuses.
 
-If any step returns `false`, the player keeps the inline scene defaults. There
+If any step returns `false`, the player keeps `average_skeleton.tres`. There
 is no error panel and no "new game" flow. The HUD waits for the player's ready
 signal and then reads whatever stats the player ended up with.
 
 ### Version gate
 
-`SaveGame.CURRENT_VERSION` is **5**. A file with any other version is refused:
+`SaveGame.CURRENT_VERSION` is **6**. A file with any other version is refused:
 
 ```text
-Save at ... is version N, expected 5 — discarding
+Save at ... is version N, expected 6 — discarding
 ```
 
 There is no migration and no backup. `load_game()` returns `false`, and the

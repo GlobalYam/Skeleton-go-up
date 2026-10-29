@@ -2,10 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_bjdc4"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_ekbj4"]
-[ext_resource type="PackedScene" uid="uid://cwvxnnn4ioaso" path="res://Assets/3D/asset_scenes/pillar_2.tscn" id="2_wipix"]
-[ext_resource type="PackedScene" uid="uid://dsal4mliwt24h" path="res://Assets/3D/asset_scenes/pillar_damaged.tscn" id="3_gbvvc"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="3_k4ukw"]
-[ext_resource type="PackedScene" uid="uid://rx5oksh2sjvq" path="res://Assets/3D/asset_scenes/pillar_destroyed.tscn" id="4_0cp3m"]
 [ext_resource type="PackedScene" uid="uid://c5wohpo6566ib" path="res://Scenes/Characters/Enemies/ghost_enemy.tscn" id="4_de8hr"]
 [ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Assets/Skeleton/skeleton.tscn" id="5_4gd3c"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="5_de8hr"]
@@ -32,17 +29,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 23.093271)
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1106173384]
 
-[node name="pillar_2" parent="_Meshes" unique_id=1875788524 instance=ExtResource("2_wipix")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, -10)
-
-[node name="pillar_damaged" parent="_Meshes" unique_id=1163181106 instance=ExtResource("3_gbvvc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13230145, 1, 15.575596)
-
-[node name="pillar_destroyed" parent="_Meshes" unique_id=673610387 instance=ExtResource("4_0cp3m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9227357, 1.7889516, 14.268312)
-
 [node name="foreboding_statue" parent="_Meshes" unique_id=1893705120 instance=ExtResource("6_k4ukw")]
-transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0.18563843, -23.520512, -45.603714)
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0.18563843, -23.520512, -58.934956)
 
 [node name="Floor" type="CSGCylinder3D" parent="_Meshes" unique_id=32301995]
 material_override = ExtResource("2_ekbj4")
@@ -148,7 +136,6 @@ transform = Transform3D(0.49294835, -0.8611242, 0.124365635, -0.835765, -0.42892
 transform = Transform3D(0.022354215, 0.055368453, -0.99821573, -0.78854334, 0.61475956, 0.016440332, 0.6145727, 0.7867689, 0.05740284, -2.389649, -2.1916218, 1.8206038)
 
 [node name="_Collission" type="Node3D" parent="." unique_id=2118691187]
-visible = false
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_Collission" unique_id=1624147061]
 navigation_mesh = SubResource("NavigationMesh_to8yd")
