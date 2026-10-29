@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bb4pcfwevkwj8"]
+
+[ext_resource type="PackedScene" uid="uid://cnqmaxw4wmh1q" path="res://Assets/3D/import/pots/broken_pots_scenes/pot_02_broken.tscn" id="1_ii7uq"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ae80x"]
+size = Vector3(1.9958496, 0.49609375, 2.0029297)
+
+[node name="sandbox" type="Node3D" unique_id=366949707]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1555678951]
+transform = Transform3D(7.8510566, 0, 0, 0, 1, 0, 0, 0, 8.165661, 0, 0, 0)
+mesh = SubResource("PlaneMesh_ae80x")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=215797317]
+transform = Transform3D(7.8510566, 0, 0, 0, 1, 0, 0, 0, 8.165661, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1141000283]
+transform = Transform3D(1.0000017, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25195313, 0)
+shape = SubResource("BoxShape3D_ae80x")
+
+[node name="Node3D" parent="." unique_id=2013153726 instance=ExtResource("1_ii7uq")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=490551216]
+transform = Transform3D(1, 0, 0, 0, 0.99460405, 0.10374377, 0, -0.10374377, 0.99460405, 0, 1.436219, 4)

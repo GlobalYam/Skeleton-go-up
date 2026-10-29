@@ -1,18 +1,17 @@
-[gd_scene format=3 uid="uid://by7dod8et8v4w"]
+[gd_scene format=3 uid="uid://br5jxhi7easam"]
 
-[node name="Pot" type="Node3D" unique_id=38588248]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01275894, 0)
+[ext_resource type="PackedScene" uid="uid://p4uf6qdr3rj4" path="res://Assets/3D/import/pots/pot_v01.fbx" id="1_fl1u8"]
+[ext_resource type="Material" uid="uid://dbliehv1lxrpr" path="res://Assets/3D/import/pots/pots_1_2.tres" id="2_80orc"]
 
-[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=975048088]
-transform = Transform3D(0.735, 0, 0, 0, 1.029, 0, 0, 0, 0.735, 0, 0.37142384, 0)
-use_collision = true
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ru8vf"]
+radius = 0.010698333
+height = 0.03139173
 
-[node name="CSGBox3D" type="CSGBox3D" parent="CSGSphere3D" unique_id=16004813]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8475515, 0)
-operation = 2
+[node name="pot_v01" unique_id=1469729929 instance=ExtResource("1_fl1u8")]
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGSphere3D" unique_id=1626805686]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35302737, 0)
-operation = 2
-radius = 0.1586914
-height = 1.2939453
+[node name="pot_v01" parent="." index="0" unique_id=1723034804]
+surface_material_override/0 = ExtResource("2_80orc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1022151688]
+transform = Transform3D(100, 0, 0, 0, -99.99999, -1.6292068e-05, 0, 1.6292068e-05, -99.99999, 9.313226e-08, 1.5705504, -3.79582e-07)
+shape = SubResource("CapsuleShape3D_ru8vf")

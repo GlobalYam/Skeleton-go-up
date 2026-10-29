@@ -1,0 +1,35 @@
+[gd_resource type="VisualShader" format=3 uid="uid://gpnropm8s3lj"]
+
+[ext_resource type="Texture2D" uid="uid://c7agh0tbr8yrn" path="res://Assets/2D/tile_textures/wall_tiles.png" id="1_u8bm0"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_mxnrc"]
+texture = ExtResource("1_u8bm0")
+texture_type = 1
+
+[sub_resource type="Gradient" id="Gradient_u8bm0"]
+colors = PackedColorArray(0.25882354, 0, 0, 0.45490196, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ae80x"]
+gradient = SubResource("Gradient_u8bm0")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_k1g56"]
+texture = SubResource("GradientTexture2D_ae80x")
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeColorOp" id="VisualShaderNodeColorOp_hcj87"]
+operator = 4
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_kb1wp"]
+texture = ExtResource("1_u8bm0")
+
+[resource]
+flags/unshaded = true
+nodes/vertex/2/node = SubResource("VisualShaderNodeTexture_kb1wp")
+nodes/vertex/2/position = Vector2(-180, 280)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_mxnrc")
+nodes/fragment/2/position = Vector2(-680, 380)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_k1g56")
+nodes/fragment/3/position = Vector2(-460, 740)
+nodes/fragment/4/node = SubResource("VisualShaderNodeColorOp_hcj87")
+nodes/fragment/4/position = Vector2(-142.9574, 486.8327)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 1, 2, 0, 4, 0, 4, 0, 0, 0)

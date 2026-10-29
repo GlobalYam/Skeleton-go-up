@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://02nofsm2auc2"]
+
+[ext_resource type="Shader" uid="uid://gpnropm8s3lj" path="res://Assets/Materials/wall_tiles_gradient_01.tres" id="1_874ly"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_874ly")

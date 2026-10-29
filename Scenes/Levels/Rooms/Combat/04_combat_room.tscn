@@ -5,8 +5,8 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="6_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_876xo"]
-[ext_resource type="PackedScene" uid="uid://br5jxhi7easam" path="res://Assets/3D/asset_scenes/pot_v01.tscn" id="6_yh70u"]
-[ext_resource type="PackedScene" uid="uid://h1uq2jhd0gae" path="res://Assets/3D/asset_scenes/pot_v02.tscn" id="8_fatx5"]
+[ext_resource type="PackedScene" uid="uid://br5jxhi7easam" path="res://Assets/3D/asset_scenes/pot_01.tscn" id="6_yh70u"]
+[ext_resource type="PackedScene" uid="uid://h1uq2jhd0gae" path="res://Assets/3D/asset_scenes/pot_02.tscn" id="8_fatx5"]
 [ext_resource type="ArrayMesh" uid="uid://iwve46oh5dhj" path="res://Assets/3D/import/combat_rooms/04_combat_room.obj" id="9_fatx5"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="9_sla8y"]
 
@@ -174,14 +174,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
 [node name="pot_v02" parent="." unique_id=109998462 instance=ExtResource("8_fatx5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.716085, 0.5, -6.853845)
 
-[node name="04CombatRoom" type="MeshInstance3D" parent="." unique_id=717268589]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49830604, 0)
-mesh = ExtResource("9_fatx5")
-surface_material_override/0 = ExtResource("5_5ed5t")
-surface_material_override/1 = ExtResource("3_gy3fa")
-
 [node name="pillar_01" parent="." unique_id=613522275 instance=ExtResource("9_sla8y")]
 transform = Transform3D(1.782135, 0, -1.6817367, 0, 2.450356, 0, 1.6817367, 0, 1.782135, -3.6010313, 0.50024414, -17.719156)
 
 [node name="pillar_02" parent="." unique_id=1592626400 instance=ExtResource("9_sla8y")]
 transform = Transform3D(1.7818762, 0, -1.6814926, 0, 2.45, 0, 1.6814926, 0, 1.7818762, 3.601, 0.5, -17.719)
+
+[node name="04CombatRoom" type="MeshInstance3D" parent="." unique_id=2008726430]
+mesh = ExtResource("9_fatx5")
+surface_material_override/0 = ExtResource("5_5ed5t")
+surface_material_override/1 = ExtResource("3_gy3fa")
