@@ -299,8 +299,8 @@ script = ExtResource("15_k7m8l")
 script = ExtResource("17_stats")
 base = ExtResource("3_stats")
 
-[connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerIdle" method="_on_health_component_damage_taken"]
-[connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerMove" method="_on_health_component_damage_taken"]
-[connection signal="damage_taken" from="HealthComponent" to="PlayerStateMachine/PlayerDash" method="_on_health_component_damage_taken"]
+[connection signal="staggered" from="HealthComponent" to="PlayerStateMachine/PlayerIdle" method="_on_health_component_staggered"]
+[connection signal="staggered" from="HealthComponent" to="PlayerStateMachine/PlayerMove" method="_on_health_component_staggered"]
+[connection signal="staggered" from="HealthComponent" to="PlayerStateMachine/PlayerDash" method="_on_health_component_staggered"]
 
 [editable path="PlayerModel"]

@@ -409,5 +409,3 @@ Chunks C1 to C4 of the [character plan](character-plan.md#order) come before ste
 - Do not add Hand-slot content until the weapon step decides what the slot is.
 - Keep new per-weapon attack numbers out of the `Weapon` component; they belong in
   `WeaponData` once chunk W1 lands.
-- Do not add new code that reads `stats.current_health`; chunk C2 moves it to
-  `HealthComponent`.

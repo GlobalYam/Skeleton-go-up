@@ -23,7 +23,7 @@ manager, health, interaction, and the entire game UI.
 | `PlayerInteractComponent` | 1.5 m sphere detecting interactables |
 | `InventoryManager` | Equipment and 16-slot storage |
 | `WeaponComponent` | Spawns the attack |
-| `HealthComponent` | Applies damage to `stats.current_health` on the `StatsComponent` |
+| `HealthComponent` | Current health: damage, healing, stagger, death |
 
 The player body is on layer 2 (Player) and masks 125: World, Enemy, NPC,
 Interactable, Loot, and Hazard. It does not mask the Components layer.
@@ -133,7 +133,7 @@ The initial state is `PlayerIdle`. States are looked up by lower-case node name.
 - Zeroes velocity on entry.
 - Left mouse button (`attack`) calls `Player.attack()`.
 - Any movement input transitions to `Move`.
-- `damage_taken` transitions to `Hurt`.
+- `HealthComponent.staggered` transitions to `Hurt`.
 
 ### Move
 
@@ -141,7 +141,7 @@ The initial state is `PlayerIdle`. States are looked up by lower-case node name.
 - Left mouse button attacks.
 - If velocity becomes exactly `Vector3.ZERO`, transitions to `Idle`.
 - `Space` transitions to `Dash`.
-- `damage_taken` transitions to `Hurt`.
+- `HealthComponent.staggered` transitions to `Hurt`.
 
 ### Dash
 
@@ -281,7 +281,7 @@ Limitations:
    `_on_inventory_changed()`.
 2. Calls `SaveManager.load_game(1)`.
 3. Applies equipment bonuses again.
-4. Sets `stats.current_health = stats.total.max_health`.
+4. Calls `health.fill()` to start at full health.
 
 `load_from_save_data(source)` makes a copy of the saved `PlayerStats` the `stats.base`,
 restores equipped and stored item IDs through `InventoryManager`, and applies

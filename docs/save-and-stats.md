@@ -31,8 +31,8 @@ Missing functionality is tracked under
 ## Stats: two sheets of the same class
 
 `CharacterStats` (`Scripts/Resources/character_stats.gd`) is one stat sheet: an
-exported number for each stat (`max_health`, `move_speed`, `attack`, …, plus
-`windup_time` and `recovery_time`). Every int or float export on it is a stat;
+exported number for each stat (`max_health`, `move_speed`, `attack`, …, `stance`,
+plus `windup_time` and `recovery_time`). Every int or float export on it is a stat;
 `CharacterStats.stat_names()` reads the list from the script. `PlayerStats`
 extends it and adds the inventory fields the save needs.
 
@@ -82,17 +82,13 @@ numbers stay the same.
 
 ### Current health
 
-`current_health` is a variable on the `StatsComponent` with a setter that emits
-`changed`. It is not part of the stats resource, so it is not written to the
-save. It moves to `HealthComponent` in chunk C2 of the
-[character plan](character-plan.md). When the player is created it sets:
+`current_health` lives on the `HealthComponent`, which emits
+`health_changed(current, max_health)` after every change. It is not part of the
+stats resource, so it is not written to the save. When the player is created it
+calls `health.fill()`.
 
-```text
-stats.current_health = stats.total.max_health
-```
-
-After every stats rebuild the player clamps current health to the new maximum.
-Equipping a +2 health item raises the maximum but does not heal. See
+After every stats rebuild `HealthComponent` clamps current health to the new
+maximum. Equipping a +2 health item raises the maximum but does not heal. See
 [NP-031](known-problems.md#np-031-changing-max-health-does-not-clamp-or-heal).
 
 ### Formatting
@@ -262,7 +258,7 @@ failed write is silent except for engine output. See
 1. Connects `InventoryManager.stats_changed` to `_on_inventory_changed()`.
 2. Calls `SaveManager.load_game(1)`.
 3. Calls `_on_inventory_changed()` to apply equipment bonuses.
-4. Sets `current_health = total.max_health`.
+4. Calls `health.fill()`.
 
 `SaveManager.load_game(1)`:
 

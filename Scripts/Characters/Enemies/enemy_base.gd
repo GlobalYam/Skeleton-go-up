@@ -6,15 +6,14 @@ signal killed
 @onready var nav_agent = $NavigationAgent3D
 
 @onready var stats: StatsComponent = StatsComponent.find_on(self)
+@onready var health: HealthComponent = HealthComponent.find_on(self)
 @export var weapon: Weapon
-## Damage the enemy shrugs off before a hit staggers it into its hurt state. 0 means every hit staggers
-@export var stance: float = 0.0
 ## Cash the player gets for killing this enemy
 @export var cash_reward: int = 1
 
 func _ready() -> void:
 	DebugUI.print("Enemy " + name + " initialized")
-	stats.current_health = stats.total.max_health
+	health.fill()
 
 
 func _physics_process(_delta: float) -> void:

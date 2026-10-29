@@ -72,16 +72,16 @@ All button signals are connected in the scene file.
 
 ### Health bones
 
-- One bone icon per point of `ceil(total.max_health)`.
+- Redrawn on `HealthComponent.health_changed(current, max_health)`.
+- One bone icon per point of `ceil(max_health)`.
 - The icons are `TextureRect`s built at runtime from the full/broken bone
   textures, cropped with an `AtlasTexture` to remove empty side padding.
-- For icon index `i`, `health_left = current_health - i`. If
+- For icon index `i`, `health_left = current - i`. If
   `health_left < 0.5`, the broken bone is shown at 35% alpha; otherwise the full
   bone is shown.
 - Fractional health therefore rounds visually to the nearest half bone.
-- The HBox grows and shrinks when max health changes. There is no clamp when max
-  health changes: equipping a health item does not heal, and unequipping one can
-  leave current health above the new maximum. See
+- The HBox grows and shrinks when max health changes. `HealthComponent` clamps
+  health to a lower max, but equipping a health item does not heal. See
   [NP-031](known-problems.md#np-031-changing-max-health-does-not-clamp-or-heal).
 
 ### Cash and interaction

@@ -57,6 +57,7 @@ Enemies use the same `CharacterStats` resource as the player
 | `crit_multi` | 1.5 | No |
 | `iframes` | 10 | No |
 | `life_steal` | 0 | No |
+| `stance` | 0 (default) | Yes, every hit staggers |
 
 ### Ghost
 
@@ -67,7 +68,7 @@ Enemies use the same `CharacterStats` resource as the player
 | `attack` | 5 | Yes |
 | `windup_time` | 0.6 | Yes |
 | `recovery_time` | 1.2 | Yes |
-| `stance` | 5.0 (scene override) | Yes |
+| `stance` | 5.0 | Yes |
 | `cash_reward` | 2 (scene override) | Yes |
 | `despawn_time` | 2.0 (scene override) | Yes |
 | weapon `attack_distance` | 3.0 (scene override) | Yes |
@@ -77,9 +78,9 @@ The bat uses the defaults `stance = 0.0`, `cash_reward = 1`, and
 `despawn_time = 1.5`. Its scene overrides the hurt state's `stun_time` to 0.15;
 the ghost uses the default 1.0.
 
-`Enemy._ready()` sets `stats.current_health = stats.total.max_health`. Every
-enemy has its own `StatsComponent`, so bats share their `bat_stats.tres` but not
-their health. The resource is never written to.
+`Enemy._ready()` calls `health.fill()`. Every enemy has its own
+`StatsComponent` and `HealthComponent`, so bats share their `bat_stats.tres` but
+not their health. The resource is never written to.
 
 ---
 
@@ -90,9 +91,9 @@ their health. The resource is never written to.
 | Member | Purpose |
 | --- | --- |
 | `signal killed` | Emitted once when the enemy dies; `BaseRoom` listens |
-| `@onready var stats: StatsComponent` | Health, speed, attack; timing in `stats.base` |
+| `@onready var stats: StatsComponent` | Max health, speed, attack, stance, timing |
+| `@onready var health: HealthComponent` | Current health, damage, stagger, death |
 | `@export var weapon: Weapon` | The shared attack spawner |
-| `@export var stance: float` | Damage absorbed before a stagger |
 | `@export var cash_reward: int` | Cash added to the player on death |
 | `@onready var nav_agent` | `$NavigationAgent3D` |
 | `_physics_process()` | `move_and_slide()` and the debug kill key |
@@ -147,7 +148,7 @@ EnemyCombat ───────────────► EnemyWindup
                                  └── strike once
 
 Any of Combat / Windup / Recovery / Idle
-    damage_taken ───────────► EnemyHurt
+    staggered ──────────────► EnemyHurt
                                   │ stun_time
                                   ▼
                               EnemyIdle
@@ -218,7 +219,7 @@ finished; no attack is queued.
 
 - caches the body and zeroes velocity;
 - sets `stun = stun_time`;
-- every physics frame checks `current_health <= 0` first and transitions to
+- every physics frame checks `health.is_dead()` first and transitions to
   `EnemyDeath`;
 - otherwise counts the stun down and transitions to `EnemyIdle` when it ends.
 
@@ -332,7 +333,8 @@ model scale. It is otherwise the same AI.
    `StateMachine`.
 4. Keep `initial_state` set. Changing it to `EnemyIdle` makes the enemy fall
    first and then chase; the current scenes start in combat.
-5. Set `stance`, `cash_reward`, and the hurt state's `stun_time` on the scene.
+5. Set `stance` in the enemy's stats `.tres`; set `cash_reward` and the hurt
+   state's `stun_time` on the scene.
 6. Place the scene under a room that has a baked `NavigationRegion3D`.
 7. Test in the full game, not only with **Play Scene**: room counting, loot,
    and doors depend on `BaseRoom` and `RunManager`.

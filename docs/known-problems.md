@@ -568,8 +568,10 @@ is `0.0`, the condition `stun >= 0` is true for one frame, and then it goes
 negative and the state transitions to idle. The hurt state is effectively one
 frame.
 
-There are no i-frames on hurt or dash. A second hit can land immediately and
-re-enter hurt.
+**Partly changed since the PlayerModel merge:** dash, hurt and death turn off the
+player's collision layer 2 and idle and move turn it back on, so the player cannot
+be hit while dashing or hurt. Because hurt lasts one frame, this gives almost no
+protection after a hit. The `iframes` stat is not read.
 
 **Impact:** The player has no visible hit reaction window or invulnerability.
 Rapid enemy hits can chain hurt states or kill almost instantly.
@@ -801,9 +803,9 @@ future fix.
 | Evidence | **Source** |
 | Status | Open |
 
-**Partly fixed on `StrategySystem`:** after every stat rebuild, current health is
-clamped to the new max, so unequipping no longer leaves health above the maximum.
-Equipping still does not heal.
+**Partly fixed on `StrategySystem`:** `HealthComponent` clamps current health to
+the new max after every stat rebuild, so unequipping no longer leaves health above
+the maximum. Equipping still does not heal.
 
 - Equipping +2 max health while at full health leaves current health unchanged,
   so the HUD immediately shows two lost bones.
@@ -829,16 +831,16 @@ the lost bones.
 | Evidence | **Source** |
 | Status | Open |
 
-`HealthComponent.take_damage()` accesses `get_parent().stats.current_health`
-without checking that the parent has stats. `HealthComponent.find_on()` only
+`HealthComponent` looks for a `StatsComponent` among its parent's children and
+uses it without checking that one was found. `HealthComponent.find_on()` only
 searches direct children of the damaged body. A character with a nested health
 component, or a body with a health component but no stats, errors at runtime.
 
 **Impact:** The component is not reusable outside the two current character
 layouts. A new destructible prop or nested rig will fail.
 
-**Workaround:** Keep health components as direct children with `stats` on the
-parent, matching the player and enemy scenes.
+**Workaround:** Keep the `HealthComponent` and a `StatsComponent` as direct
+children of the character, matching the player and enemy scenes.
 
 **Related:** [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken),
 [Combat](combat.md).
@@ -1568,6 +1570,11 @@ which will hit this.
 | Area | Save / UI |
 | Evidence | **Source** (branch `StrategySystem`, `e5e7fe2`) |
 | Status | Dormant |
+
+**Fixed on `StrategySystem`:** the HUD now holds the player's `StatsComponent`
+and `HealthComponent`, which loading never replaces; loading only swaps
+`stats.base` and rebuilds, which emits `changed`. The text below describes the
+old code.
 
 `Player.load_from_save_data()` sets `stats = source.duplicate()`, a new
 `PlayerStats` object. `HUD` keeps the object it found when the player became

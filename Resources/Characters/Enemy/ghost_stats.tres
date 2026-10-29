@@ -7,5 +7,6 @@ script = ExtResource("1_stats")
 max_health = 15.0
 move_speed = 6.0
 attack = 5.0
+stance = 5.0
 windup_time = 0.6
 recovery_time = 1.2

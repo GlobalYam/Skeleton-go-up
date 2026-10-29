@@ -141,6 +141,7 @@ one entry per stat. The strategies are saved inside the item's `.tres`.
 | `crit_multi` | Displayed only; not read by combat |
 | `iframes` | Displayed only in item data; the stat-sheet row is hidden |
 | `life_steal` | Displayed in tooltips only; not read by combat |
+| `stance` | **Works**: damage shrugged off before a hit staggers; no stat-sheet row |
 
 `equipment_slot_type` values:
 

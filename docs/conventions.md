@@ -66,7 +66,7 @@ Observed and expected:
 - Autoload scripts generally do **not** declare a `class_name`; they are
   addressed through the autoload name (`RunManager`, `SaveManager`, `DebugUI`,
   `ItemRegistery`, `HitStopManager`, `SettingsManager`).
-- Signals use past-tense or event names: `damage_taken`, `cash_changed`,
+- Signals use past-tense or event names: `health_changed`, `cash_changed`,
   `stats_changed`, `state_changed`, `room_change_requested`,
   `inventory_rejected`, `killed`.
 - Debug output goes through `DebugUI.print()` for in-game logs and `print()` for

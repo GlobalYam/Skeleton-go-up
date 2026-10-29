@@ -38,5 +38,5 @@ func physics_update(_delta: float):
 
 
 ## TODO: i-frames and passing through enemies
-func _on_health_component_damage_taken() -> void:
+func _on_health_component_staggered() -> void:
 	player_state_transitioned.emit(self, "playerhurt")

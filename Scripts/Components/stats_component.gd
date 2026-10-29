@@ -8,7 +8,7 @@ extends Node
 ## were added. Changing the sources does not touch the stats: whoever changes them calls rebuild()
 ## once it is done, so a swap never shows an in-between value
 
-## Emitted once per rebuild, and when current_health changes
+## Emitted once per rebuild
 signal changed
 
 ## How long a source lasts: RUN until the run ends (run items, enemy buffs), META across runs (rings, weapon)
@@ -22,13 +22,6 @@ var total := CharacterStats.new()
 
 # One entry per source, in the order they were added: {source, group, strategies}
 var _entries: Array[Dictionary] = []
-
-## Lives here until HealthComponent takes it over (chunk C2 of docs/character-plan.md).
-## Emits changed so the HUD can follow the health
-var current_health: float = 0:
-	set(value):
-		current_health = value
-		changed.emit()
 
 func _ready() -> void:
 	rebuild()

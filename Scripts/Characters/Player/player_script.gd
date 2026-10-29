@@ -11,6 +11,7 @@ signal cash_changed(amount: int)
 #NOTE: This could be used as a class system if we have time at the end,
 #each class would have different base stats by giving the StatsComponent a different PlayerStats
 @onready var stats: StatsComponent = StatsComponent.find_on(self)
+@onready var health: HealthComponent = HealthComponent.find_on(self)
 # The weapon/attack used by the player
 @export var player_weapon: Weapon
 ## Height above the player's origin that the mouse is aimed from. Mid-body, so pointing at
@@ -31,7 +32,7 @@ func _ready() -> void:
 	SaveManager.load_game(1)
 	_on_inventory_changed()
 	# Every new player starts at full health, after the save has set its max
-	stats.current_health = stats.total.max_health
+	health.fill()
 
 ## The movement input as a world-space direction, zero when nothing is pressed
 func get_input() -> Vector3:
@@ -73,8 +74,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Takes all of the player's remaining health, so they die the normal way
 func kill() -> void:
-	if stats.current_health > 0:
-		$HealthComponent.take_damage(stats.current_health)
+	health.take_damage(health.current_health)
 
 # Called by the states that are allowed to attack (idle, move)
 func attack():
@@ -130,6 +130,7 @@ func _slot_containing(item: InventoryItem) -> EquipmentSlot.Type:
 ## Keeps the strategy component in step with what is worn: an item taken off loses its strategies,
 ## a newly worn item adds its own after everything already held, so strategies follow equip order.
 ## The stats are rebuilt once at the end, so a swap never clamps health to an in-between max
+## (HealthComponent clamps on every rebuild)
 func _on_inventory_changed() -> void:
 	var worn := inventory_manager.get_equipped_items()
 	for source in stats.get_sources(StatsComponent.Group.RUN):
@@ -138,13 +139,7 @@ func _on_inventory_changed() -> void:
 	for item in worn:
 		if not stats.has_source(item):
 			stats.add_source(item, item.data.strategies, StatsComponent.Group.RUN)
-	_rebuild_stats()
-
-## Rebuilds the stats from base with every held stat strategy. Losing max health never leaves
-## more health than the new max
-func _rebuild_stats() -> void:
 	stats.rebuild()
-	stats.current_health = minf(stats.current_health, stats.total.max_health)
 
 #Save and load functions
 func populate_save_data(target: PlayerStats) -> void:

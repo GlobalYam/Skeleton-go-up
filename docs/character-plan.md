@@ -144,38 +144,45 @@ static func apply_strategies(sheet: CharacterStats, from: CharacterStats, strate
 class_name HealthComponent
 extends Node
 
-signal health_changed(current: float, max: float)
-## Every hit that got through, for hit stop and knockback
-signal hit(amount: float, attack: Attack)
-## Enough damage since the last stagger to interrupt the owner
+## After every change to current or max health
+signal health_changed(current: float, max_health: float)
+## Every hit that got through, for hit feedback
+signal hit(amount: float)
+## Enough damage since the last stagger to interrupt the owner. A killing hit always staggers
 signal staggered
+## Once, when health reaches 0
 signal died
 
-## Damage shrugged off before a hit staggers, 0 staggers on every hit
-@export var stance: float = 0.0
-## Seconds the owner cannot be hit after a hit
-@export var iframe_time: float = 0.0
-
 var current_health: float
-## Set by states that cannot be hit, such as the dash
-var invulnerable: bool = false
 
-func take_damage(amount: float, attack: Attack = null) -> void
+func is_dead() -> bool
+## Sets health to full, called by the owner once its max health is known
+func fill() -> void
+func take_damage(amount: float) -> void
 func heal(amount: float) -> void
 ```
 
+Built in C2:
+
 - Current health lives here. Max health is read from the `StatsComponent`.
 - On `StatsComponent.changed`, health is clamped to the new max. Nothing else clamps.
-- Stance moves here from `Enemy.stance` and the `parent.get("stance")` workaround.
-- I-frames: after a hit the component ignores damage for `iframe_time`. The dash
-  sets `invulnerable` instead of switching collision layers. Today every player
-  state switches layer 2 itself: dash, hurt and death turn it off, idle and move
-  turn it back on (started in `main` commit `179d0d1`, spread to all five states
-  by the PlayerModel merge). C2 removes all five calls; check with their authors.
-- The player HUD and enemy health bars listen to `health_changed`. Bosses with
-  phases listen to it too.
-- Hit stop and knockback listen to `hit`.
-- Healing and life steal call `heal()`.
+- Stance is a stat, `CharacterStats.stance`, so strategies can change it like
+  windup and recovery. It replaced `Enemy.stance` and the `parent.get("stance")`
+  workaround. The ghost's 5 is in `ghost_stats.tres`.
+- Damage and healing are ignored once dead, so `died` is sent once.
+- Hit stop still runs inside `take_damage`, on staggering hits only, as before.
+- The player HUD listens to `health_changed`. Enemy health bars and bosses with
+  phases can listen to it too.
+- I-frames stay as they are: every player state switches collision layer 2
+  itself (dash, hurt and death turn it off, idle and move turn it back on). The
+  `iframes` stat is not read.
+
+Later:
+
+- `take_damage` gets the `Attack` (W1), so `hit` can carry it for knockback.
+- Hit stop and knockback move to listeners on `hit`.
+- Life steal calls `heal()`.
+- C3 routes `staggered` and `died` to the hurt and death states.
 
 ## 4. The shared state machine
 
@@ -274,7 +281,7 @@ One stable feature per chunk. Each is reviewed and committed before the next.
 | # | Chunk | Fixes or enables |
 | --- | --- | --- |
 | C1 | `CharacterStats` as data, `StatsComponent` with the strategies; `StrategyComponent` and `EnemyStats` removed | Shared stats between players, the duplicated stat fields, strategies on any character |
-| C2 | `HealthComponent` owns current health, healing, i-frames, stance and the signals; HUD on `health_changed`; the player states stop switching collision layer 2 | One clamp, healing, enemy health bars, i-frames |
+| C2 | `HealthComponent` owns current health, healing and the signals; stance becomes a stat; HUD on `health_changed`. I-frames stay as the collision-layer switching | One clamp, healing, enemy health bars |
 | C3 | Shared `StateMachine` and `State`; hurt and death driven by health signals | States wired by hand, death found by polling |
 | C4 | Thin `Character` base; `Player` and `Enemy` extend it | One way to reach any character's parts |
 | 3 | Run equipment rules (stats plan step 3) | Hats stack, replacing destroys, pickup by interact |

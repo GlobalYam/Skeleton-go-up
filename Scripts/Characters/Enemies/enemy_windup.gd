@@ -26,5 +26,5 @@ func physics_update(_delta: float):
 		state_transitioned.emit(self, "enemyrecovery")
 
 
-func _on_health_component_damage_taken() -> void:
+func _on_health_component_staggered() -> void:
 	state_transitioned.emit(self, "enemyhurt")

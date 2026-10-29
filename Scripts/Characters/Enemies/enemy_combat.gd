@@ -30,5 +30,5 @@ func _on_navigation_agent_3d_target_reached() -> void:
 	state_transitioned.emit(self, "enemywindup")
 
 
-func _on_health_component_damage_taken() -> void:
+func _on_health_component_staggered() -> void:
 	state_transitioned.emit(self, "enemyhurt")

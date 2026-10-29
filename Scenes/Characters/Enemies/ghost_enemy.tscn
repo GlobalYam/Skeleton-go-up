@@ -22,7 +22,6 @@ size = Vector3(1, 2, 1)
 collision_layer = 4
 script = ExtResource("1_base")
 weapon = NodePath("WeaponComponent")
-stance = 5.0
 cash_reward = 2
 
 [node name="Model" parent="." unique_id=527789612 instance=ExtResource("3_model")]
@@ -78,7 +77,7 @@ death_end_animation = ""
 strike_frame = 34
 
 [connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
-[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyIdle" method="_on_health_component_damage_taken"]
-[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyCombat" method="_on_health_component_damage_taken"]
-[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyWindup" method="_on_health_component_damage_taken"]
-[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyRecovery" method="_on_health_component_damage_taken"]
+[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyIdle" method="_on_health_component_staggered"]
+[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyCombat" method="_on_health_component_staggered"]
+[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyWindup" method="_on_health_component_staggered"]
+[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyRecovery" method="_on_health_component_staggered"]

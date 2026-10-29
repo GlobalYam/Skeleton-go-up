@@ -72,7 +72,7 @@ state_machine = NodePath("../StateMachine")
 strike_frame = 20
 
 [connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
-[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyIdle" method="_on_health_component_damage_taken"]
-[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyCombat" method="_on_health_component_damage_taken"]
-[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyWindup" method="_on_health_component_damage_taken"]
-[connection signal="damage_taken" from="HealthComponent" to="StateMachine/EnemyRecovery" method="_on_health_component_damage_taken"]
+[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyIdle" method="_on_health_component_staggered"]
+[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyCombat" method="_on_health_component_staggered"]
+[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyWindup" method="_on_health_component_staggered"]
+[connection signal="staggered" from="HealthComponent" to="StateMachine/EnemyRecovery" method="_on_health_component_staggered"]

@@ -13,7 +13,7 @@ func enter():
 	stun = stun_time
 
 func physics_update(_delta: float):
-	if enemy.stats.current_health <= 0:
+	if enemy.health.is_dead():
 		state_transitioned.emit(self, "enemydeath")
 	if stun >= 0:
 		stun -= _delta

@@ -19,6 +19,9 @@ extends Resource
 @export var crit_multi: float = 1.5
 @export var iframes: int = 10
 @export var life_steal: float = 0.0
+## Damage shrugged off before a hit staggers. Smaller hits add up until they reach it.
+## 0 means every hit staggers
+@export var stance: float = 0.0
 
 @export_group("Attack timing")
 ## Seconds the character winds up before it strikes, the player's chance to get out of the way.

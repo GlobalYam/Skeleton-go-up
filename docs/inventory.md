@@ -50,6 +50,7 @@ and an `amount`, embedded in the item's `.tres`:
 | `attack` | Added to weapon damage |
 | `attack_speed`, `attack_size`, `defence`, `crit_chance`, `crit_multi` | Displayed, not used |
 | `iframes`, `life_steal` | Hidden in sheet, not used |
+| `stance` | No sheet row; damage shrugged off before a stagger |
 
 `get_effective_stats()` adds up the item's `StatBonusStrategy` entries per stat,
 skipping zeros; the tooltip uses it. `get_slot_type_ord()` returns the enum value,

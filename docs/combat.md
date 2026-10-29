@@ -18,7 +18,7 @@ pipeline, see [Player](player.md).
 | --- | --- | --- |
 | `Scripts/Components/weapon_component.gd` | `Weapon` | Cooldown, aim fallback, spawns and positions an `Attack` |
 | `Scripts/Combat/attack.gd` | `Attack` | Moves the swing, tracks hits, applies damage |
-| `Scripts/Components/health_component.gd` | `HealthComponent` | Subtracts health, emits `damage_taken`, triggers hit stop |
+| `Scripts/Components/health_component.gd` | `HealthComponent` | Owns current health; damage, healing, stance, `staggered`/`died`, hit stop |
 | `Scenes/Components/weapon_component.tscn` | — | Bare `Node` with the `Weapon` script |
 | `Scenes/Dynamics/Attack.tscn` | — | `Area3D` swing: sprite, shape, defaults |
 | `Scripts/Characters/Player/player_idle.gd` | `PlayerIdle` | Accepts attack input while standing |
@@ -56,12 +56,13 @@ HealthComponent.find_on(body)   (direct child only)
     │
     ▼
 HealthComponent.take_damage(amount)
-    │  current_health -= amount
-    │  stance check
-    │  damage_taken signal → PlayerHurt / EnemyHurt
-    │  HitStopManager.hit_stop(0.08)
+    │  current_health -= amount (never below 0)
+    │  health_changed, hit
+    │  stance check → staggered signal → PlayerHurt / EnemyHurt
+    │                 HitStopManager.hit_stop(0.08)
+    │  died signal at 0 (nothing listens yet)
     ▼
-Hurt state checks current_health <= 0 → Death
+Hurt state checks health.is_dead() → Death
 ```
 
 Damage is instantaneous on overlap. There is no hit scan, projectile, attack
@@ -176,39 +177,55 @@ stats use the same `Weapon` component.
 
 ## Health and death
 
-`HealthComponent` is a `Node` child of the character. It expects its parent to
-have a `stats` object with `current_health`. `take_damage(amount)`:
+`HealthComponent` is a `Node` child of the character. It holds `current_health`
+and reads max health and stance from the `StatsComponent` next to it.
 
-1. Subtracts `amount` from `parent.stats.current_health`.
+| Member | What it does |
+| --- | --- |
+| `current_health` | Health left, between 0 and `stats.total.max_health` |
+| `fill()` | Sets health to full. `Player._ready()` and `Enemy._ready()` call it once max health is known |
+| `take_damage(amount)` | See below. Ignored once dead |
+| `heal(amount)` | Adds health, never above max. Ignored once dead. Nothing calls it yet |
+| `is_dead()` | `current_health <= 0` |
+| `health_changed(current, max_health)` | After every change to current or max health. The HUD listens |
+| `hit(amount)` | Every hit that got through. Nothing listens yet |
+| `staggered` | Enough damage to interrupt the owner, see [Stance](#stance) |
+| `died` | Once, when health reaches 0. Nothing listens yet; the hurt state still polls `is_dead()` |
+
+`take_damage(amount)`:
+
+1. Subtracts `amount` from `current_health`, stopping at 0.
 2. Logs the hit to `DebugUI`.
-3. Applies the optional stance rule (see below).
-4. Emits `damage_taken`.
-5. Calls `HitStopManager.hit_stop(0.08)`.
-6. Does nothing special at zero health; the character's hurt state notices and
+3. Emits `health_changed` and `hit`.
+4. Applies the stance rule; on a stagger emits `staggered` and calls
+   `HitStopManager.hit_stop(0.08)`.
+5. At zero health emits `died`. The character's hurt state notices and
    transitions to death.
 
-There is no clamp at zero. Health can go negative if a large hit lands.
+When the stats change (an item is equipped or removed), `HealthComponent` clamps
+health to the new max and emits `health_changed`. This is the only clamp.
+Gaining max health does not heal.
 
 ### Stance
 
-`Enemy.stance` lets an enemy absorb a number of damage points before it
-staggers:
+The `stance` stat (`CharacterStats.stance`) lets a character absorb a number of
+damage points before it staggers. It is a stat, so strategies can change it:
 
-- `HealthComponent` accumulates `stance_damage`.
+- `HealthComponent` adds up the damage since the last stagger.
 - A hit below the threshold still reduces health but does **not** emit
-  `damage_taken`, so the enemy stays in its current state and does not enter
+  `staggered`, so the enemy stays in its current state and does not enter
   `EnemyHurt`.
 - Once accumulated damage reaches the stance value, the signal fires and the
   accumulator resets.
 - A hit that brings health to zero or below always fires the signal.
 
-The bat has `stance = 0.0` (every hit staggers). The ghost has `stance = 5.0`
-(five damage before it staggers). Because a stance-absorbed hit does not emit
-`damage_taken`, it also does **not** trigger hit stop.
+The player and the bat have the default `stance = 0.0` (every hit staggers).
+`ghost_stats.tres` sets `stance = 5.0` (five damage before it staggers). A
+stance-absorbed hit does **not** trigger hit stop.
 
 ### Player hurt and death
 
-The player's idle, move, and dash states connect `HealthComponent.damage_taken`
+The player's idle, move, and dash states connect `HealthComponent.staggered`
 to their hurt transition. `PlayerHurt` then:
 
 - zeroes velocity;
@@ -217,8 +234,10 @@ to their hurt transition. `PlayerHurt` then:
 - if health is zero or below, transitions to `PlayerDeath`.
 
 `PlayerHurt.stun` is a typed float that is never assigned. The intended
-`stun = 0.12` is commented out, so the state lasts one physics frame. There are
-no i-frames. See
+`stun = 0.12` is commented out, so the state lasts one physics frame. The only
+i-frames are collision layer 2: dash, hurt and death turn it off, idle and move
+turn it back on, so the player cannot be hit while dashing or in those states.
+The `iframes` stat is not read. See
 [NP-011](known-problems.md#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames).
 
 `PlayerDeath` falls over, waits 1.5 seconds, and calls `RunManager.end_run()`.
@@ -230,7 +249,7 @@ That reloads the game scene, so the run and any unsaved progress are lost. See
 Enemy hurt and death are described in [Enemies](enemies.md). For combat
 purposes:
 
-- every hit that emits `damage_taken` sends the enemy to `EnemyHurt`;
+- every hit that emits `staggered` sends the enemy to `EnemyHurt`;
 - the bat's hurt stun is 0.15 s; the ghost uses the 1.0 s default;
 - reaching zero health in `EnemyHurt` transitions to `EnemyDeath`;
 - `EnemyDeath` emits `killed`, removes collision, awards cash, and frees the
@@ -241,7 +260,7 @@ purposes:
 ## Hit stop and camera shake
 
 `HealthComponent` calls the `HitStopManager` autoload after a hit that emits
-`damage_taken`:
+`staggered`:
 
 ```text
 HitStopManager.hit_stop(0.08)
@@ -288,7 +307,7 @@ pause changes `SceneTree.paused`.
 | Number | Where it lives | Read by damage code? |
 | --- | --- | --- |
 | Max health | `CharacterStats.max_health`, through `stats.total.max_health` | Yes, for initial health and HUD |
-| Current health | `stats.current_health` on the `StatsComponent` | Yes |
+| Current health | `current_health` on the `HealthComponent` | Yes |
 | Attack | `CharacterStats.attack` | Yes, as `total.attack` |
 | Move speed | `CharacterStats.move_speed` | Movement and chase only |
 | Attack speed | Player and enemy stats | **No** |
@@ -320,7 +339,7 @@ No code changes are needed to tune the existing numbers:
 | Swing shape, lifetime, sprite frames | `Scenes/Dynamics/Attack.tscn` and `attack.gd` defaults |
 | Player base damage / health / speed | Inline `PlayerStats` in `skellington.tscn` |
 | Bat and ghost health, speed, damage, timings | `Resources/Characters/Enemy/*.tres` |
-| Enemy stagger threshold | `stance` on the enemy scene |
+| Stagger threshold | `CharacterStats.stance`, in the character's `.tres` |
 | Enemy cash reward | `cash_reward` on the enemy scene |
 | Hit-stop duration | Hardcoded `0.08` in `HealthComponent.take_damage()` |
 | Camera shake strength | `amplitude` on `Camera3D` (`50`) |
