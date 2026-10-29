@@ -55,6 +55,7 @@ func end_run() -> void:
 	current_floor = 1
 	current_room = null
 	previous_room = null
+	SaveManager.save_game()
 	_reset_transition_state()
 	get_tree().reload_current_scene()
 

@@ -6,7 +6,7 @@ const SAVE_PATH_FORMAT := "user://save_slot_%d.tres"
 var current_save: SaveGame = SaveGame.new()
 
 
-func save_game(slot: int) -> bool:
+func save_game(slot: int = 1) -> bool:
 	#Populate Player Data
 	var snapshot := SaveGame.new()
 	snapshot.version = SaveGame.CURRENT_VERSION

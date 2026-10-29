@@ -1,12 +1,14 @@
 class_name InventoryManager
 extends Node
 
+enum SortMode { NONE, TYPE, NAME}
+
 signal stats_changed
 signal inventory_rejected(reason: String)
 
-enum SortMode { NONE, TYPE, NAME}
-
 @export var max_storage_slots: int = 16
+@export var backpack_enabled: bool = false
+
 var storage: Array[InventoryItem] = []
 var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 	EquipmentSlot.Type.HAND: null,
@@ -29,6 +31,9 @@ func get_equipped_items() -> Array[InventoryItem]:
 		if item:
 			equipped.append(item)
 	return equipped
+
+func get_equipped_item(slot: EquipmentSlot.Type) -> InventoryItem:
+	return equipment.get(slot, null) as InventoryItem
 
 func apply_equipment_bonuses(stats: PlayerStats) -> void:
 	if stats:
@@ -136,6 +141,149 @@ func remove_item(item: InventoryItem) -> bool:
 			stats_changed.emit()
 			return true
 	return false
+
+func remove_equipped(slot: EquipmentSlot.Type) -> InventoryItem:
+	var item := equipment.get(slot, null) as InventoryItem
+	if item == null:
+		return null
+	equipment[slot] = null
+	stats_changed.emit()
+	return item
+
+func find_free_slot(item: InventoryItem) -> EquipmentSlot.Type:
+	if item == null or not item.is_equippable():
+		return EquipmentSlot.Type.NONE
+	
+	var item_slot := item.get_slot_type()
+	if item_slot != EquipmentSlot.Type.RING_1:
+		return item_slot if equipment.get(item_slot) == null \
+			else EquipmentSlot.Type.NONE
+	
+	for ring_slot in [EquipmentSlot.Type.RING_1, EquipmentSlot.Type.RING_2]:
+		if equipment.get(ring_slot) == null:
+			return ring_slot
+	return EquipmentSlot.Type.NONE
+
+func resolve_target_slot(item: InventoryItem, preferred_slot: EquipmentSlot.Type = EquipmentSlot.Type.NONE) -> EquipmentSlot.Type:
+	if item == null or not item.is_equippable():
+		return EquipmentSlot.Type.NONE
+	if preferred_slot != EquipmentSlot.Type.NONE and _is_valid_slot_for_item(item.data, preferred_slot):
+		return preferred_slot
+	var item_slot := item.get_slot_type()
+	if item_slot != EquipmentSlot.Type.RING_1:
+		return item_slot
+	
+	for slot in [EquipmentSlot.Type.RING_1, EquipmentSlot.Type.RING_2]:
+		var worn := equipment.get(slot, null) as InventoryItem
+		if worn != null and worn != item and worn.can_stack_with(item) and worn.quantity + item.quantity <= worn.data.max_stack_size:
+			return slot
+	
+	if equipment.get(EquipmentSlot.Type.RING_1) == null:
+		return EquipmentSlot.Type.RING_1
+	if equipment.get(EquipmentSlot.Type.RING_2) == null:
+		return EquipmentSlot.Type.RING_2
+	return EquipmentSlot.Type.RING_1
+
+func aquire_item(item: InventoryItem, preferred_slot: EquipmentSlot.Type = EquipmentSlot.Type.NONE) -> Dictionary:
+	var result: Dictionary = {
+		"ok": false,
+		"reason": "",
+		"target_slot": EquipmentSlot.Type.NONE,
+		"old_item": null,
+		"merged": false,
+		"went_to_bag": false,
+	}
+	if item == null or not item.is_valid():
+		result["reason"] = "Invalid Item"
+		return result
+	
+	if backpack_enabled:
+		if _add_to_existing_stack(item):
+			result["ok"] = true
+			result["merged"] = true
+			stats_changed.emit()
+			return result
+		
+		var free_slot := find_free_slot(item)
+		if free_slot != EquipmentSlot.Type.NONE and equip_item(item, free_slot):
+			result["ok"] = true
+			result["target_slot"] = free_slot
+			return result
+		
+		if add_item(item):
+			result["ok"] = true
+			result["went_to_bag"] = true
+			return result
+		
+		result["reason"] = "Backpack full"
+		return result
+	
+	if not item.is_equippable():
+		result["reason"] = "No equipment slot for this item. A backpack is required."
+		return result
+	
+	var target_slot := resolve_target_slot(item, preferred_slot)
+	if target_slot == EquipmentSlot.Type.NONE:
+		result["reason"] = "This item cannot be equipped"
+		return result
+	
+	var previous := equipment.get(target_slot, null) as InventoryItem
+	if previous != null and previous != item and previous.can_stack_with(item) and previous.quantity + item.quantity <= previous.data.max_stack_size:
+		previous.quantity += item.quantity
+		result["ok"] = true
+		result["merged"] = true
+		result["target_slot"] = target_slot
+		stats_changed.emit()
+		return result
+	
+	for i in storage.size():
+		if storage[i] == item:
+			storage[i] = null
+	for slot in equipment:
+		if slot != target_slot and equipment[slot] == item:
+			equipment[slot] = null
+	
+	if previous != null and previous != item:
+		equipment[target_slot] = null
+		result["old_item"] = previous
+	
+	equipment[target_slot] = item
+	result["ok"] = true
+	result["target_slot"] = target_slot
+	stats_changed.emit()
+	return result
+
+func preview_delta(candidate: InventoryItem, target_slot: EquipmentSlot.Type, stats: PlayerStats) -> Dictionary:
+	if stats == null or candidate == null or not candidate.is_equippable() or target_slot == EquipmentSlot.Type.NONE:
+		return {}
+	
+	var current := equipment.get(target_slot, null) as InventoryItem
+	if current == candidate:
+		return {}
+	
+	var list: Array[InventoryItem] = []
+	for slot in equipment:
+		var worn := equipment.get(slot, null) as InventoryItem
+		if worn != null and worn != current:
+			list.append(worn)
+	
+	if current != null and current.can_stack_with(candidate) and current.quantity + candidate.quantity <= current.data.max_stack_size:
+		var merged := InventoryItem.new(current.data, current.quantity + candidate.quantity)
+		merged.bonus_stats = current.bonus_stats.duplicate(true)
+		merged.affixes = current.affixes.duplicate()
+		list.append(merged)
+	else:
+		list.append(candidate)
+	
+	var scratch := stats.duplicate() as PlayerStats
+	scratch.update_equipment_bonuses(list)
+	
+	var delta: Dictionary = {}
+	for key: StringName in PlayerStats.STAT_ORDER:
+		var change := scratch.get_bonus(key) - stats.get_bonus(key)
+		if not is_zero_approx(change):
+			delta[key] = change
+	return delta
 
 static func exchange(container: Array, a: int, b: int) -> InventoryItem:
 	if container == null or a < 0 or b < 0:

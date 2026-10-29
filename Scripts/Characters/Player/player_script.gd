@@ -30,6 +30,8 @@ var can_attack: bool = true
 func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
+	cash = maxi(0, stats.cash)
+	cash_changed.emit(cash)
 	_on_inventory_changed()
 	# The stats resource survives a scene reload, so health is set, not added to
 	stats.current_health = stats.total_max_health
@@ -105,8 +107,17 @@ func get_aim_direction(screen_pos := get_viewport().get_mouse_position()) -> Vec
 	return (right * offset.x - forward * offset.y / tilt).normalized()
 
 func add_cash(amount: int) -> void:
-	cash += amount
+	stats.cash = maxi(0, stats.cash + amount)
+	cash = stats.cash
 	cash_changed.emit(cash)
+
+func spend_cash(amount: int) -> bool:
+	if amount < 0 or cash < amount:
+		return false
+	stats.cash -= amount
+	cash = stats.cash
+	cash_changed.emit(cash)
+	return true
 
 #Inventory funtions
 func drop_item(item: InventoryItem) -> void:
@@ -150,11 +161,14 @@ func populate_save_data(target: PlayerStats) -> void:
 	target.base_life_steal   = stats.base_life_steal
 	target.equipped_ids      = inventory_manager.export_equipped_ids()
 	target.storage_ids      = inventory_manager.export_storage_ids()
+	target.cash = stats.cash
 
 func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
 		print("Save not loaded. No source in load_from_save_data.")
 		return
 	stats = source.duplicate() as PlayerStats
+	cash = maxi(0, stats.cash)
+	cash_changed.emit(cash)
 	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
 	_on_inventory_changed()

@@ -16,6 +16,8 @@ extends Resource
 @export var base_iframes: int = 10
 @export var base_life_steal: float = 0.0
 
+@export var cash: int = 0
+
 @export var inventory: Array[EquipmentData] = []
 @export var equipped_ids: Array[String] = []
 @export var storage_ids: Array[String] = []
