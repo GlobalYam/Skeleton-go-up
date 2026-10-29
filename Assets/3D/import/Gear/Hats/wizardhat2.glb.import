@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d34mu0f5rslip"
-path="res://.godot/imported/crown.glb-177acff39fa41f85e3f9556c84f31501.scn"
+uid="uid://crfrofqbme7lf"
+path="res://.godot/imported/wizardhat2.glb-6884e4e79747102fa10c6f65f73c694d.scn"
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/crown.glb"
-dest_files=["res://.godot/imported/crown.glb-177acff39fa41f85e3f9556c84f31501.scn"]
+source_file="res://Assets/3D/import/Gear/Hats/wizardhat2.glb"
+dest_files=["res://.godot/imported/wizardhat2.glb-6884e4e79747102fa10c6f65f73c694d.scn"]
 
 [params]
 
@@ -41,5 +41,5 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={}
 gltf/naming_version=2
-gltf/embedded_image_handling=3
+gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

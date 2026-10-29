@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dr6e4qhqhysll"
-path="res://.godot/imported/newsboyhat.glb-d183360bc4541bd38e31f2888aa43fbd.scn"
+uid="uid://d34mu0f5rslip"
+path="res://.godot/imported/crown.glb-95e9d4a8cfb7c834f097fb92e25ba73c.scn"
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/newsboyhat.glb"
-dest_files=["res://.godot/imported/newsboyhat.glb-d183360bc4541bd38e31f2888aa43fbd.scn"]
+source_file="res://Assets/3D/import/Gear/Hats/crown.glb"
+dest_files=["res://.godot/imported/crown.glb-95e9d4a8cfb7c834f097fb92e25ba73c.scn"]
 
 [params]
 
@@ -41,5 +41,5 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={}
 gltf/naming_version=2
-gltf/embedded_image_handling=1
+gltf/embedded_image_handling=3
 gltf/texture_map_mode=1

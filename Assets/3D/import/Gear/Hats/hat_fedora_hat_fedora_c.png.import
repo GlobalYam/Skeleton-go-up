@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ceqidn4o6s5k8"
-path.s3tc="res://.godot/imported/hat_cap2_Cap_BaseColor.png-1639827a55b77442b37e2316c7529c1e.s3tc.ctex"
+uid="uid://cne16l84knrdc"
+path.s3tc="res://.godot/imported/hat_fedora_hat_fedora_c.png-33f308949b1fe3314bc1b8b7b6597f09.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "52b4a53990493c3e37bf00aad09fde07"
+"md5": "99c568911aec071d187f065fe497b0a5"
 }
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/hat_cap2_Cap_BaseColor.png"
-dest_files=["res://.godot/imported/hat_cap2_Cap_BaseColor.png-1639827a55b77442b37e2316c7529c1e.s3tc.ctex"]
+source_file="res://Assets/3D/import/Gear/Hats/hat_fedora_hat_fedora_c.png"
+dest_files=["res://.godot/imported/hat_fedora_hat_fedora_c.png-33f308949b1fe3314bc1b8b7b6597f09.s3tc.ctex"]
 
 [params]
 

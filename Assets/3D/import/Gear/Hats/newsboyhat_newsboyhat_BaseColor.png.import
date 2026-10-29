@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckniduyai5jyf"
-path.s3tc="res://.godot/imported/strawhat_Strawhat_BaseColor.png-0d2e4b71df7c260082c10e5d11009d3f.s3tc.ctex"
+uid="uid://cqx23meq0fln5"
+path.s3tc="res://.godot/imported/newsboyhat_newsboyhat_BaseColor.png-6211a5dc6de27b96666a379539109cb9.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "17fe660ea7b072555c086571043d71f6"
+"md5": "f1a71b3470cbb1136bb2adb8ace13af0"
 }
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/strawhat_Strawhat_BaseColor.png"
-dest_files=["res://.godot/imported/strawhat_Strawhat_BaseColor.png-0d2e4b71df7c260082c10e5d11009d3f.s3tc.ctex"]
+source_file="res://Assets/3D/import/Gear/Hats/newsboyhat_newsboyhat_BaseColor.png"
+dest_files=["res://.godot/imported/newsboyhat_newsboyhat_BaseColor.png-6211a5dc6de27b96666a379539109cb9.s3tc.ctex"]
 
 [params]
 

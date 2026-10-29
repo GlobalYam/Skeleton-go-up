@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dvoshyslpcnin"
-path="res://.godot/imported/hat_cap2.glb-5163092e778a5508024c7c6c596f753f.scn"
+uid="uid://dr6e4qhqhysll"
+path="res://.godot/imported/newsboyhat.glb-4b4f99a898b1d36ca287e34bcc474cd0.scn"
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/hat_cap2.glb"
-dest_files=["res://.godot/imported/hat_cap2.glb-5163092e778a5508024c7c6c596f753f.scn"]
+source_file="res://Assets/3D/import/Gear/Hats/newsboyhat.glb"
+dest_files=["res://.godot/imported/newsboyhat.glb-4b4f99a898b1d36ca287e34bcc474cd0.scn"]
 
 [params]
 

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dq5okmmjnnugp"
-path="res://.godot/imported/strawhat.glb-65c8a6411dff57d425fefc7d8a260837.scn"
+uid="uid://cjul2l8ecpu33"
+path="res://.godot/imported/hat_pirate.glb-a2f99d1f1badf75ac3dc0918480e41a9.scn"
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/strawhat.glb"
-dest_files=["res://.godot/imported/strawhat.glb-65c8a6411dff57d425fefc7d8a260837.scn"]
+source_file="res://Assets/3D/import/Gear/Hats/hat_pirate.glb"
+dest_files=["res://.godot/imported/hat_pirate.glb-a2f99d1f1badf75ac3dc0918480e41a9.scn"]
 
 [params]
 
@@ -41,5 +41,5 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={}
 gltf/naming_version=2
-gltf/embedded_image_handling=3
+gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

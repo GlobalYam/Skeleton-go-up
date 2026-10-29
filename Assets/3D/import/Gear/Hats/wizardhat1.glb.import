@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cjul2l8ecpu33"
-path="res://.godot/imported/hat_pirate.glb-c104f62e33f4bfa72582b3ac1590833d.scn"
+uid="uid://c0ua4djy3vmqs"
+path="res://.godot/imported/wizardhat1.glb-8b6e8792802e2a5037891c4b3a6b1100.scn"
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/hat_pirate.glb"
-dest_files=["res://.godot/imported/hat_pirate.glb-c104f62e33f4bfa72582b3ac1590833d.scn"]
+source_file="res://Assets/3D/import/Gear/Hats/wizardhat1.glb"
+dest_files=["res://.godot/imported/wizardhat1.glb-8b6e8792802e2a5037891c4b3a6b1100.scn"]
 
 [params]
 

@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1dv7bfnpawyh"
-path.s3tc="res://.godot/imported/wizardhat1_Wizardhat1_BaseColor.png-e961bb7ab7f516fd58cfe733713320cf.s3tc.ctex"
+uid="uid://ceqidn4o6s5k8"
+path.s3tc="res://.godot/imported/hat_cap2_Cap_BaseColor.png-c513f5ecdfcb66394733b1da0e26551b.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "785f77a2546e4ca86fd6badae2818380"
+"md5": "52b4a53990493c3e37bf00aad09fde07"
 }
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/wizardhat1_Wizardhat1_BaseColor.png"
-dest_files=["res://.godot/imported/wizardhat1_Wizardhat1_BaseColor.png-e961bb7ab7f516fd58cfe733713320cf.s3tc.ctex"]
+source_file="res://Assets/3D/import/Gear/Hats/hat_cap2_Cap_BaseColor.png"
+dest_files=["res://.godot/imported/hat_cap2_Cap_BaseColor.png-c513f5ecdfcb66394733b1da0e26551b.s3tc.ctex"]
 
 [params]
 

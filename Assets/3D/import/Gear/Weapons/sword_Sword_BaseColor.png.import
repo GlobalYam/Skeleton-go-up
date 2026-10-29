@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl0r6ugsoq6j2"
-path.s3tc="res://.godot/imported/hat_pirate_hat_pirate_c.png-f0b3260a9c578b0e8a1b8e2d52a3be48.s3tc.ctex"
+uid="uid://ilfm06kbwaqt"
+path.s3tc="res://.godot/imported/sword_Sword_BaseColor.png-9b276cc5f12355854ec39ec9b6bda63e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "6c35f882699d0138823eb9a86b7f8c13"
+"md5": "763bffcf04507e72d17d949747734d16"
 }
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/hat_pirate_hat_pirate_c.png"
-dest_files=["res://.godot/imported/hat_pirate_hat_pirate_c.png-f0b3260a9c578b0e8a1b8e2d52a3be48.s3tc.ctex"]
+source_file="res://Assets/3D/import/Gear/Weapons/sword_Sword_BaseColor.png"
+dest_files=["res://.godot/imported/sword_Sword_BaseColor.png-9b276cc5f12355854ec39ec9b6bda63e.s3tc.ctex"]
 
 [params]
 

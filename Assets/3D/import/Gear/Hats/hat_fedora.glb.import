@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c0ua4djy3vmqs"
-path="res://.godot/imported/wizardhat1.glb-c92ef44e88614b047063ea229d86774e.scn"
+uid="uid://d3v6qihj1dcag"
+path="res://.godot/imported/hat_fedora.glb-196d35425802584b676208a57e72b758.scn"
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/wizardhat1.glb"
-dest_files=["res://.godot/imported/wizardhat1.glb-c92ef44e88614b047063ea229d86774e.scn"]
+source_file="res://Assets/3D/import/Gear/Hats/hat_fedora.glb"
+dest_files=["res://.godot/imported/hat_fedora.glb-196d35425802584b676208a57e72b758.scn"]
 
 [params]
 
