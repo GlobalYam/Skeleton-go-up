@@ -28,7 +28,6 @@ var can_attack: bool = true
 func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
-	cash = maxi(0, stats.cash)
 	cash_changed.emit(cash)
 	_on_inventory_changed()
 	# Every new player starts at full health, after the save has set its max
@@ -104,8 +103,6 @@ func get_aim_direction(screen_pos := get_viewport().get_mouse_position()) -> Vec
 	return (right * offset.x - forward * offset.y / tilt).normalized()
 
 func add_cash(amount: int) -> void:
-	stats.cash = maxi(0, stats.cash + amount)
-	cash = stats.cash
 	cash_changed.emit(cash)
 
 func spend_cash(amount: int) -> bool:
@@ -160,14 +157,12 @@ func populate_save_data(target: PlayerStats) -> void:
 	target.copy_from(stats.base)
 	target.equipped_ids      = inventory_manager.export_equipped_ids()
 	target.storage_ids      = inventory_manager.export_storage_ids()
-	target.cash = stats.cash
 
 func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
 		print("Save not loaded. No source in load_from_save_data.")
 		return
 	stats.base = source.duplicate() as PlayerStats
-	cash = maxi(0, stats.cash)
 	cash_changed.emit(cash)
 	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
 	_on_inventory_changed()

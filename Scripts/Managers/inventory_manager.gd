@@ -35,10 +35,6 @@ func get_equipped_items() -> Array[InventoryItem]:
 func get_equipped_item(slot: EquipmentSlot.Type) -> InventoryItem:
 	return equipment.get(slot, null) as InventoryItem
 
-func apply_equipment_bonuses(stats: PlayerStats) -> void:
-	if stats:
-		stats.update_equipment_bonuses(get_equipped_items())
-
 func equip_item(item: InventoryItem, target_slot: EquipmentSlot.Type) -> bool:
 	if item == null:
 		inventory_rejected.emit("No item!")
@@ -253,34 +249,28 @@ func aquire_item(item: InventoryItem, preferred_slot: EquipmentSlot.Type = Equip
 	stats_changed.emit()
 	return result
 
-func preview_delta(candidate: InventoryItem, target_slot: EquipmentSlot.Type, stats: PlayerStats) -> Dictionary:
-	if stats == null or candidate == null or not candidate.is_equippable() or target_slot == EquipmentSlot.Type.NONE:
+func preview_delta(candidate: InventoryItem, target_slot: EquipmentSlot.Type, stats: StatsComponent) -> Dictionary:
+	if stats == null or stats.base == null or candidate == null \
+			or not candidate.is_equippable() \
+			or target_slot == EquipmentSlot.Type.NONE:
 		return {}
-	
+
 	var current := equipment.get(target_slot, null) as InventoryItem
 	if current == candidate:
 		return {}
-	
-	var list: Array[InventoryItem] = []
-	for slot in equipment:
-		var worn := equipment.get(slot, null) as InventoryItem
-		if worn != null and worn != current:
-			list.append(worn)
-	
-	if current != null and current.can_stack_with(candidate) and current.quantity + candidate.quantity <= current.data.max_stack_size:
-		var merged := InventoryItem.new(current.data, current.quantity + candidate.quantity)
-		merged.bonus_stats = current.bonus_stats.duplicate(true)
-		merged.affixes = current.affixes.duplicate()
-		list.append(merged)
-	else:
-		list.append(candidate)
-	
-	var scratch := stats.duplicate() as PlayerStats
-	scratch.update_equipment_bonuses(list)
-	
+
+	# Everything the player holds now, minus the item that would come off.
+	# The preview sheet is a CharacterStats of its own, so the player is untouched.
+	var held: Array[StatStrategy] = stats.get_stat_strategies(current)
+	if not stats.has_source(candidate):
+		held.append_array(StatsComponent.stat_strategies_in(candidate.data.strategies))
+
+	var preview := CharacterStats.new()
+	StatsComponent.apply_strategies(preview, stats.base, held)
+
 	var delta: Dictionary = {}
-	for key: StringName in PlayerStats.STAT_ORDER:
-		var change := scratch.get_bonus(key) - stats.get_bonus(key)
+	for key: StringName in CharacterStats.stat_names():
+		var change := float(preview.get(key)) - float(stats.total.get(key))
 		if not is_zero_approx(change):
 			delta[key] = change
 	return delta

@@ -1,14 +1,13 @@
-[gd_resource type="Resource" script_class="EquipmentData" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bk0t4u2t2tof5"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://2d42tsu3jka8" path="res://Assets/2D/UI/ItemIcons/bottle.PNG" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://c5v32skhhiqev" path="res://Assets/3D/pickups/bottle.glb" id="3_model"]
-[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
 [sub_resource type="Resource" id="StatBonusStrategy_max_health"]
 script = ExtResource("stat_bonus_strategy")
-stat = "max_health"
 amount = 2.0
 
 [sub_resource type="Resource" id="StatBonusStrategy_life_steal"]

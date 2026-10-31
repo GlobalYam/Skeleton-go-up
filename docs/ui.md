@@ -82,11 +82,14 @@ All button signals are connected in the scene file.
 - Fractional health therefore rounds visually to the nearest half bone.
 - The HBox grows and shrinks when max health changes. `HealthComponent` clamps
   health to a lower max, but equipping a health item does not heal. See
-  [NP-031](known-problems.md#np-031-changing-max-health-does-not-clamp-or-heal).
+  [NP-031](known-problems.md#np-031-changing-max-health-does-not-heal).
 
 ### Cash and interaction
 
-- `CashLabel` displays `Cash: %d`, updated by `Player.cash_changed`.
+- `CashLabel` displays `Cash: %d`. The target behavior is to refresh from
+  `player.get_cash()` from the existing `cash_changed` signal, so the HUD keeps
+  no cash value of its own. The current source still reads `player.cash`, which
+  is part of the cash ownership regression and stops player startup.
 - `InteractIcon` is a centered prompt at the bottom of the screen. It is shown
   when the player detector enters an `InteractComponent` and hidden after
   interaction or exit.
@@ -116,7 +119,7 @@ background when open. It pauses the tree while visible.
 | Right gear grid | Filler and **Ring 1**, **Ring 2** |
 | Bag | 16 slots in a 4-column grid |
 | Capacity label | `used : max` slot count, not quantity |
-| Stat sheet | "MR Skeletlington" and ten stat rows |
+| Stat sheet | "MR Skeletlington" and rows for the original ten stats |
 | Loadout label | Present but never written |
 | Sort button | Present but `visible = false` and unconnected |
 | Tooltip | Floating item panel |
@@ -124,10 +127,13 @@ background when open. It pauses the tree while visible.
 The visible gear slots are the seven entries in `InventoryManager.equipment`:
 Hand, Head, Chest, Legs, Shoes, Ring 1, Ring 2. `NONE` is not shown.
 
-The stat sheet contains nodes for all ten `PlayerStats` keys. **Iframes** and
-**Lifesteal** rows are `visible = false`, although the script still updates
-their labels. The other eight are visible. The sheet shows the total and the
-bonus in green when any bonus is non-zero.
+The stat sheet contains nodes for the original ten `CharacterStats` keys.
+`CharacterStats.stat_names()` now also returns `stance`, `windup_time`, and
+`recovery_time`; those have no sheet nodes, and `InventoryPanel` skips keys
+without a matching node. **Iframes** and **Lifesteal** rows are
+`visible = false`, although the script still updates their labels. The other
+eight original rows are visible. The sheet shows `stats.total` and the bonus
+from `stats.get_bonus(key)` in green when it is non-zero.
 
 `Loadout`, the hidden `Sort` button, and the cooldown overlay on slots are dead
 paths in the current build. See
@@ -197,12 +203,18 @@ appears in normal play.
 - an `if equipped:` block with the stat difference when a bag item is hovered;
 - action hints.
 
-Effective stats combine the item's `StatBonusStrategy` entries with `InventoryItem.bonus_stats`
-(affixes). Affixes are not generated anywhere yet. Stats are formatted through
-`PlayerStats.format_key_value()`: `move_speed` and `crit_chance` are formatted
-as percentages. Move speed is actually a flat value, so the tooltip and sheet
-show a misleading `%`. See
+Effective stats combine the item's `StatBonusStrategy` entries with
+`InventoryItem.bonus_stats` (affixes). Affixes are not generated anywhere yet.
+Stats are formatted through `CharacterStats.format_key_value()`: `move_speed`
+and `crit_chance` are formatted as percentages. Move speed is actually a flat
+value, so the tooltip and sheet show a misleading `%`. See
 [NP-034](known-problems.md#np-034-stat-sheet-and-tooltip-labels-are-misleading).
+
+`ItemTooltip.show_for(item, context)` receives comparison context, but the
+current `show_for()` calls `_build_stats(item)` without it. The `if equipped:`
+delta is therefore never rendered even though `_build_stats()` can format a
+delta dictionary. The chest guide fixes the call; see
+[the shared inventory foundation](guides/shop-inventory-and-chest-loot.md#124-add-stat-preview-on-statscomponent).
 
 Invalid items hide the tooltip and print a message.
 
@@ -384,8 +396,11 @@ applies nothing. See
 - Pause and inventory can desynchronise the paused state.
 - Drag and drop only works between bag slots.
 - Inventory errors are only visible in the hidden debug console.
-- The stat sheet hides i-frames and life steal, and labels flat move speed as a
-  percentage.
+- The stat sheet has no rows for stance, windup time, or recovery time, and it
+  hides i-frames and life steal. It labels flat move speed as a percentage.
+- The tooltip receives comparison context but currently drops it.
+- The HUD cash label still reads the duplicate `Player.cash` field; it should
+  read `player.get_cash()` from `PlayerStats.cash`.
 - The Sort button, Loadout label, and cooldown overlay are dead.
 - The interaction system remembers only one target and gives no text prompt.
 - The shopkeeper has dialogue but no shop.

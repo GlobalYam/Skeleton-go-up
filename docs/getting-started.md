@@ -170,6 +170,14 @@ On first launch there is no save. The player's stats come from
 | Crit multiplier | 1.5 |
 | I-frames | 10 |
 | Life steal | 0 |
+| Stance | 0 |
+| Windup time | 0 |
+| Recovery time | 0 |
+
+Cash starts at `0` and belongs on the same saved `PlayerStats` sheet as
+`PlayerStats.cash`. It is not a `CharacterStats` stat. The current worktree still
+has a duplicate `Player.cash` and invalid `stats.cash` access, so the player
+does not finish startup until that is fixed.
 
 The save file is written to:
 
@@ -185,8 +193,10 @@ On Linux that is usually:
 
 The project name is part of that path. Changing `config/name` in
 `project.godot` moves the `user://` directory and makes existing saves appear
-missing. The slot number is hardcoded to `1` in both the player load and the
-pause-menu save, so there is exactly one slot.
+missing. The slot number is hardcoded to `1` in the player load, the pause-menu
+save, and `RunManager.end_run()`, so there is exactly one slot. The save format
+is version **6**; a version-5 file from an older checkout is rejected, not
+migrated.
 
 The defaults in `character_stats.gd` are a rough default enemy. Balance the
 player in `average_skeleton.tres`, not there.
@@ -205,7 +215,9 @@ From the repository root, with Godot on `PATH`:
 godot --headless --path . --quit-after 5
 ```
 
-A healthy boot prints the engine version, the room count, the item count, and
+After the cash/stat fix in
+[Step 4.1](guides/shop-inventory-and-chest-loot.md#step-41--make-cash-single-source-on-the-saved-stats),
+a healthy boot prints the engine version, the room count, the item count, and
 the main-menu save-path debug line, then exits with code 0:
 
 ```text
@@ -218,7 +230,20 @@ If the room count is not 11 or the item count is not 14, a resource is missing
 or an extra resource was added. Both counts are dynamic and expected to change
 when content is added.
 
+**Current worktree blocker:** the smoke test does *not* pass yet. Player startup
+stops with:
+
+```text
+Invalid access to property or key 'cash' on a base object of type
+'Node (StatsComponent)'.
+    at: Player._ready (player_script.gd:31)
+```
+
+This is the cash ownership regression, not a missing room or item resource.
+
 ### In-game smoke test
+
+Run this after fixing the cash/stat regression above.
 
 1. Main menu → **Play Game**. The hub appears.
 2. Walk over the sword, axe, helmet, and other pickups; press `E` near each.
@@ -274,7 +299,7 @@ Important resource roots:
 | Enemy stands still | Missing/broken `NavigationRegion3D` or no baked navigation mesh |
 | Room never opens doors | An enemy is present but not a class `Enemy`, or its `killed` signal is not reaching `BaseRoom` |
 | Door has no icon | `RoomData.reward_icon` is empty, which is allowed |
-| Inventory changes vanish after death | The run was not saved; death reloads the last save |
+| Inventory changes vanish after quitting mid-run | The pause-menu quit path warns and does not save; only a hub quit or `RunManager.end_run()` saves |
 | Settings do nothing | Settings are not implemented |
 
 For a complete list, see [Known problems](known-problems.md).

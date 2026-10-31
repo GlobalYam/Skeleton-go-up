@@ -17,8 +17,9 @@
 > deliberate. Do not build a temporary bag-only chest first; you would have to
 > rewrite it when equipment-only mode arrives.
 >
-> **If you are implementing now, start at Phase 1, Step 1.1.** Section 0 only
-> records the current checkpoint and the rules that keep the phases consistent.
+> **If you are implementing now, first fix the cash/stat regression in Section
+> 0.1, then finish Phase 1, Step 1.2.** Section 0 records the current checkpoint,
+> the new stat contract, and the rules that keep the phases consistent.
 
 ---
 
@@ -26,45 +27,135 @@
 
 ### 0.1 Current checkpoint
 
-The working tree already contains some of the economy work from the previous
-guide. Do not redo these pieces blindly:
+This checkpoint was audited against the current `Chest` worktree (`HEAD
+0c6134b`) after the merge brought in the new `CharacterStats` / `StatsComponent`
+/ strategy system. The inventory foundation committed in `d59dd70` predates that
+merge, so parts of it are stale. There are also uncommitted item `.tres`
+strategy migrations in the worktree. Do not build the chest on top of the stale
+APIs.
 
-- `PlayerStats.cash` exists.
-- `Player.add_cash()`, `Player.spend_cash()`, cash loading in
-  `Player._ready()`, and cash saving in `Player.populate_save_data()` exist.
-- `RunManager.end_run()` already calls `SaveManager.save_game()` before reloading
-  the hub, so cash survives death in the current code.
-- `SaveManager.save_game()` already has a default slot argument.
-- `Scenes/UI/chest_panel.tscn` exists, but it is only an empty `Control` root.
-- The interaction component is still the original “last area entered” version.
-- The inventory still requires the bag.
-- The treasure room still spawns one direct pickup, not a chest.
+**Implemented**
 
-There is one known bug in the current cash work:
+- `StatsComponent` is the runtime stat owner. `player.stats.base` is the saved
+  base sheet (a `PlayerStats` for the player); `player.stats.total` is what
+  gameplay reads.
+- `CharacterStats.stat_names()` is the source of truth for stat names. It
+  includes `stance`, `windup_time`, and `recovery_time` as well as the older
+  stats.
+- Item `.tres` resources use `ItemData.strategies` (`StatBonusStrategy`), and
+  `EquipmentData.get_effective_stats()` derives the tooltip dictionary from
+  them.
+- `Player._on_inventory_changed()` already syncs worn items into
+  `StatsComponent` as `RUN` sources and rebuilds once. The startup cash
+  regression currently stops `_ready()` before this runs on launch.
+- `RoomData.loot_mode` and `loot_choice_count` exist. The treasure resource is
+  still in `PICKUPS` mode.
+- `PlayerStats.cash` is the intended single cash field. Enemy cash rewards,
+  `Player.add_cash()` / `spend_cash()`, the HUD signal, cash copying in
+  `populate_save_data()`, and `RunManager.end_run()` saving all have source
+  paths, but the cash accesses are invalid (next bullet).
+- Cash persistence is currently blocked by the ownership regression below:
+  `Player` has a duplicate `var cash`, reads `stats.cash` from the
+  `StatsComponent`, and the HUD reads `player.cash`. None of these may survive
+  the fix.
+- `Scenes/UI/chest_panel.tscn` and a `ChestPanel` instance in `game_ui.tscn`
+  exist, but the panel is only an empty `Control`.
 
-```gdscript
-# Scripts/Characters/Player/player_script.gd
-func add_cash(amount: int) -> void:
-	stats.cash = maxi(0, stats.cash + amount)
-	cash += stats.cash          # BUG: doubles the displayed total
-	cash_changed.emit(cash)
-```
+**Partial or broken after the merge**
 
-It must become `cash = stats.cash` later. This is not needed for the chest, and
-Phase 4 fixes it. Do not spend time on it during Phase 1.
+- `InventoryManager.aquire_item()` is present but misspelled. The guide’s
+  `acquire_item()` contract does not exist yet.
+- `InventoryManager.apply_equipment_bonuses()` still calls the removed
+  `PlayerStats.update_equipment_bonuses()`.
+- `InventoryManager.preview_delta()` still calls the removed
+  `update_equipment_bonuses()`. At HEAD it also used `PlayerStats.STAT_ORDER`;
+  the current worktree changed that loop to the private
+  `CharacterStats._stat_names`, which is not the public contract either. It is
+  currently unused because `InventoryPanel` has its own preview method.
+- `InventoryPanel._refresh_sheet()` uses the new `StatsComponent` API, but the
+  panel still uses its local preview, shows the bag by default, and has no
+  equipment-only gating.
+- `ItemTooltip.show_for()` still calls `_build_stats(item)` without the supplied
+  `context`, so the comparison delta is discarded.
+- `Player` still accesses `stats.cash` in `_ready()`, `add_cash()`,
+  `spend_cash()`, `populate_save_data()`, and `load_from_save_data()`.
+  `stats` is now a `StatsComponent`, which has no `cash` member. A headless run
+  of `Scenes/Managers/game_manager.tscn` stops at:
 
-Also check the unrelated uncommitted values in
-`Scenes/Managers/run_manager.tscn`:
+  ```text
+  Invalid access to property or key 'cash' on a base object of type
+  'Node (StatsComponent)'.
+      at: Player._ready (player_script.gd:31)
+  ```
 
-```text
-room_pool = null
-max_depth = null
-```
+  `_ready()` aborts before `_on_inventory_changed()` and `health.fill()`, so the
+  current build is not a valid baseline for any acceptance test. The cash field
+  itself lives on the saved `PlayerStats`, reached at runtime as
+  `stats.base as PlayerStats`; see Step 4.1.
 
-If those were not intentional, restore the previous values before testing. They
-are not part of this guide.
+**Not implemented**
 
-### 0.2 The target behavior
+- Chest scene/script, comparison widget, populated chest panel, chest spawning,
+  and `GameUI` chest/modal wiring.
+- Ground pickup prompt, priority/nearest interaction targeting, and the
+  swap-and-drop pickup path.
+- Equipment-only UI gating; the bag is still visible and required.
+- Shop stock resources, shop panel, and `GameUI` shop wiring.
+
+Use this as the implementation status summary:
+
+| Area | State | What remains |
+|---|---|---|
+| Chest | Not started | `LootChest`, comparison view, panel contents, `GameUI` modal, `BaseRoom` spawn, treasure resource |
+| Ground pickup | Not started | Prompt data, priority targeting, HUD prompt, shared acquire path |
+| Inventory | Partial | Equipment-only gating, drop wiring, one shared preview, context-aware tooltip |
+| Shop | Not started | Stock resources, shopkeeper stock, shop panel, purchase/save flow |
+| Cash | Regression | Remove `Player.cash`; replace every invalid `stats.cash` access; keep the only value on `stats.base as PlayerStats` |
+| Save | Partial | `PlayerStats.cash` exists, but duplicate cash access and invalid copy hooks stop startup before load/save can be exercised |
+
+Also check the unrelated `room_pool = null` / `max_depth = null` values in
+`Scenes/Managers/run_manager.tscn` if they appear in your working copy. They are
+not part of this guide.
+
+### 0.2 The new stat system contract
+
+Every code block below must follow these rules. The old `PlayerStats.STAT_ORDER`,
+`total_*` getters, `bonus_*` fields, and `update_equipment_bonuses()` are gone.
+
+- `player.stats` is a `StatsComponent`, not a `PlayerStats` resource. Read
+  gameplay values from `player.stats.total.<stat>`.
+- `player.stats.base` is the starting sheet. For the player it is a
+  `PlayerStats` save record; cast it when accessing save-only fields such as
+  `cash`.
+- Item bonuses come from `ItemData.strategies`. Never read
+  `EquipmentData.bonus_*` or `PlayerStats.bonus_*`; those fields no longer exist.
+- Iterate `CharacterStats.stat_names()`. Never hardcode `STAT_ORDER` or the old
+  ten-stat list. A new stat is one export on `CharacterStats`.
+- Synchronize worn items through `StatsComponent`:
+  remove `RUN` sources that are no longer worn, add each new `InventoryItem` as
+  a source with `item.data.strategies`, then call `stats.rebuild()` once.
+- Preview a swap without mutating the player:
+  take `stats.get_stat_strategies(current_item)`, add the candidate’s
+  `StatStrategy` entries, run
+  `StatsComponent.apply_strategies(preview, stats.base, held)`, and compare
+  `preview` with `stats.total`.
+- Format stats with `CharacterStats.get_stat_label()` and
+  `CharacterStats.format_key_value()`. Do not reach into
+  `CharacterStats._stat_names`; use the public `stat_names()` method.
+- `PlayerStats` remains the save record (`SaveGame.player_stats`). Its
+  `cash`, `inventory`, `equipped_ids`, and `storage_ids` fields are not part of
+  `CharacterStats` or `StatsComponent`.
+- **Cash has exactly one owner: `PlayerStats.cash`.** There is no `Player.cash`
+  field, no HUD cash cache, and no second cash field on a manager or shop.
+  Read cash through `Player.get_cash()`; mutate it only through
+  `Player.add_cash()` and `Player.spend_cash()`. `cash_changed` is a
+  notification, not storage.
+
+Because the system is still being integrated, the first implementation step is
+to finish the stat migration in the existing inventory/player code. Do not add a
+second inventory path to work around a stale call.
+
+### 0.3 The target behavior
 
 | System | Target behavior |
 |---|---|
@@ -76,28 +167,40 @@ are not part of this guide.
 | Inventory | Shows equipment first. The bag is hidden by default. `InventoryManager.backpack_enabled = true` restores the optional bag. |
 | Shop | The hub shopkeeper sells items for existing cash. Purchases use the same acquire/replace/drop pipeline and save cash. |
 
-### 0.3 Rules for the whole implementation
+### 0.4 Rules for the whole implementation
 
 1. **One source of truth for acquisition.**
    `Player.acquire_item()` calls `InventoryManager.acquire_item()`. That method
    returns the replaced item. The caller never equips or drops manually.
 2. **One source of truth for comparison.**
-   `InventoryManager.preview_delta()` computes stat changes.
+   `InventoryManager.preview_delta()` computes stat changes using the
+   `StatsComponent` base/total sheets and item strategies.
    `ItemComparisonView` renders the two tooltips. Chest, HUD, inventory, and shop
    all use those two things.
-3. **The inventory mode is a flag, not a fork.**
+3. **One source of truth for stats.**
+   `StatsComponent.base` and `StatsComponent.total` own the numbers. Item
+   strategies are sources; the player syncs them on `stats_changed` and calls
+   `rebuild()` once. Do not reintroduce bonus fields or a second preview sheet
+   built from `PlayerStats`.
+4. **The inventory mode is a flag, not a fork.**
    `backpack_enabled = false` is the default. Set it to `true` only to test the
    optional bag. Do not keep two copies of the acquisition code.
-4. **Do one phase, run the checkpoint test, then continue.**
+5. **Cash has one owner.**
+   The only stored cash value is `PlayerStats.cash` on the player's saved base
+   sheet. `Player` exposes `get_cash()`, `add_cash()`, and `spend_cash()`; the
+   HUD and shop read the getter and never keep their own cash value.
+   `cash_changed` only tells listeners to refresh.
+6. **Do one phase, run the checkpoint test, then continue.**
    Do not implement the shop before the chest works.
 
-### 0.4 Execution order at a glance
+### 0.5 Execution order at a glance
 
 Use this as a progress checklist:
 
-- [ ] Phase 1.1: add `LootMode` to `RoomData`.
-- [ ] Phase 1.2: add the shared `InventoryManager`/`Player` acquisition and drop
-      pipeline.
+- [x] Phase 1.1: add `LootMode` to `RoomData`.
+- [ ] Phase 1.2: finish the shared `InventoryManager`/`Player` acquisition,
+      stat-sync, and drop pipeline. The committed foundation is incomplete and
+      still contains pre-merge stat calls.
 - [ ] Phase 1.3–1.4: create the chest scene and script.
 - [ ] Phase 1.5–1.6: make static tooltips and the two-card comparison view.
 - [ ] Phase 1.7–1.8: build the chest panel and wire `GameUI` modal ownership.
@@ -106,7 +209,8 @@ Use this as a progress checklist:
 - [ ] Phase 1.11: pass the chest acceptance test.
 - [ ] Phase 2: ground prompt, nearest/priority targeting, swap-and-drop.
 - [ ] Phase 3: hide the bag by default; keep optional backpack mode working.
-- [ ] Phase 4: fix cash, add shop stock, shop panel, purchase/save flow.
+- [ ] Phase 4: remove the duplicate `Player.cash`, make `PlayerStats.cash` the
+      only cash source, add shop stock, shop panel, purchase/save flow.
 - [ ] Phase 5: remove test changes, run the final acceptance matrix.
 
 ---
@@ -128,11 +232,11 @@ Phase 1 is finished when all of these are true:
 
 Do not move on until this test passes.
 
-### Step 1.1 — Add loot mode to `RoomData`
+### Step 1.1 — Confirm loot mode on `RoomData`
 
 **File:** `Scripts/Resources/room_data.gd`
 
-Add an enum and two exports near the existing loot fields:
+This part is already implemented. Keep the enum and exports:
 
 ```gdscript
 enum LootMode {
@@ -148,7 +252,7 @@ Keep the existing fields:
 
 ```gdscript
 @export var loot_table: Array[ItemData] = []
-@export_range(0, 20, 1) var loot_count: int = 0
+@export var loot_count: int = 1
 ```
 
 `loot_count` remains the count for `PICKUPS`. `loot_choice_count` is only used by
@@ -158,10 +262,11 @@ Keep the existing fields:
 `Loot Mode` and `Loot Choice Count`. Existing resources should still default to
 `PICKUPS`, so nothing changes yet.
 
-### Step 1.2 — Add the shared acquisition foundation
+### Step 1.2 — Finish the shared acquisition foundation
 
-This is the only inventory code the chest needs. It is intentionally included in
-Phase 1. Everything is added to the existing manager; do not create a parallel
+This is the only inventory code the chest needs. The committed foundation exists
+in `InventoryManager` but still has the pre-merge stat calls and the
+`aquire_item()` typo. Finish and correct it in place; do not create a parallel
 inventory class.
 
 #### 1.2.1 Add the mode flag and slot helpers
@@ -250,7 +355,11 @@ chest and ground pickup leave it as `NONE` and let the manager choose.
 
 #### 1.2.3 Add `acquire_item()`
 
-This is the pipeline every feature uses. Add it after `resolve_target_slot`:
+This is the pipeline every feature uses. Add it after `resolve_target_slot`.
+
+The committed foundation currently spells this method `aquire_item()`. Rename
+that one method to `acquire_item()` and update every caller; do not add an alias
+or a second path.
 
 ```gdscript
 func acquire_item(
@@ -341,18 +450,25 @@ Important properties of this method:
 - It tolerates an item that came from the bag or another slot.
 - In backpack mode it preserves the existing behavior, including stacking.
 
-#### 1.2.4 Add stat preview
+#### 1.2.4 Add stat preview on `StatsComponent`
 
-The comparison widget needs a non-destructive preview. Add this method to
-`InventoryManager`:
+The comparison widget needs a non-destructive preview. The preview must use the
+same base sheet and strategies as gameplay, so an item’s `strategies` are the
+only source of its stat changes.
+
+The existing `preview_delta()` still calls the removed
+`update_equipment_bonuses()` and reads the old/private stat list
+(`PlayerStats.STAT_ORDER` at HEAD, `CharacterStats._stat_names` in the current
+worktree). Replace it with this version. The `stats` parameter is the player’s
+`StatsComponent`, not a `PlayerStats` resource:
 
 ```gdscript
 func preview_delta(
 	candidate: InventoryItem,
 	target_slot: EquipmentSlot.Type,
-	stats: PlayerStats
+	stats: StatsComponent
 ) -> Dictionary:
-	if stats == null or candidate == null \
+	if stats == null or stats.base == null or candidate == null \
 			or not candidate.is_equippable() \
 			or target_slot == EquipmentSlot.Type.NONE:
 		return {}
@@ -361,37 +477,44 @@ func preview_delta(
 	if current == candidate:
 		return {}
 
-	var list: Array[InventoryItem] = []
-	for slot in equipment:
-		var worn := equipment.get(slot, null) as InventoryItem
-		if worn != null and worn != current:
-			list.append(worn)
+	# Everything the player holds now, minus the item that would come off.
+	# The preview sheet is a CharacterStats of its own, so the player is untouched.
+	var held: Array[StatStrategy] = stats.get_stat_strategies(current)
+	if not stats.has_source(candidate):
+		held.append_array(StatsComponent.stat_strategies_in(candidate.data.strategies))
 
-	if current != null and current.can_stack_with(candidate) \
-			and current.quantity + candidate.quantity <= current.data.max_stack_size:
-		var merged := InventoryItem.new(
-			current.data,
-			current.quantity + candidate.quantity
-		)
-		merged.bonus_stats = current.bonus_stats.duplicate(true)
-		merged.affixes = current.affixes.duplicate()
-		list.append(merged)
-	else:
-		list.append(candidate)
-
-	var scratch := stats.duplicate() as PlayerStats
-	scratch.update_equipment_bonuses(list)
+	var preview := CharacterStats.new()
+	StatsComponent.apply_strategies(preview, stats.base, held)
 
 	var delta: Dictionary = {}
-	for key: StringName in PlayerStats.STAT_ORDER:
-		var change := scratch.get_bonus(key) - stats.get_bonus(key)
+	for key: StringName in CharacterStats.stat_names():
+		var change := float(preview.get(key)) - float(stats.total.get(key))
 		if not is_zero_approx(change):
 			delta[key] = change
 	return delta
 ```
 
-**Checkpoint:** the project should parse. Do not wire the chest yet. The next
-steps add the caller and the UI.
+Why this replaces the old code:
+
+- `PlayerStats.STAT_ORDER` is gone. `CharacterStats.stat_names()` finds every
+  stat automatically, including `stance`, `windup_time`, and `recovery_time`.
+- `update_equipment_bonuses()` is gone. Item stat changes are
+  `StatBonusStrategy` entries in `ItemData.strategies`.
+- `stats.get_stat_strategies(current)` removes the item being replaced. Add the
+  candidate’s stat strategies and run them in source order.
+- `stats.total` is the current gameplay value. Compare the preview with that,
+  not with old `get_bonus()` arithmetic.
+- Stacking is still a placeholder in the inventory; the stat strategies do not
+  multiply by quantity. Keep the preview strategy-based even when two identical
+  stackable items merge.
+
+Delete `InventoryManager.apply_equipment_bonuses()` at the same time. It still
+calls the removed `PlayerStats.update_equipment_bonuses()` and has no role now
+that `Player._on_inventory_changed()` owns strategy synchronization.
+
+**Checkpoint:** the project should run without the `cash` startup error from
+Section 0.1. Do not wire the chest yet; the next steps add the caller, the stat
+sync, and the UI.
 
 #### 1.2.5 Add the player-facing handoff
 
@@ -461,7 +584,37 @@ Why both methods exist:
   `acquire_item()`. Calling `drop_item()` on the returned old item would try to
   remove it twice.
 
-#### 1.2.6 Preserve the full item on dropped pickups
+#### 1.2.6 Keep `StatsComponent` in sync
+
+**File:** `Scripts/Characters/Player/player_script.gd`
+
+`InventoryManager.stats_changed` must drive stat sources. The merge already
+contains this method; keep it and delete any remaining
+`inventory_manager.apply_equipment_bonuses(stats)` call:
+
+```gdscript
+func _on_inventory_changed() -> void:
+	var worn := inventory_manager.get_equipped_items()
+	for source in stats.get_sources(StatsComponent.Group.RUN):
+		if not source in worn:
+			stats.remove_source(source)
+	for item in worn:
+		if not stats.has_source(item):
+			stats.add_source(item, item.data.strategies, StatsComponent.Group.RUN)
+	stats.rebuild()
+```
+
+Rules for this sync:
+
+- The source is the `InventoryItem`, not its `ItemData`. Two identical hats must
+  remain two strategy sources.
+- Add the item’s `strategies` array; do not copy legacy `bonus_*` fields.
+- Remove sources before adding new ones, then call `rebuild()` exactly once.
+  `HealthComponent` clamps current health on `stats.changed`.
+- The `stats_changed` connection is made in `Player._ready()`. Do not also call
+  this method from a second equip path.
+
+#### 1.2.7 Preserve the full item on dropped pickups
 
 **File:** `Scripts/Items/item_pickup.gd`
 
@@ -508,10 +661,13 @@ func _instantiate_model() -> void:
 Adjust `pixel_size` if the world pickup is too large or too small. The important
 part is that rings and hats remain visible.
 
-**Checkpoint for Step 1.2:** open the project and press `F5`. There should be no
-parse error. The chest is not wired yet, so the only visible change is that the
-inventory manager has an unused `backpack_enabled` flag and the player has a new
-acquisition method. That is expected.
+**Checkpoint for Step 1.2:** first fix the `stats.cash` merge regression from
+Section 0.1 (Step 4.1 has the exact code), then open the project and press `F5`.
+The player must finish `_ready()` without the
+`Invalid access to property or key 'cash'` error. The chest is not wired yet, so
+the only visible change is that the inventory manager has an unused
+`backpack_enabled` flag and the player has a new acquisition method. That is
+expected.
 
 ### Step 1.3 — Create the chest scene
 
@@ -744,6 +900,13 @@ func _build_hints(item: InventoryItem, context: Dictionary = {}) -> Array[String
 The exact hint wording is not important. What matters is that comparison cards pass
 `show_hints: false`; they must not show action hints while the player is only
 looking at a chest or ground item.
+
+`_build_stats()` is already on the new stat system in the merged code: it reads
+`InventoryItem.get_effective_stats()` (which folds `ItemData.strategies`) and
+iterates `CharacterStats.stat_names()`. Keep that implementation. The merge bug
+is only that `show_for()` calls `_build_stats(item)` without the context, so the
+`delta` lines never appear. Do not restore `PlayerStats.STAT_ORDER` or the old
+`bonus_*` fields.
 
 **Checkpoint:** the normal inventory tooltip should still follow the mouse. Call
 `show_for(item, {"follow_cursor": false, "compact": true})` from the comparison
@@ -1895,7 +2058,8 @@ is emitted for every source. Do not add a second drop path in the panel.
 
 The inventory panel currently duplicates `preview_delta()` and a slot resolver.
 Both now live in `InventoryManager`; remove the copies so the chest, HUD, and
-inventory cannot disagree.
+inventory cannot disagree. Pass `player.stats` (the `StatsComponent`), not a
+`PlayerStats` resource; Step 1.2.4 shows the expected preview implementation.
 
 **File:** `Scripts/UI/inventory_panel.gd`
 
@@ -2013,54 +2177,119 @@ delete it and route it through the shared pipeline.
 - A successful purchase saves the game.
 - The shop can be closed with `Esc`/`X`, and the player can resume play.
 
-### Step 4.1 — Fix and verify the existing cash code
+### Step 4.1 — Make cash single-source on the saved stats
 
 **File:** `Scripts/Characters/Player/player_script.gd`
 
-Change `add_cash()` to:
+This is the blocking regression described in Section 0.1, not a new feature.
+The current source still has `var cash` on `Player` and tries to read
+`stats.cash`. Both are wrong:
+
+- `Player.stats` is a `StatsComponent`, which has no `cash` property;
+- `PlayerStats.cash` is the saved field, reached through the base sheet;
+- a second `Player.cash` value can drift from the saved value and is exactly the
+  duplicate this guide removes.
+
+Delete the `var cash: int = 0` declaration. Do not add a replacement field to
+`HUD`, `ShopPanel`, `GameManager`, or `GameData`. Add one save-sheet helper and
+one read-only cash getter instead:
 
 ```gdscript
-func add_cash(amount: int) -> void:
-	stats.cash = maxi(0, stats.cash + amount)
-	cash = stats.cash
-	cash_changed.emit(cash)
+func _save_stats() -> PlayerStats:
+	return stats.base as PlayerStats
+
+
+func get_cash() -> int:
+	var save_stats := _save_stats()
+	return maxi(0, save_stats.cash) if save_stats != null else 0
 ```
 
-That single line is the difference between a correct total and this sequence:
-
-```text
-start: cash = 0
-+1:   stats.cash = 1, cash += 1 → 1
-+1:   stats.cash = 2, cash += 2 → 3
-+1:   stats.cash = 3, cash += 3 → 6
-```
-
-Confirm `spend_cash()` already uses the same style:
-
-```gdscript
-func spend_cash(amount: int) -> bool:
-	if amount < 0 or cash < amount:
-		return false
-	stats.cash -= amount
-	cash = stats.cash
-	cash_changed.emit(cash)
-	return true
-```
-
-Keep the current `_ready()` load ordering:
+`_ready()` must not copy cash into a local field. Load the save, sync equipment,
+and fill health:
 
 ```gdscript
 SaveManager.load_game(1)
-cash = maxi(0, stats.cash)
-cash_changed.emit(cash)
+_on_inventory_changed()
+health.fill()
 ```
 
-Keep `populate_save_data()` copying `cash` and `load_from_save_data()` restoring
-it. Do not add a second cash variable to another manager.
+`cash_changed` is only a notification. Its payload is a convenience for
+listeners; `get_cash()` remains the source of truth. Change the two mutators so
+they write only the saved sheet:
 
-**Checkpoint:** kill two enemies with cash rewards `1` and `1`. The HUD must show
-`2`, not `3` and not `6`. Spend `1`; the HUD must show `1`, and the save file must
-contain `cash = 1` when inspected.
+```gdscript
+func add_cash(amount: int) -> void:
+	var save_stats := _save_stats()
+	if save_stats == null:
+		return
+	save_stats.cash = maxi(0, save_stats.cash + amount)
+	cash_changed.emit(get_cash())
+
+
+func spend_cash(amount: int) -> bool:
+	if amount < 0 or get_cash() < amount:
+		return false
+	var save_stats := _save_stats()
+	if save_stats == null:
+		return false
+	save_stats.cash -= amount
+	cash_changed.emit(get_cash())
+	return true
+```
+
+Update the save/load hooks so they copy cash directly from that same sheet. Do
+not assign or read a `Player.cash` field:
+
+```gdscript
+# In populate_save_data(), after target.copy_from(stats.base):
+target.cash = get_cash()
+
+
+# In load_from_save_data(), after stats.base = source.duplicate():
+cash_changed.emit(get_cash())
+```
+
+The current `populate_save_data()` line `target.cash = stats.cash` is invalid for
+the same reason as `_ready()`; replace it with `target.cash = get_cash()`.
+`load_from_save_data()` already replaces `stats.base` with the saved
+`PlayerStats`, which contains the saved cash.
+
+The HUD and shop must read the getter, not keep a value. For the existing
+`cash_changed(amount: int)` signal, ignore the payload and refresh from the
+player:
+
+```gdscript
+# HUD
+func update_cash(_amount: int = 0) -> void:
+	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)
+
+
+# ShopPanel
+func _on_cash_changed(_amount: int) -> void:
+	_update_cash()
+
+
+func _update_cash() -> void:
+	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)
+```
+
+Do not move cash onto `CharacterStats` or `StatsComponent`, and do not add a
+second cash field to another manager. `PlayerStats.cash` is the one owner.
+
+**Checkpoint:** launch `Scenes/Managers/game_manager.tscn` headless or run the
+game. There must be no
+`Invalid access to property or key 'cash' on a base object of type
+'Node (StatsComponent)'`, and `Player._ready()` must reach `health.fill()`.
+Then kill two enemies with cash rewards `1` and `1`. The HUD must show `2`, not
+`3` and not `6`. Spend `1`; the HUD must show `1`, and the save file must contain
+`cash = 1` when inspected. Finally, search the project:
+
+```text
+rg "var cash|player\.cash|stats\.cash" Scripts
+```
+
+The only valid cash field is `PlayerStats.cash`; the search should find no
+duplicate storage or invalid `StatsComponent` access.
 
 ### Step 4.2 — Add shop stock resources
 
@@ -2281,7 +2510,7 @@ func _on_buy_pressed(entry: ShopStockEntry) -> void:
 		return
 
 	var cost := maxi(1, entry.price)
-	if player.cash < cost:
+	if player.get_cash() < cost:
 		status_label.text = "Not enough cash."
 		return
 	if not player.spend_cash(cost):
@@ -2307,12 +2536,12 @@ func _on_close_pressed() -> void:
 	close_requested.emit()
 
 
-func _on_cash_changed(amount: int) -> void:
-	cash_label.text = "Cash: %d" % amount
+func _on_cash_changed(_amount: int) -> void:
+	_update_cash()
 
 
 func _update_cash() -> void:
-	cash_label.text = "Cash: %d" % (player.cash if player != null else 0)
+	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)
 
 
 func _clear_offers() -> void:
@@ -2481,7 +2710,7 @@ shop/cash scope; unlimited stock is the simplest correct behavior.
 4. Kill another; HUD must show `2`. If it shows `3`, the `add_cash()` fix from
    Step 4.1 is missing.
 5. Save/load or die. Cash must remain the same.
-6. Check the JSON save after a successful purchase.
+6. Check the saved `.tres` resource after a successful purchase.
 
 #### Shop opens
 
@@ -2583,10 +2812,24 @@ There are two required save moments:
 
 Verify the current `RunManager.end_run()` still calls `SaveManager.save_game()`
 before reloading. Do not call save during a failed purchase. Do not write cash to
-a separate file; `PlayerStats.cash` is the source of truth.
+a separate file. `PlayerStats` is still the save record, and its `cash` field is
+the only cash storage. At runtime it is reached through the player’s
+`StatsComponent`. Use the player’s getter everywhere outside `Player`:
 
-Old saves without a cash field should load as `cash = 0` because `PlayerStats`
-declares the default. Do not crash on missing keys.
+```gdscript
+# Outside Player: read the canonical value, never cache it.
+var available := player.get_cash()
+
+# Inside Player only, when the save sheet itself is needed:
+var save_stats := stats.base as PlayerStats
+```
+
+Inside `Player`, `get_cash()` is the only cash read and `add_cash()` /
+`spend_cash()` are the only writes. `CharacterStats` and `StatsComponent` do
+not have a `cash` property, and there is no `Player.cash` field. Within the same
+save version, a missing `cash` property defaults to `0` because `PlayerStats`
+declares it. Older save versions are rejected by `SaveGame.CURRENT_VERSION`, not
+migrated; do not treat a version-5 file as a cash source.
 
 ### Step 5.4 — Final acceptance matrix
 
@@ -2649,9 +2892,11 @@ three distinct IDs. Check that `LootChest.setup()` is using
 #### The comparison shows no stat changes
 
 - `ItemTooltip.show_for()` still calls `_build_stats(item)` without `context`.
-- `InventoryManager.preview_delta()` is not being passed `player.stats`.
+- `InventoryManager.preview_delta()` still calls the removed
+  `update_equipment_bonuses()` / `PlayerStats.STAT_ORDER` code, or is not being
+  passed `player.stats` (the `StatsComponent`). Use the Step 1.2.4 version.
 - The candidate is not equippable, so `resolve_target_slot()` returns `NONE`.
-- The item has no stats; verify the `.tres` item data.
+- The item has no `StatBonusStrategy` entries; verify the `.tres` item data.
 
 #### The old item stays equipped
 
@@ -2701,10 +2946,22 @@ Area exit must only clear the current target and hide the prompt.
 `_on_slot_primary()` still calls `unequip_slot()` without checking
 `inventory.backpack_enabled`.
 
-#### Cash doubles
+#### Cash access crashes after the stat merge
 
-`Player.add_cash()` still has `cash += stats.cash`. Change it to
-`cash = stats.cash`.
+`Player` still reads or writes `stats.cash`, but `stats` is a `StatsComponent`.
+Make `PlayerStats.cash` the only stored value:
+
+- `_save_stats()` returns `stats.base as PlayerStats`.
+- `get_cash()` reads that sheet with a null guard.
+- `add_cash()` / `spend_cash()` write that sheet and emit
+  `cash_changed(get_cash())`.
+- `populate_save_data()` copies `get_cash()` into `target.cash`.
+- `_ready()` loads the save and does not copy cash into a local field.
+- HUD and shop call `player.get_cash()` and keep no cash value.
+
+Do not put `cash` on `CharacterStats` or `StatsComponent`, and do not restore a
+`Player.cash` field. If cash is wrong, check that every path reads and writes
+the same base `PlayerStats` sheet at `stats.base`.
 
 #### Shop purchase refunds every time
 
@@ -2727,7 +2984,8 @@ Area exit must only clear the current target and hide the prompt.
 #### A purchase does not survive death
 
 - `RunManager.end_run()` no longer saves.
-- `Player.populate_save_data()` omits cash or equipment.
+- `Player.populate_save_data()` does not copy cash from `get_cash()` or does not
+  export equipment IDs.
 - `SaveManager.save_game()` is using a different slot than `load_game()`.
 - The purchase path never calls `SaveManager.save_game()`.
 

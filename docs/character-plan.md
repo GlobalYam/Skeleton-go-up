@@ -5,9 +5,11 @@ strategies, health, attacking, hit feedback and the state machine. It builds on
 the [stats plan](stats-plan.md), which covers items, rings and strategies, and
 changes where some of that plan's pieces live.
 
-This is a plan, not a description of working code. Agreed 2026-10-23 on branch
-`StrategySystem`, after the team agreed to a shared base class "or a similar
-unifying system". For what the code does today, read [Combat](combat.md),
+This started as a plan, not a description of working code. Agreed 2026-10-23 on
+branch `StrategySystem`. Most of the shared stat, health, weapon and state-machine
+pieces are now in the `Chest` worktree: `CharacterStats`, `StatsComponent`, and
+the shared components exist. The plan still describes the target design and the
+remaining chunks. For what the code does today, read [Combat](combat.md),
 [Player](player.md), [Enemies](enemies.md) and [Save and stats](save-and-stats.md).
 
 ---
@@ -18,7 +20,7 @@ Behaviour lives in **components that work on any node**: a player, an enemy, a
 crate or a turret. A thin `Character` base class only wires those components
 together for things that move.
 
-| Today | Problem |
+| Before this plan | Problem |
 | --- | --- |
 | `PlayerStats` and `EnemyStats` repeat the same ten stats | Adding a stat means editing both, and more |
 | The player's stats resource is shared between player instances when there is no save (checked headless) | Bonuses and debug changes carry into the next run |
@@ -37,7 +39,7 @@ together for things that move.
 | How characters share code | Components that work on any node, plus a thin `Character` base class | A thick base class with the logic in it, or components only |
 | Stat data | `CharacterStats`, a resource that is never changed at runtime; `.tres` files stay shared templates | Duplicating the stats resource per character and remembering to do it |
 | One stats class | `CharacterStats` for every character and prop; `EnemyStats` is removed; values that do not apply are 0 (the player's windup) | Separate player and enemy stats classes |
-| `PlayerStats` | Stays, extends `CharacterStats`, and keeps only the save fields. Still the save record | Renaming it |
+| `PlayerStats` | Stays, extends `CharacterStats`, and keeps only the save fields (`cash`, item IDs). Still the save record | Renaming it |
 | Stats at runtime | `StatsComponent`, a node holding two `CharacterStats` sheets, `base` and `total`, and the strategy sources | The `StrategyComponent` node next to a separate stats resource |
 | Stat layers | Two sheets of one class: `stats.base.max_health` and `stats.total.max_health`; the bonus is `total - base` when the UI needs it. A stat is one export on `CharacterStats`, nothing else (decided 2026-10-27 during C1) | `base_*`, `bonus_*` and `total_*` versions of every stat, each listed by hand |
 | When stats are rebuilt | The code that changes the sources calls `rebuild()` once when it is done; there is no automatic rebuild per change | A `changed` signal per add or remove (that clamped health on in-between values) |
@@ -79,10 +81,14 @@ func copy_from(other: CharacterStats) -> void
 ```
 
 - A new stat is one export here. Nothing else lists the stats.
-- `PlayerStats extends CharacterStats` and keeps only `equipped_ids`,
-  `storage_ids` and `inventory`. It is still the save record (`SaveGame.player_stats`).
-  The save copies `stats.base` with `copy_from`; the rename from `base_*` bumped
-  the save version to 6.
+- `PlayerStats extends CharacterStats` and keeps only `cash`, `equipped_ids`,
+  `storage_ids` and `inventory`. It is still the save record
+  (`SaveGame.player_stats`). `cash` is not a `CharacterStats` stat and must not
+  appear in `stat_names()`; it is reached through `stats.base as PlayerStats`
+  and only mutated through `Player.add_cash()` / `spend_cash()`. The save copies
+  the stat fields with `copy_from` and cash separately with
+  `target.cash = get_cash()`; the rename from `base_*` bumped the save version to
+  6.
 - `bat_stats.tres` and `ghost_stats.tres` switch their script to `CharacterStats`.
 - `windup_time` and `recovery_time` move to `CharacterStats` in C1 and on to
   `WeaponData` in W1, see [section 6](#6-weapons).
