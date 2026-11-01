@@ -298,8 +298,8 @@ size = Vector3(15, 2, 15)
 texture_albedo = SubResource("GradientTexture2D_ae80x")
 
 [node name="Decal2" type="Decal" parent="." unique_id=1584061232]
-transform = Transform3D(0.7271731, 0, 0, 0, 0.7271731, 0, 0, 0, 0.7271731, -4.168381, 0, -19.628727)
-size = Vector3(5, 2, 5)
+transform = Transform3D(0.7271731, 0, 0, 0, 0.7271731, 0, 0, 0, 0.7271731, -4.168381, -0.281389, -19.628727)
+size = Vector3(5, 1.2260742, 5)
 texture_albedo = SubResource("GradientTexture2D_ae80x")
 
 [node name="displaybox" parent="." unique_id=579956343 instance=ExtResource("6_tbmwr")]
