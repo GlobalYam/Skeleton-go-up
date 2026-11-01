@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="1_hhyfr"]
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kp0do"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_0jmyr"]
-[ext_resource type="PackedScene" uid="uid://by7dod8et8v4w" path="res://Assets/3D/asset_scenes/pot_01.tscn" id="2_fhib6"]
+[ext_resource type="PackedScene" uid="uid://br5jxhi7easam" path="res://Assets/3D/asset_scenes/pot_01.tscn" id="2_fhib6"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="5_tsogi"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ae80x"]
@@ -74,13 +74,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -10)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -10)
 
 [node name="Pot" parent="." unique_id=38588248 instance=ExtResource("2_fhib6")]
-transform = Transform3D(1.725, 0, 0, 0, 1.725, 0, 0, 0, 1.725, -10.493237, -0.01275894, 2.4275522)
+transform = Transform3D(0.6731299, 0, 0, 0, 0.6731299, 0, 0, 0, 0.6731299, -10.493237, -0.01275894, 2.4275522)
 
 [node name="Pot3" parent="." unique_id=50565408 instance=ExtResource("2_fhib6")]
-transform = Transform3D(1.28, 0, 0, 0, 1.28, 0, 0, 0, 1.28, -10.493237, -0.01275894, 15.5193815)
+transform = Transform3D(0.6019205, 0, 0, 0, 0.6019205, 0, 0, 0, 0.6019205, -10.493237, -0.01275894, 15.5193815)
 
 [node name="Pot2" parent="." unique_id=403658814 instance=ExtResource("2_fhib6")]
-transform = Transform3D(1.725, 0, 0, 0, 1.725, 0, 0, 0, 1.725, 11.254766, -0.01275894, 1.1402068)
+transform = Transform3D(0.6891667, 0, 0, 0, 0.6891667, 0, 0, 0, 0.6891667, 11.254766, -0.01275894, 1.1402068)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1656170127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081430435, 0.62588, 15.434334)

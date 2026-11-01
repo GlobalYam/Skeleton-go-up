@@ -11,7 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://dh6csrrt6758i" path="res://Assets/3D/import/hub/hub_wall_rocks_stones_BaseColor.png" id="9_vxfih"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="9_yumr2"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="10_ulnfe"]
-[ext_resource type="Texture2D" uid="uid://c0htjxy6ofwxx" path="res://Assets/3D/import/hub/wall_stones_color.png" id="11_7mdj7"]
+[ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="12_xaor2"]
+[ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="13_1b43e"]
 
 [sub_resource type="Gradient" id="Gradient_v04lm"]
 interpolation_mode = 1
@@ -133,11 +134,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_4peo4")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obyk4"]
-shading_mode = 0
-albedo_color = Color(0.20392157, 0.105882354, 0.07450981, 1)
-disable_receive_shadows = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aipj6"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ukqhu"]
@@ -203,10 +199,6 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_1xrjo")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mdj7"]
-shading_mode = 0
-albedo_texture = ExtResource("11_7mdj7")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qxksy"]
 
@@ -356,7 +348,7 @@ shape = SubResource("ConcavePolygonShape3D_leif0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.188903)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_us2dq")
-surface_material_override/0 = SubResource("StandardMaterial3D_obyk4")
+surface_material_override/0 = ExtResource("12_xaor2")
 
 [node name="floor_trim" type="MeshInstance3D" parent="hub" unique_id=402567969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.188903)
@@ -366,7 +358,7 @@ mesh = SubResource("ArrayMesh_cibke")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.254228, 4.376371, -12.727123)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4xu7o")
-surface_material_override/0 = SubResource("StandardMaterial3D_7mdj7")
+surface_material_override/0 = ExtResource("13_1b43e")
 
 [node name="floor-col" type="MeshInstance3D" parent="hub" unique_id=1558695518]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.188903)

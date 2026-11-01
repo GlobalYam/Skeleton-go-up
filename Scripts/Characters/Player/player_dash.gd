@@ -36,4 +36,3 @@ func physics_update(_delta: float):
 			state_transitioned.emit(self, "playermove")
 	else:
 		player.dash(dash_direction, dash_speed)
-

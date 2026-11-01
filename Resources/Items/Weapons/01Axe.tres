@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bxwrv2abyib68" path="res://Scenes/Items/Weapons/01axe.tscn" id="1_4yarq"]
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_76ik5"]
 [ext_resource type="Texture2D" uid="uid://d0ljkixp6qehv" path="res://Assets/Easter eggs/MindBogglingEffects.png" id="1_wq8jx"]
-[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
 [sub_resource type="Resource" id="StatBonusStrategy_attack"]
 script = ExtResource("stat_bonus_strategy")
