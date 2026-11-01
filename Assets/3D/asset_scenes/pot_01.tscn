@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://br5jxhi7easam"]
 
+[ext_resource type="Script" uid="uid://1gjiejtdm88" path="res://Scripts/Characters/Props/prop_asset.gd" id="1_k055q"]
 [ext_resource type="Material" uid="uid://dbliehv1lxrpr" path="res://Assets/3D/import/pots/pots_1_2.tres" id="2_80orc"]
+[ext_resource type="PackedScene" uid="uid://b0girl0o0iubq" path="res://Assets/3D/import/pots/broken_pots_scenes/pot_01_broken.tscn" id="2_k055q"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c1qi"]
 resource_name = "pots_01"
@@ -47,6 +49,8 @@ height = 0.028603768
 radius = 0.010698333
 
 [node name="pot_v01" type="Node3D" unique_id=1469729929]
+script = ExtResource("1_k055q")
+broken_model = ExtResource("2_k055q")
 
 [node name="pot_v01" type="MeshInstance3D" parent="." unique_id=1723034804]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)

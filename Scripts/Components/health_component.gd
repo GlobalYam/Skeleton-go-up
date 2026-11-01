@@ -35,7 +35,7 @@ func fill() -> void:
 func take_damage(amount: float) -> void:
 	if is_dead():
 		return
-	current_health = maxf(current_health - amount, 0.0)
+	current_health = current_health - amount
 	DebugUI.print("Hit for: " + str(amount))
 	health_changed.emit(current_health, stats.total.max_health)
 	hit.emit(amount)

@@ -6,13 +6,13 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="6_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_876xo"]
-[ext_resource type="PackedScene" uid="uid://ldex1eclmifr" path="res://Assets/3D/asset_scenes/pot_03.tscn" id="6_rto0w"]
-[ext_resource type="PackedScene" uid="uid://br5jxhi7easam" path="res://Assets/3D/asset_scenes/pot_01.tscn" id="6_yh70u"]
-[ext_resource type="PackedScene" uid="uid://h1uq2jhd0gae" path="res://Assets/3D/asset_scenes/pot_02.tscn" id="8_fatx5"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="6_rto0w"]
+[ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="6_yh70u"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="8_fatx5"]
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="9_rto0w"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="9_sla8y"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="10_kuyym"]
-[ext_resource type="PackedScene" uid="uid://ciq6yra42hnd8" path="res://Assets/3D/asset_scenes/pot_04.tscn" id="12_kuyym"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_04_prop.tscn" id="12_kuyym"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_saldv"]
 height = 3.0

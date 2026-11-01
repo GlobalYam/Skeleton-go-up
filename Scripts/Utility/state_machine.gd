@@ -1,7 +1,7 @@
 class_name StateMachine
 extends Node
 
-## Runs one of its child states at a time, for the player and every enemy alike.
+## Runs one of its child states at a time, for the player, every enemy and every prop alike.
 ## The states ask for changes themselves. Getting hurt and dying are the exception: the machine
 ## listens to its character's HealthComponent and switches to hurt_state or death_state from
 ## whatever state is running, so no state has to wire up damage itself
@@ -17,7 +17,7 @@ signal state_changed(state: State)
 
 var current_state: State
 var states: Dictionary = {}
-## The player or enemy this machine moves
+## The player, enemy or prop this machine moves
 @onready var character: Character = get_parent()
 
 func _ready() -> void:

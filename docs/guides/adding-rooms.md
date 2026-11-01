@@ -166,6 +166,8 @@ Do **not** add:
   just a visible mesh. `CSGBox3D` with **Use Collision** enabled works, as in the
   existing rooms; `StaticBody3D` + `CollisionShape3D` also works.
 - Keep walls and large props as collision so the player cannot leave the room.
+- For a pot, place `Scenes/Characters/Props/pot_0X_prop.tscn`, which can be broken,
+  rather than the decorative `Assets/3D/asset_scenes/pot_0X.tscn`.
 - Do not use the enemy layer for world geometry. World geometry stays on layer 1
   (`World`).
 - The camera is isometric and follows from above. Avoid ceilings and tall props

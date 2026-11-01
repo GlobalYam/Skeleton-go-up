@@ -715,7 +715,9 @@ Consequences:
 - an enemy's swing can damage another enemy;
 - a player's swing can damage any other character body in front of it;
 - the shopkeeper is overlapped but has no `HealthComponent`, so it survives;
-- attacks can hit multiple different bodies in one swing.
+- attacks can hit multiple different bodies in one swing;
+- an enemy's swing can break a pot. This one is intended, and the player still gets
+  the pot's cash.
 
 **Impact:** Faction rules and friendly fire are undefined. A future NPC or second
 enemy type can be hit by accident.
@@ -836,8 +838,8 @@ uses it without checking that one was found. `HealthComponent.find_on()` only
 searches direct children of the damaged body. A character with a nested health
 component, or a body with a health component but no stats, errors at runtime.
 
-**Impact:** The component is not reusable outside the two current character
-layouts. A new destructible prop or nested rig will fail.
+**Impact:** The component only works with both components as direct children, as in
+the player, enemy and prop scenes. A nested rig will fail.
 
 **Workaround:** Keep the `HealthComponent` and a `StatsComponent` as direct
 children of the character, matching the player and enemy scenes.
