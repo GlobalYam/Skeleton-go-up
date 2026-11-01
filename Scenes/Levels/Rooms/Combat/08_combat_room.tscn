@@ -1,10 +1,13 @@
 [gd_scene format=4 uid="uid://cshnhm3c0gjgf"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_y3qmm"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_1v8m6"]
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="2_7g5mi"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_l8c22"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_f8srw"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="4_1jd5j"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="5_3ahrn"]
+[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="8_echxs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7obfp"]
 
@@ -226,6 +229,7 @@ mesh = SubResource("ArrayMesh_k3557")
 
 [node name="floor-col" type="MeshInstance3D" parent="Model/08_combat_room2" unique_id=403073566]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
+material_override = ExtResource("2_1v8m6")
 mesh = SubResource("ArrayMesh_uopra")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Model/08_combat_room2/floor-col" unique_id=1294879935]
@@ -235,6 +239,7 @@ shape = SubResource("ConcavePolygonShape3D_gn42n")
 
 [node name="floor_trim" type="MeshInstance3D" parent="Model/08_combat_room2" unique_id=1213491531]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 75.08216, 0, -99.99999, -8.950492e-06, 0, 0, 0)
+material_override = ExtResource("3_f8srw")
 mesh = SubResource("ArrayMesh_sesa0")
 
 [node name="invisible_wall" type="MeshInstance3D" parent="Model/08_combat_room2" unique_id=1547430125]
@@ -251,6 +256,7 @@ shape = SubResource("ConcavePolygonShape3D_5ethf")
 
 [node name="walls" type="MeshInstance3D" parent="Model/08_combat_room2" unique_id=1704071611]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 75.08216, 0, -99.99999, -8.950492e-06, 0, 0, 0)
+material_override = ExtResource("3_f8srw")
 mesh = SubResource("ArrayMesh_h61fa")
 
 [node name="walls-col" type="MeshInstance3D" parent="Model/08_combat_room2" unique_id=898946759]
@@ -267,12 +273,6 @@ shape = SubResource("ConcavePolygonShape3D_5i8s0")
 
 [node name="Arch" parent="Model/arches" unique_id=1690111666 instance=ExtResource("2_l8c22")]
 transform = Transform3D(1.483273, 0, 0, 0, 1.483273, 0, 0, 0, 1.483273, 0, 0, 18.938704)
-
-[node name="Arch2" parent="Model/arches" unique_id=28615504 instance=ExtResource("2_l8c22")]
-transform = Transform3D(1.483273, 0, 0, 0, 1.483273, 0, 0, 0, 1.483273, -3.1759815, 0, -19.235287)
-
-[node name="Arch3" parent="Model/arches" unique_id=1234142509 instance=ExtResource("2_l8c22")]
-transform = Transform3D(1.483273, 0, 0, 0, 1.483273, 0, 0, 0, 1.483273, 3.176, 0, -19.23511)
 
 [node name="coffins" type="Node3D" parent="Model" unique_id=490138689]
 
@@ -326,3 +326,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.68725)
 [node name="ItemSpawnMarkers" type="Node3D" parent="." unique_id=1492202286]
 
 [node name="ItemSpawn1" type="Marker3D" parent="ItemSpawnMarkers" unique_id=445632863]
+
+[node name="Door" parent="." unique_id=1838685819 instance=ExtResource("8_echxs")]
+transform = Transform3D(1.4719131, 0, 0, 0, 1.4719131, 0, 0, 0, 1.4719131, 3.385645, 0.0057863146, -19.170906)
+
+[node name="Door2" parent="." unique_id=506630549 instance=ExtResource("8_echxs")]
+transform = Transform3D(1.4719131, 0, 0, 0, 1.4719131, 0, 0, 0, 1.4719131, -3.386, 0.006, -19.171)

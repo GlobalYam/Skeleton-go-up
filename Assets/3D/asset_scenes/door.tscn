@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="1_ao6xv"]
 [ext_resource type="Material" uid="uid://d2oqro40vur4n" path="res://Assets/Materials/door.tres" id="2_24jfw"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="3_45suh"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
 
@@ -9,6 +10,7 @@
 size = Vector3(2, 0.001, 2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_akqfp"]
+size = Vector3(2.3457031, 0.24316406, 1.668457)
 
 [node name="Door" type="Node3D" unique_id=1838685819]
 
@@ -26,5 +28,16 @@ mesh = SubResource("PlaneMesh_ae80x")
 shape = SubResource("BoxShape3D_6yuai")
 
 [node name="box_placeholder" type="MeshInstance3D" parent="." unique_id=1560713230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5000743, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7575276, 0, -0.11974019, -0.97610474)
+material_override = ExtResource("3_45suh")
+mesh = SubResource("BoxMesh_akqfp")
+
+[node name="box_placeholder3" type="MeshInstance3D" parent="." unique_id=1359944261]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 0.7575276, 0.786, 1.117, -0.97435355)
+material_override = ExtResource("3_45suh")
+mesh = SubResource("BoxMesh_akqfp")
+
+[node name="box_placeholder4" type="MeshInstance3D" parent="." unique_id=1745871079]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 0.7575276, -0.786, 1.117, -0.97439647)
+material_override = ExtResource("3_45suh")
 mesh = SubResource("BoxMesh_akqfp")
