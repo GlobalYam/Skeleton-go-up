@@ -148,7 +148,6 @@ transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 0.9999999, 0, 7.105427
 transform = Transform3D(0.99999994, 0, -3.5527137e-15, 0, 0.9999999, 0, 7.1054274e-15, 0, 0.99999994, -19.220047, 0, 9.536743e-07)
 
 [node name="_Collission" type="Node3D" parent="." unique_id=1234193399]
-visible = false
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_Collission" unique_id=1900396550]
 navigation_mesh = SubResource("NavigationMesh_to8yd")

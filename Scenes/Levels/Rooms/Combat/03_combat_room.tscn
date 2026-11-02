@@ -5,18 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="2_xbsa1"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="3_rdth3"]
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="3_y075r"]
+[ext_resource type="PackedScene" uid="uid://p7x5itukbhq6" path="res://Assets/3D/asset_scenes/coffin_skeleton.tscn" id="7_dta05"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="7_y075r"]
+[ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="8_dta05"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
-vertices = PackedVector3Array(-14.5, 0.5, -1, -8.25, 0.5, -0.75, -8, 0.5, -3, -4, 0.5, -7.5, 0, 0.5, -8.25, 0, 0.5, -14.5, -6.25, 0.5, -5.75, -14.5, 0.5, -14.5, 8, 0.5, -3, 8.25, 0.5, -0.75, 14.5, 0.5, -1, 4, 0.5, -7.5, 6.25, 0.5, -5.75, 14.5, 0.5, -14.5, -8, 0.5, 3, 0, 0.5, 14.5, 0, 0.5, 8.25, -4, 0.5, 7.5, -6.5, 0.5, 5.5, -14.5, 0.5, 14.5, 8, 0.5, 3, 4, 0.5, 7.5, 9.75, 0.5, 14.5, 10, 0.5, 12.75, 6.5, 0.5, 5.5, 11, 0.5, 11.25, 12.75, 0.5, 10, 14.5, 0.5, 9.75)
-polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(5, 4, 3), PackedInt32Array(6, 2, 0), PackedInt32Array(3, 6, 5), PackedInt32Array(5, 6, 7), PackedInt32Array(7, 6, 0), PackedInt32Array(10, 9, 8), PackedInt32Array(11, 4, 5), PackedInt32Array(10, 8, 12), PackedInt32Array(11, 5, 12), PackedInt32Array(12, 5, 13), PackedInt32Array(12, 13, 10), PackedInt32Array(0, 1, 14), PackedInt32Array(17, 16, 15), PackedInt32Array(18, 0, 14), PackedInt32Array(18, 17, 15), PackedInt32Array(15, 19, 18), PackedInt32Array(18, 19, 0), PackedInt32Array(10, 20, 9), PackedInt32Array(16, 21, 15), PackedInt32Array(15, 21, 23), PackedInt32Array(15, 23, 22), PackedInt32Array(26, 25, 24), PackedInt32Array(26, 24, 27), PackedInt32Array(27, 24, 20), PackedInt32Array(27, 20, 10), PackedInt32Array(25, 23, 24), PackedInt32Array(24, 23, 21)]
+vertices = PackedVector3Array(-14.5, 0.5, -1, -8.25, 0.5, -0.75, -8, 0.5, -3, -4, 0.5, -7.5, 0, 0.5, -8.25, 0, 0.5, -14.5, -6.25, 0.5, -5.75, -14.5, 0.5, -14.5, 8, 0.5, -3, 8.25, 0.5, 0.75, 14.5, 0.5, 1, 4, 0.5, -7.5, 6.5, 0.5, -5.5, 14.5, 0.5, -14.5, -8, 0.5, 3, 0, 0.5, 14.5, 0, 0.5, 8.25, -4, 0.5, 7.5, -6.5, 0.5, 5.5, -14.5, 0.5, 14.5, 8, 0.5, 3, 4, 0.5, 7.5, 6.25, 0.5, 5.75, 14.5, 0.5, 14.5)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(5, 4, 3), PackedInt32Array(6, 2, 0), PackedInt32Array(3, 6, 5), PackedInt32Array(5, 6, 7), PackedInt32Array(7, 6, 0), PackedInt32Array(10, 9, 8), PackedInt32Array(11, 4, 5), PackedInt32Array(12, 10, 8), PackedInt32Array(12, 11, 5), PackedInt32Array(5, 13, 12), PackedInt32Array(12, 13, 10), PackedInt32Array(0, 1, 14), PackedInt32Array(17, 16, 15), PackedInt32Array(18, 0, 14), PackedInt32Array(18, 17, 15), PackedInt32Array(15, 19, 18), PackedInt32Array(18, 19, 0), PackedInt32Array(20, 9, 10), PackedInt32Array(15, 16, 21), PackedInt32Array(22, 20, 10), PackedInt32Array(21, 22, 15), PackedInt32Array(15, 22, 23), PackedInt32Array(23, 22, 10)]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_08lpd"]
 size = Vector3(42.887726, 14.338501, 1)
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_ejol1"]
-height = 10.0
-radius = 5.0
 
 [node name="CombatRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_44xah")
@@ -58,20 +56,6 @@ transform = Transform3D(-0.52490926, 0, 1.9298886, 0, 2, 0, -1.9298886, 0, -0.52
 [node name="Coffin4" parent="_Meshes" unique_id=1354950196 instance=ExtResource("3_y075r")]
 transform = Transform3D(-2.6093295, 0.023031758, 3.0316448, 0.013603248, 3.9999332, -0.018679641, -3.0317018, -0.0018753633, -2.6093645, -22.534737, -0.03225797, -20.373442)
 
-[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="_Meshes" unique_id=1335639257]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -15)
-visible = false
-use_collision = true
-radius = 5.0
-height = 40.0
-sides = 16
-
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes" unique_id=27258564]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -9.760132, 15)
-radius = 5.0
-height = 20.479736
-sides = 16
-
 [node name="Floor" type="CSGBox3D" parent="_Meshes" unique_id=2046629543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 material_override = ExtResource("2_08lpd")
@@ -107,10 +91,10 @@ size = Vector3(58.78418, 1, 30)
 transform = Transform3D(-3.4261298, -1.7190931, 2.335713, -2.0130913, 4.012065, 2.4584938e-07, -2.0876536, -1.0474998, -3.833229, -30.796825, 4.2083654, -0.31250477)
 
 [node name="Coffin6" parent="_Meshes" unique_id=427123840 instance=ExtResource("3_y075r")]
-transform = Transform3D(-5, 0, -4.371139e-07, 0, 5, 0, 4.371139e-07, 0, -5, -0.31354356, -0.3237996, -19.846603)
+transform = Transform3D(-5.5, 0, -8.304769e-07, 0, 5.5, 0, 8.304769e-07, 0, -5.5, 1.1736729, -0.3237996, -19.846603)
 
 [node name="Coffin7" parent="_Meshes" unique_id=930075549 instance=ExtResource("3_y075r")]
-transform = Transform3D(-4.961258, 0, -0.6212239, 0, 5, 0, 0.6212239, 0, -4.961258, -0.31354356, 6.70976, -22.03324)
+transform = Transform3D(-5.4573836, 0, -0.68334645, 0, 5.5, 0, 0.68334645, 0, -5.4573836, 1.1736729, 6.70976, -22.03324)
 
 [node name="Coffin8" parent="_Meshes" unique_id=1873429062 instance=ExtResource("3_y075r")]
 transform = Transform3D(-4.881958, -0.32583436, 1.0297173, -0.18319073, 4.9477773, 0.6971058, -1.0643879, 0.64292246, -4.842904, -26.357508, 5.2280574, -12.617152)
@@ -141,13 +125,6 @@ material_override = ExtResource("2_08lpd")
 use_collision = true
 size = Vector3(30, 1, 30)
 
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Collissions/NavigationRegion3D/Floor" unique_id=664999039]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -9.496826, 15)
-operation = 2
-radius = 5.0
-height = 20.006348
-sides = 16
-
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="_Collissions/NavigationRegion3D/Floor" unique_id=1064896348]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.686622, 0)
 operation = 2
@@ -174,10 +151,6 @@ shape = SubResource("BoxShape3D_08lpd")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.440512, 1.890923, -19.108107)
 shape = SubResource("BoxShape3D_08lpd")
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="_Collissions/StaticBody3D" unique_id=595924331]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15, 3.1225083, -2.2740002)
-shape = SubResource("CylinderShape3D_ejol1")
-
 [node name="_Enemies" type="Node3D" parent="." unique_id=1304001912]
 
 [node name="Bat" parent="_Enemies" unique_id=30159407 instance=ExtResource("3_rdth3")]
@@ -185,3 +158,9 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.1
 
 [node name="Coffin" parent="." unique_id=1482195399 instance=ExtResource("3_y075r")]
 transform = Transform3D(-0.7489095, 1.8395551, 0.23488641, 1.8451247, 0.7137, 0.29350764, 0.18614256, 0.3266027, -1.9643528, -17.324966, 4.7788887, 2.9555867)
+
+[node name="coffin_skeleton" parent="." unique_id=1286795021 instance=ExtResource("7_dta05")]
+transform = Transform3D(-2.9078891, 12.658051, 0.56385267, -0.8218179, -0.7657124, 12.951382, 12.643924, 2.8613687, 0.9714784, -37.46783, 10.90985, -14.534752)
+
+[node name="torch2" parent="." unique_id=423591546 instance=ExtResource("8_dta05")]
+transform = Transform3D(2.5034943, 0, 0, 0, 2.5034943, 0, 0, 0, 2.5034943, 1.9105082, 2.2918596, -13.873465)
