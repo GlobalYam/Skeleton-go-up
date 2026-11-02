@@ -236,7 +236,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6245079, 0.62588, -29.86139
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
 
 [node name="torch2" parent="." unique_id=435646502 instance=ExtResource("9_4vfef")]
-transform = Transform3D(1.1648633, 0, 4.452641, 0, 4.60249, 0, -4.452641, 0, 1.1648633, -9.273806, 3.9857025, -18.180834)
+transform = Transform3D(1.1648633, 0, 4.452641, 0, 4.60249, 0, -4.452641, 0, 1.1648633, -9.109115, 3.9857025, -18.114958)
 
 [node name="torch3" parent="." unique_id=423591546 instance=ExtResource("9_4vfef")]
 transform = Transform3D(-1.2175193, 0, 4.438533, 0, 4.6024904, 0, -4.438533, 0, -1.2175193, -9.40841, 3.986, 2.384695)

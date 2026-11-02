@@ -1,24 +1,69 @@
 [gd_scene format=3 uid="uid://5c5o04icwhua"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_nn34c"]
-[ext_resource type="Material" uid="uid://bgkt660eb6s78" path="res://Assets/Materials/PrototypeOrange.tres" id="2_mh5nl"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_4c2lx"]
+[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_5rynf"]
+[ext_resource type="Material" uid="uid://prhp21vyh4wh" path="res://Assets/Materials/floor_tiles_round.tres" id="3_8t51v"]
+[ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Assets/Skeleton/skeleton.tscn" id="3_gcoie"]
+[ext_resource type="Shader" uid="uid://lb5ob0q1kgy" path="res://Scenes/Levels/Rooms/Elite/floor_tiles_round.tres" id="4_sfh5g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l51jr"]
+render_priority = 0
+shader = ExtResource("4_sfh5g")
 
 [node name="EliteRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_nn34c")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2046629543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-material_override = ExtResource("2_mh5nl")
-use_collision = true
-size = Vector3(10, 1, 10)
-
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.057159)
 
 [node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9185696, 0.62588, -3.5656667)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.259043, 0.62588, 6.487434)
 
 [node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64179, 0.5507226, -3.813817)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.001472, 0.5507226, -1.9356508)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=544977720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11977318, 4.4347067)
+transform = Transform3D(0.92286557, 0, -0.3851223, 0, 1, 0, 0.3851223, 0, 0.92286557, -6.8779907, 0.3532174, 16.3689)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=387670905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50801086, 0)
+material_override = ExtResource("2_4c2lx")
+use_collision = true
+radius = 20.40625
+height = 0.9864807
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D" unique_id=235585752]
+transform = Transform3D(1.6090164, 0, 0, 0, 1.6090164, 0, 0, 0, 1.6090164, 0, 0.74017334, 0)
+material_override = ExtResource("3_8t51v")
+operation = 2
+radius = 8.84668
+height = 0.9864807
+material = SubResource("ShaderMaterial_l51jr")
+
+[node name="Arch" parent="." unique_id=1690111666 instance=ExtResource("2_5rynf")]
+transform = Transform3D(4.5116425, 0, 1.6333061, 0, 4.273494, 0, -1.8659873, 0, 3.9490583, -6.3675537, 0, -15.378021)
+
+[node name="Arch2" parent="." unique_id=34935202 instance=ExtResource("2_5rynf")]
+transform = Transform3D(4.5116425, 0, 1.6333061, 0, 4.273494, 0, -1.8659873, 0, 3.9490583, 6.36849, 0, 15.415581)
+
+[node name="Arch3" parent="." unique_id=1423432970 instance=ExtResource("2_5rynf")]
+transform = Transform3D(1.8399942, 0, 3.958392, 0, 4.273494, 0, -4.522305, 0, 1.6105536, -15.432722, 0, -6.2605333)
+
+[node name="Arch4" parent="." unique_id=685372278 instance=ExtResource("2_5rynf")]
+transform = Transform3D(1.8399942, 0, 3.958392, 0, 4.273494, 0, -4.522305, 0, 1.6105536, 15.433659, 0, 6.298093)
+
+[node name="Arch5" parent="." unique_id=290247170 instance=ExtResource("2_5rynf")]
+transform = Transform3D(-1.8979957, 0, 3.9373531, 0, 4.2734933, 0, -4.4982696, 0, -1.6613238, -15.350697, 0, 6.4960384)
+
+[node name="Arch6" parent="." unique_id=83251943 instance=ExtResource("2_5rynf")]
+transform = Transform3D(-1.8979957, 0, 3.9373531, 0, 4.2734933, 0, -4.4982696, 0, -1.6613238, 15.351633, 0, -6.458479)
+
+[node name="Arch7" parent="." unique_id=1053619418 instance=ExtResource("2_5rynf")]
+transform = Transform3D(-4.512025, 0, 1.632494, 0, 4.2734933, 0, -1.8650606, 0, -3.9493935, -6.364388, 0, 15.416888)
+
+[node name="Arch8" parent="." unique_id=1809540466 instance=ExtResource("2_5rynf")]
+transform = Transform3D(-4.512025, 0, 1.632494, 0, 4.2734933, 0, -1.8650606, 0, -3.9493935, 6.3653245, 0, -15.379329)
+
+[node name="Skelly" parent="." unique_id=948236862 instance=ExtResource("3_gcoie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1319275, 0, -3.130127)
