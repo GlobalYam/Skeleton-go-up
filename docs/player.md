@@ -79,7 +79,7 @@ This looks diagonal in world X/Z, but the game uses a fixed camera looking from
 `D` is screen-right. The mapping is **constructed for this fixed isometric
 angle**, not computed from the camera each frame. Rotating the camera rig would
 make movement disagree with the screen. The player body itself never yaws; the
-`skeleton` child is rotated to face movement.
+`skeleton` child is rotated to face the cursor (see `face_aim()` below).
 
 Movement details:
 
@@ -89,9 +89,12 @@ Movement details:
   once per physics frame. In practice the player stops almost immediately.
 - Gravity is applied when not on the floor. There is no jump.
 - `move_and_slide()` is called in `Player._physics_process`.
-- The skeleton turns toward the velocity vector using `look_at`. The model's
-  front is `+Z`, so the code targets `skeleton.position - velocity`. The model is
-  only turned while velocity is non-zero.
+- `move()` does not turn the model. `Player.face_aim()` does: it turns the
+  skeleton toward `get_aim_direction()` (the cursor) with `look_at`, instantly.
+  The model's front is `+Z`, so the code targets `skeleton.position - aim`.
+  `PlayerIdle` and `PlayerMove` call it every physics frame, so the player always
+  looks where it aims, whichever way it walks. Hurt, death and dash do not call
+  it: the dash keeps its spin, and facing resumes when it ends.
 - The player has no walk, idle, hurt, death, or attack animation playback code.
   Movement is a sliding model plus rotation; the attack has its own swing sprite.
 
@@ -135,12 +138,13 @@ or dead) and to Death on `died`, from any state.
 ### Idle
 
 - Zeroes velocity on entry.
+- Faces the cursor every physics frame (`face_aim()`).
 - Left mouse button (`attack`) calls `Player.attack()`.
 - Any movement input transitions to `Move`.
 
 ### Move
 
-- Calls `player.move()` every physics frame.
+- Faces the cursor and calls `player.move()` every physics frame.
 - Left mouse button attacks.
 - If velocity becomes exactly `Vector3.ZERO`, transitions to `Idle`.
 - `Space` transitions to `Dash`.
@@ -151,7 +155,9 @@ or dead) and to Death on `died`, from any state.
   nothing.
 - Locks direction and speed on entry:
   - direction is the current input direction;
-  - if no input, the skeleton's front (`+Z`) is used;
+  - if no input, the skeleton's front (`+Z`) is used. Since the dash is only
+    entered from `Move`, a direction is almost always held; the fallback only
+    applies if the key is released in the same frame;
   - speed is `total.move_speed + 20` (30 by default).
 - The timer is advanced by `10 * delta` and compared to `dash_time = 2`. This
   makes the dash last **about 0.2 seconds**, not 2 seconds. This is tracked as

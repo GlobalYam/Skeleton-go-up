@@ -20,7 +20,6 @@ signal cash_changed(amount: int)
 @onready var skeleton: Node3D = %PlayerModel
 @onready var inventory_manager: InventoryManager = $InventoryManager
 
-var target_pos
 var cash: int = 0
 
 var can_attack: bool = true
@@ -37,15 +36,18 @@ func get_input() -> Vector3:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	return (transform.basis * Vector3(input_dir.x + input_dir.y, 0, input_dir.y - input_dir.x)).normalized()
 
-## Walks the player in the input direction. Called by the move state, and by the dash state as it ends
+## Turns the model to face the cursor, or screen_pos. Called every frame by the idle and move states,
+## so the player always looks where it aims, whichever way it walks
+func face_aim(screen_pos := get_viewport().get_mouse_position()) -> void:
+	var aim := get_aim_direction(screen_pos)
+	# The model's front is +Z, and look_at points -Z at the target, so it looks away from it.
+	# Looking from the model's own height keeps it from tilting
+	skeleton.look_at(skeleton.global_position - aim, Vector3.UP)
+
+## Walks the player in the input direction. Called by the move state, and by the dash state as it ends.
+## Does not turn the model: that is face_aim()
 func move() -> void:
 	var direction := get_input()
-	var look_dir = velocity
-	look_dir.y = 0
-	if look_dir.length() >= 0.01:
-		# Look from the skeleton's own height so the model turns without tilting
-		target_pos = skeleton.global_position - look_dir
-		skeleton.look_at(target_pos, Vector3.UP)
 	if direction:
 		velocity.x = direction.x * stats.total.move_speed
 		velocity.z = direction.z * stats.total.move_speed
