@@ -134,6 +134,36 @@ transform = Transform3D(1.4488888, 0, -0.3882286, 0, 1.5, 0, 0.3882286, 0, 1.448
 [node name="_Collissions" type="Node3D" parent="." unique_id=1557604839]
 visible = false
 
+[node name="wall2" type="CSGSphere3D" parent="_Collissions" unique_id=424143650]
+transform = Transform3D(-0.31437758, 0, -0.949298, 0, 1, 0, 0.949298, 0, -0.31437758, 0, 0, 0)
+material_override = ExtResource("3_laatv")
+use_collision = true
+radius = 21.0
+radial_segments = 32
+rings = 32
+
+[node name="wall2" type="CSGSphere3D" parent="_Collissions/wall2" unique_id=1167967090]
+material_override = ExtResource("3_laatv")
+operation = 2
+radius = 20.0
+radial_segments = 32
+rings = 32
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_Collissions/wall2" unique_id=1039405704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9011846, 8.123962, 12.068055)
+operation = 2
+size = Vector3(35.80896, 32.575317, 25.136108)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Collissions/wall2" unique_id=46696360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.100586, -14.971573, -5.3602295)
+operation = 2
+size = Vector3(53.8125, 24.911621, 52.61206)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="_Collissions/wall2" unique_id=441247954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30145267, 14.282923, -1.2971802)
+operation = 2
+size = Vector3(59.40857, 19.365997, 63.766968)
+
 [node name="_Enemies" type="Node3D" parent="." unique_id=1947652511]
 
 [node name="Bat" parent="_Enemies" unique_id=30159407 instance=ExtResource("4_l4s08")]
