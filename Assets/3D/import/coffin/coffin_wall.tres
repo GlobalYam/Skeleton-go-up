@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bafoqt7cfhq5i"]
+
+[ext_resource type="Texture2D" uid="uid://cyja8jfgag52q" path="res://Assets/3D/import/coffin/coffin_coffin_coffin_BaseColor.png" id="1_2geqb"]
+
+[resource]
+resource_name = "coffin"
+render_priority = 1
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("1_2geqb")
+texture_filter = 2
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
