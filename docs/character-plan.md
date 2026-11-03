@@ -160,6 +160,7 @@ func is_dead() -> bool
 func fill() -> void
 func take_damage(amount: float) -> void
 func heal(amount: float) -> void
+func kill() -> void              # takes all remaining health: the player's reset and the kill plane
 ```
 
 Built in C2:

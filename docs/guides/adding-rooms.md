@@ -107,6 +107,7 @@ RoomRoot (Node3D, base_room.gd)
 │   │   └── RoomBanner...              # optional; shows where the door leads
 │   └── Door2 (door_3d.tscn)
 ├── ItemSpawnMarkers (Node3D)          # optional
+├── KillPlane (kill_plane.tscn)        # recommended; under the floor
 │   └── ItemSpawn (Marker3D)           # one per possible loot drop
 ├── NavigationRegion3D                 # required if enemies chase
 │   ├── floor / walls / obstacles
@@ -120,6 +121,16 @@ Do **not** add:
 - a hub door;
 - an `ItemPickup` for normal room loot (use markers and a loot table);
 - a second `SpawnPoint` or a differently named spawn marker.
+
+### KillPlane
+
+- Instance `Scenes/Utility/Generation/kill_plane.tscn` and put it below the
+  floor, under everything a character could fall off. The editor shows its box
+  (100 × 2 × 100 m by default); scale the node to fit the room.
+- Any character that falls into it (player, enemy or prop) loses all its health
+  and dies the normal way, so a fallen enemy still counts toward clearing the
+  room. It watches the Player and Enemy layers only; other bodies are ignored.
+- Props never call `move_and_slide`, so they do not fall on their own today.
 
 ### SpawnPoint
 

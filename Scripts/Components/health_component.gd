@@ -66,6 +66,10 @@ func take_damage(amount: float) -> void:
 		# Flash the model WHITE for a moment after a hit
 		character.flash(0.25, Color.WHITE)
 
+## Takes all remaining health, so the owner dies the normal way (death state, died signal)
+func kill() -> void:
+	take_damage(current_health)
+
 ## Adds health, never above max
 func heal(amount: float) -> void:
 	if is_dead():

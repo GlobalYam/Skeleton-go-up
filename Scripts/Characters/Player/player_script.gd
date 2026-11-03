@@ -75,7 +75,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Takes all of the player's remaining health, so they die the normal way
 func kill() -> void:
-	health.take_damage(health.current_health)
+	health.kill()
 
 # Called by the states that are allowed to attack (idle, move)
 func attack():
