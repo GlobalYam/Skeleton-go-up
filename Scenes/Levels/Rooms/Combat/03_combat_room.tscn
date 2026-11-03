@@ -101,6 +101,7 @@ visible = false
 
 [node name="CSGBox3D" type="CSGBox3D" parent="KillPlane" unique_id=150929435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5357361, 0, -0.7454834)
+visible = false
 size = Vector3(20.018616, 1, 18.849365)
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1259615954]

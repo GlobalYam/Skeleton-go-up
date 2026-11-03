@@ -4,6 +4,7 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_4c2lx"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_5rynf"]
 [ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_8t51v"]
+[ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_sfh5g"]
 [ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_ol7x8"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 
@@ -88,6 +89,9 @@ backface_collision = true
 
 [node name="EliteRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_nn34c")
+
+[node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_sfh5g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.7877808, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_8t51v")]
 transform = Transform3D(1.8450191, 0, 0, 0, 1, 0, 0, 0, 1.8450191, 0.049552917, 0.6579315, -7.7298946)

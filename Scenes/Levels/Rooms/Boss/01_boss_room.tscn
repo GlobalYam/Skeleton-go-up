@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqwg6b7qno62w"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_bjdc4"]
+[ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_0cp3m"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_ekbj4"]
 [ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_gbvvc"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="3_k4ukw"]
@@ -18,6 +19,9 @@ polygons = [PackedInt32Array(4, 3, 0), PackedInt32Array(0, 3, 2), PackedInt32Arr
 
 [node name="BossRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_bjdc4")
+
+[node name="KillPlane" parent="." unique_id=1009205393 instance=ExtResource("2_0cp3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.36212, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_gbvvc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.740191, 0, 2.4126596, -3.0689065)

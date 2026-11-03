@@ -5,13 +5,19 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
 size = Vector3(100, 2, 100)
 
-[node name="KillPlane" type="Area3D"]
+[sub_resource type="BoxMesh" id="BoxMesh_ae80x"]
+size = Vector3(100.011475, 1.986084, 99.950195)
+
+[node name="KillPlane" type="Area3D" unique_id=1725183777]
 collision_layer = 64
 collision_mask = 6
 monitorable = false
 script = ExtResource("1_kill")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=950676279]
 shape = SubResource("BoxShape3D_kill")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=142627904]
+mesh = SubResource("BoxMesh_ae80x")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
