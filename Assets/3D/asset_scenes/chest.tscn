@@ -1,9 +1,60 @@
 [gd_scene format=3 uid="uid://cqgs380k5cawo"]
 
 [ext_resource type="PackedScene" uid="uid://dhc6b63c2pvgj" path="res://Assets/3D/import/chest/chest.glb" id="1_x2sv4"]
+[ext_resource type="Texture2D" uid="uid://bmktxn2wv5udy" path="res://addons/phantom_camera/examples/example_scenes/2D/effect_textures/star_01.png" id="2_e3wa2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x2sv4"]
 size = Vector3(2.9072266, 2.1412473, 1.7529297)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vofag"]
+emission_shape = 2
+emission_sphere_radius = 0.1
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 1.6540002
+gravity = Vector3(0, 0.128, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 0.04999776
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.009997765
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 0.19999775
+damping_max = 0.1
+scale_min = 0.049999997
+scale_max = 0.089999996
+color = Color(2.000098, 1.3569608, 0.9726471, 1)
+anim_speed_max = 2.69
+collision_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_akqfp"]
+transparency = 2
+alpha_scissor_threshold = 0.897
+alpha_antialiasing_mode = 0
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_e3wa2")
+
+[sub_resource type="QuadMesh" id="QuadMesh_m0xu6"]
+material = SubResource("StandardMaterial3D_akqfp")
+size = Vector2(5, 5)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ae80x"]
+gravity = Vector3(0, 0.44, 0)
+scale_over_velocity_min = 363.96
+scale_over_velocity_max = 363.96
+color = Color(0.6240078, 0.24852526, 0.41243702, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ae80x"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("2_e3wa2")
+texture_filter = 2
+billboard_mode = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_saldv"]
+material = SubResource("StandardMaterial3D_ae80x")
+orientation = 2
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x2sv4"]
 animation = &"closed"
@@ -44,7 +95,7 @@ states/open/position = Vector2(577, 53)
 states/open_anim/node = SubResource("AnimationNodeAnimation_m0xu6")
 states/open_anim/position = Vector2(338, 53)
 transitions = ["closed", "idle", SubResource("AnimationNodeStateMachineTransition_fl6wi"), "idle", "closed", SubResource("AnimationNodeStateMachineTransition_21y56"), "closed", "open_anim", SubResource("AnimationNodeStateMachineTransition_xhaqd"), "open_anim", "open", SubResource("AnimationNodeStateMachineTransition_dfekp"), "Start", "closed", SubResource("AnimationNodeStateMachineTransition_jy7ja")]
-graph_offset = Vector2(-193, -87)
+graph_offset = Vector2(-206, -42)
 
 [node name="chest" unique_id=475373438 instance=ExtResource("1_x2sv4")]
 
@@ -54,9 +105,9 @@ transform = Transform3D(0.8327778, 0, 0, 0, 0.8327778, 0, 0, 0, 0.8327778, 0, 0,
 [node name="Skeleton3D" parent="chest_rig" index="0" unique_id=763078188]
 bones/0/position = Vector3(0, -8.9489535e-05, -0.7675167)
 bones/0/scale = Vector3(1, 1, 1)
-bones/1/rotation = Quaternion(0.7071068, -1.1520235e-07, -1.1520235e-07, 0.7071068)
+bones/1/rotation = Quaternion(0.7071068, -1.15202326e-07, -1.1520234e-07, 0.7071068)
 bones/2/rotation = Quaternion(0.47427693, -0.47427705, -0.5244629, 0.52446294)
-bones/3/rotation = Quaternion(0.47427717, 0.4742773, 0.5244627, 0.5244627)
+bones/3/rotation = Quaternion(0.47427723, 0.4742773, 0.5244627, 0.5244627)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="chest_rig/Skeleton3D/chest_bottom" parent_id_path=PackedInt32Array(815816727) index="0" unique_id=1553440327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30383945, 0)
@@ -64,6 +115,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30383945, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="chest_rig/Skeleton3D/chest_bottom/StaticBody3D" index="0" unique_id=141459706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7650578, 0)
 shape = SubResource("BoxShape3D_x2sv4")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="chest_rig/Skeleton3D" index="3" unique_id=1092141973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.9489535e-05, -0.7675167)
+visible = false
+bone_name = "master"
+bone_idx = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="chest_rig/Skeleton3D/BoneAttachment3D" index="0" unique_id=225822195]
+transform = Transform3D(1.4586731, 0, 0, 0, 1.2008005, 0, 0, 0, 0.93673325, 0, 1.1387227, 0.7675167)
+visible = false
+mesh = SubResource("PlaneMesh_ae80x")
+
+[node name="floating_particles" type="GPUParticles3D" parent="chest_rig/Skeleton3D/BoneAttachment3D" index="1" unique_id=2027852044]
+transform = Transform3D(18.997698, 0, 0, 0, 18.997698, 0, 0, 0, 18.997698, 0, 1.1978513, 0.7675167)
+visible = false
+amount = 10
+lifetime = 7.92
+preprocess = 1.85
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_vofag")
+draw_pass_1 = SubResource("QuadMesh_m0xu6")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="chest_rig/Skeleton3D/BoneAttachment3D" index="2" unique_id=513563421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1296463, 0.7675167)
+visible = false
+lifetime = 7.35
+process_material = SubResource("ParticleProcessMaterial_ae80x")
+draw_pass_1 = SubResource("PlaneMesh_saldv")
 
 [node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1459660932) index="0" unique_id=1525200275]
 root_node = NodePath("../..")

@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://p7x5itukbhq6" path="res://Assets/3D/asset_scenes/coffin_skeleton.tscn" id="17_3ibct"]
 [ext_resource type="PackedScene" uid="uid://cjul2l8ecpu33" path="res://Assets/3D/import/Gear/Hats/hat_pirate.glb" id="18_kr5wo"]
 [ext_resource type="PackedScene" uid="uid://dxexnoh5dx5wh" path="res://Assets/3D/import/Gear/Weapons/sword_iron.glb" id="19_k3lbi"]
+[ext_resource type="PackedScene" uid="uid://brepq8ykkbkfl" path="res://Assets/3D/asset_scenes/treasure_room_banner.tscn" id="21_35tjp"]
+[ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Assets/3D/asset_scenes/combat_room_banner.tscn" id="22_6dy1q"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_20gle"]
 
@@ -355,3 +357,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2145805, 0)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1047082554]
 navigation_mesh = SubResource("NavigationMesh_saldv")
+
+[node name="banner" parent="." unique_id=1898102527 instance=ExtResource("21_35tjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7688103, 5.768507, -16.969427)
+
+[node name="banner2" parent="." unique_id=1763051119 instance=ExtResource("21_35tjp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.599961, 5.768507, -16.969427)
+
+[node name="banner" parent="banner2" unique_id=1886931203 instance=ExtResource("22_6dy1q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.412712, 0, 0)
+
+[node name="banner2" parent="banner2" unique_id=1512884620 instance=ExtResource("22_6dy1q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.96738, 0, 0)
