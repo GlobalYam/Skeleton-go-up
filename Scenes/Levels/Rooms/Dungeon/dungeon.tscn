@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dnkb853238dw6" path="res://Assets/3D/asset_scenes/dungeon_door.tscn" id="1_d2g3r"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_qh6h4"]
+[ext_resource type="Material" uid="uid://dl3q1dtg0ytuq" path="res://Assets/Materials/floor_tiles_door.tres" id="3_l42tj"]
 
 [node name="Dungeon" type="Node3D" unique_id=763719374]
 
@@ -70,6 +71,14 @@ radius = 1.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.00024414063, 0)
 size = Vector3(5, 0.49072266, 3)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=1755069303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02154541, -0.00024414063, -7)
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1755069303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5431519, -0.24829102, -5)
+material_override = ExtResource("3_l42tj")
 size = Vector3(12.956909, 0.49072266, 7)
+material = ExtResource("3_l42tj")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=2035603687]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 4.534832, -0.24829102, -3.8506746)
+material_override = ExtResource("3_l42tj")
+size = Vector3(12.956909, 0.49072266, 7)
+material = ExtResource("3_l42tj")
