@@ -120,7 +120,7 @@ On clear it:
 2. Requests two choices from `RunManager`.
 3. Gives each placed door one choice with `setup_door()`, in child order, which
    activates it, and shows the `RoomBanner`s under it as that room's type. Doors
-   without a choice stay inactive and their banners hidden.
+   without a choice stay inactive and their banners stay plain and rolled up.
 
 `Door3D` (`Scripts/Utility/Generation/door_3d.gd`, `@tool`) is a flat plane
 placed by hand in the room. Its `size` export (width, height) sizes the plane

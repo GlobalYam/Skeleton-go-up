@@ -148,10 +148,11 @@ Do **not** add:
   one room, capped by the number of choices; a door without a room stays
   inactive.
 - To show where a door leads, add `Scenes/Utility/Generation/room_banner.tscn`
-  instances as children of the door and place them by hand. They are hidden
-  until the room is cleared, then show the banner for the room type behind the
-  door (combat, challenge for elite, treasure, boss). A door without banners
-  gives no hint.
+  instances as children of the door and place them by hand. In game they start
+  as a plain banner rolled up on its rod. When the room is cleared, each one is
+  swapped for the banner of the room type behind the door (combat, challenge for
+  elite, treasure, boss), which starts rolled up and unrolls (the model's
+  `open_anim_`, 0.75 s). A door without banners gives no hint.
 
 ### ItemSpawnMarkers (optional)
 

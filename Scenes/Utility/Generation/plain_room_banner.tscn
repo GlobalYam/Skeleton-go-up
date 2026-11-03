@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://b2r0qgjjuho5y" path="res://Assets/3D/import/banners/banner.glb" id="1_glb"]
+[ext_resource type="PackedScene" uid="uid://euwtjx25a757" path="res://Assets/3D/import/banners/banner_rod.tscn" id="2_rod"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plain"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.42, 0.36, 0.3, 1)
+
+[node name="banner" instance=ExtResource("1_glb")]
+
+[node name="banner_rod2" parent="." index="0" instance=ExtResource("2_rod")]
+
+[node name="Armature" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+bones/0/rotation = Quaternion(0.7071068, -6.43441e-07, -6.43441e-07, 0.7071068)
+
+[node name="Plane_004" parent="Armature/Skeleton3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.032405466)
+surface_material_override/0 = SubResource("StandardMaterial3D_plain")

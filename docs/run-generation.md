@@ -160,7 +160,7 @@ for i in min(choices, doors):
 Consequences:
 
 - The number of usable doors is `min(number_of_choices, number_of_doors)`. A
-  door without a choice stays inactive and its banners stay hidden.
+  door without a choice stays inactive and its banners stay plain and rolled up.
 - Combat room 05 has only **one** door, so it can only ever show one of
   the two choices. See
   [NP-006](known-problems.md#np-006-combat-room-05-has-only-one-door-marker).
