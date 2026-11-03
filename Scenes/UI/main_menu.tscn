@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://qhl1dfc2uht3"]
 
 [ext_resource type="Script" uid="uid://nefp0jjcqfsh" path="res://Scripts/UI/main_menu.gd" id="1_i2xx2"]
-[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/_old/skeleton.blend" id="2_o14dv"]
 [ext_resource type="PackedScene" uid="uid://cxpaqw1cwnigy" path="res://Scenes/Managers/game_manager.tscn" id="2_u7lva"]
+[ext_resource type="PackedScene" uid="uid://d34mu0f5rslip" path="res://Assets/3D/import/Gear/Hats/crown.glb" id="4_mrfpk"]
+[ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Assets/Skeleton/skeleton.tscn" id="4_u7lva"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u7lva"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -51,7 +52,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.3774424)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Background" unique_id=674597422]
 environment = SubResource("Environment_4pqbp")
 
-[node name="skeleton" parent="Background" unique_id=1735733341 instance=ExtResource("2_o14dv")]
+[node name="skeleton" parent="Background" unique_id=948236862 instance=ExtResource("4_u7lva")]
+transform = Transform3D(1.5518305, 0, 0, 0, 1.5518305, 0, 0, 0, 1.5518305, 0, -2.4251692, 0)
+
+[node name="crown2" parent="Background/skeleton" unique_id=1464967473 instance=ExtResource("4_mrfpk")]
+transform = Transform3D(1.2347895, 0, 0, 0, 1.2347895, 0, 0, 0, 1.2347895, 0, 0.8332852, 0)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=729367762]
 z_index = 2
