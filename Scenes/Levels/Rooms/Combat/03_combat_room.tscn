@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://dcvkcy5xo7rfn"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_44xah"]
-[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_08lpd"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_os2cw"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="2_xbsa1"]
+[ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_dq1yo"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="3_rdth3"]
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="3_y075r"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="4_pub14"]
@@ -14,11 +14,11 @@
 [ext_resource type="PackedScene" uid="uid://mp7tk301jv6l" path="res://Assets/3D/asset_scenes/sword.tscn" id="8_5w228"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="8_dta05"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="9_viq5g"]
-[ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Assets/3D/asset_scenes/combat_room_banner.tscn" id="10_ivt4p"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="13_pub14"]
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="14_6uvc6"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="15_gy6s2"]
 [ext_resource type="PackedScene" uid="uid://fgcdnwrdbmex" path="res://Scenes/Items/coin.tscn" id="16_pub14"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4fsdk"]
 _surfaces = [{
@@ -70,10 +70,22 @@ script = ExtResource("1_44xah")
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.28553557, -15)
+
+[node name="RoomBanner" parent="Doors/Door1" unique_id=1719452850 instance=ExtResource("3_dq1yo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8054142, 4.319969, -0.3684082)
+
+[node name="RoomBanner2" parent="Doors/Door1" unique_id=1552556236 instance=ExtResource("3_dq1yo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2927666, 4.319969, -0.3684082)
 
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -15)
+
+[node name="RoomBanner2" parent="Doors/Door2" unique_id=460794463 instance=ExtResource("3_dq1yo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.602662, 4.605505, -0.3684082)
+
+[node name="RoomBanner3" parent="Doors/Door2" unique_id=628929745 instance=ExtResource("3_dq1yo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6164885, 4.605505, -0.3684082)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1031349824]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 14.427679, 0.28475046, 14.538753)
@@ -225,12 +237,6 @@ transform = Transform3D(2.6100097, -1.5278411, 0.7720792, 0.23790693, -1.6878942
 
 [node name="Coffin13" parent="_Meshes/_set_dressing" unique_id=1780338589 instance=ExtResource("3_y075r")]
 transform = Transform3D(-5.359215, 0, 1.2364532, 0, 5.5, 0, -1.2364532, 0, -5.359215, 1.8063405, 0.018335342, -33.80761)
-
-[node name="banner" parent="_Meshes/_set_dressing" unique_id=1898102527 instance=ExtResource("10_ivt4p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5.4573927, -14.76974)
-
-[node name="banner2" parent="_Meshes/_set_dressing" unique_id=2110089070 instance=ExtResource("10_ivt4p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5.4573927, -14.76974)
 
 [node name="Coffin15" parent="_Meshes/_set_dressing" unique_id=973243393 instance=ExtResource("3_y075r")]
 transform = Transform3D(-0.3239094, 0, 1.493143, 0, 1.527872, 0, -1.493143, 0, -0.3239094, -21.02607, 0, 1.4506645)

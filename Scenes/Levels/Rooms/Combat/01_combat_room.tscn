@@ -22,19 +22,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.068117)
 transform = Transform3D(0.9683602, -0.0055081057, 0.24949598, 0.0063696834, 0.99997616, -0.0026460495, -0.24947548, 0.0041515315, 0.9683722, -5.9912953, 0, -0.27599144)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=964405586 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.88806224, 0, 0.4597233, 0, 1, 0, -0.4597233, 0, 0.88806224, -1.5602059, 4.6310806, 0.94784546)
+transform = Transform3D(0.8022621, -0.00037352508, 0.18878049, 5.497469e-05, 0.8241728, 0.0013971153, -0.18878086, -0.0013473779, 0.802261, -2.372377, 3.9032705, 0.26866496)
 
 [node name="RoomBanner2" parent="Doors/Door1" unique_id=70896145 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1021495, 4.516467, 0)
+transform = Transform3D(0.81777817, -0.00037344603, -0.101069026, 0.0005358595, 0.8239989, 0.0012911172, 0.10106827, -0.0013470936, 0.8177772, 2.9876397, 3.9052792, 0.011291504)
 
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.612083, 0, -0.5513592)
+transform = Transform3D(0.964676, 0, -0.26343903, 0, 1, 0, 0.26343903, 0, 0.964676, 5.612083, 0, -0.5513592)
 
 [node name="RoomBanner" parent="Doors/Door2" unique_id=288883969 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1650887, 4.639375, 0)
+transform = Transform3D(0.817039, -1.5441674e-10, 0.10688067, -1.1017802e-09, 0.82400006, -3.2886038e-10, -0.10688069, 4.216897e-11, 0.81703895, -2.3352451, 3.8873553, 0.25172427)
 
 [node name="RoomBanner2" parent="Doors/Door2" unique_id=117868368 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.78666556, 0, -0.61737955, 0, 1, 0, 0.61737955, 0, 0.78666556, 2.4730525, 4.415046, 1.1780586)
+transform = Transform3D(0.8028093, 1.8826272e-17, -0.18566981, -1.8666153e-10, 0.824, -5.320233e-10, 0.18566987, -5.1411815e-18, 0.8028094, 2.7829814, 3.8873553, 0.40914917)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=85349072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 18.687729)
