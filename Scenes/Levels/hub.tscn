@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" uid="uid://dxexnoh5dx5wh" path="res://Assets/3D/import/Gear/Weapons/sword_iron.glb" id="17_hlg7g"]
 [ext_resource type="PackedScene" uid="uid://3tdghxhhb342" path="res://Assets/3D/import/Gear/Weapons/sword.glb" id="18_6e5rp"]
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="19_hlg7g"]
+[ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Assets/3D/asset_scenes/combat_room_banner.tscn" id="22_11n81"]
+[ext_resource type="PackedScene" uid="uid://brepq8ykkbkfl" path="res://Assets/3D/asset_scenes/treasure_room_banner.tscn" id="23_1dkmm"]
 
 [sub_resource type="Gradient" id="Gradient_v04lm"]
 interpolation_mode = 1
@@ -283,7 +285,7 @@ backface_collision = true
 script = ExtResource("1_11n81")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1226423556]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.45622492, -8.289452)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027908325, 0.45622492, -11.602566)
 
 [node name="chest" parent="." unique_id=475373438 instance=ExtResource("2_nyuso")]
 transform = Transform3D(0.8797076, 0, 0.47551513, 0, 1, 0, -0.47551513, 0, 0.8797076, -4.154394, 0, -19.601856)
@@ -421,3 +423,9 @@ size = Vector3(21.1875, 1, 1.519104)
 
 [node name="Pot02Prop" parent="." unique_id=426438178 instance=ExtResource("19_hlg7g")]
 transform = Transform3D(0.5020808, 0, 0, 0, 0.5020808, 0, 0, 0, 0.5020808, -12.072475, 0.0041503906, -13.83621)
+
+[node name="banner" parent="." unique_id=1898102527 instance=ExtResource("22_11n81")]
+transform = Transform3D(0.307373, 0, 0.7251468, 0, 0.7876015, 0, -0.7251468, 0, 0.307373, -12.082828, 3.9781995, -15.462889)
+
+[node name="banner" parent="banner" unique_id=497619347 instance=ExtResource("23_1dkmm")]
+transform = Transform3D(0.9382635, 0, 0, 0, 0.93826354, 0, 0, 0, 0.9382635, -2.3379688, 0, -6.9906076e-09)
