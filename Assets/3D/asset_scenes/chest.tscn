@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dhc6b63c2pvgj" path="res://Assets/3D/import/chest/chest.glb" id="1_x2sv4"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2sv4"]
+size = Vector3(2.9072266, 2.1412473, 1.7529297)
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x2sv4"]
 animation = &"closed"
 
@@ -45,7 +48,24 @@ graph_offset = Vector2(-193, -87)
 
 [node name="chest" unique_id=475373438 instance=ExtResource("1_x2sv4")]
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(612175813) index="0" unique_id=1525200275]
+[node name="chest_rig" parent="." index="0" unique_id=1044123769]
+transform = Transform3D(0.8327778, 0, 0, 0, 0.8327778, 0, 0, 0, 0.8327778, 0, 0, 0)
+
+[node name="Skeleton3D" parent="chest_rig" index="0" unique_id=763078188]
+bones/0/position = Vector3(0, -8.9489535e-05, -0.7675167)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/rotation = Quaternion(0.7071068, -1.1520235e-07, -1.1520235e-07, 0.7071068)
+bones/2/rotation = Quaternion(0.47427693, -0.47427705, -0.5244629, 0.52446294)
+bones/3/rotation = Quaternion(0.47427717, 0.4742773, 0.5244627, 0.5244627)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="chest_rig/Skeleton3D/chest_bottom" parent_id_path=PackedInt32Array(815816727) index="0" unique_id=1553440327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30383945, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="chest_rig/Skeleton3D/chest_bottom/StaticBody3D" index="0" unique_id=141459706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7650578, 0)
+shape = SubResource("BoxShape3D_x2sv4")
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1459660932) index="0" unique_id=1525200275]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")

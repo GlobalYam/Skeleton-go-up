@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://ccdk0l6vho3e5"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_11n81"]
-[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="1_p2vn7"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="1_vxfih"]
 [ext_resource type="PackedScene" uid="uid://cqgs380k5cawo" path="res://Assets/3D/asset_scenes/chest.tscn" id="2_nyuso"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/training_dummy_prop.tscn" id="3_v04lm"]
@@ -280,15 +279,8 @@ script = ExtResource("1_11n81")
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1226423556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.45622492, -8.289452)
 
-[node name="Arch" parent="." unique_id=1690111666 instance=ExtResource("1_p2vn7")]
-transform = Transform3D(1.5486236, 0, 0, 0, 1.5486236, 0, 0, 0, 1.5486236, 0, 0, -19.908854)
-
-[node name="Arch2" parent="." unique_id=1679834425 instance=ExtResource("1_p2vn7")]
-transform = Transform3D(0.88519573, 0, -0.70710677, 0, 1.2968974, 0, 0.88519573, 0, 0.70710677, -6.740857, 0, -5.778348)
-visible = false
-
 [node name="chest" parent="." unique_id=475373438 instance=ExtResource("2_nyuso")]
-transform = Transform3D(0.87970763, 0, 0.47551513, 0, 1, 0, -0.47551513, 0, 0.87970763, -4.154394, 0, -19.601856)
+transform = Transform3D(0.8797076, 0, 0.47551513, 0, 1, 0, -0.47551513, 0, 0.8797076, -4.154394, 0, -19.601856)
 
 [node name="TrainingDummy" parent="." unique_id=793531259 instance=ExtResource("3_v04lm")]
 transform = Transform3D(0.7771253, 0, 0.6293701, 0, 1, 0, -0.6293701, 0, 0.7771253, -8.139742, 0, -13.2137)
@@ -318,15 +310,15 @@ texture_albedo = SubResource("GradientTexture2D_ae80x")
 transform = Transform3D(-0.8878609, 0, -1.2086881, 0, 1.4997416, 0, 1.2086881, 0, -0.8878609, 5.8965793, 0, -15.524613)
 
 [node name="Door3D" parent="." unique_id=906978927 instance=ExtResource("7_vxfih")]
-transform = Transform3D(0.2762239, 0, 0, 0, 0.2649494, 0, 0, 0, 0.19025975, -0.0026626587, 1.1860552, -19.4)
+transform = Transform3D(0.2762239, 0, 0, 0, 0.2649494, 0, 0, 0, 0.19025975, -0.0072107315, 1.1860552, -21.485395)
 is_hub_door = true
 starting_room_data = ExtResource("8_ulnfe")
 
 [node name="torch2" parent="." unique_id=423591546 instance=ExtResource("10_ulnfe")]
-transform = Transform3D(1.3065164, 0, 0, 0, 1.3065164, 0, 0, 0, 1.3065164, -1.2502208, 1.5539551, -19.301552)
+transform = Transform3D(1.3065164, 0, 0, 0, 1.3065164, 0, 0, 0, 1.3065164, -1.7960348, 1.8625903, -20.208855)
 
 [node name="torch3" parent="." unique_id=1325680192 instance=ExtResource("10_ulnfe")]
-transform = Transform3D(1.3065164, 0, 0, 0, 1.3065164, 0, 0, 0, 1.3065164, 1.2617002, 1.5539551, -19.301552)
+transform = Transform3D(1.3065164, 0, 0, 0, 1.3065164, 0, 0, 0, 1.3065164, 1.7869258, 1.8625903, -20.208855)
 
 [node name="hub" type="Node3D" parent="." unique_id=1517507665]
 
@@ -403,4 +395,4 @@ size = Vector3(0.27954102, 1.0464478, 0.5453491)
 transform = Transform3D(0.48641273, 0, 0, 0, 0.48641273, 0, 0, 0, 0.48641273, -4.2492156, 0.275, -19.641426)
 
 [node name="Pot01Prop" parent="." unique_id=1725475468 instance=ExtResource("16_pot")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.254328, 0.053575993, -9.674215)
+transform = Transform3D(0.5429629, 0, 0, 0, 0.5429629, 0, 0, 0, 0.5429629, -9.254328, 0.053575993, -9.674215)

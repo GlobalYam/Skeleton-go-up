@@ -12,6 +12,7 @@
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="11_dy8nk"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="12_dy8nk"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="12_tw1ij"]
+[ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="13_tw1ij"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8t377"]
 
@@ -241,15 +242,6 @@ transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.66
 [node name="Gargoyle4" parent="_meshes" unique_id=648317192 instance=ExtResource("2_lo4rg")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6650574, 0.9999459, -5.7619083e-05)
 
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_meshes" unique_id=560014458]
-use_collision = true
-radius = 6.0253906
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_meshes/CSGCylinder3D3" unique_id=1460266562]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0071411133, 0)
-radius = 6.2939453
-height = 0.26501465
-
 [node name="wall_CSGBox3D14" type="CSGBox3D" parent="_meshes" unique_id=994961672]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 0.7, 0, 1, 0, -4.371139e-08, -0.4008484, 3.4673684, -32.715096)
 use_collision = true
@@ -374,3 +366,5 @@ height = 0.26501465
 
 [node name="Bat" parent="." unique_id=30159407 instance=ExtResource("12_dy8nk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+
+[node name="platform" parent="." unique_id=1595994685 instance=ExtResource("13_tw1ij")]
