@@ -24,6 +24,7 @@ func enter():
 	dash_speed = player.stats.total.move_speed + dash_bonus
 	player.dash(dash_direction, dash_speed)
 	player.set_collision_layer_value(2, false)
+	player.set_collision_mask_value(3, false)
 
 func physics_update(_delta: float):
 	dash_timer += 10 * _delta

@@ -14,6 +14,7 @@ func enter():
 	player.transform.basis = player.transform.basis.rotated(Vector3.RIGHT, 1.5)
 	respawn_timer = respawn_delay
 	player.set_collision_layer_value(2, false)
+	player.set_collision_mask_value(3, true)
 
 func physics_update(_delta: float):
 	if player.is_on_floor():
