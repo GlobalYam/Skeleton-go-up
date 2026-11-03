@@ -7,14 +7,6 @@
 script = ExtResource("2_s04dx")
 max_health = 6.0
 move_speed = 10.0
-attack = 1.0
-attack_speed = 10.0
-attack_size = 1.0
-defence = 1.0
-crit_chance = 10.0
-crit_multi = 1.5
-iframes = 10
-life_steal = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 metadata/_custom_type_script = "uid://ch5mcc36ibxsg"
