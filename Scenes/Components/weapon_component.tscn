@@ -4,3 +4,4 @@
 
 [node name="WeaponComponent" type="Node" unique_id=1411482679]
 script = ExtResource("1_twiti")
+attack_speed = 2.0

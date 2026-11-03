@@ -14,12 +14,14 @@ signal staggered
 ## Once, when health reaches 0
 signal died
 
+
 var current_health: float = 0.0
 
 # Damage taken since the owner was last staggered, see CharacterStats.stance
 var _stance_damage: float = 0.0
 
 @onready var stats: StatsComponent = StatsComponent.find_on(get_parent())
+@onready var character: Character = get_parent()
 
 func _ready() -> void:
 	stats.changed.connect(_on_stats_changed)
@@ -39,16 +41,30 @@ func take_damage(amount: float) -> void:
 	DebugUI.print("Hit for: " + str(amount))
 	health_changed.emit(current_health, stats.total.max_health)
 	hit.emit(amount)
+	
 	if is_dead():
+		# Flash the model RED for a moment when dead
+		# Having this BEFORE died.emit makes it so that pot shards do not flash red
+		# Prop_death handles its own flash and makes it white for clarity
+		character.flash(0.5, Color.RED)
+		
 		died.emit()
-		HitStopManager.hit_stop(0.08)
+		HitStopManager.hit_stop(0.02)
+		
 		return
+	
 	# Hits smaller than the stance add up until they are enough to stagger
 	_stance_damage += amount
 	if _stance_damage >= stats.total.stance:
 		_stance_damage = 0.0
 		staggered.emit()
-		HitStopManager.hit_stop(0.08)
+		HitStopManager.hit_stop(0.02)
+		
+		# Flash the model RED for a moment after a hit
+		character.flash(0.25, Color.RED)
+	else:
+		# Flash the model WHITE for a moment after a hit
+		character.flash(0.25, Color.WHITE)
 
 ## Adds health, never above max
 func heal(amount: float) -> void:

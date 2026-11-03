@@ -226,7 +226,7 @@ extends CharacterBody3D
 ```
 
 - `Player`, `Enemy` and `Prop` extend it. It holds typed references to the components
-  and nothing else.
+  and the hit flash, nothing else.
 
 Built in C4 (`Scripts/Characters/character.gd`):
 
@@ -239,6 +239,39 @@ Built in C4 (`Scripts/Characters/character.gd`):
   They go here when they do.
 - Weapons are referenced by the subclass: the player has a primary and a
   secondary, an enemy usually one, a boss as many as it needs.
+
+### Hit flash
+
+`Character.flash(duration, color)` covers the character in a colour that fades out.
+
+- **What flashes:** every `GeometryInstance3D` under the character, looked up on each
+  call. There is no model reference: equipped items attached later flash with the
+  model, and meshes added or freed since the last call (a pot's shards) are handled.
+  Anything else 3D placed under a character, such as a prompt, would flash too.
+- **How:** one unshaded, alpha-blended `StandardMaterial3D` per character, set as each
+  mesh's `material_overlay`. The meshes' own materials, often shared between all bats,
+  are never changed, and hitting one bat never flashes another.
+- **Render priority:** the overlay uses `RENDER_PRIORITY_MAX`. The ghost's material uses
+  alpha antialiasing, which sorts it as transparent; without the priority the ghost was
+  drawn over its own flash and only its cut-out feather and tail tip showed it. The
+  overlay ignores texture alpha, so cut-out parts flash as their full shape.
+- **Fade:** a tween on the character fades the alpha to 0, then clears the overlays. A new
+  flash restarts it. Tweens follow `Engine.time_scale`, so the model stays fully
+  coloured through the 0.02 s hit stop and fades afterwards.
+
+Who calls it, all in `HealthComponent.take_damage()` except the shards:
+
+| Hit | Flash |
+| --- | --- |
+| Killing hit | Red, 0.5 s, before `died` is sent |
+| Hit that staggers (stance reached) | Red, 0.25 s |
+| Hit below the stance | White, 0.25 s |
+| A prop breaking (`PropDeath`, after `explode()`) | White, 0.25 s on the shards, replacing the red |
+
+Stance 0 means every hit staggers, so the player, bats and the training dummy always
+flash red. Only characters with a stance, such as the ghost (5), show white hits. The
+colours and durations live in `HealthComponent`, so every character flashes the same;
+they move to the character if one ever needs its own.
 
 ## 6. Weapons
 

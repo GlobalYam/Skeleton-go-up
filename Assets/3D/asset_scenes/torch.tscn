@@ -43,6 +43,7 @@ size = Vector2(5, 5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41178915, 0)
 amount = 10
 lifetime = 6.37
+preprocess = 15.0
 speed_scale = 0.05
 transform_align = 1
 transform_align_channel_filter = 1

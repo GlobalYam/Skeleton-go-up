@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c0khrdhd3eluy"]
+
+[resource]
+render_priority = 1
+transparency = 1
+depth_draw_mode = 1
+shading_mode = 0
+albedo_color = Color(0.14901961, 0.03137255, 0.007843138, 1)
+uv1_scale = Vector3(0.75, 0.75, 0.75)
+uv1_triplanar = true
+uv1_world_triplanar = true
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5

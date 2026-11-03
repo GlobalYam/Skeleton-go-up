@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://qhl1dfc2uht3"]
 
 [ext_resource type="Script" uid="uid://nefp0jjcqfsh" path="res://Scripts/UI/main_menu.gd" id="1_i2xx2"]
-[ext_resource type="PackedScene" uid="uid://bges2pt8s74ms" path="res://Assets/Skeleton/_old/skeleton.blend" id="2_o14dv"]
 [ext_resource type="PackedScene" uid="uid://cxpaqw1cwnigy" path="res://Scenes/Managers/game_manager.tscn" id="2_u7lva"]
+[ext_resource type="FontFile" uid="uid://dc7sqxlok3u2k" path="res://addons/phantom_camera/fonts/editundo.ttf" id="4_mrfpk"]
+[ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Assets/Skeleton/skeleton.tscn" id="4_u7lva"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u7lva"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -46,12 +47,15 @@ size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="Background/SubViewportContainer/SubViewport" unique_id=174541628]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.3774424)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.8918247)
+projection = 1
+size = 9.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Background" unique_id=674597422]
 environment = SubResource("Environment_4pqbp")
 
-[node name="skeleton" parent="Background" unique_id=1735733341 instance=ExtResource("2_o14dv")]
+[node name="skeleton" parent="Background" unique_id=948236862 instance=ExtResource("4_u7lva")]
+transform = Transform3D(2.0123281, 0, -0.1417599, 0, 2.0173151, 0, 0.1417599, 0, 2.0123281, 2.9531898, -3.7661061, 0)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=729367762]
 z_index = 2
@@ -74,7 +78,8 @@ theme_override_constants/margin_bottom = 100
 
 [node name="Label" type="RichTextLabel" parent="HBoxContainer/VBoxContainer" unique_id=1158069574]
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 60
+theme_override_fonts/normal_font = ExtResource("4_mrfpk")
+theme_override_font_sizes/normal_font_size = 76
 bbcode_enabled = true
 text = "[rainbow][wave]Skeleton Go UP!!!![/wave][/rainbow]
 "
@@ -88,18 +93,30 @@ theme_override_constants/margin_bottom = 150
 
 [node name="PlayButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=310278696]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+size_flags_horizontal = 0
+theme_override_colors/font_hover_color = Color(0.9831709, 0.46416122, 0.49345708, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("4_mrfpk")
+theme_override_font_sizes/font_size = 62
 text = "Play Game"
 flat = true
 
 [node name="SettingsButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1307330843]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+theme_override_fonts/font = ExtResource("4_mrfpk")
 theme_override_font_sizes/font_size = 36
 text = "Settings"
 flat = true
 
 [node name="QuitButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1752253770]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+theme_override_fonts/font = ExtResource("4_mrfpk")
 theme_override_font_sizes/font_size = 36
 text = "Quit"
 flat = true

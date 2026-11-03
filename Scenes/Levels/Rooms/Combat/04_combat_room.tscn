@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://yhhjeed1le5a"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_avwi5"]
+[ext_resource type="PackedScene" uid="uid://bdkta7mif5rch" path="res://Assets/2D/decals/floor_round_plane.tscn" id="2_g1mvd"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="2_hk5fy"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_gy3fa"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
@@ -8,14 +9,13 @@
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_876xo"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="6_rto0w"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="6_yh70u"]
-[ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="8_fatx5"]
+[ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="8_fatx5"]
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="9_rto0w"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="9_sla8y"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="10_kuyym"]
-[ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_04_prop.tscn" id="12_kuyym"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_saldv"]
-height = 3.0
+[ext_resource type="PackedScene" uid="uid://c00h8kfetiv2f" path="res://Scenes/Characters/Props/pot_04_prop.tscn" id="12_kuyym"]
+[ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="13_t8tdt"]
+[ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="15_sobyi"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_d86bf"]
 vertices = PackedVector3Array(-14.680907, 10.629143, -22.461948, -14.680907, 10.629143, 13.038052, -14.430907, 10.629143, -21.961948, 14.069093, 10.629143, -22.211948, 3.5690928, 0.37914228, -21.211948, 3.5690928, 0.6291423, -19.711948, 4.3190928, 0.37914228, -19.711948, 5.5690928, 0.37914228, -18.461948, 13.819093, 0.37914228, -21.211948, -5.6809072, 0.37914228, -18.211948, -3.6809072, 0.6291423, -19.711948, -3.6809072, 0.37914228, -21.211948, -13.430907, 0.37914228, -21.211948, 3.0690928, 0.37914228, -15.711948, 1.5690928, 0.6291423, -17.711948, -1.4309072, 0.6291423, -17.711948, -2.9309072, 0.37914228, -15.711948, -13.430907, 0.37914228, 12.788052, 13.819093, 0.37914228, 12.788052, -4.1809072, 0.37914228, -15.711948, 4.3190928, 0.37914228, -15.711948, 5.5690928, 0.37914228, -17.211948, -5.6809072, 0.37914228, -17.211948, -2.9309072, 0.37914228, -19.711948, 2.3190928, 0.37914228, -19.211948, -4.4309072, 10.629143, -17.961948, -3.6809072, 10.629143, -16.711948, -2.6809072, 10.629143, -17.461948, -3.4309072, 10.629143, -18.711948, 2.8190928, 10.629143, -17.961948, 3.5690928, 10.629143, -16.711948, 4.5690928, 10.629143, -17.711948, 3.8190928, 10.629143, -18.711948)
@@ -197,6 +197,9 @@ size = Vector3(2, 0.001, 2)
 [node name="Room01" type="Node3D" unique_id=1732550183]
 script = ExtResource("1_avwi5")
 
+[node name="Node3D" parent="." unique_id=1228964870 instance=ExtResource("2_g1mvd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5643555, -21.334148)
+
 [node name="Door" parent="." unique_id=1838685819 instance=ExtResource("2_hk5fy")]
 transform = Transform3D(2.2738042, 0, 0, 0, 2.2738042, 0, 0, 0, 2.2738042, 9.136292, 0, -21.761177)
 
@@ -210,7 +213,7 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
 
 [node name="Gargoyle" parent="." unique_id=1893705120 instance=ExtResource("6_876xo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7800385, -20.126295)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5957891, -20.126295)
 
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=1075517795]
 
@@ -231,10 +234,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.716085, -0.0043632984, -6
 
 [node name="pot_v04" parent="." unique_id=1180952323 instance=ExtResource("12_kuyym")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.292656, -0.0192042, 9.612711)
-
-[node name="platform" type="MeshInstance3D" parent="." unique_id=1321819834]
-transform = Transform3D(7.210231, 0, 0, 0, 1, 0, 0, 0, 7.210231, 0, 0.26699078, -21.366861)
-mesh = SubResource("CylinderMesh_saldv")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=471910100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0006942749, 0.045288086, 0.022705078)
@@ -267,7 +266,7 @@ material_override = ExtResource("9_rto0w")
 mesh = SubResource("ArrayMesh_cihjj")
 
 [node name="floor_trim" type="MeshInstance3D" parent="NavigationRegion3D/04_combat_room_v01" unique_id=495901767]
-material_override = ExtResource("3_gy3fa")
+material_override = ExtResource("13_t8tdt")
 mesh = SubResource("ArrayMesh_wjfbd")
 
 [node name="wall_top" type="MeshInstance3D" parent="NavigationRegion3D/04_combat_room_v01" unique_id=668629531]
@@ -300,3 +299,6 @@ transform = Transform3D(1.782135, 0, -1.6817367, 0, 2.450356, 0, 1.6817367, 0, 1
 
 [node name="pillar_02" parent="NavigationRegion3D/04_combat_room_v01" unique_id=1592626400 instance=ExtResource("9_sla8y")]
 transform = Transform3D(1.7818762, 0, -1.6814926, 0, 2.45, 0, 1.6814926, 0, 1.7818762, 3.601, 0.0015558004, -17.719)
+
+[node name="platform2" parent="." unique_id=1595994685 instance=ExtResource("15_sobyi")]
+transform = Transform3D(0.54295844, 0, 0, 0, 1.4957534, 0, 0, 0, 0.54295844, 0.02741146, 0.12716182, -21.361715)

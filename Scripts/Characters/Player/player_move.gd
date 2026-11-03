@@ -11,6 +11,7 @@ func enter():
 
 
 func physics_update(_delta: float):
+	player.face_aim()
 	player.move()
 	if Input.is_action_just_pressed("attack"):
 		player.attack()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dneihy6fgtklx"]
 
 [ext_resource type="Script" uid="uid://bsnbxikxi83cg" path="res://Scripts/UI/pause_menu.gd" id="1_rrvs5"]
+[ext_resource type="FontFile" uid="uid://dc7sqxlok3u2k" path="res://addons/phantom_camera/fonts/editundo.ttf" id="2_8rf44"]
 
 [node name="PauseMenu" type="Control" unique_id=1896897455]
 process_mode = 3
@@ -41,7 +42,8 @@ theme_override_constants/margin_bottom = 100
 
 [node name="Label" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1158069574]
 layout_mode = 2
-theme_override_font_sizes/normal_font_size = 60
+theme_override_fonts/normal_font = ExtResource("2_8rf44")
+theme_override_font_sizes/normal_font_size = 82
 bbcode_enabled = true
 text = "[rainbow][wave]Skeleton Go UP!!!![/wave][/rainbow]
 "
@@ -59,18 +61,21 @@ layout_mode = 2
 
 [node name="ResumeButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/ButtonContainer" unique_id=310278696]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8rf44")
 theme_override_font_sizes/font_size = 36
 text = "Resume"
 flat = true
 
 [node name="SettingsButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/ButtonContainer" unique_id=1307330843]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8rf44")
 theme_override_font_sizes/font_size = 36
 text = "Settings"
 flat = true
 
 [node name="QuitButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/ButtonContainer" unique_id=1752253770]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8rf44")
 theme_override_font_sizes/font_size = 36
 text = "Quit"
 flat = true
