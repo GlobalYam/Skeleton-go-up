@@ -33,10 +33,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.595788, 4.6310806, 0.390055
 [node name="_meshes" type="Node3D" parent="." unique_id=1821894493]
 
 [node name="Door2" parent="_meshes" unique_id=1838685819 instance=ExtResource("3_3tvrt")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.5, 0, -7.24916)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -2.5, 0, -7.1580343)
 
 [node name="Door3" parent="_meshes" unique_id=469749585 instance=ExtResource("3_3tvrt")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.5, 0, -7.24916)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 2.5, 0, -7.1580343)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_meshes" unique_id=2046629543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 3.0112305)
