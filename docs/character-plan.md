@@ -316,10 +316,25 @@ Implemented:
   max health of 1 and sit on the Enemy layer, which attacks already hit.
 - A broken pot always pays the player its `cash_reward`, whoever broke it, and triggers
   the usual hit stop and camera shake.
+- `PropAnimation` (`Scripts/Characters/Props/prop_animation.gd`) plays a prop model's
+  hurt animation, the same split as enemies: the states own the timing, this node owns
+  the animation. It finds the model's `AnimationTree` and, on every entry to
+  `PropHurt`, restarts the tree's `hurt_animation` state (default `"hurt"`) with
+  `playback.start()`. The tree's own transitions take it back to idle. Props without a
+  hurt animation leave the node out.
+- Training dummy (`Scenes/Characters/Props/training_dummy_prop.tscn`), in the hub. It
+  inherits `prop_base.tscn` and uses `Resources/Props/training_dummy_stats.tres`:
+  1,000,000 max health and stance 0, so every hit staggers it, giving the hit stop and
+  the jerk. Its `PropHurt` has `stun_time = 0.45`, below the player's 0.65 s attack
+  cooldown: a hit during the stun is ignored, as for enemies. It has a `PropAnimation`
+  node. `cash_reward = 0`. No special death: it
+  uses `PropDeath` like the pots.
+- The model (`Assets/3D/asset_scenes/target_dummy.tscn`) is scaled on the prop's `Model`
+  node, not on the body. Its hurt-to-idle crossfade must stay shorter than the 0.47 s
+  `hurt` clip, or the switch back starts at once and the jerk is lost.
 
 Planned:
 
-- Target dummy: a prop with its own distinct hurt and death states.
 - Hazardous props: props that attack, using a `WeaponComponent` like an enemy.
 
 ---

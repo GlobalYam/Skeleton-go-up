@@ -181,7 +181,9 @@ Godot cannot resolve that cycle and reports "Parse Error: Busy".
 - `Shopkeeper` with its own `InteractComponent`.
 - `Door3D` in the arch, with `is_hub_door = true` and
   `starting_room_data = 01Combat.tres`.
-- Set dressing: arch, decorative chest, training dummy, display box, torches,
+- `TrainingDummy`, a prop that takes hits and jerks on each one (see
+  [Character plan, section 7](character-plan.md#7-props)).
+- Set dressing: arch, decorative chest, display box, torches,
   and the `hub` node with the walls, stairs, floor and their collisions.
 
 The hub has no `RoomData` assigned, so `BaseRoom` returns early in
