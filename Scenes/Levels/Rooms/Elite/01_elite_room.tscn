@@ -1,9 +1,10 @@
 [gd_scene format=4 uid="uid://5c5o04icwhua"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_nn34c"]
-[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_4c2lx"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_5rynf"]
+[ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_ol7x8"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvm0g"]
 resource_name = "floor_tiles"
@@ -87,10 +88,22 @@ script = ExtResource("1_nn34c")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.057159)
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.927305, 0.62588, -2.116331)
+transform = Transform3D(1.6723831, 0, 0.652133, 0, 1.7950327, 0, -0.652133, 0, 1.6723831, -5.927305, 0.15095258, -2.116331)
+
+[node name="RoomBanner" parent="Doors/Door1" unique_id=7421752 instance=ExtResource("3_ol7x8")]
+transform = Transform3D(0.4593819, 0, 0.009355083, 0, 0.45944816, 0, -0.009356111, 0, 0.4593306, -2.3164892, 3.31692, 0.8080807)
+
+[node name="RoomBanner2" parent="Doors/Door1" unique_id=2007677484 instance=ExtResource("3_ol7x8")]
+transform = Transform3D(0.4593819, 0, 0.009355083, 0, 0.45944816, 0, -0.009356111, 0, 0.4593306, 1.9447919, 3.31692, 0.8080807)
 
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.001472, 0.5507226, -1.9356508)
+transform = Transform3D(1.4322954, 0, -0.69468075, 0, 1.5918705, 0, 0.69468075, 0, 1.4322954, 6.206626, 0.1957421, -1.8361487)
+
+[node name="RoomBanner" parent="Doors/Door2" unique_id=744422232 instance=ExtResource("3_ol7x8")]
+transform = Transform3D(-0.46827692, 0, -0.026879251, 0, 0.45900002, 0, 0.027952269, 0, -0.45029902, -2.3956666, 3.7354097, 0.98046684)
+
+[node name="RoomBanner2" parent="Doors/Door2" unique_id=652566520 instance=ExtResource("3_ol7x8")]
+transform = Transform3D(-0.46827692, 0, -0.026879251, 0, 0.45900002, 0, 0.027952269, 0, -0.45029902, 2.4209385, 3.7354097, 0.6929551)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=544977720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8779907, 0.3532174, 16.3689)
