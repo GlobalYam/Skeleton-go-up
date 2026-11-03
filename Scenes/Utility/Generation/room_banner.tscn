@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b7rmbnrsc3n4e"]
+
+[ext_resource type="Script" uid="uid://c4rmbnr7xq2kd" path="res://Scripts/Utility/Generation/room_banner.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Assets/3D/asset_scenes/combat_room_banner.tscn" id="2_preview"]
+
+[node name="RoomBanner" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Preview" parent="." instance=ExtResource("2_preview")]

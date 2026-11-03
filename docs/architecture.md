@@ -106,8 +106,7 @@ script attached.
 
 On `_ready` it:
 
-1. Collects direct `Marker3D` children of `DoorSpawnMarkers` into
-   `door_spawners`.
+1. Collects the direct `Door3D` children of `Doors` into `doors`.
 2. Collects direct `Marker3D` children of `ItemSpawnMarkers` into
    `item_spawners`.
 3. Finds all descendants of class `Enemy`, counts them, and connects each
@@ -119,27 +118,33 @@ On clear it:
 
 1. Spawns up to `min(loot_count, item_spawners.size())` random loot pickups.
 2. Requests two choices from `RunManager`.
-3. Instantiates a door on each available marker, up to the number of choices and
-   markers.
+3. Gives each placed door one choice with `setup_door()`, in child order, which
+   activates it, and shows the `RoomBanner`s under it as that room's type. Doors
+   without a choice stay inactive and their banners hidden.
+
+`Door3D` (`Scripts/Utility/Generation/door_3d.gd`, `@tool`) is a flat plane
+placed by hand in the room. Its `size` export (width, height) sizes the plane
+and the trigger box; its `depth` export is the trigger's thickness. The plane
+shows in the editor, and in game only while the debug menu (`DebugUI`) is open.
+The hub's door has `is_hub_door` set and is active from the start.
 
 Only one loot item is possible in the current treasure room because it has one
 item marker and the default `loot_count` is 1.
 
 ### `Door3D`
 
-`Scenes/Utility/Generation/door_3d.tscn` is an `Area3D`.
+`Scenes/Utility/Generation/door_3d.tscn` is an `Area3D` with a `Plane` mesh and a
+box trigger, placed by hand under a room's `Doors`.
 
-- `is_active` becomes true after a 0.5-second one-shot timer, so a door cannot
-  trigger on the same frame it is created.
-- `setup_door(data)` stores the `RoomData` and copies `reward_icon` to the door's
-  `Sprite3D` if one exists.
-- A normal door increments `RunManager.current_depth`, requests the target room,
-  and frees itself. It acts only on a body in the `player` group.
-- A hub door (`is_hub_door = true`) calls `RunManager.start_new_run()` instead.
-  Its `starting_room_data` is only used to display an icon; `start_new_run()`
-  ignores it and picks a random combat room.
-- `is_final_door` is set when the door is created at `max_depth`, but nothing
-  reads it.
+- `size` and `depth` (exports, `@tool`) set the plane and trigger by scaling the
+  child nodes, so the door itself and the banners under it are never stretched.
+- The plane is visible in the editor; in game it follows `DebugUI.visible`.
+- `is_active` is false until `setup_door(data)` stores the `RoomData` and
+  activates it.
+- A normal door increments `RunManager.current_depth` and requests the target
+  room. It acts only on a body in the `player` group.
+- A hub door (`is_hub_door = true`) is active from the start and calls
+  `RunManager.start_new_run()` instead.
 
 ### Player scene
 

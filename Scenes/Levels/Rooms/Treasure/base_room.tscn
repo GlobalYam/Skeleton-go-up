@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xs4atwlq3mex"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_y3qmm"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 [ext_resource type="Material" uid="uid://dx32g27kwg82g" path="res://Assets/Materials/PrototypeRed.tres" id="2_oeleq"]
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
@@ -14,12 +15,12 @@ material_override = ExtResource("2_oeleq")
 use_collision = true
 size = Vector3(10, 1, 10)
 
-[node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
+[node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
-[node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
+[node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9185696, 0.62588, -3.5656667)
 
-[node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
+[node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64179, 0.5507226, -3.813817)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]

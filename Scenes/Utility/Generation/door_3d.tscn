@@ -1,39 +1,32 @@
 [gd_scene format=3 uid="uid://l1hkqg6kdcou"]
 
 [ext_resource type="Script" uid="uid://dss22i0rugtre" path="res://Scripts/Utility/Generation/door_3d.gd" id="1_3vup5"]
-[ext_resource type="Material" uid="uid://cmkj8676yvddf" path="res://Assets/Easter eggs/Horse.tres" id="2_6y15h"]
-[ext_resource type="Texture2D" uid="uid://b1uviq1dr507o" path="res://Assets/Easter eggs/man.png" id="2_qgw0v"]
-[ext_resource type="Script" uid="uid://51y3a7vcy6xd" path="res://Scripts/Utility/sprite_3d.gd" id="3_pcse7"]
+[ext_resource type="Texture2D" uid="uid://br20mh1nybha0" path="res://Assets/2D/debug/door_plane.png" id="2_plane"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vup5"]
-radius = 1.0
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_nc73r"]
-size = Vector3(1, 2, 0.5)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+shading_mode = 0
+albedo_texture = ExtResource("2_plane")
+texture_filter = 0
 
-[node name="Door3D" type="Area3D" unique_id=906978927]
+[sub_resource type="QuadMesh" id="QuadMesh_door"]
+material = SubResource("StandardMaterial3D_door")
+
+[node name="Door3D" type="Area3D" unique_id=848256822]
 collision_mask = 2
 script = ExtResource("1_3vup5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2011749655]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_3vup5")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1740430256]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_door")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1315095734]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.3)
-no_depth_test = true
-texture = ExtResource("2_qgw0v")
-script = ExtResource("3_pcse7")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=662932371]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-material_override = ExtResource("2_6y15h")
-mesh = SubResource("BoxMesh_nc73r")
-
-[node name="Timer" type="Timer" parent="." unique_id=2098035505]
-wait_time = 0.5
-one_shot = true
-autostart = true
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=168215960]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 1, 0, 2, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_door")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -261,7 +261,7 @@ bad run without losing everything.
 
 **Rooms and doors**
 
-## NP-006: Combat room 05 has only one door marker
+## NP-006: Combat room 05 has only one door
 
 | | |
 | --- | --- |
@@ -270,14 +270,14 @@ bad run without losing everything.
 | Evidence | **Source + resource** |
 | Status | Open |
 
-`05_combat_room.tscn` has only `DoorSpawnMarkers/DoorSpawn1`. `BaseRoom` spawns
-one door per marker, capped by the number of choices, so this room can only ever
+`05_combat_room.tscn` has only `Doors/Door1`. `BaseRoom` gives each door one
+choice, capped by the number of choices, so this room can only ever
 show one of the two choices. `RunManager` still rolls two.
 
 **Impact:** A room silently removes player choice. It is easy to mistake for the
 "fewer than two choices" bug.
 
-**Workaround:** Add a second `Marker3D` under `DoorSpawnMarkers` in the editor.
+**Workaround:** Add a second `door_3d.tscn` instance under `Doors` in the editor.
 
 **Related:** [NP-007](#np-007-room-choice-can-return-fewer-than-two-options),
 [Run generation](run-generation.md).
@@ -364,7 +364,7 @@ count is capped by the marker count.
 
 ---
 
-## NP-036: Doors spawned on the player do not activate until re-entered
+## NP-036: Doors activated on the player do not trigger until re-entered
 
 | | |
 | --- | --- |
@@ -373,11 +373,11 @@ count is capped by the marker count.
 | Evidence | **Source** |
 | Status | Open |
 
-`Door3D` starts with `is_active = false` and a 0.5-second `Timer`. If the door is
-created overlapping the player (for example, the player is standing on the
-marker when the room clears), `body_entered` fires while inactive and is ignored.
-When the timer sets `is_active = true`, nothing re-checks the bodies already
-inside. The player must leave the area and enter again.
+`Door3D` starts with `is_active = false`; `setup_door()` activates it when the
+room is cleared. If the player is already standing in the door's trigger at that
+moment, `body_entered` fired earlier while it was inactive and was ignored, and
+nothing re-checks the bodies already inside. The player must leave the area and
+enter again.
 
 **Impact:** A door can appear stuck or non-interactive until the player steps
 away and back.
@@ -395,7 +395,7 @@ away and back.
 | Severity | **Low** |
 | Area | Run generation / UX |
 | Evidence | **Source** |
-| Status | Open |
+| Status | **Fixed** (2026-11-03): the door icon and `starting_room_data` were removed; the hub door is a plain `is_hub_door` trigger |
 
 The hub door exports `starting_room_data = 01Combat.tres`. `Door3D._ready()`
 uses it only to set the door icon. On entry, the hub branch calls

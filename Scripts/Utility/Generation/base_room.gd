@@ -2,11 +2,11 @@ class_name BaseRoom
 extends Node
 
 
-@onready var door_spawn_markers: Node3D = get_node_or_null("DoorSpawnMarkers")
+## The room's exits: the Door3D children of Doors, placed by hand. Door1 gets the first choice
+@onready var doors_node: Node3D = get_node_or_null("Doors")
 @onready var item_spawn_markers: Node3D = get_node_or_null("ItemSpawnMarkers")
 
-var door_scene: PackedScene = preload("uid://l1hkqg6kdcou")
-var door_spawners: Array[Marker3D] = []
+var doors: Array[Door3D] = []
 
 var item_pickup: PackedScene = preload("res://Scenes/Items/item_pickup.tscn")
 var item_spawners: Array[Marker3D] = []
@@ -15,10 +15,10 @@ var enemies_remaining: int = 0
 var room_data: RoomData
 
 func _ready() -> void:
-	if door_spawn_markers != null:
-		for i in door_spawn_markers.get_children():
-			if i is Marker3D:
-				door_spawners.append(i)
+	if doors_node != null:
+		for i in doors_node.get_children():
+			if i is Door3D:
+				doors.append(i)
 	
 	if item_spawn_markers != null:
 		for i in item_spawn_markers.get_children():
@@ -40,7 +40,6 @@ func on_enemy_killed() -> void:
 	if enemies_remaining <= 0: 
 		on_room_cleared()
 
-#FIXME: Fix icon loading on doors
 func on_room_cleared() -> void:
 	if room_data == null:
 		return
@@ -54,12 +53,16 @@ func on_room_cleared() -> void:
 		push_error("BaseRoom: no next rooms were returned")
 		return
 	
-	for i in range(choices.size()):
-		if i < door_spawners.size():
-			var door_instance = door_scene.instantiate() as Door3D
-			door_spawners[i].add_child(door_instance)
-			door_instance.setup_door(choices[i], advances_floor)
-	
+	# Doors without a choice stay inactive, and their banners hidden
+	for i in mini(choices.size(), doors.size()):
+		doors[i].setup_door(choices[i], advances_floor)
+		_show_banners(doors[i], choices[i].room_type)
+
+## Shows the hand-placed banners under a door as the type of the room behind it
+func _show_banners(door: Door3D, type: RoomData.RoomType) -> void:
+	for banner: RoomBanner in door.find_children("*", "RoomBanner", true, false):
+		banner.show_room_type(type)
+
 func _spawn_room_loot() -> void:
 	if room_data == null:
 		DebugUI.print("RoomData is missing!")

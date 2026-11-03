@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cj7xnwpbvwg2k"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_wo1kp"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 [ext_resource type="PackedScene" uid="uid://clnfxq1a1too2" path="res://Assets/Skeleton/Skelly.glb" id="2_iwoeb"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="2_lo4rg"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_bg6do"]
@@ -191,13 +192,13 @@ script = ExtResource("1_wo1kp")
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.925304)
 
-[node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
+[node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32.767)
 
-[node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
+[node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.489191, 0.62588, 1.390913)
 
-[node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
+[node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4693937, 0.5507226, 1.1427631)
 
 [node name="ItemSpawnMarkers" type="Node3D" parent="." unique_id=1492202286]

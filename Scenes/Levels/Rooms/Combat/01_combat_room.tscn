@@ -3,8 +3,10 @@
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kbkea"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_6jn1s"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_l4s08"]
+[ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="2_n7s5f"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_laatv"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="4_l4s08"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ae80x"]
 vertices = PackedVector3Array(-2.75, 0, -19.25, -2.5, 0, -7.75, 2.5, 0, -7.75, 2.75, 0, -19.25, -12.25, 0, -15, -14, 0, -14, -15, 0, -12.25, -7.5, 0, -18.25, -11.25, 0, -16.25, -16.25, 0, -11.25, -18.25, 0, -7.5, -19.25, 0, -2.75, -7.75, 0, -2.5, -6.75, 0, -4.75, -4.75, 0, -6.75, 15, 0, -12.25, 14, 0, -14, 12.25, 0, -15, 18.25, 0, -7.5, 16.25, 0, -11.25, 11.25, 0, -16.25, 7.5, 0, -18.25, 4.75, 0, -6.75, 6.75, 0, -4.75, 7.75, 0, -2.5, 19.25, 0, -2.75, -6, 0.5, -1, -6, 0.5, 1, -5, 0.5, 3.5, -3.5, 0.5, 5, -1, 0.5, 6, 1, 0.5, 6, 5, 0.5, 3.5, 6, 0.5, 1, 6, 0.5, -1, 3.5, 0.5, -5, 1, 0.5, -6, -1, 0.5, -6, 5, 0.5, -3.5, 3.5, 0.5, 5, -3.5, 0.5, -5, -5, 0.5, -3.5, -19.25, 0, 2.75, -7.75, 0, 2.5, 7.75, 0, 2.5, 19.25, 0, 2.75, -15, 0, 12.25, -14, 0, 14, -12.25, 0, 15, -18.25, 0, 7.5, -16.25, 0, 11.25, -11.25, 0, 16.25, -7.5, 0, 18.25, -2.75, 0, 19.25, -2.5, 0, 7.75, -4.75, 0, 6.75, -6.75, 0, 4.75, 12.25, 0, 15, 14, 0, 14, 15, 0, 12.25, 7.5, 0, 18.25, 11.25, 0, 16.25, 16.25, 0, 11.25, 18.25, 0, 7.5, 6.75, 0, 4.75, 4.75, 0, 6.75, 2.5, 0, 7.75, 2.75, 0, 19.25)
@@ -13,14 +15,26 @@ polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Arr
 [node name="CombatRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_kbkea")
 
-[node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
+[node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.068117)
 
-[node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9912953, 0, -0.27599144)
+[node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
+transform = Transform3D(0.9683602, -0.0055081057, 0.24949598, 0.0063696834, 0.99997616, -0.0026460495, -0.24947548, 0.0041515315, 0.9683722, -5.9912953, 0, -0.27599144)
 
-[node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
+[node name="RoomBanner" parent="Doors/Door1" unique_id=964405586 instance=ExtResource("2_n7s5f")]
+transform = Transform3D(0.88806224, 0, 0.4597233, 0, 1, 0, -0.4597233, 0, 0.88806224, -1.5602059, 4.6310806, 0.94784546)
+
+[node name="RoomBanner2" parent="Doors/Door1" unique_id=70896145 instance=ExtResource("2_n7s5f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1021495, 4.516467, 0)
+
+[node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.612083, 0, -0.5513592)
+
+[node name="RoomBanner" parent="Doors/Door2" unique_id=288883969 instance=ExtResource("2_n7s5f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1650887, 4.639375, 0)
+
+[node name="RoomBanner2" parent="Doors/Door2" unique_id=117868368 instance=ExtResource("2_n7s5f")]
+transform = Transform3D(0.78666556, 0, -0.61737955, 0, 1, 0, 0.61737955, 0, 0.78666556, 2.4730525, 4.415046, 1.1780586)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=85349072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 18.687729)
