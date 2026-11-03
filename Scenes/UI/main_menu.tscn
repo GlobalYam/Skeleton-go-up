@@ -52,7 +52,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.3774424)
 environment = SubResource("Environment_4pqbp")
 
 [node name="skeleton" parent="Background" unique_id=948236862 instance=ExtResource("4_u7lva")]
-transform = Transform3D(1.5518305, 0, 0, 0, 1.5518305, 0, 0, 0, 1.5518305, 0, -2.4251692, 0)
+transform = Transform3D(2.0173151, 0, 0, 0, 2.0173151, 0, 0, 0, 2.0173151, 0, -3.2448206, 0)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=729367762]
 z_index = 2
