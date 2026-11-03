@@ -347,8 +347,8 @@ system.
 
 ## Verifying combat
 
-1. Start the game and pick up the sword in the hub (auto-equips if the hand slot
-   is empty).
+1. Start the game. The hub has no item pickups, so the player starts unarmed
+   unless a save has equipment.
 2. Enter the hub door and follow doors until a combat room with a bat appears
    (combat rooms 04–06).
 3. Hit the bat three times with the sword (5 health, 2 damage per hit). Without

@@ -172,17 +172,21 @@ Godot cannot resolve that cycle and reports "Parse Error: Busy".
 
 ### Hub scene
 
-`Scenes/Levels/hub.tscn` is a hand-built level, not a `BaseRoom`. It contains:
+`Scenes/Levels/hub.tscn` is a hand-built level with `base_room.gd` on its root
+(`Hub`). It contains:
 
-- `SpawnPoint` at the player start.
+- `WorldEnvironment` (black sky, fog, glow). The game manager's
+  `DirectionalLight3D` starts hidden, so the torches are the only lights.
+- `SpawnPoint` at the player start, in front of the training dummy.
 - `Shopkeeper` with its own `InteractComponent`.
-- `Door3D` with `is_hub_door = true` and `starting_room_data = 01Combat.tres`.
-- `Items` with 12 `ItemPickup` instances: sword, axe, helmet, hat, glasses,
-  chestplate, belt, skirt, shoes, boots, bottle, can.
+- `Door3D` in the arch, with `is_hub_door = true` and
+  `starting_room_data = 01Combat.tres`.
+- Set dressing: arch, decorative chest, training dummy, display box, torches,
+  and the `hub` node with the walls, stairs, floor and their collisions.
 
-Because the hub is not a `BaseRoom`, it has no enemy counting, no loot spawning,
-and no generated doors. Its item pickups are recreated from the scene every time
-the hub is loaded.
+The hub has no `RoomData` assigned, so `BaseRoom` returns early in
+`on_room_cleared()`: no loot spawning and no generated doors. It has no item
+pickups.
 
 ---
 
@@ -233,8 +237,6 @@ the hub is loaded.
 | `Scenes/Levels/Rooms/Combat/07_combat_room.tscn` | No `RoomData`; never scanned into the pool |
 | `Scenes/Levels/Rooms/base_room.tscn` | Template scene; not referenced by a `RoomData` |
 | `Scenes/Levels/devroom.tscn` | Legacy test room; not referenced |
-| `Scenes/Levels/hub_01.tscn` | Legacy hub; not referenced |
-| `Scenes/Levels/hub_wip.tscn` | Legacy hub work-in-progress; not referenced |
 | `Scenes/Items/coin.tscn` | Visual only; not referenced |
 | `Scenes/Items/Weapons/base_weapon.tscn` | Template weapon scene; not referenced |
 | `Scenes/Components/hitbox_component.tscn` | Legacy area-to-area damage path; only embedded in unused weapon models |
@@ -336,8 +338,8 @@ missing feature, tracked as
   exported pool is not enough and is overwritten.
 - **Item resources are discovered by folder scan.** An item saved elsewhere is
   not registered and cannot be restored from a save by ID.
-- **The hub is not a room in the generation sense.** It has its own scene, its
-  own door, and no `BaseRoom` script.
+- **The hub is not a room in the generation sense.** It has its own scene and
+  its own door. Its root has the `BaseRoom` script but no `RoomData`.
 - **UI is `process_mode = ALWAYS`.** The pause menu and game UI continue to
   process while the tree is paused. The player, enemies, and world do not. This
   is why the inventory can open while paused; it is also why pause and inventory

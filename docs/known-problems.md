@@ -348,8 +348,8 @@ scene files, so the scene is never loaded.
 of 1. `BaseRoom._spawn_room_loot()` loops
 `mini(loot_count, item_spawners.size())`, so exactly one random item drops.
 
-The table also excludes the Hat, which is available in the hub. The two rings
-are absent from both.
+The table also excludes the Hat, so the Hat cannot be found anywhere since the
+hub's test pickups were removed. The two rings are absent too.
 
 **Impact:** The treasure room looks like a loot table but behaves like a single
 random pickup. Players see one item and no indication that ten others were
@@ -886,7 +886,7 @@ overlap.
 | Status | Open |
 
 The Health Ring (`id = 4`) and Attack Ring (`id = 5`) exist as stackable
-`EquipmentData` resources. They are not in the hub's 12 pickups, not in the
+`EquipmentData` resources. They are not in the
 treasure room's 11-entry loot table, and not placed in any room. There is no shop.
 
 The rings also have no pickup model. Even if placed, they would use the empty
@@ -998,9 +998,9 @@ or cash. See [Save and stats](save-and-stats.md).
 | Severity | **Medium** |
 | Area | Items / hub |
 | Evidence | **Source** |
-| Status | Open |
+| Status | **Fixed**: the new hub has no item pickups |
 
-The hub scene contains 12 static `ItemPickup` nodes. The hub is recreated from
+The old hub scene contained 12 static `ItemPickup` nodes. The hub is recreated from
 the scene after death and on every game-scene load, so the pickups return even if
 the inventory already contains those items. There is no per-item taken flag and
 no save record of hub pickups.
