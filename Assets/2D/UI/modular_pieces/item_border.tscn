@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c4odtgmduxjqw"]
+
+[ext_resource type="Texture2D" uid="uid://2ste7lapiwia" path="res://Assets/2D/UI/modular_pieces/border_v01.png" id="1_1o4xu"]
+
+[node name="ItemBorder" type="Control" unique_id=287069211]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=317484709]
+layout_mode = 0
+offset_right = 225.0
+offset_bottom = 441.0
+texture = ExtResource("1_1o4xu")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
