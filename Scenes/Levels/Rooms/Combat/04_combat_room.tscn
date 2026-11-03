@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_avwi5"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="2_hk5fy"]
+[ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_jm8c7"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_gy3fa"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="5_5ed5t"]
-[ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="6_5ed5t"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_876xo"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="6_rto0w"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="6_yh70u"]
@@ -198,14 +198,14 @@ size = Vector3(2, 0.001, 2)
 [node name="Room01" type="Node3D" unique_id=1732550183]
 script = ExtResource("1_avwi5")
 
+[node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_jm8c7")]
+transform = Transform3D(2.8184743, 0, 0, 0, 1, 0, 0, 0, 2.8184743, 0, 1.20468, -6.673894)
+
 [node name="Door" parent="." unique_id=1838685819 instance=ExtResource("2_hk5fy")]
 transform = Transform3D(2.2738042, 0, 0, 0, 2.2738042, 0, 0, 0, 2.2738042, 9.136292, 0, -21.761177)
 
 [node name="Door2" parent="." unique_id=1273711553 instance=ExtResource("2_hk5fy")]
 transform = Transform3D(2.2738042, 0, 0, 0, 2.2738042, 0, 0, 0, 2.2738042, -9.136727, 0, -21.760988)
-
-[node name="Bat" parent="." unique_id=365278649 instance=ExtResource("6_5ed5t")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.030346, -14.480757)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=662422780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)

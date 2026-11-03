@@ -108,6 +108,7 @@ RoomRoot (Node3D, base_room.gd)
 │   └── Door2 (door_3d.tscn)
 ├── ItemSpawnMarkers (Node3D)          # optional
 ├── KillPlane (kill_plane.tscn)        # recommended; under the floor
+├── EnemySpawnArea... (enemy_spawn_area.tscn)  # where enemies spawn; none = no spawns
 │   └── ItemSpawn (Marker3D)           # one per possible loot drop
 ├── NavigationRegion3D                 # required if enemies chase
 │   ├── floor / walls / obstacles
@@ -121,6 +122,20 @@ Do **not** add:
 - a hub door;
 - an `ItemPickup` for normal room loot (use markers and a loot table);
 - a second `SpawnPoint` or a differently named spawn marker.
+
+### EnemySpawnArea
+
+- Instance `Scenes/Utility/Generation/enemy_spawn_area.tscn` (a 6 × 1 × 6 m box
+  the editor shows) slightly above the floor, and scale the node to cover floor
+  where enemies may appear. Use as many as the room needs; keep them away from
+  `SpawnPoint`.
+- When the room loads, `BaseRoom` spawns all its enemies at once, each at a
+  random spot in a random area. A spot closer than `spawn_spacing` (1.5 m) to an
+  earlier one is re-picked, up to 10 tries. Enemies fall to the floor from there.
+- How many: bats = depth × floor; elite rooms add ghosts = (depth / 5) × floor.
+  The scenes are `BaseRoom` exports (`spawn_enemy`, `elite_extra_enemy`).
+- A room without spawn areas spawns nothing. Hand-placed enemies still count
+  on top.
 
 ### KillPlane
 

@@ -186,6 +186,18 @@ increment happens on entry, not on room clear.
 
 ---
 
+## Enemy spawns
+
+`BaseRoom._ready()` spawns enemies in the room's `EnemySpawnArea`s before it
+counts enemies, all at once:
+
+- bats = `current_depth × current_floor`;
+- elite rooms also get ghosts = `floor(current_depth / 5) × current_floor`.
+
+Depth restarts at 1 on every floor, so the floor multiplier keeps later floors
+harder. Rooms without spawn areas spawn nothing. See the EnemySpawnArea section
+of the [adding rooms guide](guides/adding-rooms.md).
+
 ## Room clearing
 
 `BaseRoom._ready()` finds enemies with:

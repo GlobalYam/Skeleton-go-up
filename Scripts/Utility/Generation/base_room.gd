@@ -14,6 +14,13 @@ var item_spawners: Array[Marker3D] = []
 var enemies_remaining: int = 0
 var room_data: RoomData
 
+## Spawned in the room's EnemySpawnAreas: depth x floor of them
+@export var spawn_enemy: PackedScene = preload("uid://do33to7n4ofmj") # bat_enemy.tscn
+## Spawned on top of those in elite rooms: depth / 5 x floor of them
+@export var elite_extra_enemy: PackedScene = preload("uid://c5wohpo6566ib") # ghost_enemy.tscn
+## Spawned enemies are kept at least this far apart, when a free spot is found within 10 tries
+@export var spawn_spacing: float = 1.5
+
 func _ready() -> void:
 	if doors_node != null:
 		for i in doors_node.get_children():
@@ -25,6 +32,8 @@ func _ready() -> void:
 			if i is Marker3D:
 				item_spawners.append(i)
 	
+	_spawn_enemies()
+	
 	var enemies = find_children("*", "Enemy", true, false)
 	enemies_remaining = enemies.size()
 	for enemy in enemies:
@@ -34,6 +43,31 @@ func _ready() -> void:
 	if enemies_remaining <= 0:
 		on_room_cleared()
 	DebugUI.print(name)
+
+## Spawns the room's enemies at random spots in its EnemySpawnAreas, all at once. They fall to the
+## floor from there. A room without spawn areas spawns nothing
+func _spawn_enemies() -> void:
+	var areas: Array[Node] = find_children("*", "EnemySpawnArea", true, false)
+	if areas.is_empty():
+		return
+	var scenes: Array[PackedScene] = []
+	for i in RunManager.current_depth * RunManager.current_floor:
+		scenes.append(spawn_enemy)
+	if room_data and room_data.room_type == RoomData.RoomType.ELITE:
+		for i in floori(RunManager.current_depth / 5.0) * RunManager.current_floor:
+			scenes.append(elite_extra_enemy)
+	var taken: Array[Vector3] = []
+	for scene in scenes:
+		var spot: Vector3 = areas.pick_random().random_point()
+		# Another spot if it is too close to an earlier one; after 10 tries the last one is used
+		for attempt in 10:
+			if not taken.any(func(other: Vector3): return other.distance_to(spot) < spawn_spacing):
+				break
+			spot = areas.pick_random().random_point()
+		taken.append(spot)
+		var enemy := scene.instantiate() as Node3D
+		add_child(enemy)
+		enemy.global_position = spot
 
 func on_enemy_killed() -> void:
 	enemies_remaining -= 1
