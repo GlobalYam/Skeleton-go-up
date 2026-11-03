@@ -8,6 +8,7 @@ class_name DamageNumberComponent
 @export var label_z: float = 0.0
 
 var timer: float = 0.0
+var old_amount: float = 0
 
 func _ready() -> void:
 	label.position.y = get_parent().scale.y + 2.5
@@ -24,5 +25,9 @@ func _process(delta: float) -> void:
 
 
 func _on_health_component_hit(amount: float) -> void:
+	
+	if timer > 0:
+		amount += old_amount
+	old_amount = amount
 	timer = 1
 	label.text = str(int(amount))

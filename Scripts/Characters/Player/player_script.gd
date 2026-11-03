@@ -4,7 +4,6 @@ extends Character
 signal cash_changed(amount: int)
 
 @onready var player_model: Node3D = %PlayerModel
-@onready var camera: Camera3D = $Camera3D
 
 @export var pickup_scene: PackedScene
 @export var camera_3d: Camera3D
