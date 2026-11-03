@@ -11,6 +11,7 @@ albedo_texture = ExtResource("1_lnemj")
 uv1_scale = Vector3(0.75, 0.75, 0.75)
 uv1_triplanar = true
 uv1_world_triplanar = true
+texture_filter = 2
 stencil_mode = 3
 stencil_flags = 1
 stencil_compare = 5

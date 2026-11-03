@@ -320,10 +320,10 @@ is_hub_door = true
 starting_room_data = ExtResource("8_ulnfe")
 
 [node name="torch2" parent="." unique_id=423591546 instance=ExtResource("10_ulnfe")]
-transform = Transform3D(1.3065164, 0, 0, 0, 1.3065164, 0, 0, 0, 1.3065164, -1.7960348, 1.8625903, -20.208855)
+transform = Transform3D(1.887, 0, 0, 0, 1.887, 0, 0, 0, 1.887, -1.7960348, 1.8625903, -20.208855)
 
 [node name="torch3" parent="." unique_id=1325680192 instance=ExtResource("10_ulnfe")]
-transform = Transform3D(1.3065164, 0, 0, 0, 1.3065164, 0, 0, 0, 1.3065164, 1.7869258, 1.8625903, -20.208855)
+transform = Transform3D(1.887, 0, 0, 0, 1.887, 0, 0, 0, 1.887, 1.7869258, 1.8625903, -20.208855)
 
 [node name="hub" type="Node3D" parent="." unique_id=1517507665]
 
