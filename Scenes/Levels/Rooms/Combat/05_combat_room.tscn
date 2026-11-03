@@ -8,7 +8,6 @@
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="6_rt71l"]
 [ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="7_4555e"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="7_rt71l"]
-[ext_resource type="Texture2D" uid="uid://divr5y2sx38r2" path="res://Assets/2D/decals/spiderweb.png" id="8_2bqhe"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="8_e2mxs"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="9_4vfef"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="11_rt71l"]
@@ -226,7 +225,7 @@ shadow_mesh = SubResource("ArrayMesh_6x5p2")
 script = ExtResource("1_lu774")
 
 [node name="Bat" parent="." unique_id=365278649 instance=ExtResource("8_e2mxs")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.9896622, 0.56162834, -13.046825)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.00020509958, 0.56162834, -16.112663)
 
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=856490184]
 
@@ -235,12 +234,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6245079, 0.62588, -29.86139
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479967486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
-
-[node name="Decal" type="Decal" parent="." unique_id=1636305110]
-transform = Transform3D(5.447695e-08, 1, 5.2060415e-08, 1.246287, -4.3711392e-08, 1.1910033, 1.2910372, 0, -1.1497205, -17.020973, 6.702858, -11.833179)
-size = Vector3(2, 0.14611816, 2)
-texture_albedo = ExtResource("8_2bqhe")
-modulate = Color(1, 1, 1, 0.3529412)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=763304750]
 navigation_mesh = SubResource("NavigationMesh_saldv")
@@ -339,4 +332,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6
 transform = Transform3D(-1.2982571, 1.9161547e-07, 4.186995, -1.2627076e-07, 4.3836513, -2.3976799e-07, -4.186995, -1.9161547e-07, -1.2982571, -9.200109, 4.065003, 3.2087116)
 
 [node name="torch3" parent="." unique_id=1638958228 instance=ExtResource("9_4vfef")]
+transform = Transform3D(3.507048, 1.9161547e-07, 2.630021, -2.682598e-07, 4.3836513, 3.8336015e-08, -2.630021, -1.9161544e-07, 3.507048, -5.7051167, 4.065003, -22.819422)
+
+[node name="torch4" parent="." unique_id=544820648 instance=ExtResource("9_4vfef")]
+transform = Transform3D(1.4184632, 2.6772733e-07, 4.147814, -1.2627079e-07, 4.3836517, -2.3976804e-07, -4.147814, -4.1893266e-08, 1.4184632, -9.127644, 4.065003, -18.185452)
+
+[node name="torch5" parent="." unique_id=388728020 instance=ExtResource("9_4vfef")]
 transform = Transform3D(-3.5069826, 1.9161547e-07, 2.630108, 3.8329386e-08, 4.3836513, -2.6826078e-07, -2.630108, -1.9161547e-07, -3.5069826, -5.7051167, 4.065003, 8.02785)
