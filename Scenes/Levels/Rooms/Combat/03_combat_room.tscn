@@ -2,12 +2,20 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_44xah"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_08lpd"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_os2cw"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="2_xbsa1"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="3_rdth3"]
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="3_y075r"]
 [ext_resource type="PackedScene" uid="uid://p7x5itukbhq6" path="res://Assets/3D/asset_scenes/coffin_skeleton.tscn" id="7_dta05"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="7_y075r"]
+[ext_resource type="PackedScene" uid="uid://mp7tk301jv6l" path="res://Assets/3D/asset_scenes/sword.tscn" id="8_5w228"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="8_dta05"]
+[ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="9_viq5g"]
+[ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Assets/3D/asset_scenes/combat_room_banner.tscn" id="10_ivt4p"]
+[ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="13_pub14"]
+[ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="14_6uvc6"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="15_gy6s2"]
+[ext_resource type="PackedScene" uid="uid://fgcdnwrdbmex" path="res://Scenes/Items/coin.tscn" id="16_pub14"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
 vertices = PackedVector3Array(-14.5, 0.5, -1, -8.25, 0.5, -0.75, -8, 0.5, -3, -4, 0.5, -7.5, 0, 0.5, -8.25, 0, 0.5, -14.5, -6.25, 0.5, -5.75, -14.5, 0.5, -14.5, 8, 0.5, -3, 8.25, 0.5, 0.75, 14.5, 0.5, 1, 4, 0.5, -7.5, 6.5, 0.5, -5.5, 14.5, 0.5, -14.5, -8, 0.5, 3, 0, 0.5, 14.5, 0, 0.5, 8.25, -4, 0.5, 7.5, -6.5, 0.5, 5.5, -14.5, 0.5, 14.5, 8, 0.5, 3, 4, 0.5, 7.5, 6.25, 0.5, 5.75, 14.5, 0.5, 14.5)
@@ -22,106 +30,258 @@ script = ExtResource("1_44xah")
 [node name="DoorSpawnMarkers" type="Node3D" parent="." unique_id=220642516]
 
 [node name="DoorSpawn1" type="Marker3D" parent="DoorSpawnMarkers" unique_id=751686073]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -15)
 
 [node name="DoorSpawn2" type="Marker3D" parent="DoorSpawnMarkers" unique_id=1616414450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.81309795, -0.22141886, -28.211582)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -15)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1031349824]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28475046, 14.854632)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 14.427679, 0.28475046, 14.538753)
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1259615954]
 
-[node name="coffin_top5" parent="_Meshes" unique_id=1153260599 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(-3.9589453, -2.1820755, -0.15105504, -2.1708093, 3.958004, -0.2816487, 0.26806507, -0.17402554, -4.511693, -32.96387, 11.592691, 1.7146649)
+[node name="_level" type="Node3D" parent="_Meshes" unique_id=1884018062]
 
-[node name="Arch" parent="_Meshes" unique_id=1690111666 instance=ExtResource("7_y075r")]
-transform = Transform3D(2.2563581, 0, 0, 0, 2.2563581, 0, 0, 0, 2.2563581, 0, 0, -15)
-
-[node name="coffin_top2" parent="_Meshes" unique_id=1252085657 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(-0.65365726, 1.6392815, -3.5896368, 0.2936767, 3.6486652, 1.6127607, 3.9352877, 0, -0.71659875, -21.939873, 5.406968, 8.508843)
-
-[node name="coffin_top3" parent="_Meshes" unique_id=1923902794 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(0.8672363, 3.5106163, -0.8512918, -3.5799468, 0.95226145, 0.2800034, 0.48280936, 0.75497997, 3.6052907, -4.9224334, -7.6634464, -0.47433853)
-
-[node name="Coffin3" parent="_Meshes" unique_id=1845113108 instance=ExtResource("3_y075r")]
-transform = Transform3D(5.2453663e-07, 0, 4, 0, 4, 0, -4, 0, 5.2453663e-07, -23.195827, -1.6089172, 6.9763703)
-
-[node name="Coffin" parent="_Meshes" unique_id=182528880 instance=ExtResource("3_y075r")]
-transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -16.213058, 0, 10.040571)
-
-[node name="Coffin2" parent="_Meshes" unique_id=396683427 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.52490926, 0, 1.9298886, 0, 2, 0, -1.9298886, 0, -0.52490926, -16.213058, 0, -5.5789304)
-
-[node name="Coffin4" parent="_Meshes" unique_id=1354950196 instance=ExtResource("3_y075r")]
-transform = Transform3D(-2.6093295, 0.023031758, 3.0316448, 0.013603248, 3.9999332, -0.018679641, -3.0317018, -0.0018753633, -2.6093645, -22.534737, -0.03225797, -20.373442)
-
-[node name="Floor" type="CSGBox3D" parent="_Meshes" unique_id=2046629543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-material_override = ExtResource("2_08lpd")
-use_collision = true
-size = Vector3(30, 1, 30)
-
-[node name="Floor2" type="CSGBox3D" parent="_Meshes/Floor" unique_id=1271496162]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.685823, 0, 0)
-material_override = ExtResource("2_08lpd")
-use_collision = true
-size = Vector3(30, 1, 30)
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Meshes/Floor" unique_id=1777292305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.564477, 0)
+[node name="hole_trim" type="CSGCylinder3D" parent="_Meshes/_level" unique_id=1777292305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.045678, 0)
+material_override = ExtResource("2_os2cw")
 radius = 11.0
-height = 15.0
+height = 27.510254
 sides = 18
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_Meshes/Floor" unique_id=66883377]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.696227, 0)
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Meshes/_level/hole_trim" unique_id=284407349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5723515, 0)
+operation = 2
+radius = 7.5
+height = 25.408203
+sides = 18
+
+[node name="Floor" type="CSGBox3D" parent="_Meshes/_level" unique_id=2046629543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.006592, -9.774902, -11.478516)
+material_override = ExtResource("2_08lpd")
+use_collision = true
+size = Vector3(56.013184, 19.549805, 52.95703)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_Meshes/_level/Floor" unique_id=66883377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.006592, 0.57867527, 11.478516)
 operation = 2
 radius = 8.0
 height = 20.0
 sides = 18
 
-[node name="Floor3" type="CSGBox3D" parent="_Meshes/Floor" unique_id=1412549241]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.473867, 0, -29.612663)
-material_override = ExtResource("2_08lpd")
-use_collision = true
-size = Vector3(58.78418, 1, 30)
+[node name="_set_dressing" type="Node3D" parent="_Meshes" unique_id=2099983876]
 
-[node name="Coffin5" parent="_Meshes" unique_id=795617707 instance=ExtResource("3_y075r")]
-transform = Transform3D(-3.4261298, -1.7190931, 2.335713, -2.0130913, 4.012065, 2.4584938e-07, -2.0876536, -1.0474998, -3.833229, -30.796825, 4.2083654, -0.31250477)
+[node name="Coffin17" parent="_Meshes/_set_dressing" unique_id=1226971207 instance=ExtResource("3_y075r")]
+transform = Transform3D(1.0476595, 0.018019129, 1.1119704, -0.026274621, 1.5276461, 0, -1.1118059, -0.019122412, 1.0478144, -18.09813, 2.8132772, -2.10928)
 
-[node name="Coffin6" parent="_Meshes" unique_id=427123840 instance=ExtResource("3_y075r")]
-transform = Transform3D(-5.5, 0, -8.304769e-07, 0, 5.5, 0, 8.304769e-07, 0, -5.5, 1.1736729, -0.3237996, -19.846603)
+[node name="Coffin14" parent="_Meshes/_set_dressing" unique_id=942237079 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.44235212, 1.9286263, 0.29107547, 1.9497702, 0.4292577, 0.11889332, 0.052177094, 0.3100614, -1.9751306, -19.141811, 4.833673, 2.120918)
 
-[node name="Coffin7" parent="_Meshes" unique_id=930075549 instance=ExtResource("3_y075r")]
-transform = Transform3D(-5.4573836, 0, -0.68334645, 0, 5.5, 0, 0.68334645, 0, -5.4573836, 1.1736729, 6.70976, -22.03324)
+[node name="sword2" parent="_Meshes/_set_dressing/Coffin14" unique_id=205795988 instance=ExtResource("8_5w228")]
+transform = Transform3D(0.10008801, -4.2141204, 0.16809165, 0.02460587, 0.16871987, 4.215213, -4.2173986, -0.0990257, 0.028582692, 1.4202719, 0.7612815, 0.030884981)
 
-[node name="Coffin8" parent="_Meshes" unique_id=1873429062 instance=ExtResource("3_y075r")]
+[node name="coffin_top5" parent="_Meshes/_set_dressing" unique_id=1153260599 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(-3.9421718, -2.2088923, 0.19389343, -2.2116315, 3.8884087, -0.6682094, 0.15964383, -0.67720884, -4.469164, -32.799995, 12.003963, 1.764907)
+
+[node name="Arch" parent="_Meshes/_set_dressing" unique_id=1690111666 instance=ExtResource("7_y075r")]
+transform = Transform3D(2.2563581, 0, 0, 0, 2.2563581, 0, 0, 0, 2.2563581, -8, 0, -15.687785)
+
+[node name="torch2" parent="_Meshes/_set_dressing/Arch" unique_id=423591546 instance=ExtResource("8_dta05")]
+transform = Transform3D(1.1095287, 0, 0, 0, 1.1095287, 0, 0, 0, 1.1095287, 0.846722, 1.015734, 0.4992714)
+
+[node name="torch3" parent="_Meshes/_set_dressing/Arch" unique_id=1104287655 instance=ExtResource("8_dta05")]
+transform = Transform3D(1.1095287, 0, 0, 0, 1.1095287, 0, 0, 0, 1.1095287, -0.7677146, 1.015734, 0.4992714)
+
+[node name="Arch2" parent="_Meshes/_set_dressing" unique_id=350408998 instance=ExtResource("7_y075r")]
+transform = Transform3D(2.2563581, 0, 0, 0, 2.2563581, 0, 0, 0, 2.2563581, 8, 0, -15.687785)
+
+[node name="torch2" parent="_Meshes/_set_dressing/Arch2" unique_id=1272594929 instance=ExtResource("8_dta05")]
+transform = Transform3D(1.1095287, 0, 0, 0, 1.1095287, 0, 0, 0, 1.1095287, -0.8086488, 1.015734, 0.4992714)
+
+[node name="torch3" parent="_Meshes/_set_dressing/Arch2" unique_id=1866457851 instance=ExtResource("8_dta05")]
+transform = Transform3D(1.1095287, 0, 0, 0, 1.1095287, 0, 0, 0, 1.1095287, 0.77119946, 1.015734, 0.4992714)
+
+[node name="coffin_top2" parent="_Meshes/_set_dressing" unique_id=707611842 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(-0.52626944, 0.7085877, -3.9014034, 0.2716468, 3.932811, 0.6776487, 3.9559138, -0.17579445, -0.5655509, -24.34859, 6.381904, 8.448644)
+
+[node name="coffin_top3" parent="_Meshes/_set_dressing" unique_id=1923902794 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(0.8672362, 3.2175155, -1.4908928, -3.5799463, 0.99123466, 0.046801023, 0.48280936, 1.5704365, 3.0250058, -4.5269666, -6.837152, -1.8870447)
+
+[node name="chains" parent="_Meshes/_set_dressing/coffin_top3" unique_id=628088917 instance=ExtResource("9_viq5g")]
+transform = Transform3D(0.86792576, -0.044496484, 0.1523881, -0.23752072, -0.20285316, 0.54201174, 0.016986951, -0.56291264, -0.20736703, -9.84261, 2.1266341, 0.6230262)
+
+[node name="chains2" parent="_Meshes/_set_dressing/coffin_top3" unique_id=195432424 instance=ExtResource("9_viq5g")]
+transform = Transform3D(0.8679258, -0.0762909, -0.1392184, -0.23752072, -0.23982143, -0.526699, 0.016986966, 0.5446699, -0.25140882, -9.858299, 2.1412065, -0.8978457)
+
+[node name="chains3" parent="_Meshes/_set_dressing/coffin_top3" unique_id=1020041570 instance=ExtResource("9_viq5g")]
+transform = Transform3D(0.8679259, -0.04449648, 0.15238813, -0.23752075, -0.20285317, 0.5420118, 0.016986968, -0.5629127, -0.20736705, -5.9100494, 1.0502458, 0.6979625)
+
+[node name="chains4" parent="_Meshes/_set_dressing/coffin_top3" unique_id=541355229 instance=ExtResource("9_viq5g")]
+transform = Transform3D(0.867926, -0.076290905, -0.13921842, -0.23752078, -0.23982146, -0.526699, 0.016986977, 0.54467, -0.25140882, -5.9257364, 1.0648178, -0.8229092)
+
+[node name="Coffin3" parent="_Meshes/_set_dressing" unique_id=1845113108 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.96106404, 0, 3.8828285, 0, 4, 0, -3.8828285, 0, -0.96106404, -25.583204, 0.06286335, 6.9763703)
+
+[node name="Coffin" parent="_Meshes/_set_dressing" unique_id=182528880 instance=ExtResource("3_y075r")]
+transform = Transform3D(0.24923006, 0, -1.9844103, 0, 2, 0, 1.9844103, 0, 0.24923006, -17.656292, 0, 10.040571)
+
+[node name="coffin_top7" parent="_Meshes/_set_dressing/Coffin" unique_id=1016235330 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(0.18968189, 0.35286254, 0.65856695, -0.7175176, 0.27546507, 0.059065767, -0.20830417, -0.62754166, 0.3962351, -1.6794345, 2.0913198, 0.40780354)
+
+[node name="coffin_top8" parent="_Meshes/_set_dressing/Coffin" unique_id=887183303 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(-0.13052915, 0.3218601, -0.6113459, 0.6566429, 0.2512628, -0.007916212, 0.2148435, -0.572406, -0.3472307, -0.84945226, 2.0913198, 0.5120449)
+
+[node name="coffin_top9" parent="_Meshes/_set_dressing/Coffin" unique_id=1540904815 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(-0.110601, -0.4689206, 0.51210976, -0.68206954, 0.17052446, 0.0088357255, -0.13009274, -0.49538925, -0.48170656, 1.6270859, 1.8330661, 0.5327511)
+
+[node name="Coffin2" parent="_Meshes/_set_dressing" unique_id=396683427 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.34783787, 0, 1.9695199, 0, 2, 0, -1.9695199, 0, -0.34783787, -17.83815, 0, -5.5789304)
+
+[node name="Coffin4" parent="_Meshes/_set_dressing" unique_id=1354950196 instance=ExtResource("3_y075r")]
+transform = Transform3D(-2.6093295, 0.023031758, 3.0316448, 0.013603248, 3.9999332, -0.018679641, -3.0317018, -0.0018753633, -2.6093645, -22.534737, -0.03225797, -20.373442)
+
+[node name="Coffin5" parent="_Meshes/_set_dressing" unique_id=795617707 instance=ExtResource("3_y075r")]
+transform = Transform3D(-3.406107, -2.111391, 2.0222907, -2.1891475, 3.899866, 0.38454968, -1.9378505, -0.6944581, -3.9889417, -30.946, 5.464144, -0.45665723)
+
+[node name="Coffin6" parent="_Meshes/_set_dressing" unique_id=427123840 instance=ExtResource("3_y075r")]
+transform = Transform3D(-5.5, 0, -8.304769e-07, 0, 5.5, 0, 8.304769e-07, 0, -5.5, 1.1736729, -0.3237996, -20.51646)
+
+[node name="Coffin7" parent="_Meshes/_set_dressing/Coffin6" unique_id=930075549 instance=ExtResource("3_y075r")]
+transform = Transform3D(0.9922516, 0, 0.12424466, 0, 1, 0, -0.12424466, 0, 0.9922516, -5.9604645e-08, 1.2788291, 0.3975699)
+
+[node name="Coffin8" parent="_Meshes/_set_dressing" unique_id=1873429062 instance=ExtResource("3_y075r")]
 transform = Transform3D(-4.881958, -0.32583436, 1.0297173, -0.18319073, 4.9477773, 0.6971058, -1.0643879, 0.64292246, -4.842904, -26.357508, 5.2280574, -12.617152)
 
-[node name="Coffin9" parent="_Meshes" unique_id=598746822 instance=ExtResource("3_y075r")]
-transform = Transform3D(-4.062603, -2.6685748, -1.1721634, -2.7258668, 4.1905885, -0.092800856, 1.0319397, 0.5636307, -4.8597755, -30.149456, 6.3102164, 14.110863)
+[node name="coffin_skeleton" parent="_Meshes/_set_dressing/Coffin8" unique_id=1286795021 instance=ExtResource("7_dta05")]
+transform = Transform3D(0.0355469, -2.5880568, -0.2463727, 0.20041463, -0.24293399, 2.5808551, -2.592021, -0.05427724, 0.19617309, 2.2096143, 1.219979, 0.0722841)
 
-[node name="Coffin10" parent="_Meshes" unique_id=1632927015 instance=ExtResource("3_y075r")]
-transform = Transform3D(2.1961138, -0.032085933, -2.3814874, 0.044625744, 3.239356, -0.002491936, 2.381286, -0.031115238, 2.1963463, -26.365774, -0.051067054, -11.881273)
+[node name="Coffin9" parent="_Meshes/_set_dressing" unique_id=598746822 instance=ExtResource("3_y075r")]
+transform = Transform3D(-4.194125, -2.6728172, -0.5151357, -2.4654047, 4.131171, -1.3620583, 1.153729, -0.8885242, -4.783245, -31.21371, 7.874931, 14.866199)
 
-[node name="coffin_top4" parent="_Meshes" unique_id=1884550654 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(0.18374604, -0.87523395, -3.6057484, -3.6734903, 0.46539295, -0.3001644, 0.522424, 3.5803072, -0.8424354, -22.500937, 7.448453, -5.2995405)
+[node name="Coffin10" parent="_Meshes/_set_dressing" unique_id=1632927015 instance=ExtResource("3_y075r")]
+transform = Transform3D(2.1961138, -0.032085933, -2.3814874, 0.044625744, 3.239356, -0.002491936, 2.381286, -0.031115238, 2.1963463, -27.859327, -0.051067054, -11.881273)
 
-[node name="Coffin11" parent="_Meshes" unique_id=8768585 instance=ExtResource("3_y075r")]
+[node name="coffin_top4" parent="_Meshes/_set_dressing" unique_id=1884550654 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(0.18374604, -0.87523395, -3.6057484, -3.6734903, 0.46539295, -0.3001644, 0.522424, 3.5803072, -0.8424354, -23.799711, 7.448453, -5.2995405)
+
+[node name="Coffin11" parent="_Meshes/_set_dressing" unique_id=8768585 instance=ExtResource("3_y075r")]
 transform = Transform3D(1.834327, -1.915402, 2.9944088, 1.0212374, -2.9435725, -2.5084786, 3.4047503, 1.914842, -0.86084896, -18.22489, 9.037674, -26.56454)
 
-[node name="Coffin12" parent="_Meshes" unique_id=1520646235 instance=ExtResource("3_y075r")]
+[node name="Coffin12" parent="_Meshes/_set_dressing" unique_id=1520646235 instance=ExtResource("3_y075r")]
 transform = Transform3D(2.6100097, -1.5278411, 0.7720792, 0.23790693, -1.6878942, -1.8313668, 1.904385, 2.3048081, -0.82937014, -31.552576, 2.7597427, -11.334961)
 
+[node name="Coffin13" parent="_Meshes/_set_dressing" unique_id=1780338589 instance=ExtResource("3_y075r")]
+transform = Transform3D(-5.359215, 0, 1.2364532, 0, 5.5, 0, -1.2364532, 0, -5.359215, 1.8063405, 0.018335342, -33.80761)
+
+[node name="banner" parent="_Meshes/_set_dressing" unique_id=1898102527 instance=ExtResource("10_ivt4p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5.4573927, -14.76974)
+
+[node name="banner2" parent="_Meshes/_set_dressing" unique_id=2110089070 instance=ExtResource("10_ivt4p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5.4573927, -14.76974)
+
+[node name="Coffin15" parent="_Meshes/_set_dressing" unique_id=973243393 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.3239094, 0, 1.493143, 0, 1.527872, 0, -1.493143, 0, -0.3239094, -21.02607, 0, 1.4506645)
+
+[node name="coffin_top6" parent="_Meshes/_set_dressing/Coffin15" unique_id=886593474 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(-1.0080401, 0.028300038, 0.03496644, 0.028455112, 1.0086342, 0.003987369, -0.034840494, 0.00496935, -1.0084293, 0.04578793, 1.347284, 0.14150238)
+
+[node name="Coffin7" parent="_Meshes/_set_dressing" unique_id=106562660 instance=ExtResource("3_y075r")]
+transform = Transform3D(2.064342, 0, -1.3340387, 0, 2.4578786, 0, 1.3340387, 0, 2.064342, -34.90941, 0.06286335, 13.6952)
+
+[node name="Coffin16" parent="_Meshes/_set_dressing" unique_id=198298866 instance=ExtResource("3_y075r")]
+transform = Transform3D(1.6203514, -1.2910745, -0.85211986, 0.52919364, 1.6221896, -1.4515426, 1.4535943, 0.84861535, 1.4783221, -31.867142, 2.9656937, 8.463852)
+
+[node name="_background" type="Node3D" parent="_Meshes" unique_id=1946888243]
+
+[node name="Coffin6" parent="_Meshes/_background" unique_id=1482195399 instance=ExtResource("3_y075r")]
+transform = Transform3D(1.1659507, 0, 5.3749933, 0, 5.5, 0, -5.3749933, 0, 1.1659507, 23.215706, -16.323112, 1.6838183)
+
+[node name="coin2" parent="_Meshes/_background/Coffin6" unique_id=360911878 instance=ExtResource("16_pub14")]
+transform = Transform3D(9.305749, 3.5368783, -1.6944786, -0.2737494, 4.938298, 8.804314, 3.9122653, -8.067303, 4.646555, 4.1763387, 2.0605245, -0.738251)
+
+[node name="Coffin9" parent="_Meshes/_background/Coffin6" unique_id=1485117302 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.9967935, 0, 0.08001788, 0, 0.9999999, 0, -0.08001788, 0, -0.9967935, 5.5283213, 1.278829, -0.8291588)
+
+[node name="Coffin8" parent="_Meshes/_background/Coffin6" unique_id=7234540 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.87395203, 0, -0.48601228, 0, 0.9999999, 0, 0.48601228, 0, -0.87395203, 5.721545, 0, -0.48170185)
+
+[node name="Coffin7" parent="_Meshes/_background/Coffin6" unique_id=915544171 instance=ExtResource("3_y075r")]
+transform = Transform3D(0.8285605, 0, -0.55989975, 0, 0.9999999, 0, 0.55989975, 0, 0.8285605, 2.091712, 1.278829, 0.5573087)
+
+[node name="Coffin11" parent="_Meshes/_background/Coffin6" unique_id=106884659 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.5992381, 0, -0.16969532, 0, 0.6228022, 0, 0.16969532, 0, -0.5992381, 2.0404563, 2.5939777, -1.0860298)
+
+[node name="Coffin12" parent="_Meshes/_background/Coffin6" unique_id=902555556 instance=ExtResource("3_y075r")]
+transform = Transform3D(0.01799231, 0, -0.6108004, 0, 0.6110652, 0, 0.6108004, 0, 0.01799231, -1.1598461, 1.4421757, 0.3058896)
+
+[node name="Coffin13" parent="_Meshes/_background/Coffin6" unique_id=1234619582 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.078451514, 0, 0.6060084, 0, 0.6110652, 0, -0.6060084, 0, -0.078451514, -2.4941916, 1.4421757, 0.5953374)
+
+[node name="Coffin14" parent="_Meshes/_background/Coffin6" unique_id=1363606148 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.56903076, 0, -0.14149995, 0, 0.5863599, 0, 0.14149995, 0, -0.56903076, -2.0556226, 2.310342, -0.29685187)
+
+[node name="Coffin15" parent="_Meshes/_background/Coffin6" unique_id=985358286 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.5312267, 0, -0.24822661, 0, 0.5863599, 0, 0.24822661, 0, -0.5312267, -1.745499, 2.310342, 1.1328077)
+
+[node name="Coffin10" parent="_Meshes/_background/Coffin6" unique_id=1702005213 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.5757619, -0.04621943, 4.8092268e-05, 0, 0.0006010268, 0.5776137, -0.046219453, 0.5757614, -0.00059909956, 6.4891224, 1.957356, -2.4756205)
+
+[node name="Coffin16" parent="_Meshes/_background/Coffin6" unique_id=676590293 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.37427038, -0.018200865, 0.4861719, 0.00652948, 0.5770436, 0.025081592, -0.5847805, 0.018091964, -0.31087896, 7.288141, 2.683794, -1.279996)
+
+[node name="Coffin17" parent="_Meshes/_background/Coffin6" unique_id=746872796 instance=ExtResource("3_y075r")]
+transform = Transform3D(0.2304073, -0.49733645, 0.17264266, 0.5025334, 0.25412327, 0.018412782, -0.089001596, 0.14736265, 0.5509023, 6.157322, 2.704454, -1.1425725)
+
+[node name="Coffin18" parent="_Meshes/_background/Coffin6" unique_id=1113276796 instance=ExtResource("3_y075r")]
+transform = Transform3D(0.25040874, -0.03396768, 0.51552105, 0.0818436, 0.5713919, -0.004652711, -0.49411088, 0.07743004, 0.26048845, 4.3372836, 2.8809974, -0.91026306)
+
+[node name="Coffin7" parent="_Meshes/_background" unique_id=1915047798 instance=ExtResource("3_y075r")]
+transform = Transform3D(-5.486094, 0, -0.3908534, 0, 5.5, 0, 0.3908534, 0, -5.486094, 7.0046196, -17.52843, 25.037872)
+
+[node name="coffin_top7" parent="_Meshes/_background/Coffin7" unique_id=1475250406 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(0.9885697, 0.0007066347, -0.37725323, 0.00035041373, 1.0581033, 0.0029008372, 0.3772536, -0.0028354714, 0.9885656, 4.8183403, -0.44167495, 1.7570419)
+
+[node name="Coffin9" parent="_Meshes/_background/Coffin7" unique_id=667485039 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.80679595, 0, -0.5908303, 0, 1, 0, 0.5908303, 0, -0.80679595, 5.480792, 1.2788292, -0.1620245)
+
+[node name="Coffin8" parent="_Meshes/_background/Coffin7" unique_id=1869218810 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.87395203, 0, -0.48601228, 0, 0.9999999, 0, 0.48601228, 0, -0.87395203, 5.721545, 0, -0.48170185)
+
+[node name="Coffin7" parent="_Meshes/_background/Coffin7" unique_id=560307322 instance=ExtResource("3_y075r")]
+transform = Transform3D(1.0915835, 0, -0.31950963, 0, 1.3473623, 0, 0.31950963, 0, 1.0915835, 0.1725057, 1.3558317, 0.07216805)
+
+[node name="Coffin10" parent="_Meshes/_background/Coffin7" unique_id=1873114099 instance=ExtResource("3_y075r")]
+transform = Transform3D(0.9823885, 0, -0.18685107, 0, 1, 0, 0.18685107, 0, 0.9823885, 8.274538, 0, 1.3755691)
+
+[node name="Coffin11" parent="_Meshes/_background/Coffin7" unique_id=990302244 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.7560071, 0, -0.88805884, 0, 1.1662737, 0, 0.88805884, 0, -0.7560071, 9.537968, 1.3002166, -0.6124802)
+
+[node name="coffin_top8" parent="_Meshes/_background/Coffin7" unique_id=1252085657 instance=ExtResource("2_xbsa1")]
+transform = Transform3D(0.17643063, 0.065431826, 1.0412406, -1.039781, 0.097617835, 0.17004919, -0.08554582, -1.0515608, 0.080575794, 0.17638966, 0.004496455, 1.5863274)
+
+[node name="Coffin12" parent="_Meshes/_background/Coffin7" unique_id=808283624 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.5967481, 0, -0.049095422, 0, 0.59876424, 0, 0.049095422, 0, -0.5967481, 5.217603, 2.6703365, 1.1970054)
+
+[node name="Coffin13" parent="_Meshes/_background/Coffin7" unique_id=1601752006 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.98473364, -0.0615607, 0.23600644, -0.058682058, 1.0126073, 0.01928179, -0.23673859, 0.005064698, -0.9864676, 7.278328, 2.9290886, -0.39266354)
+
+[node name="Coffin14" parent="_Meshes/_background/Coffin7" unique_id=699534419 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.37056842, 0, 0.15867633, 0, 0.40311182, 0, -0.15867633, 0, -0.37056842, 5.6723266, 3.5068011, 0.93016726)
+
+[node name="Coffin15" parent="_Meshes/_background/Coffin7" unique_id=2136682200 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.12078636, 0, -0.2792875, 0, 0.30428743, 0, 0.2792875, 0, -0.12078636, 4.03117, 3.5068016, 1.0014222)
+
+[node name="Coffin16" parent="_Meshes/_background/Coffin7" unique_id=1613359853 instance=ExtResource("3_y075r")]
+transform = Transform3D(-0.062163796, -0.42309895, -0.0039907955, 0.301602, -0.041479874, -0.30034783, 0.29675752, -0.046472378, 0.30441484, 3.5825014, 2.8676214, 1.0314012)
+
 [node name="_Collissions" type="Node3D" parent="." unique_id=166834345]
+visible = false
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_Collissions" unique_id=1757134704]
 navigation_mesh = SubResource("NavigationMesh_to8yd")
 
 [node name="Floor" type="CSGBox3D" parent="_Collissions/NavigationRegion3D" unique_id=631234207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-material_override = ExtResource("2_08lpd")
 use_collision = true
 size = Vector3(30, 1, 30)
 
@@ -153,14 +313,17 @@ shape = SubResource("BoxShape3D_08lpd")
 
 [node name="_Enemies" type="Node3D" parent="." unique_id=1304001912]
 
+[node name="Pot01Prop" parent="_Enemies" unique_id=1725475468 instance=ExtResource("13_pub14")]
+transform = Transform3D(0.63270354, 0, 0.7743941, 0, 1, 0, -0.7743941, 0, 0.63270354, -13.543061, 9.536743e-07, 13.6520405)
+
+[node name="Pot02Prop" parent="_Enemies/Pot01Prop" unique_id=1350592283 instance=ExtResource("14_6uvc6")]
+transform = Transform3D(0.47303784, 0, -0.5789721, 0, 0.7476453, 0, 0.5789721, 0, 0.47303784, 1.4482622, -1.9073486e-06, 1.7251239)
+
+[node name="Pot03Prop" parent="_Enemies/Pot01Prop" unique_id=1421110169 instance=ExtResource("15_gy6s2")]
+transform = Transform3D(0.007292658, 0, -0.8482366, 0, 0.848268, 0, 0.8482366, 0, 0.007292658, 1.4953508, -9.536743e-07, -1.5546975)
+
+[node name="Pot02Prop2" parent="_Enemies/Pot01Prop" unique_id=1406406987 instance=ExtResource("14_6uvc6")]
+transform = Transform3D(-0.6280432, 0, -0.14365149, 0, 0.6442624, 0, 0.14365149, 0, -0.6280432, 2.2663803, -1.9073486e-06, 0.3453164)
+
 [node name="Bat" parent="_Enemies" unique_id=30159407 instance=ExtResource("3_rdth3")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.16924126, 0, -12.71969)
-
-[node name="Coffin" parent="." unique_id=1482195399 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.7489095, 1.8395551, 0.23488641, 1.8451247, 0.7137, 0.29350764, 0.18614256, 0.3266027, -1.9643528, -17.324966, 4.7788887, 2.9555867)
-
-[node name="coffin_skeleton" parent="." unique_id=1286795021 instance=ExtResource("7_dta05")]
-transform = Transform3D(-2.9078891, 12.658051, 0.56385267, -0.8218179, -0.7657124, 12.951382, 12.643924, 2.8613687, 0.9714784, -37.46783, 10.90985, -14.534752)
-
-[node name="torch2" parent="." unique_id=423591546 instance=ExtResource("8_dta05")]
-transform = Transform3D(2.5034943, 0, 0, 0, 2.5034943, 0, 0, 0, 2.5034943, 1.9105082, 2.2918596, -13.873465)
