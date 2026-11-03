@@ -22,10 +22,7 @@ script = ExtResource("1_bjdc4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.8952)
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9185696, 0.62588, -3.5656667)
-
-[node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64179, 0.5507226, -3.813817)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9923679, -3.566)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1076165354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 23.093271)
@@ -173,6 +170,34 @@ radius = 1.5
 height = 20.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="_Collission" unique_id=105951012]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_Collission/StaticBody3D" unique_id=1804845828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04458618, 1.3441772, 25.511307)
+visible = false
+use_collision = true
+size = Vector3(6.6226196, 3.6883545, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Collission/StaticBody3D/CSGBox3D" unique_id=110635073]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.4789484, 0, -1.2853203)
+size = Vector3(3.5525055, 3.6883545, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="_Collission/StaticBody3D/CSGBox3D" unique_id=1812019796]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5500715, 0, -1.2853203)
+size = Vector3(3.5525055, 3.6883545, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Collission/StaticBody3D" unique_id=1208415213]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.04458618, 1.3441772, -25.442284)
+visible = false
+use_collision = true
+size = Vector3(6.6226196, 3.6883545, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Collission/StaticBody3D/CSGBox3D2" unique_id=1609438707]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.4789484, 0, -1.2853203)
+size = Vector3(3.5525055, 3.6883545, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="_Collission/StaticBody3D/CSGBox3D2" unique_id=1239649722]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5500715, 0, -1.2853203)
+size = Vector3(3.5525055, 3.6883545, 1)
 
 [node name="_Enemies" type="Node3D" parent="." unique_id=713307674]
 
