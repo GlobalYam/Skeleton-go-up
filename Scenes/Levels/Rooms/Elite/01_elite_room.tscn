@@ -3,13 +3,6 @@
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_nn34c"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_4c2lx"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_5rynf"]
-[ext_resource type="Material" uid="uid://prhp21vyh4wh" path="res://Assets/Materials/floor_tiles_round.tres" id="3_8t51v"]
-[ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Assets/Skeleton/skeleton.tscn" id="3_gcoie"]
-[ext_resource type="Shader" uid="uid://lb5ob0q1kgy" path="res://Scenes/Levels/Rooms/Elite/floor_tiles_round.tres" id="4_sfh5g"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_l51jr"]
-render_priority = 0
-shader = ExtResource("4_sfh5g")
 
 [node name="EliteRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_nn34c")
@@ -35,11 +28,9 @@ height = 0.9864807
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D" unique_id=235585752]
 transform = Transform3D(1.6090164, 0, 0, 0, 1.6090164, 0, 0, 0, 1.6090164, 0, 0.74017334, 0)
-material_override = ExtResource("3_8t51v")
 operation = 2
 radius = 8.84668
 height = 0.9864807
-material = SubResource("ShaderMaterial_l51jr")
 
 [node name="Arch" parent="." unique_id=1690111666 instance=ExtResource("2_5rynf")]
 transform = Transform3D(4.5116425, 0, 1.6333061, 0, 4.273494, 0, -1.8659873, 0, 3.9490583, -6.3675537, 0, -15.378021)
@@ -64,6 +55,3 @@ transform = Transform3D(-4.512025, 0, 1.632494, 0, 4.2734933, 0, -1.8650606, 0, 
 
 [node name="Arch8" parent="." unique_id=1809540466 instance=ExtResource("2_5rynf")]
 transform = Transform3D(-4.512025, 0, 1.632494, 0, 4.2734933, 0, -1.8650606, 0, -3.9493935, 6.3653245, 0, -15.379329)
-
-[node name="Skelly" parent="." unique_id=948236862 instance=ExtResource("3_gcoie")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1319275, 0, -3.130127)

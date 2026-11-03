@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bdkta7mif5rch"]
+
+[ext_resource type="Texture2D" uid="uid://cw1irqfge6l" path="res://Assets/3D/asset_scenes/round_texture.png" id="1_vh5l6"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_173xj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opj0k"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("1_vh5l6")
+texture_filter = 2
+
+[node name="RoundFloorPlane" type="Node3D" unique_id=1228964870]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=816651179]
+transform = Transform3D(8.357722, 0, 0, 0, -3.6532765e-07, 8.357722, 0, -8.357722, -3.6532765e-07, 0, -0.5554657, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_173xj")
+surface_material_override/0 = SubResource("StandardMaterial3D_opj0k")
