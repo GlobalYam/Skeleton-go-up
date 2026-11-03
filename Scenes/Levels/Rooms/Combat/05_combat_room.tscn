@@ -236,12 +236,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6245079, 0.62588, -29.86139
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479967486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
 
-[node name="torch2" parent="." unique_id=435646502 instance=ExtResource("9_4vfef")]
-transform = Transform3D(1.1648633, 0, 4.452641, 0, 4.60249, 0, -4.452641, 0, 1.1648633, -9.109115, 3.9857025, -18.114958)
-
-[node name="torch3" parent="." unique_id=423591546 instance=ExtResource("9_4vfef")]
-transform = Transform3D(-1.2175193, 0, 4.438533, 0, 4.6024904, 0, -4.438533, 0, -1.2175193, -9.40841, 3.986, 2.384695)
-
 [node name="Decal" type="Decal" parent="." unique_id=1636305110]
 transform = Transform3D(5.447695e-08, 1, 5.2060415e-08, 1.246287, -4.3711392e-08, 1.1910033, 1.2910372, 0, -1.1497205, -17.020973, 6.702858, -11.833179)
 size = Vector3(2, 0.14611816, 2)
@@ -340,3 +334,9 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.6290065, 0.77739996, 0, -0.7774, 
 
 [node name="banner" parent="." unique_id=1898102527 instance=ExtResource("12_br83a")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6695366, 5.774722, -28.589298)
+
+[node name="torch2" parent="." unique_id=423591546 instance=ExtResource("9_4vfef")]
+transform = Transform3D(-1.2982571, 1.9161547e-07, 4.186995, -1.2627076e-07, 4.3836513, -2.3976799e-07, -4.186995, -1.9161547e-07, -1.2982571, -9.200109, 4.065003, 3.2087116)
+
+[node name="torch3" parent="." unique_id=1638958228 instance=ExtResource("9_4vfef")]
+transform = Transform3D(-3.5069826, 1.9161547e-07, 2.630108, 3.8329386e-08, 4.3836513, -2.6826078e-07, -2.630108, -1.9161547e-07, -3.5069826, -5.7051167, 4.065003, 8.02785)
