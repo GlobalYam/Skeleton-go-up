@@ -23,6 +23,9 @@ func enter():
 		# add intensity based on how much excess damage was dealt 
 		var intensity = abs(prop.health.current_health) + default_intensity
 		prop.prop_model.explode(intensity)
+		
+		# Flash the model WHITE, this way shards appear flashing as white
+		prop.flash(0.25, Color.WHITE);
 	
 	get_tree().create_timer(despawn_time).timeout.connect(prop.queue_free)
 
