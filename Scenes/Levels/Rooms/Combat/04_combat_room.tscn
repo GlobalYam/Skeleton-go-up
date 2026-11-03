@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://yhhjeed1le5a"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_avwi5"]
-[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 [ext_resource type="PackedScene" uid="uid://bdkta7mif5rch" path="res://Assets/2D/decals/floor_round_plane.tscn" id="2_g1mvd"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="2_hk5fy"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_gy3fa"]
@@ -10,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_876xo"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="6_rto0w"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="6_yh70u"]
+[ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="7_jm8c7"]
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="8_fatx5"]
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="9_rto0w"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="9_sla8y"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://c00h8kfetiv2f" path="res://Scenes/Characters/Props/pot_04_prop.tscn" id="12_kuyym"]
 [ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="13_t8tdt"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="15_sobyi"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_d86bf"]
 vertices = PackedVector3Array(-14.680907, 10.629143, -22.461948, -14.680907, 10.629143, 13.038052, -14.430907, 10.629143, -21.961948, 14.069093, 10.629143, -22.211948, 3.5690928, 0.37914228, -21.211948, 3.5690928, 0.6291423, -19.711948, 4.3190928, 0.37914228, -19.711948, 5.5690928, 0.37914228, -18.461948, 13.819093, 0.37914228, -21.211948, -5.6809072, 0.37914228, -18.211948, -3.6809072, 0.6291423, -19.711948, -3.6809072, 0.37914228, -21.211948, -13.430907, 0.37914228, -21.211948, 3.0690928, 0.37914228, -15.711948, 1.5690928, 0.6291423, -17.711948, -1.4309072, 0.6291423, -17.711948, -2.9309072, 0.37914228, -15.711948, -13.430907, 0.37914228, 12.788052, 13.819093, 0.37914228, 12.788052, -4.1809072, 0.37914228, -15.711948, 4.3190928, 0.37914228, -15.711948, 5.5690928, 0.37914228, -17.211948, -5.6809072, 0.37914228, -17.211948, -2.9309072, 0.37914228, -19.711948, 2.3190928, 0.37914228, -19.211948, -4.4309072, 10.629143, -17.961948, -3.6809072, 10.629143, -16.711948, -2.6809072, 10.629143, -17.461948, -3.4309072, 10.629143, -18.711948, 2.8190928, 10.629143, -17.961948, 3.5690928, 10.629143, -16.711948, 4.5690928, 10.629143, -17.711948, 3.8190928, 10.629143, -18.711948)
@@ -219,10 +220,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5957891, -20.126295)
 [node name="Doors" type="Node3D" parent="." unique_id=1075517795]
 
 [node name="Door1" parent="Doors" unique_id=1434090731 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.03252, 0.62588, -21.047346)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.077158, 0.2848456, -21.004011)
+
+[node name="RoomBanner" parent="Doors/Door1" unique_id=167270851 instance=ExtResource("7_jm8c7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3840952, 4.658345, -0.72216797)
+
+[node name="RoomBanner2" parent="Doors/Door1" unique_id=214616792 instance=ExtResource("7_jm8c7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.243238, 4.658345, -0.72216797)
 
 [node name="Door2" parent="Doors" unique_id=833000931 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.009565, 0.5507226, -21.254469)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.081633, 0.5507226, -21.038649)
+
+[node name="RoomBanner" parent="Doors/Door2" unique_id=170476345 instance=ExtResource("7_jm8c7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2429, 4.392468, -0.6875305)
+
+[node name="RoomBanner2" parent="Doors/Door2" unique_id=1000512411 instance=ExtResource("7_jm8c7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3844328, 4.392468, -0.6875305)
 
 [node name="pot_v01" parent="." unique_id=1469729929 instance=ExtResource("6_yh70u")]
 transform = Transform3D(-0.93903124, 0, 0.343832, 0, 1, 0, -0.343832, 0, -0.93903124, -12.219992, -0.017730534, -9.456421)
