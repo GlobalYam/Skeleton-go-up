@@ -257,7 +257,7 @@ Built in C4 (`Scripts/Characters/character.gd`):
   overlay ignores texture alpha, so cut-out parts flash as their full shape.
 - **Fade:** a tween on the character fades the alpha to 0, then clears the overlays. A new
   flash restarts it. Tweens follow `Engine.time_scale`, so the model stays fully
-  coloured through the 0.08 s hit stop and fades afterwards.
+  coloured through the 0.02 s hit stop and fades afterwards.
 
 Who calls it, all in `HealthComponent.take_damage()` except the shards:
 

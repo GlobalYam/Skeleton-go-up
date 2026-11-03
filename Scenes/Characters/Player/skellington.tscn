@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="15_k7m8l"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="16_cam3d"]
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="17_stats"]
+[ext_resource type="Script" path="res://Scripts/Characters/Player/player_animation.gd" id="18_anim"]
 
 [sub_resource type="Resource" id="Resource_ujfka"]
 script = ExtResource("3_176hj")
@@ -127,5 +128,8 @@ script = ExtResource("15_k7m8l")
 [node name="StatsComponent" type="Node" parent="." unique_id=1702938461]
 script = ExtResource("17_stats")
 base = ExtResource("3_stats")
+
+[node name="PlayerAnimation" type="Node" parent="."]
+script = ExtResource("18_anim")
 
 [editable path="PlayerModel"]

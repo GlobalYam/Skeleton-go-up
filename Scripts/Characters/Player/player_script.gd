@@ -19,6 +19,7 @@ signal cash_changed(amount: int)
 
 @onready var skeleton: Node3D = %PlayerModel
 @onready var inventory_manager: InventoryManager = $InventoryManager
+@onready var animation: PlayerAnimation = $PlayerAnimation
 
 var cash: int = 0
 
@@ -78,9 +79,12 @@ func kill() -> void:
 
 # Called by the states that are allowed to attack (idle, move)
 func attack():
+	# Clicks during the weapon's cooldown do nothing, so the swing only plays for a real attack
+	if not player_weapon.can_attack:
+		return
 	DebugUI.print("Attack")
-	
 	player_weapon.attack(get_aim_direction())
+	animation.play_attack()
 
 ## World-space direction from the player toward screen_pos, by default the mouse cursor.
 ## Uses the screen offset from the player, corrected for the camera's tilt.

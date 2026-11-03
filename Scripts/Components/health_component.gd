@@ -49,7 +49,7 @@ func take_damage(amount: float) -> void:
 		character.flash(0.5, Color.RED)
 		
 		died.emit()
-		HitStopManager.hit_stop(0.08)
+		HitStopManager.hit_stop(0.02)
 		
 		return
 	
@@ -58,7 +58,7 @@ func take_damage(amount: float) -> void:
 	if _stance_damage >= stats.total.stance:
 		_stance_damage = 0.0
 		staggered.emit()
-		HitStopManager.hit_stop(0.08)
+		HitStopManager.hit_stop(0.02)
 		
 		# Flash the model RED for a moment after a hit
 		character.flash(0.25, Color.RED)

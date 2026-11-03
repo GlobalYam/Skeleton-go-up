@@ -24,6 +24,7 @@ manager, health, interaction, and the entire game UI.
 | `InventoryManager` | Equipment and 16-slot storage |
 | `WeaponComponent` | Spawns the attack |
 | `HealthComponent` | Current health: damage, healing, stagger, death |
+| `PlayerAnimation` | Drives the model's walk animations from the movement, see below |
 
 The player body is on layer 2 (Player) and masks 125: World, Enemy, NPC,
 Interactable, Loot, and Hazard. It does not mask the Components layer.
@@ -95,8 +96,55 @@ Movement details:
   `PlayerIdle` and `PlayerMove` call it every physics frame, so the player always
   looks where it aims, whichever way it walks. Hurt, death and dash do not call
   it: the dash keeps its spin, and facing resumes when it ends.
-- The player has no walk, idle, hurt, death, or attack animation playback code.
-  Movement is a sliding model plus rotation; the attack has its own swing sprite.
+- Walk and swing animations are driven by `PlayerAnimation`, see
+  [Animation](#animation). There is no hurt or death animation playback yet.
+
+### Animation
+
+The model scene (`Assets/Skeleton/skeleton.tscn`) has one `AnimationTree`,
+`AnimationBlendTree`, under its `AnimationPlayer`:
+
+```text
+output <- Attack (OneShot, right arm and spine) <- LocoMotion (BlendSpace2D)
+                                                <- AttackAnim (Attack clip)
+```
+
+`LocoMotion` has `idle` at (0, 0), `run` at (0, 1), `RunBack` at (0, -1),
+`StrafeRight` at (1, 0) and `StrafeLeft` at (-1, 0): x is sideways (+ right), y
+is forward (+ ahead). Its sync mode keeps the four 0.73 s walk clips in step
+when they blend.
+
+`PlayerAnimation` (`Scripts/Characters/Player/player_animation.gd`), a child of
+the player, sets `parameters/LocoMotion/blend_position` every frame:
+
+- The velocity is measured against the model's own axes, because the model faces
+  the cursor, not the way it walks. The model's front is `+Z` and **its right
+  hand is on `-X`**. The axes are normalized, so the model's scale does not
+  matter.
+- It is divided by `total.move_speed`, so walking lands on the edge of the blend
+  space (the full clip), and limited to length 1, so the faster dash stays
+  inside. Diagonals land between two clips, for example forward-right is about
+  (0.71, 0.71), half `run` and half `StrafeRight`.
+- The blend follows with `move_toward` at `blend_speed` (export, default 16
+  units per second, so about 0.06 s from idle to running). The velocity changes at
+  once, and without this the animation would jump.
+- It only reads the velocity: facing is `Player.face_aim()`, movement is the
+  states. It finds the tree under `%PlayerModel` itself, and looks the model up
+  by unique name because the player's own `@onready` variables are not set yet
+  when this child is ready.
+
+The swing plays on the upper body only, over whatever the legs are doing:
+
+- `Player.attack()` returns at once while `player_weapon.can_attack` is false,
+  so a click during the cooldown neither attacks nor restarts the swing. When the
+  weapon does attack, it calls `PlayerAnimation.play_attack()`, which sets
+  `parameters/Attack/request` to `ONE_SHOT_REQUEST_FIRE`.
+- The `Attack` OneShot's bone filter is the right arm, hand and fingers, the right
+  shoulder and `spine_001` to `spine_003`. Those bones play the `Attack` clip
+  (0.1 s); the legs, left arm and head keep the walk from `LocoMotion`.
+- The OneShot has no fade in or out; it ends when the clip ends.
+- The model faces the cursor, and the attack goes toward the cursor, so the swing
+  always points where the attack lands.
 
 ### Collision asymmetry
 
