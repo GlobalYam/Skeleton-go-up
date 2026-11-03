@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dyu8awam2u4am"]
 
 [ext_resource type="PackedScene" uid="uid://b5bi3cojq7n3l" path="res://Assets/3D/import/bat/bat.glb" id="1_lmpqs"]
+[ext_resource type="Material" uid="uid://d5h8s76q0cg5" path="res://Assets/3D/import/bat/bat_material.tres" id="2_b1ib0"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lmpqs"]
 animation = &"attack"
@@ -90,21 +91,24 @@ graph_offset = Vector2(-245, -224)
 
 [node name="bat" unique_id=703568478 instance=ExtResource("1_lmpqs")]
 
-[node name="Skeleton3D" parent="bat" parent_id_path=PackedInt32Array(1743314611) index="0" unique_id=796962596]
-bones/0/position = Vector3(0, -0.016801313, 0)
-bones/0/rotation = Quaternion(0.4117273, 1.0863625e-07, 4.476069e-08, 0.9113071)
+[node name="Skeleton3D" parent="bat" parent_id_path=PackedInt32Array(297499287) index="0" unique_id=1932099501]
+bones/0/position = Vector3(0, 0.026327819, 0)
+bones/0/rotation = Quaternion(0.3959288, 1.09467635e-07, 4.6625566e-08, 0.91828126)
 bones/1/rotation = Quaternion(-0.20128298, -1.16769435e-07, -2.3994794e-08, 0.97953314)
-bones/2/rotation = Quaternion(-0.07594727, 8.107606e-15, -5.088215e-15, 0.99711186)
-bones/3/rotation = Quaternion(-0.35631922, -0.43839929, -0.59116036, 0.5756493)
-bones/4/rotation = Quaternion(0.34102017, 0.6699544, 0.26359478, 0.6044702)
-bones/5/rotation = Quaternion(0.3879614, -0.25256813, -0.5782849, 0.6717753)
-bones/6/rotation = Quaternion(0.3750494, 0.20400803, -0.19745961, 0.8824559)
-bones/7/rotation = Quaternion(-0.35631934, 0.4383991, 0.59116036, 0.5756494)
-bones/8/rotation = Quaternion(0.34102008, -0.6699544, -0.26359475, 0.60447013)
-bones/9/rotation = Quaternion(0.490054, 0.30030438, 0.5800237, 0.5772667)
-bones/10/rotation = Quaternion(0.3737166, -0.20388056, 0.19778453, 0.88297796)
+bones/2/rotation = Quaternion(-0.011906331, 8.581155e-15, -5.9426946e-15, 0.99992913)
+bones/3/rotation = Quaternion(-0.3227698, -0.41487858, -0.6706248, 0.5234099)
+bones/4/rotation = Quaternion(0.43925273, 0.681004, 0.13675846, 0.56972605)
+bones/5/rotation = Quaternion(0.37636054, -0.33620903, -0.5709651, 0.64754546)
+bones/6/rotation = Quaternion(0.3632199, 0.2400458, -0.21496196, 0.8742086)
+bones/7/rotation = Quaternion(-0.32276994, 0.4148784, 0.6706247, 0.52340996)
+bones/8/rotation = Quaternion(0.43925273, -0.68100405, -0.13675845, 0.56972605)
+bones/9/rotation = Quaternion(0.3900966, 0.34216252, 0.5727851, 0.6345602)
+bones/10/rotation = Quaternion(0.36300573, -0.24000783, 0.21499214, 0.8743006)
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1846923304) index="0" unique_id=257395924]
+[node name="bat_geo" parent="bat/Skeleton3D" index="0" unique_id=1169837320]
+material_override = ExtResource("2_b1ib0")
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1683861100) index="0" unique_id=257395924]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")
