@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://bdwflp3tt7kot" path="res://Scripts/Characters/Enemies/enemy_animation.gd" id="12_anim"]
 [ext_resource type="Script" uid="uid://bsifulg6h7ily" path="res://Scripts/Characters/Enemies/states/enemy_recovery.gd" id="13_recovery"]
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
+[ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_5vm3k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ghost"]
 size = Vector3(1, 2, 1)
@@ -78,4 +79,8 @@ death_animation = "death"
 death_end_animation = ""
 strike_frame = 34
 
+[node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("15_5vm3k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
 [connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
+[connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]
