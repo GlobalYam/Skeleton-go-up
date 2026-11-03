@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_bjdc4"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_ekbj4"]
+[ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_gbvvc"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="3_k4ukw"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="3_wipix"]
-[ext_resource type="PackedScene" uid="uid://c5wohpo6566ib" path="res://Scenes/Characters/Enemies/ghost_enemy.tscn" id="4_de8hr"]
 [ext_resource type="PackedScene" uid="uid://cwqkt6n62onxr" path="res://Assets/3D/asset_scenes/pillar_destroyed.tscn" id="4_gbvvc"]
 [ext_resource type="PackedScene" uid="uid://45ew17o42l0y" path="res://Assets/3D/asset_scenes/pillar_damaged.tscn" id="5_0cp3m"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="5_de8hr"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_k4ukw"]
+[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="11_0cp3m"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
@@ -18,11 +19,14 @@ polygons = [PackedInt32Array(4, 3, 0), PackedInt32Array(0, 3, 2), PackedInt32Arr
 [node name="BossRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_bjdc4")
 
+[node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_gbvvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.740191, 0, 2.4126596, -3.0689065)
+
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.8952)
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9923679, -3.566)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9923679, -2.8989944)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1076165354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 23.093271)
@@ -66,7 +70,7 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, -0.29244268)
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 7, 1, -10)
 
 [node name="foreboding_statue" parent="_Meshes" unique_id=1893705120 instance=ExtResource("6_k4ukw")]
-transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0.18563843, -23.520512, -58.934956)
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0.18563843, -23.520512, -49.04856)
 
 [node name="Floor" type="CSGCylinder3D" parent="_Meshes" unique_id=32301995]
 material_override = ExtResource("2_ekbj4")
@@ -201,8 +205,5 @@ size = Vector3(3.5525055, 3.6883545, 1)
 
 [node name="_Enemies" type="Node3D" parent="." unique_id=713307674]
 
-[node name="Ghost" parent="_Enemies" unique_id=1146705824 instance=ExtResource("4_de8hr")]
-transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, -3.8913116, 1.5000038, -18.65426)
-
-[node name="Ghost2" parent="_Enemies" unique_id=217096798 instance=ExtResource("4_de8hr")]
-transform = Transform3D(-0.99999994, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -0.99999994, 3.78298, 1.5000038, -18.386662)
+[node name="Door" parent="." unique_id=1838685819 instance=ExtResource("11_0cp3m")]
+transform = Transform3D(2.0867379, 0, 0, 0, 2.0867379, 0, 0, 0, 2.0867379, 0, 1.0152014, -24.075026)
