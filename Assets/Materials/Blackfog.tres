@@ -1,0 +1,4 @@
+[gd_resource type="FogMaterial" format=3 uid="uid://c1hqmvjwika1d"]
+
+[resource]
+albedo = Color(0, 0, 0, 1)
