@@ -16,7 +16,11 @@ _load_rooms_from_path("res://Resources/Rooms/")
 ```
 
 That function clears `room_pool` and recursively scans the folder. Every `.tres`
-or `.res` file whose loaded resource `is RoomData` is appended to the pool. It
+or `.res` file whose loaded resource `is RoomData` is appended to the pool. In
+an exported game the folder holds `name.tres.remap` files instead (Godot converts
+resources on export), so the scan drops the `.remap` ending before checking the
+name; `ItemRegistery` does the same for items. Without that, an exported build
+has no rooms and the hub door cannot start a run. It
 does not read a hand-authored list. The exported `room_pool` array serialized in
 `Scenes/Managers/run_manager.tscn` is overwritten at startup.
 

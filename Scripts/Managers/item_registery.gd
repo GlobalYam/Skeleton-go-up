@@ -35,6 +35,8 @@ func _scan(path: String) -> void:
 	dir.list_dir_begin()
 	var entry := dir.get_next()
 	while entry != "":
+		# Exported games keep converted resources as "name.tres.remap"; loading "name.tres" still works
+		entry = entry.trim_suffix(".remap")
 		var full := path.path_join(entry)
 		if dir.current_is_dir():
 			if not entry.begins_with("."):
