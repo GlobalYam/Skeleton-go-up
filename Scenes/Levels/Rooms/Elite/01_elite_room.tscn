@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_8t51v"]
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_sfh5g"]
 [ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_ol7x8"]
+[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="6_sfh5g"]
+[ext_resource type="PackedScene" uid="uid://b7dksue5eyrtg" path="res://Assets/3D/asset_scenes/planks.tscn" id="8_4wytv"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvm0g"]
@@ -91,7 +93,7 @@ script = ExtResource("1_nn34c")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.176691, 0)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=544977720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8779907, 0.3532174, 16.3689)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.482789, 0.3532174, 15.732489)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_8t51v")]
 transform = Transform3D(1.8450191, 0, 0, 0, 1, 0, 0, 0, 1.8450191, 0.049552917, 0.6579315, -7.7298946)
@@ -119,29 +121,43 @@ transform = Transform3D(-0.46827692, 0, -0.026879251, 0, 0.45900002, 0, 0.027952
 
 [node name="_meshes" type="Node3D" parent="." unique_id=506752233]
 
-[node name="Arch" parent="_meshes" unique_id=1690111666 instance=ExtResource("2_5rynf")]
+[node name="Door" parent="_meshes" unique_id=1838685819 instance=ExtResource("6_sfh5g")]
 transform = Transform3D(4.5116425, 0, 1.6333061, 0, 4.273494, 0, -1.8659873, 0, 3.9490583, -6.3675537, 0, -15.378021)
 
 [node name="Arch2" parent="_meshes" unique_id=34935202 instance=ExtResource("2_5rynf")]
-transform = Transform3D(4.5116425, 0, 1.6333061, 0, 4.273494, 0, -1.8659873, 0, 3.9490583, 6.36849, 0, 15.415581)
+transform = Transform3D(-4.5116425, 0, -1.6333065, 0, 4.273494, 0, 1.8659877, 0, -3.949058, 6.36849, 0, 15.415581)
 
-[node name="Arch3" parent="_meshes" unique_id=1423432970 instance=ExtResource("2_5rynf")]
+[node name="planks6" parent="_meshes/Arch2" unique_id=434487202 instance=ExtResource("8_4wytv")]
+transform = Transform3D(1.2363183, 0, 0, 0, 1.0000004, 0, 0, 0, 0.830742, 0, 0, 0)
+
+[node name="Door3" parent="_meshes" unique_id=323524903 instance=ExtResource("6_sfh5g")]
 transform = Transform3D(1.8399942, 0, 3.958392, 0, 4.273494, 0, -4.522305, 0, 1.6105536, -15.432722, 0, -6.2605333)
 
+[node name="planks3" parent="_meshes" unique_id=1163419250 instance=ExtResource("8_4wytv")]
+transform = Transform3D(1.8399932, 0, 3.9583924, 0, 4.273494, 0, -4.5223055, 0, 1.6105525, -15.432722, 0, -6.2605333)
+
 [node name="Arch4" parent="_meshes" unique_id=685372278 instance=ExtResource("2_5rynf")]
-transform = Transform3D(1.8399942, 0, 3.958392, 0, 4.273494, 0, -4.522305, 0, 1.6105536, 15.433659, 0, 6.298093)
+transform = Transform3D(-1.8399945, 0, -3.9583917, 0, 4.273494, 0, 4.522305, 0, -1.610554, 15.433659, 0, 6.298093)
 
 [node name="Arch5" parent="_meshes" unique_id=290247170 instance=ExtResource("2_5rynf")]
 transform = Transform3D(-1.8979957, 0, 3.9373531, 0, 4.2734933, 0, -4.4982696, 0, -1.6613238, -15.350697, 0, 6.4960384)
 
+[node name="planks4" parent="_meshes/Arch5" unique_id=718948832 instance=ExtResource("8_4wytv")]
+
+[node name="planks2" parent="_meshes" unique_id=2078618394 instance=ExtResource("8_4wytv")]
+transform = Transform3D(-1.8399943, 0, -3.7784338, 0, 4.273495, 0, 4.522306, 0, -2.1535738, 15.433662, 0, 6.298094)
+
 [node name="Arch6" parent="_meshes" unique_id=83251943 instance=ExtResource("2_5rynf")]
-transform = Transform3D(-1.8979957, 0, 3.9373531, 0, 4.2734933, 0, -4.4982696, 0, -1.6613238, 15.351633, 0, -6.458479)
+transform = Transform3D(1.8979954, 0, -3.9373534, 0, 4.2734933, 0, 4.4982696, 0, 1.6613234, 15.351633, 0, -6.458479)
+
+[node name="planks3" parent="_meshes/Arch6" unique_id=705587969 instance=ExtResource("8_4wytv")]
+transform = Transform3D(1.0736376, 0, 0, 0, 1.0000006, 0, 0, 0, 0.9396868, 0, 0, 0)
 
 [node name="Arch7" parent="_meshes" unique_id=1053619418 instance=ExtResource("2_5rynf")]
 transform = Transform3D(-4.512025, 0, 1.632494, 0, 4.2734933, 0, -1.8650606, 0, -3.9493935, -6.364388, 0, 15.416888)
 
-[node name="Arch8" parent="_meshes" unique_id=1809540466 instance=ExtResource("2_5rynf")]
-transform = Transform3D(-4.512025, 0, 1.632494, 0, 4.2734933, 0, -1.8650606, 0, -3.9493935, 6.3653245, 0, -15.379329)
+[node name="Door2" parent="_meshes" unique_id=258900105 instance=ExtResource("6_sfh5g")]
+transform = Transform3D(4.512025, 0, -1.6324943, 0, 4.2734933, 0, 1.8650609, 0, 3.9493933, 6.3653245, 0, -15.379329)
 
 [node name="floor" type="MeshInstance3D" parent="_meshes" unique_id=811561542]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50801086, 0)
@@ -168,11 +184,11 @@ radius = 20.4
 height = 1.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_collision" unique_id=1298718275]
+visible = false
 navigation_mesh = SubResource("NavigationMesh_ae80x")
 
 [node name="floor_col" type="CSGCylinder3D" parent="_collision/NavigationRegion3D" unique_id=1148024385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50801086, 0)
-visible = false
 use_collision = true
 radius = 20.4
 height = 1.0

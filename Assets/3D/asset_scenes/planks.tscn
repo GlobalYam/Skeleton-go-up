@@ -19,7 +19,7 @@ animation = &"plank_open_anim"
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ysuio"]
-advance_mode = 2
+advance_condition = &"clear_room"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w4hpf"]
 advance_mode = 2
@@ -41,6 +41,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_bpvb2")
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")
+parameters/conditions/clear_room = false
 
 [node name="Arch" parent="." index="2" unique_id=1690111666 instance=ExtResource("3_2o36w")]
 visible = false
