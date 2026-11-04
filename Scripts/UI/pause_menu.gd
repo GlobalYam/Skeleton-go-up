@@ -31,10 +31,10 @@ func _on_settings_button_pressed() -> void:
 
 
 func _on_quit_button_pressed() -> void:
-	if RunManager.is_run_active:
-		quit_warning.show()
-		button_container.hide()
-		return
+	#if RunManager.is_run_active:
+		#quit_warning.show()
+		#button_container.hide()
+		#return
 	SaveManager.save_game(1)
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
