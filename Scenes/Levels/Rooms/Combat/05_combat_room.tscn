@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://onylxgonx0qy"]
 
-[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="1_4kf23"]
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_lu774"]
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_8sfmg"]
 [ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_4555e"]
@@ -245,9 +244,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=763304750]
 navigation_mesh = SubResource("NavigationMesh_saldv")
-
-[node name="arch_02" parent="." unique_id=1690111666 instance=ExtResource("1_4kf23")]
-transform = Transform3D(2.44, 0, 0, 0, 2.51625, 0, 0, 0, 1.525, 0.7774105, 0, 16.916319)
 
 [node name="05_combat_room2" type="Node3D" parent="." unique_id=2019903568]
 
