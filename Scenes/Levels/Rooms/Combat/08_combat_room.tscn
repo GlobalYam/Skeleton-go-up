@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="8_echxs"]
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="10_1s1x4"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="11_8mfbp"]
+[ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="15_d1llg"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_llk65"]
@@ -338,7 +339,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.505, 0, -3.5087163)
 [node name="gargoyles" type="Node3D" parent="Model" unique_id=1478408929]
 
 [node name="Gargoyle4" parent="Model/gargoyles" unique_id=1286369716 instance=ExtResource("4_1jd5j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.90481e-05, 0, -17.766813)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.90481e-05, 0.34320468, -17.766813)
 
 [node name="Gargoyle6" parent="Model/gargoyles" unique_id=1893705120 instance=ExtResource("4_1jd5j")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.65082, 0, 0.00012292543)
@@ -354,3 +355,6 @@ transform = Transform3D(1.4719131, 0, 0, 0, 1.4719131, 0, 0, 0, 1.4719131, -3.38
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2052381114]
 navigation_mesh = SubResource("NavigationMesh_ae80x")
+
+[node name="platform" parent="." unique_id=1595994685 instance=ExtResource("15_d1llg")]
+transform = Transform3D(0.30631852, 0, 0, 0, 0.30631852, 0, 0, 0, 0.30631852, 0, 0.041057825, -18.090536)
