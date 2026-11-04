@@ -13,8 +13,7 @@ radial_accel_max = 0.009997765
 tangential_accel_min = -2.2351742e-06
 tangential_accel_max = 0.19999775
 damping_max = 0.1
-scale_min = 0.01
-scale_max = 0.049999997
+scale_max = 2.0
 collision_mode = 2
 
 [sub_resource type="Gradient" id="Gradient_3qwku"]
@@ -32,10 +31,12 @@ alpha_scissor_threshold = 0.897
 alpha_antialiasing_mode = 0
 shading_mode = 0
 albedo_texture = SubResource("GradientTexture2D_d86bf")
+heightmap_scale = 0.1
+billboard_mode = 1
 
 [sub_resource type="QuadMesh" id="QuadMesh_ae80x"]
 material = SubResource("StandardMaterial3D_akqfp")
-size = Vector2(5, 5)
+size = Vector2(0.1, 0.1)
 
 [node name="torch2" unique_id=423591546 instance=ExtResource("1_3qwku")]
 
@@ -43,6 +44,7 @@ size = Vector2(5, 5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41178915, 0)
 amount = 10
 lifetime = 6.37
+preprocess = 15.0
 speed_scale = 0.05
 transform_align = 1
 transform_align_channel_filter = 1

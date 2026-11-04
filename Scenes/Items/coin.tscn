@@ -1,5 +1,12 @@
 [gd_scene format=3 uid="uid://fgcdnwrdbmex"]
 
 [ext_resource type="PackedScene" uid="uid://bgr70g5o1vysu" path="res://Assets/3D/import/coin/coin.glb" id="1_1qb6n"]
+[ext_resource type="Texture2D" uid="uid://bcpbbs5yc50ev" path="res://Assets/3D/import/coin/coin_DefaultMaterial_BaseColor.png" id="2_6ldys"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7ppx"]
+albedo_texture = ExtResource("2_6ldys")
 
 [node name="coin2" unique_id=360911878 instance=ExtResource("1_1qb6n")]
+
+[node name="coin" parent="." index="0" unique_id=1429401611]
+material_override = SubResource("StandardMaterial3D_s7ppx")

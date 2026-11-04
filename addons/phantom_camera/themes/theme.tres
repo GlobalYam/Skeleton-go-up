@@ -88,6 +88,7 @@ Button/colors/icon_hover_color = Color(0.0784314, 0.109804, 0.129412, 1)
 Button/colors/icon_hover_pressed_color = Color(0.227451, 0.72549, 0.603922, 1)
 Button/colors/icon_normal_color = Color(0.0784314, 0.109804, 0.129412, 1)
 Button/colors/icon_pressed_color = Color(0.227451, 0.72549, 0.603922, 1)
+Button/fonts/font = ExtResource("1_5rtjh")
 Button/styles/focus = SubResource("StyleBoxFlat_ek0y3")
 Button/styles/hover = ExtResource("2_du6h5")
 Button/styles/hover_pressed = null

@@ -298,7 +298,7 @@ Important resource roots:
 | Player falls through the room | Missing floor collision |
 | Enemy stands still | Missing/broken `NavigationRegion3D` or no baked navigation mesh |
 | Room never opens doors | An enemy is present but not a class `Enemy`, or its `killed` signal is not reaching `BaseRoom` |
-| Door has no icon | `RoomData.reward_icon` is empty, which is allowed |
+| Can't see where a door leads | The door has no `RoomBanner` children; doors themselves are invisible unless the debug menu is open |
 | Inventory changes vanish after quitting mid-run | The pause-menu quit path warns and does not save; only a hub quit or `RunManager.end_run()` saves |
 | Settings do nothing | Settings are not implemented |
 

@@ -1,38 +1,28 @@
 [gd_scene format=3 uid="uid://bb4pcfwevkwj8"]
 
-[ext_resource type="PackedScene" uid="uid://cnqmaxw4wmh1q" path="res://Assets/3D/import/pots/broken_pots_scenes/pot_02_broken.tscn" id="1_ii7uq"]
-[ext_resource type="PackedScene" uid="uid://b0girl0o0iubq" path="res://Assets/3D/import/pots/broken_pots_scenes/pot_01_broken.tscn" id="2_fba06"]
-[ext_resource type="PackedScene" uid="uid://cjij0kv7hw2i7" path="res://Assets/3D/import/pots/broken_pots_scenes/pot_03_broken.tscn" id="3_0pwmw"]
-[ext_resource type="PackedScene" uid="uid://1sd5q6o1p56c" path="res://Assets/3D/import/pots/broken_pots_scenes/pot_04_broken.tscn" id="4_1qxgx"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="1_fba06"]
+[ext_resource type="PackedScene" uid="uid://crwj8253iypdn" path="res://Assets/Skeleton/skeleton_broken/skeleton_broken.tscn" id="1_ii7uq"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ae80x"]
-size = Vector3(1.9958496, 0.49609375, 2.0029297)
+size = Vector3(15.6936035, 0.5, 16.314697)
 
 [node name="sandbox" type="Node3D" unique_id=366949707]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1555678951]
 transform = Transform3D(7.8510566, 0, 0, 0, 1, 0, 0, 0, 8.165661, 0, 0, 0)
+material_override = ExtResource("1_fba06")
 mesh = SubResource("PlaneMesh_ae80x")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=215797317]
-transform = Transform3D(7.8510566, 0, 0, 0, 1, 0, 0, 0, 8.165661, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1141000283]
-transform = Transform3D(1.0000017, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25195313, 0)
+transform = Transform3D(1.0000017, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_ae80x")
 
-[node name="Node3D" parent="." unique_id=2013153726 instance=ExtResource("1_ii7uq")]
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=490551216]
-transform = Transform3D(0.97282785, 0.02401976, -0.23028031, -1.110223e-16, 0.99460405, 0.10374378, 0.23152961, -0.100924835, 0.96757853, 0, 1.436219, 6.461914)
+transform = Transform3D(0.9987709, 0.0051420704, -0.049297642, -1.11022296e-16, 0.99460405, 0.10374379, 0.04956509, -0.103616275, 0.9933816, -0.27462387, 1.436219, 5.026384)
+fov = 24.382566
 
-[node name="pot_01_broken" parent="." unique_id=1298756378 instance=ExtResource("2_fba06")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0155945, -0.00390625, 1.001709)
-
-[node name="pot_03_broken" parent="." unique_id=541604219 instance=ExtResource("3_0pwmw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.695404, -0.00390625, -0.76916504)
-
-[node name="pot_04_broken" parent="." unique_id=161557655 instance=ExtResource("4_1qxgx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5412445, -0.00390625, 1.885498)
+[node name="skeleton_broken" parent="." unique_id=572600463 instance=ExtResource("1_ii7uq")]

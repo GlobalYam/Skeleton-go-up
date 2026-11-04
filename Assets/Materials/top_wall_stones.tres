@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://nmb2y2o2bsx4"]
+
+[ext_resource type="Texture2D" uid="uid://c0htjxy6ofwxx" path="res://Assets/3D/import/hub/wall_stones_color.png" id="1_7pcvh"]
+
+[resource]
+shading_mode = 0
+albedo_texture = ExtResource("1_7pcvh")

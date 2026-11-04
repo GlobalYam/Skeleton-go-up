@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d5h8s76q0cg5"]
+
+[ext_resource type="Texture2D" uid="uid://crd4ltxw7n01q" path="res://Assets/3D/import/bat/bat_base_color_light.png" id="1_f4jjr"]
+
+[resource]
+shading_mode = 0
+albedo_texture = ExtResource("1_f4jjr")
+texture_filter = 2

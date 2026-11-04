@@ -217,6 +217,8 @@ func _recursive_scan(path: String) -> void:
 				file_name = dir.get_next()
 				continue
 			
+			# Exported games keep converted resources as "name.tres.remap"; loading "name.tres" still works
+			file_name = file_name.trim_suffix(".remap")
 			var full_path = path + "/" + file_name
 			if dir.current_is_dir():
 				_recursive_scan(full_path)

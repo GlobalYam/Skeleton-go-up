@@ -20,29 +20,27 @@ switch_mode = 2
 advance_condition = &"is_hit"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xg4tf"]
-xfade_time = 0.5
+xfade_time = 0.2
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ae80x"]
 states/End/position = Vector2(483, 140)
 states/Start/position = Vector2(188, 140)
-states/hit/node = SubResource("AnimationNodeAnimation_jpjwl")
-states/hit/position = Vector2(344, -20)
+states/hurt/node = SubResource("AnimationNodeAnimation_jpjwl")
+states/hurt/position = Vector2(344, -20)
 states/idle/node = SubResource("AnimationNodeAnimation_k06nj")
 states/idle/position = Vector2(344, 140)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_1fjtn"), "idle", "End", SubResource("AnimationNodeStateMachineTransition_3j5hp"), "idle", "hit", SubResource("AnimationNodeStateMachineTransition_vxgsc"), "hit", "idle", SubResource("AnimationNodeStateMachineTransition_xg4tf")]
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_1fjtn"), "idle", "End", SubResource("AnimationNodeStateMachineTransition_3j5hp"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_vxgsc"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_xg4tf")]
 graph_offset = Vector2(-341, -81)
 
 [node name="training_dummy" unique_id=793531259 instance=ExtResource("1_jpjwl")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." index="0" unique_id=1374229921]
-
-[node name="Skeleton3D" parent="arms_rig" parent_id_path=PackedInt32Array(898129515) index="0" unique_id=674725701]
+[node name="Skeleton3D" parent="arms_rig" parent_id_path=PackedInt32Array(172844290) index="0" unique_id=1095485313]
 bones/0/rotation = Quaternion(0.54924995, -0.4975685, -0.49756855, -0.45075014)
 bones/1/rotation = Quaternion(0.56650025, 0.47845197, 0.49257332, -0.4555577)
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(2067642132) index="0" unique_id=1692343451]
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(21979293) index="0" unique_id=1692343451]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")

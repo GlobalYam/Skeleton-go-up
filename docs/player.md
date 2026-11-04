@@ -24,6 +24,7 @@ manager, health, interaction, and the entire game UI.
 | `InventoryManager` | Equipment and 16-slot storage |
 | `WeaponComponent` | Spawns the attack |
 | `HealthComponent` | Current health: damage, healing, stagger, death |
+| `PlayerAnimation` | Drives the model's walk animations from the movement, see below |
 
 The player body is on layer 2 (Player) and masks 125: World, Enemy, NPC,
 Interactable, Loot, and Hazard. It does not mask the Components layer.
@@ -86,7 +87,7 @@ This looks diagonal in world X/Z, but the game uses a fixed camera looking from
 `D` is screen-right. The mapping is **constructed for this fixed isometric
 angle**, not computed from the camera each frame. Rotating the camera rig would
 make movement disagree with the screen. The player body itself never yaws; the
-`skeleton` child is rotated to face movement.
+`skeleton` child is rotated to face the cursor (see `face_aim()` below).
 
 Movement details:
 
@@ -96,11 +97,61 @@ Movement details:
   once per physics frame. In practice the player stops almost immediately.
 - Gravity is applied when not on the floor. There is no jump.
 - `move_and_slide()` is called in `Player._physics_process`.
-- The skeleton turns toward the velocity vector using `look_at`. The model's
-  front is `+Z`, so the code targets `skeleton.position - velocity`. The model is
-  only turned while velocity is non-zero.
-- The player has no walk, idle, hurt, death, or attack animation playback code.
-  Movement is a sliding model plus rotation; the attack has its own swing sprite.
+- `move()` does not turn the model. `Player.face_aim()` does: it turns the
+  skeleton toward `get_aim_direction()` (the cursor) with `look_at`, instantly.
+  The model's front is `+Z`, so the code targets `skeleton.position - aim`.
+  `PlayerIdle` and `PlayerMove` call it every physics frame, so the player always
+  looks where it aims, whichever way it walks. Hurt, death and dash do not call
+  it: the dash keeps its spin, and facing resumes when it ends.
+- Walk and swing animations are driven by `PlayerAnimation`, see
+  [Animation](#animation). There is no hurt or death animation playback yet.
+
+### Animation
+
+The model scene (`Assets/Skeleton/skeleton.tscn`) has one `AnimationTree`,
+`AnimationBlendTree`, under its `AnimationPlayer`:
+
+```text
+output <- Attack (OneShot, right arm and spine) <- LocoMotion (BlendSpace2D)
+                                                <- AttackAnim (Attack clip)
+```
+
+`LocoMotion` has `idle` at (0, 0), `run` at (0, 1), `RunBack` at (0, -1),
+`StrafeRight` at (1, 0) and `StrafeLeft` at (-1, 0): x is sideways (+ right), y
+is forward (+ ahead). Its sync mode keeps the four 0.73 s walk clips in step
+when they blend.
+
+`PlayerAnimation` (`Scripts/Characters/Player/player_animation.gd`), a child of
+the player, sets `parameters/LocoMotion/blend_position` every frame:
+
+- The velocity is measured against the model's own axes, because the model faces
+  the cursor, not the way it walks. The model's front is `+Z` and **its right
+  hand is on `-X`**. The axes are normalized, so the model's scale does not
+  matter.
+- It is divided by `total.move_speed`, so walking lands on the edge of the blend
+  space (the full clip), and limited to length 1, so the faster dash stays
+  inside. Diagonals land between two clips, for example forward-right is about
+  (0.71, 0.71), half `run` and half `StrafeRight`.
+- The blend follows with `move_toward` at `blend_speed` (export, default 16
+  units per second, so about 0.06 s from idle to running). The velocity changes at
+  once, and without this the animation would jump.
+- It only reads the velocity: facing is `Player.face_aim()`, movement is the
+  states. It finds the tree under `%PlayerModel` itself, and looks the model up
+  by unique name because the player's own `@onready` variables are not set yet
+  when this child is ready.
+
+The swing plays on the upper body only, over whatever the legs are doing:
+
+- `Player.attack()` returns at once while `player_weapon.can_attack` is false,
+  so a click during the cooldown neither attacks nor restarts the swing. When the
+  weapon does attack, it calls `PlayerAnimation.play_attack()`, which sets
+  `parameters/Attack/request` to `ONE_SHOT_REQUEST_FIRE`.
+- The `Attack` OneShot's bone filter is the right arm, hand and fingers, the right
+  shoulder and `spine_001` to `spine_003`. Those bones play the `Attack` clip
+  (0.1 s); the legs, left arm and head keep the walk from `LocoMotion`.
+- The OneShot has no fade in or out; it ends when the clip ends.
+- The model faces the cursor, and the attack goes toward the cursor, so the swing
+  always points where the attack lands.
 
 ### Collision asymmetry
 
@@ -142,12 +193,13 @@ or dead) and to Death on `died`, from any state.
 ### Idle
 
 - Zeroes velocity on entry.
+- Faces the cursor every physics frame (`face_aim()`).
 - Left mouse button (`attack`) calls `Player.attack()`.
 - Any movement input transitions to `Move`.
 
 ### Move
 
-- Calls `player.move()` every physics frame.
+- Faces the cursor and calls `player.move()` every physics frame.
 - Left mouse button attacks.
 - If velocity becomes exactly `Vector3.ZERO`, transitions to `Idle`.
 - `Space` transitions to `Dash`.
@@ -158,7 +210,9 @@ or dead) and to Death on `died`, from any state.
   nothing.
 - Locks direction and speed on entry:
   - direction is the current input direction;
-  - if no input, the skeleton's front (`+Z`) is used;
+  - if no input, the skeleton's front (`+Z`) is used. Since the dash is only
+    entered from `Move`, a direction is almost always held; the fallback only
+    applies if the key is released in the same frame;
   - speed is `total.move_speed + 20` (30 by default).
 - The timer is advanced by `10 * delta` and compared to `dash_time = 2`. This
   makes the dash last **about 0.2 seconds**, not 2 seconds. This is tracked as

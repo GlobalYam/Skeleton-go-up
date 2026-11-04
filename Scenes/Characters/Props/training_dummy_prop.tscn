@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bdxt80eqe67kq"]
+
+[ext_resource type="PackedScene" uid="uid://bj8kbx1uekhbw" path="res://Scenes/Characters/Props/prop_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="2_model"]
+[ext_resource type="Resource" path="res://Resources/Props/training_dummy_stats.tres" id="3_stats"]
+[ext_resource type="Script" uid="uid://0vunjcqm2ys1" path="res://Scripts/Characters/Props/prop_animation.gd" id="4_anim"]
+[ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="5_hu5fl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dummy"]
+size = Vector3(1.1, 2.7, 1.1)
+
+[node name="TrainingDummyProp" unique_id=1725475468 node_paths=PackedStringArray("prop_model") instance=ExtResource("1_base")]
+cash_reward = 0
+prop_model = NodePath("Model")
+
+[node name="StatsComponent" parent="." index="1" unique_id=272795103]
+base = ExtResource("3_stats")
+
+[node name="PropHurt" parent="StateMachine" parent_id_path=PackedInt32Array(1310238147) index="1" unique_id=1845946999]
+stun_time = 0.45
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="3" unique_id=1643910973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+shape = SubResource("BoxShape3D_dummy")
+
+[node name="Model" parent="." index="4" unique_id=860414698 instance=ExtResource("2_model")]
+transform = Transform3D(1.8266528, 0, 0, 0, 1.8266528, 0, 0, 0, 1.8266528, 0, 0, 0)
+
+[node name="PropAnimation" type="Node" parent="." index="5" unique_id=2145402385]
+script = ExtResource("4_anim")
+
+[node name="DamageNumberComponent" parent="." index="6" unique_id=403920509 instance=ExtResource("5_hu5fl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2510307, 0)
+
+[connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

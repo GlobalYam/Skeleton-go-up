@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cssboxinno8cx"]
+
+[ext_resource type="Texture2D" uid="uid://dkj2rqr60h08y" path="res://Assets/Skeleton/Skelly_SkellyPC_BaseColor.png" id="1_ikyh4"]
+
+[resource]
+shading_mode = 0
+albedo_texture = ExtResource("1_ikyh4")
+texture_filter = 2

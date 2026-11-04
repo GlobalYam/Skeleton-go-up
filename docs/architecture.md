@@ -106,8 +106,7 @@ script attached.
 
 On `_ready` it:
 
-1. Collects direct `Marker3D` children of `DoorSpawnMarkers` into
-   `door_spawners`.
+1. Collects the direct `Door3D` children of `Doors` into `doors`.
 2. Collects direct `Marker3D` children of `ItemSpawnMarkers` into
    `item_spawners`.
 3. Finds all descendants of class `Enemy`, counts them, and connects each
@@ -119,27 +118,33 @@ On clear it:
 
 1. Spawns up to `min(loot_count, item_spawners.size())` random loot pickups.
 2. Requests two choices from `RunManager`.
-3. Instantiates a door on each available marker, up to the number of choices and
-   markers.
+3. Gives each placed door one choice with `setup_door()`, in child order, which
+   activates it, and shows the `RoomBanner`s under it as that room's type. Doors
+   without a choice stay inactive and their banners stay plain and rolled up.
+
+`Door3D` (`Scripts/Utility/Generation/door_3d.gd`, `@tool`) is a flat plane
+placed by hand in the room. Its `size` export (width, height) sizes the plane
+and the trigger box; its `depth` export is the trigger's thickness. The plane
+shows in the editor, and in game only while the debug menu (`DebugUI`) is open.
+The hub's door has `is_hub_door` set and is active from the start.
 
 Only one loot item is possible in the current treasure room because it has one
 item marker and the default `loot_count` is 1.
 
 ### `Door3D`
 
-`Scenes/Utility/Generation/door_3d.tscn` is an `Area3D`.
+`Scenes/Utility/Generation/door_3d.tscn` is an `Area3D` with a `Plane` mesh and a
+box trigger, placed by hand under a room's `Doors`.
 
-- `is_active` becomes true after a 0.5-second one-shot timer, so a door cannot
-  trigger on the same frame it is created.
-- `setup_door(data)` stores the `RoomData` and copies `reward_icon` to the door's
-  `Sprite3D` if one exists.
-- A normal door increments `RunManager.current_depth`, requests the target room,
-  and frees itself. It acts only on a body in the `player` group.
-- A hub door (`is_hub_door = true`) calls `RunManager.start_new_run()` instead.
-  Its `starting_room_data` is only used to display an icon; `start_new_run()`
-  ignores it and picks a random combat room.
-- `is_final_door` is set when the door is created at `max_depth`, but nothing
-  reads it.
+- `size` and `depth` (exports, `@tool`) set the plane and trigger by scaling the
+  child nodes, so the door itself and the banners under it are never stretched.
+- The plane is visible in the editor; in game it follows `DebugUI.visible`.
+- `is_active` is false until `setup_door(data)` stores the `RoomData` and
+  activates it.
+- A normal door increments `RunManager.current_depth` and requests the target
+  room. It acts only on a body in the `player` group.
+- A hub door (`is_hub_door = true`) is active from the start and calls
+  `RunManager.start_new_run()` instead.
 
 ### Player scene
 
@@ -172,17 +177,23 @@ Godot cannot resolve that cycle and reports "Parse Error: Busy".
 
 ### Hub scene
 
-`Scenes/Levels/hub.tscn` is a hand-built level, not a `BaseRoom`. It contains:
+`Scenes/Levels/hub.tscn` is a hand-built level with `base_room.gd` on its root
+(`Hub`). It contains:
 
-- `SpawnPoint` at the player start.
+- `WorldEnvironment` (black sky, fog, glow). The game manager's
+  `DirectionalLight3D` starts hidden, so the torches are the only lights.
+- `SpawnPoint` at the player start, in front of the training dummy.
 - `Shopkeeper` with its own `InteractComponent`.
-- `Door3D` with `is_hub_door = true` and `starting_room_data = 01Combat.tres`.
-- `Items` with 12 `ItemPickup` instances: sword, axe, helmet, hat, glasses,
-  chestplate, belt, skirt, shoes, boots, bottle, can.
+- `Door3D` in the arch, with `is_hub_door = true` and
+  `starting_room_data = 01Combat.tres`.
+- `TrainingDummy`, a prop that takes hits and jerks on each one (see
+  [Character plan, section 7](character-plan.md#7-props)).
+- Set dressing: arch, decorative chest, display box, torches,
+  and the `hub` node with the walls, stairs, floor and their collisions.
 
-Because the hub is not a `BaseRoom`, it has no enemy counting, no loot spawning,
-and no generated doors. Its item pickups are recreated from the scene every time
-the hub is loaded.
+The hub has no `RoomData` assigned, so `BaseRoom` returns early in
+`on_room_cleared()`: no loot spawning and no generated doors. It has no item
+pickups.
 
 ---
 
@@ -233,8 +244,6 @@ the hub is loaded.
 | `Scenes/Levels/Rooms/Combat/07_combat_room.tscn` | No `RoomData`; never scanned into the pool |
 | `Scenes/Levels/Rooms/base_room.tscn` | Template scene; not referenced by a `RoomData` |
 | `Scenes/Levels/devroom.tscn` | Legacy test room; not referenced |
-| `Scenes/Levels/hub_01.tscn` | Legacy hub; not referenced |
-| `Scenes/Levels/hub_wip.tscn` | Legacy hub work-in-progress; not referenced |
 | `Scenes/Items/coin.tscn` | Visual only; not referenced |
 | `Scenes/Items/Weapons/base_weapon.tscn` | Template weapon scene; not referenced |
 | `Scenes/Components/hitbox_component.tscn` | Legacy area-to-area damage path; only embedded in unused weapon models |
@@ -347,8 +356,8 @@ in the [chest/shop runbook](guides/shop-inventory-and-chest-loot.md) lands.
   exported pool is not enough and is overwritten.
 - **Item resources are discovered by folder scan.** An item saved elsewhere is
   not registered and cannot be restored from a save by ID.
-- **The hub is not a room in the generation sense.** It has its own scene, its
-  own door, and no `BaseRoom` script.
+- **The hub is not a room in the generation sense.** It has its own scene and
+  its own door. Its root has the `BaseRoom` script but no `RoomData`.
 - **UI is `process_mode = ALWAYS`.** The pause menu and game UI continue to
   process while the tree is paused. The player, enemies, and world do not. This
   is why the inventory can open while paused; it is also why pause and inventory

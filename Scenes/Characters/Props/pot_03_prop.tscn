@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Props/prop_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://ldex1eclmifr" path="res://Assets/3D/asset_scenes/pot_03.tscn" id="2_model"]
+[ext_resource type="Resource" uid="uid://dqa1eu6xw667d" path="res://Resources/Props/pot_stats.tres" id="3_stats"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pot"]
+size = Vector3(2.1123836, 2.47, 2.1123836)
+
+[node name="Pot03Prop" node_paths=PackedStringArray("prop_model") unique_id=1725475468 instance=ExtResource("1_base")]
+prop_model = NodePath("Model")
+
+[node name="StatsComponent" parent="." index="1" unique_id=272795103]
+base = ExtResource("3_stats")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="3" unique_id=1924801003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.235, 0)
+shape = SubResource("BoxShape3D_pot")
+
+[node name="Model" parent="." index="4" unique_id=1469729903 instance=ExtResource("2_model")]

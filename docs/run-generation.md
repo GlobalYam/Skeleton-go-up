@@ -16,7 +16,11 @@ _load_rooms_from_path("res://Resources/Rooms/")
 ```
 
 That function clears `room_pool` and recursively scans the folder. Every `.tres`
-or `.res` file whose loaded resource `is RoomData` is appended to the pool. It
+or `.res` file whose loaded resource `is RoomData` is appended to the pool. In
+an exported game the folder holds `name.tres.remap` files instead (Godot converts
+resources on export), so the scan drops the `.remap` ending before checking the
+name; `ItemRegistery` does the same for items. Without that, an exported build
+has no rooms and the hub door cannot start a run. It
 does not read a hand-authored list. The exported `room_pool` array serialized in
 `Scenes/Managers/run_manager.tscn` is overwritten at startup.
 
@@ -147,41 +151,56 @@ depths. `previous_room` is declared but never used.
 
 ## Doors
 
-`BaseRoom.on_room_cleared()` requests two choices and loops over them:
+Doors are `Door3D` planes placed by hand under each room's `Doors` node. They
+are inactive until the room is cleared. `BaseRoom.on_room_cleared()` then
+requests two choices and hands them out in child order:
 
 ```text
-for each choice index i:
-    if i < door_spawners.size():
-        instantiate Door3D on marker i
-        setup_door(choice i)
+for i in min(choices, doors):
+    doors[i].setup_door(choice i)       # activates the door
+    show the RoomBanners under doors[i] as choice i's room type
 ```
 
 Consequences:
 
-- The number of doors is `min(number_of_choices, number_of_door_markers)`.
-- Combat room 05 has only **one** door marker, so it can only ever show one of
+- The number of usable doors is `min(number_of_choices, number_of_doors)`. A
+  door without a choice stays inactive and its banners stay plain and rolled up.
+- Combat room 05 has only **one** door, so it can only ever show one of
   the two choices. See
   [NP-006](known-problems.md#np-006-combat-room-05-has-only-one-door-marker).
 - The boss branch returns one choice, so one boss door is expected.
-- If a room has zero door markers and clears, the player is trapped with no
-  exit. No current room has zero markers.
+- If a room has zero doors and clears, the player is trapped with no exit. No
+  current room has zero doors.
 - If `room_scene` is null, `GameManager` cannot instantiate it. No current
   resource has this problem.
 
 `Door3D` details:
 
-- It is an `Area3D` that reacts to a body in the `player` group.
-- It is inactive for 0.5 seconds after creation, then activates on its timer.
-- `setup_door(data)` stores the target and copies `reward_icon` to the door's
-  `Sprite3D`. If the icon is null, the sprite is hidden.
-- The door's `Sprite3D` uses `no_depth_test`, so it can be visible through walls.
-- On entry it frees itself and asks `RunManager` for the target room.
-- The hub door calls `start_new_run()` and ignores `target_room_data`.
+- It is an `Area3D` that reacts to a body in the `player` group, placed by hand
+  in the room as a flat plane. The plane is invisible in game unless the debug
+  menu is open.
+- It is inactive until `setup_door(data)` stores the target and activates it.
+- The door shows nothing about its target. `RoomBanner`s placed under it show
+  the room type once the room is cleared.
+- On entry it asks `RunManager` for the target room.
+- The hub door calls `start_new_run()`.
 
 The room chooses the target **before** the player enters the door. The depth
 increment happens on entry, not on room clear.
 
 ---
+
+## Enemy spawns
+
+`BaseRoom._ready()` spawns enemies in the room's `EnemySpawnArea`s before it
+counts enemies, all at once:
+
+- bats = `current_depth × current_floor`;
+- elite rooms also get ghosts = `floor(current_depth / 5) × current_floor`.
+
+Depth restarts at 1 on every floor, so the floor multiplier keeps later floors
+harder. Rooms without spawn areas spawn nothing. See the EnemySpawnArea section
+of the [adding rooms guide](guides/adding-rooms.md).
 
 ## Room clearing
 
@@ -292,8 +311,8 @@ common, and the boss repeats indefinitely.
   `Resources/Rooms/` to make a room eligible.
 - `room_type` must match the intended roll. Combat resources omit the field and
   therefore use the default `COMBAT` (enum value 0).
-- Non-boss rooms need at least two door markers to show two choices. One marker
-  silently limits the choice.
+- Non-boss rooms need at least two doors to show two choices. One door silently
+  limits the choice.
 - Add `ItemSpawnMarkers` and set `loot_count` if the room should spawn loot.
   `loot_count` is capped by the number of item markers.
 - Add a `NavigationRegion3D` with a baked navigation mesh if the room contains

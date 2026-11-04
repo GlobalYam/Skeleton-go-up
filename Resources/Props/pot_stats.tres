@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://dqa1eu6xw667d"]
+
+[ext_resource type="Script" uid="uid://cpi6egt0b2pi2" path="res://Scripts/Resources/character_stats.gd" id="1_aag17"]
+
+[resource]
+script = ExtResource("1_aag17")
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0
+windup_time = 0.0
+recovery_time = 0.0
+metadata/_custom_type_script = "uid://cpi6egt0b2pi2"

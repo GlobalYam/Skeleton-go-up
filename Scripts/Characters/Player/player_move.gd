@@ -7,9 +7,11 @@ var player: Player
 func enter():
 	player = get_parent().character
 	player.set_collision_layer_value(2, true)
+	player.set_collision_mask_value(3, true)
 
 
 func physics_update(_delta: float):
+	player.face_aim()
 	player.move()
 	if Input.is_action_just_pressed("attack"):
 		player.attack()

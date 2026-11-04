@@ -59,9 +59,9 @@ HealthComponent.take_damage(amount)
     │  current_health -= amount (never below 0)
     │  health_changed, hit
     │  at 0: died signal → StateMachine → PlayerDeath / EnemyDeath
-    │        HitStopManager.hit_stop(0.08)
+    │        HitStopManager.hit_stop(0.02)
     │  else stance check → staggered signal → StateMachine → PlayerHurt / EnemyHurt
-    │                      HitStopManager.hit_stop(0.08)
+    │                      HitStopManager.hit_stop(0.02)
 ```
 
 Damage is instantaneous on overlap. There is no hit scan, projectile, attack
@@ -80,7 +80,7 @@ overrides the script default cooldown:
 | --- | --- | --- | --- |
 | Attack scene | `Scenes/Dynamics/Attack.tscn` | same | Yes |
 | `attack_distance` | 1.5 m | 1.5 m | Yes |
-| `attack_speed` | 1.0 m/s forward | 1.0 m/s | Yes |
+| `attack_speed` | 1.0 m/s forward | **2.0 m/s** (set in `weapon_component.tscn`) | Yes |
 | `cooldown` | 0.4 s | **0.65 s** | Yes |
 | `attack_tint` | white | white | Yes |
 
@@ -196,10 +196,10 @@ and reads max health and stance from the `StatsComponent` next to it.
 1. Subtracts `amount` from `current_health`, stopping at 0.
 2. Logs the hit to `DebugUI`.
 3. Emits `health_changed` and `hit`.
-4. At zero health emits `died`, calls `HitStopManager.hit_stop(0.08)` and stops.
+4. At zero health emits `died`, calls `HitStopManager.hit_stop(0.02)` and stops.
    The character's `StateMachine` switches to its death state.
 5. Otherwise applies the stance rule; on a stagger emits `staggered` and calls
-   `HitStopManager.hit_stop(0.08)`. The `StateMachine` switches to its hurt state.
+   `HitStopManager.hit_stop(0.02)`. The `StateMachine` switches to its hurt state.
 
 When the stats change (an item is equipped or removed), `HealthComponent` clamps
 health to the new max and emits `health_changed`. This is the only clamp.
@@ -258,10 +258,10 @@ purposes:
 `staggered`:
 
 ```text
-HitStopManager.hit_stop(0.08)
+HitStopManager.hit_stop(0.02)
     Engine.time_scale = 0
     camera_3d.shake_on()          # noise amplitude 50
-    await timer(0.08, ignore_time_scale)
+    await timer(0.02, ignore_time_scale)
     camera_3d.shake_off()         # amplitude 0
     Engine.time_scale = 1
 ```
@@ -339,7 +339,7 @@ No code changes are needed to tune the existing numbers:
 | Bat and ghost health, speed, damage, timings | `Resources/Characters/Enemy/*.tres` |
 | Stagger threshold | `CharacterStats.stance`, in the character's `.tres` |
 | Enemy cash reward | `cash_reward` on the enemy scene |
-| Hit-stop duration | Hardcoded `0.08` in `HealthComponent.take_damage()` |
+| Hit-stop duration | Hardcoded `0.02` in `HealthComponent.take_damage()` |
 | Camera shake strength | `amplitude` on `Camera3D` (`50`) |
 
 Because `WeaponData` is not read, changing attack values on an item resource
@@ -350,8 +350,8 @@ system.
 
 ## Verifying combat
 
-1. Start the game and pick up the sword in the hub (auto-equips if the hand slot
-   is empty).
+1. Start the game. The hub has no item pickups, so the player starts unarmed
+   unless a save has equipment.
 2. Enter the hub door and follow doors until a combat room with a bat appears
    (combat rooms 04–06).
 3. Hit the bat three times with the sword (5 health, 2 damage per hit). Without

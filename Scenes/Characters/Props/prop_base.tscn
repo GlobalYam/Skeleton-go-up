@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bj8kbx1uekhbw"]
+
+[ext_resource type="Script" uid="uid://mb3eicl5k0iw" path="res://Scripts/Characters/Props/prop_base.gd" id="1_dk365"]
+[ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="3_w48rm"]
+[ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="4_xd6uy"]
+[ext_resource type="Script" uid="uid://cvc67mo72g78j" path="res://Scripts/Utility/state_machine.gd" id="6_w48rm"]
+[ext_resource type="Script" uid="uid://uytvtfoa4ihd" path="res://Scripts/Characters/Props/states/prop_idle.gd" id="7_w48rm"]
+[ext_resource type="Script" uid="uid://dijx37ofsd154" path="res://Scripts/Characters/Props/states/prop_hurt.gd" id="8_xd6uy"]
+[ext_resource type="Script" uid="uid://o0286lxoo831" path="res://Scripts/Characters/Props/states/prop_death.gd" id="9_dk365"]
+
+[node name="Prop" type="CharacterBody3D" unique_id=1725475468]
+collision_layer = 4
+script = ExtResource("1_dk365")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=611730410]
+script = ExtResource("3_w48rm")
+metadata/_custom_type_script = "uid://buv4fvj7v60kl"
+
+[node name="StatsComponent" type="Node" parent="." unique_id=272795103]
+script = ExtResource("4_xd6uy")
+metadata/_custom_type_script = "uid://bqx11soasdt23"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1310238147 node_paths=PackedStringArray("initial_state", "hurt_state", "death_state")]
+script = ExtResource("6_w48rm")
+initial_state = NodePath("PropIdle")
+hurt_state = NodePath("PropHurt")
+death_state = NodePath("PropDeath")
+metadata/_custom_type_script = "uid://cvc67mo72g78j"
+
+[node name="PropIdle" type="Node" parent="StateMachine" unique_id=1429301407]
+script = ExtResource("7_w48rm")
+
+[node name="PropHurt" type="Node" parent="StateMachine" unique_id=1845946999]
+script = ExtResource("8_xd6uy")
+
+[node name="PropDeath" type="Node" parent="StateMachine" unique_id=1955406537]
+script = ExtResource("9_dk365")

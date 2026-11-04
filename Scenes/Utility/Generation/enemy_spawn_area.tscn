@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cesp4wnar3asc"]
+
+[ext_resource type="Script" uid="uid://dsp4wnar3ab2x" path="res://Scripts/Utility/Generation/enemy_spawn_area.gd" id="1_area"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_area"]
+size = Vector3(6, 1, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tgqqh"]
+size = Vector3(5.9970703, 1, 6.0302734)
+
+[node name="EnemySpawnArea" type="Area3D" unique_id=10563404]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("1_area")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=376484508]
+shape = SubResource("BoxShape3D_area")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=921036328]
+visible = false
+mesh = SubResource("BoxMesh_tgqqh")

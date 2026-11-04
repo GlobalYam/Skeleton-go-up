@@ -554,169 +554,167 @@ data = PackedVector3Array(-0.0792, -0.4834, -0.3098, -0.1328, -0.44799998, -0.15
 
 [node name="pot_02_broken" type="Node3D" unique_id=2013153726]
 
-[node name="pot_02_broken" type="Node3D" parent="." unique_id=245315902]
+[node name="RigidBody3D15" type="RigidBody3D" parent="." unique_id=1980001491]
 
-[node name="RigidBody3D15" type="RigidBody3D" parent="pot_02_broken" unique_id=1980001491]
-
-[node name="pot_v02_cell_010" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D15" unique_id=1590824362]
+[node name="pot_v02_cell_010" type="MeshInstance3D" parent="RigidBody3D15" unique_id=1590824362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19591913, 0.16665468, -0.4489288)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_ey5fx")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D15" unique_id=428881299]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D15" unique_id=428881299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19591913, 0.16665468, -0.4489288)
 shape = SubResource("ConcavePolygonShape3D_7huv2")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="pot_02_broken" unique_id=966353706]
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=966353706]
 
-[node name="pot_v02_cell_014" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D" unique_id=1462435136]
+[node name="pot_v02_cell_014" type="MeshInstance3D" parent="RigidBody3D" unique_id=1462435136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5040739, 1.558356, 0.36866575)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_0b1is")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D" unique_id=2142254366]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=2142254366]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5040739, 1.558356, 0.36866575)
 shape = SubResource("ConcavePolygonShape3D_1m7wy")
 
-[node name="RigidBody3D13" type="RigidBody3D" parent="pot_02_broken" unique_id=2008837558]
+[node name="RigidBody3D13" type="RigidBody3D" parent="." unique_id=2008837558]
 
-[node name="pot_v02_cell_013" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D13" unique_id=527222084]
+[node name="pot_v02_cell_013" type="MeshInstance3D" parent="RigidBody3D13" unique_id=527222084]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65707165, 1.4077144, -0.16797438)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_5qbri")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D13" unique_id=1340341176]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D13" unique_id=1340341176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65707165, 1.4077144, -0.16797438)
 shape = SubResource("ConcavePolygonShape3D_pp626")
 
-[node name="RigidBody3D14" type="RigidBody3D" parent="pot_02_broken" unique_id=2057885934]
+[node name="RigidBody3D14" type="RigidBody3D" parent="." unique_id=2057885934]
 
-[node name="pot_v02_cell_012" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D14" unique_id=1111180142]
+[node name="pot_v02_cell_012" type="MeshInstance3D" parent="RigidBody3D14" unique_id=1111180142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3106158, 0.38393816, -0.5625058)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_1hufd")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D14" unique_id=630628711]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D14" unique_id=630628711]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3106158, 0.38393816, -0.5625058)
 shape = SubResource("ConcavePolygonShape3D_872sp")
 
-[node name="RigidBody3D10" type="RigidBody3D" parent="pot_02_broken" unique_id=1935875860]
+[node name="RigidBody3D10" type="RigidBody3D" parent="." unique_id=1935875860]
 
-[node name="pot_v02_cell_011" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D10" unique_id=1587472462]
+[node name="pot_v02_cell_011" type="MeshInstance3D" parent="RigidBody3D10" unique_id=1587472462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000519, 0.6049226, -0.35111365)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_6p5hd")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D10" unique_id=1605394470]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D10" unique_id=1605394470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6000519, 0.6049226, -0.35111365)
 shape = SubResource("ConcavePolygonShape3D_843ni")
 
-[node name="RigidBody3D11" type="RigidBody3D" parent="pot_02_broken" unique_id=973547585]
+[node name="RigidBody3D11" type="RigidBody3D" parent="." unique_id=973547585]
 
-[node name="pot_v02_cell_009" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D11" unique_id=2062149602]
+[node name="pot_v02_cell_009" type="MeshInstance3D" parent="RigidBody3D11" unique_id=2062149602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.552737, 0.5023328, 0.108196706)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_muirg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D11" unique_id=1710874975]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D11" unique_id=1710874975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.552737, 0.5023328, 0.108196706)
 shape = SubResource("ConcavePolygonShape3D_kncan")
 
-[node name="RigidBody3D12" type="RigidBody3D" parent="pot_02_broken" unique_id=1323346543]
+[node name="RigidBody3D12" type="RigidBody3D" parent="." unique_id=1323346543]
 
-[node name="pot_v02_cell_008" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D12" unique_id=942567609]
+[node name="pot_v02_cell_008" type="MeshInstance3D" parent="RigidBody3D12" unique_id=942567609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6198292, 0.7406535, 0.5134805)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_i51ci")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D12" unique_id=1339601387]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D12" unique_id=1339601387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6198292, 0.7406535, 0.5134805)
 shape = SubResource("ConcavePolygonShape3D_8ppg3")
 
-[node name="RigidBody3D2" type="RigidBody3D" parent="pot_02_broken" unique_id=511369027]
+[node name="RigidBody3D2" type="RigidBody3D" parent="." unique_id=511369027]
 
-[node name="pot_v02_cell_007" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D2" unique_id=1473946812]
+[node name="pot_v02_cell_007" type="MeshInstance3D" parent="RigidBody3D2" unique_id=1473946812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6002056, 1.7889173, -0.03129794)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_flykp")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D2" unique_id=608796796]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2" unique_id=608796796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6002056, 1.7889173, -0.03129794)
 shape = SubResource("ConcavePolygonShape3D_oaqu7")
 
-[node name="RigidBody3D3" type="RigidBody3D" parent="pot_02_broken" unique_id=367419885]
+[node name="RigidBody3D3" type="RigidBody3D" parent="." unique_id=367419885]
 
-[node name="pot_v02_cell_006" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D3" unique_id=514691726]
+[node name="pot_v02_cell_006" type="MeshInstance3D" parent="RigidBody3D3" unique_id=514691726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38457477, 1.2996076, 0.52557224)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_1qoop")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D3" unique_id=32773325]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D3" unique_id=32773325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38457477, 1.2996076, 0.52557224)
 shape = SubResource("ConcavePolygonShape3D_3imih")
 
-[node name="RigidBody3D4" type="RigidBody3D" parent="pot_02_broken" unique_id=1512708082]
+[node name="RigidBody3D4" type="RigidBody3D" parent="." unique_id=1512708082]
 
-[node name="pot_v02_cell_005" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D4" unique_id=123414581]
+[node name="pot_v02_cell_005" type="MeshInstance3D" parent="RigidBody3D4" unique_id=123414581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1730074, 0.6082608, 0.67118764)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_067ww")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D4" unique_id=807864276]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D4" unique_id=807864276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1730074, 0.6082608, 0.67118764)
 shape = SubResource("ConcavePolygonShape3D_c75fa")
 
-[node name="RigidBody3D5" type="RigidBody3D" parent="pot_02_broken" unique_id=804975457]
+[node name="RigidBody3D5" type="RigidBody3D" parent="." unique_id=804975457]
 
-[node name="pot_v02_cell_004" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D5" unique_id=1751181320]
+[node name="pot_v02_cell_004" type="MeshInstance3D" parent="RigidBody3D5" unique_id=1751181320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40769657, 0.15760683, 0.2007289)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_djpe7")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D5" unique_id=1890559859]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D5" unique_id=1890559859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40769657, 0.15760683, 0.2007289)
 shape = SubResource("ConcavePolygonShape3D_4y0wt")
 
-[node name="RigidBody3D6" type="RigidBody3D" parent="pot_02_broken" unique_id=1107813462]
+[node name="RigidBody3D6" type="RigidBody3D" parent="." unique_id=1107813462]
 
-[node name="pot_v02_cell_003" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D6" unique_id=991250816]
+[node name="pot_v02_cell_003" type="MeshInstance3D" parent="RigidBody3D6" unique_id=991250816]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23416707, 1.571336, -0.3877507)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_ae8vq")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D6" unique_id=141141402]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D6" unique_id=141141402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23416707, 1.571336, -0.3877507)
 shape = SubResource("ConcavePolygonShape3D_f8m75")
 
-[node name="RigidBody3D7" type="RigidBody3D" parent="pot_02_broken" unique_id=2001061899]
+[node name="RigidBody3D7" type="RigidBody3D" parent="." unique_id=2001061899]
 
-[node name="pot_v02_cell_002" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D7" unique_id=1620052001]
+[node name="pot_v02_cell_002" type="MeshInstance3D" parent="RigidBody3D7" unique_id=1620052001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22441429, 1.7179406, 0.5386174)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_uuleu")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D7" unique_id=805689119]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D7" unique_id=805689119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22441429, 1.7179406, 0.5386174)
 shape = SubResource("ConcavePolygonShape3D_1jp6e")
 
-[node name="RigidBody3D8" type="RigidBody3D" parent="pot_02_broken" unique_id=357149178]
+[node name="RigidBody3D8" type="RigidBody3D" parent="." unique_id=357149178]
 
-[node name="pot_v02_cell_001" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D8" unique_id=231607365]
+[node name="pot_v02_cell_001" type="MeshInstance3D" parent="RigidBody3D8" unique_id=231607365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5417253, 0.8816493, -0.65033484)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_lespk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D8" unique_id=267768773]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D8" unique_id=267768773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5417253, 0.8816493, -0.65033484)
 shape = SubResource("ConcavePolygonShape3D_4o2vi")
 
-[node name="RigidBody3D9" type="RigidBody3D" parent="pot_02_broken" unique_id=954535516]
+[node name="RigidBody3D9" type="RigidBody3D" parent="." unique_id=954535516]
 
-[node name="pot_v02_cell" type="MeshInstance3D" parent="pot_02_broken/RigidBody3D9" unique_id=1511217667]
+[node name="pot_v02_cell" type="MeshInstance3D" parent="RigidBody3D9" unique_id=1511217667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07716061, 1.099458, -0.6977889)
 material_override = ExtResource("1_vrvq6")
 mesh = SubResource("ArrayMesh_kra22")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="pot_02_broken/RigidBody3D9" unique_id=1373903820]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D9" unique_id=1373903820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07716061, 1.099458, -0.6977889)
 shape = SubResource("ConcavePolygonShape3D_hk0m1")

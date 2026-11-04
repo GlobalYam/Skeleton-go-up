@@ -44,12 +44,12 @@ together for things that move.
 | Stat layers | Two sheets of one class: `stats.base.max_health` and `stats.total.max_health`; the bonus is `total - base` when the UI needs it. A stat is one export on `CharacterStats`, nothing else (decided 2026-10-27 during C1) | `base_*`, `bonus_*` and `total_*` versions of every stat, each listed by hand |
 | When stats are rebuilt | The code that changes the sources calls `rebuild()` once when it is done; there is no automatic rebuild per change | A `changed` signal per add or remove (that clamped health on in-between values) |
 | Strategy groups | `enum Group { RUN, META }` | `&"run"` / `&"meta"` names, where a typo is silent |
-| Damageable props | Carry the same `StatsComponent` and `HealthComponent` as characters; a crate just sets its max health | Health only, with its own max health number |
+| Damageable props | `Prop` extends `Character` and carries the same `StatsComponent`, `HealthComponent` and `StateMachine`, with its own states. A pot just sets its max health (changed 2026-11-01, see [section 7](#7-props)) | Health only, with its own max health number; props without a state machine |
 | Current health | Owned by `HealthComponent`; max health comes from the stats | A field on the stats resource |
-| Clamping health | `HealthComponent` clamps when the stats change. The only clamp | Every caller clamping after a rebuild |
+| Clamping health | `HealthComponent` clamps to max when the stats change. The only clamp; there is no floor, so overkill takes health below 0 (decided 2026-11-01) | Every caller clamping after a rebuild; flooring health at 0 |
 | Hit feedback | `HealthComponent` owns i-frames and stagger, and emits `hit`; hit stop and knockback listen to it | The attack or each hurt state deciding |
 | Hurt and death | One shared state machine listens to `staggered` and `died` and switches to the character's hurt and death states | Each state wiring `damage_taken`, the hurt state polling health |
-| The state machine | One `StateMachine` and `State` for player and enemies; the states themselves stay different | Two copies of the machine |
+| The state machine | One `StateMachine` and `State` for player, enemies and props; the states themselves stay different | Two copies of the machine |
 | Weapons | A `WeaponComponent` per weapon, each with its own `WeaponData` and cooldown; the player has a primary and a secondary | One weapon per character with its numbers on the component |
 | Attack numbers | Live on `WeaponData`, including windup and recovery; character stats do not hold attack numbers | Attack, attack speed and size as character stats |
 | Save system | Not changed by this plan; only the two save functions on the player read through the new names. Save issues are recorded as NP-053 to NP-056 for whoever owns the save system | Fixing the save flow here |
@@ -166,6 +166,7 @@ func is_dead() -> bool
 func fill() -> void
 func take_damage(amount: float) -> void
 func heal(amount: float) -> void
+func kill() -> void              # takes all remaining health: the player's reset and the kill plane
 ```
 
 Built in C2:
@@ -176,6 +177,8 @@ Built in C2:
   windup and recovery. It replaced `Enemy.stance` and the `parent.get("stance")`
   workaround. The ghost's 5 is in `ghost_stats.tres`.
 - Damage and healing are ignored once dead, so `died` is sent once.
+- Current health is not floored at 0: a killing hit leaves the overkill as negative
+  health. A pot's death state uses it to scale how hard its pieces fly.
 - Hit stop still runs inside `take_damage`, on staggering hits only, as before.
 - The player HUD listens to `health_changed`. Enemy health bars and bosses with
   phases can listen to it too.
@@ -229,8 +232,8 @@ extends CharacterBody3D
 @onready var state_machine: StateMachine = StateMachine.find_on(self)
 ```
 
-- `Player` and `Enemy` extend it. It holds typed references to the components and
-  nothing else.
+- `Player`, `Enemy` and `Prop` extend it. It holds typed references to the components
+  and the hit flash, nothing else.
 
 Built in C4 (`Scripts/Characters/character.gd`):
 
@@ -241,9 +244,41 @@ Built in C4 (`Scripts/Characters/character.gd`):
   checked by the editor.
 - No shared movement helpers yet: the player and enemies share no movement code.
   They go here when they do.
-- Props do not use it; they carry the components they need.
 - Weapons are referenced by the subclass: the player has a primary and a
   secondary, an enemy usually one, a boss as many as it needs.
+
+### Hit flash
+
+`Character.flash(duration, color)` covers the character in a colour that fades out.
+
+- **What flashes:** every `GeometryInstance3D` under the character, looked up on each
+  call. There is no model reference: equipped items attached later flash with the
+  model, and meshes added or freed since the last call (a pot's shards) are handled.
+  Anything else 3D placed under a character, such as a prompt, would flash too.
+- **How:** one unshaded, alpha-blended `StandardMaterial3D` per character, set as each
+  mesh's `material_overlay`. The meshes' own materials, often shared between all bats,
+  are never changed, and hitting one bat never flashes another.
+- **Render priority:** the overlay uses `RENDER_PRIORITY_MAX`. The ghost's material uses
+  alpha antialiasing, which sorts it as transparent; without the priority the ghost was
+  drawn over its own flash and only its cut-out feather and tail tip showed it. The
+  overlay ignores texture alpha, so cut-out parts flash as their full shape.
+- **Fade:** a tween on the character fades the alpha to 0, then clears the overlays. A new
+  flash restarts it. Tweens follow `Engine.time_scale`, so the model stays fully
+  coloured through the 0.02 s hit stop and fades afterwards.
+
+Who calls it, all in `HealthComponent.take_damage()` except the shards:
+
+| Hit | Flash |
+| --- | --- |
+| Killing hit | Red, 0.5 s, before `died` is sent |
+| Hit that staggers (stance reached) | Red, 0.25 s |
+| Hit below the stance | White, 0.25 s |
+| A prop breaking (`PropDeath`, after `explode()`) | White, 0.25 s on the shards, replacing the red |
+
+Stance 0 means every hit staggers, so the player, bats and the training dummy always
+flash red. Only characters with a stance, such as the ghost (5), show white hits. The
+colours and durations live in `HealthComponent`, so every character flashes the same;
+they move to the character if one ever needs its own.
 
 ## 6. Weapons
 
@@ -297,6 +332,50 @@ damage", "-10% cooldown"), which apply to every weapon the character uses.
 With weapons chosen in the hub, the Hand slot has no weapon to hold. What happens
 to the slot and to the Bottle, Can, Sword and Axe items is still open (see the
 stats plan).
+
+## 7. Props
+
+Changed 2026-11-01: props are characters that usually stand still, not bare
+components on a static body. They need their own hurt and death behaviour, and some
+will attack.
+
+Implemented:
+
+- `Prop` (`Scripts/Characters/Props/prop_base.gd`) extends `Character`.
+- States are in `Scripts/Characters/Props/states/`: `PropIdle`, `PropHurt`, `PropDeath`.
+- `Scenes/Characters/Props/prop_base.tscn` holds the `Prop` body, its components and
+  its states. A prop scene inherits it and adds its stats sheet, collision box and
+  model; `pot_01_prop.tscn` to `pot_04_prop.tscn` do this.
+- Each pot asset (`Assets/3D/asset_scenes/pot_0X.tscn`) has the `BreakableAsset` script
+  and links its own broken scene. `PropDeath` only calls `explode()` if the model has
+  it, so the rest of the prop knows nothing about the broken scene.
+- A broken scene's direct children must be the `RigidBody3D` pieces, each with its mesh
+  first and its shape second. `explode()` gives each piece a convex shape, because the
+  imported concave shapes fall through CSG floors.
+- Pots break on any damage from any attack, including an enemy's. They have the default
+  max health of 1 and sit on the Enemy layer, which attacks already hit.
+- A broken pot always pays the player its `cash_reward`, whoever broke it, and triggers
+  the usual hit stop and camera shake.
+- `PropAnimation` (`Scripts/Characters/Props/prop_animation.gd`) plays a prop model's
+  hurt animation, the same split as enemies: the states own the timing, this node owns
+  the animation. It finds the model's `AnimationTree` and, on every entry to
+  `PropHurt`, restarts the tree's `hurt_animation` state (default `"hurt"`) with
+  `playback.start()`. The tree's own transitions take it back to idle. Props without a
+  hurt animation leave the node out.
+- Training dummy (`Scenes/Characters/Props/training_dummy_prop.tscn`), in the hub. It
+  inherits `prop_base.tscn` and uses `Resources/Props/training_dummy_stats.tres`:
+  1,000,000 max health and stance 0, so every hit staggers it, giving the hit stop and
+  the jerk. Its `PropHurt` has `stun_time = 0.45`, below the player's 0.65 s attack
+  cooldown: a hit during the stun is ignored, as for enemies. It has a `PropAnimation`
+  node. `cash_reward = 0`. No special death: it
+  uses `PropDeath` like the pots.
+- The model (`Assets/3D/asset_scenes/target_dummy.tscn`) is scaled on the prop's `Model`
+  node, not on the body. Its hurt-to-idle crossfade must stay shorter than the 0.47 s
+  `hurt` clip, or the switch back starts at once and the jerk is lost.
+
+Planned:
+
+- Hazardous props: props that attack, using a `WeaponComponent` like an enemy.
 
 ---
 

@@ -251,8 +251,8 @@ separate counter that is not reset at the floor transition.
 
 ### How many doors appear
 
-`BaseRoom` asks for `2` choices and creates one door per choice, up to the
-number of `DoorSpawnMarkers` in the room.
+`BaseRoom` asks for `2` choices and activates one placed door per choice, up to
+the number of `Door3D` children of `Doors` in the room.
 
 - Normal slot: up to 2 doors.
 - Boss slot: 1 door.
@@ -379,7 +379,7 @@ Floor 1: ... 5 T ... 10 T ... 15 T ... 20 B, 21 T→
 2. Rename it, for example `02_post_boss_treasure_room.tscn`.
 3. Keep the root as `Node3D` with `base_room.gd`.
 4. Keep a direct child `SpawnPoint`.
-5. Keep `DoorSpawnMarkers` with one `DoorSpawn1` marker. One exit is enough.
+5. Keep `Doors` with one `Door1`. One exit is enough.
 6. Add as many `ItemSpawnMarkers` as you want loot items.
 7. Create a `.tres` under `Resources/Rooms/Treasure/` with
    `room_type = TREASURE`.
@@ -420,7 +420,7 @@ To get two treasure doors:
 1. Duplicate `01_treasure_room.tscn` and `01Treasure.tres`.
 2. Give the new resource `room_type = TREASURE`.
 3. Keep both resources under `Resources/Rooms/`.
-4. Make sure each room scene has at least two `DoorSpawnMarkers`.
+4. Make sure each room scene has at least two doors under `Doors`.
 
 The generator will return two distinct treasure resources when they exist.
 
@@ -450,15 +450,15 @@ A run-room scene needs:
 
 - a root `Node3D` with `base_room.gd`;
 - a direct child `SpawnPoint` (`Marker3D`);
-- a direct child `DoorSpawnMarkers` containing one or more `Marker3D` children;
+- a direct child `Doors` containing one or more `door_3d.tscn` instances;
 - optionally `ItemSpawnMarkers` with `Marker3D` children;
 - enemies as descendants if the room should wait for a clear.
 
-`BaseRoom` handles enemy counting, loot, and door spawning. Do not add a second
-player, camera, UI, run manager, or manual `Door3D`.
+`BaseRoom` handles enemy counting, loot, and activating the doors. Do not add a
+second player, camera, UI or run manager.
 
 `Scenes/Levels/Rooms/base_room.tscn` is a minimal template with a floor, two
-door markers, a spawn point, and one item marker.
+doors, a spawn point, and one item marker.
 
 ### Adding a normal room
 
@@ -466,7 +466,8 @@ door markers, a spawn point, and one item marker.
 2. Keep the root script and marker structure.
 3. Add or remove enemies.
 4. Create a `RoomData` under the matching `Resources/Rooms/` subfolder.
-5. Set `room_name`, `room_type`, `room_scene`, and optional `reward_icon`.
+5. Set `room_name`, `room_type` and `room_scene`. (`reward_icon` is no longer
+   shown anywhere; banners under the doors show the room type instead.)
 6. For treasure or loot rooms, set `loot_table` and `loot_count`.
 7. Restart the game session; `RunManager._ready()` rescans the folder. Starting
    a new run alone does not rescan the pool.
@@ -493,9 +494,8 @@ is correct, but the encounter is not. See [Issues and fixes](#9-issues-and-fixes
 Follow the treasure section above. Remember:
 
 - `room_type` must be `TREASURE` for normal treasure slots;
-- at least two door markers are needed for two choices;
-- the number of item markers limits the loot count;
-- `reward_icon` controls the door icon.
+- at least two doors are needed for two choices;
+- the number of item markers limits the loot count.
 
 ---
 
@@ -852,25 +852,25 @@ flags are not in the save file. Death resets the run. There is no resume.
 state, then restore `RunManager` after load. This is larger than the generation
 feature and should be planned separately.
 
-### RG-13 — Rooms without door markers can trap the player (Low/Medium, content)
+### RG-13 — Rooms without doors can trap the player (Low/Medium, content)
 
 **Where:** `BaseRoom.on_room_cleared()` in
 `Scripts/Utility/Generation/base_room.gd`
 
-**Issue:** If a room resource points to a scene with no `DoorSpawnMarkers`, or
-fewer markers than intended choices, no door (or fewer doors) is created. There
+**Issue:** If a room resource points to a scene with no `Doors`, or fewer doors
+than intended choices, no door (or fewer doors) is activated. There
 is no warning. Empty rooms therefore clear and leave the player with nowhere to
 go.
 
 **Fix:** Validate content:
 
 ```gdscript
-if door_spawners.is_empty():
-    push_error("BaseRoom: no DoorSpawnMarkers in " + name)
+if doors.is_empty():
+    push_error("BaseRoom: no Doors in " + name)
 ```
 
-Add the check in `_ready()` or before spawning doors. Keep at least one
-`DoorSpawn1` in every run room.
+Add the check in `_ready()` or before activating doors. Keep at least one
+`Door1` in every run room.
 
 ### RG-14 — `treasure_depths` silently ignores unusable depths (Low, config)
 

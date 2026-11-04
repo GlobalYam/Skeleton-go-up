@@ -96,16 +96,19 @@ A root without `base_room.gd` causes `GameManager` to cast the room to
 ## 4. Required node hierarchy
 
 The names and parent relationships below are exact. `BaseRoom` looks up
-`DoorSpawnMarkers` and `ItemSpawnMarkers` as **direct children**, then counts only
-their direct `Marker3D` children.
+`Doors` and `ItemSpawnMarkers` as **direct children**, then counts only their
+direct `Door3D` and `Marker3D` children.
 
 ```text
 RoomRoot (Node3D, base_room.gd)
 ├── SpawnPoint (Marker3D)
-├── DoorSpawnMarkers (Node3D)
-│   ├── DoorSpawn1 (Marker3D)
-│   └── DoorSpawn2 (Marker3D)
+├── Doors (Node3D)
+│   ├── Door1 (door_3d.tscn)
+│   │   └── RoomBanner...              # optional; shows where the door leads
+│   └── Door2 (door_3d.tscn)
 ├── ItemSpawnMarkers (Node3D)          # optional
+├── KillPlane (kill_plane.tscn)        # recommended; under the floor
+├── EnemySpawnArea... (enemy_spawn_area.tscn)  # where enemies spawn; none = no spawns
 │   └── ItemSpawn (Marker3D)           # one per possible loot drop
 ├── NavigationRegion3D                 # required if enemies chase
 │   ├── floor / walls / obstacles
@@ -116,10 +119,33 @@ RoomRoot (Node3D, base_room.gd)
 Do **not** add:
 
 - a player, camera, `GameUI`, or `RunManager`;
-- a `Door3D` instance (doors are spawned after the room clears);
 - a hub door;
 - an `ItemPickup` for normal room loot (use markers and a loot table);
 - a second `SpawnPoint` or a differently named spawn marker.
+
+### EnemySpawnArea
+
+- Instance `Scenes/Utility/Generation/enemy_spawn_area.tscn` (a 6 × 1 × 6 m box
+  the editor shows) slightly above the floor, and scale the node to cover floor
+  where enemies may appear. Use as many as the room needs; keep them away from
+  `SpawnPoint`.
+- When the room loads, `BaseRoom` spawns all its enemies at once, each at a
+  random spot in a random area. A spot closer than `spawn_spacing` (1.5 m) to an
+  earlier one is re-picked, up to 10 tries. Enemies fall to the floor from there.
+- How many: bats = depth × floor; elite rooms add ghosts = (depth / 5) × floor.
+  The scenes are `BaseRoom` exports (`spawn_enemy`, `elite_extra_enemy`).
+- A room without spawn areas spawns nothing. Hand-placed enemies still count
+  on top.
+
+### KillPlane
+
+- Instance `Scenes/Utility/Generation/kill_plane.tscn` and put it below the
+  floor, under everything a character could fall off. The editor shows its box
+  (100 × 2 × 100 m by default); scale the node to fit the room.
+- Any character that falls into it (player, enemy or prop) loses all its health
+  and dies the normal way, so a fallen enemy still counts toward clearing the
+  room. It watches the Player and Enemy layers only; other bodies are ignored.
+- Props never call `move_and_slide`, so they do not fall on their own today.
 
 ### SpawnPoint
 
@@ -127,27 +153,32 @@ Do **not** add:
 - Parent: the room root.
 - Position: on the floor, facing into the room. The player is placed at the
   marker's position **and rotation**.
-- Keep it away from door markers and enemy spawn positions. A door created on top
-  of the player may not activate until the player leaves and re-enters; see
+- Keep it away from doors and enemy spawn positions. A door activated while the
+  player stands in it does not trigger until the player leaves and re-enters; see
   [NP-036](../known-problems.md#np-036-doors-spawned-on-the-player-do-not-activate-until-re-entered).
 - If the marker is missing, the player is placed at `Vector3.ZERO`, which is
   usually inside geometry or outside the floor.
 
-### DoorSpawnMarkers
+### Doors
 
 - Type: `Node3D`, direct child of the room root.
-- Add exactly **two** `Marker3D` children named `DoorSpawn1` and `DoorSpawn2` for
-  a normal two-choice room.
-- `BaseRoom` creates one door per available marker, capped by the number of
-  choices. One marker means one door; more than two markers leaves the extras
-  empty.
-- Position each marker where the door should stand. Existing rooms place the
-  markers slightly above the floor (about `y = 0.6`); copy that height rather than
-  guessing, because the door's collision capsule is centred 1 m above the marker.
-  The door's own `Timer` activates it after 0.5 seconds.
-- Marker rotation becomes the door's rotation. Keep the default rotation unless
-  you deliberately want a rotated door.
-- Do not place doors yourself.
+- Add **two** instances of `Scenes/Utility/Generation/door_3d.tscn` named `Door1`
+  and `Door2` for a normal two-choice room. `Door1` gets the first choice.
+- Each door is a flat plane, visible in the editor. In game it is invisible
+  unless the debug menu is open. Its origin is the bottom middle of the plane,
+  so put it on the floor in the doorway; the plane faces the door's Z axis.
+- Set the doorway size with the door's `size` (width, height) and the trigger's
+  thickness with `depth`. Do not scale the door: that would also stretch the
+  banners under it.
+- The doors do nothing until the room is cleared. `BaseRoom` then gives each door
+  one room, capped by the number of choices; a door without a room stays
+  inactive.
+- To show where a door leads, add `Scenes/Utility/Generation/room_banner.tscn`
+  instances as children of the door and place them by hand. In game they start
+  as a plain banner rolled up on its rod. When the room is cleared, each one is
+  swapped for the banner of the room type behind the door (combat, challenge for
+  elite, treasure, boss), which starts rolled up and unrolls (the model's
+  `open_anim_`, 0.75 s). A door without banners gives no hint.
 
 ### ItemSpawnMarkers (optional)
 
@@ -166,6 +197,8 @@ Do **not** add:
   just a visible mesh. `CSGBox3D` with **Use Collision** enabled works, as in the
   existing rooms; `StaticBody3D` + `CollisionShape3D` also works.
 - Keep walls and large props as collision so the player cannot leave the room.
+- For a pot, place `Scenes/Characters/Props/pot_0X_prop.tscn`, which can be broken,
+  rather than the decorative `Assets/3D/asset_scenes/pot_0X.tscn`.
 - Do not use the enemy layer for world geometry. World geometry stays on layer 1
   (`World`).
 - The camera is isometric and follows from above. Avoid ceilings and tall props
@@ -229,9 +262,9 @@ still or spam `look_at` errors. See
 - Zero enemies clears the room immediately, including before the player sees it.
 - When the last counted enemy dies, the room spawns loot and then doors.
 - An enemy added later is not counted.
-- A room with no door markers traps the player after the clear.
+- A room with no doors traps the player after the clear.
 
-For a combat test, place at least one bat and two door markers.
+For a combat test, place at least one bat and two doors.
 
 ---
 
@@ -275,7 +308,7 @@ at an old scene with a different table.
 | `room_name` | Unique name, matching the file (`08Combat`) |
 | `room_type` | The enum value from step 1 (`COMBAT` = 0, `TREASURE` = 1, `ELITE` = 2, `SHOP` = 3, `BOSS` = 4, `HUB` = 5) |
 | `room_scene` | Drag the room scene from FileSystem into this field |
-| `reward_icon` | Optional `Texture2D` shown on the door; leave empty to hide the icon |
+| `reward_icon` | Not shown anywhere any more; leave empty |
 | `loot_table` | Optional array of `ItemData` resources |
 | `loot_count` | Number of items to spawn, capped by markers |
 
@@ -327,9 +360,9 @@ bad test run. The run itself is not saved.
 | Room selected, player at origin | Root has no direct `SpawnPoint` |
 | Player falls through the floor | Floor has no collision |
 | Room clears instantly | No descendant of class `Enemy`, or you expected an empty elite/boss room to fight |
-| No doors | No `DoorSpawnMarkers` or no direct `Marker3D` children |
-| One door only | Only one marker, or the room choice returned one option |
-| Doors appear inside the player | Move the player spawn or door markers apart; see NP-036 |
+| No doors | No `Doors` node or no direct `Door3D` children |
+| One door only | Only one door, or the room choice returned one option |
+| Door does not trigger | Player was already standing in it when the room cleared; move the spawn or the door; see NP-036 |
 | Enemy stands still | Navigation missing, not baked, or geometry not included in the bake |
 | Loot never spawns | No `ItemSpawnMarkers`, empty `loot_table`, or `loot_count = 0` |
 | Loot is always the same | Table has one entry, or duplicates are being picked with replacement |
@@ -342,7 +375,7 @@ bad test run. The run itself is not saved.
 - [ ] Scene saved under `Scenes/Levels/Rooms/<Type>/`.
 - [ ] Root is `Node3D` with `base_room.gd`.
 - [ ] Direct child `SpawnPoint` on the floor, facing into the room.
-- [ ] Direct child `DoorSpawnMarkers` with two `Marker3D` children.
+- [ ] Direct child `Doors` with two `door_3d.tscn` instances, sized to the doorways.
 - [ ] Optional direct child `ItemSpawnMarkers` with one marker per loot item.
 - [ ] Floor and walls have collision.
 - [ ] Every enemy is present before the scene loads and is class `Enemy`.
@@ -350,7 +383,7 @@ bad test run. The run itself is not saved.
 - [ ] `RoomData` saved under `Resources/Rooms/` with a unique `room_name`.
 - [ ] `room_type` matches the intended roll.
 - [ ] `room_scene` points at the new scene.
-- [ ] Optional `reward_icon` and `loot_table` set.
+- [ ] Optional `loot_table` set.
 - [ ] Headless boot count increased by one.
 - [ ] Full-run test passed; no new console errors.
 

@@ -83,7 +83,7 @@ the surrounding file rather than reformatting unrelated code.
 | --- | --- |
 | `ItemRegistery` | `ItemRegistry` (the autoload is misspelled everywhere) |
 | `SpawnPoint` | `SpawnPosition` (all current rooms use `SpawnPoint`) |
-| `DoorSpawnMarkers` | Any other parent name |
+| `Doors` | Any other parent name |
 | `ItemSpawnMarkers` | Any other parent name |
 | `EquipmentSlot.Type.RING_1` / `RING_2` | `RING1` / `RING2` |
 | `room_type` | `type` (reserved/shadowing) |
@@ -320,8 +320,8 @@ A run-room scene must satisfy all of these:
 - Root is a `Node3D` with `Scripts/Utility/Generation/base_room.gd`.
 - A direct child `SpawnPoint` (`Marker3D`) exists. Missing it places the player
   at `Vector3.ZERO`.
-- A direct child `DoorSpawnMarkers` (`Node3D`) contains at least two
-  `Marker3D` children for two choices.
+- A direct child `Doors` (`Node3D`) contains at least two `Door3D` instances
+  (`Scenes/Utility/Generation/door_3d.tscn`) for two choices.
 - Optional direct child `ItemSpawnMarkers` (`Node3D`) contains `Marker3D`
   children; `loot_count` is capped by this count.
 - Enemies are descendants with the `Enemy` class and a `killed` signal.
@@ -330,7 +330,6 @@ A run-room scene must satisfy all of these:
 - The scene is referenced by a `RoomData` resource under `Resources/Rooms/`.
 - `RoomData.room_type` matches the intended roll. The default is `COMBAT` (0).
 - `RoomData.room_scene` points at the scene.
-- `reward_icon` is optional; a missing icon hides the door icon.
 - The scene is not the hub unless it is deliberately handled as the hub.
 
 Room clear behaviour:
@@ -339,9 +338,9 @@ Room clear behaviour:
   `killed`.
 - Zero enemies clears immediately.
 - On clear, it spawns loot and requests two choices from `RunManager`.
-- It creates one door per available marker, up to the number of choices.
+- It activates one placed door per choice, in child order of `Doors`.
 - An enemy added after `_ready` is not counted.
-- A room with zero door markers traps the player.
+- A room with zero doors traps the player.
 
 See [Run generation](run-generation.md) and
 [NP-038](known-problems.md#np-038-room-pool-has-an-inspector-scan-mismatch-and-includes-the-hub).
@@ -477,7 +476,7 @@ When connecting:
 | Static resource cycle | `PauseMenu` used to export the main menu; see the cycle section |
 | Scene cast to `BaseRoom` | A room root without the script nulls in `GameManager` |
 | Missing `SpawnPoint` | Player placed at `Vector3.ZERO` |
-| One door marker | Combat room 05 shows only one of two choices |
+| One door | Combat room 05 shows only one of two choices |
 | No navigation bake | Enemies cannot path in a new room |
 | Enemy not class `Enemy` | Room ignores it and clears immediately |
 | Enemy added after ready | Not counted; room may clear early |
