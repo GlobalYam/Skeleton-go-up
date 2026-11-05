@@ -26,7 +26,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11977318, 11.255654)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5968828, -5.9791546)
 
 [node name="ItemSpawn" type="Marker3D" parent="ItemSpawnMarkers" unique_id=2082811102]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.32983387)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2395082)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
@@ -114,6 +114,7 @@ size = Vector3(3.0147095, 3.942749, 11.366455)
 
 [node name="chest" parent="_meshes" unique_id=475373438 instance=ExtResource("5_dp14l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46003056, -7.093444)
+visible = false
 
 [node name="platform" parent="_meshes" unique_id=1595994685 instance=ExtResource("10_h0luv")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.05745125, -7.0278106)

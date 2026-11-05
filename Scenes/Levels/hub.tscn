@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_11n81"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="1_vxfih"]
 [ext_resource type="PackedScene" uid="uid://cqgs380k5cawo" path="res://Assets/3D/asset_scenes/chest.tscn" id="2_nyuso"]
+[ext_resource type="PackedScene" uid="uid://dxkcbdj8ili5b" path="res://Scenes/Items/loot_chest.tscn" id="3_1dkmm"]
 [ext_resource type="PackedScene" uid="uid://bdxt80eqe67kq" path="res://Scenes/Characters/Props/training_dummy_prop.tscn" id="3_v04lm"]
 [ext_resource type="Material" uid="uid://dbliehv1lxrpr" path="res://Assets/3D/import/pots/pots_1_2.tres" id="4_1ft6y"]
 [ext_resource type="PackedScene" uid="uid://bbbw8lmeiwxxy" path="res://Scenes/Characters/NPC/Shopkeeper.tscn" id="5_nyuso"]
@@ -287,6 +288,10 @@ script = ExtResource("1_11n81")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027908325, 0.45622492, -11.602566)
 
 [node name="chest" parent="." unique_id=475373438 instance=ExtResource("2_nyuso")]
+transform = Transform3D(0.8797076, 0, 0.47551513, 0, 1, 0, -0.47551513, 0, 0.8797076, -4.154394, 0, -19.601856)
+visible = false
+
+[node name="LootChest" parent="." unique_id=1393440364 instance=ExtResource("3_1dkmm")]
 transform = Transform3D(0.8797076, 0, 0.47551513, 0, 1, 0, -0.47551513, 0, 0.8797076, -4.154394, 0, -19.601856)
 
 [node name="TrainingDummy" parent="." unique_id=793531259 instance=ExtResource("3_v04lm")]
