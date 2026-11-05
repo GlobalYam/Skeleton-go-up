@@ -21,6 +21,7 @@ size = Vector3(1, 2, 1)
 
 [node name="Bat" type="CharacterBody3D" unique_id=30159407 node_paths=PackedStringArray("weapon") groups=["enemy"]]
 collision_layer = 4
+collision_mask = 5
 script = ExtResource("1_base")
 weapon = NodePath("WeaponComponent")
 
