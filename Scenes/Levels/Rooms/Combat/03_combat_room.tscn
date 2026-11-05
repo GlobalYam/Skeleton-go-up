@@ -7,12 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="2_xbsa1"]
 [ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_dq1yo"]
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="3_y075r"]
-[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="4_pub14"]
 [ext_resource type="Material" uid="uid://bafoqt7cfhq5i" path="res://Assets/3D/import/coffin/coffin_wall.tres" id="6_gy6s2"]
 [ext_resource type="Material" uid="uid://cjgkufswtf0ta" path="res://Assets/3D/import/coffin/coffin.tres" id="7_dq1yo"]
 [ext_resource type="PackedScene" uid="uid://p7x5itukbhq6" path="res://Assets/3D/asset_scenes/coffin_skeleton.tscn" id="7_dta05"]
 [ext_resource type="PackedScene" uid="uid://mp7tk301jv6l" path="res://Assets/3D/asset_scenes/sword.tscn" id="8_5w228"]
-[ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="8_dta05"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="9_viq5g"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="13_pub14"]
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="14_6uvc6"]
@@ -74,22 +72,22 @@ transform = Transform3D(4.242587, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62068176, -11.087
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.28553557, -15)
+transform = Transform3D(2.256, 0, 0, 0, 2.256, 0, 0, 0, 2.256, -8, 0, -15.405899)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=1719452850 instance=ExtResource("3_dq1yo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8054142, 4.319969, -0.3684082)
+transform = Transform3D(0.44326243, 0, 0, 0, 0.44326243, 0, 0, 0, 0.44326243, 1.6867971, 2.0414474, 0.016618252)
 
 [node name="RoomBanner2" parent="Doors/Door1" unique_id=1552556236 instance=ExtResource("3_dq1yo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2927666, 4.319969, -0.3684082)
+transform = Transform3D(0.44326243, 0, 0, 0, 0.44326243, 0, 0, 0, 0.44326243, -1.4595597, 2.0414474, 0.016618252)
 
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -15)
+transform = Transform3D(2.256, 0, 0, 0, 2.256, 0, 0, 0, 2.256, 8, 0, -15.409)
 
-[node name="RoomBanner2" parent="Doors/Door2" unique_id=460794463 instance=ExtResource("3_dq1yo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.602662, 4.605505, -0.3684082)
+[node name="RoomBanner3" parent="Doors/Door2" unique_id=460794463 instance=ExtResource("3_dq1yo")]
+transform = Transform3D(0.44326243, 0, 0, 0, 0.44326243, 0, 0, 0, 0.44326243, -1.5969248, 2.0414474, 0.017992973)
 
-[node name="RoomBanner3" parent="Doors/Door2" unique_id=628929745 instance=ExtResource("3_dq1yo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6164885, 4.605505, -0.3684082)
+[node name="RoomBanner4" parent="Doors/Door2" unique_id=628929745 instance=ExtResource("3_dq1yo")]
+transform = Transform3D(0.44326243, 0, 0, 0, 0.44326243, 0, 0, 0, 0.44326243, 1.6030533, 2.0414474, 0.017992973)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1031349824]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 14.427679, 0.28475046, 14.538753)
@@ -135,24 +133,6 @@ height = 20.0
 sides = 18
 
 [node name="_set_dressing" type="Node3D" parent="_Meshes" unique_id=2099983876]
-
-[node name="Door" parent="_Meshes/_set_dressing" unique_id=1838685819 instance=ExtResource("4_pub14")]
-transform = Transform3D(2.256, 0, 0, 0, 2.256, 0, 0, 0, 2.256, 8, 0, -15.408906)
-
-[node name="torch2" parent="_Meshes/_set_dressing/Door" unique_id=1272594929 instance=ExtResource("8_dta05")]
-transform = Transform3D(1.1097049, 0, 0, 0, 1.1097049, 0, 0, 0, 1.1097049, -0.8087771, 1.0158952, 0.49944592)
-
-[node name="torch3" parent="_Meshes/_set_dressing/Door" unique_id=1866457851 instance=ExtResource("8_dta05")]
-transform = Transform3D(1.1097049, 0, 0, 0, 1.1097049, 0, 0, 0, 1.1097049, 0.77132154, 1.0158952, 0.49944592)
-
-[node name="Door2" parent="_Meshes/_set_dressing" unique_id=2115555235 instance=ExtResource("4_pub14")]
-transform = Transform3D(2.256, 0, 0, 0, 2.256, 0, 0, 0, 2.256, -8, 0, -15.408906)
-
-[node name="torch2" parent="_Meshes/_set_dressing/Door2" unique_id=423591546 instance=ExtResource("8_dta05")]
-transform = Transform3D(1.1097049, 0, 0, 0, 1.1097049, 0, 0, 0, 1.1097049, -0.8087771, 1.0158952, 0.49944592)
-
-[node name="torch3" parent="_Meshes/_set_dressing/Door2" unique_id=131331636 instance=ExtResource("8_dta05")]
-transform = Transform3D(1.1097049, 0, 0, 0, 1.1097049, 0, 0, 0, 1.1097049, 0.77132154, 1.0158952, 0.49944592)
 
 [node name="Coffin_wall" type="Node3D" parent="_Meshes/_set_dressing" unique_id=427123840]
 transform = Transform3D(-5.5, 0, -8.304769e-07, 0, 5.5, 0, 8.304769e-07, 0, -5.5, 1.1736729, -0.3237996, -20.51646)
