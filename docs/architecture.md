@@ -266,12 +266,21 @@ stats.base (the player's PlayerStats)
     = stats.total
           ├─ total.max_health → HUD bone count and initial health
           ├─ total.move_speed → player movement and dash
-          └─ total.attack → Weapon damage
+          ├─ total.attack → Weapon damage
+          └─ total.stance → HealthComponent stagger threshold
 ```
 
-The other stats on `stats.total` exist and are displayed, but no combat code reads
-them. See [Save and stats](save-and-stats.md) and
-[Stats roadmap](stats-plan.md).
+The other stats on `stats.total` exist and are displayed (or are skipped by the
+sheet when no row exists), but no player combat code reads them. Enemy AI also
+reads `total.windup_time` and `total.recovery_time`. See
+[Save and stats](save-and-stats.md) and [Stats roadmap](stats-plan.md).
+
+Cash is not part of this flow. It is a save-only field on the player's
+`PlayerStats` base sheet, not a `CharacterStats` stat and not a strategy. The
+only target storage is `PlayerStats.cash`; `Player.get_cash()` reads it and
+`add_cash()` / `spend_cash()` write it. The current worktree still has a
+duplicate `Player.cash` and invalid `stats.cash` reads, so this path does not
+run yet. See the [chest/shop runbook](guides/shop-inventory-and-chest-loot.md).
 
 ### Items
 
@@ -318,16 +327,18 @@ Editing the exported array in the inspector has no runtime effect.
 | Hub door entered | `RunManager` depth 1, `is_run_active = true`, random combat room | Hub is freed |
 | Room cleared | Loot and doors spawn | Nothing |
 | Door entered | `current_depth += 1`, next room requested | Current room is freed |
-| Player death | After 1.5 s, `end_run()` reloads game scene | Run depth, room, cash, run loot; last save reloaded |
+| Player death | After 1.5 s, `end_run()` saves, then reloads the game scene | Run depth, room, run loot; player reloads the last save (including cash) |
 | Pause → Quit in hub | Saves, then changes to main menu | Scene state; save persists |
 | Pause → Quit during run → confirm | Changes to main menu **without saving** | Run progress; `is_run_active` stays true |
 | Window close | Nothing explicit | Any unsaved progress |
 
 The death reload is a full scene reload. It does **not** resume the run. The
-player's inventory, health, and cash revert to the last save (or defaults if no
-save exists). This is intentional in the current prototype but is a major
-missing feature, tracked as
-[NP-001](known-problems.md#np-001-no-run-save-or-resume).
+player's inventory, base stats, and cash revert to the last save (or defaults
+if no save exists); current health is reset to full. This is intentional in the
+current prototype but is a major missing feature, tracked as
+[NP-001](known-problems.md#np-001-no-run-save-or-resume). The current player
+startup error prevents this round trip from running until the cash ownership fix
+in the [chest/shop runbook](guides/shop-inventory-and-chest-loot.md) lands.
 
 ---
 
@@ -351,9 +362,9 @@ missing feature, tracked as
   process while the tree is paused. The player, enemies, and world do not. This
   is why the inventory can open while paused; it is also why pause and inventory
   can get out of sync.
-- **The player's stats resource survives only as long as the player scene.**
-  On death the scene reloads and `_ready` loads the save again. Stats are not an
-  autoload.
+- **The player's stats component survives only as long as the player scene.**
+  On death the scene reloads and `_ready` loads the save again. The saved base
+  sheet (including cash) is not an autoload.
 - **No run data is stored on `RunManager` for saving.** Depth, current room, and
   active flag are session-only.
 

@@ -305,6 +305,8 @@ pause changes `SceneTree.paused`.
 | Current health | `current_health` on the `HealthComponent` | Yes |
 | Attack | `CharacterStats.attack` | Yes, as `total.attack` |
 | Move speed | `CharacterStats.move_speed` | Movement and chase only |
+| Stance | `CharacterStats.stance`, through `stats.total.stance` | Yes, stagger threshold |
+| Windup / recovery | `CharacterStats` | Enemy AI only |
 | Attack speed | Player and enemy stats | **No** |
 | Attack size | Player and enemy stats | **No** |
 | Defence | Player and enemy stats | **No** |
@@ -315,10 +317,11 @@ pause changes `SceneTree.paused`.
 | Weapon reach/cooldown/swing | `Weapon` and `Attack.tscn` | Yes, but fixed |
 | `WeaponData` fields | `Resources/Items/**` | **No** |
 
-Only the player's `total.max_health`, `total.move_speed`, and `total.attack` are
-read by gameplay. The equipment UI displays the other bonuses, but combat
-ignores them. See
-[NP-015](known-problems.md#np-015-only-three-player-stats-affect-gameplay).
+The player's `total.max_health`, `total.move_speed`, `total.attack`, and
+`total.stance` are read by gameplay. Enemy AI also reads its own
+`total.windup_time` and `total.recovery_time`. The equipment UI displays the
+other bonuses, but combat ignores them. See
+[NP-015](known-problems.md#np-015-only-four-player-stats-affect-gameplay).
 
 ---
 
@@ -332,7 +335,7 @@ No code changes are needed to tune the existing numbers:
 | Enemy swing cooldown | `WeaponComponent` in the enemy scene (`0.4` default) |
 | Spawn distance / forward speed / tint | `WeaponComponent` on the character |
 | Swing shape, lifetime, sprite frames | `Scenes/Dynamics/Attack.tscn` and `attack.gd` defaults |
-| Player base damage / health / speed | Inline `PlayerStats` in `skellington.tscn` |
+| Player base damage / health / speed | `Resources/Characters/Player/average_skeleton.tres` |
 | Bat and ghost health, speed, damage, timings | `Resources/Characters/Enemy/*.tres` |
 | Stagger threshold | `CharacterStats.stance`, in the character's `.tres` |
 | Enemy cash reward | `cash_reward` on the enemy scene |

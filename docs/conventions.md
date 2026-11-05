@@ -271,8 +271,8 @@ in real time, or use physics delta.
 
 The save is a `SaveGame` resource with:
 
-- `version` (currently **5**);
-- `player_stats` (base stats plus item ID arrays);
+- `version` (currently **6**);
+- `player_stats` (base stats, cash, and item ID arrays);
 - `game_data` (play time and lifetime counters).
 
 Rules:
@@ -290,11 +290,16 @@ Rules:
   - add a row to the inventory stat sheet scene if it should be shown there;
   - bump `SaveGame.CURRENT_VERSION`, since the save shape changes.
 - Add a new saved field to `SaveGame`/`GameData` and both populate/load paths.
+- Cash is a save-only field on `PlayerStats`, not a `CharacterStats` stat.
+  `PlayerStats.cash` is its only storage. Read it through `Player.get_cash()`;
+  mutate it through `add_cash()` / `spend_cash()`; never add a `Player.cash`,
+  HUD, shop, manager, or `GameData` copy. `cash_changed` is a notification.
 - Item IDs are permanent keys. Never reuse an ID.
 - Quantities, affixes, and cooldowns are not saved; adding them requires changing
   the ID-array format and the version.
 - There is one hardcoded slot (`1`). A slot picker is a feature, not a rename.
-- Save only on explicit Quit outside a run. There is no autosave. See
+- Save on an explicit hub Quit, at `RunManager.end_run()`, and after a
+  successful shop purchase (planned). There is no autosave. See
   [Save and stats](save-and-stats.md).
 
 ### Save-related checks
@@ -354,7 +359,7 @@ See [Run generation](run-generation.md) and
   placeholder, loses quantity on save, and is removed by the
   [stats plan](stats-plan.md): identical items never merge.
 - Bonuses are `StatBonusStrategy` entries in `strategies`. Only max health, move
-  speed, and attack currently affect gameplay.
+  speed, attack, and stance currently affect gameplay.
 - Attack strategies are not built yet; do not add other kinds of strategy.
 - The resource lives under `Resources/Items/` and is `.tres`.
 - It is made obtainable through a hub `ItemPickup`, a room `loot_table`, or a
@@ -427,7 +432,8 @@ When connecting:
 6. Clear a bat room; confirm doors appear and the room does not re-clear twice.
 7. Enter a door; depth increases and the old room is freed.
 8. Die or press `R`; the game scene reloads and the hub returns.
-9. Quit from the hub; relaunch; equipment and base stats persist.
+9. Quit from the hub; relaunch; cash, equipment, and base stats persist. Cash
+   must still be the value on `PlayerStats.cash`, not a separate HUD/player copy.
 10. Check the debug console for new errors, especially `look_at` failures.
 11. `git status` shows only the files you intended to change.
 12. Update [Known problems](known-problems.md) if you fixed or introduced an

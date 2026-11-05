@@ -3,7 +3,7 @@
 This is an editor workflow for adding an item resource, placing it in the world,
 and putting it in a loot table. It uses the existing `ItemData` / `EquipmentData`
 classes, `ItemPickup` scene, and `RoomData.loot_table`; no new script is needed for
-an item that only changes the three working stats.
+an item that only changes the working stats.
 
 > **Scope:** this guide changes `.tres` resources and existing scenes through the
 > Godot editor. Do not build a new item system, edit `WeaponData`, or write item
@@ -131,9 +131,9 @@ one entry per stat. The strategies are saved inside the item's `.tres`.
 
 | `stat` | Effect |
 | --- | --- |
-| `max_health` | **Works**: adds to `total_max_health` |
-| `move_speed` | **Works**: adds to `total_move_speed` |
-| `attack` | **Works**: adds to `total_attack`, which is weapon damage |
+| `max_health` | **Works**: adds to `stats.total.max_health` |
+| `move_speed` | **Works**: adds to `stats.total.move_speed` |
+| `attack` | **Works**: adds to `stats.total.attack`, which is weapon damage |
 | `attack_speed` | Displayed only; not read by combat |
 | `attack_size` | Displayed only; not read by combat |
 | `defence` | Displayed only; not read by combat |
@@ -142,6 +142,7 @@ one entry per stat. The strategies are saved inside the item's `.tres`.
 | `iframes` | Displayed only in item data; the stat-sheet row is hidden |
 | `life_steal` | Displayed in tooltips only; not read by combat |
 | `stance` | **Works**: damage shrugged off before a hit staggers; no stat-sheet row |
+| `windup_time`, `recovery_time` | Existing stats; no player sheet row and player combat does not read them |
 
 `equipment_slot_type` values:
 
@@ -165,23 +166,24 @@ player's swing stays identical to the Sword's.
 
 ### What the player actually gets
 
-Only three bonuses change gameplay:
+Four bonuses change player gameplay:
 
 - `max_health` changes the HUD's bone count and the starting health on the
   next scene load;
 - `move_speed` changes walking and dash speed;
-- `attack` changes weapon damage.
+- `attack` changes weapon damage;
+- `stance` changes how much damage a character absorbs before a stagger.
 
 Two important side effects:
 
 - Changing max health does **not** heal; losing max health clamps current health. Equipping a
   +2 health item at full health shows two missing bones immediately. See
-  [NP-031](../known-problems.md#np-031-changing-max-health-does-not-clamp-or-heal).
+  [NP-031](../known-problems.md#np-031-changing-max-health-does-not-heal).
 - Equipping a second item into an occupied slot requires a free bag slot for the
   old item. If the bag is full, the swap is rejected and the only feedback is in
   the hidden debug console.
 
-See [NP-015](../known-problems.md#np-015-only-three-player-stats-affect-gameplay).
+See [NP-015](../known-problems.md#np-015-only-four-player-stats-affect-gameplay).
 
 ---
 
@@ -237,10 +239,13 @@ Combat rooms currently have empty tables.
 
 ### C. Shop
 
-There is no shop. The shopkeeper in the hub only plays dialogue, cash cannot be
-spent, and the `SHOP` room type is never selected. Do not build content that
-assumes a purchase path exists. See
-[NP-025](../known-problems.md#np-025-there-is-no-shop).
+There is no shop. The shopkeeper in the hub only plays dialogue, cash has no
+spending path, and the `SHOP` room type is never selected. Cash is intended to
+be stored only on `PlayerStats.cash`; the current player still has a duplicate
+cash field and invalid `stats.cash` access. Do not build content that assumes a
+purchase path exists until the chest/shop runbook is implemented. See
+[NP-025](../known-problems.md#np-025-there-is-no-shop) and the
+[chest/shop runbook](shop-inventory-and-chest-loot.md).
 
 ### D. Direct placement in a run room
 
@@ -268,7 +273,8 @@ the room's loot behaviour harder to reason about.
    - the item lands in the correct slot or the bag;
    - the icon and name appear in the inventory;
    - the tooltip shows the expected values;
-   - equipping changes the stat sheet and, for the three working stats, gameplay.
+   - equipping changes the stat sheet and, for max health, move speed, attack,
+     and stance, gameplay.
 4. Save by quitting from the hub, relaunch, and confirm the item is restored by
    ID.
 5. If the item is stackable, save a stack of 2+ and confirm the quantity is lost
@@ -292,7 +298,7 @@ right-click on a bag item to drop it. See
 | Item goes straight to the bag | The matching slot is occupied, or the item is not equippable |
 | Equip does nothing | `equipment_slot_type` is `NONE`, or the bag is full when swapping |
 | Tooltip has no icon/name | `icon` / `item_name` not set |
-| Bonus has no gameplay effect | Only max health, move speed, and attack are read |
+| Bonus has no gameplay effect | Only max health, move speed, attack, and stance are read |
 | Item vanishes after reload | Save predates the item, ID changed, or the item is outside `Resources/Items/` |
 | Stack count resets to 1 | Known save limitation; quantity is not stored |
 
@@ -306,7 +312,7 @@ right-click on a bag item to drop it. See
 - [ ] `model` set or the pickup is deliberately invisible.
 - [ ] Class is `EquipmentData` for anything equippable.
 - [ ] `equipment_slot_type` matches the intended slot; rings use `6`.
-- [ ] Only max health, move speed, and attack bonuses are expected to work.
+- [ ] Only max health, move speed, attack, and stance bonuses are expected to work.
 - [ ] Bonuses are `StatBonusStrategy` entries in `strategies`, one per stat.
 - [ ] `is_stackable` / `max_stack_size` intentional; stack loss on save accepted.
 - [ ] Item placed through a hub pickup, a room loot table, or both.

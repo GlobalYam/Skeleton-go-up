@@ -1,41 +1,103 @@
 class_name GameUI
 extends Control
 
+signal modal_closed
+
 @onready var dialogue_box: VBoxContainer = $DialogueBox
 @onready var dialogue_label: RichTextLabel = $DialogueBox/HBoxContainer/DialogueLabel
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var hud: HUD = $HUD
 @onready var dialogue_timer: Timer = %DialogueTimer
 @onready var inventory_panel: InventoryPanel = $InventoryPanel
+@onready var chest_panel: ChestPanel = $ChestPanel
+@onready var shop_panel: ShopPanel = $ShopPanel
 
+var _active_modal: Control
 
 @export var duration_per_character: float = 0.03
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide_all()
+	if not chest_panel.close_requested.is_connected(_on_chest_close_requested):
+		chest_panel.close_requested.connect(_on_chest_close_requested)
+	if not shop_panel.close_requested.is_connected(_on_shop_close_requested):
+		shop_panel.close_requested.connect(_on_shop_close_requested)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("pause"):
-		if pause_menu != null:
-			pause_menu.toggle_pause()
-			hud.toggle_hud()
-	if event.is_action_pressed("toggle_inventory"):
-		if inventory_panel.visible == true:
+	if event.is_action_pressed("pause"):
+		if _active_modal == chest_panel:
+			close_chest()
+			accept_event()
+			return
+		if _active_modal == inventory_panel:
 			hide_inventory_panel()
 			accept_event()
 			return
+		if _active_modal == shop_panel:
+			close_shop()
+			accept_event()
+			return
+		if pause_menu != null:
+			pause_menu.toggle_pause()
+			hud.toggle_hud()
+		return
+
+	if event.is_action_pressed("toggle_inventory"):
+		if _active_modal == inventory_panel:
+			hide_inventory_panel()
+			accept_event()
+			return
+		if is_modal_open():
+			return
 		show_inventory_panel()
+
+func is_modal_open() -> bool:
+	return _active_modal != null
+
+func open_modal(panel: Control) -> void:
+	if panel == null or _active_modal == panel:
+		return
+	# The pause menu is a separate pause owner; never stack a modal on top of it.
+	if pause_menu != null and pause_menu.visible:
+		return
+	if _active_modal != null:
+		_active_modal.hide()
+	_active_modal = panel
+	panel.show()
+	hide_interact_icon()
+	hide_interaction_prompt()
+	get_tree().paused = true
+
+func close_modal(panel: Control) -> void:
+	if panel == null or _active_modal != panel:
+		return
+	panel.hide()
+	_active_modal = null
+	get_tree().paused = false
+	modal_closed.emit()
 
 func hide_all() -> void:
 	hide_dialogue_box()
 	hide_interact_icon()
-	hide_inventory_panel()
+	hide_interaction_prompt()
+	if _active_modal != null:
+		close_modal(_active_modal)
+	inventory_panel.hide()
+	chest_panel.hide()
+	shop_panel.hide()
 
 func show_interact_icon() -> void:
 	hud.show_interact_icon()
 
 func hide_interact_icon() -> void:
 	hud.hide_interact_icon()
+
+func show_interaction_prompt(text: String, data: Dictionary = {}) -> void:
+	hud.show_interaction_prompt(text, data)
+
+func hide_interaction_prompt() -> void:
+	hud.hide_interaction_prompt()
 
 func show_dialogue_box() -> void:
 	dialogue_box.show()
@@ -45,12 +107,39 @@ func hide_dialogue_box() -> void:
 	dialogue_box.hide()
 
 func show_inventory_panel() -> void:
-	get_tree().paused = true
-	inventory_panel.show()
+	if is_modal_open() or (pause_menu != null and pause_menu.visible):
+		return
+	open_modal(inventory_panel)
 
 func hide_inventory_panel() -> void:
-	inventory_panel.hide()
-	get_tree().paused = false
+	if _active_modal == inventory_panel:
+		close_modal(inventory_panel)
+	else:
+		inventory_panel.hide()
+
+func show_chest(chest: LootChest) -> void:
+	if is_modal_open() or (pause_menu != null and pause_menu.visible):
+		return
+	if chest_panel.open(chest):
+		open_modal(chest_panel)
+
+func close_chest() -> void:
+	close_modal(chest_panel)
+
+func _on_chest_close_requested() -> void:
+	close_chest()
+
+func show_shop(shopkeeper: Shopkeeper) -> void:
+	if is_modal_open() or (pause_menu != null and pause_menu.visible):
+		return
+	if shop_panel.open(shopkeeper):
+		open_modal(shop_panel)
+
+func close_shop() -> void:
+	close_modal(shop_panel)
+
+func _on_shop_close_requested() -> void:
+	close_shop()
 
 func inventory_full():
 	DebugUI.print("Backpack full")

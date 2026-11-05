@@ -5,7 +5,9 @@ each claim against the current source. The notes were written against an earlier
 build and are useful as design intent, not as a description of the current game.
 Nothing in the quoted section has been corrected.
 
-Source snapshot: branch `RoomGeneration`, commit `09a7711`, Godot 4.7.2.
+Source snapshot: current `Chest` worktree, `HEAD` `0c6134b`, Godot 4.7.2. The
+working tree also contains the in-progress stat/cash migration described in
+[Save and stats](save-and-stats.md).
 
 ---
 
@@ -166,11 +168,13 @@ There is no character colour flash. See
 **Note status: implemented.**
 
 Hovering a bag or gear slot shows the item tooltip with its name, description,
-stats, and a comparison against the currently equipped item in the target slot.
-The comparison includes the same stats the stat sheet uses, including the
-misleading percentage formatting for move speed and crit chance. See
-[NP-034](known-problems.md#np-034-stat-sheet-and-tooltip-labels-are-misleading)
-and [UI](ui.md#inventory-panel).
+and stats. The tooltip's `show_for()` currently discards the comparison
+`context`, so the promised comparison against the equipped item is **not**
+rendered; the chest/shop guide changes that call. Stat formatting still includes
+the misleading percentage treatment for move speed and crit chance. See
+[NP-034](known-problems.md#np-034-stat-sheet-and-tooltip-labels-are-misleading),
+[UI](ui.md#inventory-panel), and
+[the chest/shop runbook](guides/shop-inventory-and-chest-loot.md#124-add-stat-preview-on-statscomponent).
 
 ---
 

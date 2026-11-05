@@ -1,11 +1,27 @@
 class_name RoomData
 extends Resource
 
-enum RoomType { COMBAT, TREASURE, ELITE, SHOP, BOSS, HUB}
+enum RoomType { 
+	COMBAT, 
+	TREASURE, 
+	ELITE, 
+	SHOP, 
+	BOSS, 
+	HUB,
+}
+
+enum LootMode {
+	PICKUPS,
+	CHEST,
+}
+
+
 
 @export var room_name: String
 @export var room_type: RoomType
 @export var room_scene: PackedScene
 @export var reward_icon: Texture2D
+@export var loot_mode: LootMode = LootMode.PICKUPS
+@export_range(1, 5, 1) var loot_choice_count: int = 3
 @export var loot_table: Array[ItemData] = []
 @export var loot_count: int = 1

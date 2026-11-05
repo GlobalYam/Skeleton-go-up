@@ -1,0 +1,83 @@
+class_name ItemComparisonView
+extends Control
+
+@onready var new_header: Label = %NewHeader
+@onready var new_tooltip: ItemTooltip = %NewTooltip
+@onready var equipped_header: Label = %EquippedHeader
+@onready var equipped_tooltip: ItemTooltip = %EquippedTooltip
+@onready var equipped_empty: Label = %EquippedEmpty
+
+var player: Player
+var inventory: InventoryManager
+
+
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player") as Player
+	if player != null and not player.is_node_ready():
+		await player.ready
+	if player != null:
+		inventory = player.inventory_manager
+	clear()
+
+
+func show_preview(
+	candidate: InventoryItem,
+	target_slot: EquipmentSlot.Type = EquipmentSlot.Type.NONE
+) -> void:
+	_ensure_refs()
+	if candidate == null or player == null or inventory == null:
+		clear()
+		return
+
+	if target_slot == EquipmentSlot.Type.NONE:
+		target_slot = inventory.resolve_target_slot(candidate)
+	if target_slot == EquipmentSlot.Type.NONE:
+		clear()
+		return
+
+	var equipped := inventory.get_equipped_item(target_slot)
+	var is_merge := equipped != null \
+		and equipped.can_stack_with(candidate) \
+		and equipped.quantity + candidate.quantity \
+			<= equipped.data.max_stack_size
+
+	new_header.text = "MERGE" if is_merge else "NEW"
+	equipped_header.text = "EQUIPPED"
+
+	new_tooltip.show_for(candidate, {
+		"delta": inventory.preview_delta(candidate, target_slot, player.stats),
+		"compact": true,
+		"follow_cursor": false,
+		"show_hints": false,
+		"from_equipment": false,
+	})
+
+	if equipped != null:
+		equipped_tooltip.show_for(equipped, {
+			"compact": true,
+			"follow_cursor": false,
+			"show_hints": false,
+			"from_equipment": true,
+		})
+		equipped_empty.hide()
+	else:
+		equipped_tooltip.hide()
+		equipped_empty.text = "Empty %s slot" \
+			% EquipmentSlot.SLOT_NAMES[int(target_slot)]
+		equipped_empty.show()
+
+
+func clear() -> void:
+	if new_tooltip != null:
+		new_tooltip.hide()
+	if equipped_tooltip != null:
+		equipped_tooltip.hide()
+	if equipped_empty != null:
+		equipped_empty.show()
+
+
+func _ensure_refs() -> void:
+	if player == null:
+		player = get_tree().get_first_node_in_group("player") as Player
+	if player != null and inventory == null:
+		inventory = player.inventory_manager

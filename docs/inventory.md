@@ -50,7 +50,8 @@ and an `amount`, embedded in the item's `.tres`:
 | `attack` | Added to weapon damage |
 | `attack_speed`, `attack_size`, `defence`, `crit_chance`, `crit_multi` | Displayed, not used |
 | `iframes`, `life_steal` | Hidden in sheet, not used |
-| `stance` | No sheet row; damage shrugged off before a stagger |
+| `stance` | Works: damage shrugged off before a hit staggers; no sheet row |
+| `windup_time`, `recovery_time` | Existing stats, but no sheet row; player attacks do not read them |
 
 `get_effective_stats()` adds up the item's `StatBonusStrategy` entries per stat,
 skipping zeros; the tooltip uses it. `get_slot_type_ord()` returns the enum value,
@@ -134,9 +135,10 @@ There are **14** item resources under `Resources/Items/`. All are
 | 13 | Bottle | Hand | Max health +2, Life steal +0.1 | No | Yes | Yes |
 | 14 | Can | Hand | Move speed +2, Attack speed +2 | No | Yes | Yes |
 
-Only max health, move speed, and attack affect gameplay. The rest are stored
-and displayed. See
-[NP-015](known-problems.md#np-015-only-three-player-stats-affect-gameplay).
+Only max health, move speed, attack, and stance affect player gameplay. Enemy
+AI also reads its own windup and recovery times. The rest are stored and
+displayed. See
+[NP-015](known-problems.md#np-015-only-four-player-stats-affect-gameplay).
 
 ### Icons and models
 

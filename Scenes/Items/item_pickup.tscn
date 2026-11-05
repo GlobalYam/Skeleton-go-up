@@ -12,6 +12,7 @@ script = ExtResource("1_g2j8n")
 [node name="Model" type="Node3D" parent="." unique_id=110345787]
 
 [node name="InteractComponent" parent="." unique_id=868533986 instance=ExtResource("2_30l0s")]
+priority = 20
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1617666399]
 shape = SubResource("BoxShape3D_nc73r")

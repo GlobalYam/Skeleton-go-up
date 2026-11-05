@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/item_comparison_view.gd" id="1_cmp"]
+[ext_resource type="PackedScene" uid="uid://cvhxv0pi0ee7g" path="res://Scenes/UI/item_tooltip.tscn" id="2_tip"]
+
+[node name="ItemComparisonView" type="Control"]
+custom_minimum_size = Vector2(620, 190)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_cmp")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="NewColumn" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="NewHeader" type="Label" parent="HBox/NewColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "NEW"
+
+[node name="NewTooltip" parent="HBox/NewColumn" instance=ExtResource("2_tip")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EquippedColumn" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="EquippedHeader" type="Label" parent="HBox/EquippedColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "EQUIPPED"
+
+[node name="EquippedTooltip" parent="HBox/EquippedColumn" instance=ExtResource("2_tip")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EquippedEmpty" type="Label" parent="HBox/EquippedColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Empty slot"
+horizontal_alignment = 1
+vertical_alignment = 1

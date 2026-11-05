@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/loot_chest.gd" id="1_chest"]
+[ext_resource type="PackedScene" uid="uid://cqgs380k5cawo" path="res://Assets/3D/asset_scenes/chest.tscn" id="2_visual"]
+[ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="3_interact"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chest"]
+size = Vector3(1.5, 1.0, 1.0)
+
+[node name="LootChest" type="Node3D"]
+script = ExtResource("1_chest")
+
+[node name="ChestVisual" parent="." instance=ExtResource("2_visual")]
+
+[node name="InteractComponent" parent="." instance=ExtResource("3_interact")]
+monitorable = true
+monitoring = false
+priority = 10
+
+[node name="CollisionShape3D" parent="InteractComponent" index="0"]
+shape = SubResource("BoxShape3D_chest")
+
+[editable path="InteractComponent"]

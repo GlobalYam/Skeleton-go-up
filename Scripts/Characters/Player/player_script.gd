@@ -21,8 +21,6 @@ signal cash_changed(amount: int)
 @onready var inventory_manager: InventoryManager = $InventoryManager
 @onready var animation: PlayerAnimation = $PlayerAnimation
 
-var cash: int = 0
-
 var can_attack: bool = true
 
 func _ready() -> void:
@@ -107,22 +105,74 @@ func get_aim_direction(screen_pos := get_viewport().get_mouse_position()) -> Vec
 	var tilt := camera.global_basis.z.y
 	return (right * offset.x - forward * offset.y / tilt).normalized()
 
+func _save_stats() -> PlayerStats:
+	return stats.base as PlayerStats
+
+
+func get_cash() -> int:
+	var save_stats := _save_stats()
+	return maxi(0, save_stats.cash) if save_stats != null else 0
+
+
 func add_cash(amount: int) -> void:
-	cash += amount
-	cash_changed.emit(cash)
+	var save_stats := _save_stats()
+	if save_stats == null:
+		return
+	save_stats.cash = maxi(0, save_stats.cash + amount)
+	cash_changed.emit(get_cash())
+
+
+func spend_cash(amount: int) -> bool:
+	if amount < 0 or get_cash() < amount:
+		return false
+	var save_stats := _save_stats()
+	if save_stats == null:
+		return false
+	save_stats.cash -= amount
+	cash_changed.emit(get_cash())
+	return true
 
 #Inventory funtions
+func acquire_item(item: InventoryItem) -> Dictionary:
+	if inventory_manager == null:
+		return {"ok": false, "reason": "No inventory."}
+
+	var result := inventory_manager.acquire_item(item)
+	if result.get("ok", false):
+		var old_item := result.get("old_item") as InventoryItem
+		if old_item != null:
+			drop_item_instance(old_item)
+	return result
+
+
 func drop_item(item: InventoryItem) -> void:
-	var slot = _slot_containing(item)
-	if slot != EquipmentSlot.Type.NONE:
-		inventory_manager.unequip_slot(slot)
-	
-	if not inventory_manager.remove_item(item):
+	if item == null:
 		return
-	
+
+	var slot := _slot_containing(item)
+	if slot != EquipmentSlot.Type.NONE:
+		var removed := inventory_manager.remove_equipped(slot)
+		if removed != null:
+			drop_item_instance(removed)
+		return
+
+	if inventory_manager.remove_item(item):
+		drop_item_instance(item)
+
+
+func drop_item_instance(item: InventoryItem) -> void:
+	if item == null or pickup_scene == null:
+		return
+
 	var pickup := pickup_scene.instantiate() as ItemPickup
-	pickup.item_data = item.data
-	get_tree().current_scene.add_child(pickup)
+	if pickup == null:
+		return
+	pickup.setup_from_inventory_item(item)
+
+	var parent := get_tree().current_scene
+	if parent == null:
+		parent = get_parent()
+	parent.add_child(pickup)
 	pickup.global_position = global_position + Vector3.FORWARD * 1.5
 
 func _slot_containing(item: InventoryItem) -> EquipmentSlot.Type:
@@ -153,6 +203,7 @@ func populate_save_data(target: PlayerStats) -> void:
 
 	# Every stat, so a new stat in CharacterStats is saved without changes here
 	target.copy_from(stats.base)
+	target.cash = get_cash()
 	target.equipped_ids      = inventory_manager.export_equipped_ids()
 	target.storage_ids      = inventory_manager.export_storage_ids()
 
@@ -161,5 +212,6 @@ func load_from_save_data(source: PlayerStats) -> void:
 		print("Save not loaded. No source in load_from_save_data.")
 		return
 	stats.base = source.duplicate() as PlayerStats
+	cash_changed.emit(get_cash())
 	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
 	_on_inventory_changed()

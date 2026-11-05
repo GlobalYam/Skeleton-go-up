@@ -11,8 +11,8 @@ manager, health, interaction, and the entire game UI.
 
 | Node | Role |
 | --- | --- |
-| `Player` (`Character`) | Movement, stats, cash, save bridge, input |
-| `average_skeleton.tres` (`PlayerStats`) | Base stats, on the `StatsComponent`; listed below |
+| `Player` (`Character`) | Movement, stats, cash accessors, save bridge, input |
+| `average_skeleton.tres` (`PlayerStats`) | Base stats and saved cash, on the `StatsComponent`; listed below |
 | `PhantomCamera3D` | Follow camera rig, orthographic, offset `(16, 28, 16)` |
 | `Camera3D` | Actual camera, `top_level`, orthographic size `20` |
 | `PhantomCameraHost` | Applies the Phantom Camera rig |
@@ -48,13 +48,20 @@ which writes out every stat:
 | Crit multiplier | 1.5 | No |
 | I-frames | 10 | No |
 | Life steal | 0 | No |
+| Stance | 0 | Yes — damage accumulated before a stagger |
+| Windup time | 0 | Player value; enemy AI reads its own |
+| Recovery time | 0 | Player value; enemy AI reads its own |
 
 The defaults in `character_stats.gd` are a rough default enemy, not the player's
-numbers. Balance the player in `average_skeleton.tres`.
+numbers. Balance the player in `average_skeleton.tres`. The inventory scene has
+sheet rows for the original ten stats only; `stance`, `windup_time`, and
+`recovery_time` exist in the data and item strategies but have no sheet row yet.
 
 Equipment changes these through the stat strategies in the player's
 `StatsComponent` (`player.stats`): `stats.base` holds the numbers above,
-`stats.total` the numbers after the strategies, which is what gameplay reads. See [Save and stats](save-and-stats.md).
+`stats.total` the numbers after the strategies, which is what gameplay reads.
+`PlayerStats` is the saved `base` sheet and adds cash plus item IDs, which are
+not `CharacterStats` stats. See [Save and stats](save-and-stats.md).
 
 ---
 
@@ -336,18 +343,34 @@ Limitations:
 1. Connects `InventoryManager.stats_changed` to
    `_on_inventory_changed()`.
 2. Calls `SaveManager.load_game(1)`.
-3. Applies equipment bonuses again.
+3. Calls `_on_inventory_changed()` to sync worn-item strategies.
 4. Calls `health.fill()` to start at full health.
 
-`load_from_save_data(source)` makes a copy of the saved `PlayerStats` the `stats.base`,
-restores equipped and stored item IDs through `InventoryManager`, and applies
-bonuses. If the save is missing or rejected, the numbers from `average_skeleton.tres` remain.
+The current worktree still attempts `cash = maxi(0, stats.cash)` between steps 2
+and 3. `stats` is the `StatsComponent`, which has no `cash`, so `_ready()` aborts
+before the sync and health fill. Remove that line as described in the
+[shop/inventory guide](guides/shop-inventory-and-chest-loot.md#step-41--make-cash-single-source-on-the-saved-stats).
 
-`populate_save_data(target)` copies every stat of `stats.base` (`copy_from`) and exports equipped and
-stored item IDs. It does **not** copy:
+`load_from_save_data(source)` replaces `stats.base` with a duplicate of the saved
+`PlayerStats`, restores equipped and stored item IDs through `InventoryManager`,
+and calls `_on_inventory_changed()` to rebuild `stats.total`. If the save is
+missing or rejected, the numbers from `average_skeleton.tres` remain.
+
+`populate_save_data(target)` copies every stat of `stats.base` (`copy_from`),
+exports equipped and stored item IDs, and copies cash from the saved base sheet.
+The target line is:
+
+```gdscript
+target.cash = get_cash()
+```
+
+The current source still has `target.cash = stats.cash`, which is invalid. Do not
+replace it with another `Player.cash` field: `PlayerStats.cash` is the only cash
+storage.
+
+The save does **not** copy:
 
 - current health;
-- cash;
 - run depth or current room;
 - kills or play time (those belong to `GameData`);
 - stack quantities, affixes, or cooldowns.
@@ -355,10 +378,22 @@ stored item IDs. It does **not** copy:
 `drop_item(item)` unequips the item if it is worn, removes it from storage, and
 spawns an `ItemPickup` in front of the player. If the storage is full, an
 equipped item cannot be unequipped, so the drop is aborted. A dropped stack is
-recreated from its `ItemData`, so quantity and affixes are lost.
+recreated from its `ItemData`, so quantity and affixes are lost. The shared
+acquire/replace/drop path in the guide adds `drop_item_instance()` for returned
+old items.
 
-Cash starts at 0 every time the scene is created. `add_cash()` increments it and
-emits `cash_changed` for the HUD. Nothing spends cash, and cash is not saved.
+Cash has one intended owner: `PlayerStats.cash`, the saved base sheet reached as
+`(stats.base as PlayerStats).cash`. There is no `Player.cash` variable. `Player`
+should expose a read-only `get_cash()` and mutate the saved field only through
+`add_cash()` and `spend_cash()`; `cash_changed` is a notification, not a second
+store. The HUD and shop read `get_cash()` and do not keep their own cash copy.
+
+The current source still has both the duplicate `var cash` and invalid
+`stats.cash` reads. Until that is fixed, cash is not a usable saved value and
+the game stops during player startup. After the fix, killing an enemy awards
+cash, a successful shop purchase spends it, and the next save writes it with
+the `PlayerStats` record. There is no shop yet, so cash currently has no
+spending path in normal play.
 
 For the exact save format and load timing, see
 [Save and stats](save-and-stats.md).
@@ -371,8 +406,8 @@ For the exact save format and load timing, see
 - The fixed isometric camera follows with damping and can shake on hit stop.
 - The state machine cleanly prevents attacking during hurt/death.
 - Damage and death use the same `HealthComponent` path as enemies.
-- Equipment bonuses for max health, move speed, and attack update immediately.
-- Save-load restores base stats and item IDs on scene entry.
+- Item strategies for max health, move speed, attack, and stance update immediately.
+- Save-load restores the base stat sheet, cash, and item IDs on scene entry once the cash regression is fixed.
 
 ## What is missing or misleading
 
@@ -383,8 +418,8 @@ For the exact save format and load timing, see
 | Hurt stun line commented out | Hurt state lasts one physics frame |
 | No i-frames | Damage during dash/hurt is immediate |
 | Fixed weapon values | Equipped weapons only change damage |
-| No current-health clamp on max-health changes | Equipping a health item does not heal; unequipping can leave current above max |
-| No cash persistence or spending | Cash resets and has no use |
+| Max-health changes clamp but do not heal | Equipping a health item raises the maximum without restoring health |
+| Cash ownership is mid-migration | The duplicate `Player.cash` and invalid `stats.cash` access stop startup; no shop spends cash yet |
 | No run save | Death reloads the last save and loses the run |
 | Attack has no aim indicator | Aiming relies on the cursor and camera math |
 

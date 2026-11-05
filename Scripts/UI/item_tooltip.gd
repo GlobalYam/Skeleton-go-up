@@ -10,20 +10,20 @@ const CURSOR_GAP := Vector2(20, 20)
 @onready var stats: RichTextLabel = %Stats
 @onready var actions: Label = %Actions
 
+var _follow_cursor_enabled: bool = true
+
 func _ready() -> void:
 	hide()
 
 func show_for(item: InventoryItem, context: Dictionary = {}) -> void:
 	if item == null or not item.is_valid():
 		hide()
-		print("Invalid item - item_tooltip.gd:22")
 		return
-	
+
 	var data: ItemData = item.data
-	
 	icon.texture = data.icon
 	title.text = data.item_name
-	
+
 	var meta: Array[String] = []
 	if item.is_equippable():
 		meta.append(EquipmentSlot.SLOT_NAMES[int(item.get_slot_type())])
@@ -31,21 +31,28 @@ func show_for(item: InventoryItem, context: Dictionary = {}) -> void:
 		meta.append("x%d" % item.quantity)
 	subtitle.text = " - ".join(meta)
 	subtitle.visible = not meta.is_empty()
-	
+
 	description.text = data.description
-	description.visible = not data.description.is_empty()
-	
-	print(_build_stats(item), " - item_tooltip.gd:39")
-	stats.text = _build_stats(item)
-	stats.visible = stats.text != ""
-	
+	var compact := bool(context.get("compact", false))
+	description.visible = not compact and not data.description.is_empty()
+
+	# This is the actual context fix. The old code called _build_stats(item).
+	stats.text = _build_stats(item, context)
+	stats.visible = not stats.text.is_empty()
+
 	actions.text = " _-_ ".join(_build_hints(item, context))
-	
+	actions.visible = not compact and not actions.text.is_empty()
+
+	icon.custom_minimum_size = Vector2(64, 64) if compact \
+		else Vector2(128, 128)
+
+	_follow_cursor_enabled = bool(context.get("follow_cursor", true))
 	show()
-	_follow_cursor()
+	if _follow_cursor_enabled:
+		_follow_cursor()
 
 func _process(_delta: float) -> void:
-	if visible:
+	if visible and _follow_cursor_enabled:
 		_follow_cursor()
 
 func _follow_cursor() -> void:
@@ -94,11 +101,21 @@ func _build_stats(item: InventoryItem, context: Dictionary = {}) -> String:
 	
 	return "\n".join(lines)
 
-func _build_hints(item: InventoryItem, context: Dictionary) -> Array[String]:
+func _build_hints(item: InventoryItem, context: Dictionary = {}) -> Array[String]:
+	if not bool(context.get("show_hints", true)):
+		return []
+
 	var hints: Array[String] = []
-	var worn: bool = bool(context.get("from_equipment", false))
+	var worn := bool(context.get("from_equipment", false))
+	var backpack := bool(context.get("backpack_enabled", true))
+
 	if item.is_equippable():
-		hints.append("LMB  Unequip" if worn else "LMB  Equip")
+		if worn:
+			hints.append("LMB  Unequip" if backpack else "RMB  Drop")
+		else:
+			hints.append("LMB  Equip")
+
 	if not worn:
-		hints.append("Drag Move")
+		hints.append("Drag Move" if backpack else "RMB  Drop")
+
 	return hints

@@ -368,7 +368,9 @@ For the complete room workflow, see [Adding a room](guides/adding-rooms.md).
 - No enemy health bar, aggro indicator, patrol, ranged attack, or group AI.
 - Enemy attack can damage other enemies.
 - Debug `E` kills bypass cash, animation, and death state.
-- Cash is saved nowhere and has no use yet.
+- Cash is awarded to the player, but the intended single storage is
+  `PlayerStats.cash`; the current duplicate `Player.cash` and `stats.cash`
+  accesses block player startup, and no shop spends cash yet.
 
 The complete register is in [Known problems](known-problems.md).
 

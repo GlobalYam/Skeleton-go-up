@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="ShopStock" load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/shop_stock.gd" id="1_stock"]
+[ext_resource type="Script" path="res://Scripts/Resources/shop_stock_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://Resources/Items/Weapons/01Sword.tres" id="item_sword"]
+[ext_resource type="Resource" path="res://Resources/Items/Weapons/01Axe.tres" id="item_axe"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/01Hat.tres" id="item_hat"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/02Helmet.tres" id="item_helmet"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Chest/01Chestplate.tres" id="item_chestplate"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Legs/01Belt.tres" id="item_belt"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Legs/02Skirt.tres" id="item_skirt"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Shoes/01Shoes.tres" id="item_shoes"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Shoes/02Boots.tres" id="item_boots"]
+[ext_resource type="Resource" path="res://Resources/Items/Held/01Bottle.tres" id="item_bottle"]
+[ext_resource type="Resource" path="res://Resources/Items/Held/02Can.tres" id="item_can"]
+[ext_resource type="Resource" path="res://Resources/Items/Rings/01HealthRing.tres" id="item_health_ring"]
+[ext_resource type="Resource" path="res://Resources/Items/Rings/02AttackRing.tres" id="item_attack_ring"]
+
+[sub_resource type="Resource" id="entry_sword"]
+script = ExtResource("2_entry")
+item = ExtResource("item_sword")
+price = 4
+stock = -1
+
+[sub_resource type="Resource" id="entry_axe"]
+script = ExtResource("2_entry")
+item = ExtResource("item_axe")
+price = 4
+stock = -1
+
+[sub_resource type="Resource" id="entry_hat"]
+script = ExtResource("2_entry")
+item = ExtResource("item_hat")
+price = 3
+stock = -1
+
+[sub_resource type="Resource" id="entry_helmet"]
+script = ExtResource("2_entry")
+item = ExtResource("item_helmet")
+price = 6
+stock = -1
+
+[sub_resource type="Resource" id="entry_chestplate"]
+script = ExtResource("2_entry")
+item = ExtResource("item_chestplate")
+price = 7
+stock = -1
+
+[sub_resource type="Resource" id="entry_belt"]
+script = ExtResource("2_entry")
+item = ExtResource("item_belt")
+price = 3
+stock = -1
+
+[sub_resource type="Resource" id="entry_skirt"]
+script = ExtResource("2_entry")
+item = ExtResource("item_skirt")
+price = 4
+stock = -1
+
+[sub_resource type="Resource" id="entry_shoes"]
+script = ExtResource("2_entry")
+item = ExtResource("item_shoes")
+price = 3
+stock = -1
+
+[sub_resource type="Resource" id="entry_boots"]
+script = ExtResource("2_entry")
+item = ExtResource("item_boots")
+price = 4
+stock = -1
+
+[sub_resource type="Resource" id="entry_bottle"]
+script = ExtResource("2_entry")
+item = ExtResource("item_bottle")
+price = 2
+stock = -1
+
+[sub_resource type="Resource" id="entry_can"]
+script = ExtResource("2_entry")
+item = ExtResource("item_can")
+price = 2
+stock = -1
+
+[sub_resource type="Resource" id="entry_health_ring"]
+script = ExtResource("2_entry")
+item = ExtResource("item_health_ring")
+price = 6
+stock = -1
+
+[sub_resource type="Resource" id="entry_attack_ring"]
+script = ExtResource("2_entry")
+item = ExtResource("item_attack_ring")
+price = 7
+stock = -1
+
+[resource]
+script = ExtResource("1_stock")
+entries = Array[ExtResource("2_entry")]([SubResource("entry_sword"), SubResource("entry_axe"), SubResource("entry_hat"), SubResource("entry_helmet"), SubResource("entry_chestplate"), SubResource("entry_belt"), SubResource("entry_skirt"), SubResource("entry_shoes"), SubResource("entry_boots"), SubResource("entry_bottle"), SubResource("entry_can"), SubResource("entry_health_ring"), SubResource("entry_attack_ring")])
