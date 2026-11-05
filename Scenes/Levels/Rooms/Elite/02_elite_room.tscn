@@ -15,7 +15,13 @@
 [ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="12_064u1"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="13_0jnva"]
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="13_tw0f7"]
+<<<<<<< Updated upstream
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
+=======
+[ext_resource type="PackedScene" uid="uid://c60g0kubiivkb" path="res://Assets/3D/asset_scenes/fog_plane.tscn" id="17_h40ix"]
+[ext_resource type="PackedScene" uid="uid://bd6au7v3ltn1c" path="res://Assets/3D/asset_scenes/rampart_window.tscn" id="18_b3uic"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
+>>>>>>> Stashed changes
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
 vertices = PackedVector3Array(-4.4999995, 0.5, -14.5, -4.4999995, 0.5, 32.25, 4.5000005, 0.5, 32.25, 4.5000005, 0.5, -14.5)
@@ -34,7 +40,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.634247, 8.120911)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.9012394, 0, 1.0577791, 0)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6776505, 0, 27.779905)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9734821, 0.27409363, 27.885204)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
@@ -51,24 +57,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1496582, 0.03360033, -14.72
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.538628, 6.5456553, 0.38459635)
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1417097339]
-
-[node name="pillar_05" parent="_Meshes" unique_id=518933795 instance=ExtResource("13_tw0f7")]
-transform = Transform3D(9.382533, 0, -4.1012353e-07, 0, 9.382534, 0, 4.1012353e-07, 0, 9.382533, -30.09222, -39.93766, 46.35903)
-
-[node name="pillar_06" parent="_Meshes/pillar_05" unique_id=1770389952 instance=ExtResource("13_tw0f7")]
-transform = Transform3D(1, 0, 3.5527137e-15, 0, 1, 0, -3.5527137e-15, 0, 1, 2.4123142, 0, 0)
-
-[node name="pillar_02" parent="_Meshes" unique_id=1047818247 instance=ExtResource("13_tw0f7")]
-transform = Transform3D(0, 0, 9.382533, 0, 9.382534, 0, -9.382533, 0, 0, 3.107686, -39.91139, 35.643032)
-
-[node name="pillar_03" parent="_Meshes/pillar_02" unique_id=711729076 instance=ExtResource("13_tw0f7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4123144, 4.7683716e-06, 0)
-
-[node name="pillar_04" parent="_Meshes/pillar_02" unique_id=1360497744 instance=ExtResource("13_tw0f7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.824629, 4.7683716e-06, -0.00080409646)
-
-[node name="pillar_05" parent="_Meshes/pillar_02" unique_id=1077593866 instance=ExtResource("13_tw0f7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2369432, 4.7683716e-06, -0.00080409646)
 
 [node name="_level" type="Node3D" parent="_Meshes" unique_id=1722439171]
 
@@ -97,6 +85,33 @@ use_collision = true
 size = Vector3(10, 36.204346, 50.82186)
 
 [node name="_set_dressing" type="Node3D" parent="_Meshes" unique_id=1950686481]
+
+[node name="rampart_window" parent="_Meshes/_set_dressing" unique_id=1669583901 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9336033, 1.7, 20.319859)
+
+[node name="rampart_window2" parent="_Meshes/_set_dressing/rampart_window" unique_id=1615382852 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.999999)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window" unique_id=1941529804 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+
+[node name="pillar_05" parent="_Meshes/_set_dressing" unique_id=518933795 instance=ExtResource("13_tw0f7")]
+transform = Transform3D(9.382533, 0, -4.1012353e-07, 0, 9.382534, 0, 4.1012353e-07, 0, 9.382533, -30.09222, -39.93766, 46.35903)
+
+[node name="pillar_06" parent="_Meshes/_set_dressing/pillar_05" unique_id=1770389952 instance=ExtResource("13_tw0f7")]
+transform = Transform3D(1, 0, 3.5527137e-15, 0, 1, 0, -3.5527137e-15, 0, 1, 2.4123142, 0, 0)
+
+[node name="pillar_03" parent="_Meshes/_set_dressing" unique_id=1047818247 instance=ExtResource("13_tw0f7")]
+transform = Transform3D(0, 0, 9.382533, 0, 9.382534, 0, -9.382533, 0, 0, 3.107686, -39.91139, 35.643032)
+
+[node name="pillar_03" parent="_Meshes/_set_dressing/pillar_03" unique_id=711729076 instance=ExtResource("13_tw0f7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4123144, 4.7683716e-06, 0)
+
+[node name="pillar_04" parent="_Meshes/_set_dressing/pillar_03" unique_id=1360497744 instance=ExtResource("13_tw0f7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.824629, 4.7683716e-06, -0.00080409646)
+
+[node name="pillar_05" parent="_Meshes/_set_dressing/pillar_03" unique_id=1077593866 instance=ExtResource("13_tw0f7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2369432, 4.7683716e-06, -0.00080409646)
 
 [node name="Door" parent="_Meshes/_set_dressing" unique_id=1838685819 instance=ExtResource("4_6ghrq")]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.3559, 0, 28)
@@ -237,7 +252,76 @@ material_override = ExtResource("2_miqmn")
 use_collision = true
 size = Vector3(1.5419922, 0.27618408, 46.981426)
 
+[node name="rampart_window2" parent="_Meshes/_set_dressing" unique_id=1735111108 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.01, -10, 28.5)
+
+[node name="rampart_window2" parent="_Meshes/_set_dressing/rampart_window2" unique_id=1495918105 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window2/rampart_window2" unique_id=1826009979 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="rampart_window4" parent="_Meshes/_set_dressing/rampart_window2" unique_id=298847199 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window2/rampart_window4" unique_id=648305913 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window2" unique_id=40830400 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing" unique_id=1367100183 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.01, -10, 6)
+
+[node name="rampart_window2" parent="_Meshes/_set_dressing/rampart_window3" unique_id=1759921956 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window3/rampart_window2" unique_id=1806495532 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="rampart_window4" parent="_Meshes/_set_dressing/rampart_window3" unique_id=1888114119 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window3/rampart_window4" unique_id=807105080 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window3" unique_id=1371799844 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="rampart_window4" parent="_Meshes/_set_dressing" unique_id=102749059 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.01, -10, -16.5)
+
+[node name="rampart_window2" parent="_Meshes/_set_dressing/rampart_window4" unique_id=1494672100 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window4/rampart_window2" unique_id=1826924237 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="rampart_window4" parent="_Meshes/_set_dressing/rampart_window4" unique_id=1968020653 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window4/rampart_window4" unique_id=1758608772 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window4" unique_id=877751208 instance=ExtResource("18_b3uic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=1531621588]
+
+[node name="fog_plane" parent="_Meshes/_background" unique_id=109025440 instance=ExtResource("17_h40ix")]
+transform = Transform3D(-1.0200174e-07, 0, 1, 0, 1, 0, -2.3335278, 0, -4.371139e-08, 45.48232, -16.298145, 9.819479)
+
+[node name="fog_plane4" parent="_Meshes/_background" unique_id=810918845 instance=ExtResource("17_h40ix")]
+transform = Transform3D(-1.0200174e-07, 0, 1, 0, 1, 0, -2.3335278, 0, -4.371139e-08, 44.93875, -21.757412, -3.2504272)
+
+[node name="fog_plane5" parent="_Meshes/_background" unique_id=1645920792 instance=ExtResource("17_h40ix")]
+transform = Transform3D(-1.789215e-07, 0, 1, 0, 1, 0, -4.0932465, 0, -4.371139e-08, 42.062172, -25.242352, -24.081875)
+
+[node name="fog_plane2" parent="_Meshes/_background" unique_id=1112345877 instance=ExtResource("17_h40ix")]
+transform = Transform3D(-1.881929e-07, 0, 1, 0, 1, 0, -4.3053517, 0, -4.371139e-08, 32.516846, -29.552761, 9.819479)
+
+[node name="fog_plane3" parent="_Meshes/_background" unique_id=218639363 instance=ExtResource("17_h40ix")]
+transform = Transform3D(-1.789215e-07, 0, 1, 0, 1, 0, -4.0932465, 0, -4.371139e-08, 32.516846, -33.798832, -24.081875)
 
 [node name="_Enemies" type="Node3D" parent="." unique_id=362435584]
 

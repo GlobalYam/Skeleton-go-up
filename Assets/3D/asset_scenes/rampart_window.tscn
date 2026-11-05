@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bd6au7v3ltn1c"]
+
+[ext_resource type="PackedScene" uid="uid://y8aa0xl5nav8" path="res://Assets/3D/import/rampart/rampart_window.glb" id="1_rq5ha"]
+
+[node name="rampart_window" unique_id=1735111108 instance=ExtResource("1_rq5ha")]
