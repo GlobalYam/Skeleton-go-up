@@ -6,7 +6,7 @@ extends Node
 @onready var doors_node: Node3D = get_node_or_null("Doors")
 @onready var item_spawn_markers: Node3D = get_node_or_null("ItemSpawnMarkers")
 
-var doors: Array[Door3D] = []
+var doors: Array[DoorPortal] = []
 
 var item_pickup: PackedScene = preload("res://Scenes/Items/item_pickup.tscn")
 var loot_chest_scene: PackedScene = preload("res://Scenes/Items/loot_chest.tscn")
@@ -25,7 +25,7 @@ var room_data: RoomData
 func _ready() -> void:
 	if doors_node != null:
 		for i in doors_node.get_children():
-			if i is Door3D:
+			if i is DoorPortal:
 				doors.append(i)
 	
 	if item_spawn_markers != null:
@@ -94,7 +94,7 @@ func on_room_cleared() -> void:
 		_show_banners(doors[i], choices[i].room_type)
 
 ## Shows the hand-placed banners under a door as the type of the room behind it
-func _show_banners(door: Door3D, type: RoomData.RoomType) -> void:
+func _show_banners(door: DoorPortal, type: RoomData.RoomType) -> void:
 	for banner: RoomBanner in door.find_children("*", "RoomBanner", true, false):
 		banner.show_room_type(type)
 

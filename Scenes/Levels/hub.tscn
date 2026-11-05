@@ -322,9 +322,10 @@ texture_albedo = SubResource("GradientTexture2D_ae80x")
 [node name="displaybox" parent="." unique_id=579956343 instance=ExtResource("6_tbmwr")]
 transform = Transform3D(-0.8878609, 0, -1.2086881, 0, 1.4997416, 0, 1.2086881, 0, -0.8878609, 5.8965793, 0, -15.524613)
 
-[node name="Door3D" parent="." unique_id=848256822 instance=ExtResource("7_vxfih")]
+[node name="DoorPortal" parent="." unique_id=848256822 instance=ExtResource("7_vxfih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0448637, 0.110824585, -20.71276)
 is_hub_door = true
+door_visible = false
 
 [node name="torch2" parent="." unique_id=423591546 instance=ExtResource("10_ulnfe")]
 transform = Transform3D(1.887, 0, 0, 0, 1.887, 0, 0, 0, 1.887, -1.7960348, 1.8625903, -20.208855)

@@ -1,5 +1,5 @@
 @tool
-class_name Door3D
+class_name DoorPortal
 extends Area3D
 
 ## A doorway out of a room: a flat plane, placed by hand in the room scene under Doors.
@@ -23,7 +23,8 @@ extends Area3D
 ## The hub's door: starts a run instead of leading to a room, and is active from the start
 @export var is_hub_door: bool = false
 @export var door_bars: DoorBars
-
+@export var door_visible: bool = true
+@export var door_asset: Node3D
 
 var target_room_data: RoomData
 var is_active: bool = false
@@ -38,6 +39,8 @@ func _ready() -> void:
 	if is_hub_door:
 		is_active = true
 		door_bars.visible = false
+	if not door_visible:
+		door_asset.visible = false
 
 ## Sizes the plane and the trigger. Scales the child nodes, so the door's own scale stays 1
 func _apply_size() -> void:
