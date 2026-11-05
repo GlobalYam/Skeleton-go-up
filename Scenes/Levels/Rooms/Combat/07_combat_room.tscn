@@ -8,7 +8,6 @@
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_bg6do"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="4_g6ndp"]
 [ext_resource type="Material" uid="uid://d2oqro40vur4n" path="res://Assets/Materials/door.tres" id="9_ikxdb"]
-[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="11_45vf7"]
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="11_dy8nk"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="12_tw1ij"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="13_tw1ij"]
@@ -201,22 +200,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.925304)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32.767)
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.489191, 0.62588, 1.0265522)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -5.489, 0, 0.25)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=1425020967 instance=ExtResource("3_tw1ij")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3843174, 4.0499687, -0.44754982)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.6922543, 2.3379245, 0.16450119)
 
 [node name="RoomBanner2" parent="Doors/Door1" unique_id=1017478303 instance=ExtResource("3_tw1ij")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47197, 4.0499687, -0.44754982)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.7358894, 2.3379245, 0.16450119)
 
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4693937, 0.5507226, 1.1097164)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5.469, 0, 0.25)
 
-[node name="RoomBanner" parent="Doors/Door2" unique_id=1521629199 instance=ExtResource("3_tw1ij")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4373055, 4.1251264, -0.53071404)
+[node name="RoomBanner3" parent="Doors/Door2" unique_id=1521629199 instance=ExtResource("3_tw1ij")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.7184558, 2.3379245, 0.16450119)
 
-[node name="RoomBanner2" parent="Doors/Door2" unique_id=408940699 instance=ExtResource("3_tw1ij")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4189825, 4.1251264, -0.53071404)
+[node name="RoomBanner4" parent="Doors/Door2" unique_id=408940699 instance=ExtResource("3_tw1ij")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.7096882, 2.3379245, 0.16450119)
 
 [node name="ItemSpawnMarkers" type="Node3D" parent="." unique_id=1492202286]
 
@@ -271,12 +270,6 @@ transform = Transform3D(1.2270321, 0, 0, 0, -8.2660925e-08, -2.1592956, 0, 1.891
 material_override = ExtResource("9_ikxdb")
 transparency = 1.0
 mesh = SubResource("PlaneMesh_ktfor")
-
-[node name="Door" parent="." unique_id=1838685819 instance=ExtResource("11_45vf7")]
-transform = Transform3D(2.0132506, 0, 0, 0, 2.0132506, 0, 0, 0, 2.0132506, 5.4816365, 0.010407388, -32.253975)
-
-[node name="Door2" parent="." unique_id=149504188 instance=ExtResource("11_45vf7")]
-transform = Transform3D(2.0132506, 0, 0, 0, 2.0132506, 0, 0, 0, 2.0132506, -5.482, 0.010162026, -32.254)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=518495417]
 visible = false
