@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://dqbea7r2th382" path="res://Assets/3D/import/Gear/Weapons/sword_wood.glb" id="3_k3lbi"]
 [ext_resource type="PackedScene" uid="uid://ds2q41yclmw4t" path="res://Assets/3D/import/coffin/coffin_fabric_long.glb" id="4_3ibct"]
 [ext_resource type="PackedScene" uid="uid://cneoa84dd5sgd" path="res://Assets/3D/import/coffin/coffin_fabric_short.glb" id="5_fsua5"]
-[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="8_kr5wo"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="9_k3lbi"]
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="10_mu0yg"]
 [ext_resource type="PackedScene" uid="uid://c00h8kfetiv2f" path="res://Scenes/Characters/Props/pot_04_prop.tscn" id="11_35tjp"]
@@ -213,22 +212,22 @@ transform = Transform3D(2.81667, 0, 0, 0, 1, 0, 0, 0, 1.2868181, 0, 0.8435035, -
 [node name="Doors" type="Node3D" parent="." unique_id=385155241]
 
 [node name="Door1" parent="Doors" unique_id=1637891618 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.21476, 0.62588, -16.177866)
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, -9, 0, -17)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=27389427 instance=ExtResource("3_35tjp")]
-transform = Transform3D(0.7622746, 0, 0, 0, 0.7622746, 0, 0, 0, 0.7622746, -3.1139174, 4.2362804, -0.65173626)
+transform = Transform3D(0.33142376, 0, 0, 0, 0.33142376, 0, 0, 0, 0.33142376, -1.4472513, 2.113983, 0.07408619)
 
 [node name="RoomBanner2" parent="Doors/Door1" unique_id=378943179 instance=ExtResource("3_35tjp")]
-transform = Transform3D(0.7622746, 0, 0, 0, 0.7622746, 0, 0, 0, 0.7622746, 3.3031273, 4.2362804, -0.65173626)
+transform = Transform3D(0.33142376, 0, 0, 0, 0.33142376, 0, 0, 0, 0.33142376, 1.3427684, 2.113983, 0.07408619)
 
 [node name="Door2" parent="Doors" unique_id=182375310 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.998541, 0.5507226, -16.281092)
+transform = Transform3D(2.3, 0, 0, 0, 2.3, 0, 0, 0, 2.3, 9.104652, 0, -17)
 
-[node name="RoomBanner" parent="Doors/Door2" unique_id=1796937544 instance=ExtResource("3_35tjp")]
-transform = Transform3D(0.7622746, 0, 0, 0, 0.7622746, 0, 0, 0, 0.7622746, -3.0933075, 4.311438, -0.5485096)
+[node name="RoomBanner3" parent="Doors/Door2" unique_id=1796937544 instance=ExtResource("3_35tjp")]
+transform = Transform3D(0.33142376, 0, 0, 0, 0.33142376, 0, 0, 0, 0.33142376, -1.3910518, 2.113983, 0.07408619)
 
-[node name="RoomBanner2" parent="Doors/Door2" unique_id=910190519 instance=ExtResource("3_35tjp")]
-transform = Transform3D(0.7622746, 0, 0, 0, 0.7622746, 0, 0, 0, 0.7622746, 3.3237362, 4.311438, -0.5485096)
+[node name="RoomBanner4" parent="Doors/Door2" unique_id=910190519 instance=ExtResource("3_35tjp")]
+transform = Transform3D(0.33142376, 0, 0, 0, 0.33142376, 0, 0, 0, 0.33142376, 1.3989673, 2.113983, 0.07408619)
 
 [node name="Pot" parent="." unique_id=38588248 instance=ExtResource("2_fhib6")]
 transform = Transform3D(0.6731299, 0, 0, 0, 0.6731299, 0, 0, 0, 0.6731299, -12.628956, -0.01275894, 3.0475998)
@@ -238,12 +237,6 @@ transform = Transform3D(0.6891667, 0, 0, 0, 0.6891667, 0, 0, 0, 0.6891667, 12.28
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1656170127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081430435, 0.62588, 15.434334)
-
-[node name="Door" parent="." unique_id=1838685819 instance=ExtResource("8_kr5wo")]
-transform = Transform3D(2.2738042, 0, 0, 0, 2.2738042, 0, 0, 0, 2.2738042, 9.136292, 0, -16.946907)
-
-[node name="Door2" parent="." unique_id=211058827 instance=ExtResource("8_kr5wo")]
-transform = Transform3D(2.2738042, 0, 0, 0, 2.2738042, 0, 0, 0, 2.2738042, -9.136727, 0, -16.946718)
 
 [node name="pot_v01" parent="." unique_id=1725475468 instance=ExtResource("2_fhib6")]
 transform = Transform3D(-0.93903124, 0, 0.343832, 0, 1, 0, -0.343832, 0, -0.93903124, -12.219992, -0.017730534, -4.642151)
