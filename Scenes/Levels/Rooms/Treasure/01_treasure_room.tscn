@@ -29,17 +29,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2395082)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
-[node name="RoomBanner" parent="Doors" unique_id=675327481 instance=ExtResource("3_jykbd")]
-transform = Transform3D(0.9816271, 0, 0.19080898, 0, 1, 0, -0.19080898, 0, 0.9816271, -1.5480618, 5.3, -15.504864)
-
-[node name="RoomBanner2" parent="Doors" unique_id=1005891203 instance=ExtResource("3_jykbd")]
-transform = Transform3D(0.97992444, 0, -0.19936791, 0, 1, 0, 0.19936791, 0, 0.97992444, 1.5499997, 5.3, -15.49498)
-
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
 transform = Transform3D(1.6383041, 0, 1.1471529, 0, 2, 0, -1.1471529, 0, 1.6383041, -5, 0, -14.5)
 
+[node name="RoomBanner" parent="Doors/Door1" unique_id=675327481 instance=ExtResource("3_jykbd")]
+transform = Transform3D(0.4567727, 0, -0.2033683, 0, 0.5, 0, 0.2033683, 0, 0.4567727, 1.7020144, 2.65, 0.5784068)
+
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
 transform = Transform3D(1.6383041, 0, -1.1471529, 0, 2, 0, 1.1471529, 0, 1.6383041, 5, 0, -14.5)
+
+[node name="RoomBanner2" parent="Doors/Door2" unique_id=1005891203 instance=ExtResource("3_jykbd")]
+transform = Transform3D(0.45852995, 0, 0.1993745, 0, 0.5, 0, -0.1993745, 0, 0.45852995, -1.6983857, 2.65, 0.58189964)
 
 [node name="_meshes" type="Node3D" parent="." unique_id=1821894493]
 
