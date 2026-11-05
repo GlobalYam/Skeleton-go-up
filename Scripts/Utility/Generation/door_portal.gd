@@ -69,13 +69,18 @@ func setup_door(data: RoomData, floor_exit: bool = false) -> void:
 			door_bars.visible = false
 
 func _on_body_entered(body: Node3D) -> void:
-	if not is_active or not body.is_in_group("player"):
+	if body.is_in_group("player"):
+		enter()
+
+## Goes to the room behind the door (from the hub: starts a run). Does nothing while inactive
+func enter() -> void:
+	if not is_active:
 		return
 	if is_hub_door:
 		RunManager.start_new_run()
 		return
 	if target_room_data == null:
-		push_error("Door3D: no target room.")
+		push_error("DoorPortal: no target room.")
 		return
 
 	is_active = false

@@ -2,7 +2,7 @@ class_name BaseRoom
 extends Node
 
 
-## The room's exits: the Door3D children of Doors, placed by hand. Door1 gets the first choice
+## The room's exits: the DoorPortal children of Doors, placed by hand. Door1 gets the first choice
 @onready var doors_node: Node3D = get_node_or_null("Doors")
 @onready var item_spawn_markers: Node3D = get_node_or_null("ItemSpawnMarkers")
 
@@ -14,6 +14,8 @@ var item_spawners: Array[Marker3D] = []
 
 var enemies_remaining: int = 0
 var room_data: RoomData
+var is_cleared: bool = false
+var _is_skipping: bool = false
 
 ## Spawned in the room's EnemySpawnAreas: depth x floor of them
 @export var spawn_enemy: PackedScene = preload("uid://do33to7n4ofmj") # bat_enemy.tscn
@@ -76,9 +78,10 @@ func on_enemy_killed() -> void:
 		on_room_cleared()
 
 func on_room_cleared() -> void:
-	if room_data == null:
+	if room_data == null or is_cleared:
 		return
-	
+	is_cleared = true
+
 	_spawn_room_loot()
 	
 	var choices = RunManager.get_next_choices(2)
@@ -92,6 +95,36 @@ func on_room_cleared() -> void:
 	for i in mini(choices.size(), doors.size()):
 		doors[i].setup_door(choices[i], advances_floor)
 		_show_banners(doors[i], choices[i].room_type)
+
+## While the debug menu is open, N skips the room (see skip_room()), like E kills enemies
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not DebugUI.visible:
+		return
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo or key.keycode != KEY_N:
+		return
+	get_viewport().set_input_as_handled()
+	skip_room()
+
+## Removes the room's enemies, clears the room and goes through a random open door.
+## In the hub this starts a run. Works once per room
+func skip_room() -> void:
+	if _is_skipping:
+		return
+	_is_skipping = true
+	for enemy: Enemy in find_children("*", "Enemy", true, false):
+		enemy.queue_free() # Removed, not killed: no cash, no death animation
+	enemies_remaining = 0
+	on_room_cleared()
+
+	# Searched, not the doors list: the hub's door is not under Doors
+	var open := find_children("*", "DoorPortal", true, false) \
+		.filter(func(door: DoorPortal): return door.is_active)
+	if open.is_empty():
+		push_warning("BaseRoom: N pressed, but no door is open.")
+		_is_skipping = false
+		return
+	open.pick_random().enter()
 
 ## Shows the hand-placed banners under a door as the type of the room behind it
 func _show_banners(door: DoorPortal, type: RoomData.RoomType) -> void:
