@@ -1,13 +1,12 @@
-[gd_resource type="Resource" script_class="EquipmentData" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://c3ftdyklx57el"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://dge3i106uoje5" path="res://Assets/2D/UI/Healt_points_full_bone.png" id="2_icon"]
-[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
 [sub_resource type="Resource" id="StatBonusStrategy_max_health"]
 script = ExtResource("stat_bonus_strategy")
-stat = "max_health"
 amount = 1.0
 
 [resource]
