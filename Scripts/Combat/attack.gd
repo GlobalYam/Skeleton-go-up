@@ -31,6 +31,8 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body == source or body in hit_bodies:
 		return
+	if source.is_in_group("enemy") and body.is_in_group("enemy"):
+		return
 	hit_bodies.append(body)
 	DebugUI.print("Hit " + body.name)
 	var health := HealthComponent.find_on(body)
