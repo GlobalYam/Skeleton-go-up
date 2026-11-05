@@ -1,0 +1,15 @@
+[gd_resource type="Compositor" format=3 uid="uid://bv2sk8q2ul5h1"]
+
+[ext_resource type="Script" uid="uid://db2v5a38whvls" path="res://Scripts/Rendering/pixelate_effect.gd" id="1_pixel"]
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_pixel"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("1_pixel")
+
+[resource]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_pixel")])
