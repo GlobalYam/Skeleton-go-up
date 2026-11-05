@@ -365,6 +365,4 @@ visible = false
 radius = 6.2939453
 height = 0.26501465
 
-[node name="_enemies" type="Node3D" parent="." unique_id=1607936514]
-
 [node name="platform" parent="." unique_id=1595994685 instance=ExtResource("13_tw1ij")]

@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_r1vb4"]
 [ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_v2a1q"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_laatv"]
-[ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="4_l4s08"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ae80x"]
@@ -181,8 +180,3 @@ size = Vector3(53.8125, 24.911621, 52.61206)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30145267, 14.282923, -1.2971802)
 operation = 2
 size = Vector3(59.40857, 19.365997, 63.766968)
-
-[node name="_Enemies" type="Node3D" parent="." unique_id=1947652511]
-
-[node name="Bat" parent="_Enemies" unique_id=30159407 instance=ExtResource("4_l4s08")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.16924174, 0, -16.326826)

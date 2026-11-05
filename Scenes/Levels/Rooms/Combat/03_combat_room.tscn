@@ -6,7 +6,6 @@
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_os2cw"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="2_xbsa1"]
 [ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_dq1yo"]
-[ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="3_rdth3"]
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="3_y075r"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="4_pub14"]
 [ext_resource type="Material" uid="uid://bafoqt7cfhq5i" path="res://Assets/3D/import/coffin/coffin_wall.tres" id="6_gy6s2"]
@@ -384,19 +383,16 @@ shape = SubResource("BoxShape3D_08lpd")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.440512, 1.890923, -19.108107)
 shape = SubResource("BoxShape3D_08lpd")
 
-[node name="_Enemies" type="Node3D" parent="." unique_id=1304001912]
+[node name="Pot" type="Node3D" parent="." unique_id=1304001912]
 
-[node name="Pot01Prop" parent="_Enemies" unique_id=1725475468 instance=ExtResource("13_pub14")]
+[node name="Pot01Prop" parent="Pot" unique_id=1725475468 instance=ExtResource("13_pub14")]
 transform = Transform3D(0.63270354, 0, 0.7743941, 0, 1, 0, -0.7743941, 0, 0.63270354, -13.543061, 9.536743e-07, 13.6520405)
 
-[node name="Pot02Prop" parent="_Enemies/Pot01Prop" unique_id=1350592283 instance=ExtResource("14_6uvc6")]
+[node name="Pot02Prop" parent="Pot/Pot01Prop" unique_id=1350592283 instance=ExtResource("14_6uvc6")]
 transform = Transform3D(0.47303784, 0, -0.5789721, 0, 0.7476453, 0, 0.5789721, 0, 0.47303784, 1.4482622, -1.9073486e-06, 1.7251239)
 
-[node name="Pot03Prop" parent="_Enemies/Pot01Prop" unique_id=1421110169 instance=ExtResource("15_gy6s2")]
+[node name="Pot03Prop" parent="Pot/Pot01Prop" unique_id=1421110169 instance=ExtResource("15_gy6s2")]
 transform = Transform3D(0.007292658, 0, -0.8482366, 0, 0.848268, 0, 0.8482366, 0, 0.007292658, 1.4953508, -9.536743e-07, -1.5546975)
 
-[node name="Pot02Prop2" parent="_Enemies/Pot01Prop" unique_id=1406406987 instance=ExtResource("14_6uvc6")]
+[node name="Pot02Prop2" parent="Pot/Pot01Prop" unique_id=1406406987 instance=ExtResource("14_6uvc6")]
 transform = Transform3D(-0.6280432, 0, -0.14365149, 0, 0.6442624, 0, 0.14365149, 0, -0.6280432, 2.2663803, -1.9073486e-06, 0.3453164)
-
-[node name="Bat" parent="_Enemies" unique_id=30159407 instance=ExtResource("3_rdth3")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.16924126, 0, -12.71969)
