@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b4414xs4o1lhe" path="res://Assets/Skeleton2/skeleton.fbx" id="1_0ovy0"]
 [ext_resource type="Script" uid="uid://s0o3l21pdmmn" path="res://Scripts/Characters/NPC/shopkeeper.gd" id="1_fvi77"]
 [ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="2_v6xev"]
+[ext_resource type="Resource" path="res://Resources/Shop/hub_stock.tres" id="3_stock"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nc73r"]
 radius = 0.27294922
@@ -16,6 +17,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 collision_layer = 8
 collision_mask = 3
 script = ExtResource("1_fvi77")
+stock = ExtResource("3_stock")
 
 [node name="skeleton" parent="." unique_id=108470225 instance=ExtResource("1_0ovy0")]
 

@@ -180,7 +180,7 @@ func resolve_target_slot(item: InventoryItem, preferred_slot: EquipmentSlot.Type
 		return EquipmentSlot.Type.RING_2
 	return EquipmentSlot.Type.RING_1
 
-func aquire_item(item: InventoryItem, preferred_slot: EquipmentSlot.Type = EquipmentSlot.Type.NONE) -> Dictionary:
+func acquire_item(item: InventoryItem, preferred_slot: EquipmentSlot.Type = EquipmentSlot.Type.NONE) -> Dictionary:
 	var result: Dictionary = {
 		"ok": false,
 		"reason": "",

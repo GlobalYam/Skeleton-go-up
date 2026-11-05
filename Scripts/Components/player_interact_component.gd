@@ -1,41 +1,94 @@
-#TODO: have a look at the interaction system, works but a bit iffy -k
 class_name PlayerInteractComponent
 extends Area3D
 
 @onready var game_ui: GameUI = $"../GameUI"
 
-var current_interactable : Area3D
-var _interactable_in_range: bool = false
+var _targets: Array[InteractComponent] = []
+var _current: InteractComponent
 
-func _reset_interaction(area: Area3D = null) -> void:
-	if area == null:
-		return
-	
-	if area is InteractComponent:
-		current_interactable = area
-		game_ui.show_interact_icon()
-		print("Current Interactable: " + str(current_interactable))
+
+func _ready() -> void:
+	if game_ui != null \
+			and not game_ui.modal_closed.is_connected(_refresh_target):
+		game_ui.modal_closed.connect(_refresh_target)
+	_refresh_target()
+
+
+func _process(_delta: float) -> void:
+	_refresh_target()
+
 
 func _on_area_entered(area: Area3D) -> void:
-	print("Area entered:" + str(area.name))
-	_interactable_in_range = true
-	_reset_interaction(area)
+	var target := area as InteractComponent
+	if target == null:
+		return
+	if not _targets.has(target):
+		_targets.append(target)
+	_refresh_target()
 
 
 func _on_area_exited(area: Area3D) -> void:
-	if area != current_interactable:
-		print("hehehuhu: ", area.name)
+	var target := area as InteractComponent
+	if target == null:
 		return
-	game_ui.hide_all()
-	current_interactable = null
-	_interactable_in_range = false
+	_targets.erase(target)
+	if target == _current:
+		_set_current(null)
+	_refresh_target()
+
 
 func interact() -> void:
-	if current_interactable != null:
-		game_ui.hide_interact_icon()
-		current_interactable.interact()
-		current_interactable = null
-	else:
-		game_ui.hide_all()
-	if _interactable_in_range:
-		_reset_interaction()
+	if game_ui != null and game_ui.is_modal_open():
+		return
+	if _current == null:
+		return
+
+	var target := _current
+	_set_current(null)
+	target.interact()
+	call_deferred("_refresh_target")
+
+
+func _refresh_target() -> void:
+	if game_ui == null:
+		return
+
+	if game_ui.is_modal_open():
+		_set_current(null)
+		return
+
+	var best: InteractComponent
+	var best_priority := -999999
+	var best_distance := INF
+
+	for target in _targets:
+		if not is_instance_valid(target) or target.is_queued_for_deletion():
+			continue
+
+		var prompt := target.get_interaction_prompt()
+		if prompt.is_empty():
+			continue
+
+		var distance := global_position.distance_squared_to(target.global_position)
+		var priority := target.get_interaction_priority()
+		if priority > best_priority \
+				or (priority == best_priority and distance < best_distance):
+			best = target
+			best_priority = priority
+			best_distance = distance
+
+	if best == _current:
+		return
+	_set_current(best)
+
+
+func _set_current(target: InteractComponent) -> void:
+	_current = target
+	if target == null:
+		game_ui.hide_interaction_prompt()
+		return
+
+	game_ui.show_interaction_prompt(
+		target.get_interaction_prompt(),
+		target.get_interaction_data()
+	)

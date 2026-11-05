@@ -13,40 +13,51 @@ var inventory_item: InventoryItem
 var is_taken: bool
 
 func _ready() -> void:
-	inventory_item = InventoryItem.new(item_data)
+	if inventory_item == null:
+		inventory_item = InventoryItem.new(item_data)
 	_instantiate_model()
 
-func _instantiate_model():
+func setup_from_inventory_item(item: InventoryItem) -> void:
+	inventory_item = item
+	item_data = item.data if item != null else null
+
+func _instantiate_model() -> void:
 	if model_scene == null and item_data != null:
 		model_scene = item_data.model
-	if model_scene:
+
+	if model_scene != null:
 		model_holder.add_child(model_scene.instantiate())
+		return
 
-func on_interact():
+	if item_data == null or item_data.icon == null:
+		return
+
+	var sprite := Sprite3D.new()
+	sprite.texture = item_data.icon
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sprite.pixel_size = 0.01
+	model_holder.add_child(sprite)
+
+func get_interaction_prompt() -> String:
 	if is_taken or item_data == null:
-		return
-	
-	var inventory := _player_inventory()
-	if inventory == null:
-		DebugUI.print("No Inventory To Pick Up To!")
-		return
-	
-	if not inventory.add_item(inventory_item):
-		DebugUI.print("Backpack full: " + item_data.item_name)
-		return
-	
-	# A new item is put on straight away if a slot of its kind is free, otherwise it stays in
-	# the backpack. A stacked item has merged into a stack the player already has (placeholder,
-	# see InventoryManager._add_to_existing_stack)
-	if inventory_item in inventory.storage:
-		inventory.equip_to_free_slot(inventory_item)
-	
-	is_taken = true
-	DebugUI.print("Picked up: " + item_data.item_name)
-	queue_free()
-	
-	
+		return ""
+	return "Pick up %s" % item_data.item_name
 
-func _player_inventory() -> InventoryManager:
-	var player: Player = get_tree().get_first_node_in_group("player")
-	return player.inventory_manager if player else null
+func get_interaction_data() -> Dictionary:
+	return {"kind": "item", "item": inventory_item}
+
+func on_interact() -> void:
+	if is_taken or inventory_item == null:
+		return
+
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player == null:
+		return
+
+	var result := player.acquire_item(inventory_item)
+	if not result.get("ok", false):
+		DebugUI.print(result.get("reason", "Cannot pick up item."))
+		return
+
+	is_taken = true
+	queue_free()

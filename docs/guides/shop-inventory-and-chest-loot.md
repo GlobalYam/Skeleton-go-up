@@ -4,8 +4,9 @@
 > ground-item pickup and comparison, equipment-only inventory, optional backpack,
 > and the hub shop. It replaces the earlier, more abstract version of this guide.
 >
-> **No game code has been changed to write this document.** Every code block below
-> is a proposed change for you to apply in the editor. The document itself changes
+> **No game code has been changed to write this document.** Code blocks marked
+> **already implemented** mirror the current source. All other code blocks are
+> proposed changes for you to apply in the editor. The document itself changes
 > documentation only.
 >
 > **Implementation order:** **chest → ground pickup → equipment-only inventory →
@@ -17,9 +18,11 @@
 > deliberate. Do not build a temporary bag-only chest first; you would have to
 > rewrite it when equipment-only mode arrives.
 >
-> **If you are implementing now, first fix the cash/stat regression in Section
-> 0.1, then finish Phase 1, Step 1.2.** Section 0 records the current checkpoint,
-> the new stat contract, and the rules that keep the phases consistent.
+> **If you are implementing now, first repair the cash path in Step 4.1, then
+> finish Phase 1, Step 1.2.** The cash work is a repair of existing source, not a
+> shop feature: enemy rewards currently do not increase cash, and
+> `Player.spend_cash()` is invalid. Section 0 records the current checkpoint, the
+> new stat contract, and the rules that keep the phases consistent.
 
 ---
 
@@ -27,95 +30,141 @@
 
 ### 0.1 Current checkpoint
 
-This checkpoint was audited against the current `Chest` worktree (`HEAD
-0c6134b`) after the merge brought in the new `CharacterStats` / `StatsComponent`
-/ strategy system. The inventory foundation committed in `d59dd70` predates that
-merge, so parts of it are stale. There are also uncommitted item `.tres`
-strategy migrations in the worktree. Do not build the chest on top of the stale
-APIs.
+This checkpoint was audited against the current `Chest` worktree at `HEAD
+39dba28` (`Merge branch 'main' into Chest`). The working tree was clean and the
+`CharacterStats` / `StatsComponent` / strategy migration was already merged.
+The earlier startup-crash checkpoint is stale: `Player._ready()` no longer reads
+`stats.cash`, so the project now gets past startup. Cash is still broken, but it
+fails quietly rather than crashing at launch.
 
-**Implemented**
+The important distinction for this runbook is:
+
+- the stat, strategy, save-sheet, and inventory data foundations are present;
+- the shared acquisition method exists but is misspelled and unused;
+- the chest, comparison UI, pickup prompt, equipment-only UI, shop, and complete
+  cash path are not implemented.
+
+#### Implemented and safe to build on
 
 - `StatsComponent` is the runtime stat owner. `player.stats.base` is the saved
   base sheet (a `PlayerStats` for the player); `player.stats.total` is what
   gameplay reads.
 - `CharacterStats.stat_names()` is the source of truth for stat names. It
   includes `stance`, `windup_time`, and `recovery_time` as well as the older
-  stats.
+  stats. Do not hardcode the old ten-stat list.
 - Item `.tres` resources use `ItemData.strategies` (`StatBonusStrategy`), and
   `EquipmentData.get_effective_stats()` derives the tooltip dictionary from
   them.
-- `Player._on_inventory_changed()` already syncs worn items into
-  `StatsComponent` as `RUN` sources and rebuilds once. The startup cash
-  regression currently stops `_ready()` before this runs on launch.
+- `Player._on_inventory_changed()` syncs worn items into `StatsComponent` as
+  `RUN` sources: it removes sources that are no longer worn, adds each new
+  `InventoryItem`, and calls `stats.rebuild()` once. The `stats_changed`
+  connection is already made in `Player._ready()`.
+- `InventoryManager` already has the equipment-only flag and slot helpers:
+  `backpack_enabled`, `get_equipped_item()`, `remove_equipped()`,
+  `find_free_slot()`, and `resolve_target_slot()`. `backpack_enabled` defaults
+  to `false` and is not overridden in `skellington.tscn`.
+- `InventoryManager.aquire_item()` already contains the target acquisition
+  body (validation, optional bag behavior, target resolution, stacking,
+  returning the replaced item, and one `stats_changed` emission). Only the name
+  is wrong. It has no callers at this checkpoint.
+- `InventoryManager.preview_delta(candidate, target_slot, stats)` already uses
+  the `StatsComponent` API correctly. It builds a separate `CharacterStats`
+  preview from `stats.get_stat_strategies(current)` plus the candidate’s
+  strategies. `apply_equipment_bonuses()` no longer exists.
 - `RoomData.loot_mode` and `loot_choice_count` exist. The treasure resource is
-  still in `PICKUPS` mode.
-- `PlayerStats.cash` is the intended single cash field. Enemy cash rewards,
-  `Player.add_cash()` / `spend_cash()`, the HUD signal, cash copying in
-  `populate_save_data()`, and `RunManager.end_run()` saving all have source
-  paths, but the cash accesses are invalid (next bullet).
-- Cash persistence is currently blocked by the ownership regression below:
-  `Player` has a duplicate `var cash`, reads `stats.cash` from the
-  `StatsComponent`, and the HUD reads `player.cash`. None of these may survive
-  the fix.
-- `Scenes/UI/chest_panel.tscn` and a `ChestPanel` instance in `game_ui.tscn`
-  exist, but the panel is only an empty `Control`.
+  still in `PICKUPS` mode; it does not override `loot_choice_count`, so it uses
+  the default of `3` once switched to `CHEST`.
+- `Scenes/UI/chest_panel.tscn` is an empty 40×40 `Control`, and `game_ui.tscn`
+  already contains an empty `ChestPanel` instance. There is no chest script,
+  panel script, or chest scene under `Scenes/Items/`.
+- `RunManager.end_run()` saves before reloading, and the pause-menu hub quit
+  saves. `SaveGame.CURRENT_VERSION` is `6`.
+- Save/load already carries the base `PlayerStats` sheet and item ID arrays.
+  `PlayerStats.cash` exists as the intended saved field, but it is not yet
+  populated by the current player hooks.
 
-**Partial or broken after the merge**
+#### Partial or broken at this checkpoint
 
-- `InventoryManager.aquire_item()` is present but misspelled. The guide’s
-  `acquire_item()` contract does not exist yet.
-- `InventoryManager.apply_equipment_bonuses()` still calls the removed
-  `PlayerStats.update_equipment_bonuses()`.
-- `InventoryManager.preview_delta()` still calls the removed
-  `update_equipment_bonuses()`. At HEAD it also used `PlayerStats.STAT_ORDER`;
-  the current worktree changed that loop to the private
-  `CharacterStats._stat_names`, which is not the public contract either. It is
-  currently unused because `InventoryPanel` has its own preview method.
-- `InventoryPanel._refresh_sheet()` uses the new `StatsComponent` API, but the
-  panel still uses its local preview, shows the bag by default, and has no
-  equipment-only gating.
-- `ItemTooltip.show_for()` still calls `_build_stats(item)` without the supplied
-  `context`, so the comparison delta is discarded.
-- `Player` still accesses `stats.cash` in `_ready()`, `add_cash()`,
-  `spend_cash()`, `populate_save_data()`, and `load_from_save_data()`.
-  `stats` is now a `StatsComponent`, which has no `cash` member. A headless run
-  of `Scenes/Managers/game_manager.tscn` stops at:
+- `Player` still declares `var cash: int = 0`. This is a duplicate of
+  `PlayerStats.cash` and must be deleted.
+- `Player._ready()` emits `cash_changed.emit(cash)` from that local field. It
+  does not crash, but it announces the wrong owner and always starts from `0`.
+- `Player.add_cash()` only emits the signal; it never increases any cash value.
+  Enemy and prop cash rewards therefore do nothing.
+- `Player.spend_cash()` checks the duplicate local `cash`, then writes
+  `stats.cash` on the `StatsComponent`, which has no such property. If anything
+  calls it, that line raises an invalid-property error.
+- `Player` has no `get_cash()` method. The HUD reads `player.cash` directly, so
+  the UI is currently tied to the duplicate field.
+- `Player.populate_save_data()` copies the base stats and item IDs but never
+  copies cash. A save always writes the snapshot’s default `PlayerStats.cash`
+  (`0`) instead of the runtime value.
+- `Player.load_from_save_data()` emits the duplicate local `cash`, not the cash
+  that arrived in the duplicated saved `PlayerStats`. The loaded sheet is
+  correct, but the signal payload is not.
+- `Player.drop_item()` unequips through `InventoryManager.unequip_slot()`, which
+  requires an empty backpack slot. It then removes the item from storage and
+  creates a pickup from `item.data` only, so quantity, affixes, and the
+  `InventoryItem` identity are lost. There is no `drop_item_instance()`.
+- `ItemPickup._ready()` always replaces `inventory_item` with
+  `InventoryItem.new(item_data)`, so a pickup cannot preserve a supplied item.
+  `_instantiate_model()` has no icon fallback for items without a 3D model.
+- `InventoryManager.equip_item()` still uses the old behavior: it moves the
+  replaced item into `storage` and refuses the swap when storage is full. In
+  equipment-only mode that storage is a hidden bag. Do not use
+  `equip_item()` as the chest path; use the shared acquisition method.
+- `InventoryPanel` duplicates `preview_delta()` and `_target_slot_for()`, always
+  shows the bag column, ignores `backpack_enabled`, and does not connect the
+  secondary (drop) action for equipment slots. Its local preview is
+  functionally similar but separate from the manager, so the chest, HUD, and
+  inventory can disagree.
+- `ItemTooltip.show_for()` accepts a `context` dictionary but calls
+  `_build_stats(item)` without it. The comparison delta is discarded. The
+  tooltip also always follows the cursor and always shows the description.
+  `_build_hints()` reads `from_equipment` but ignores `backpack_enabled` and
+  `show_hints`, so it cannot switch modes or suppress hints on a comparison
+  card.
+- `PlayerInteractComponent` still uses “last area entered”, calls
+  `GameUI.hide_all()` on area exit, and has no prompt text, priority, or
+  comparison data. `InteractComponent` only forwards `interact()`.
+- `GameUI` has no modal API. It toggles the inventory and the pause flag
+  directly, and it has no chest/shop methods. `PauseMenu` also owns
+  `get_tree().paused`, which is the existing pause/inventory desynchronization
+  described in [NP-005](../known-problems.md#np-005-pause-and-inventory-overlays-can-desynchronise).
+- `InventoryPanel` and `ItemTooltip` still contain debug `print()` calls. Remove
+  them while touching those files; they do not affect behavior but make the
+  console noisy.
 
-  ```text
-  Invalid access to property or key 'cash' on a base object of type
-  'Node (StatsComponent)'.
-      at: Player._ready (player_script.gd:31)
-  ```
-
-  `_ready()` aborts before `_on_inventory_changed()` and `health.fill()`, so the
-  current build is not a valid baseline for any acceptance test. The cash field
-  itself lives on the saved `PlayerStats`, reached at runtime as
-  `stats.base as PlayerStats`; see Step 4.1.
-
-**Not implemented**
+#### Not implemented
 
 - Chest scene/script, comparison widget, populated chest panel, chest spawning,
   and `GameUI` chest/modal wiring.
-- Ground pickup prompt, priority/nearest interaction targeting, and the
-  swap-and-drop pickup path.
-- Equipment-only UI gating; the bag is still visible and required.
-- Shop stock resources, shop panel, and `GameUI` shop wiring.
+- Ground pickup prompt, priority/nearest interaction targeting, HUD prompt, and
+  the swap-and-drop pickup path.
+- Equipment-only UI gating. The manager flag exists, but the panel still shows
+  the bag, and the old equip path still uses hidden storage.
+- Shop stock resources, shopkeeper stock, shop panel, and `GameUI` shop wiring.
+- A complete cash path: single owner, getter, mutators, HUD refresh, and save
+  copy. Step 4.1 is the prerequisite repair for all cash acceptance tests.
 
 Use this as the implementation status summary:
 
 | Area | State | What remains |
 |---|---|---|
+| Stats and strategies | Implemented | Keep `stats.base`, `stats.total`, `ItemData.strategies`, and `CharacterStats.stat_names()` |
+| Inventory data | Partial | Rename `aquire_item()`; use its replacement path; keep old `equip_item()` out of the chest; finish drop preservation |
+| Inventory UI | Partial | Hide bag by default, gate equipment clicks, connect right-click drop, remove duplicate preview/resolver, pass `backpack_enabled` |
+| Tooltip and comparison | Partial | Context-aware tooltip; static/compact mode; shared preview; `ItemComparisonView` missing |
+| Interaction | Legacy | Prompt contract, priority/nearest target selection, HUD prompt, no `hide_all()` on area exit |
 | Chest | Not started | `LootChest`, comparison view, panel contents, `GameUI` modal, `BaseRoom` spawn, treasure resource |
 | Ground pickup | Not started | Prompt data, priority targeting, HUD prompt, shared acquire path |
-| Inventory | Partial | Equipment-only gating, drop wiring, one shared preview, context-aware tooltip |
 | Shop | Not started | Stock resources, shopkeeper stock, shop panel, purchase/save flow |
-| Cash | Regression | Remove `Player.cash`; replace every invalid `stats.cash` access; keep the only value on `stats.base as PlayerStats` |
-| Save | Partial | `PlayerStats.cash` exists, but duplicate cash access and invalid copy hooks stop startup before load/save can be exercised |
+| Cash | Broken, not startup-blocking | Remove `Player.cash`; add `get_cash()`; fix `add_cash()`/`spend_cash()`; copy cash in save and announce the saved value on load; update HUD |
+| Save | Partial | Base stats and item IDs round-trip; cash is omitted from `populate_save_data()`; run-end save exists |
 
-Also check the unrelated `room_pool = null` / `max_depth = null` values in
-`Scenes/Managers/run_manager.tscn` if they appear in your working copy. They are
-not part of this guide.
+The current build is a valid starting point for the stat and inventory data
+work, but it is **not** a valid baseline for cash or chest acceptance tests. Do
+Step 4.1 before testing enemy rewards, the HUD total, or any shop purchase.
 
 ### 0.2 The new stat system contract
 
@@ -144,16 +193,17 @@ Every code block below must follow these rules. The old `PlayerStats.STAT_ORDER`
   `CharacterStats._stat_names`; use the public `stat_names()` method.
 - `PlayerStats` remains the save record (`SaveGame.player_stats`). Its
   `cash`, `inventory`, `equipped_ids`, and `storage_ids` fields are not part of
-  `CharacterStats` or `StatsComponent`.
+  `CharacterStats` or `StatsComponent`. `equipped_ids` and `storage_ids` are the
+  fields the save actually restores; `PlayerStats.inventory` is currently
+  dormant and must not be used as a second item store.
 - **Cash has exactly one owner: `PlayerStats.cash`.** There is no `Player.cash`
   field, no HUD cash cache, and no second cash field on a manager or shop.
   Read cash through `Player.get_cash()`; mutate it only through
   `Player.add_cash()` and `Player.spend_cash()`. `cash_changed` is a
   notification, not storage.
-
-Because the system is still being integrated, the first implementation step is
-to finish the stat migration in the existing inventory/player code. Do not add a
-second inventory path to work around a stale call.
+- **The stat migration is merged.** The remaining work is integration repair,
+  not a second stat system. Do not add a parallel inventory path to work around
+  the misspelled acquisition method or the old `equip_item()` behavior.
 
 ### 0.3 The target behavior
 
@@ -198,9 +248,13 @@ second inventory path to work around a stale call.
 Use this as a progress checklist:
 
 - [x] Phase 1.1: add `LootMode` to `RoomData`.
-- [ ] Phase 1.2: finish the shared `InventoryManager`/`Player` acquisition,
-      stat-sync, and drop pipeline. The committed foundation is incomplete and
-      still contains pre-merge stat calls.
+- [x] Shared stat sync and manager preview: `Player._on_inventory_changed()` and
+      `InventoryManager.preview_delta()` already use `StatsComponent`.
+- [ ] Step 4.1 (prerequisite, even though the shop is Phase 4): repair cash
+      ownership, getter/mutators, save copy, and HUD read.
+- [ ] Phase 1.2: rename `aquire_item()` to `acquire_item()`; add
+      `Player.acquire_item()`/`drop_item_instance()`; preserve the full item on
+      dropped pickups; route inventory drops through the new helpers.
 - [ ] Phase 1.3–1.4: create the chest scene and script.
 - [ ] Phase 1.5–1.6: make static tooltips and the two-card comparison view.
 - [ ] Phase 1.7–1.8: build the chest panel and wire `GameUI` modal ownership.
@@ -209,8 +263,7 @@ Use this as a progress checklist:
 - [ ] Phase 1.11: pass the chest acceptance test.
 - [ ] Phase 2: ground prompt, nearest/priority targeting, swap-and-drop.
 - [ ] Phase 3: hide the bag by default; keep optional backpack mode working.
-- [ ] Phase 4: remove the duplicate `Player.cash`, make `PlayerStats.cash` the
-      only cash source, add shop stock, shop panel, purchase/save flow.
+- [ ] Phase 4 after 4.1: add shop stock, shop panel, purchase/save flow.
 - [ ] Phase 5: remove test changes, run the final acceptance matrix.
 
 ---
@@ -264,24 +317,35 @@ Keep the existing fields:
 
 ### Step 1.2 — Finish the shared acquisition foundation
 
-This is the only inventory code the chest needs. The committed foundation exists
-in `InventoryManager` but still has the pre-merge stat calls and the
-`aquire_item()` typo. Finish and correct it in place; do not create a parallel
-inventory class.
+This is the only inventory code the chest needs. Part of the foundation is
+already in `InventoryManager`; the rest is a small correction plus the player
+handoff. Finish it in place; do not create a parallel inventory class.
 
-#### 1.2.1 Add the mode flag and slot helpers
+At `HEAD 39dba28`:
+
+- already present: `backpack_enabled`, `get_equipped_item()`,
+  `remove_equipped()`, `find_free_slot()`, `resolve_target_slot()`,
+  `aquire_item()` (the body of the target method), and the `StatsComponent`
+  version of `preview_delta()`;
+- still missing: the `acquire_item()` spelling, `Player.acquire_item()`,
+  `Player.drop_item_instance()`, and full-item pickup preservation;
+- still wrong: `Player.drop_item()` uses the old bag-based unequip path;
+- already correct: `Player._on_inventory_changed()` synchronizes worn-item
+  strategies.
+
+Do the work in this order: verify the manager helpers, rename the acquisition
+method, confirm the preview, then add the player handoff and pickup preservation.
+
+#### 1.2.1 Verify the mode flag and slot helpers (already implemented)
 
 **File:** `Scripts/Managers/inventory_manager.gd`
 
-Add the flag beside the existing storage settings:
+The flag and helpers below are already in the source. Keep them:
 
 ```gdscript
 @export var backpack_enabled: bool = false
-```
 
-Add these helpers:
 
-```gdscript
 func get_equipped_item(slot: EquipmentSlot.Type) -> InventoryItem:
 	return equipment.get(slot, null) as InventoryItem
 
@@ -314,9 +378,14 @@ func find_free_slot(item: InventoryItem) -> EquipmentSlot.Type:
 `get_slot_type()` is `RING_1` for both ring slots, but the player may really need
 `RING_2`.
 
-#### 1.2.2 Add target-slot resolution
+`backpack_enabled` is `false` by default and there is no override on the
+`InventoryManager` node in `skellington.tscn`. Do not describe the current game
+as “backpack mode”; the flag is false, but the UI hides nothing and the old
+`equip_item()` path still uses `storage` behind the scenes.
 
-Add this method after the helpers:
+#### 1.2.2 Verify target-slot resolution (already implemented)
+
+The method below is already after the helpers. Keep it:
 
 ```gdscript
 func resolve_target_slot(
@@ -353,13 +422,15 @@ func resolve_target_slot(
 `preferred_slot` lets the shop or inventory UI force a specific ring slot. The
 chest and ground pickup leave it as `NONE` and let the manager choose.
 
-#### 1.2.3 Add `acquire_item()`
+#### 1.2.3 Rename `aquire_item()` to `acquire_item()`
 
-This is the pipeline every feature uses. Add it after `resolve_target_slot`.
+This is the pipeline every feature uses. The body already exists in
+`InventoryManager.aquire_item()`; rename that one method to `acquire_item()`.
+There are no callers at this checkpoint, so the change is local to the manager.
+Do not add an alias or a second acquisition path.
 
-The committed foundation currently spells this method `aquire_item()`. Rename
-that one method to `acquire_item()` and update every caller; do not add an alias
-or a second path.
+The body below is the target contract. The current method is semantically
+equivalent; keep its existing behavior when you rename it.
 
 ```gdscript
 func acquire_item(
@@ -449,6 +520,11 @@ Important properties of this method:
 - If the item cannot be carried, `ok` is `false` and `reason` is user-readable.
 - It tolerates an item that came from the bag or another slot.
 - In backpack mode it preserves the existing behavior, including stacking.
+- In equipment-only mode it deliberately **does not** call
+  `InventoryManager.equip_item()`. The old `equip_item()` sends the replaced
+  item to `storage` and fails when storage is full; the acquisition path returns
+  the old item to the caller instead. Do not route the chest through
+  `equip_item()`.
 
 #### 1.2.4 Add stat preview on `StatsComponent`
 
@@ -456,11 +532,9 @@ The comparison widget needs a non-destructive preview. The preview must use the
 same base sheet and strategies as gameplay, so an item’s `strategies` are the
 only source of its stat changes.
 
-The existing `preview_delta()` still calls the removed
-`update_equipment_bonuses()` and reads the old/private stat list
-(`PlayerStats.STAT_ORDER` at HEAD, `CharacterStats._stat_names` in the current
-worktree). Replace it with this version. The `stats` parameter is the player’s
-`StatsComponent`, not a `PlayerStats` resource:
+`InventoryManager.preview_delta()` at this checkpoint already matches the target
+below. Keep it; it already uses the merged `StatsComponent` API. The `stats`
+parameter is the player’s `StatsComponent`, not a `PlayerStats` resource:
 
 ```gdscript
 func preview_delta(
@@ -494,27 +568,28 @@ func preview_delta(
 	return delta
 ```
 
-Why this replaces the old code:
+Why this implementation is correct:
 
-- `PlayerStats.STAT_ORDER` is gone. `CharacterStats.stat_names()` finds every
-  stat automatically, including `stance`, `windup_time`, and `recovery_time`.
-- `update_equipment_bonuses()` is gone. Item stat changes are
-  `StatBonusStrategy` entries in `ItemData.strategies`.
+- `CharacterStats.stat_names()` finds every stat automatically, including
+  `stance`, `windup_time`, and `recovery_time`.
+- Item stat changes are `StatBonusStrategy` entries in `ItemData.strategies`.
 - `stats.get_stat_strategies(current)` removes the item being replaced. Add the
   candidate’s stat strategies and run them in source order.
-- `stats.total` is the current gameplay value. Compare the preview with that,
-  not with old `get_bonus()` arithmetic.
+- `stats.total` is the current gameplay value. Compare the preview with that.
 - Stacking is still a placeholder in the inventory; the stat strategies do not
   multiply by quantity. Keep the preview strategy-based even when two identical
   stackable items merge.
 
-Delete `InventoryManager.apply_equipment_bonuses()` at the same time. It still
-calls the removed `PlayerStats.update_equipment_bonuses()` and has no role now
-that `Player._on_inventory_changed()` owns strategy synchronization.
+At this checkpoint the manager preview has no caller: the inventory panel still
+has a duplicate local implementation, and the tooltip throws the context away.
+Phase 3 fixes both. Do not “restore” the removed
+`update_equipment_bonuses()` API; it does not exist.
 
-**Checkpoint:** the project should run without the `cash` startup error from
-Section 0.1. Do not wire the chest yet; the next steps add the caller, the stat
-sync, and the UI.
+**Checkpoint:** the project already gets past `Player._ready()` at this
+checkpoint. Do not confuse that with working cash: `add_cash()` is a no-op and
+`spend_cash()` is invalid. The chest is not wired yet, so the only visible change
+from this step is that the manager has a correctly named acquisition method and
+the player can drop returned items without using the bag.
 
 #### 1.2.5 Add the player-facing handoff
 
@@ -539,7 +614,9 @@ func acquire_item(item: InventoryItem) -> Dictionary:
 It drops the replaced item immediately, so chest/shop/pickup code does not need
 to duplicate that logic.
 
-Replace the current `drop_item()` with this version:
+The current `drop_item()` has two problems: it calls
+`inventory_manager.unequip_slot()`, which needs an empty bag slot, and it builds
+the pickup from `item.data` only. Replace it with this version:
 
 ```gdscript
 func drop_item(item: InventoryItem) -> void:
@@ -584,13 +661,12 @@ Why both methods exist:
   `acquire_item()`. Calling `drop_item()` on the returned old item would try to
   remove it twice.
 
-#### 1.2.6 Keep `StatsComponent` in sync
+#### 1.2.6 Keep `StatsComponent` in sync (already implemented)
 
 **File:** `Scripts/Characters/Player/player_script.gd`
 
-`InventoryManager.stats_changed` must drive stat sources. The merge already
-contains this method; keep it and delete any remaining
-`inventory_manager.apply_equipment_bonuses(stats)` call:
+`InventoryManager.stats_changed` already drives stat sources. Keep this method
+as it is:
 
 ```gdscript
 func _on_inventory_changed() -> void:
@@ -618,8 +694,9 @@ Rules for this sync:
 
 **File:** `Scripts/Items/item_pickup.gd`
 
-The old pickup constructor only copied `ItemData`, which loses quantity, affixes,
-and bonus stats. Add:
+The current pickup constructor always replaces `inventory_item` with
+`InventoryItem.new(item_data)`, which loses quantity, affixes, and bonus stats.
+Add:
 
 ```gdscript
 func setup_from_inventory_item(item: InventoryItem) -> void:
@@ -661,13 +738,19 @@ func _instantiate_model() -> void:
 Adjust `pixel_size` if the world pickup is too large or too small. The important
 part is that rings and hats remain visible.
 
-**Checkpoint for Step 1.2:** first fix the `stats.cash` merge regression from
-Section 0.1 (Step 4.1 has the exact code), then open the project and press `F5`.
-The player must finish `_ready()` without the
-`Invalid access to property or key 'cash'` error. The chest is not wired yet, so
-the only visible change is that the inventory manager has an unused
-`backpack_enabled` flag and the player has a new acquisition method. That is
-expected.
+**Checkpoint for Step 1.2:** repair the cash path in Step 4.1 first, then open
+the project and press `F5`. The player already finishes `_ready()`, so there is
+no startup-crash check to perform. Verify instead:
+
+- `Player.acquire_item()` exists and routes through
+  `InventoryManager.acquire_item()`;
+- calling it with an occupied slot returns the old item and does not need a free
+  bag slot;
+- `Player.drop_item()` on a worn item uses `remove_equipped()` and preserves the
+  full `InventoryItem` on the pickup;
+- enemy rewards increase the HUD total only after Step 4.1 is applied.
+
+The chest is not wired yet. That is expected.
 
 ### Step 1.3 — Create the chest scene
 
@@ -809,14 +892,27 @@ Notes:
   uses that to remove the prompt, but the chest is already disabled through
   `monitorable = false`.
 
-**Checkpoint:** run the project. There should be no parse error, but no chest is
-spawned yet.
+**Checkpoint:** do not run the project yet. `on_interact()` calls
+`GameUI.show_chest()`, which is added in Step 1.8. Until that method exists, the
+typed call does not parse. Build the panel and `GameUI` wiring first, then run
+the project; no chest is spawned until Step 1.9.
 
 ### Step 1.5 — Make the tooltip usable as a static comparison card
 
-The current tooltip always follows the mouse and ignores the `context` passed to
-`show_for()`. Both problems must be fixed before a two-tooltip comparison is
-possible.
+At this checkpoint `ItemTooltip` has four problems that matter to the comparison
+UI:
+
+- `show_for()` accepts a `context` dictionary but calls `_build_stats(item)`
+  without it, so `if equipped:` deltas never render;
+- `_process()` always calls `_follow_cursor()`, so a tooltip cannot stay inside a
+  static comparison column;
+- `show_for()` always shows the description and never marks a compact card;
+- `_build_hints()` reads only `from_equipment`; it ignores `backpack_enabled`
+  and `show_hints`, so it cannot suppress hints on a comparison card or switch
+  between bag-mode and equipment-only hints.
+
+The file also still has a debug `print(_build_stats(item), ...)` in
+`show_for()`. Remove it while you are here.
 
 **File:** `Scripts/UI/item_tooltip.gd`
 
@@ -901,16 +997,19 @@ The exact hint wording is not important. What matters is that comparison cards p
 `show_hints: false`; they must not show action hints while the player is only
 looking at a chest or ground item.
 
-`_build_stats()` is already on the new stat system in the merged code: it reads
+`_build_stats()` is already on the new stat system: it reads
 `InventoryItem.get_effective_stats()` (which folds `ItemData.strategies`) and
-iterates `CharacterStats.stat_names()`. Keep that implementation. The merge bug
-is only that `show_for()` calls `_build_stats(item)` without the context, so the
-`delta` lines never appear. Do not restore `PlayerStats.STAT_ORDER` or the old
-`bonus_*` fields.
+iterates `CharacterStats.stat_names()`. Keep that implementation. The only
+context bug is the call from `show_for()`, which omits `context`, so the
+`if equipped:` lines never appear. Do not restore `PlayerStats.STAT_ORDER` or
+the old `bonus_*` fields.
 
 **Checkpoint:** the normal inventory tooltip should still follow the mouse. Call
 `show_for(item, {"follow_cursor": false, "compact": true})` from the comparison
-widget later; it should stay in its container.
+widget later; it should stay in its container and hide its description and
+action hints. The inventory tooltip should now show the `if equipped:` block,
+but that block is still produced by the panel’s duplicate preview until Phase 3
+routes it through the manager.
 
 ### Step 1.6 — Create the reusable comparison widget
 
@@ -934,15 +1033,17 @@ Properties:
 
 - Root `ItemComparisonView`:
   - `mouse_filter = MOUSE_FILTER_IGNORE`
-  - `custom_minimum_size = Vector2(820, 300)`
-- `HBox`: full rect, `theme_override_constants/separation = 24`.
-- Both columns: `size_flags_horizontal = SIZE_EXPAND_FILL`.
+  - `custom_minimum_size = Vector2(620, 190)`
+- `HBox`: full rect, `theme_override_constants/separation = 12`.
+- Both columns: `size_flags_horizontal = SIZE_EXPAND_FILL`,
+  `theme_override_constants/separation = 4`.
 - `NewHeader`, `NewTooltip`, `EquippedHeader`, `EquippedTooltip`, and
   `EquippedEmpty`: all `unique_name_in_owner = true`. The script uses `%Name`
   references for every one of them.
-- `NewHeader` and `EquippedHeader`: font size 20, bold if available.
+- `NewHeader` and `EquippedHeader`: font size 16, bold if available.
 - `NewTooltip` and `EquippedTooltip`: leave `mouse_filter = IGNORE`; the script
-  supplies static/compact context.
+  supplies static/compact context. Compact tooltips shrink their icon to 64×64,
+  so the pair fits a 620 px row.
 - `EquippedEmpty`: centered text.
 
 **New file:** `Scripts/UI/item_comparison_view.gd`
@@ -1054,16 +1155,16 @@ Build this tree:
 ChestPanel (Control)                        ← full rect, visible = false
 ├── Dim (ColorRect)                         ← full rect, black, alpha ~0.6
 └── CenterContainer (CenterContainer)       ← full rect
-    └── Panel (PanelContainer)              ← custom_minimum_size 1000×620
-        └── Margin (MarginContainer)        ← 24 px margins
+    └── Panel (PanelContainer)              ← custom_minimum_size 860×520
+        └── Margin (MarginContainer)        ← 20 px margins
             └── VBox (VBoxContainer)
                 ├── Header (HBoxContainer)
-                │   ├── Title (Label)       “Choose one reward”
+                │   ├── Title (Label)       “Choose one reward”, font 22
                 │   ├── Spacer (Control)    size_flags_horizontal = EXPAND_FILL
-                │   └── CloseButton (Button) “X”
-                ├── OfferRow (HBoxContainer) ← custom_minimum_size.y = 200
+                │   └── CloseButton (Button) “X”, 40 px wide
+                ├── OfferRow (HBoxContainer) ← custom_minimum_size.y = 150
                 ├── Comparison (instance: item_comparison_view.tscn)
-                └── StatusLabel (Label)      empty, red text
+                └── StatusLabel (Label)      empty, red text, font 16
 ```
 
 Required unique names:
@@ -1126,7 +1227,7 @@ func _add_offer_button(index: int, item: InventoryItem) -> void:
 		return
 
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(190, 170)
+	button.custom_minimum_size = Vector2(150, 130)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.text = "%d\n%s\n%s" % [
 		index + 1,
@@ -1135,7 +1236,7 @@ func _add_offer_button(index: int, item: InventoryItem) -> void:
 	]
 	button.icon = item.data.icon
 	button.expand_icon = true
-	button.icon_max_width = 72
+	button.add_theme_constant_override("icon_max_width", 48)
 	button.pressed.connect(_on_offer_pressed.bind(index))
 	button.mouse_entered.connect(_on_offer_focused.bind(index))
 	button.focus_entered.connect(_on_offer_focused.bind(index))
@@ -1240,6 +1341,9 @@ func is_modal_open() -> bool:
 func open_modal(panel: Control) -> void:
 	if panel == null or _active_modal == panel:
 		return
+	# The pause menu is a separate pause owner; never stack a modal on top of it.
+	if pause_menu != null and pause_menu.visible:
+		return
 	if _active_modal != null:
 		_active_modal.hide()
 	_active_modal = panel
@@ -1258,7 +1362,7 @@ func close_modal(panel: Control) -> void:
 
 
 func show_chest(chest: LootChest) -> void:
-	if is_modal_open():
+	if is_modal_open() or (pause_menu != null and pause_menu.visible):
 		return
 	if chest_panel.open(chest):
 		open_modal(chest_panel)
@@ -1301,11 +1405,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_pressed("toggle_inventory"):
-		if is_modal_open():
-			return
-		if inventory_panel.visible:
+		if _active_modal == inventory_panel:
 			hide_inventory_panel()
 			accept_event()
+			return
+		if is_modal_open():
 			return
 		show_inventory_panel()
 ```
@@ -1314,7 +1418,7 @@ Update the inventory methods to use the same modal state:
 
 ```gdscript
 func show_inventory_panel() -> void:
-	if is_modal_open():
+	if is_modal_open() or (pause_menu != null and pause_menu.visible):
 		return
 	open_modal(inventory_panel)
 
@@ -1338,8 +1442,10 @@ func hide_all() -> void:
 	chest_panel.hide()
 ```
 
-Do not use `get_tree().paused = false` anywhere else for these panels. Two owners
-of pause state will fight each other. Phase 4 uses the same modal API for the shop.
+Do not use `get_tree().paused` inside `ChestPanel`, `InventoryPanel`, or
+`ShopPanel`. `GameUI` owns modal pause; `PauseMenu` remains the separate
+pause-menu owner, and the two must not be open at the same time. Phase 4 uses
+the same modal API for the shop.
 
 **Checkpoint:** pressing `I` should still open/close the inventory. If the
 inventory is open, `Esc` closes it. If the chest is open, `Esc` closes the chest.
@@ -1472,7 +1578,8 @@ Revert `treasure_depths` to its original value when the test is finished.
 
 A random chest may offer only empty slots. To force the old-item path:
 
-1. Open the hub and pick up/equip a known item, such as the sword.
+1. Open `Scenes/Levels/devroom.tscn` (the pickup test scene) and pick up/equip a
+   known item, such as the sword.
 2. Save or start a run with that equipment.
 3. Make sure a chest offer for the same slot is available; temporarily put only
    one weapon and one other item in the treasure table if necessary.
@@ -1673,6 +1780,10 @@ func _set_current(target: InteractComponent) -> void:
 	)
 ```
 
+**Sequencing:** `show_interaction_prompt()` and `hide_interaction_prompt()` are
+added to `GameUI` in Step 2.4. Until then these typed calls do not parse. Do
+Steps 2.2 and 2.4 before running the project.
+
 Important differences from the old code:
 
 - `_on_area_exited()` no longer calls `GameUI.hide_all()`. Leaving a pickup must
@@ -1734,8 +1845,8 @@ Why use `player.acquire_item()` here instead of `inventory.add_item()`:
 - It returns the replaced item, which `Player` drops.
 - It keeps the same behavior as the chest and shop.
 
-**Checkpoint:** the pickup script should compile. No prompt appears yet because
-the HUD method and prompt node are added next.
+**Checkpoint:** the pickup script compiles once Step 2.4 adds the HUD prompt
+node and the `GameUI` forwarding methods. No prompt appears before that.
 
 ### Step 2.4 — Add the HUD interaction prompt
 
@@ -1753,11 +1864,18 @@ InteractionPrompt (PanelContainer)       ← script below
 
 Properties:
 
-- Root: `visible = false`, `mouse_filter = MOUSE_FILTER_IGNORE`,
-  `custom_minimum_size = Vector2(820, 0)`.
-- `PromptLabel`: centered, `unique_name_in_owner = true`.
-- `Comparison`: `unique_name_in_owner = true`, `custom_minimum_size = Vector2(820, 300)`.
-- `VBox`: separation 8.
+- Root: `visible = false`, `mouse_filter = MOUSE_FILTER_IGNORE`. Do **not** give
+  it a fixed minimum size. Set the panel style's content margins to about
+  14 px left/right and 6 px top/bottom so a label-only prompt is compact.
+- `PromptLabel`: centered, `unique_name_in_owner = true`, font size 18.
+- `Comparison`: `unique_name_in_owner = true`, `visible = false`,
+  `custom_minimum_size = Vector2(620, 190)`.
+- `VBox`: separation 6.
+
+The prompt is content-sized: when the interaction data has no `item`, the
+comparison is hidden and the panel collapses to just the prompt label. It must
+not reserve a comparison-sized box (the old 820×340 placeholder covered half the
+screen even when there was nothing to compare).
 
 **New file:** `Scripts/UI/interaction_prompt.gd`
 
@@ -1797,15 +1915,17 @@ func hide_prompt() -> void:
 1. Instantiate `res://Scenes/UI/interaction_prompt.tscn` as a child of `HUD`.
 2. Rename it `InteractionPrompt`.
 3. Anchor it to the bottom center of the HUD.
-4. Set offsets so it sits above the bottom edge, for example:
+4. Set offsets so it sits above the bottom edge and grows upward with its
+   content:
    - `anchor_left = 0.5`
    - `anchor_right = 0.5`
    - `anchor_top = 1.0`
    - `anchor_bottom = 1.0`
-   - `offset_left = -410`
-   - `offset_right = 410`
-   - `offset_top = -360`
+   - `offset_left = 0`
+   - `offset_right = 0`
+   - `offset_top = -20`
    - `offset_bottom = -20`
+   - `grow_horizontal = GROW_DIRECTION_BOTH`
    - `grow_vertical = GROW_DIRECTION_BEGIN`
 5. Keep `mouse_filter = IGNORE`; the prompt must never block the game view.
 
@@ -1829,8 +1949,8 @@ func hide_interaction_prompt() -> void:
 ```
 
 Keep the existing `show_interact_icon()`/`hide_interact_icon()` for now. The new
-prompt replaces their normal use, but the icon path remains harmless and is still
-used by a few old calls.
+prompt replaces their normal use, but the icon path remains harmless; `GameUI`
+still calls it from `hide_all()` and `open_modal()`.
 
 **File to edit:** `Scripts/UI/game_ui.gd`
 
@@ -1850,6 +1970,9 @@ Update `open_modal()` so opening a panel hides the prompt as well as the old ico
 ```gdscript
 func open_modal(panel: Control) -> void:
 	if panel == null or _active_modal == panel:
+		return
+	# The pause menu is a separate pause owner; never stack a modal on top of it.
+	if pause_menu != null and pause_menu.visible:
 		return
 	if _active_modal != null:
 		_active_modal.hide()
@@ -1878,7 +2001,8 @@ navigation event, not a scene transition.
 
 ### Step 2.5 — Test ground pickup and comparison
 
-Run the hub, because it already contains several pickups.
+Run `Scenes/Levels/devroom.tscn`; it is the scene with the twelve ground
+pickups. The hub currently contains no `ItemPickup` instances.
 
 #### Empty-slot pickup
 
@@ -1902,16 +2026,29 @@ Run the hub, because it already contains several pickups.
 
 #### Area-exit regression
 
-1. Open the inventory while standing near an item.
-2. Walk out of range.
-3. Confirm the inventory stays open.
-4. Close the inventory; the prompt should reappear when you walk back in range.
-5. Walk near dialogue and out of range; dialogue must not disappear.
+Dialogue is the practical movement test because it does not pause the world:
+
+1. Walk near an NPC and trigger dialogue.
+2. Walk out of range while the dialogue is visible.
+3. Confirm the dialogue stays open.
+
+The target inventory modal pauses the tree, so the player cannot normally walk
+out of range while it is open. To exercise the same `_on_area_exited()` path:
+
+4. Stand near a pickup and open the inventory.
+5. Temporarily set that pickup's `InteractComponent.monitorable = false`, or
+   queue_free the pickup from a debug script.
+6. Confirm the inventory stays open.
+7. Close the inventory while still in range; the prompt should reappear
+   immediately.
+
+If you cannot despawn the pickup, verify by code review that `_on_area_exited()`
+no longer calls `GameUI.hide_all()`.
 
 #### Overlap regression
 
 1. Place a pickup and a chest so their areas overlap, or temporarily add a chest
-   near a hub pickup.
+   near a devroom pickup.
 2. The pickup should win because it has priority `20`.
 3. After the pickup is taken, the chest prompt should appear without moving away.
 
@@ -1921,6 +2058,15 @@ Run the hub, because it already contains several pickups.
 2. Confirm the ground prompt behind it is hidden.
 3. Close the chest.
 4. Confirm the prompt re-resolves for whatever area the player is standing in.
+
+#### Prompt sizing
+
+1. Walk near an NPC or chest with no item comparison data. Confirm the prompt is
+   only as tall as its label; it must not reserve the comparison card's height.
+2. Walk near an item pickup. Confirm the `NEW`/`EQUIPPED` card appears and the
+   prompt grows upward from the bottom edge.
+3. Confirm the prompt and both comparison cards stay inside the 1152×648 default
+   viewport.
 
 **Phase 2 is complete when all of those checks pass.** The old behavior of
 closing the whole UI on area exit should be gone.
@@ -1942,8 +2088,14 @@ closing the whole UI on area exit should be gone.
 
 ### Step 3.1 — Hide the bag column by default
 
-`backpack_enabled` was added in Phase 1 and defaults to `false`. The validation
-logic is already using it. Now make the UI respect it.
+`backpack_enabled` already exists on `InventoryManager` and defaults to
+`false`; the player scene does not override it. The acquisition method uses it,
+but the current inventory UI does not: `InventoryPanel` always shows
+`CenterColumn`, always fills the bag slots, and always updates the capacity
+label. The old `InventoryManager.equip_item()` also keeps using `storage` for
+the replaced item even when the flag is false. This step makes the panel match
+the flag; Step 1.2.3’s acquisition path is what keeps a hidden bag out of chest,
+pickup, and shop swaps.
 
 **File:** `Scripts/UI/inventory_panel.gd`
 
@@ -2004,7 +2156,10 @@ them. That is why the next steps also gate the actions.
 
 **File:** `Scripts/UI/inventory_panel.gd`
 
-Replace `_on_slot_primary()` with:
+At this checkpoint `_on_slot_primary()` always calls `unequip_slot()` for a worn
+item, and `_collect_slots()` connects `secondary_pressed` only for bag slots.
+The result is that equipment-only mode can still move gear into hidden storage,
+and right-click on a worn item does nothing. Replace `_on_slot_primary()` with:
 
 ```gdscript
 func _on_slot_primary(widget: SlotWidget) -> void:
@@ -2056,10 +2211,13 @@ is emitted for every source. Do not add a second drop path in the panel.
 
 ### Step 3.3 — Use the shared preview logic in the tooltip
 
-The inventory panel currently duplicates `preview_delta()` and a slot resolver.
-Both now live in `InventoryManager`; remove the copies so the chest, HUD, and
-inventory cannot disagree. Pass `player.stats` (the `StatsComponent`), not a
-`PlayerStats` resource; Step 1.2.4 shows the expected preview implementation.
+The inventory panel currently has its own `preview_delta()`, its own
+`_target_slot_for()`, and an unused `equipment_item()` helper. The first two
+duplicate the manager versions; remove the copies so the chest, HUD, and
+inventory cannot disagree. The panel’s local preview happens to use the
+`StatsComponent` API correctly, but it still bypasses the shared manager
+contract. Pass `player.stats` (the `StatsComponent`), not a `PlayerStats`
+resource; Step 1.2.4 shows the manager implementation.
 
 **File:** `Scripts/UI/inventory_panel.gd`
 
@@ -2117,7 +2275,11 @@ The optional bag is not a separate inventory system. It is the same
 @export var backpack_enabled: bool = true
 ```
 
-Set that on the `InventoryManager` node in the player scene to test. The
+The property already exists and defaults to `false`. Set it on the
+`InventoryManager` node in `skellington.tscn` to test. Remember that the flag
+only gates the shared acquisition method and the UI you add in this phase; the
+old `equip_item()` path still uses `storage` regardless, so equipment-only
+pickup/chest/shop behavior must go through `Player.acquire_item()`. The
 following must all work:
 
 1. The center bag column becomes visible.
@@ -2181,13 +2343,31 @@ delete it and route it through the shared pipeline.
 
 **File:** `Scripts/Characters/Player/player_script.gd`
 
-This is the blocking regression described in Section 0.1, not a new feature.
-The current source still has `var cash` on `Player` and tries to read
-`stats.cash`. Both are wrong:
+This is an integration repair, not a shop feature. At `HEAD 39dba28` the player
+does **not** crash at startup, but cash is still broken:
 
-- `Player.stats` is a `StatsComponent`, which has no `cash` property;
-- `PlayerStats.cash` is the saved field, reached through the base sheet;
-- a second `Player.cash` value can drift from the saved value and is exactly the
+- `Player` declares `var cash: int = 0`, a duplicate of `PlayerStats.cash`.
+- `Player._ready()` emits `cash_changed.emit(cash)` from that local field.
+- `Player.add_cash()` only emits the signal and never changes any value, so all
+  enemy/prop cash rewards are no-ops.
+- `Player.spend_cash()` checks the local field and then writes `stats.cash`.
+  `stats` is a `StatsComponent`, which has no `cash` property, so spending
+  raises an invalid-property error.
+- `Player` has no `get_cash()` method; the HUD reads `player.cash` directly.
+- `Player.populate_save_data()` copies the base stats and item IDs but never
+  copies cash. The snapshot’s `PlayerStats.cash` therefore remains `0`.
+- `Player.load_from_save_data()` emits the local `cash`, not the value on the
+  duplicated saved `PlayerStats`.
+- There is no code line `target.cash = stats.cash` in the current
+  `populate_save_data()`; cash is simply omitted. Add the copy rather than
+  replacing a line that is not there.
+
+The ownership rule is:
+
+- `Player.stats` is a `StatsComponent`, not a `PlayerStats` resource;
+- `PlayerStats.cash` is the saved field, reached through
+  `stats.base as PlayerStats`;
+- a second `Player.cash` value can drift from the saved value and is the
   duplicate this guide removes.
 
 Delete the `var cash: int = 0` declaration. Do not add a replacement field to
@@ -2249,14 +2429,29 @@ target.cash = get_cash()
 cash_changed.emit(get_cash())
 ```
 
-The current `populate_save_data()` line `target.cash = stats.cash` is invalid for
-the same reason as `_ready()`; replace it with `target.cash = get_cash()`.
-`load_from_save_data()` already replaces `stats.base` with the saved
-`PlayerStats`, which contains the saved cash.
+The current `populate_save_data()` never copies cash, so add
+`target.cash = get_cash()` after `target.copy_from(stats.base)`. Do not add a
+second payment field anywhere else. `load_from_save_data()` already replaces
+`stats.base` with the saved `PlayerStats`, which contains the saved cash; change
+its current `cash_changed.emit(cash)` to `cash_changed.emit(get_cash())`.
+
+`_ready()` should not emit the duplicate field. With the load hook announcing
+the saved value, the order is:
+
+```gdscript
+inventory_manager.stats_changed.connect(_on_inventory_changed)
+SaveManager.load_game(1)
+_on_inventory_changed()
+health.fill()
+```
+
+If no save exists, `stats.base` remains the default `PlayerStats` sheet and
+`get_cash()` returns its default `0`.
 
 The HUD and shop must read the getter, not keep a value. For the existing
 `cash_changed(amount: int)` signal, ignore the payload and refresh from the
-player:
+player. In `Scripts/UI/hud.gd`, change the `_ready()` call
+`update_cash(player.cash)` to `update_cash()` and use:
 
 ```gdscript
 # HUD
@@ -2276,20 +2471,28 @@ func _update_cash() -> void:
 Do not move cash onto `CharacterStats` or `StatsComponent`, and do not add a
 second cash field to another manager. `PlayerStats.cash` is the one owner.
 
-**Checkpoint:** launch `Scenes/Managers/game_manager.tscn` headless or run the
-game. There must be no
-`Invalid access to property or key 'cash' on a base object of type
-'Node (StatsComponent)'`, and `Player._ready()` must reach `health.fill()`.
-Then kill two enemies with cash rewards `1` and `1`. The HUD must show `2`, not
-`3` and not `6`. Spend `1`; the HUD must show `1`, and the save file must contain
-`cash = 1` when inspected. Finally, search the project:
+**Checkpoint:** the current build already reaches `health.fill()`, so a launch
+test does not prove the cash fix. Test the actual behavior:
+
+1. Start with cash `0`.
+2. Kill one enemy with cash reward `1`; the HUD must show `1`.
+3. Kill another; the HUD must show `2`, not `3` and not `6`.
+4. Call `player.spend_cash(1)` through a debug path or the shop once it exists;
+   it must return `true`, the HUD must show `1`, and no invalid-property error
+   may appear.
+5. Save and reload. The HUD must still show `1`, and the saved `.tres` must
+   contain `cash = 1`.
+6. Search the project:
 
 ```text
-rg "var cash|player\.cash|stats\.cash" Scripts
+rg "var cash|player\.cash|stats\.cash|get_cash" Scripts
 ```
 
-The only valid cash field is `PlayerStats.cash`; the search should find no
-duplicate storage or invalid `StatsComponent` access.
+Expected after the fix: the only `var cash` declaration is
+`@export var cash: int = 0` in `player_stats.gd`; there is no `player.cash` or
+`stats.cash`; `get_cash()` is defined once on `Player` and called by the HUD and
+shop. Before the fix, the same search finds the duplicate on `Player`, the HUD
+read, and the invalid `spend_cash()` write.
 
 ### Step 4.2 — Add shop stock resources
 
@@ -2367,7 +2570,11 @@ Items use `20`, so an item pickup wins when it overlaps the shopkeeper.
 **File to edit:** `Scenes/Characters/NPC/Shopkeeper.tscn`
 
 Select the `Shopkeeper` node. The new `Stock` property should be visible. Assign
-the resource created in Step 4.4.
+the resource created in Step 4.6.
+
+**Sequencing:** `on_interact()` calls `GameUI.show_shop()`, which is added in
+Step 4.5. Until then the typed call does not parse. Do not run this checkpoint
+until the `GameUI` shop wiring exists.
 
 **Checkpoint:** the shopkeeper still plays the taunt and still opens dialogue when
 `Stock` is empty. It must not crash when the player interacts.
@@ -2382,19 +2589,19 @@ Build this tree:
 ShopPanel (Control)                         ← full rect, visible = false
 ├── Dim (ColorRect)                         ← full rect, black, alpha ~0.6
 └── CenterContainer (CenterContainer)       ← full rect
-    └── Panel (PanelContainer)              ← custom_minimum_size 1260×760
-        └── Margin (MarginContainer)        ← 24 px margins
+    └── Panel (PanelContainer)              ← custom_minimum_size 1040×560
+        └── Margin (MarginContainer)        ← 20 px margins
             └── VBox (VBoxContainer)
                 ├── Header (HBoxContainer)
-                │   ├── Title (Label)       “Mr. Bones’ shop”
+                │   ├── Title (Label)       “Mr. Bones’ shop”, font 22
                 │   ├── Spacer (Control)    size_flags_horizontal = EXPAND_FILL
-                │   ├── CashLabel (Label)   unique name
-                │   └── CloseButton (Button) “X”
+                │   ├── CashLabel (Label)   unique name, font 20
+                │   └── CloseButton (Button) “X”, 40 px wide
                 ├── Body (HBoxContainer)
                 │   ├── OfferScroll (ScrollContainer)
                 │   │   └── OfferList (VBoxContainer)  unique name
                 │   └── Comparison (instance: item_comparison_view.tscn)
-                └── StatusLabel (Label)
+                └── StatusLabel (Label)     font 16
 ```
 
 Required unique names:
@@ -2408,10 +2615,15 @@ Required unique names:
 
 Set:
 
-- `OfferScroll.custom_minimum_size = Vector2(380, 500)`
+- `OfferScroll.custom_minimum_size = Vector2(300, 320)`
 - `OfferScroll.size_flags_horizontal = SIZE_EXPAND_FILL`
 - `OfferScroll.size_flags_vertical = SIZE_EXPAND_FILL`
-- `Comparison.custom_minimum_size = Vector2(820, 300)`
+- `OfferList`: `theme_override_constants/separation = 6`
+- `Body`: `theme_override_constants/separation = 16`
+- `Comparison.custom_minimum_size = Vector2(620, 190)`
+- The 1040×560 panel leaves room for the 1152×648 default viewport. Keep the
+  body minimums at or below 300 + 16 + 620 px so the shop never extends past the
+  screen.
 - `Panel` style can use the existing inventory theme or the default theme.
 
 **New file:** `Scripts/UI/shop_panel.gd`
@@ -2478,7 +2690,7 @@ func _add_entry_button(entry: ShopStockEntry) -> void:
 		or (inventory != null and inventory.backpack_enabled)
 
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(360, 84)
+	button.custom_minimum_size = Vector2(280, 64)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.text = "%s\n%s   |   %s" % [
 		entry.item.item_name,
@@ -2487,7 +2699,7 @@ func _add_entry_button(entry: ShopStockEntry) -> void:
 	]
 	button.icon = entry.item.icon
 	button.expand_icon = true
-	button.icon_max_width = 56
+	button.add_theme_constant_override("icon_max_width", 40)
 	button.disabled = entry.stock == 0 or not can_carry
 	button.pressed.connect(_on_buy_pressed.bind(entry))
 	button.mouse_entered.connect(_on_entry_focused.bind(entry))
@@ -2609,7 +2821,7 @@ Add the shop methods:
 
 ```gdscript
 func show_shop(shopkeeper: Shopkeeper) -> void:
-	if is_modal_open():
+	if is_modal_open() or (pause_menu != null and pause_menu.visible):
 		return
 	if shop_panel.open(shopkeeper):
 		open_modal(shop_panel)
@@ -2659,7 +2871,7 @@ func hide_all() -> void:
 the shop panel when stock is assigned. Pressing `Esc` closes the shop and resumes
 the game.
 
-### Step 4.6 — Create the hub stock and trim the free pickups
+### Step 4.6 — Create the hub stock and review the free pickups
 
 1. Create the folder `Resources/Shop` if it does not exist.
 2. Right-click in the FileSystem dock and create a new `ShopStock` resource.
@@ -2668,7 +2880,9 @@ the game.
 5. Set `Item`, `Price`, and `Stock` on every entry.
 6. Open `Scenes/Characters/NPC/Shopkeeper.tscn`, select the `Shopkeeper`, and
    assign `Stock = Resources/Shop/hub_stock.tres`.
-7. Open `Scenes/Levels/hub.tscn` and remove or reduce the twelve free pickups.
+7. Open `Scenes/Levels/hub.tscn` and confirm it has no free item pickups. The
+   twelve free pickups are in `Scenes/Levels/devroom.tscn`, a standalone test
+   scene; they do not affect the hub shop.
 
 A practical starting stock:
 
@@ -2691,10 +2905,9 @@ A practical starting stock:
 `Stock = -1` means unlimited. `Stock = 0` shows `Sold out`. A positive value is
 consumed at runtime.
 
-The free hub pickups are useful as a quick test but they undermine the shop. Keep
-at most a starter weapon, or remove them all and let the player earn cash from
-enemies. Do not delete the pickup scene or the item resources; only remove the
-hub instances.
+The free devroom pickups are useful as a pickup/prompt test fixture and are not
+part of the hub economy. Leave them there unless you want the devroom to test the
+shop too. Do not delete the pickup scene or the item resources.
 
 The shop stock itself is runtime state. If limited stock must survive a save and
 reload, it needs to be added to the save data. That is outside the required
@@ -2718,7 +2931,9 @@ shop/cash scope; unlimited stock is the simplest correct behavior.
 2. Confirm the prompt says `Browse wares`.
 3. Press interact.
 4. Confirm the panel shows cash, stock list, and the two comparison tooltips.
-5. Press `Esc`; the game resumes and the shop closes.
+5. Confirm the 1040×560 shop panel and every row fit inside the 1152×648 default
+   viewport; nothing is clipped off-screen.
+6. Press `Esc`; the game resumes and the shop closes.
 
 #### Buy with enough cash
 
@@ -2777,30 +2992,48 @@ Before calling the system finished, revert test-only work:
   `loot_chest.gd`.
 - Do not leave `backpack_enabled = true` in the committed player scene.
 - Do not leave a second chest instance inside `01_treasure_room.tscn`.
-- Check the unrelated uncommitted `room_pool = null` / `max_depth = null` in
-  `Scenes/Managers/run_manager.tscn`; restore them if they were accidental.
+- Remove any temporary debug prints added while testing; the current panel and
+  tooltip prints are listed in Section 0.1.
 
-### Step 5.2 — Verify one pause owner
+### Step 5.2 — Verify pause ownership
 
-`GameUI` must be `process_mode = 3` (`PROCESS_MODE_ALWAYS`) so `Esc` and panel
-buttons still work while the tree is paused.
+`GameUI` and `PauseMenu` must both be `process_mode = 3`
+(`PROCESS_MODE_ALWAYS`) so `Esc` and panel buttons still work while the tree is
+paused.
 
-Search the project for `get_tree().paused =`:
+The target has two pause owners, not one:
+
+- **`PauseMenu` owns pause-menu pausing.** Its `toggle_pause()` is only reached
+  when no modal is open.
+- **`GameUI.open_modal()` / `GameUI.close_modal()` own modal pausing.** The chest,
+  shop, and inventory panels never set `get_tree().paused` themselves.
+
+The two must never be active together. `GameUI.open_modal()` should refuse to
+open a panel while the pause menu is visible (the Step 1.8 code includes this
+guard), and `GameUI._unhandled_input()` must close an open modal before it
+considers toggling the pause menu.
+
+The current source does not meet this yet: `GameUI.show_inventory_panel()` and
+`hide_inventory_panel()` set `get_tree().paused` directly, and `PauseMenu` sets
+it too. That is the existing desynchronization in
+[NP-005](../known-problems.md#np-005-pause-and-inventory-overlays-can-desynchronise).
+After Step 1.8, search for `get_tree().paused =` and confirm:
 
 ```text
-Only GameUI.open_modal() and GameUI.close_modal() should set it.
+GameUI.open_modal(), GameUI.close_modal(), and PauseMenu's pause methods.
 ```
 
-If `PauseMenu`, `InventoryPanel`, `ChestPanel`, or `ShopPanel` also sets pause,
-remove those assignments. Two owners will leave the game paused after a panel
-closes.
+No panel script should appear. `ChestPanel`, `ShopPanel`, and `InventoryPanel`
+must only show/hide and emit close requests; `GameUI` decides when the tree
+pauses.
 
 Expected modal behavior:
 
 - Chest: `Esc` closes, game resumes, chest remains claimable.
 - Shop: `Esc` closes, game resumes, stock/cash remain unchanged.
 - Inventory: `Esc` closes, game resumes.
-- Pause menu: still works when no modal is open.
+- Pause menu: still works when no modal is open; opening it while a modal is
+  open is impossible.
 - Walking out of an interaction area never hides a modal or dialogue.
 
 ### Step 5.3 — Verify save ownership
@@ -2845,7 +3078,7 @@ migrated; do not treat a version-5 file as a cash source.
 | P1 | Walk near a ground item | Prompt includes item name and two tooltips. |
 | P2 | Pick up an empty-slot item | Item equips; pickup disappears. |
 | P3 | Pick up an occupied-slot item | New item equips; old item drops; old pickup can be picked up. |
-| P4 | Exit an interaction area | HUD/dialogue/inventory remain open. |
+| P4 | Exit an interaction area | Dialogue/HUD stay open; area exit never calls `hide_all()`. |
 | P5 | Overlap a pickup and chest | Pickup wins by priority, then chest prompt appears. |
 | I1 | Open inventory with default flag | Equipment and stats visible; bag hidden. |
 | I2 | Left-click worn item, default mode | No unequip into hidden bag. |
@@ -2866,8 +3099,8 @@ migrated; do not treat a version-5 file as a cash source.
 - `BaseRoom.room_data` is null: the room was not given loot data.
 - `loot_table` is empty.
 - `loot_mode` is still `PICKUPS`.
-- `_item_spawners` is empty because the treasure room lost its `ItemSpawn`
-  marker.
+- `BaseRoom.item_spawners` is empty because the treasure room lost its
+  `ItemSpawn` marker.
 - `_spawn_loot_chest()` is called but the scene path is wrong or does not cast to
   `LootChest`.
 
@@ -2892,11 +3125,14 @@ three distinct IDs. Check that `LootChest.setup()` is using
 #### The comparison shows no stat changes
 
 - `ItemTooltip.show_for()` still calls `_build_stats(item)` without `context`.
-- `InventoryManager.preview_delta()` still calls the removed
-  `update_equipment_bonuses()` / `PlayerStats.STAT_ORDER` code, or is not being
-  passed `player.stats` (the `StatsComponent`). Use the Step 1.2.4 version.
+  This is the current defect; the manager preview is already correct.
+- The panel or comparison view is still calling its own preview instead of
+  `InventoryManager.preview_delta()`, or is not passing `player.stats` (the
+  `StatsComponent`).
 - The candidate is not equippable, so `resolve_target_slot()` returns `NONE`.
 - The item has no `StatBonusStrategy` entries; verify the `.tres` item data.
+- The slot is already occupied by the same item object, so the preview
+  deliberately returns `{}`.
 
 #### The old item stays equipped
 
@@ -2936,27 +3172,47 @@ Area exit must only clear the current target and hide the prompt.
 
 #### The inventory bag still shows
 
-- `InventoryManager.backpack_enabled` is true.
+At the current checkpoint this is expected: the panel never reads the flag. After
+Step 3.1:
+
+- `InventoryManager.backpack_enabled` is true, or was left true in the player
+  scene.
 - `center_column` path is wrong; verify
   `$CenterContainer/Panel/Columns/CenterColumn`.
 - `_apply_backpack_visibility()` is not called from `refresh()`.
+- The bag is hidden but `_on_slot_primary()` still moves a worn item into
+  `storage`; that is the old `equip_item()`/`unequip_slot()` path, not the
+  shared acquisition path.
 
 #### Left-click unequips in equipment-only mode
 
 `_on_slot_primary()` still calls `unequip_slot()` without checking
 `inventory.backpack_enabled`.
 
-#### Cash access crashes after the stat merge
+#### Cash does not change, or crashes when spent
 
-`Player` still reads or writes `stats.cash`, but `stats` is a `StatsComponent`.
+At `HEAD 39dba28`, startup succeeds, so “the game boots” is not evidence that
+cash works. The current source has these exact failure modes:
+
+- `Player.add_cash()` only emits `cash_changed`; enemy rewards never increase
+  cash, and the HUD stays at `0`.
+- `Player.spend_cash()` reads the duplicate `Player.cash`, then writes
+  `stats.cash` on the `StatsComponent`; spending raises an invalid-property
+  error.
+- `Player.populate_save_data()` never copies cash, so the save writes `0`.
+- `Player.load_from_save_data()` emits the duplicate local value instead of the
+  loaded sheet value.
+- The HUD reads `player.cash`, not a getter.
+
 Make `PlayerStats.cash` the only stored value:
 
-- `_save_stats()` returns `stats.base as PlayerStats`.
-- `get_cash()` reads that sheet with a null guard.
+- delete `var cash` from `Player`;
+- `_save_stats()` returns `stats.base as PlayerStats`;
+- `get_cash()` reads that sheet with a null guard;
 - `add_cash()` / `spend_cash()` write that sheet and emit
-  `cash_changed(get_cash())`.
-- `populate_save_data()` copies `get_cash()` into `target.cash`.
-- `_ready()` loads the save and does not copy cash into a local field.
+  `cash_changed(get_cash())`;
+- `populate_save_data()` copies `get_cash()` into `target.cash`;
+- `_ready()` loads the save and does not copy cash into a local field;
 - HUD and shop call `player.get_cash()` and keep no cash value.
 
 Do not put `cash` on `CharacterStats` or `StatsComponent`, and do not restore a

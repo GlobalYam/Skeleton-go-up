@@ -12,6 +12,7 @@ const HEALTH_BONE_REGION := Rect2(16, 3, 30, 57)
 @onready var health_hbox: HBoxContainer = $HealthContainer/HealthHbox
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var cash_label: Label = $CashLabel
+@onready var interaction_prompt: InteractionPrompt = $InteractionPrompt
 
 var player_stats: StatsComponent
 var player_health: HealthComponent
@@ -27,9 +28,8 @@ func _ready() -> void:
 		player_stats = player.stats
 		player_health = player.health
 		player.cash_changed.connect(update_cash)
-		update_cash(player.cash)
+		update_cash()
 		inventory_manager = player.inventory_manager
-		print(inventory_manager)
 		# Fires when the player's health or max health changes
 		player_health.health_changed.connect(update_health)
 		update_health(player_health.current_health, player_stats.total.max_health)
@@ -43,8 +43,14 @@ func show_interact_icon() -> void:
 func hide_interact_icon() -> void:
 	interact_icon.hide()
 
-func update_cash(amount: int) -> void:
-	cash_label.text = "Cash: %d" % amount
+func show_interaction_prompt(text: String, data: Dictionary = {}) -> void:
+	interaction_prompt.show_for(text, data)
+
+func hide_interaction_prompt() -> void:
+	interaction_prompt.hide_prompt()
+
+func update_cash(_amount: int = 0) -> void:
+	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)
 
 ## One bone per point of max health: whole while the player has it, broken and faded once it is lost
 func update_health(current: float, maximum: float) -> void:

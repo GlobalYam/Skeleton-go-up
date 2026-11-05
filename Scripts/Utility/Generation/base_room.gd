@@ -9,6 +9,7 @@ extends Node
 var doors: Array[Door3D] = []
 
 var item_pickup: PackedScene = preload("res://Scenes/Items/item_pickup.tscn")
+var loot_chest_scene: PackedScene = preload("res://Scenes/Items/loot_chest.tscn")
 var item_spawners: Array[Marker3D] = []
 
 var enemies_remaining: int = 0
@@ -100,13 +101,33 @@ func _show_banners(door: Door3D, type: RoomData.RoomType) -> void:
 func _spawn_room_loot() -> void:
 	if room_data == null:
 		DebugUI.print("RoomData is missing!")
-		print(room_data)
 		return
 	if room_data.loot_table.is_empty():
 		DebugUI.print("Loot table is empty!")
 		return
+
+	if room_data.loot_mode == RoomData.LootMode.CHEST:
+		_spawn_loot_chest()
+		return
+
 	for i in mini(room_data.loot_count, item_spawners.size()):
-		var item = room_data.loot_table.pick_random()
+		var item: ItemData = room_data.loot_table.pick_random()
 		var pickup := item_pickup.instantiate() as ItemPickup
 		pickup.item_data = item
 		item_spawners[i].add_child(pickup)
+
+
+func _spawn_loot_chest() -> void:
+	if item_spawners.is_empty():
+		push_error("BaseRoom: loot mode is CHEST but no ItemSpawn marker exists.")
+		return
+
+	var chest := loot_chest_scene.instantiate() as LootChest
+	if chest == null:
+		push_error("BaseRoom: loot_chest.tscn does not instantiate as LootChest.")
+		return
+
+	# setup() is deliberately called before add_child(). LootChest._ready() can then
+	# assume offers are already populated.
+	chest.setup(room_data.loot_table, room_data.loot_choice_count)
+	item_spawners[0].add_child(chest)

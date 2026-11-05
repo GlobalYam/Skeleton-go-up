@@ -6,6 +6,8 @@ extends Control
 @onready var gear_grid_center: GridContainer = %GearGridCenter
 @onready var gear_grid_right: GridContainer = %GearGridRight
 @onready var panel: PanelContainer = %Panel
+@onready var center_column: VBoxContainer = \
+	$CenterContainer/Panel/Columns/CenterColumn
 @onready var bag_grid: GridContainer = %BagGrid
 @onready var stat_grid: GridContainer = %StatGrid
 @onready var loadout: Label = %Loadout
@@ -33,24 +35,27 @@ func _ready() -> void:
 	_collect_slots()
 	refresh()
 
-func refresh():
+func refresh() -> void:
 	if inventory == null:
 		return
+	_apply_backpack_visibility()
 	for widget in _bag_slots:
 		widget.refresh(_at(widget.slot_index))
 	for widget in _gear_slots:
 		widget.refresh(inventory.equipment.get(widget.equip_slot))
 	_refresh_capacity()
 	_refresh_sheet()
-	print(item_tooltip, _hovered, " - inventory_panel.gd:46")
 	if _hovered != null and is_instance_valid(_hovered):
 		_refresh_tooltip()
 	else:
 		_hovered = null
 		item_tooltip.hide()
 
+func _apply_backpack_visibility() -> void:
+	var show_bag := inventory != null and inventory.backpack_enabled
+	center_column.visible = show_bag
+
 func _at(index: int) -> InventoryItem:
-	print(inventory.storage[index], " - inventory_panel.gd:49")
 	return inventory.storage[index] if index >= 0 and index < inventory.storage.size() else null
 
 func _item_of(widget: SlotWidget) -> InventoryItem:
@@ -64,10 +69,16 @@ func _context_for(widget: SlotWidget, item: InventoryItem) -> Dictionary:
 	var context: Dictionary = {}
 	var worn: bool = widget.source == SlotWidget.Source.EQUIPMENT
 	context["from_equipment"] = worn
+	context["backpack_enabled"] = inventory.backpack_enabled
+
 	if item.is_equippable() and not worn:
-		var target := _target_slot_for(item)
+		var target := inventory.resolve_target_slot(item)
 		context["target_slot"] = target
-		context["delta"] = preview_delta(item, target)
+		context["delta"] = inventory.preview_delta(
+			item,
+			target,
+			player.stats
+		)
 	return context
 
 func _refresh_tooltip() -> void:
@@ -77,8 +88,10 @@ func _refresh_tooltip() -> void:
 		return
 	item_tooltip.show_for(item, _context_for(_hovered, item))
 
-func _refresh_capacity():
-	var used: int = 0
+func _refresh_capacity() -> void:
+	if inventory == null or not inventory.backpack_enabled:
+		return
+	var used := 0
 	for slot in inventory.storage:
 		if slot != null:
 			used += 1
@@ -100,36 +113,6 @@ func _refresh_sheet() -> void:
 			CharacterStats.format_key_value(key, total), suffix]
 		label.add_theme_color_override("font_color", Color("7ef29d") if not is_zero_approx(bonus) else Color("e8eaf0"))
 
-func preview_delta(candidate: InventoryItem, target: EquipmentSlot.Type) -> Dictionary:
-	if candidate == null or not candidate.is_equippable():
-		return {}
-	if target == EquipmentSlot.Type.NONE:
-		return {}
-	var current: InventoryItem = inventory.equipment.get(target) as InventoryItem
-	if current == candidate:
-		return {}
-	
-	# Everything the player holds now, minus the item that would come off, plus the candidate
-	# A sheet of its own, so the player's stats are not touched
-	var preview := CharacterStats.new()
-	var held: Array[StatStrategy] = player.stats.get_stat_strategies(current)
-	if not player.stats.has_source(candidate):
-		held.append_array(StatsComponent.stat_strategies_in(candidate.data.strategies))
-	StatsComponent.apply_strategies(preview, player.stats.base, held)
-	
-	var out: Dictionary = {}
-	for key: StringName in CharacterStats.stat_names():
-		var change: float = float(preview.get(key)) - float(player.stats.total.get(key))
-		if not is_zero_approx(change):
-			out[key] = change
-	return out
-
-func equipment_item(slot: EquipmentSlot.Type) -> InventoryItem:
-	if inventory == null or inventory.equipment == null:
-		return null
-	return inventory.equipment.get(slot, null) as InventoryItem
-
-
 func _on_rejected(reason: String) -> void:
 	DebugUI.print(reason)
 
@@ -148,6 +131,7 @@ func _collect_slots():
 		for widget in _slots_in(grid):
 			widget.container = inventory.equipment
 			widget.primary_pressed.connect(_on_slot_primary)
+			widget.secondary_pressed.connect(_on_slot_secondary)
 			widget.hovered.connect(_on_slot_hovered)
 			widget.unhovered.connect(_on_slot_unhovered)
 			_gear_slots.append(widget)
@@ -181,15 +165,18 @@ func _collect_stat_labels() -> void:
 func _on_slot_primary(widget: SlotWidget) -> void:
 	if widget == null:
 		return
+
 	if widget.source == SlotWidget.Source.EQUIPMENT:
+		if not inventory.backpack_enabled:
+			return
 		inventory.unequip_slot(widget.equip_slot)
 		refresh()
 		return
-	
+
 	var item := _at(widget.slot_index)
 	if item == null or not item.is_equippable():
 		return
-	inventory.equip_item(item, _target_slot_for(item))
+	inventory.equip_item(item, inventory.resolve_target_slot(item))
 	refresh()
 
 func _on_slot_secondary(widget: SlotWidget) -> void:
@@ -224,14 +211,3 @@ func _on_slot_dropped(widget: SlotWidget, payload: Variant) -> void:
 	elif widget.source == SlotWidget.Source.STORAGE and source.source == SlotWidget.Source.STORAGE:
 		inventory.exchange(inventory.storage, source.slot_index, widget.slot_index)
 	refresh()
-
-
-func _target_slot_for(item: InventoryItem) -> EquipmentSlot.Type:
-	var slot: EquipmentSlot.Type = item.get_slot_type()
-	if slot != EquipmentSlot.Type.RING_1:
-		return slot
-	if inventory.equipment.get(EquipmentSlot.Type.RING_1) == null:
-		return EquipmentSlot.Type.RING_1
-	if inventory.equipment.get(EquipmentSlot.Type.RING_2) == null:
-		return EquipmentSlot.Type.RING_2
-	return EquipmentSlot.Type.RING_1
