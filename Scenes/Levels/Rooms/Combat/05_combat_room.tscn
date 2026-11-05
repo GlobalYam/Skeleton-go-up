@@ -11,7 +11,6 @@
 [ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="7_4555e"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="7_rt71l"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="9_4vfef"]
-[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="11_rt71l"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_saldv"]
@@ -234,10 +233,10 @@ transform = Transform3D(1.8552122, 0, 0, 0, 1.8552122, 0, 0, 0, 2.5420067, 0, 1.
 [node name="Doors" type="Node3D" parent="." unique_id=856490184]
 
 [node name="Door1" parent="Doors" unique_id=1020111771 instance=ExtResource("door_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6245079, 0.62588, -30.700508)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.625, 0, -31.835403)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=1548187025 instance=ExtResource("4_4555e")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.357141, 4.9524775, 1.7540188)
+transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, -0.94305325, 2.231343, 1.1555653)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479967486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
@@ -290,9 +289,6 @@ shape = SubResource("ConcavePolygonShape3D_4555e")
 [node name="wall_art" type="MeshInstance3D" parent="05_combat_room2" unique_id=1780574392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("ArrayMesh_f5dhe")
-
-[node name="Door" parent="." unique_id=1838685819 instance=ExtResource("11_rt71l")]
-transform = Transform3D(2.5200324, 0, 0, 0, 2.5200324, 0, 0, 0, 2.5200324, 0.6046505, 0, -31.41917)
 
 [node name="coffins" type="Node3D" parent="." unique_id=766606182]
 
