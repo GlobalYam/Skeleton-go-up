@@ -296,6 +296,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 [node name="rampart_window3" parent="_Meshes/_set_dressing/rampart_window4" unique_id=877751208 instance=ExtResource("18_b3uic")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 
+[node name="rampart_tower3" parent="_Meshes/_set_dressing" unique_id=1538213922 instance=ExtResource("8_f86ld")]
+transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, 18.949406, 5.2762184, 8.877979)
+
+[node name="rampart_tower4" parent="_Meshes/_set_dressing/rampart_tower3" unique_id=104334767 instance=ExtResource("8_f86ld")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, -50.321552, 4.3992495e-06)
+
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=1531621588]
 
 [node name="fog_plane" parent="_Meshes/_background" unique_id=109025440 instance=ExtResource("17_h40ix")]
