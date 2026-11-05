@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcgcbk6qx064c"
-path.s3tc="res://.godot/imported/gargoyle_static_Gargoyle_BaseColor.png-b35adae7636872e706c644667dd14801.s3tc.ctex"
+uid="uid://bf18sl14went0"
+path.s3tc="res://.godot/imported/planks_Material_BaseColor.png-56fafa3cbf37681843e808f528b16393.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "fb4a4295083ec1a2c459b0cdb060f778"
-}
 
 [deps]
 
-source_file="res://Assets/3D/import/Gargoyle/gargoyle_static_Gargoyle_BaseColor.png"
-dest_files=["res://.godot/imported/gargoyle_static_Gargoyle_BaseColor.png-b35adae7636872e706c644667dd14801.s3tc.ctex"]
+source_file="res://Assets/3D/import/planks/planks_Material_BaseColor.png"
+dest_files=["res://.godot/imported/planks_Material_BaseColor.png-56fafa3cbf37681843e808f528b16393.s3tc.ctex"]
 
 [params]
 

@@ -8,6 +8,7 @@ transform = Transform3D(1, 0, 0, 0, 0.6320293, 0.7749445, 0, -0.7749445, 0.63202
 script = ExtResource("1_y5e4l")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1386613133]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0.005710602, 2.3841858e-07, -0.0031194687)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0.005710602, 2.38535e-07, -0.003119469)
+render_priority = 2
 font = ExtResource("1_ugedy")
 font_size = 150
