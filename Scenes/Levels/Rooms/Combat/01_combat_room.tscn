@@ -185,5 +185,5 @@ size = Vector3(59.40857, 19.365997, 63.766968)
 [node name="_Enemies" type="Node3D" parent="." unique_id=1947652511]
 visible = false
 
-[node name="Bat" parent="_Enemies" unique_id=30159407 instance=ExtResource("4_l4s08")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.16924174, 0, -16.326826)
+[node name="Bat" parent="." unique_id=30159407 instance=ExtResource("4_l4s08")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24549913, -0.358963, -16.697126)
