@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://l1hkqg6kdcou"]
+
+[ext_resource type="Script" uid="uid://dss22i0rugtre" path="res://Scripts/Utility/Generation/door_portal.gd" id="1_8a4dt"]
+[ext_resource type="PackedScene" uid="uid://csdd8xphk7v18" path="res://Scenes/Utility/Generation/door_bars.tscn" id="2_ie417"]
+[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="3_j4sso"]
+[ext_resource type="Texture2D" uid="uid://br20mh1nybha0" path="res://Assets/2D/debug/door_plane.png" id="4_uud40"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(0.43792725, 0.53027344, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+shading_mode = 0
+albedo_texture = ExtResource("4_uud40")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_door"]
+material = SubResource("StandardMaterial3D_door")
+
+[node name="DoorPortal" type="Area3D" unique_id=848256822 node_paths=PackedStringArray("door_bars")]
+collision_mask = 65538
+script = ExtResource("1_8a4dt")
+door_bars = NodePath("DoorBars")
+
+[node name="DoorBars" parent="." unique_id=1574770850 instance=ExtResource("2_ie417")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18371928, 0)
+
+[node name="DoorAsset" parent="." unique_id=1838685819 instance=ExtResource("3_j4sso")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1740430256]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 1, 0.018188477, 1.0605469, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=168215960]
+transform = Transform3D(1.7953596, 0, 0, 0, 2.1037047, 0, 0, 0, 1, 0, 0.9953153, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("QuadMesh_door")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

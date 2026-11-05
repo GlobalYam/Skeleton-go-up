@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://p7x5itukbhq6" path="res://Assets/3D/asset_scenes/coffin_skeleton.tscn" id="17_3ibct"]
 [ext_resource type="PackedScene" uid="uid://cjul2l8ecpu33" path="res://Assets/3D/import/Gear/Hats/hat_pirate.glb" id="18_kr5wo"]
 [ext_resource type="PackedScene" uid="uid://dxexnoh5dx5wh" path="res://Assets/3D/import/Gear/Weapons/sword_iron.glb" id="19_k3lbi"]
-[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_20gle"]
 

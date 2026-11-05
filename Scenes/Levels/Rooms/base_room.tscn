@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ch12q38fvrjq8"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_jk7m1"]
-[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 [ext_resource type="Material" uid="uid://dx32g27kwg82g" path="res://Assets/Materials/PrototypeRed.tres" id="2_dbojd"]
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491]

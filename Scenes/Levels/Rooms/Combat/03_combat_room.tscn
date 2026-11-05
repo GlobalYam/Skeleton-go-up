@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="15_gy6s2"]
 [ext_resource type="PackedScene" uid="uid://fgcdnwrdbmex" path="res://Scenes/Items/coin.tscn" id="16_pub14"]
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="20_gksmg"]
-[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_4fsdk"]
 _surfaces = [{

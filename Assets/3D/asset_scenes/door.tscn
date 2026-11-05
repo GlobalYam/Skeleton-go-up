@@ -12,7 +12,7 @@ size = Vector3(2, 0.001, 2)
 [sub_resource type="BoxMesh" id="BoxMesh_akqfp"]
 size = Vector3(2.3457031, 0.24316406, 1.668457)
 
-[node name="Door" type="Node3D" unique_id=1838685819]
+[node name="DoorAsset" type="Node3D" unique_id=1838685819]
 
 [node name="Arch" parent="." unique_id=1690111666 instance=ExtResource("1_ao6xv")]
 

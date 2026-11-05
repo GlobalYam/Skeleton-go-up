@@ -22,6 +22,8 @@ extends Area3D
 
 ## The hub's door: starts a run instead of leading to a room, and is active from the start
 @export var is_hub_door: bool = false
+@export var door_bars: DoorBars
+
 
 var target_room_data: RoomData
 var is_active: bool = false
@@ -35,6 +37,7 @@ func _ready() -> void:
 	DebugUI.visibility_changed.connect(_show_plane)
 	if is_hub_door:
 		is_active = true
+		door_bars.visible = false
 
 ## Sizes the plane and the trigger. Scales the child nodes, so the door's own scale stays 1
 func _apply_size() -> void:
@@ -55,6 +58,12 @@ func setup_door(data: RoomData, floor_exit: bool = false) -> void:
 	target_room_data = data
 	is_floor_exit = floor_exit
 	is_active = true
+	
+	if door_bars:
+		if door_bars.has_method("door_opened"):
+			door_bars.door_opened()
+		else:
+			door_bars.visible = false
 
 func _on_body_entered(body: Node3D) -> void:
 	if not is_active or not body.is_in_group("player"):

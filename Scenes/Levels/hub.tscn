@@ -8,7 +8,7 @@
 [ext_resource type="Material" uid="uid://dbliehv1lxrpr" path="res://Assets/3D/import/pots/pots_1_2.tres" id="4_1ft6y"]
 [ext_resource type="PackedScene" uid="uid://bbbw8lmeiwxxy" path="res://Scenes/Characters/NPC/Shopkeeper.tscn" id="5_nyuso"]
 [ext_resource type="PackedScene" uid="uid://cmcdnjukfdkv5" path="res://Assets/3D/import/display_box/displaybox.glb" id="6_tbmwr"]
-[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="7_vxfih"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="7_vxfih"]
 [ext_resource type="Texture2D" uid="uid://dh6csrrt6758i" path="res://Assets/3D/import/hub/hub_wall_rocks_stones_BaseColor.png" id="9_vxfih"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="9_yumr2"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="10_ulnfe"]
@@ -322,9 +322,8 @@ texture_albedo = SubResource("GradientTexture2D_ae80x")
 [node name="displaybox" parent="." unique_id=579956343 instance=ExtResource("6_tbmwr")]
 transform = Transform3D(-0.8878609, 0, -1.2086881, 0, 1.4997416, 0, 1.2086881, 0, -0.8878609, 5.8965793, 0, -15.524613)
 
-[node name="Door3D" parent="." unique_id=906978927 instance=ExtResource("7_vxfih")]
-transform = Transform3D(0.83493084, 0, 0, 0, 0.5315176, 0, 0, 0, 1, 0.01106739, 0.29282904, -20.683796)
-size = Vector2(3, 4)
+[node name="Door3D" parent="." unique_id=848256822 instance=ExtResource("7_vxfih")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0448637, 0.110824585, -20.71276)
 is_hub_door = true
 
 [node name="torch2" parent="." unique_id=423591546 instance=ExtResource("10_ulnfe")]

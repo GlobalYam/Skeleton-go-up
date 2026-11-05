@@ -8,7 +8,7 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="3_cdy1y"]
 [ext_resource type="PackedScene" uid="uid://bqh54gba21r8s" path="res://Assets/3D/blender_files/arch.blend" id="4_c3u2l"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="7_0gxoi"]
-[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_3d.tscn" id="door_3d"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
 vertices = PackedVector3Array(-3, -2.857705, -20.348999, -3, -2.857705, 18.651001, 3, -2.857705, 18.651001, 3, -2.857705, -20.348999)
