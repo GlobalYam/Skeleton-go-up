@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://br20mh1nybha0" path="res://Assets/2D/debug/door_plane.png" id="4_uud40"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_door"]
-size = Vector3(0.43792725, 0.53027344, 1)
+size = Vector3(1.2977178, 2.2836862, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
 transparency = 1
@@ -18,6 +18,7 @@ texture_filter = 0
 
 [sub_resource type="QuadMesh" id="QuadMesh_door"]
 material = SubResource("StandardMaterial3D_door")
+size = Vector2(1.2977178, 2.2836862)
 
 [node name="DoorPortal" type="Area3D" unique_id=848256822 node_paths=PackedStringArray("door_bars", "door_asset")]
 collision_mask = 65538
@@ -31,11 +32,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18371928, 0)
 [node name="DoorAsset" parent="." unique_id=1838685819 instance=ExtResource("3_j4sso")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1740430256]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.141853, 0.27571058)
 shape = SubResource("BoxShape3D_door")
 
 [node name="Plane" type="MeshInstance3D" parent="." unique_id=168215960]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.141853, 0.27571058)
 visible = false
 cast_shadow = 0
 mesh = SubResource("QuadMesh_door")
