@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_kbkea"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_6jn1s"]
-[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_l4s08"]
 [ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="2_n7s5f"]
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_r1vb4"]
 [ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_v2a1q"]
@@ -35,22 +34,22 @@ transform = Transform3D(1.4467626, 0, 0, 0, 1.4467626, 0, 0, 0, 1.4467626, 13.82
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.068117)
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(0.9683602, -0.0055081057, 0.24949598, 0.0063696834, 0.99997616, -0.0026460495, -0.24947548, 0.0041515315, 0.9683722, -5.9912953, 0, -0.27599144)
+transform = Transform3D(1.4418676, -0.008623032, 0.4134535, 0.010471827, 1.4999545, -0.005235977, -0.41341087, 0.007919466, 1.4418837, -5.9019384, -0.33786812, -0.93971336)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=964405586 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.8022621, -0.00037352508, 0.18878049, 5.497469e-05, 0.8241728, 0.0013971153, -0.18878086, -0.0013473779, 0.802261, -2.372377, 3.9032705, 0.26866496)
+transform = Transform3D(0.5380536, 7.3323026e-05, 0.11132336, -0.00036843505, 0.5494473, 0.0014188424, -0.11132285, -0.0014640673, 0.5380518, -1.7620845, 2.8310935, 0.54169273)
 
 [node name="RoomBanner2" parent="Doors/Door1" unique_id=70896145 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.81777817, -0.00037344603, -0.101069026, 0.0005358595, 0.8239989, 0.0012911172, 0.10106827, -0.0013470936, 0.8177772, 2.9876397, 3.9052792, 0.011291504)
+transform = Transform3D(0.54316074, 7.330769e-05, -0.0821189, 0.00014633065, 0.5493313, 0.001458266, 0.08211877, -0.0014637588, 0.54315895, 1.8145953, 2.8304172, 0.46694756)
 
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
-transform = Transform3D(0.964676, 0, -0.26343903, 0, 1, 0, 0.26343903, 0, 0.964676, 5.612083, 0, -0.5513592)
+transform = Transform3D(1.4305755, 0, -0.45105872, 0, 1.5, 0, 0.45105872, 0, 1.4305755, 5.913, -0.338, -0.935)
 
-[node name="RoomBanner" parent="Doors/Door2" unique_id=288883969 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.817039, -1.5441674e-10, 0.10688067, -1.1017802e-09, 0.82400006, -3.2886038e-10, -0.10688069, 4.216897e-11, 0.81703895, -2.3352451, 3.8873553, 0.25172427)
+[node name="RoomBanner3" parent="Doors/Door2" unique_id=288883969 instance=ExtResource("2_n7s5f")]
+transform = Transform3D(0.5415144, -1.01775e-10, 0.09235447, -7.3452017e-10, 0.5493334, -2.1924026e-10, -0.09235448, 3.208953e-11, 0.54151434, -1.6635556, 2.8169036, 0.53240013)
 
-[node name="RoomBanner2" parent="Doors/Door2" unique_id=117868368 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.8028093, 1.8826272e-17, -0.18566981, -1.8666153e-10, 0.824, -5.320233e-10, 0.18566987, -5.1411815e-18, 0.8028094, 2.7829814, 3.8873553, 0.40914917)
+[node name="RoomBanner4" parent="Doors/Door2" unique_id=117868368 instance=ExtResource("2_n7s5f")]
+transform = Transform3D(0.5396097, 1.2408264e-17, -0.10290043, -1.2444103e-10, 0.54933333, -3.5468223e-10, 0.102900505, -3.9123104e-18, 0.5396098, 1.7500968, 2.8169036, 0.50475216)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=85349072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 18.687729)
@@ -87,9 +86,6 @@ operation = 2
 use_collision = true
 radius = 18.0
 sides = 32
-
-[node name="Arch" parent="_Meshes" unique_id=1690111666 instance=ExtResource("2_l4s08")]
-transform = Transform3D(1.4488888, 0, 0.38822857, 0, 1.5, 0, -0.38822857, 0, 1.4488888, -5.8715434, -0.48953074, -18.84813)
 
 [node name="tree" type="CSGBox3D" parent="_Meshes" unique_id=1061201459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7486873, 0)
@@ -144,9 +140,6 @@ size = Vector3(53.8125, 24.911621, 52.61206)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30145267, 14.282923, -1.2971802)
 operation = 2
 size = Vector3(59.40857, 19.365997, 63.766968)
-
-[node name="Arch2" parent="_Meshes" unique_id=477234005 instance=ExtResource("2_l4s08")]
-transform = Transform3D(1.4488888, 0, -0.3882286, 0, 1.5, 0, 0.3882286, 0, 1.4488888, 5.903276, -0.48953074, -19.011782)
 
 [node name="_Collissions" type="Node3D" parent="." unique_id=1557604839]
 visible = false
