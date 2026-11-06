@@ -230,6 +230,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.251831, 0)
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_4555e")]
 transform = Transform3D(1.8552122, 0, 0, 0, 1.8552122, 0, 0, 0, 2.5420067, 0, 1.4988141, -15.084396)
 
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479967486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
+
 [node name="Doors" type="Node3D" parent="." unique_id=856490184]
 
 [node name="Door1" parent="Doors" unique_id=1020111771 instance=ExtResource("door_3d")]
@@ -237,9 +240,6 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.625, 0, -31.835403)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=1548187025 instance=ExtResource("4_4555e")]
 transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, -0.94305325, 2.231343, 1.1555653)
-
-[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1479967486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1451864, 14)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=763304750]
 navigation_mesh = SubResource("NavigationMesh_saldv")
