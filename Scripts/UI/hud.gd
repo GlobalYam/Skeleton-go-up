@@ -11,14 +11,18 @@ const HEALTH_BONE_REGION := Rect2(16, 3, 30, 57)
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var health_hbox: HBoxContainer = $HealthContainer/HealthHbox
 @onready var interact_icon: MarginContainer = $InteractIcon
-@onready var cash_label: Label = $CashLabel
 @onready var interaction_prompt: InteractionPrompt = $InteractionPrompt
+@onready var cash_label: Label = $VBoxContainer/CashLabel
+@onready var floor_label: Label = $VBoxContainer/FloorLabel
+@onready var room_label: Label = $VBoxContainer/RoomLabel
 
 var player_stats: StatsComponent
 var player_health: HealthComponent
 @onready var full_bone := _bone_texture(FULL_BONE)
 @onready var broken_bone := _bone_texture(BROKEN_BONE)
 var inventory_manager: InventoryManager
+
+var current_room = 0
 
 
 func _ready() -> void:
@@ -33,6 +37,10 @@ func _ready() -> void:
 		# Fires when the player's health or max health changes
 		player_health.health_changed.connect(update_health)
 		update_health(player_health.current_health, player_stats.total.max_health)
+		RunManager.floor_changed.connect(update_floor)
+		update_floor()
+		RunManager.room_change_requested.connect(update_room)
+		update_room(null)
 
 func toggle_hud() -> void:
 	visible = !visible
@@ -51,6 +59,17 @@ func hide_interaction_prompt() -> void:
 
 func update_cash(_amount: int = 0) -> void:
 	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)
+
+func update_floor(_amount: int = 0) -> void:
+	current_room = 0
+	floor_label.text = "Floor: %d" % (RunManager.current_floor if player != null else 0)
+
+func update_room(data) -> void:
+	if RunManager.current_room == null:
+		room_label.text = "Room: Skelly's Grave"
+	else:
+		current_room += 1
+		room_label.text = "Room: %d" % (current_room if player != null else 0)
 
 ## One bone per point of max health: whole while the player has it, broken and faded once it is lost
 func update_health(current: float, maximum: float) -> void:
