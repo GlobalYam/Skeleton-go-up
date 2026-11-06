@@ -5,7 +5,6 @@
 [ext_resource type="Resource" uid="uid://83ug0fxtq3it" path="res://Resources/game_data.tres" id="2_6lden"]
 [ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="3_hqrb7"]
 [ext_resource type="Compositor" uid="uid://bv2sk8q2ul5h1" path="res://Resources/Rendering/pixelate_compositor.tres" id="4_j1mdm"]
-[ext_resource type="PackedScene" uid="uid://coxvw26i0avre" path="res://Assets/3D/import/fireball/fireball.tscn" id="6_xbfc7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sxnff"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -37,6 +36,3 @@ shadow_enabled = true
 [node name="LevelContainer" type="Node3D" parent="." unique_id=1725111567]
 
 [node name="Hub" parent="LevelContainer" unique_id=1580409516 instance=ExtResource("1_fsqmu")]
-
-[node name="fireball" parent="." unique_id=1268232340 instance=ExtResource("6_xbfc7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0954618, 0.9334664, -13.099369)
