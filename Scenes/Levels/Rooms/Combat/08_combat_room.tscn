@@ -247,14 +247,14 @@ transform = Transform3D(0.41887766, 0, 0, 0, 0.41887766, 0, 0, 0, 0.41887766, -1
 [node name="RoomBanner2" parent="Doors/Door1" unique_id=2124007891 instance=ExtResource("3_8mfbp")]
 transform = Transform3D(0.41887766, 0, 0, 0, 0.41887766, 0, 0, 0, 0.41887766, 1.5238489, 2.3187225, 0.18917942)
 
-[node name="RoomBanner3" parent="Doors/Door1/RoomBanner2" unique_id=688467032 instance=ExtResource("3_8mfbp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6000967, 0, 0)
-
-[node name="RoomBanner4" parent="Doors/Door1/RoomBanner2" unique_id=79484076 instance=ExtResource("3_8mfbp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.738109, 0, 0)
-
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 3.370872, 0, -4.977312)
+
+[node name="RoomBanner3" parent="Doors/Door2" unique_id=688467032 instance=ExtResource("3_8mfbp")]
+transform = Transform3D(0.4188777, 0, 0, 0, 0.4188777, 0, 0, 0, 0.4188777, -1.4874592, 2.3187225, 0.22399902)
+
+[node name="RoomBanner4" parent="Doors/Door2" unique_id=79484076 instance=ExtResource("3_8mfbp")]
+transform = Transform3D(0.4188777, 0, 0, 0, 0.4188777, 0, 0, 0, 0.4188777, 1.5024948, 2.3187225, 0.22399902)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23510742, 18.368164)

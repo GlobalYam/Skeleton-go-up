@@ -23,6 +23,10 @@ signal cash_changed(amount: int)
 
 var can_attack: bool = true
 
+#dash_cooldown temporarily here. Should be moved to stats
+var dash_cooldown: float = 0.0
+var dash_cooldown_base: float
+
 func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
 	SaveManager.load_game(1)
@@ -58,6 +62,10 @@ func move() -> void:
 func dash(direction: Vector3, speed: float) -> void:
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
+
+func _process(delta: float) -> void:
+	if dash_cooldown > 0:
+		dash_cooldown -= delta
 
 func _physics_process(delta):
 	can_attack = player_weapon.can_attack

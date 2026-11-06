@@ -16,6 +16,8 @@ var player: Player
 func enter():
 	player = get_parent().character
 	dash_timer = 0
+	player.dash_cooldown_base = player.dash_cooldown
+	player.dash_cooldown = 0.6
 	# The direction and speed are locked for the whole dash
 	dash_direction = player.get_input()
 	if dash_direction.is_zero_approx():
