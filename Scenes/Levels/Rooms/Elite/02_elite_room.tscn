@@ -15,9 +15,34 @@
 [ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="12_064u1"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="13_0jnva"]
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="13_tw0f7"]
-[ext_resource type="PackedScene" uid="uid://c60g0kubiivkb" path="res://Assets/3D/asset_scenes/fog_plane.tscn" id="17_h40ix"]
 [ext_resource type="PackedScene" uid="uid://bd6au7v3ltn1c" path="res://Assets/3D/asset_scenes/rampart_window.tscn" id="18_b3uic"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h40ix"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_b3uic"]
+sky_material = SubResource("ProceduralSkyMaterial_h40ix")
+
+[sub_resource type="Environment" id="Environment_5134y"]
+background_mode = 2
+sky = SubResource("Sky_b3uic")
+glow_enabled = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_84a1k"]
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_mf6cm"]
+width = 32
+height = 32
+depth = 32
+noise = SubResource("FastNoiseLite_84a1k")
+
+[sub_resource type="FogMaterial" id="FogMaterial_guj5u"]
+density = 4.0324
+emission = Color(0.041757256, 0.005448642, 0.002793745, 1)
+edge_fade = 0.64980066
+density_texture = SubResource("NoiseTexture3D_mf6cm")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
 vertices = PackedVector3Array(-4.4999995, 0.5, -14.5, -4.4999995, 0.5, 32.25, 4.5000005, 0.5, 32.25, 4.5000005, 0.5, -14.5)
@@ -28,6 +53,9 @@ size = Vector3(52.46881, 6.8269653, 1)
 
 [node name="02Elite" type="Node3D" unique_id=469947491]
 script = ExtResource("1_ndn5v")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=665183127]
+environment = SubResource("Environment_5134y")
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_064u1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.634247, 8.120911)
@@ -304,20 +332,15 @@ transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, -
 
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=1531621588]
 
-[node name="fog_plane" parent="_Meshes/_background" unique_id=109025440 instance=ExtResource("17_h40ix")]
-transform = Transform3D(-1.0200174e-07, 0, 1, 0, 1, 0, -2.3335278, 0, -4.371139e-08, 45.48232, -16.298145, 9.819479)
+[node name="FogVolume" type="FogVolume" parent="_Meshes/_background" unique_id=1214704881]
+transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, 25.92279, -24.190666, -10.119927)
+size = Vector3(5.4764404, 7.861389, 13.279053)
+material = SubResource("FogMaterial_guj5u")
 
-[node name="fog_plane4" parent="_Meshes/_background" unique_id=810918845 instance=ExtResource("17_h40ix")]
-transform = Transform3D(-1.0200174e-07, 0, 1, 0, 1, 0, -2.3335278, 0, -4.371139e-08, 44.93875, -21.757412, -3.2504272)
-
-[node name="fog_plane5" parent="_Meshes/_background" unique_id=1645920792 instance=ExtResource("17_h40ix")]
-transform = Transform3D(-1.789215e-07, 0, 1, 0, 1, 0, -4.0932465, 0, -4.371139e-08, 42.062172, -25.242352, -24.081875)
-
-[node name="fog_plane2" parent="_Meshes/_background" unique_id=1112345877 instance=ExtResource("17_h40ix")]
-transform = Transform3D(-1.881929e-07, 0, 1, 0, 1, 0, -4.3053517, 0, -4.371139e-08, 32.516846, -29.552761, 9.819479)
-
-[node name="fog_plane3" parent="_Meshes/_background" unique_id=218639363 instance=ExtResource("17_h40ix")]
-transform = Transform3D(-1.789215e-07, 0, 1, 0, 1, 0, -4.0932465, 0, -4.371139e-08, 32.516846, -33.798832, -24.081875)
+[node name="FogVolume2" type="FogVolume" parent="_Meshes/_background" unique_id=280880536]
+transform = Transform3D(-3.467786e-07, 0, -10.336201, 0, 2.4578266, 0, 7.933369, 0, -4.5180968e-07, -55.476685, -24.190666, 71.43818)
+size = Vector3(5.4764404, 7.861389, 13.279053)
+material = SubResource("FogMaterial_guj5u")
 
 [node name="_Enemies" type="Node3D" parent="." unique_id=362435584]
 

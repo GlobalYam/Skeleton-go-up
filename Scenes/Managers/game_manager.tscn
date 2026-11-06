@@ -18,6 +18,8 @@ sky_material = SubResource("ProceduralSkyMaterial_sxnff")
 [sub_resource type="Environment" id="Environment_phsio"]
 background_mode = 2
 sky = SubResource("Sky_fsqmu")
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
 
 [node name="GameManager" type="Node3D" unique_id=1972504607 groups=["game_manager"]]
 script = ExtResource("1_phsio")
