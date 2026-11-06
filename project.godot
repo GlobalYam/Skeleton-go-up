@@ -17,6 +17,10 @@ boot_splash/bg_color=Color(0.7404891, 0.36721677, 0.3228406, 1)
 boot_splash/image="uid://d0ljkixp6qehv"
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://yb37143dwnks"
+
 [autoload]
 
 PhantomCameraManager="*uid://duq6jhf6unyis"
@@ -26,6 +30,7 @@ SaveManager="*uid://dw5r1fqq7cjwu"
 SettingsManager="*uid://sxfbn1t12yn1"
 HitStopManager="*uid://cqd23xn1daix"
 ItemRegistery="*uid://doh2wnfkw2a4n"
+AudioManager="*uid://rpmgyhdjh1ur"
 
 [display]
 

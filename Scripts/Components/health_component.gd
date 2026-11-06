@@ -39,6 +39,7 @@ func take_damage(amount: float) -> void:
 		return
 	current_health = current_health - amount
 	DebugUI.print("Hit for: " + str(amount))
+	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.HIT_1)
 	health_changed.emit(current_health, stats.total.max_health)
 	hit.emit(amount)
 	

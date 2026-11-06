@@ -26,7 +26,7 @@ func setup(items: Array[ItemData], count: int = 3) -> void:
 	pool.shuffle()
 	for i in mini(maxi(count, 1), pool.size()):
 		offers.append(InventoryItem.new(pool[i]))
-
+	AudioManager.play_audio_at_location(global_position, SoundEffect.SOUND_EFFECT_TYPE.CHEST_SHINE)
 
 func get_interaction_prompt() -> String:
 	if _claimed or offers.is_empty():
@@ -41,11 +41,11 @@ func get_interaction_data() -> Dictionary:
 func on_interact() -> void:
 	if _claimed or offers.is_empty():
 		return
+	AudioManager.play_audio_at_location(global_position, SoundEffect.SOUND_EFFECT_TYPE.CHEST_OPEN)
 
 	var game_ui := get_tree().get_first_node_in_group("game_ui") as GameUI
 	if game_ui != null:
 		game_ui.show_chest(self)
-
 
 func choose(index: int) -> bool:
 	if _claimed or index < 0 or index >= offers.size():
