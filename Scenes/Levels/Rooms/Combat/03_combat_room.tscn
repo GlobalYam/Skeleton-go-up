@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="14_6uvc6"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="15_gy6s2"]
 [ext_resource type="PackedScene" uid="uid://fgcdnwrdbmex" path="res://Scenes/Items/coin.tscn" id="16_pub14"]
+[ext_resource type="PackedScene" uid="uid://bblnm2x1ovfo2" path="res://Assets/3D/asset_scenes/chain_wall_holder.tscn" id="19_dq1yo"]
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="20_gksmg"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
@@ -171,17 +172,17 @@ transform = Transform3D(-0.52626944, 0.7085877, -3.9014034, 0.2716468, 3.932811,
 [node name="coffin_top3" parent="_Meshes/_set_dressing" unique_id=1923902794 instance=ExtResource("2_xbsa1")]
 transform = Transform3D(0.8672362, 3.2175155, -1.4908928, -3.5799463, 0.99123466, 0.046801023, 0.48280936, 1.5704365, 3.0250058, -4.5269666, -6.837152, -1.8870447)
 
-[node name="chains" parent="_Meshes/_set_dressing/coffin_top3" unique_id=628088917 instance=ExtResource("9_viq5g")]
-transform = Transform3D(0.86792576, -0.044496484, 0.1523881, -0.23752072, -0.20285316, 0.54201174, 0.016986951, -0.56291264, -0.20736703, -9.84261, 2.1266341, 0.6230262)
-
-[node name="chains2" parent="_Meshes/_set_dressing/coffin_top3" unique_id=195432424 instance=ExtResource("9_viq5g")]
-transform = Transform3D(0.8679258, -0.0762909, -0.1392184, -0.23752072, -0.23982143, -0.526699, 0.016986966, 0.5446699, -0.25140882, -9.858299, 2.1412065, -0.8978457)
-
 [node name="chains3" parent="_Meshes/_set_dressing/coffin_top3" unique_id=1020041570 instance=ExtResource("9_viq5g")]
-transform = Transform3D(0.8679259, -0.04449648, 0.15238813, -0.23752075, -0.20285317, 0.5420118, 0.016986968, -0.5629127, -0.20736705, -5.9100494, 1.0502458, 0.6979625)
+transform = Transform3D(0.8679255, -0.044496506, 0.152388, -0.23752066, -0.20285316, 0.54201156, 0.016986916, -0.5629124, -0.20736709, -6.003933, 1.0246313, 0.76239043)
+
+[node name="chains6" parent="_Meshes/_set_dressing/coffin_top3" unique_id=628088917 instance=ExtResource("9_viq5g")]
+transform = Transform3D(-0.8679256, -0.13567892, 0.08242127, 0.23752055, -0.47104064, 0.33622402, -0.016986955, 0.3459937, 0.49006099, -7.0685544, 1.3159804, 0.7415538)
 
 [node name="chains4" parent="_Meshes/_set_dressing/coffin_top3" unique_id=541355229 instance=ExtResource("9_viq5g")]
-transform = Transform3D(0.867926, -0.076290905, -0.13921842, -0.23752078, -0.23982146, -0.526699, 0.016986977, 0.54467, -0.25140882, -5.9257364, 1.0648178, -0.8229092)
+transform = Transform3D(0.86792547, -0.07629089, -0.13921838, -0.23752062, -0.23982133, -0.52669895, 0.016986938, 0.54466975, -0.25140876, -5.996046, 1.0198884, -0.91661114)
+
+[node name="chains5" parent="_Meshes/_set_dressing/coffin_top3" unique_id=610744212 instance=ExtResource("9_viq5g")]
+transform = Transform3D(-0.86792535, 0.15422007, 0.037658982, 0.2375206, 0.57082206, 0.095329955, -0.01698702, 0.10187121, -0.59118, -7.056646, 1.3101373, -0.93736875)
 
 [node name="Coffin3" parent="_Meshes/_set_dressing" unique_id=1845113108 instance=ExtResource("3_y075r")]
 transform = Transform3D(-0.96106404, 0, 3.8828285, 0, 4, 0, -3.8828285, 0, -0.96106404, -25.583204, 0.06286335, 6.9763703)
@@ -376,3 +377,9 @@ transform = Transform3D(0.007292658, 0, -0.8482366, 0, 0.848268, 0, 0.8482366, 0
 
 [node name="Pot02Prop2" parent="Pot/Pot01Prop" unique_id=1406406987 instance=ExtResource("14_6uvc6")]
 transform = Transform3D(-0.6280432, 0, -0.14365149, 0, 0.6442624, 0, 0.14365149, 0, -0.6280432, 2.2663803, -1.9073486e-06, 0.3453164)
+
+[node name="chain_wall_holder" parent="." unique_id=244193373 instance=ExtResource("19_dq1yo")]
+transform = Transform3D(1.0039334, -0.42790338, 0.30877134, 0.34652865, 0.03413904, -1.0793867, 0.39794335, 1.049789, 0.16095947, -11.555119, 1.386852, -2.0414455)
+
+[node name="chain_wall_holder2" parent="." unique_id=40262724 instance=ExtResource("19_dq1yo")]
+transform = Transform3D(1.0039334, -0.42790338, 0.30877134, 0.34652865, 0.03413904, -1.0793867, 0.39794335, 1.049789, 0.16095947, -9.08289, 1.3015776, -7.0203624)
