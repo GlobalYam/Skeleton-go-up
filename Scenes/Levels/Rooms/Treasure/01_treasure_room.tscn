@@ -46,7 +46,7 @@ transform = Transform3D(0.45852995, 0, 0.1993745, 0, 0.5, 0, -0.1993745, 0, 0.45
 [node name="_meshes" type="Node3D" parent="." unique_id=1821894493]
 
 [node name="Pot01Prop" parent="_meshes" unique_id=1725475468 instance=ExtResource("10_bg8ao")]
-transform = Transform3D(0.6254998, 0, 0, 0, 0.6254998, 0, 0, 0, 0.6254998, -9.425679, 0, 7.9638505)
+transform = Transform3D(0.6254998, 0, 0, 0, 0.6254998, 0, 0, 0, 0.6254998, -9.425679, 0, 7.6717753)
 
 [node name="Pot01Prop2" parent="_meshes" unique_id=950872250 instance=ExtResource("10_bg8ao")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.352109, -9.536743e-07, -10.100569)
@@ -106,7 +106,7 @@ operation = 2
 size = Vector3(3.0147095, 3.942749, 11.366455)
 
 [node name="Dungeon" parent="_meshes" unique_id=763719374 instance=ExtResource("2_5drni")]
-transform = Transform3D(-4.8068678e-08, 0, 1.0996832, 0, 1.0996832, 0, -1.0996832, 0, -4.8068678e-08, -8.84597, -0.061596394, 1.5226946)
+transform = Transform3D(-5.3045135e-08, 0, 1.2135311, 0, 1.2135311, 0, -1.2135311, 0, -5.3045135e-08, -8.84597, -0.061596394, 0.59030914)
 
 [node name="chest" parent="_meshes" unique_id=475373438 instance=ExtResource("5_dp14l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46003056, -7.093444)
