@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="6_h0luv"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="10_bg8ao"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="10_h0luv"]
+[ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="12_yjdnx"]
+[ext_resource type="PackedScene" uid="uid://bblnm2x1ovfo2" path="res://Assets/3D/asset_scenes/chain_wall_holder.tscn" id="13_32423"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [node name="TreasureRoom" type="Node3D" unique_id=469947491]
@@ -44,7 +46,7 @@ transform = Transform3D(0.45852995, 0, 0.1993745, 0, 0.5, 0, -0.1993745, 0, 0.45
 [node name="_meshes" type="Node3D" parent="." unique_id=1821894493]
 
 [node name="Pot01Prop" parent="_meshes" unique_id=1725475468 instance=ExtResource("10_bg8ao")]
-transform = Transform3D(0.6254998, 0, 0, 0, 0.6254998, 0, 0, 0, 0.6254998, -10.368062, 0, 7.511)
+transform = Transform3D(0.6254998, 0, 0, 0, 0.6254998, 0, 0, 0, 0.6254998, -9.425679, 0, 7.9638505)
 
 [node name="Pot01Prop2" parent="_meshes" unique_id=950872250 instance=ExtResource("10_bg8ao")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.352109, -9.536743e-07, -10.100569)
@@ -78,9 +80,6 @@ use_collision = true
 size = Vector3(1, 5.9844437, 20.070974)
 material = ExtResource("3_5drni")
 
-[node name="Dungeon" parent="_meshes/wall" unique_id=763719374 instance=ExtResource("2_5drni")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.40157127, -3.040063, -1.4365959)
-
 [node name="round" type="CSGCylinder3D" parent="_meshes/wall" unique_id=29966960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.490828, -0.002383709, -9.817986)
 material_override = ExtResource("3_5drni")
@@ -102,8 +101,12 @@ size = Vector3(42.265564, 12.020874, 11.198547)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall" unique_id=711941266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09237671, -1.8030396, 0.2130127)
+visible = false
 operation = 2
 size = Vector3(3.0147095, 3.942749, 11.366455)
+
+[node name="Dungeon" parent="_meshes" unique_id=763719374 instance=ExtResource("2_5drni")]
+transform = Transform3D(-4.8068678e-08, 0, 1.0996832, 0, 1.0996832, 0, -1.0996832, 0, -4.8068678e-08, -8.84597, -0.061596394, 1.5226946)
 
 [node name="chest" parent="_meshes" unique_id=475373438 instance=ExtResource("5_dp14l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46003056, -7.093444)
@@ -117,15 +120,23 @@ visible = false
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_collision" unique_id=402930264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.493858, 2.9539795, 4.5253983)
+cast_shadow = 0
 use_collision = true
 size = Vector3(1, 6.020752, 22.862076)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="_collision" unique_id=1222021709]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.59094715, 2.9539795, 13.513997)
+cast_shadow = 0
 use_collision = true
 size = Vector3(1, 6.020752, 22.862076)
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="_collision" unique_id=141027338]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.504337, 2.9539795, 4.5280585)
+cast_shadow = 0
 use_collision = true
 size = Vector3(1, 6.020752, 22.862076)
+
+[node name="chains" parent="." unique_id=628088917 instance=ExtResource("12_yjdnx")]
+transform = Transform3D(-7.016045e-16, 0, -0.78993654, 0.7899364, -3.452922e-08, 0, -3.452922e-08, -0.78993654, 0, -8.615088, 0.91800296, 11.245762)
+
+[node name="chain_wall_holder" parent="chains" unique_id=244193373 instance=ExtResource("13_32423")]
