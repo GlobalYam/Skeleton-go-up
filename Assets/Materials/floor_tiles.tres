@@ -7,6 +7,7 @@ shading_mode = 2
 diffuse_mode = 3
 specular_mode = 2
 albedo_texture = ExtResource("1_u7n24")
+ao_light_affect = 0.6
 uv1_scale = Vector3(0.75, 0.75, 0.75)
 uv1_triplanar = true
 uv1_world_triplanar = true

@@ -20,24 +20,46 @@ size = Vector3(2.3457031, 0.24316406, 1.668457)
 transform = Transform3D(0.6488589, 0, 0, 0, -4.371139e-08, -1.1418431, 0, 1, -4.9911545e-08, 0, 1.141853, 0.27571058)
 material_override = ExtResource("2_24jfw")
 transparency = 1.0
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_ae80x")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="portal" unique_id=199918963]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="portal/StaticBody3D" unique_id=20666540]
+visible = false
 shape = SubResource("BoxShape3D_6yuai")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=641984661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1937149, -3.3529859)
+light_energy = 2.262
+light_negative = true
+shadow_enabled = true
+omni_range = 6.4682765
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1169825770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1937149, -5.893996)
+light_energy = 2.262
+light_negative = true
+shadow_enabled = true
+omni_range = 6.4682765
+
 [node name="box_placeholder" type="MeshInstance3D" parent="." unique_id=1560713230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.0744073, 0, -0.11974019, -1.2152538)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0, -0.11974013, -2.9440403)
 material_override = ExtResource("3_45suh")
 mesh = SubResource("BoxMesh_akqfp")
 
 [node name="box_placeholder3" type="MeshInstance3D" parent="." unique_id=1359944261]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1.6301473, 0.786, 1.117, -1.5304074)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 4.7543793, 0.786, 1.117, -3.8631968)
+material_override = ExtResource("3_45suh")
+mesh = SubResource("BoxMesh_akqfp")
+
+[node name="box_placeholder5" type="MeshInstance3D" parent="." unique_id=857798699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.7543793, 0.07881814, 2.3859448, -3.8631968)
 material_override = ExtResource("3_45suh")
 mesh = SubResource("BoxMesh_akqfp")
 
 [node name="box_placeholder4" type="MeshInstance3D" parent="." unique_id=1745871079]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1.6301473, -0.786, 1.117, -1.5304997)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 4.7543793, -0.786, 1.117, -3.8634658)
 material_override = ExtResource("3_45suh")
 mesh = SubResource("BoxMesh_akqfp")

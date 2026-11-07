@@ -264,6 +264,7 @@ mesh = SubResource("ArrayMesh_a80sg")
 [node name="insvis_wall" type="MeshInstance3D" parent="05_combat_room2" unique_id=354565380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 transparency = 1.0
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_6ng74")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="05_combat_room2/insvis_wall" unique_id=1392636917]
@@ -274,6 +275,7 @@ shape = SubResource("ConcavePolygonShape3D_1ktcg")
 [node name="on_wall_stones" type="MeshInstance3D" parent="05_combat_room2" unique_id=885320935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 material_override = ExtResource("6_rt71l")
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_370gp")
 
 [node name="wall" type="MeshInstance3D" parent="05_combat_room2" unique_id=1367041311]

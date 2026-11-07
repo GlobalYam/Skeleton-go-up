@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dt6m7apbr06ja" path="res://Assets/3D/import/platform/platform_DefaultMaterial_BaseColor.png" id="1_ocus4"]
 
 [resource]
-shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
 albedo_texture = ExtResource("1_ocus4")
+ao_enabled = true
+ao_light_affect = 0.25
 texture_filter = 2

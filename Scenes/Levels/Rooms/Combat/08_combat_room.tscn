@@ -288,6 +288,7 @@ mesh = SubResource("ArrayMesh_upkep")
 
 [node name="invisible_wall" type="MeshInstance3D" parent="08_combat_room" unique_id=1653815286]
 visible = false
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_hroye")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="08_combat_room/invisible_wall" unique_id=2137071188]
