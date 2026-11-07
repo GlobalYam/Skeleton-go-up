@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://c60g0kubiivkb"]
 
-[ext_resource type="PackedScene" uid="uid://c8bf1bl3c42rt" path="res://Assets/3D/import/fog/fog_plane.fbx" id="1_gif52"]
-[ext_resource type="Shader" uid="uid://non6kk8fco0u" path="res://Assets/Materials/fog_plane.tres" id="2_wojk5"]
+[ext_resource type="PackedScene" uid="uid://c084fits1x00j" path="res://Assets/3D/import/fog/fog_plane.fbx" id="1_wojk5"]
+[ext_resource type="Shader" uid="uid://non6kk8fco0u" path="res://Assets/Materials/fog_plane.tres" id="2_8tj1n"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bwmj5"]
-render_priority = 2
-shader = ExtResource("2_wojk5")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wojk5"]
+render_priority = 10
+shader = ExtResource("2_8tj1n")
+shader_parameter/ColorParameter = Color(0.866111, 0.866111, 0.866111, 1)
 
-[node name="fog_plane" unique_id=109025440 instance=ExtResource("1_gif52")]
+[node name="fog_plane" unique_id=837475757 instance=ExtResource("1_wojk5")]
 
-[node name="Plane" parent="." index="0" unique_id=542323015]
-material_override = SubResource("ShaderMaterial_bwmj5")
-cast_shadow = 0
+[node name="Plane_001" parent="." index="0" unique_id=358662564]
+material_override = SubResource("ShaderMaterial_wojk5")
+lod_bias = 10.0

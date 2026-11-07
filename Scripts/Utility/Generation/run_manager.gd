@@ -1,7 +1,7 @@
 extends Node
 
 signal room_change_requested(next_room_data: RoomData)
-
+signal floor_changed(current_floor)
 
 ## Automation Implemented, no need to touch
 @export var room_pool: Array[RoomData] = []
@@ -67,6 +67,7 @@ func request_room_change(data: RoomData) -> void:
 func increase_floor() -> void:
 	current_floor += 1
 	current_depth = 1
+	floor_changed.emit()
 	_reset_transition_state()
 
 func get_next_choices(count: int = 2)-> Array[RoomData]:

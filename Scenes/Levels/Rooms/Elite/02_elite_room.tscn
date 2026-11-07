@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="12_064u1"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="13_0jnva"]
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="13_tw0f7"]
+[ext_resource type="PackedScene" uid="uid://c60g0kubiivkb" path="res://Assets/3D/asset_scenes/fog_plane.tscn" id="18_5134y"]
 [ext_resource type="PackedScene" uid="uid://bd6au7v3ltn1c" path="res://Assets/3D/asset_scenes/rampart_window.tscn" id="18_b3uic"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
@@ -39,8 +40,9 @@ depth = 32
 noise = SubResource("FastNoiseLite_84a1k")
 
 [sub_resource type="FogMaterial" id="FogMaterial_guj5u"]
-density = 4.0324
+density = 4.0
 emission = Color(0.041757256, 0.005448642, 0.002793745, 1)
+height_falloff = 1e-05
 edge_fade = 0.64980066
 density_texture = SubResource("NoiseTexture3D_mf6cm")
 
@@ -332,9 +334,12 @@ transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, -
 
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=1531621588]
 
+[node name="fog_plane" parent="_Meshes/_background" unique_id=837475757 instance=ExtResource("18_5134y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 0)
+
 [node name="FogVolume" type="FogVolume" parent="_Meshes/_background" unique_id=1214704881]
-transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, 25.92279, -24.190666, -10.119927)
-size = Vector3(5.4764404, 7.861389, 13.279053)
+transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, 25.92279, -24.190666, -31.298208)
+size = Vector3(5.4764404, 7.861389, 17.376938)
 material = SubResource("FogMaterial_guj5u")
 
 [node name="FogVolume2" type="FogVolume" parent="_Meshes/_background" unique_id=280880536]

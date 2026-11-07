@@ -27,17 +27,6 @@ theme_override_constants/margin_right = 10
 [node name="HealthHbox" type="HBoxContainer" parent="HealthContainer" unique_id=139534852]
 layout_mode = 2
 
-[node name="CashLabel" type="Label" parent="." unique_id=940271758]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 74.0
-offset_right = 310.0
-offset_bottom = 114.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_fdl0h")
-theme_override_font_sizes/font_size = 31
-text = "Cash: 0"
-
 [node name="InteractIcon" type="MarginContainer" parent="." unique_id=1103332927]
 visible = false
 layout_mode = 1
@@ -57,17 +46,42 @@ custom_maximum_size = Vector2(192, 108)
 layout_mode = 2
 texture = ExtResource("2_ny26j")
 
-[node name="InteractionPrompt" parent="." instance=ExtResource("3_prompt")]
+[node name="InteractionPrompt" parent="." unique_id=2126454435 instance=ExtResource("3_prompt")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 0.0
 offset_top = -20.0
-offset_right = 0.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1304361824]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 78.0
+offset_right = 49.0
+offset_bottom = 118.0
+
+[node name="CashLabel" type="Label" parent="VBoxContainer" unique_id=940271758]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fdl0h")
+theme_override_font_sizes/font_size = 31
+text = "Cash: 0"
+
+[node name="FloorLabel" type="Label" parent="VBoxContainer" unique_id=311925323]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fdl0h")
+theme_override_font_sizes/font_size = 31
+text = "Floor: 0"
+
+[node name="RoomLabel" type="Label" parent="VBoxContainer" unique_id=650486909]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_fdl0h")
+theme_override_font_sizes/font_size = 31
+text = "Room: 0"
