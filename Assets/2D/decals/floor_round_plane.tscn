@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdkta7mif5rch"]
 
-[ext_resource type="Texture2D" uid="uid://cw1irqfge6l" path="res://Assets/3D/asset_scenes/round_texture.png" id="1_vh5l6"]
+[ext_resource type="Texture2D" uid="uid://cw1irqfge6l" path="res://Assets/2D/decals/round_texture.png" id="1_vh5l6"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_173xj"]
 

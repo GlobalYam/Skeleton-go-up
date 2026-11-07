@@ -388,24 +388,6 @@ mesh = SubResource("ArrayMesh_313d2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hub/invis_wall/StaticBody3D" unique_id=1059782906]
 shape = SubResource("ConcavePolygonShape3D_dq3qv")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=707624284]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.260186, 3.4571877, -20.585356)
-visible = false
-material_override = ExtResource("9_yumr2")
-size = Vector3(0.27954102, 1.1436157, 0.54467773)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1961520520]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.04140067, 3.8887672, -20.581707)
-visible = false
-material_override = ExtResource("9_yumr2")
-size = Vector3(0.28630066, 0.62005615, 3.5634766)
-
-[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1476162803]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.1919438, 3.5057716, -20.585356)
-visible = false
-material_override = ExtResource("9_yumr2")
-size = Vector3(0.27954102, 1.0464478, 0.5453491)
-
 [node name="RoundFloorPlane" parent="." unique_id=1228964870 instance=ExtResource("15_2r7h2")]
 transform = Transform3D(0.48641273, 0, 0, 0, 0.48641273, 0, 0, 0, 0.48641273, -4.2492156, 0.275, -19.641426)
 
