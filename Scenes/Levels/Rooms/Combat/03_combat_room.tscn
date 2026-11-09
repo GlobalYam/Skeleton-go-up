@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://rynow0m5fu0q" path="res://Assets/3D/asset_scenes/boss_room_banner.tscn" id="5_m3dd0"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="6_ewolu"]
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_xbsa1"]
+vertices = PackedVector3Array(-4.5148926, 0.39020395, 2.25, 4.7351074, 0.39020395, 2.25, 4.7351074, 0.39020395, -4.5, -4.5148926, 0.39020395, -4.5, -5.5148926, 0.14020395, 4, -5.5148926, -0.10979605, 3.25, -10.014893, -0.10979605, 3.25, -10.014893, 10.140203, 41.75, 13.735107, -0.10979605, 3.25, 5.7351074, -0.10979605, 3.25, 5.7351074, 0.14020395, 4, 13.735107, 10.140203, 41.75, 4.7351074, 0.39020395, 4, -4.5148926, 0.39020395, 4, -5.149508, 1.140204, 8.35577, 5.0812616, 0.39020395, 5.4519234)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(13, 0, 12), PackedInt32Array(12, 0, 1), PackedInt32Array(12, 15, 13), PackedInt32Array(13, 15, 14), PackedInt32Array(14, 15, 7), PackedInt32Array(7, 15, 11), PackedInt32Array(12, 10, 15), PackedInt32Array(15, 10, 11), PackedInt32Array(13, 14, 4), PackedInt32Array(4, 14, 7)]
+
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_nvcls")
 
@@ -17,6 +21,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.027197, 40.14113)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
@@ -49,5 +54,17 @@ size = Vector3(10, 1, 10)
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_collisions" unique_id=1634238987]
+navigation_mesh = SubResource("NavigationMesh_xbsa1")
+
+[node name="floor" type="CSGBox3D" parent="_collisions/NavigationRegion3D" unique_id=176274618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = ExtResource("6_ewolu")
+use_collision = true
+size = Vector3(10, 1, 10)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_collisions/NavigationRegion3D" unique_id=1571557828]
+transform = Transform3D(1, 0, 0, 0, 0.9659256, 0.25881904, 0, -0.25881904, 0.9659256, 1.8527832, 4.1552653, 22.627724)
+use_collision = true
+size = Vector3(24.735352, 1, 40.816925)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="_collisions" unique_id=910753450]

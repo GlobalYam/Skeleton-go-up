@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://dbcusx1iy0mqb"]
+
+[ext_resource type="Script" uid="uid://bm3pkelqyb88a" path="res://Scripts/Resources/item_data.gd" id="1_bqlh7"]
+[ext_resource type="Texture2D" uid="uid://kk02gtpji627" path="res://Assets/Easter eggs/ImScaredOfTheDark.jpg" id="1_fltik"]
+[ext_resource type="PackedScene" uid="uid://dyx7p44jah30c" path="res://Scenes/Levels/Rooms/Combat/03_combat_room.tscn" id="3_bqlh7"]
+[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Resources/room_data.gd" id="3_yki0t"]
+
+[resource]
+script = ExtResource("3_yki0t")
+room_name = "03Combat"
+room_scene = ExtResource("3_bqlh7")
+reward_icon = ExtResource("1_fltik")
+metadata/_custom_type_script = "uid://16wi2ingbg2f"
