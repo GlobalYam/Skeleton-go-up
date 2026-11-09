@@ -45,7 +45,8 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lbnyt")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uya71"]
-shading_mode = 0
+diffuse_mode = 3
+specular_mode = 1
 albedo_texture = ExtResource("1_g07ow")
 texture_filter = 2
 

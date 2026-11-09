@@ -32,7 +32,6 @@ compositor = ExtResource("4_j1mdm")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=380869969]
 transform = Transform3D(0.8634371, -0.43687204, 0.2522281, 2.4507012e-08, 0.49999988, 0.8660254, -0.5044564, -0.74775857, 0.43171856, 0, 0, 0)
-visible = false
 shadow_enabled = true
 
 [node name="LevelContainer" type="Node3D" parent="." unique_id=1725111567]

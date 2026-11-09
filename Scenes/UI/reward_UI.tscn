@@ -1,0 +1,912 @@
+[gd_scene format=3 uid="uid://bqdsjib8hynqd"]
+
+[ext_resource type="Texture2D" uid="uid://2ste7lapiwia" path="res://Assets/2D/UI/modular_pieces/border_v01.png" id="1_1nvo8"]
+[ext_resource type="Texture2D" uid="uid://dig0tdpj0u358" path="res://Assets/2D/UI/modular_pieces/combined.png" id="1_gtkbi"]
+[ext_resource type="PackedScene" uid="uid://d34mu0f5rslip" path="res://Assets/3D/import/Gear/Hats/crown.glb" id="3_mxgqg"]
+[ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="4_6piqp"]
+[ext_resource type="PackedScene" uid="uid://dvoshyslpcnin" path="res://Assets/3D/import/Gear/Hats/hat_cap2.glb" id="4_skafm"]
+[ext_resource type="PackedScene" uid="uid://crfrofqbme7lf" path="res://Assets/3D/import/Gear/Hats/wizardhat2.glb" id="6_skafm"]
+[ext_resource type="PackedScene" uid="uid://brg8e0tev2fro" path="res://Assets/3D/import/Gear/Shoes/pirateshoes.glb" id="6_tdncj"]
+
+[node name="reward_ui" type="Control" unique_id=732503208]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1313741244]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.10329861
+anchor_top = 0.108024694
+anchor_right = 0.8949653
+anchor_bottom = 0.8919753
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_gtkbi")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=682843738]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Reward1" type="Control" parent="HBoxContainer" unique_id=1243289139]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward1" unique_id=1222325190]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.43426725, 0.34308887, 0.26307738, 1)
+
+[node name="Border" type="NinePatchRect" parent="HBoxContainer/Reward1" unique_id=423966222]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1nvo8")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward1" unique_id=594166363]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04933926
+anchor_top = 0.019691113
+anchor_right = 0.95066077
+anchor_bottom = 0.98030883
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Item SubViewport" type="SubViewportContainer" parent="HBoxContainer/Reward1/VBoxContainer" unique_id=1565929436]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Reward1/VBoxContainer/Item SubViewport" unique_id=1343329309]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(204, 196)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="HBoxContainer/Reward1/VBoxContainer/Item SubViewport/SubViewport" unique_id=1953234796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7119727, 1.4650271)
+fov = 21.932741
+
+[node name="crown2" parent="HBoxContainer/Reward1/VBoxContainer/Item SubViewport/SubViewport" unique_id=1464967473 instance=ExtResource("3_mxgqg")]
+
+[node name="ReplaceItem" type="Control" parent="HBoxContainer/Reward1/VBoxContainer" unique_id=815420087]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="AutoSizeLabel" type="Label" parent="HBoxContainer/Reward1/VBoxContainer/ReplaceItem" unique_id=1983710002]
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.27272728
+anchor_right = 1.0
+anchor_bottom = 1.2727273
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(3.756699, 0.00012350222, 1.4673532e-05, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_6piqp")
+theme_override_font_sizes/font_size = 22
+text = "Replace Item"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward1/VBoxContainer/ReplaceItem" unique_id=2055275172]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14019585
+anchor_top = 0.72727275
+anchor_right = 0.8656862
+anchor_bottom = 0.72727275
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45882353, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemNAme" type="Control" parent="HBoxContainer/Reward1/VBoxContainer" unique_id=176877792]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="ItemName" type="Label" parent="HBoxContainer/Reward1/VBoxContainer/ItemNAme" unique_id=1539427212]
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_6piqp")
+theme_override_font_sizes/font_size = 22
+text = "Item name"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="Item Description" type="Control" parent="HBoxContainer/Reward1/VBoxContainer" unique_id=67318136]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.74
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward1/VBoxContainer/Item Description" unique_id=1791072961]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39740056, 0.30976447, 0.23668092, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect" unique_id=653302887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=1414552666]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ItemEffect" type="RichTextLabel" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control" unique_id=1660777404]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.4000244
+offset_top = 5.0
+offset_right = -5.4000244
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_constants/line_separation = -1
+theme_override_fonts/normal_font = ExtResource("4_6piqp")
+text = "item effects item effects item effects item effectsitem effects item effects item effects item "
+horizontal_alignment = 1
+
+[node name="Control3" type="Control" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=303636559]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="spacer" type="ColorRect" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control3" unique_id=64719150]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+color = Color(0.25667748, 0.19499537, 0.14346313, 1)
+
+[node name="Control2" type="Control" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=1193555944]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FlavorText" type="RichTextLabel" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control2" unique_id=1707441580]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.5999756
+offset_right = -4.5999756
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_fonts/normal_font = ExtResource("4_6piqp")
+text = "flavor text flavor text flavor text flavor text flavor text flavor text "
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Reward2" type="Control" parent="HBoxContainer" unique_id=2018174815]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward2" unique_id=2023512070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.43426725, 0.34308887, 0.26307738, 1)
+
+[node name="Border" type="NinePatchRect" parent="HBoxContainer/Reward2" unique_id=1674994713]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1nvo8")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward2" unique_id=1566131462]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04933926
+anchor_top = 0.019691113
+anchor_right = 0.95066077
+anchor_bottom = 0.98030883
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Item SubViewport" type="SubViewportContainer" parent="HBoxContainer/Reward2/VBoxContainer" unique_id=1446046058]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Reward2/VBoxContainer/Item SubViewport" unique_id=177869592]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(204, 196)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="HBoxContainer/Reward2/VBoxContainer/Item SubViewport/SubViewport" unique_id=86409441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.7119727, 1.4650271)
+fov = 21.932741
+
+[node name="hat_cap2" parent="HBoxContainer/Reward2/VBoxContainer/Item SubViewport/SubViewport" unique_id=1413481815 instance=ExtResource("4_skafm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="ReplaceItem" type="Control" parent="HBoxContainer/Reward2/VBoxContainer" unique_id=1228814387]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="AutoSizeLabel" type="Label" parent="HBoxContainer/Reward2/VBoxContainer/ReplaceItem" unique_id=535576019]
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.27272728
+anchor_right = 1.0
+anchor_bottom = 1.2727273
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(3.756699, 0.00012350222, 1.4673532e-05, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_6piqp")
+theme_override_font_sizes/font_size = 22
+text = "Replace Item"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward2/VBoxContainer/ReplaceItem" unique_id=980510936]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14019585
+anchor_top = 0.72727275
+anchor_right = 0.8656862
+anchor_bottom = 0.72727275
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45882353, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemNAme" type="Control" parent="HBoxContainer/Reward2/VBoxContainer" unique_id=1246949974]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="ItemName" type="Label" parent="HBoxContainer/Reward2/VBoxContainer/ItemNAme" unique_id=2000516179]
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_6piqp")
+theme_override_font_sizes/font_size = 22
+text = "Item name"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="Item Description" type="Control" parent="HBoxContainer/Reward2/VBoxContainer" unique_id=1473010808]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.74
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward2/VBoxContainer/Item Description" unique_id=1428678014]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39740056, 0.30976447, 0.23668092, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward2/VBoxContainer/Item Description/ColorRect" unique_id=1759368926]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/Reward2/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=1229736099]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ItemEffect" type="RichTextLabel" parent="HBoxContainer/Reward2/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control" unique_id=363532196]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.4000244
+offset_top = 5.0
+offset_right = -5.4000244
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_constants/line_separation = -1
+theme_override_fonts/normal_font = ExtResource("4_6piqp")
+text = "item effects item effects item effects item effectsitem effects item effects item effects item "
+horizontal_alignment = 1
+
+[node name="Control3" type="Control" parent="HBoxContainer/Reward2/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=1581521152]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="spacer" type="ColorRect" parent="HBoxContainer/Reward2/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control3" unique_id=1357925976]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+color = Color(0.25667748, 0.19499537, 0.14346313, 1)
+
+[node name="Control2" type="Control" parent="HBoxContainer/Reward2/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=661853304]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FlavorText" type="RichTextLabel" parent="HBoxContainer/Reward2/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control2" unique_id=1881971977]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.5999756
+offset_right = -4.5999756
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_fonts/normal_font = ExtResource("4_6piqp")
+text = "flavor text flavor text flavor text flavor text flavor text flavor text "
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Reward3" type="Control" parent="HBoxContainer" unique_id=281377649]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward3" unique_id=95997483]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.43426725, 0.34308887, 0.26307738, 1)
+
+[node name="Border" type="NinePatchRect" parent="HBoxContainer/Reward3" unique_id=2130163462]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1nvo8")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward3" unique_id=1112024117]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04933926
+anchor_top = 0.019691113
+anchor_right = 0.95066077
+anchor_bottom = 0.98030883
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Item SubViewport" type="SubViewportContainer" parent="HBoxContainer/Reward3/VBoxContainer" unique_id=454674015]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Reward3/VBoxContainer/Item SubViewport" unique_id=1192280896]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(204, 196)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="HBoxContainer/Reward3/VBoxContainer/Item SubViewport/SubViewport" unique_id=1692895837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.7119727, 1.4650271)
+fov = 21.932741
+
+[node name="wizardhat22" parent="HBoxContainer/Reward3/VBoxContainer/Item SubViewport/SubViewport" unique_id=1909701907 instance=ExtResource("6_skafm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -0.51294494)
+
+[node name="ReplaceItem" type="Control" parent="HBoxContainer/Reward3/VBoxContainer" unique_id=54419422]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="AutoSizeLabel" type="Label" parent="HBoxContainer/Reward3/VBoxContainer/ReplaceItem" unique_id=1716274428]
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.27272728
+anchor_right = 1.0
+anchor_bottom = 1.2727273
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(3.756699, 0.00012350222, 1.4673532e-05, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_6piqp")
+theme_override_font_sizes/font_size = 22
+text = "Replace Item"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward3/VBoxContainer/ReplaceItem" unique_id=2072059454]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14019585
+anchor_top = 0.72727275
+anchor_right = 0.8656862
+anchor_bottom = 0.72727275
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45882353, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemNAme" type="Control" parent="HBoxContainer/Reward3/VBoxContainer" unique_id=1281685521]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="ItemName" type="Label" parent="HBoxContainer/Reward3/VBoxContainer/ItemNAme" unique_id=1654973466]
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_6piqp")
+theme_override_font_sizes/font_size = 22
+text = "Item name"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="Item Description" type="Control" parent="HBoxContainer/Reward3/VBoxContainer" unique_id=71123436]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.74
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward3/VBoxContainer/Item Description" unique_id=2000639108]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39740056, 0.30976447, 0.23668092, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward3/VBoxContainer/Item Description/ColorRect" unique_id=1523586011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/Reward3/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=1859885040]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ItemEffect" type="RichTextLabel" parent="HBoxContainer/Reward3/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control" unique_id=940897457]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.4000244
+offset_top = 5.0
+offset_right = -5.4000244
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_constants/line_separation = -1
+theme_override_fonts/normal_font = ExtResource("4_6piqp")
+text = "item effects item effects item effects item effectsitem effects item effects item effects item "
+horizontal_alignment = 1
+
+[node name="Control3" type="Control" parent="HBoxContainer/Reward3/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=251787352]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="spacer" type="ColorRect" parent="HBoxContainer/Reward3/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control3" unique_id=1490501552]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+color = Color(0.25667748, 0.19499537, 0.14346313, 1)
+
+[node name="Control2" type="Control" parent="HBoxContainer/Reward3/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=306539384]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FlavorText" type="RichTextLabel" parent="HBoxContainer/Reward3/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control2" unique_id=887381701]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.5999756
+offset_right = -4.5999756
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_fonts/normal_font = ExtResource("4_6piqp")
+text = "flavor text flavor text flavor text flavor text flavor text flavor text "
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Reward4" type="Control" parent="HBoxContainer" unique_id=442269098]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward4" unique_id=223105752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.43426725, 0.34308887, 0.26307738, 1)
+
+[node name="Border" type="NinePatchRect" parent="HBoxContainer/Reward4" unique_id=58953286]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1nvo8")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward4" unique_id=602068595]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04933926
+anchor_top = 0.019691113
+anchor_right = 0.95066077
+anchor_bottom = 0.98030883
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Item SubViewport" type="SubViewportContainer" parent="HBoxContainer/Reward4/VBoxContainer" unique_id=561938547]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Reward4/VBoxContainer/Item SubViewport" unique_id=807886942]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(205, 196)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="HBoxContainer/Reward4/VBoxContainer/Item SubViewport/SubViewport" unique_id=311596226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.7119727, 1.4650271)
+fov = 21.932741
+
+[node name="pirateshoes" parent="HBoxContainer/Reward4/VBoxContainer/Item SubViewport/SubViewport" unique_id=1564890009 instance=ExtResource("6_tdncj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.4870107, -0.27386045)
+
+[node name="ReplaceItem" type="Control" parent="HBoxContainer/Reward4/VBoxContainer" unique_id=1642303971]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="AutoSizeLabel" type="Label" parent="HBoxContainer/Reward4/VBoxContainer/ReplaceItem" unique_id=1230334511]
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.27272728
+anchor_right = 1.0
+anchor_bottom = 1.2727273
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(3.756699, 0.00012350222, 1.4673532e-05, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_6piqp")
+theme_override_font_sizes/font_size = 22
+text = "Replace Item"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward4/VBoxContainer/ReplaceItem" unique_id=578146668]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14019585
+anchor_top = 0.72727275
+anchor_right = 0.8656862
+anchor_bottom = 0.72727275
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45882353, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemNAme" type="Control" parent="HBoxContainer/Reward4/VBoxContainer" unique_id=970180856]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="ItemName" type="Label" parent="HBoxContainer/Reward4/VBoxContainer/ItemNAme" unique_id=1804988121]
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_6piqp")
+theme_override_font_sizes/font_size = 22
+text = "Item name"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="Item Description" type="Control" parent="HBoxContainer/Reward4/VBoxContainer" unique_id=1155398791]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.74
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward4/VBoxContainer/Item Description" unique_id=2125125896]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.39740056, 0.30976447, 0.23668092, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward4/VBoxContainer/Item Description/ColorRect" unique_id=1293879274]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="HBoxContainer/Reward4/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=693707632]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ItemEffect" type="RichTextLabel" parent="HBoxContainer/Reward4/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control" unique_id=836649733]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.4000244
+offset_top = 5.0
+offset_right = -5.4000244
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_constants/line_separation = -1
+theme_override_fonts/normal_font = ExtResource("4_6piqp")
+text = "item effects item effects item effects item effectsitem effects item effects item effects item "
+horizontal_alignment = 1
+
+[node name="Control3" type="Control" parent="HBoxContainer/Reward4/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=1893688989]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="spacer" type="ColorRect" parent="HBoxContainer/Reward4/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control3" unique_id=1886434781]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+color = Color(0.25667748, 0.19499537, 0.14346313, 1)
+
+[node name="Control2" type="Control" parent="HBoxContainer/Reward4/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=843710696]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FlavorText" type="RichTextLabel" parent="HBoxContainer/Reward4/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control2" unique_id=1436626999]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.5999756
+offset_right = -4.5999756
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_fonts/normal_font = ExtResource("4_6piqp")
+text = "flavor text flavor text flavor text flavor text flavor text flavor text "
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=1118580868]
+layout_mode = 1
+anchor_left = 0.3689236
+anchor_top = 0.89969134
+anchor_right = 0.6310764
+anchor_bottom = 1.0000001
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="Control" unique_id=1006618232]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35099337
+anchor_top = 0.2115387
+anchor_right = 0.64900666
+anchor_bottom = 0.68846136
+grow_horizontal = 2
+grow_vertical = 2
+text = "SKIP"
+metadata/_edit_use_anchors_ = true

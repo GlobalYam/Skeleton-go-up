@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://bdkta7mif5rch"]
 
-[ext_resource type="Texture2D" uid="uid://cw1irqfge6l" path="res://Assets/3D/asset_scenes/round_texture.png" id="1_vh5l6"]
+[ext_resource type="Texture2D" uid="uid://cw1irqfge6l" path="res://Assets/2D/decals/round_texture.png" id="1_vh5l6"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_173xj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opj0k"]
 transparency = 1
-shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
 albedo_texture = ExtResource("1_vh5l6")
 texture_filter = 2
 

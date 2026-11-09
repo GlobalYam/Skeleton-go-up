@@ -19,18 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://bd6au7v3ltn1c" path="res://Assets/3D/asset_scenes/rampart_window.tscn" id="18_b3uic"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h40ix"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_b3uic"]
-sky_material = SubResource("ProceduralSkyMaterial_h40ix")
-
-[sub_resource type="Environment" id="Environment_5134y"]
-background_mode = 2
-sky = SubResource("Sky_b3uic")
-glow_enabled = true
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_84a1k"]
 
 [sub_resource type="NoiseTexture3D" id="NoiseTexture3D_mf6cm"]
@@ -55,9 +43,6 @@ size = Vector3(52.46881, 6.8269653, 1)
 
 [node name="02Elite" type="Node3D" unique_id=469947491]
 script = ExtResource("1_ndn5v")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=665183127]
-environment = SubResource("Environment_5134y")
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_064u1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.634247, 8.120911)

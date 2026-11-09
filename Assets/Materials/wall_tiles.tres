@@ -6,8 +6,11 @@
 render_priority = 1
 transparency = 1
 depth_draw_mode = 1
-shading_mode = 0
+diffuse_mode = 3
+specular_mode = 2
 albedo_texture = ExtResource("1_lnemj")
+ao_enabled = true
+ao_light_affect = 0.36
 uv1_scale = Vector3(0.75, 0.75, 0.75)
 uv1_triplanar = true
 uv1_world_triplanar = true

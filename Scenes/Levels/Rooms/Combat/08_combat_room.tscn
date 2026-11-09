@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="4_1jd5j"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="5_3ahrn"]
 [ext_resource type="PackedScene" uid="uid://ds2q41yclmw4t" path="res://Assets/3D/import/coffin/coffin_fabric_long.glb" id="6_f8srw"]
+[ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="8_d1llg"]
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="10_1s1x4"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="11_8mfbp"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="15_d1llg"]
@@ -282,11 +283,12 @@ shape = SubResource("ConcavePolygonShape3D_8mfbp")
 
 [node name="floor_trim" type="MeshInstance3D" parent="08_combat_room" unique_id=912671832]
 transform = Transform3D(1, 0, 0, 0, 0.75082165, 0, 0, 0, 1, 0, 0, 0)
-material_override = ExtResource("3_f8srw")
+material_override = ExtResource("8_d1llg")
 mesh = SubResource("ArrayMesh_upkep")
 
 [node name="invisible_wall" type="MeshInstance3D" parent="08_combat_room" unique_id=1653815286]
 visible = false
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_hroye")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="08_combat_room/invisible_wall" unique_id=2137071188]
@@ -297,11 +299,13 @@ shape = SubResource("ConcavePolygonShape3D_248ne")
 [node name="on_wall_stones" type="MeshInstance3D" parent="08_combat_room" unique_id=1232492183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.815588, -0.5, 0)
 material_override = ExtResource("10_1s1x4")
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_bwsjr")
 
 [node name="walls_top" type="MeshInstance3D" parent="08_combat_room" unique_id=1363244933]
 transform = Transform3D(1, 0, 0, 0, 0.75082165, 0, 0, 0, 1, 0, 0, 0)
 material_override = ExtResource("11_8mfbp")
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_jnro8")
 
 [node name="Model" type="Node3D" parent="." unique_id=1819731907]

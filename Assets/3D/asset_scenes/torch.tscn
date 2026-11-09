@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://csuxkpcbleovt"]
 
 [ext_resource type="PackedScene" uid="uid://chocjqs0e0n0" path="res://Assets/3D/import/torch/torch.glb" id="1_3qwku"]
+[ext_resource type="Texture2D" uid="uid://cju0s003ovs87" path="res://Assets/3D/import/torch/torch_torch_DefaultMaterial_BaseColor.png" id="2_psn0u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3qwku"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("2_psn0u")
+texture_filter = 2
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_saldv"]
 emission_shape = 2
@@ -39,6 +46,16 @@ material = SubResource("StandardMaterial3D_akqfp")
 size = Vector2(0.1, 0.1)
 
 [node name="torch2" unique_id=423591546 instance=ExtResource("1_3qwku")]
+
+[node name="torch" parent="." index="1" unique_id=1197025889]
+surface_material_override/0 = SubResource("StandardMaterial3D_3qwku")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="torch" index="0" unique_id=1172565374]
+transform = Transform3D(3.6871834, 0, 0, 0, 3.6871834, 0, 0, 0, 3.6871834, 0, 1.020727, 0)
+light_color = Color(0.9892723, 0.8746527, 0.7438078, 1)
+light_energy = 1.512
+shadow_enabled = true
+shadow_opacity = 0.6
 
 [node name="floating_particles" type="GPUParticles3D" parent="." index="2" unique_id=1477525743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41178915, 0)

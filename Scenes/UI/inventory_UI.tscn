@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://bl8iks3p2qw8e"]
+
+[ext_resource type="Texture2D" uid="uid://o3ls70krr6dj" path="res://Assets/2D/UI/modular_pieces/bone_border_combined.png" id="1_3bndp"]
+[ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="1_ppy3w"]
+[ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="2_7iboo"]
+
+[node name="Inventory" type="Control" unique_id=597611527]
+layout_mode = 3
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1982716642]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.025462955
+anchor_right = 1.0
+anchor_bottom = 0.974537
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.37036458, 0.37036446, 0.37036443, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="border" type="NinePatchRect" parent="." unique_id=379548055]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.2000732
+offset_top = 5.199997
+offset_right = 6.2000732
+offset_bottom = -5.200012
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3bndp")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=359790442]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.199997
+offset_right = -11.799927
+offset_bottom = -9.200012
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CharacterViewer" type="Control" parent="HBoxContainer" unique_id=514684898]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="HBoxContainer/CharacterViewer" unique_id=522713550]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.47680378
+anchor_top = -0.224
+anchor_right = 1.4393036
+anchor_bottom = 1.392
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/CharacterViewer/SubViewportContainer" unique_id=257620367]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(571, 808)
+size_2d_override = Vector2i(-381, 0)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="HBoxContainer/CharacterViewer/SubViewportContainer/SubViewport" unique_id=1345783699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31506348, 1.3645134, 11)
+projection = 1
+size = 6.0
+
+[node name="Player" parent="HBoxContainer/CharacterViewer/SubViewportContainer/SubViewport" unique_id=1593624726 instance=ExtResource("1_ppy3w")]
+
+[node name="SelectedGearStats" type="Control" parent="HBoxContainer" unique_id=327549171]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/SelectedGearStats" unique_id=402226706]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.02548262
+anchor_right = 1.0
+anchor_bottom = 0.97451735
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -10.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.27752784, 0.2775277, 0.27752766, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/SelectedGearStats/ColorRect" unique_id=1811790079]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=1977685461]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+theme_override_fonts/font = ExtResource("2_7iboo")
+theme_override_font_sizes/font_size = 38
+text = "ITEM NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=1538515418]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer/Control" unique_id=1800215674]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("2_7iboo")
+text = "ITEM EFFECTS ITEM EFFECTS ITEM EFFECTS ITEM EFFECTSITEM EFFECTSITEM EFFECTSITEM EFFECTSITEM EFFECTSITEM EFFECTSITEM EFFECTSITEM EFFECTS"
+horizontal_alignment = 1
+
+[node name="Stats" type="Control" parent="HBoxContainer" unique_id=1772455087]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Stats" unique_id=893466632]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 28.199997
+offset_right = -15.200012
+offset_bottom = -28.200012
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Stats/ColorRect" unique_id=890727810]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Stats/ColorRect/VBoxContainer" unique_id=1801293246]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.25
+theme_override_fonts/font = ExtResource("2_7iboo")
+theme_override_font_sizes/font_size = 38
+text = "Stats"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="HBoxContainer/Stats/ColorRect/VBoxContainer" unique_id=1853094001]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/Stats/ColorRect/VBoxContainer/Control" unique_id=1819557089]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("2_7iboo")
+text = "- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats
+- Stats"

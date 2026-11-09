@@ -270,6 +270,7 @@ shape = SubResource("ConcavePolygonShape3D_g1mvd")
 [node name="on_wall_stones_002" type="MeshInstance3D" parent="NavigationRegion3D/04_combat_room_v01" unique_id=325903043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.815588, -0.5, 0)
 material_override = ExtResource("9_rto0w")
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_cihjj")
 
 [node name="floor_trim" type="MeshInstance3D" parent="NavigationRegion3D/04_combat_room_v01" unique_id=495901767]
@@ -278,6 +279,7 @@ mesh = SubResource("ArrayMesh_wjfbd")
 
 [node name="wall_top" type="MeshInstance3D" parent="NavigationRegion3D/04_combat_room_v01" unique_id=668629531]
 material_override = ExtResource("10_kuyym")
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_iref2")
 
 [node name="invis_walls" type="Node3D" parent="NavigationRegion3D/04_combat_room_v01" unique_id=1203479276]
