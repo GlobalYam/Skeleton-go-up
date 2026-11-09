@@ -1,385 +1,53 @@
-[gd_scene format=4 uid="uid://dcvkcy5xo7rfn"]
+[gd_scene format=3 uid="uid://dyx7p44jah30c"]
 
-[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_44xah"]
-[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_08lpd"]
-[ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_gksmg"]
-[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_os2cw"]
-[ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="2_xbsa1"]
-[ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_dq1yo"]
-[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="3_y075r"]
-[ext_resource type="Material" uid="uid://bafoqt7cfhq5i" path="res://Assets/3D/import/coffin/coffin_wall.tres" id="6_gy6s2"]
-[ext_resource type="Material" uid="uid://cjgkufswtf0ta" path="res://Assets/3D/import/coffin/coffin.tres" id="7_dq1yo"]
-[ext_resource type="PackedScene" uid="uid://p7x5itukbhq6" path="res://Assets/3D/asset_scenes/coffin_skeleton.tscn" id="7_dta05"]
-[ext_resource type="PackedScene" uid="uid://mp7tk301jv6l" path="res://Assets/3D/asset_scenes/sword.tscn" id="8_5w228"]
-[ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="9_viq5g"]
-[ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="13_pub14"]
-[ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="14_6uvc6"]
-[ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="15_gy6s2"]
-[ext_resource type="PackedScene" uid="uid://fgcdnwrdbmex" path="res://Scenes/Items/coin.tscn" id="16_pub14"]
-[ext_resource type="PackedScene" uid="uid://bblnm2x1ovfo2" path="res://Assets/3D/asset_scenes/chain_wall_holder.tscn" id="19_dq1yo"]
-[ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="20_gksmg"]
-[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
+[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_nvcls"]
+[ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_o48u6"]
+[ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="3_ufy5q"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="4_pq36q"]
+[ext_resource type="PackedScene" uid="uid://rynow0m5fu0q" path="res://Assets/3D/asset_scenes/boss_room_banner.tscn" id="5_m3dd0"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="6_ewolu"]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_4fsdk"]
-_surfaces = [{
-"aabb": AABB(-2.4903994, 0, -1, 4.9807987, 1.3679538, 2),
-"format": 34896613377,
-"index_count": 672,
-"index_data": PackedByteArray("QAA1AEEANQBCAEEAQABBAC4ALgBBAEIAQAAvADUALgBCADoAPQA6AEIAQwAuADoAPQBCAEQANQA7AEIARABCADsARQA7ADUALwBFADUARgA6AD0ARgA9AEQARgBHADoAQwA6AEcARgBEAEgARAA7AD8ASABEAD8APwA7AEkARQBJADsASAA/AEoAPwBJAEoAPABGAEgAPABHAEYASwBIAEoAPABIAEsAPAA5AEcASwA5ADwAQwBHADkASwBKAD4ASgBJADgASgA4AD4ARQA4AEkAPgBMAEsASwBMADkAPgA4AEwARQA2ADgANgBMADgANgBNAEwANwA5AEwANwBMAE0AQwA5ADcATgBNADYATgA3AE0AIgA2AEUATgA2ACIAIgBFAE8ALwBPAEUAIgBPAFAALwBQAE8AIgBQAAoATgAiAAoALwALAFAATgAgADcAIABDADcAIABRAEMALABDAFEALAAuAEMAIABSAFEALABRAFIAQAAuACwAQAALAC8ATgAfACAAIAAfAFIAQAAsACoALABSACoAQABTAAsAQAAqAFMATgBUAB8ATgAKAFQAVQBSAB8AVQAqAFIAHgAfAFQAVQAfACEAHgBUAFYAGAAfAB4AGQBWAFQAGQBUAAoAVgAdAB4AHgAdABsAHgAbABgAVgBXAB0AWAAbAB0AWAAdAFcAGAAbAFgAVgAcAFcAVgAZABwAWABXABwAGQAaABwAWAAcABoAGQAXABoAFwBYABoAFwAZAAoAGABYAFkAFwBZAFgAWQAWABgAGAAWAB8AWQAXAAkAFwAKAAkAIQAfABYAWQAJAFoAWQBaABYACAAJAAoAWwAIAAoAWwAKAFAAWwBQAAsACABbAFwACABcAAYABwAIAAYACAAHAAkABwAGAAUABQAGAFwABwBdAAkAXgAHAAUABwBeAF0AXgAFAF8ABQBcAF8AXgBfAAQABABfAFwAAgBdAF4AXgAEAAIAAgAEAAMABABcAAMAAAADAFwAAgADAAAAAABcAFsAWwALAAAAAAABAAIAAgABAF0AAAALAAEAYAAJAF0AYABdAAEAYAAQAAkAEABaAAkAEABhAFoAEgBaAGEAYgBhABAAYgASAGEAEgAWAFoAYgAQABEAEQAQAGAAYgAUABIAEQBgAGMAZABiABEAZAARAGMAZAAUAGIAEwBjAGAAZABjABMAEwBgAA0AZABlABQAFABmABIAFABlAGYAZgAWABIAZAAVAGUAFQBmAGUAZAATAGcAZABnABUAZwATAA0AYAABAA0AZwANAGgAZwAPABUAZwBoAA8AFQAPAGYADQBpAGgADwBoAGkADQABAGkAZgAPAA4ADwBpAA4AagBpAAEAagAOAGkAagABAAwADAABAAsADAALADIAMgALAFMAMgAtAAwADABrAGoADAAtAGsAMgA0AC0AawAtADQAMgBTAGwAbAA0ADIAbABtADQAawA0AG0AbAAzAG0AawBtADMAMABsAFMAbAAwADMAawAzADEAMAAxADMAKwBrADEAMAArADEAKwBqAGsAMABTACoAKwAwACoAagArAA4AKwAqAA4AKQAOACoAVQApACoAKQBVAG4AIQBuAFUAKQAnAA4AJwApACUAKQBuACUAJwBvAA4AZgAOAG8AZgBvABYAJwAlACgAKAAlAG4AJwBwAG8AcAAnACgAIwAWAG8AIwBvAHAAIQAWACMAcAAoAHEAKABuAHEAIQAkAG4AIwAkACEAJgBxAG4AcABxACYAJgBuACQAcAAmACMAIwAmACQA"),
-"lods": [0.01552117, PackedByteArray("AAABAAIAAgADAAAAAgAEAAMAAgAFAAQABQADAAQABQAGAAMAAgAHAAUABwAGAAUABwACAAEACAADAAYABwAIAAYACAAAAAMACAAHAAkABwABAAkAAAAIAAoACAAJAAoAAAALAAEAAAAKAAsADAABAAsADQAJAAEADAAOAAEADwANAAEADwABAA4ADQAQAAkAEQAQAA0AEgAJABAAEQASABAAEQANABMAEwANAA8AEQAUABIAEwAUABEAFAAPABIAEwAVABQAFAAVAA8AEwAPABUADwAWABIAEgAWAAkADwAOABYAFwAJABYAFwAKAAkAFwAWABgAFwAZAAoAGAAaABcAGQAXABoAGAAbABoAGQAaABwAGgAdABwAGQAcAB0AGgAbAB0AGQAdAB4AHgAdABsAHgAbABgAHgAKABkAGAAfAB4AHgAfAAoAGAAWAB8AIAAKAB8AIQAfABYAIAAiAAoAIgALAAoAIQAWACMAIwAWAA4AIwAkACEAIQAkACUAIwAmACQAJgAlACQAJwAmACMAIwAOACcAJgAoACUAJwAoACYAJwAlACgAIQAlACkAJwApACUAKQAnAA4AKQAfACEAKQAqAB8AKQAOACoAIAAfACoAKwAqAA4ADAArAA4AIAAqACwAKwAMAC0AIAAsAC4ALwAsACoALwAuACwALwAqAAsAIgAvAAsAKwAwACoAMAALACoAMAArADEAKwAtADEAMAAyAAsADAALADIAMgAtAAwAMAAxADMAMgAwADMALQAzADEAMgAzADQALQA0ADMAMgA0AC0AIgA1AC8ALwA1AC4AIgA2ADUAIAA2ACIAIAAuADcAIAA3ADYANwA4ADYANQA2ADgALgA5ADcANwA5ADgALgA1ADoALgA6ADkANQA7ADoANQA4ADsAPAA5ADoAPAA4ADkAPAA6AD0APgA4ADwAPAA9AD4APwA7ADgAPwA6ADsAPwA4AD4APQA6AD8APQA/AD4A")],
-"name": "coffin",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 114,
-"vertex_data": PackedByteArray("ce7xnrn2AABY+nwatPUAAN3tt0EV9gAAjOlYlg7pAAD/6LdKaugAAP8Wt0pq6AAAchZYlg7pAAAhErdBFfYAAI0R8Z659gAApgV8GrT1AABjBC3GGvcAAJv7LcYa9wAAi/q3QW3jAAAO/TQTDv0AAFj6fBpKCgAADv00E/ACAADwAjQTDv0AAOYDAAAY/AAA8AI0E/ACAAAY/AAAGPwAAOYDAADmAwAAGPwAAOYDAACmBXwaSgoAAHMFt0Ft4wAAcwW3QZEcAACWBPGeYuQAAAwJt0q52wAADAm3SkUkAAAuCFiWm9wAAC4IWJZjIwAAlgTxnpwbAABjBC3G5AgAAAMBetIDAQAAjRHxnkUJAAADAXrS+/4AACESt0HpCQAAchZYlvAWAACM6ViW8BYAAP8Wt0qUFwAA3e23QekJAAD/6LdKlBcAAHHu8Z5FCQAAm/stxuQIAACL+rdBkRwAAPv+etIDAQAA8va3SrnbAAD/////AAAAAPv+etL7/gAAaPvxnpwbAADy9rdKRSQAAGj78Z5i5AAA0PdYlmMjAADQ91iWm9wAAP///////wAAAAD/////AAAAAP//AAAAAKIJ8f5M5wAAognx/rIYAABc9vH+shgAAFz28f5M5wAAogkKLLIYAABc9gosshgAAKIJCixM5wAAXPYKLEznAAD7/nrS/38AAP//////fwAAXPbx/v9/AAD/f///AAAAAFz2Ciz/fwAA/3//////AAD/fwosshgAAP9/8f6yGAAA/38KLP9/AAD/f/H+TOcAAP9/CixM5wAAogkKLP9/AACiCfH+/38AAAAA////fwAAAwF60v9/AAD/f3rS+/4AAP9/LcYa9wAA/3960gMBAAD/fy3G5AgAAJv7Lcb/fwAAYwQtxv9/AAD/f/GeRQkAAJYE8Z7/fwAALghYlv9/AAAMCbdK/38AAHMFt0H/fwAApgV8Gv9/AAD/f/GeufYAAP9/WJYO6QAA/398GrT1AAD/f7dBFfYAAP9/t0pq6AAA/380Ew79AADwAjQT/38AAOYDAAD/fwAA/38AABj8AAD/fwAA/38AAP9/AADmAwAA/380E/ACAAAY/AAA/38AAA79NBP/fwAAWPp8Gv9/AACL+rdB/38AAPL2t0r/fwAAaPvxnv9/AADQ91iW/38AAP9/WJbwFgAA/398GkoKAAD/f7dB6QkAAP9/t0qUFwAA")
-}]
-blend_shape_mode = 0
+[node name="BaseRoom" type="Node3D" unique_id=469947491]
+script = ExtResource("1_nvcls")
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_xws53"]
-resource_name = "coffin_Cube_001"
-_surfaces = [{
-"aabb": AABB(-2.4903994, 0, -1, 4.9807987, 1.3679538, 2),
-"attribute_data": PackedByteArray("EFZyZG5xDVwgatZkIGop8UxQDVxucSv5TFDO+RBWXfEgatZkhVkNaBBWcmRzZploN2vhV0xQDVyvWIRXr1iYI25xDVxMUBAfbnEQHzdrMSOvWIRXgmgVVTdr4VctWwlVIdQI23e+EPp3vgjbIdQQ+iHtc9p313v5d9dz2iHte/kh7XPad9fngSHt54F313PaIdQI23e+fIIh1HyCd74I21Kb31lSm1MBWrrfWVq6UwHqRA1cQT4NXEE+EB/qRBAfQT5h9upEmPwXEupb/wkwHBcSjxz/CepbqnMNXG5xK/lucQ1cqnPt+hcS6lsXEo8cZBWUHmQV6lsgainxhVnA7XNmW+0QVl3xIGrWZHNmW+1zZploIGop8dAulCNkFZQejzbjHo826lt2HGAj0C6tV3YccVdkFepbdhxgIy0sQyb1Hu8l0C6UI3NmW+2FWQ1oc2aZaIVZwO0QVl3xhVkNaIVZwO0QVnJkAE32+0xQDVxMUM75AE0NXBB3Wfqqcw1cEHcNXKpz7foATfb76kQNXABNDVzqRJj8AE0NXOpEEB8ATRAf6kQNXBB3DVyqcxAfEHcQH6pzDVwATQ1cTFAQH0xQDVwATRAfqnMQH25xDVxucRAfqnMNXBIcnPCPNgX5ZBUF+WQV6lsPMDjwEhxkZA8wmWSPNupbDzA48GcfAO1MLHbsEhyc8K9YhFctWxEmLVsJVa9YmCOCaBVVLVsRJoJo/iUtWwlVr1iYI4Jo/iUtWxEmN2sxIzdrMSOCaBVVgmj+JTdr4VeA7Fceuf6uS4Dsrku5/lceMzw3Hcw46lvMOPwcMzzqW8w4BfmPNupbzDjqW482BfnMOOpbjzbjHsw4/ByPNupbDzCZZGcf+GcSHGRkTCxjaA8wOPBMLGNoDzCZZEwsdux2HGAj9R7yVHYccVf1Hu8lLSxDJvUe8lT1Hu8lLSznVHYccVctLOdU0C6tV/Ue8lTQLq1XLSxDJtAulCMtLOdUTCxjaGcfAO1nH/hnTCx27BIcZGRnHwDtEhyc8Gcf+GcXEupbZBUF+RcSBflkFepbMzzqW8w4BfnMOOpbMzwF+RcS6lv/CQX5/wnqWxcSBfn/CepbVAN3Iv8JMBxUA+pb/wkF+VQDBfkATYw96kSMPZz1AzWc9VMeguwDNbb+AzWc9bJLEHeMPapzjD2qc4uqbnGLqgBNjD1MUIw9bnGMPapzjD0QVouqTFANXBBWcmRMUIuqTFDO+RBWXfEgaouqc2aLqjdrjD1ucQ1cN2vhV25xjD1ucRAfN2sxI69YhFdMUIw9r1iMPUxQDVyvWJgjTFAQH69YjD0tW4w9gmiMPS1bjD2CaIw9N2uMPYVZi6pzZouqIGrWZG5xi6ogaouqbnENXCBqKfFucSv5hVmLqhBWi6pMUIuqAE2Lqqpzi6oQd4uq6kSLqgBNi6oh1Izqd76M6iHUwq53vsKuIe336XfX9+kh7S2ud9ctrtaqmS1aupkt1qpTAdaq31lSm5kt6kQNXEE+jD3qRIw9QT4NXOpEi6pBPouqFxJgPf8JYD0zPGA9zDhgPRcSYD1kFWA9jzZgPcw4YD3QLmA9jzbjHo82YD3QLpQjjzbqW9AurVd2HGAjZBVgPWQVlB52HGA9dhxxV2QV6lt2HGA99R5gPS0sYD31HmA9LSxgPdAuYD1UA2A9/wlgPf8J6ltUA+pbzDh4qo82eKoSHHiqZBUF+WQVeKoSHJzwZBXqWxIcZGQPMHiqTCx3qmcfeKpMLHeqDzA48I82eKqPNgX5DzB4qg8wmWSPNupbZx94qhIceKpkFXiqFxJ4qsw4eKozPHeq/wl4qhcSeKr/CXiqVAN3qg=="),
-"format": 34896613399,
-"index_count": 672,
-"index_data": PackedByteArray("1ABpANUA1ABmAGkA1ADVAGcA1ABnAGgA1gCSANcA1gDYAJIA1gDXAJUA1gCUANgA1gCVANkA1gDaAJQA1gDZAJMA1gCTANoA2wBtANwA2wBqAG0A2wDcAGsA2wBrAGwA3QA4ADYA3QDeADgA3QA3AN4A3QA5ADcA3wBwAG4A3wDgAHAA3wBvAOAA3wBxAG8AdQDhAOIAdQBzAOEAcgDiAOEAcgDhAHQAAAABAAIAAAAEAAEA4wDkAOUA4wDmAOQA4wDnAOYA4wDoAOcACAAJAAoACAALAAkA6QBEAEIA6QDqAEQA6QBDAOoA6QBFAEMA6wDsAO0A6wDuAOwA6wDvAO4A6wDwAO8A8QDyAPMA8QD0APIA9QDzAPIA9QDyAPYADAANAA4ADAAQAA0A9wCEAIIA9wD4AIQA9wCDAPgA9wCFAIMA+QCJAPoA+QCGAIkA+QD6AIcA+QCHAIgAFAAVABYAFAAXABUAkQD7APwAkQCPAPsAjgD8APsAjgD7AJAAVAD9AFMAVAD+AP0AUgD9AP4AUgBVAP0A/wAAAQEB/wACAQABAwEBAQABAwEAAQQBWQAFAQYBWQBXAAUBVgAGAQUBVgAFAVgAXQAHAQgBXQBbAAcBWgAIAQcBWgAHAVwAYAAJAV8AYAAKAQkBXgAJAQoBXgBhAAkBZAALAWMAZAAMAQsBYgALAQwBYgBlAAsBDQEaABgADQEOARoAGwAOAQ0BGwAZAA4BDwElACYADwEQASUAJAAQAQ8BJAAnABABEQEeABwAEQESAR4AHwASAREBHwAdABIBEwEhACIAEwEUASEAIAAUARMBIAAjABQBFQErABYBFQEXASsAGAEVARYBGAEWASoAKAAVARgBKAAZARUBGQEXARUBGQEpABcBGgEbARwBGgEdARsBLwAcARsBLwAbAS4AHgEtACwAHgEfAS0AHgEwAB8BHgExADAAIAEzADQAIAEhATMAIAE1ACEBIAEyADUAIgGYAJYAIgEjAZgAIgGXACMBIgGZAJcAJAE8ACUBJAE7ADwAJAElAT0AJAE9ADoAoAAmAZ8AoAAnASYBngAmAScBngChACYBBwAFAAYABwADAAUAPgA/AEAAPgBBAD8AKAEpASoBKAErASkBKAEqASwBKAEsAS0BLgEvATABLgExAS8BMgEvATEBMgEzAS8BRgBHAEgARgBKAEcANAGtADUBNAGqAK0ANAE1AasANAGrAKwANgGwAK4ANgE3AbAANgGvADcBNgGxAK8ATgBPAFAATgBRAE8AuAA4AbcAuAA5ATgBtgA4ATkBtgC5ADgB0AA6Ac8A0AA7AToBPAE6ATsBPAE9AToBPgGdAD8BPgGaAJ0APgE/AZsAPgGbAJwAdgB3AHgAdgB6AHcAQAFBAUIBQAFDAUEBQAFCAUQBQAFEAUUBfgB/AIAAfgCBAH8ARgGpAEcBRgGmAKkARgFHAacARgGnAKgAEwARABIAEwAPABEAigCLAIwAigCNAIsAvQBIAUkBvQC7AEgBugBJAUgBugBIAbwASgFLAUwBSgFNAUsBTgFLAU0BTgFPAUsBwABQAb8AwABRAVABvgBQAVEBvgDBAFABxABSAcMAxABTAVIBwgBSAVMBwgDFAFIByQBUAVUByQDHAFQBxgBVAVQBxgBUAcgAzQBWAVcBzQDLAFYBygBXAVYBygBWAcwAWAHTAFkBWAHSANMAWAFZAdEAWAHRAM4AewB9AHwAewB5AH0AogCjAKQAogClAKMASwBNAEwASwBJAE0AsgCzALQAsgC1ALMA"),
-"lods": [0.01552117, PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwABAAUAAAAGAAQABwADAAUAAAAHAAYABwAFAAYACAAJAAoACAALAAkADAANAA4ADwAOAA0ADAAQAA0ADwANABEADAASABAAEwAPABEADAATABIAEwARABIAFAAVABYAFAAXABUAGAAZABoAGwAZABgAHAAdAB4AHwAdABwAIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKQArACoALAAtAC4ALwAsAC4ALAAwAC0ALAAxADAAMgAzADQAMgA1ADMANgA3ADgANgA5ADcAOgA7ADwAOgA8AD0APgA/AEAAPgBBAD8AQgBDAEQAQgBFAEMARgBHAEgARgBIAEkARgBKAEcARgBJAEsATABHAEoASwBJAE0ATABNAEcASwBNAEwATgBPAFAATgBRAE8AUgBTAFQAUgBVAFMAVgBXAFgAVgBZAFcAWgBbAFwAWgBdAFsAXgBfAGAAXgBhAF8AYgBjAGQAYgBlAGMAZgBnAGgAZgBpAGcAagBrAGwAagBtAGsAbgBvAHAAbgBxAG8AcgBzAHQAcgB1AHMAdgB3AHgAdgB4AHkAdgB6AHcAdgB5AHsAfAB3AHoAewB5AH0AfAB9AHcAewB9AHwAfgB/AIAAfgCBAH8AggCDAIQAggCFAIMAhgCHAIgAhgCJAIcAigCLAIwAigCNAIsAjgCPAJAAjgCRAI8AkgCTAJQAkgCVAJMAlgCXAJgAlgCZAJcAmgCbAJwAmgCdAJsAngCfAKAAngChAJ8AogCjAKQAogClAKMApgCnAKgApgCpAKcAqgCrAKwAqgCtAKsArgCvALAArgCxAK8AsgCzALQAsgC1ALMAtgC3ALgAtgC5ALcAugC7ALwAugC9ALsAvgC/AMAAvgDBAL8AwgDDAMQAwgDFAMMAxgDHAMgAxgDJAMcAygDLAMwAygDNAMsAzgDPANAAzgDRAM8A0gDRAM4A0gDTANEA")],
-"material": ExtResource("7_dq1yo"),
-"name": "coffin",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 346,
-"vertex_data": PackedByteArray("ce7xnrn27sBY+nwatPVxwN3tt0EV9gnAIRK3QRX2mL+b+y3GGvcWwaYFfBq09am/YwQtxhr3w7+NEfGeufa8v93tt0EV9lXGjOlYlg7ppcZx7vGeufa7xv/ot0pq6DTGi/q3QW3jsNWb+y3GGvdX1Wj78Z5i5CTVaPvxnpwb99ZY+nwatPW81Zv7LcbkCL3WWPp8GkoKTdaL+rdBkRxb1mj78Z5i5Ibr8va3SrnbbeuL+rdBbeNq69D3WJab3I3rogkKLLIYVNWiCfH+TOdU1aIJ8f6yGFTVogkKLEznVNVc9gosTOdU1Vz28f6yGFTVXPbx/kznVNVc9gosshhU1Vz2CixM5///ognx/kzn//+iCQosTOf//1z28f5M5///ogkKLLIY/79c9vH+shj/v1z2CiyyGP+/ognx/rIY/7+iCQosshhU1Vz2CiyyGFTVogkKLEznVNVc9gosTOdU1f///////zjHXPbx/kznlcdc9vH+shikxv////8AABvEognx/kzn4dUAAP/////g1QMBetIDAbbSAAD/////MNMDAXrS+/4k0wAA//8AANPSDv00Ew79mbWmBXwatPXXyFj6fBq09c618AI0Ew791sgDAXrSAwFowAMBetL7/hDGYwQtxhr3D8ZjBC3G5AiEwCESt0EV9ubGchZYlg7pksb/FrdKaugIx40R8Z659nzG3e23QRX2iNH/FrdKaug6x//ot0pq6GXRIRK3QRX2GsdzBbdBbeOw1GMELcYa97PUpgV8GrT1r9SmBXwaSgpe1JYE8Z5i5LTUcwW3QZEcVtSWBPGenBv202MELcbkCBnUlgTxnmLkgOsMCbdKuduP6y4IWJab3H3rcwW3QW3jkev/FrdKaugfwIzpWJYO6WC//+i3SmrodL9yFliWDukkwI0R8Z659jHQjOlYlg7peMhyFliWDulv0HHu8Z659rbIAwF60vv+bsWb+y3GGveH3GMELcYa923F+/560vv+rNvmAwAAGPyPvw79NBMO/WDHGPwAABj8M8fwAjQTDv2MvwMBetL7/u2/////////TcP7/nrS+/4bwwAA/////+y/+/560vv+etb/////AADs1/v+etIDAQzY////////mdYY/AAAGPzt1w79NBPwAl7bGPwAAOYDf9sO/TQTDv0N2Pv+etL7/iram/stxuQId/mb+y3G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")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_4fsdk")
+[node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_o48u6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7oery"]
-size = Vector3(4.9807987, 1.3679538, 2)
+[node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_ufy5q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
-vertices = PackedVector3Array(-14.5, 0.5, -1, -8.25, 0.5, -0.75, -8, 0.5, -3, -4, 0.5, -7.5, 0, 0.5, -8.25, 0, 0.5, -14.5, -6.25, 0.5, -5.75, -14.5, 0.5, -14.5, 8, 0.5, -3, 8.25, 0.5, 0.75, 14.5, 0.5, 1, 4, 0.5, -7.5, 6.5, 0.5, -5.5, 14.5, 0.5, -14.5, -8, 0.5, 3, 0, 0.5, 14.5, 0, 0.5, 8.25, -4, 0.5, 7.5, -6.5, 0.5, 5.5, -14.5, 0.5, 14.5, 8, 0.5, 3, 4, 0.5, 7.5, 6.25, 0.5, 5.75, 14.5, 0.5, 14.5)
-polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(5, 4, 3), PackedInt32Array(6, 2, 0), PackedInt32Array(3, 6, 5), PackedInt32Array(5, 6, 7), PackedInt32Array(7, 6, 0), PackedInt32Array(10, 9, 8), PackedInt32Array(11, 4, 5), PackedInt32Array(12, 10, 8), PackedInt32Array(12, 11, 5), PackedInt32Array(5, 13, 12), PackedInt32Array(12, 13, 10), PackedInt32Array(0, 1, 14), PackedInt32Array(17, 16, 15), PackedInt32Array(18, 0, 14), PackedInt32Array(18, 17, 15), PackedInt32Array(15, 19, 18), PackedInt32Array(18, 19, 0), PackedInt32Array(20, 9, 10), PackedInt32Array(15, 16, 21), PackedInt32Array(22, 20, 10), PackedInt32Array(21, 22, 15), PackedInt32Array(15, 22, 23), PackedInt32Array(23, 22, 10)]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_08lpd"]
-size = Vector3(42.887726, 14.338501, 1)
-
-[node name="CombatRoom" type="Node3D" unique_id=469947491]
-script = ExtResource("1_44xah")
-
-[node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_gksmg")]
-transform = Transform3D(4.242587, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62068176, -11.087712)
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
-[node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(2.256, 0, 0, 0, 2.256, 0, 0, 0, 2.256, -8, 0, -15.405899)
+[node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("4_pq36q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
 
-[node name="RoomBanner" parent="Doors/Door1" unique_id=1719452850 instance=ExtResource("3_dq1yo")]
-transform = Transform3D(0.44326243, 0, 0, 0, 0.44326243, 0, 0, 0, 0.44326243, 1.6867971, 2.0414474, 0.016618252)
+[node name="banner" parent="Doors/Door1" unique_id=1898102527 instance=ExtResource("5_m3dd0")]
+transform = Transform3D(0.39338112, 0, 0, 0, 0.39338112, 0, 0, 0, 0.39338112, -1.4835131, 1.9718764, 0)
 
-[node name="RoomBanner2" parent="Doors/Door1" unique_id=1552556236 instance=ExtResource("3_dq1yo")]
-transform = Transform3D(0.44326243, 0, 0, 0, 0.44326243, 0, 0, 0, 0.44326243, -1.4595597, 2.0414474, 0.016618252)
+[node name="banner2" parent="Doors/Door1" unique_id=490625477 instance=ExtResource("5_m3dd0")]
+transform = Transform3D(0.39338112, 0, 0, 0, 0.39338112, 0, 0, 0, 0.39338112, 1.4878747, 1.9718764, 0)
 
-[node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
-transform = Transform3D(2.256, 0, 0, 0, 2.256, 0, 0, 0, 2.256, 8, 0, -15.409)
+[node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("4_pq36q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
 
-[node name="RoomBanner3" parent="Doors/Door2" unique_id=460794463 instance=ExtResource("3_dq1yo")]
-transform = Transform3D(0.44326243, 0, 0, 0, 0.44326243, 0, 0, 0, 0.44326243, -1.5969248, 2.0414474, 0.017992973)
+[node name="banner" parent="Doors/Door2" unique_id=1190130012 instance=ExtResource("5_m3dd0")]
+transform = Transform3D(0.39338112, 0, 0, 0, 0.39338112, 0, 0, 0, 0.39338112, -1.4887023, 1.9718764, 0)
 
-[node name="RoomBanner4" parent="Doors/Door2" unique_id=628929745 instance=ExtResource("3_dq1yo")]
-transform = Transform3D(0.44326243, 0, 0, 0, 0.44326243, 0, 0, 0, 0.44326243, 1.6030533, 2.0414474, 0.017992973)
+[node name="banner2" parent="Doors/Door2" unique_id=1891560509 instance=ExtResource("5_m3dd0")]
+transform = Transform3D(0.39338112, 0, 0, 0, 0.39338112, 0, 0, 0, 0.39338112, 1.4826853, 1.9718764, 0)
 
-[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1031349824]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 14.427679, 0.28475046, 14.538753)
+[node name="_meshes" type="Node3D" parent="." unique_id=1819731907]
 
-[node name="KillPlane" parent="." unique_id=165046506 instance=ExtResource("20_gksmg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16.910603, 0)
-visible = false
-
-[node name="CSGBox3D" type="CSGBox3D" parent="KillPlane" unique_id=150929435]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5357361, 0, -0.7454834)
-visible = false
-size = Vector3(20.018616, 1, 18.849365)
-
-[node name="_Meshes" type="Node3D" parent="." unique_id=1259615954]
-
-[node name="_level" type="Node3D" parent="_Meshes" unique_id=1884018062]
-
-[node name="hole_trim" type="CSGCylinder3D" parent="_Meshes/_level" unique_id=1777292305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.045678, 0)
-material_override = ExtResource("2_os2cw")
-radius = 11.0
-height = 27.510254
-sides = 18
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Meshes/_level/hole_trim" unique_id=284407349]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5723515, 0)
-operation = 2
-radius = 7.5
-height = 25.408203
-sides = 18
-
-[node name="Floor" type="CSGBox3D" parent="_Meshes/_level" unique_id=2046629543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.006592, -9.774902, -11.478516)
-material_override = ExtResource("2_08lpd")
-use_collision = true
-size = Vector3(56.013184, 19.549805, 52.95703)
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_Meshes/_level/Floor" unique_id=66883377]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.006592, 0.57867527, 11.478516)
-operation = 2
-radius = 8.0
-height = 20.0
-sides = 18
-
-[node name="_set_dressing" type="Node3D" parent="_Meshes" unique_id=2099983876]
-
-[node name="Coffin_wall" type="Node3D" parent="_Meshes/_set_dressing" unique_id=427123840]
-transform = Transform3D(-5.5, 0, -8.304769e-07, 0, 5.5, 0, 8.304769e-07, 0, -5.5, 1.1736729, -0.3237996, -20.51646)
-
-[node name="coffin" type="Node3D" parent="_Meshes/_set_dressing/Coffin_wall" unique_id=1147588792]
-
-[node name="coffin" type="MeshInstance3D" parent="_Meshes/_set_dressing/Coffin_wall/coffin" unique_id=1698684856]
-transform = Transform3D(1.0038551, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-material_override = ExtResource("6_gy6s2")
-mesh = SubResource("ArrayMesh_xws53")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="_Meshes/_set_dressing/Coffin_wall/coffin/coffin" unique_id=680670983]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6839769, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="_Meshes/_set_dressing/Coffin_wall/coffin/coffin/StaticBody3D" unique_id=297438396]
-shape = SubResource("BoxShape3D_7oery")
-
-[node name="Coffin14" parent="_Meshes/_set_dressing" unique_id=942237079 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.44235212, 1.9286263, 0.29107547, 1.9497702, 0.4292577, 0.11889332, 0.052177094, 0.3100614, -1.9751306, -19.141811, 4.833673, 2.120918)
-
-[node name="sword2" parent="_Meshes/_set_dressing/Coffin14" unique_id=205795988 instance=ExtResource("8_5w228")]
-transform = Transform3D(0.10008801, -4.2141204, 0.16809165, 0.02460587, 0.16871987, 4.215213, -4.2173986, -0.0990257, 0.028582692, 1.4202719, 0.7612815, 0.030884981)
-
-[node name="Coffin18" parent="_Meshes/_set_dressing" unique_id=930075549 instance=ExtResource("3_y075r")]
-transform = Transform3D(-5.4573836, 0, -0.68334645, 0, 5.5, 0, 0.68334645, 0, -5.4573836, 1.1736729, 6.70976, -22.703094)
-
-[node name="coffin_top5" parent="_Meshes/_set_dressing" unique_id=1153260599 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(-3.9421718, -2.2088923, 0.19389343, -2.2116315, 3.8884087, -0.6682094, 0.15964383, -0.67720884, -4.469164, -32.799995, 12.003963, 1.764907)
-
-[node name="Coffin17" parent="_Meshes/_set_dressing" unique_id=1226971207 instance=ExtResource("3_y075r")]
-transform = Transform3D(1.0476595, 0.018019129, 1.1119704, -0.026274621, 1.5276461, 0, -1.1118059, -0.019122412, 1.0478144, -18.09813, 2.8132772, -2.10928)
-
-[node name="coffin_top2" parent="_Meshes/_set_dressing" unique_id=707611842 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(-0.52626944, 0.7085877, -3.9014034, 0.2716468, 3.932811, 0.6776487, 3.9559138, -0.17579445, -0.5655509, -24.34859, 6.381904, 8.448644)
-
-[node name="coffin_top3" parent="_Meshes/_set_dressing" unique_id=1923902794 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(0.8672362, 3.2175155, -1.4908928, -3.5799463, 0.99123466, 0.046801023, 0.48280936, 1.5704365, 3.0250058, -4.5269666, -6.837152, -1.8870447)
-
-[node name="chains3" parent="_Meshes/_set_dressing/coffin_top3" unique_id=1020041570 instance=ExtResource("9_viq5g")]
-transform = Transform3D(0.8679255, -0.044496506, 0.152388, -0.23752066, -0.20285316, 0.54201156, 0.016986916, -0.5629124, -0.20736709, -6.003933, 1.0246313, 0.76239043)
-
-[node name="chains6" parent="_Meshes/_set_dressing/coffin_top3" unique_id=628088917 instance=ExtResource("9_viq5g")]
-transform = Transform3D(-0.8679256, -0.13567892, 0.08242127, 0.23752055, -0.47104064, 0.33622402, -0.016986955, 0.3459937, 0.49006099, -7.0685544, 1.3159804, 0.7415538)
-
-[node name="chains4" parent="_Meshes/_set_dressing/coffin_top3" unique_id=541355229 instance=ExtResource("9_viq5g")]
-transform = Transform3D(0.86792547, -0.07629089, -0.13921838, -0.23752062, -0.23982133, -0.52669895, 0.016986938, 0.54466975, -0.25140876, -5.996046, 1.0198884, -0.91661114)
-
-[node name="chains5" parent="_Meshes/_set_dressing/coffin_top3" unique_id=610744212 instance=ExtResource("9_viq5g")]
-transform = Transform3D(-0.86792535, 0.15422007, 0.037658982, 0.2375206, 0.57082206, 0.095329955, -0.01698702, 0.10187121, -0.59118, -7.056646, 1.3101373, -0.93736875)
-
-[node name="Coffin3" parent="_Meshes/_set_dressing" unique_id=1845113108 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.96106404, 0, 3.8828285, 0, 4, 0, -3.8828285, 0, -0.96106404, -25.583204, 0.06286335, 6.9763703)
-
-[node name="Coffin" parent="_Meshes/_set_dressing" unique_id=182528880 instance=ExtResource("3_y075r")]
-transform = Transform3D(0.24923006, 0, -1.9844103, 0, 2, 0, 1.9844103, 0, 0.24923006, -17.656292, 0, 10.040571)
-
-[node name="coffin_top7" parent="_Meshes/_set_dressing/Coffin" unique_id=1016235330 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(0.18968189, 0.35286254, 0.65856695, -0.7175176, 0.27546507, 0.059065767, -0.20830417, -0.62754166, 0.3962351, -1.6794345, 2.0913198, 0.40780354)
-
-[node name="coffin_top8" parent="_Meshes/_set_dressing/Coffin" unique_id=887183303 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(-0.13052915, 0.3218601, -0.6113459, 0.6566429, 0.2512628, -0.007916212, 0.2148435, -0.572406, -0.3472307, -0.84945226, 2.0913198, 0.5120449)
-
-[node name="coffin_top9" parent="_Meshes/_set_dressing/Coffin" unique_id=1540904815 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(-0.110601, -0.4689206, 0.51210976, -0.68206954, 0.17052446, 0.0088357255, -0.13009274, -0.49538925, -0.48170656, 1.6270859, 1.8330661, 0.5327511)
-
-[node name="Coffin2" parent="_Meshes/_set_dressing" unique_id=396683427 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.34783787, 0, 1.9695199, 0, 2, 0, -1.9695199, 0, -0.34783787, -17.83815, 0, -5.5789304)
-
-[node name="Coffin4" parent="_Meshes/_set_dressing" unique_id=1354950196 instance=ExtResource("3_y075r")]
-transform = Transform3D(-2.6093295, 0.023031758, 3.0316448, 0.013603248, 3.9999332, -0.018679641, -3.0317018, -0.0018753633, -2.6093645, -22.534737, -0.03225797, -20.373442)
-
-[node name="Coffin5" parent="_Meshes/_set_dressing" unique_id=795617707 instance=ExtResource("3_y075r")]
-transform = Transform3D(-3.406107, -2.111391, 2.0222907, -2.1891475, 3.899866, 0.38454968, -1.9378505, -0.6944581, -3.9889417, -30.946, 5.464144, -0.45665723)
-
-[node name="Coffin8" parent="_Meshes/_set_dressing" unique_id=1873429062 instance=ExtResource("3_y075r")]
-transform = Transform3D(-4.881958, -0.32583436, 1.0297173, -0.18319073, 4.9477773, 0.6971058, -1.0643879, 0.64292246, -4.842904, -26.357508, 5.2280574, -12.617152)
-
-[node name="coffin_skeleton" parent="_Meshes/_set_dressing/Coffin8" unique_id=1286795021 instance=ExtResource("7_dta05")]
-transform = Transform3D(0.0355469, -2.5880568, -0.2463727, 0.20041463, -0.24293399, 2.5808551, -2.592021, -0.05427724, 0.19617309, 2.2096143, 1.219979, 0.0722841)
-
-[node name="Coffin9" parent="_Meshes/_set_dressing" unique_id=598746822 instance=ExtResource("3_y075r")]
-transform = Transform3D(-4.194125, -2.6728172, -0.5151357, -2.4654047, 4.131171, -1.3620583, 1.153729, -0.8885242, -4.783245, -31.21371, 7.874931, 14.866199)
-
-[node name="Coffin10" parent="_Meshes/_set_dressing" unique_id=1632927015 instance=ExtResource("3_y075r")]
-transform = Transform3D(2.1961138, -0.032085933, -2.3814874, 0.044625744, 3.239356, -0.002491936, 2.381286, -0.031115238, 2.1963463, -27.859327, -0.051067054, -11.881273)
-
-[node name="coffin_top4" parent="_Meshes/_set_dressing" unique_id=1884550654 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(0.18374604, -0.87523395, -3.6057484, -3.6734903, 0.46539295, -0.3001644, 0.522424, 3.5803072, -0.8424354, -23.799711, 7.448453, -5.2995405)
-
-[node name="Coffin11" parent="_Meshes/_set_dressing" unique_id=8768585 instance=ExtResource("3_y075r")]
-transform = Transform3D(1.834327, -1.915402, 2.9944088, 1.0212374, -2.9435725, -2.5084786, 3.4047503, 1.914842, -0.86084896, -18.22489, 9.037674, -26.56454)
-
-[node name="Coffin12" parent="_Meshes/_set_dressing" unique_id=1520646235 instance=ExtResource("3_y075r")]
-transform = Transform3D(2.6100097, -1.5278411, 0.7720792, 0.23790693, -1.6878942, -1.8313668, 1.904385, 2.3048081, -0.82937014, -31.552576, 2.7597427, -11.334961)
-
-[node name="Coffin13" parent="_Meshes/_set_dressing" unique_id=1780338589 instance=ExtResource("3_y075r")]
-transform = Transform3D(-5.359215, 0, 1.2364532, 0, 5.5, 0, -1.2364532, 0, -5.359215, 1.8063405, 0.018335342, -33.80761)
-
-[node name="Coffin15" parent="_Meshes/_set_dressing" unique_id=973243393 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.3239094, 0, 1.493143, 0, 1.527872, 0, -1.493143, 0, -0.3239094, -21.02607, 0, 1.4506645)
-
-[node name="coffin_top6" parent="_Meshes/_set_dressing/Coffin15" unique_id=886593474 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(-1.0080401, 0.028300038, 0.03496644, 0.028455112, 1.0086342, 0.003987369, -0.034840494, 0.00496935, -1.0084293, 0.04578793, 1.347284, 0.14150238)
-
-[node name="Coffin7" parent="_Meshes/_set_dressing" unique_id=106562660 instance=ExtResource("3_y075r")]
-transform = Transform3D(2.064342, 0, -1.3340387, 0, 2.4578786, 0, 1.3340387, 0, 2.064342, -34.90941, 0.06286335, 13.6952)
-
-[node name="Coffin16" parent="_Meshes/_set_dressing" unique_id=198298866 instance=ExtResource("3_y075r")]
-transform = Transform3D(1.6203514, -1.2910745, -0.85211986, 0.52919364, 1.6221896, -1.4515426, 1.4535943, 0.84861535, 1.4783221, -31.867142, 2.9656937, 8.463852)
-
-[node name="_background" type="Node3D" parent="_Meshes" unique_id=1946888243]
-
-[node name="Coffin6" parent="_Meshes/_background" unique_id=1482195399 instance=ExtResource("3_y075r")]
-transform = Transform3D(1.1659507, 0, 5.3749933, 0, 5.5, 0, -5.3749933, 0, 1.1659507, 23.215706, -16.323112, 1.6838183)
-
-[node name="coin2" parent="_Meshes/_background/Coffin6" unique_id=360911878 instance=ExtResource("16_pub14")]
-transform = Transform3D(9.305749, 3.5368783, -1.6944786, -0.2737494, 4.938298, 8.804314, 3.9122653, -8.067303, 4.646555, 4.1763387, 2.0605245, -0.738251)
-
-[node name="Coffin9" parent="_Meshes/_background/Coffin6" unique_id=1485117302 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.9967935, 0, 0.08001788, 0, 0.9999999, 0, -0.08001788, 0, -0.9967935, 5.5283213, 1.278829, -0.8291588)
-
-[node name="Coffin8" parent="_Meshes/_background/Coffin6" unique_id=7234540 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.87395203, 0, -0.48601228, 0, 0.9999999, 0, 0.48601228, 0, -0.87395203, 5.721545, 0, -0.48170185)
-
-[node name="Coffin7" parent="_Meshes/_background/Coffin6" unique_id=915544171 instance=ExtResource("3_y075r")]
-transform = Transform3D(0.8285605, 0, -0.55989975, 0, 0.9999999, 0, 0.55989975, 0, 0.8285605, 2.091712, 1.278829, 0.5573087)
-
-[node name="Coffin11" parent="_Meshes/_background/Coffin6" unique_id=106884659 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.5992381, 0, -0.16969532, 0, 0.6228022, 0, 0.16969532, 0, -0.5992381, 2.0404563, 2.5939777, -1.0860298)
-
-[node name="Coffin12" parent="_Meshes/_background/Coffin6" unique_id=902555556 instance=ExtResource("3_y075r")]
-transform = Transform3D(0.01799231, 0, -0.6108004, 0, 0.6110652, 0, 0.6108004, 0, 0.01799231, -1.1598461, 1.4421757, 0.3058896)
-
-[node name="Coffin13" parent="_Meshes/_background/Coffin6" unique_id=1234619582 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.078451514, 0, 0.6060084, 0, 0.6110652, 0, -0.6060084, 0, -0.078451514, -2.4941916, 1.4421757, 0.5953374)
-
-[node name="Coffin14" parent="_Meshes/_background/Coffin6" unique_id=1363606148 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.56903076, 0, -0.14149995, 0, 0.5863599, 0, 0.14149995, 0, -0.56903076, -2.0556226, 2.310342, -0.29685187)
-
-[node name="Coffin15" parent="_Meshes/_background/Coffin6" unique_id=985358286 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.5312267, 0, -0.24822661, 0, 0.5863599, 0, 0.24822661, 0, -0.5312267, -1.745499, 2.310342, 1.1328077)
-
-[node name="Coffin10" parent="_Meshes/_background/Coffin6" unique_id=1702005213 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.5757619, -0.04621943, 4.8092268e-05, 0, 0.0006010268, 0.5776137, -0.046219453, 0.5757614, -0.00059909956, 6.4891224, 1.957356, -2.4756205)
-
-[node name="Coffin16" parent="_Meshes/_background/Coffin6" unique_id=676590293 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.37427038, -0.018200865, 0.4861719, 0.00652948, 0.5770436, 0.025081592, -0.5847805, 0.018091964, -0.31087896, 7.288141, 2.683794, -1.279996)
-
-[node name="Coffin17" parent="_Meshes/_background/Coffin6" unique_id=746872796 instance=ExtResource("3_y075r")]
-transform = Transform3D(0.2304073, -0.49733645, 0.17264266, 0.5025334, 0.25412327, 0.018412782, -0.089001596, 0.14736265, 0.5509023, 6.157322, 2.704454, -1.1425725)
-
-[node name="Coffin18" parent="_Meshes/_background/Coffin6" unique_id=1113276796 instance=ExtResource("3_y075r")]
-transform = Transform3D(0.25040874, -0.03396768, 0.51552105, 0.0818436, 0.5713919, -0.004652711, -0.49411088, 0.07743004, 0.26048845, 4.3372836, 2.8809974, -0.91026306)
-
-[node name="Coffin7" parent="_Meshes/_background" unique_id=1915047798 instance=ExtResource("3_y075r")]
-transform = Transform3D(-5.486094, 0, -0.3908534, 0, 5.5, 0, 0.3908534, 0, -5.486094, 7.0046196, -17.52843, 25.037872)
-
-[node name="coffin_top7" parent="_Meshes/_background/Coffin7" unique_id=1475250406 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(0.9885697, 0.0007066347, -0.37725323, 0.00035041373, 1.0581033, 0.0029008372, 0.3772536, -0.0028354714, 0.9885656, 4.8183403, -0.44167495, 1.7570419)
-
-[node name="Coffin9" parent="_Meshes/_background/Coffin7" unique_id=667485039 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.80679595, 0, -0.5908303, 0, 1, 0, 0.5908303, 0, -0.80679595, 5.480792, 1.2788292, -0.1620245)
-
-[node name="Coffin8" parent="_Meshes/_background/Coffin7" unique_id=1869218810 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.87395203, 0, -0.48601228, 0, 0.9999999, 0, 0.48601228, 0, -0.87395203, 5.721545, 0, -0.48170185)
-
-[node name="Coffin7" parent="_Meshes/_background/Coffin7" unique_id=560307322 instance=ExtResource("3_y075r")]
-transform = Transform3D(1.0915835, 0, -0.31950963, 0, 1.3473623, 0, 0.31950963, 0, 1.0915835, 0.1725057, 1.3558317, 0.07216805)
-
-[node name="Coffin10" parent="_Meshes/_background/Coffin7" unique_id=1873114099 instance=ExtResource("3_y075r")]
-transform = Transform3D(0.9823885, 0, -0.18685107, 0, 1, 0, 0.18685107, 0, 0.9823885, 8.274538, 0, 1.3755691)
-
-[node name="Coffin11" parent="_Meshes/_background/Coffin7" unique_id=990302244 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.7560071, 0, -0.88805884, 0, 1.1662737, 0, 0.88805884, 0, -0.7560071, 9.537968, 1.3002166, -0.6124802)
-
-[node name="coffin_top8" parent="_Meshes/_background/Coffin7" unique_id=1252085657 instance=ExtResource("2_xbsa1")]
-transform = Transform3D(0.17643063, 0.065431826, 1.0412406, -1.039781, 0.097617835, 0.17004919, -0.08554582, -1.0515608, 0.080575794, 0.17638966, 0.004496455, 1.5863274)
-
-[node name="Coffin12" parent="_Meshes/_background/Coffin7" unique_id=808283624 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.5967481, 0, -0.049095422, 0, 0.59876424, 0, 0.049095422, 0, -0.5967481, 5.217603, 2.6703365, 1.1970054)
-
-[node name="Coffin13" parent="_Meshes/_background/Coffin7" unique_id=1601752006 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.98473364, -0.0615607, 0.23600644, -0.058682058, 1.0126073, 0.01928179, -0.23673859, 0.005064698, -0.9864676, 7.278328, 2.9290886, -0.39266354)
-
-[node name="Coffin14" parent="_Meshes/_background/Coffin7" unique_id=699534419 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.37056842, 0, 0.15867633, 0, 0.40311182, 0, -0.15867633, 0, -0.37056842, 5.6723266, 3.5068011, 0.93016726)
-
-[node name="Coffin15" parent="_Meshes/_background/Coffin7" unique_id=2136682200 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.12078636, 0, -0.2792875, 0, 0.30428743, 0, 0.2792875, 0, -0.12078636, 4.03117, 3.5068016, 1.0014222)
-
-[node name="Coffin16" parent="_Meshes/_background/Coffin7" unique_id=1613359853 instance=ExtResource("3_y075r")]
-transform = Transform3D(-0.062163796, -0.42309895, -0.0039907955, 0.301602, -0.041479874, -0.30034783, 0.29675752, -0.046472378, 0.30441484, 3.5825014, 2.8676214, 1.0314012)
-
-[node name="_Collissions" type="Node3D" parent="." unique_id=166834345]
-visible = false
-
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="_Collissions" unique_id=1757134704]
-navigation_mesh = SubResource("NavigationMesh_to8yd")
-
-[node name="Floor" type="CSGBox3D" parent="_Collissions/NavigationRegion3D" unique_id=631234207]
+[node name="floor" type="CSGBox3D" parent="_meshes" unique_id=2046629543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = ExtResource("6_ewolu")
 use_collision = true
-size = Vector3(30, 1, 30)
+size = Vector3(10, 1, 10)
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_Collissions/NavigationRegion3D/Floor" unique_id=1064896348]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.686622, 0)
-operation = 2
-radius = 8.0
-height = 20.0
-sides = 18
+[node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="_Collissions" unique_id=289816987]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.275013)
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="_collisions" unique_id=1634238987]
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="_Collissions/StaticBody3D" unique_id=1245228152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17333221, 1.890923, -32.712563)
-shape = SubResource("BoxShape3D_08lpd")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="_Collissions/StaticBody3D" unique_id=1833264926]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.391852, 1.890923, -19.108107)
-shape = SubResource("BoxShape3D_08lpd")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="_Collissions/StaticBody3D" unique_id=152601218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17333221, 1.890923, -1.8330936)
-shape = SubResource("BoxShape3D_08lpd")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="_Collissions/StaticBody3D" unique_id=359259533]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -15.440512, 1.890923, -19.108107)
-shape = SubResource("BoxShape3D_08lpd")
-
-[node name="Pot" type="Node3D" parent="." unique_id=1304001912]
-
-[node name="Pot01Prop" parent="Pot" unique_id=1725475468 instance=ExtResource("13_pub14")]
-transform = Transform3D(0.63270354, 0, 0.7743941, 0, 1, 0, -0.7743941, 0, 0.63270354, -13.543061, 9.536743e-07, 13.6520405)
-
-[node name="Pot02Prop" parent="Pot/Pot01Prop" unique_id=1350592283 instance=ExtResource("14_6uvc6")]
-transform = Transform3D(0.47303784, 0, -0.5789721, 0, 0.7476453, 0, 0.5789721, 0, 0.47303784, 1.4482622, -1.9073486e-06, 1.7251239)
-
-[node name="Pot03Prop" parent="Pot/Pot01Prop" unique_id=1421110169 instance=ExtResource("15_gy6s2")]
-transform = Transform3D(0.007292658, 0, -0.8482366, 0, 0.848268, 0, 0.8482366, 0, 0.007292658, 1.4953508, -9.536743e-07, -1.5546975)
-
-[node name="Pot02Prop2" parent="Pot/Pot01Prop" unique_id=1406406987 instance=ExtResource("14_6uvc6")]
-transform = Transform3D(-0.6280432, 0, -0.14365149, 0, 0.6442624, 0, 0.14365149, 0, -0.6280432, 2.2663803, -1.9073486e-06, 0.3453164)
-
-[node name="chain_wall_holder" parent="." unique_id=244193373 instance=ExtResource("19_dq1yo")]
-transform = Transform3D(1.0039334, -0.42790338, 0.30877134, 0.34652865, 0.03413904, -1.0793867, 0.39794335, 1.049789, 0.16095947, -11.555119, 1.386852, -2.0414455)
-
-[node name="chain_wall_holder2" parent="." unique_id=40262724 instance=ExtResource("19_dq1yo")]
-transform = Transform3D(1.0039334, -0.42790338, 0.30877134, 0.34652865, 0.03413904, -1.0793867, 0.39794335, 1.049789, 0.16095947, -9.08289, 1.3015776, -7.0203624)
+[node name="StaticBody3D" type="StaticBody3D" parent="_collisions" unique_id=910753450]
