@@ -52,7 +52,7 @@ transform = Transform3D(0.5415144, -1.01775e-10, 0.09235447, -7.3452017e-10, 0.5
 transform = Transform3D(0.5396097, 1.2408264e-17, -0.10290043, -1.2444103e-10, 0.54933333, -3.5468223e-10, 0.102900505, -3.9123104e-18, 0.5396098, 1.7500968, 2.8169036, 0.50475216)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=85349072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 18.687729)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35896266, 18.687729)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2584214]
 navigation_mesh = SubResource("NavigationMesh_ae80x")

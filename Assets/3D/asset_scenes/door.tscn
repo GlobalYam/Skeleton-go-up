@@ -30,20 +30,6 @@ visible = false
 visible = false
 shape = SubResource("BoxShape3D_6yuai")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=641984661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1937149, -3.3529859)
-light_energy = 2.262
-light_negative = true
-shadow_enabled = true
-omni_range = 6.4682765
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1169825770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1937149, -5.893996)
-light_energy = 2.262
-light_negative = true
-shadow_enabled = true
-omni_range = 6.4682765
-
 [node name="box_placeholder" type="MeshInstance3D" parent="." unique_id=1560713230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0, -0.11974013, -2.9440403)
 material_override = ExtResource("3_45suh")

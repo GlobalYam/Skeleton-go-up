@@ -236,7 +236,7 @@ transform = Transform3D(0.6731299, 0, 0, 0, 0.6731299, 0, 0, 0, 0.6731299, -12.6
 transform = Transform3D(0.6891667, 0, 0, 0, 0.6891667, 0, 0, 0, 0.6891667, 12.285795, -0.01275894, 3.1822166)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1656170127]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081430435, 0.62588, 15.434334)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.081430435, -0.045288086, 15.434334)
 
 [node name="pot_v01" parent="." unique_id=1725475468 instance=ExtResource("2_fhib6")]
 transform = Transform3D(-0.93903124, 0, 0.343832, 0, 1, 0, -0.343832, 0, -0.93903124, -12.219992, -0.017730534, -4.642151)

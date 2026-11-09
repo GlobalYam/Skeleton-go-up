@@ -195,7 +195,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.9000425, 0)
 transform = Transform3D(2.903776, 0, 0, 0, 1, 0, 0, 0, 3.7562864, 0, 0.9109838, -18.84146)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.925304)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9604645e-08, 24.925304)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32.767)
