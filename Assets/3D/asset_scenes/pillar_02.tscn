@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://vg22crq1nnnq"]
 
 [ext_resource type="PackedScene" uid="uid://3nnfx6845flx" path="res://Assets/3D/import/pillars/pillar_02.fbx" id="1_7wirh"]
-[ext_resource type="Texture2D" uid="uid://ct27nkpqwwd24" path="res://Assets/3D/import/pillars/pillar_2_pillar_03_DefaultMaterial_BaseColor.png" id="2_ulwyj"]
+[ext_resource type="Texture2D" uid="uid://dhliamionqx2k" path="res://Assets/3D/import/pillars/pillar_03_var_02_BaseColor.png" id="2_klnel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ulwyj"]
-shading_mode = 0
-albedo_texture = ExtResource("2_ulwyj")
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("2_klnel")
 texture_filter = 2
 
 [node name="pillar_02" unique_id=518933795 instance=ExtResource("1_7wirh")]

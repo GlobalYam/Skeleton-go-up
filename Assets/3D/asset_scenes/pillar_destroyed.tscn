@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://cwqkt6n62onxr"]
 
 [ext_resource type="PackedScene" uid="uid://bhquto02pm18q" path="res://Assets/3D/import/pillars/pillar_destroyed.fbx" id="1_wi6hv"]
-[ext_resource type="Texture2D" uid="uid://c5l3mcxna32nh" path="res://Assets/3D/import/pillars/pillar_destroyed_pillar_01_broken_DefaultMaterial_BaseColor.png" id="2_7aj6j"]
+[ext_resource type="Texture2D" uid="uid://bvfkjhbymhlwq" path="res://Assets/3D/import/pillars/pillar_01_broken_var_01_BaseColor.png" id="2_sa857"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wi6hv"]
-shading_mode = 0
-albedo_texture = ExtResource("2_7aj6j")
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("2_sa857")
 texture_filter = 2
 
 [node name="pillar_destroyed" unique_id=1191019354 instance=ExtResource("1_wi6hv")]
