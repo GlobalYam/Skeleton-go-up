@@ -1,5 +1,49 @@
 [gd_scene format=3 uid="uid://bd6au7v3ltn1c"]
 
 [ext_resource type="PackedScene" uid="uid://y8aa0xl5nav8" path="res://Assets/3D/import/rampart/rampart_window.glb" id="1_rq5ha"]
+[ext_resource type="Material" uid="uid://d2oqro40vur4n" path="res://Assets/Materials/door.tres" id="2_ipvv2"]
+[ext_resource type="Texture2D" uid="uid://ceaa31c1tda31" path="res://Assets/3D/import/rampart/rampart_window_rampart_window_stone_BaseColor.png" id="2_mbtfs"]
 
-[node name="rampart_window" unique_id=1735111108 instance=ExtResource("1_rq5ha")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ae80x"]
+shading_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("2_mbtfs")
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_eet3j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbtfs"]
+size = Vector3(2, 0.001, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_saldv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_akqfp"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="rampart_window2" unique_id=1055858082 instance=ExtResource("1_rq5ha")]
+
+[node name="rampart_window" parent="." index="0" unique_id=166247134]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_ae80x")
+
+[node name="portal" type="MeshInstance3D" parent="." index="1" unique_id=1747950432]
+transform = Transform3D(-1.9618009e-08, 1, -4.9118896e-08, 0, -4.3711385e-08, -1.1237094, -0.4488077, -4.3711385e-08, -5.8373813e-15, 0.24251747, 1.2797463, 0.033465385)
+visible = false
+material_override = ExtResource("2_ipvv2")
+transparency = 1.0
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_eet3j")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="portal" index="0" unique_id=257800588]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="portal/StaticBody3D" index="0" unique_id=1048784123]
+visible = false
+shape = SubResource("BoxShape3D_mbtfs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="2" unique_id=1824734440]
+transform = Transform3D(4.371139e-08, 1, -4.9212414e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -0.5629244, 0, 1.3132169, 0)
+mesh = SubResource("PlaneMesh_saldv")
+surface_material_override/0 = SubResource("StandardMaterial3D_akqfp")
