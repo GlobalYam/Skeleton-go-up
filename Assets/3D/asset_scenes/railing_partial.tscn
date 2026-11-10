@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d22fphrr00jg6"]
+
+[ext_resource type="PackedScene" uid="uid://c6fxw7qfv2sqw" path="res://Assets/3D/import/railing/railing.fbx" id="1_c1jeu"]
+
+[node name="railing" unique_id=22384346 instance=ExtResource("1_c1jeu")]
+
+[node name="Cube_003" parent="." index="2" unique_id=1839977225]
+visible = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." index="3" unique_id=282414579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0006713867, 0.505112, 9.1552734e-05)
+visible = false
+use_collision = true
+size = Vector3(0.20861816, 0.84191895, 2.399475)
