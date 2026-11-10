@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://blirnnvtvbstd"]
+
+[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_ntcvt"]
+[ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_21y6v"]
+[ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="3_pi100"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="4_vnss5"]
+[ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="5_ad62n"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="6_sug13"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="7_iokde"]
+[ext_resource type="PackedScene" uid="uid://cwqkt6n62onxr" path="res://Assets/3D/asset_scenes/pillar_destroyed.tscn" id="7_w8grq"]
+[ext_resource type="PackedScene" uid="uid://bblnm2x1ovfo2" path="res://Assets/3D/asset_scenes/chain_wall_holder.tscn" id="8_ad62n"]
+[ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="8_qoytf"]
+[ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="9_hqb26"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5mp0i"]
+size = Vector3(1, 5.5, 32)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_hqb26"]
+vertices = PackedVector3Array(-5.0938525, 0.5, -14.950856, -5.0938525, 0.5, 16.299145, 11.156147, 0.5, 16.299145, 11.156147, 0.5, -14.950856)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wnhr5"]
+size = Vector3(1, 6.4606476, 32.275944)
+
+[node name="BaseRoom" type="Node3D" unique_id=469947491]
+script = ExtResource("1_ntcvt")
+
+[node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_21y6v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+
+[node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_pi100")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.3552761)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.254836)
+
+[node name="Doors" type="Node3D" parent="." unique_id=220642516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.662718)
+
+[node name="Door1" parent="Doors" unique_id=1616414450 instance=ExtResource("4_vnss5")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.43068075, 0, -2.496191)
+
+[node name="RoomBanner" parent="Doors/Door1" unique_id=1489386379 instance=ExtResource("5_ad62n")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.6922544, 2.8885574, -0.15190792)
+
+[node name="RoomBanner2" parent="Doors/Door1" unique_id=316388554 instance=ExtResource("5_ad62n")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.7358894, 2.8885574, -0.15190792)
+
+[node name="Door2" parent="Doors" unique_id=848256822 instance=ExtResource("4_vnss5")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 7.2710733, 0, -2.4886856)
+
+[node name="RoomBanner" parent="Doors/Door2" unique_id=911114605 instance=ExtResource("5_ad62n")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.6922544, 2.8885574, -0.15190792)
+
+[node name="RoomBanner2" parent="Doors/Door2" unique_id=1754640321 instance=ExtResource("5_ad62n")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.7358894, 2.8885574, -0.15190792)
+
+[node name="_meshes" type="Node3D" parent="." unique_id=1819731907]
+
+[node name="09_combat_room" type="Node3D" parent="_meshes" unique_id=1853552506]
+
+[node name="spawn_door" parent="_meshes/09_combat_room" unique_id=1312825671 instance=ExtResource("4_vnss5")]
+transform = Transform3D(-1.5, 0, -2.2649371e-07, 0, 1.5, 0, 2.2649371e-07, 0, -1.5, 3.3247619, 0, 15.789068)
+script = null
+
+[node name="floor" type="CSGBox3D" parent="_meshes/09_combat_room" unique_id=2046629543]
+transform = Transform3D(0.9131364, 0, 0, 0, 1, 0, 0, 0, 3.1919458, 3.0155683, -0.5, 0.71265495)
+material_override = ExtResource("6_sug13")
+use_collision = true
+size = Vector3(18.856812, 1, 10.127686)
+
+[node name="main_wall" type="CSGMesh3D" parent="_meshes/09_combat_room" unique_id=1980719743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.976824, -5.083218, 2.7549415, 0.73417664)
+material_override = ExtResource("7_iokde")
+use_collision = true
+mesh = SubResource("BoxMesh_5mp0i")
+
+[node name="spawn_wall" type="CSGMesh3D" parent="_meshes/09_combat_room/main_wall" unique_id=1696093407]
+transform = Transform3D(8.021047e-08, 0, 0.5339867, 0, 0.993169, 0, -1.0624199, 0, 4.0314877e-08, 8.063266, 0.023511887, 16.010633)
+mesh = SubResource("BoxMesh_5mp0i")
+
+[node name="door_wall" type="CSGMesh3D" parent="_meshes/09_combat_room/main_wall" unique_id=1999504723]
+transform = Transform3D(-4.6439816e-08, 0, -0.5365268, 0, 1.000888, 0, 1.0624192, 0, -2.3452328e-08, 8.075613, -0.012270927, -16.032196)
+mesh = SubResource("BoxMesh_5mp0i")
+
+[node name="_collisions" type="Node3D" parent="." unique_id=663572273]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="_collisions" unique_id=1634238987]
+navigation_mesh = SubResource("NavigationMesh_hqb26")
+
+[node name="floor_navMesh" type="CSGBox3D" parent="_collisions/NavigationRegion3D" unique_id=1547076877]
+transform = Transform3D(0.9131364, 0, 0, 0, 1, 0, 0, 0, 3.1919458, 3.0155683, -0.5, 0.71265495)
+material_override = ExtResource("6_sug13")
+use_collision = true
+size = Vector3(18.856812, 1, 10.127686)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="_collisions" unique_id=910753450]
+
+[node name="main_side_collision" type="CollisionShape3D" parent="_collisions/StaticBody3D" unique_id=1035677669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.07692, 2.255651, 0.70679283)
+shape = SubResource("BoxShape3D_wnhr5")
+debug_color = Color(0.9838951, 0.119195215, 3.85046e-07, 0.42000002)
+
+[node name="_props" type="Node3D" parent="." unique_id=71768767]
+
+[node name="pillars" type="Node3D" parent="_props" unique_id=497790516]
+
+[node name="pillar_01" parent="_props/pillars" unique_id=518933795 instance=ExtResource("8_qoytf")]
+transform = Transform3D(-6.556708e-08, 0, 1, 0, 1.3, 0, -1.5, 0, -4.371139e-08, -1, -0.027497292, 7.9442253)
+
+[node name="pillar_02" parent="_props/pillars" unique_id=1400857424 instance=ExtResource("8_qoytf")]
+transform = Transform3D(-6.556708e-08, 0, 1, 0, 1.3, 0, -1.5, 0, -4.371139e-08, -1, -0.027497292, -8.015458)
+
+[node name="pillar_03" parent="_props/pillars" unique_id=1709299451 instance=ExtResource("8_qoytf")]
+transform = Transform3D(-6.556708e-08, 0, 1, 0, 1.3, 0, -1.5, 0, -4.371139e-08, 7.0467386, -0.027497292, 7.9442253)
+
+[node name="pillar_04" parent="_props/pillars" unique_id=742731111 instance=ExtResource("8_qoytf")]
+transform = Transform3D(-6.556708e-08, 0, 1, 0, 1.3, 0, -1.5, 0, -4.371139e-08, 7.0467386, -0.027497292, -8.015458)
+
+[node name="pillar_destroyed" parent="_props/pillars" unique_id=1191019354 instance=ExtResource("7_w8grq")]
+transform = Transform3D(-6.556708e-08, 0, -1, 0, 1.3, 0, 1.5, 0, -4.371139e-08, 3.337335, -0.044880748, -0.1359775)
+
+[node name="chains" type="Node3D" parent="_props" unique_id=1851093309]
+
+[node name="chain_wall_holder" parent="_props/chains" unique_id=239354051 instance=ExtResource("8_ad62n")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 2.5, 9.792209)
+
+[node name="chains" parent="_props/chains/chain_wall_holder" unique_id=628088917 instance=ExtResource("9_hqb26")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.6237803, -0.13116693, 0.14508152)
+
+[node name="chain_wall_holder2" parent="_props/chains" unique_id=244193373 instance=ExtResource("8_ad62n")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 2.5, 6.1233644)
+
+[node name="chains2" parent="_props/chains/chain_wall_holder2" unique_id=1917278177 instance=ExtResource("9_hqb26")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.818593, -0.13116693, 0.14508104)
+
+[node name="chain_wall_holder3" parent="_props/chains" unique_id=622286401 instance=ExtResource("8_ad62n")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 2.5, 1.649333)
+
+[node name="chains3" parent="_props/chains/chain_wall_holder3" unique_id=846548600 instance=ExtResource("9_hqb26")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.8511426, -0.13116693, 0.14508152)
+
+[node name="chain_wall_holder4" parent="_props/chains" unique_id=1590109967 instance=ExtResource("8_ad62n")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 2.5, -2.7921488)
+
+[node name="chains4" parent="_props/chains/chain_wall_holder4" unique_id=1444976469 instance=ExtResource("9_hqb26")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.836335, -0.13116693, 0.14508104)
+
+[node name="chain_wall_holder5" parent="_props/chains" unique_id=1405712339 instance=ExtResource("8_ad62n")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 2.5, -7.248439)
+
+[node name="chains5" parent="_props/chains/chain_wall_holder5" unique_id=352153740 instance=ExtResource("9_hqb26")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.8436642, -0.13116693, 0.14508057)
+
+[node name="chain_wall_holder6" parent="_props/chains" unique_id=623469703 instance=ExtResource("8_ad62n")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 2.5, -11.697399)
+
+[node name="chains6" parent="_props/chains/chain_wall_holder6" unique_id=702538138 instance=ExtResource("9_hqb26")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.8340645, -0.13116693, 0.14508152)
+
+[node name="chain_wall_holder7" parent="_props/chains" unique_id=1872350627 instance=ExtResource("8_ad62n")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1, 2.5, -16.15596)
