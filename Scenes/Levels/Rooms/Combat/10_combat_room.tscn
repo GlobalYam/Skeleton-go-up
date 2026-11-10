@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://cqmpvopdmhyg5"]
+
+[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_di2wf"]
+[ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_gfosx"]
+[ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="3_g1fue"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="4_rr72r"]
+[ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="5_73y7j"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="6_un0o4"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="7_p61iu"]
+[ext_resource type="PackedScene" uid="uid://c6wrm5rp5ajf1" path="res://Assets/3D/import/ball_and_chain/ball_and_chain.glb" id="8_pkncp"]
+[ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="9_4sr5m"]
+[ext_resource type="PackedScene" uid="uid://cwqkt6n62onxr" path="res://Assets/3D/asset_scenes/pillar_destroyed.tscn" id="10_divxl"]
+[ext_resource type="PackedScene" uid="uid://dnkb853238dw6" path="res://Assets/3D/asset_scenes/dungeon_door.tscn" id="11_0pb64"]
+[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="12_b2c7y"]
+[ext_resource type="Material" uid="uid://d2oqro40vur4n" path="res://Assets/Materials/door.tres" id="13_g5pxx"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i10el"]
+
+[node name="BaseRoom" type="Node3D" unique_id=469947491]
+script = ExtResource("1_di2wf")
+
+[node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_gfosx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+visible = false
+
+[node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_g1fue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
+
+[node name="Doors" type="Node3D" parent="." unique_id=220642516]
+transform = Transform3D(2.6898973, 0, 0, 0, 2.6898973, 0, 0, 0, 2.6898973, 0, 0, -23.574831)
+visible = false
+
+[node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("4_rr72r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
+
+[node name="RoomBanner" parent="Doors/Door1" unique_id=1136348844 instance=ExtResource("5_73y7j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.491501, 0)
+
+[node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("4_rr72r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+
+[node name="RoomBanner" parent="Doors/Door2" unique_id=693410220 instance=ExtResource("5_73y7j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.491501, 0)
+
+[node name="_meshes" type="Node3D" parent="." unique_id=1819731907]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_meshes" unique_id=259293521]
+transform = Transform3D(1.8199999, 0, 0, 0, 1.8199999, 0, 0, 0, 1.8199999, 0, -2.2870855, 0)
+material_override = ExtResource("6_un0o4")
+radius = 36.645996
+height = 2.5025635
+sides = 12
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_meshes" unique_id=614391710]
+transform = Transform3D(1.8199999, 0, 0, 0, 1.8199999, 0, 0, 0, 1.8199999, 0, 8.406746, 0)
+material_override = ExtResource("7_p61iu")
+radius = 39.0
+height = 14.254028
+sides = 12
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_meshes/CSGCylinder3D2" unique_id=1590846699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6229858, 0)
+material_override = ExtResource("7_p61iu")
+operation = 2
+radius = 36.645996
+height = 35.75403
+sides = 12
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/CSGCylinder3D2" unique_id=962651276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.756958, -1.6229858, 11.28125)
+operation = 2
+size = Vector3(73, 32, 61)
+
+[node name="ball_and_chain2" parent="." unique_id=1082139512 instance=ExtResource("8_pkncp")]
+transform = Transform3D(7.778746, 0, 0, 0, 7.778746, 0, 0, 0, 7.778746, 3.8731403, 0, 2.6973732)
+
+[node name="_collisions" type="Node3D" parent="." unique_id=663572273]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="_collisions" unique_id=1634238987]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="_collisions" unique_id=910753450]
+
+[node name="Player" parent="." unique_id=1593624726 instance=ExtResource("9_4sr5m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.847015, 0, 12.083069)
+
+[node name="pillar_destroyed" parent="." unique_id=1191019354 instance=ExtResource("10_divxl")]
+transform = Transform3D(-5.0664163, 0, -1.584668, 0, 5.3084598, 0, 1.584668, 0, -5.0664163, 49.024467, 0, -24.840014)
+
+[node name="DungeonDoor" parent="." unique_id=206758089 instance=ExtResource("11_0pb64")]
+transform = Transform3D(-2.768794, 0, 2.7465947, 0, 3.9, 0, -2.7465947, 0, -2.768794, -44.313232, 0.21072236, 45.859653)
+
+[node name="Arch" parent="DungeonDoor" unique_id=1690111666 instance=ExtResource("12_b2c7y")]
+transform = Transform3D(1.5198934, 0, 0, 0, 1.4806206, 0, 0, 0, 1.2506876, -0.01490736, -0.51057816, -0.22290039)
+
+[node name="portal" type="MeshInstance3D" parent="DungeonDoor/Arch" unique_id=1646552661]
+transform = Transform3D(0.68132734, 0, 0, 0, -4.371139e-08, -0.8390097, 0, 1, -3.667428e-08, 0, 1.1804712, 0.11505914)
+material_override = ExtResource("13_g5pxx")
+transparency = 1.0
+mesh = SubResource("PlaneMesh_i10el")
+
+[node name="portal2" type="MeshInstance3D" parent="DungeonDoor/Arch" unique_id=2051271013]
+transform = Transform3D(0.4959302, 0, 0, 0, -4.3711374e-08, -0.14856641, 0, 0.9999998, -6.4940444e-09, 0, 2.1208177, 0.11505913)
+material_override = ExtResource("13_g5pxx")
+transparency = 1.0
+mesh = SubResource("PlaneMesh_i10el")
