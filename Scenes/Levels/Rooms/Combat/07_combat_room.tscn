@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_wo1kp"]
 [ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_dy8nk"]
-[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="2_lo4rg"]
+[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/gargoyle_enemy.tscn" id="2_lo4rg"]
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_tw1ij"]
 [ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_tw1ij"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="4_bg6do"]

@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cwqkt6n62onxr" path="res://Assets/3D/asset_scenes/pillar_destroyed.tscn" id="4_gbvvc"]
 [ext_resource type="PackedScene" uid="uid://45ew17o42l0y" path="res://Assets/3D/asset_scenes/pillar_damaged.tscn" id="5_0cp3m"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="5_de8hr"]
-[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_k4ukw"]
+[ext_resource type="PackedScene" uid="uid://ucubrdpd8tguk" path="res://Scenes/Characters/Props/gargoyle_statue.tscn" id="6_k4ukw"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
