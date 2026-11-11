@@ -221,7 +221,7 @@ operation = 2
 size = Vector3(73, 32, 61)
 
 [node name="ball_and_chain3" parent="." unique_id=1082139512 instance=ExtResource("8_stlh5")]
-transform = Transform3D(5.4451222, 0, 0, 0, 5.4451222, 0, 0, 0, 5.4451222, 3.8731403, 0, 2.6973732)
+transform = Transform3D(0.62000537, 0, 5.409709, 0, 5.4451222, 0, -5.409709, 0, 0.62000537, 2.350945, 0, -2.241814)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 
@@ -284,30 +284,6 @@ mesh = SubResource("ArrayMesh_5jkmm")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="10_combat_room/invis_wall/StaticBody3D" unique_id=416471389]
 shape = SubResource("ConcavePolygonShape3D_stlh5")
 
-[node name="benches" type="Node3D" parent="10_combat_room" unique_id=1219435130]
-transform = Transform3D(3.2727864, 0, 0.6158665, 0, 2.3795254, 0, -0.8769405, 0, 2.2984452, -11.089628, 10.817819, -37.22058)
-
-[node name="cathedral_bench" parent="10_combat_room/benches" unique_id=2088050925 instance=ExtResource("13_stlh5")]
-transform = Transform3D(1.0851653, 0, -1.4901161e-08, 0, 1.0851659, 0, 0, 0, 1.0851655, 0.24761581, -5.2452087e-06, -0.7119541)
-
-[node name="cathedral_bench3" parent="10_combat_room/benches" unique_id=1827237548 instance=ExtResource("13_stlh5")]
-transform = Transform3D(0.9397808, 0, -0.38105047, 0, 1.0851655, 0, 0.77259076, 0, 0.9397809, 6.1654434, -5.2452087e-06, 1.5459156)
-
-[node name="cathedral_bench5" parent="10_combat_room/benches" unique_id=954008440 instance=ExtResource("13_stlh5")]
-transform = Transform3D(0.54258263, 0, -0.65999866, 0, 1.0851655, 0, 1.3381662, 0, 0.54258287, 10.497596, -5.2452087e-06, 7.7145214)
-
-[node name="cathedral_bench6" parent="10_combat_room/benches" unique_id=207434272 instance=ExtResource("13_stlh5")]
-transform = Transform3D(0.54258263, 0, -0.65999866, 0, 1.0851655, 0, 1.3381662, 0, 0.54258287, -10.002365, 8.9645386e-05, 24.567472)
-
-[node name="cathedral_bench8" parent="10_combat_room/benches" unique_id=307077851 instance=ExtResource("13_stlh5")]
-transform = Transform3D(-1.1920929e-07, 0, -0.7621008, 0, 1.0851655, 0, 1.5451814, 0, 2.9802322e-08, -11.588037, 8.9645386e-05, 16.140995)
-
-[node name="cathedral_bench10" parent="10_combat_room/benches" unique_id=1569239735 instance=ExtResource("13_stlh5")]
-transform = Transform3D(-0.54258275, 0, -0.6599986, 0, 1.0851655, 0, 1.3381662, 0, -0.54258275, -10.002359, 8.9645386e-05, 7.7145233)
-
-[node name="cathedral_bench12" parent="10_combat_room/benches" unique_id=1802641424 instance=ExtResource("13_stlh5")]
-transform = Transform3D(-0.9397807, 0, -0.38105023, 0, 1.0851655, 0, 0.77259064, 0, -0.93978065, -5.6702127, 8.9645386e-05, 1.5459118)
-
 [node name="10_combat_room_wall" type="Node3D" parent="." unique_id=1285074049]
 transform = Transform3D(0.9, 0, 0, 0, 0.75600004, 0, 0, 0, 0.9, 0, -0.9000001, 0)
 
@@ -316,13 +292,37 @@ transform = Transform3D(0.8697886, 0, -0.23305917, 0, 0.6614304, 0, 0.23305917, 
 material_override = ExtResource("7_p61iu")
 mesh = SubResource("ArrayMesh_fdame")
 
+[node name="benches" type="Node3D" parent="walls" unique_id=1219435130]
+transform = Transform3D(3.2586265, 0, 1.3212665, 0, 3.5975444, 0, -1.8813689, 0, 2.2885008, -22.593891, 16.355186, -36.73866)
+
+[node name="cathedral_bench" parent="walls/benches" unique_id=2088050925 instance=ExtResource("13_stlh5")]
+transform = Transform3D(1.0851653, 0, -1.4901161e-08, 0, 1.0851659, 0, 0, 0, 1.0851655, 0.24761581, -5.2452087e-06, -0.7119541)
+
+[node name="cathedral_bench3" parent="walls/benches" unique_id=1827237548 instance=ExtResource("13_stlh5")]
+transform = Transform3D(0.9397808, 0, -0.38105047, 0, 1.0851655, 0, 0.77259076, 0, 0.9397809, 6.1654434, -5.2452087e-06, 1.5459156)
+
+[node name="cathedral_bench5" parent="walls/benches" unique_id=954008440 instance=ExtResource("13_stlh5")]
+transform = Transform3D(0.54258263, 0, -0.65999866, 0, 1.0851655, 0, 1.3381662, 0, 0.54258287, 10.497596, -5.2452087e-06, 7.7145214)
+
+[node name="cathedral_bench6" parent="walls/benches" unique_id=207434272 instance=ExtResource("13_stlh5")]
+transform = Transform3D(0.54258263, 0, -0.65999866, 0, 1.0851655, 0, 1.3381662, 0, 0.54258287, -10.002365, 8.9645386e-05, 24.567472)
+
+[node name="cathedral_bench8" parent="walls/benches" unique_id=307077851 instance=ExtResource("13_stlh5")]
+transform = Transform3D(-1.1920929e-07, 0, -0.7621008, 0, 1.0851655, 0, 1.5451814, 0, 2.9802322e-08, -11.588037, 8.9645386e-05, 16.140995)
+
+[node name="cathedral_bench10" parent="walls/benches" unique_id=1569239735 instance=ExtResource("13_stlh5")]
+transform = Transform3D(-0.54258275, 0, -0.6599986, 0, 1.0851655, 0, 1.3381662, 0, -0.54258275, -10.002359, 8.9645386e-05, 7.7145233)
+
+[node name="cathedral_bench12" parent="walls/benches" unique_id=1802641424 instance=ExtResource("13_stlh5")]
+transform = Transform3D(-0.9397807, 0, -0.38105023, 0, 1.0851655, 0, 0.77259064, 0, -0.93978065, -5.6702127, 8.9645386e-05, 1.5459118)
+
 [node name="StaticBody3D" type="StaticBody3D" parent="walls" unique_id=522872823]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="walls/StaticBody3D" unique_id=508962563]
 shape = SubResource("ConcavePolygonShape3D_p61iu")
 
 [node name="rampart_window2" parent="." unique_id=1055858082 instance=ExtResource("14_p61iu")]
-transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, -31.049248, 4.8756523, -8.185495)
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, -31.128847, 4.8756523, -8.206824)
 
 [node name="rampart_window4" parent="rampart_window2" unique_id=602168709 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.0000005)
@@ -331,7 +331,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.00000
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, -4.0000005)
 
 [node name="rampart_window3" parent="." unique_id=1316773468 instance=ExtResource("14_p61iu")]
-transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -23.093105, 4.8756523, 22.191654)
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -23.194689, 4.8756523, 22.293238)
 
 [node name="rampart_window4" parent="rampart_window3" unique_id=773719079 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.0000005)
@@ -340,7 +340,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.00000
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, -4.0000005)
 
 [node name="rampart_window4" parent="." unique_id=1035586140 instance=ExtResource("14_p61iu")]
-transform = Transform3D(-0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, -0.70710677, 23.093, 4.876, -22.192)
+transform = Transform3D(-0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, -0.70710677, 23.219828, 4.876, -22.318827)
 
 [node name="rampart_window4" parent="rampart_window4" unique_id=460604370 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.0000005)
@@ -349,7 +349,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.00000
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, -4.0000005)
 
 [node name="rampart_window5" parent="." unique_id=777800625 instance=ExtResource("14_p61iu")]
-transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, -22.810207, 4.8756523, -22.420765)
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, -22.960697, 4.8756523, -22.571255)
 
 [node name="rampart_window6" parent="rampart_window5" unique_id=1408138669 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.0000005)
