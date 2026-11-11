@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bjyikkvbmr5fw"]
 
 [ext_resource type="PackedScene" uid="uid://imdncx1dept4" path="res://Assets/3D/import/cathedral_bench/cathedral_bench.fbx" id="1_6y04w"]
-[ext_resource type="Texture2D" uid="uid://dybvj2jqdgxx5" path="res://Assets/3D/import/cathedral_bench/cathedral_bench_cathedral_bench_wood_BaseColor.png" id="2_lhek7"]
+[ext_resource type="Texture2D" uid="uid://erars3bykou7" path="res://Assets/3D/import/cathedral_bench/cathedral_bench_cathedral_bench_wood_BaseColor.png" id="2_lhek7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_madgx"]
 resource_name = "Material"

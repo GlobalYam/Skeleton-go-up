@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dybvj2jqdgxx5"
+uid="uid://erars3bykou7"
 path.s3tc="res://.godot/imported/cathedral_bench_cathedral_bench_wood_BaseColor.png-47878034f60b29ff092cf93cd18a9a3d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "82854c75aef189d328468af1590f2b59"
 }
 
 [deps]
