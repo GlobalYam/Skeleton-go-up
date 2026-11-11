@@ -4,21 +4,10 @@ A first-person-to-isometric 3D dungeon prototype made in **Godot 4.7.2**. The ga
 boots into a main menu, loads a persistent character, starts runs from a hub, and
 swaps rooms underneath a player-owned camera as you walk through doors.
 
-The combat and inventory foundations exist, but the game is **not yet a complete
-numbers-go-up loop**:
-
-- only three of the ten run rooms contain an enemy;
-- the boss room is empty and repeats forever;
-- death and quitting a run both discard the run;
-- most item stats are displayed but do not affect combat;
-- the save system stores stats and item IDs, not run progress, health, cash, or
-  stack quantities.
-
-This documentation describes the repository as it actually is at branch
-`RoomGeneration`, commit `09a7711`. At the time of writing the working tree
-contains documentation changes only; no script, scene, or resource was edited.
-The old docs were stale in several important places; see
-[Corrections](#corrections-to-older-docs).
+The project is a playable prototype with a menu, hub, persistent player data,
+room generation, melee enemies, and stationary gargoyles that fire projectiles.
+It is not a finished game: runs have no final victory state, run progress is not
+saved, and several displayed stats still have no gameplay effect.
 
 ---
 
@@ -49,7 +38,7 @@ All bindings come from `project.godot`.
 | Move | `W` `A` `S` `D` | Camera-relative horizontal movement |
 | Dash | `Space` | Short speed burst while moving |
 | Attack | Left mouse button | Swings the player's weapon toward the cursor |
-| Interact | `E` | Picks up loot, talks to the shopkeeper |
+| Interact | `E` | Interacts with pickups/chests and talks to the shopkeeper |
 | Pause | `Esc` | Opens/closes the pause menu |
 | Inventory | `Tab` or `I` | Opens/closes the inventory; pauses the game |
 | Debug console | `§` (physical key 167) | Shows/hides the debug log |
@@ -71,26 +60,25 @@ build. See [Known problems](docs/known-problems.md).
 | Area | State |
 | --- | --- |
 | Main menu, animated 3D backdrop, Play and Quit | Working |
-| Hub with shopkeeper dialogue and item pickups | Working |
+| Hub shop, shopkeeper, training dummy | Working; no free hub pickups or generated shop room |
 | Player movement, camera, model turning, gravity | Working, with movement aligned to the isometric camera |
 | Idle / Move / Dash / Hurt / Death state machine | Working, though hurt stun and dash duration are not what the constants suggest |
 | Mouse attack, weapon cooldown, attack hitbox, health damage | Working |
-| Enemy chase, windup, attack, hurt, death, cash reward | Working for the bat; the ghost is not placed in any run room |
-| Room generation, weighted choices, door spawning, depth tracking | Working, but the pool and depth logic are incomplete |
-| Room clear detection and loot spawning | Working, but only combat rooms 04–06 contain enemies |
+| Bat/ghost chase and melee, gargoyle tracking/static fire, health and death | Implemented; gargoyles use `Fireball3D` |
+| Room generation, weighted choices, floor progression and doors | Implemented; the current pool has 16 room resources |
+| Room clear detection and loot spawning | Implemented; enemies can be excluded from the clear count and optionally despawn on clear |
 | Inventory screen, equipment slots, tooltips, auto-equip | Working; drag/drop only exchanges bag slots, gear slots are click-only |
+| Treasure chest choices and hub purchases | Working; cash is spent and purchases save |
 | Equipment bonuses for max health, move speed, and attack | Working |
-| Save/load of base stats and equipped/stored item IDs | Working, with a small and lossy format |
-| Settings | Not implemented; buttons only write to the debug log |
-| Win condition | Not implemented; the boss repeats |
-| Run resume, cash persistence, kill statistics | Not implemented or not wired |
+| Save/load of base stats, cash, and equipped/stored item IDs | Working; save schema version 6, one slot, no run checkpoint |
+| Settings | Placeholder controls; settings are not fully applied |
+| Win condition | Not implemented; the floor cycle continues after each boss and post-boss treasure |
+| Run resume and complete kill statistics | Not implemented or not wired |
 
 ## What does not work yet
 
-- **No boss or elite enemies.** Combat rooms 01–03, both elite rooms, the boss
-  room, and the treasure room spawn no enemies and therefore clear immediately.
-- **No win condition.** `RunManager` sends a boss again after every boss room,
-  forever, and `is_final_door` is never read.
+- **No terminal win condition.** The configurable floor schedule sends the run
+  through a boss and post-boss treasure, then starts another floor.
 - **No run save.** Quitting during a run is warned about, then the run is
   discarded without saving. The pause menu's warning quit path also leaves
   `RunManager.is_run_active` true.
@@ -102,7 +90,11 @@ build. See [Known problems](docs/known-problems.md).
   cooldown; `WeaponData` is unused.
 - **Equipment visuals.** Equipped models are not attached to the player.
 
-The complete, itemized register is [docs/known-problems.md](docs/known-problems.md).
+See [Known problems](docs/known-problems.md) for remaining limitations. The
+default generator uses 10 rooms per floor, a treasure trigger every 5 rooms, a
+boss at room 10, then a post-boss treasure before the next floor. Combat, elite,
+and boss rooms have enemy spawn areas; their encounters can grow with floor and
+depth. The treasure room is the main enemy-free room type.
 
 ---
 
@@ -117,7 +109,7 @@ Start at [docs/README.md](docs/README.md).
 | [Run generation](docs/run-generation.md) | Room pool, depth, weighted choice, `BaseRoom`, doors, spawn markers |
 | [Player](docs/player.md) | Controller, state machine, camera, attack, save/inventory hooks |
 | [Combat](docs/combat.md) | Health, weapon, attacks, hit detection, damage and death |
-| [Enemies](docs/enemies.md) | Enemy scenes, state machine, navigation, animation, rewards |
+| [Enemies](docs/enemies.md) | Bat, ghost, and gargoyle scenes, AI, ranged fire, room-clear options |
 | [UI](docs/ui.md) | Menu, HUD, inventory screen, pause, interaction, debug console |
 | [Save and stats](docs/save-and-stats.md) | `PlayerStats`, `GameData`, save format, version gate, load timing |
 | [Inventory](docs/inventory.md) | Item resources, equipment, stacking, manager behaviour, item catalog |
@@ -131,38 +123,12 @@ Start at [docs/README.md](docs/README.md).
 
 ---
 
-## Repository state
+## Project details
 
-- Branch: `RoomGeneration`
-- HEAD: `09a7711` (`Merge branch 'main' into RoomGeneration`)
-- Working tree: documentation changes only (uncommitted)
 - Engine: Godot 4.7.2, Forward+, Jolt Physics
-- Save version: `6` (stats renamed on `StrategySystem`)
-- Save slot: `user://save_slot_1.tres` (hardcoded)
+- Main scene: `Scenes/UI/main_menu.tscn`
+- Runtime room pool: 16 `RoomData` resources, including the hub
+- Save version: 6 (`user://save_slot_1.tres`)
 
-The remote is `AverageKasper/skeleton-go-up`, the folder and project name are
-`numbers-go-up` / `NumbersGoUp`, and the in-game title is
-`Skeleton Go UP!!!!`. Changing `config/name` changes the `user://` directory and
-orphans existing saves.
-
-## Corrections to older docs
-
-The previous documentation was not reliable. In particular:
-
-- **Attack works.** It is bound to the left mouse button, not a nonexistent
-  keyboard device.
-- **The debug console starts hidden,** not visible.
-- **`HealthComponent` does damage and both the player and enemies can die.**
-- **The inventory UI exists.** Equipment, bag, tooltips, bag-to-bag drag/drop,
-  and auto-equip are present; gear slots are click-only.
-- **The currently documented branch and save version are wrong.** The project
-  is on `RoomGeneration`, save version `5`.
-- **All room scenes use `SpawnPoint`.** The old `SpawnPosition` typo and the
-  resulting origin spawn are no longer present.
-- **Only combat rooms 04, 05, and 06 contain an enemy.** The other seven run
-  rooms — combat 01–03, elite 01–02, boss, and treasure — are empty.
-
-Use the source and this documentation together. Where they disagree, the source
-wins and the discrepancy belongs in [Known problems](docs/known-problems.md).
-
-*China #1*
+The documentation index is [docs/README.md](docs/README.md). Where prose and
+source disagree, the source is authoritative.

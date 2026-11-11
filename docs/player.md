@@ -155,13 +155,9 @@ The swing plays on the upper body only, over whatever the legs are doing:
 
 ### Collision asymmetry
 
-The player masks layer 1, and enemy bodies default to layer 1. The player
-therefore physically collides with enemies as if they were world geometry.
-Enemy bodies default to mask 1 as well, which does **not** include the player's
-layer 2, so the physical collision is one-sided. Enemy attacks still hit the
-player because they are `Area3D` attacks with their own mask. This is a layer
-configuration bug, not a design choice. See
-[NP-010](known-problems.md#np-010-enemies-use-the-world-layer).
+Enemy bodies use layer 3 and mask World + Enemy. The player body's mask includes
+Enemy, so the player is blocked by enemies while enemy body collision does not
+include Player. Melee attacks and gargoyle fireballs use independent area masks.
 
 ---
 
@@ -346,11 +342,6 @@ Limitations:
 3. Calls `_on_inventory_changed()` to sync worn-item strategies.
 4. Calls `health.fill()` to start at full health.
 
-The current worktree still attempts `cash = maxi(0, stats.cash)` between steps 2
-and 3. `stats` is the `StatsComponent`, which has no `cash`, so `_ready()` aborts
-before the sync and health fill. Remove that line as described in the
-[shop/inventory guide](guides/shop-inventory-and-chest-loot.md#step-41--make-cash-single-source-on-the-saved-stats).
-
 `load_from_save_data(source)` replaces `stats.base` with a duplicate of the saved
 `PlayerStats`, restores equipped and stored item IDs through `InventoryManager`,
 and calls `_on_inventory_changed()` to rebuild `stats.total`. If the save is
@@ -358,15 +349,14 @@ missing or rejected, the numbers from `average_skeleton.tres` remain.
 
 `populate_save_data(target)` copies every stat of `stats.base` (`copy_from`),
 exports equipped and stored item IDs, and copies cash from the saved base sheet.
-The target line is:
+The saved cash is copied with the base sheet:
 
 ```gdscript
 target.cash = get_cash()
 ```
 
-The current source still has `target.cash = stats.cash`, which is invalid. Do not
-replace it with another `Player.cash` field: `PlayerStats.cash` is the only cash
-storage.
+`PlayerStats.cash` remains the only cash storage; the player exposes
+`get_cash()`, `add_cash()`, and `spend_cash()` for reads and updates.
 
 The save does **not** copy:
 
@@ -382,18 +372,10 @@ recreated from its `ItemData`, so quantity and affixes are lost. The shared
 acquire/replace/drop path in the guide adds `drop_item_instance()` for returned
 old items.
 
-Cash has one intended owner: `PlayerStats.cash`, the saved base sheet reached as
-`(stats.base as PlayerStats).cash`. There is no `Player.cash` variable. `Player`
-should expose a read-only `get_cash()` and mutate the saved field only through
-`add_cash()` and `spend_cash()`; `cash_changed` is a notification, not a second
-store. The HUD and shop read `get_cash()` and do not keep their own cash copy.
-
-The current source still has both the duplicate `var cash` and invalid
-`stats.cash` reads. Until that is fixed, cash is not a usable saved value and
-the game stops during player startup. After the fix, killing an enemy awards
-cash, a successful shop purchase spends it, and the next save writes it with
-the `PlayerStats` record. There is no shop yet, so cash currently has no
-spending path in normal play.
+Cash has one owner: `PlayerStats.cash`, reached as `(stats.base as
+PlayerStats).cash`. `cash_changed` is a notification, not another store. Enemy
+deaths award cash, the HUD reads the player's getter, and the hub's shop spends
+cash on configured stock. There is no generated shop room.
 
 For the exact save format and load timing, see
 [Save and stats](save-and-stats.md).
@@ -407,19 +389,19 @@ For the exact save format and load timing, see
 - The state machine cleanly prevents attacking during hurt/death.
 - Damage and death use the same `HealthComponent` path as enemies.
 - Item strategies for max health, move speed, attack, and stance update immediately.
-- Save-load restores the base stat sheet, cash, and item IDs on scene entry once the cash regression is fixed.
+- Save-load restores the base stat sheet, cash, and item IDs on scene entry.
 
 ## What is missing or misleading
 
 | Problem | Effect |
 | --- | --- |
-| No player animation playback | The model slides and spins instead of walking/attacking |
+| Player animation is state/clip dependent | The `PlayerAnimation` controller exists; animation coverage and tuning remain limited |
 | Dash timer multiplies by 10 | Dash is ~0.2 s instead of 2 s |
 | Hurt stun line commented out | Hurt state lasts one physics frame |
 | No i-frames | Damage during dash/hurt is immediate |
 | Fixed weapon values | Equipped weapons only change damage |
 | Max-health changes clamp but do not heal | Equipping a health item raises the maximum without restoring health |
-| Cash ownership is mid-migration | The duplicate `Player.cash` and invalid `stats.cash` access stop startup; no shop spends cash yet |
+| No generated `SHOP` room, selling, or item upgrades | Hub purchases from configured stock work and spend saved cash |
 | No run save | Death reloads the last save and loses the run |
 | Attack has no aim indicator | Aiming relies on the cursor and camera math |
 

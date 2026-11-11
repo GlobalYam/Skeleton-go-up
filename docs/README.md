@@ -1,14 +1,9 @@
 # NumbersGoUp documentation
 
 This is the documentation index for **NumbersGoUp**, a Godot 4.7.2 isometric
-dungeon prototype. Everything here was re-derived from the current `Chest`
-worktree (`HEAD` `0c6134b`) after the `CharacterStats` / `StatsComponent`
-migration. Runtime claims were checked by launching the project headlessly with
-Godot 4.7.2. Documentation edits do not change the game.
-
-The worktree is mid-migration: the new stat system is present, but the player
-still has a duplicate cash field and invalid `stats.cash` accesses. Treat
-“currently broken” notes as part of the checkpoint, not as a finished feature.
+dungeon prototype. It describes the current scripts, scenes, resources, and
+runtime behavior. The project now includes the configurable floor generator,
+cash persistence, dynamic bat/ghost encounters, and the ranged gargoyle feature.
 
 The project is a prototype, not a finished game. The documentation separates
 three things everywhere:
@@ -16,8 +11,9 @@ three things everywhere:
 - **Implemented** — the source does this today.
 - **Partially implemented / dormant** — the code exists but is unused, hidden,
   or only works in a narrow case.
-- **Planned** — a design that is written down but not built. The main example is
-  the [stats roadmap](stats-plan.md).
+- **Planned** — a design that is written down but not built. The [stats
+  roadmap](stats-plan.md) and [character plan](character-plan.md) are plans, not
+  descriptions of current gameplay.
 
 If the source and a document disagree, the source wins. Record the disagreement
 in the [issue register](known-problems.md) rather than silently "fixing" the
@@ -37,8 +33,8 @@ document.
    the save/inventory bridges.
 5. **[Combat](combat.md)** — health, weapons, attacks, hit detection, damage,
    death, and hit stop.
-6. **[Enemies](enemies.md)** — bat and ghost scenes, AI states, navigation,
-   animation, rewards, and enemy-layer problems.
+6. **[Enemies](enemies.md)** — bat, ghost, and gargoyle scenes; ranged/static
+    firing; room-clear participation; navigation and rewards.
 7. **[UI](ui.md)** — menu, HUD, inventory screen, tooltips, pause, interaction,
    shopkeeper, and the debug console.
 8. **[Save and stats](save-and-stats.md)** — the stat model, cash ownership,
@@ -56,19 +52,21 @@ document.
 13. **[Developer notes](kaspers-notes.md)** — the original working notes,
     preserved and checked against the current tree.
 
-## Editor guides
+## Content and implementation guides
 
-These are task-oriented, step-by-step guides for common content and
-implementation work. The room and item guides use only the Godot editor; the
-chest/shop runbook proposes code changes.
+These are task-oriented, step-by-step guides for content and implementation work.
+The gargoyle implementation is documented in [Enemies](enemies.md) and
+[Combat](combat.md). Treasure chests and the hub shop are implemented; the
+chest/shop runbook is a historical design document for remaining inventory
+work, not a current-state checklist.
 
 - **[Adding a room](guides/adding-rooms.md)** — scene structure, markers,
   navigation, the `RoomData` resource, loot, and testing.
 - **[Adding an item](guides/adding-items.md)** — item/equipment/weapon resources,
   IDs, icons, models, hub placement, loot tables, and save compatibility.
 - **[Chest-first inventory and shop runbook](guides/shop-inventory-and-chest-loot.md)** —
-  the proposed chest, ground pickup, equipment-only inventory, and hub shop
-  implementation, including the cash single-source fix.
+  a historical design runbook; treasure chest and hub shop features are now
+  implemented, while additional inventory changes remain proposed.
 
 ---
 
@@ -77,25 +75,30 @@ chest/shop runbook proposes code changes.
 | Area | State |
 | --- | --- |
 | Main menu, Play/Quit, animated backdrop | Working |
-| Hub, shopkeeper dialogue, 12 static item pickups | Working |
+| Hub shop, shopkeeper, training dummy | Working; no free hub item pickups or generated shop room |
 | Player movement, fixed isometric camera, dash, attack | Working |
-| Player and enemy health, damage, death, cash reward | Source present; player startup is blocked by the cash regression |
-| Run generation, weighted room choice, doors, depth | Working but content-incomplete |
-| Room clearing and loot spawning | Working; only the treasure room has loot |
+| Player and enemy health, damage, death, cash reward | Working; cash is stored on `PlayerStats` |
+| Run generation, weighted room choice, floors, doors | Working; configurable through `RunGenerationConfig` |
+| Room clearing and loot spawning | Working; treasure rooms offer a selectable chest reward, and enemies can opt out of the clear count |
 | Inventory screen, equipment, tooltips, auto-equip | Working; drag/drop only exchanges bag slots |
 | Stats: max health, move speed, attack, stance | Affect gameplay |
 | Stats: windup and recovery time | Enemy AI reads them; player values are 0 |
 | Stats: defence, crit, i-frames, life steal, attack speed, attack size | Display/data only |
-| Save/load of base stats, cash, and item IDs | Source path exists; blocked by the cash startup error |
-| Cash ownership | Target: `PlayerStats.cash` only; duplicate `Player.cash` must be removed |
-| Run save/resume, kill statistics | Not implemented |
-| Boss, win condition, shop | Not implemented |
+| Save/load of base stats, cash, and item IDs | Working, save version 6; no run checkpoint |
+| Cash ownership | `PlayerStats.cash` is the persisted source of truth |
+| Run save/resume, complete kill statistics | Not implemented or not fully wired |
+| Terminal win condition | Not implemented; floors continue after the boss/treasure sequence |
+| Unique boss encounter and generated shop room | Not implemented; the boss room contains gargoyles and normal spawns, while the hub shop works |
 | Settings | Placeholder buttons only |
 
-The run pool contains 11 `RoomData` resources, but only combat rooms 04, 05, and
-06 contain an enemy (one bat each). Empty rooms clear immediately and offer
-doors. The boss room is empty and the boss is chosen again after every boss
-room, forever. There is no win screen.
+The runtime room pool contains 16 resources, including the hub. Combat, elite,
+and boss scenes have enemy spawn areas; `BaseRoom` creates bats based on current
+floor and depth, and elite rooms may also add ghosts. Several rooms contain
+authored gargoyles, with per-instance firing and room-clear settings. The
+treasure room is enemy-free and spawns a chest with three item choices by
+default. The hub shop sells its configured stock for saved cash; there are no
+free hub item pickups. The default floor cycle is ten rooms, a boss, post-boss
+treasure, then the next floor; there is no final win screen.
 
 ---
 
@@ -108,7 +111,7 @@ room, forever. There is no win screen.
 | [Run generation](run-generation.md) | Why did this room and these doors appear? |
 | [Player](player.md) | Why does the player move, dash, attack, or die like that? |
 | [Combat](combat.md) | Where does damage come from and what is ignored? |
-| [Enemies](enemies.md) | How does the bat/ghost AI work and why is it placed there? |
+| [Enemies](enemies.md) | How do bat/ghost/gargoyle AI and the room-clear toggles work? |
 | [UI](ui.md) | Which panel handles which input, and what is a placeholder? |
 | [Save and stats](save-and-stats.md) | What is in the save file and when is it written? |
 | [Inventory](inventory.md) | How do items, slots, bonuses, and IDs work? |
@@ -130,8 +133,9 @@ room, forever. There is no win screen.
   door is entered.
 - **Room pool** — every `RoomData` resource found by recursively scanning
   `res://Resources/Rooms/` at startup.
-- **Clear** — `BaseRoom.on_room_cleared()`; called when the room has no enemies
-  left, including immediately on entry for an empty room.
+- **Clear** — `BaseRoom.on_room_cleared()`; called when the room has no remaining
+  counted enemies. Uncounted enemies can remain or despawn according to their
+  room-clear settings.
 - **Choice** — a `RoomData` returned by `RunManager.get_next_choices()` and
   attached to a spawned door.
 - **Base stats** — `stats.base`, the starting `CharacterStats` sheet; the
@@ -147,21 +151,14 @@ room, forever. There is no win screen.
 
 ## Accuracy notes
 
-- This pass was written against the `Chest` worktree (`HEAD` `0c6134b`). The
-  worktree includes in-progress item strategy migrations and player/inventory
-  edits; the docs describe that state and the proposed completion in the
-  [chest/shop runbook](guides/shop-inventory-and-chest-loot.md).
-- Older documentation claimed the project was on `Inventory` at `db7773e`, save
-  version 4, and that attack/health/inventory did not work. Those claims are
-  obsolete. See the corrections section in the [root README](../README.md).
-- The docs intentionally do not present the [stats roadmap](stats-plan.md) as
-  working behaviour. Item stat strategies work, attack strategies are not built,
-  and `WeaponData` is not read by the `Weapon` component.
-- Cash is deliberately documented as a `PlayerStats` field, not a
-  `CharacterStats` stat: it must not appear in `stat_names()`, item strategy
-  dropdowns, or stat previews.
-- Runtime observations quoted in the docs come from headless runs of the actual
-  scenes. The issue register says which claims were reproduced and which are
-  source-only.
+- The chest/shop runbook and the stats/character plans are proposals. Consult
+  the source and the system pages before treating any proposed step as current
+  behavior.
+- Cash is stored on `PlayerStats`, not as a `CharacterStats` stat, so it does
+  not appear in the generic stat list or item stat-strategy dropdown.
+- The headless smoke test currently loads 16 rooms and 14 item resources. These
+  counts change when content is added.
+- If a page disagrees with the current source, update that page rather than
+  carrying forward an old branch/commit snapshot.
 
 *China #1*

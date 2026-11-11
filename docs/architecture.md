@@ -31,8 +31,8 @@ Game manager (Scenes/Managers/game_manager.tscn)
                          └─ spawn doors for RunManager.get_next_choices()
            │  door entered
            ▼
-      depth += 1, request target room
-           │  repeat until death or quit
+       advance depth, or start the next floor after boss/treasure
+            │  repeat until death or quit
            ▼
       Player death → RunManager.end_run() → reload game_manager scene
            │  hub + player recreated, last save loaded
@@ -109,16 +109,18 @@ On `_ready` it:
 1. Collects the direct `Door3D` children of `Doors` into `doors`.
 2. Collects direct `Marker3D` children of `ItemSpawnMarkers` into
    `item_spawners`.
-3. Finds all descendants of class `Enemy`, counts them, and connects each
-   `killed` signal to `on_enemy_killed`.
+3. Finds all descendants of class `Enemy`, counts only those with
+   `counts_toward_room_clear = true`, and connects those `killed` signals.
 4. Calls `on_room_cleared()` immediately if the count is zero.
 5. Logs the room root name to `DebugUI`.
 
 On clear it:
 
-1. Spawns up to `min(loot_count, item_spawners.size())` random loot pickups.
-2. Requests two choices from `RunManager`.
-3. Gives each placed door one choice with `setup_door()`, in child order, which
+1. Optionally removes non-counted enemies whose
+   `despawn_when_room_cleared` is enabled.
+2. Spawns up to `min(loot_count, item_spawners.size())` random loot pickups.
+3. Requests two choices from `RunManager`.
+4. Gives each placed door one choice with `setup_door()`, in child order, which
    activates it, and shows the `RoomBanner`s under it as that room's type. Doors
    without a choice stay inactive and their banners stay plain and rolled up.
 
@@ -128,8 +130,8 @@ and the trigger box; its `depth` export is the trigger's thickness. The plane
 shows in the editor, and in game only while the debug menu (`DebugUI`) is open.
 The hub's door has `is_hub_door` set and is active from the start.
 
-Only one loot item is possible in the current treasure room because it has one
-item marker and the default `loot_count` is 1.
+Only as many loot items as there are item markers can be spawned. The current
+treasure scene's marker count caps its configured loot count.
 
 ### `Door3D`
 
@@ -165,8 +167,9 @@ game manager, not under `LevelContainer`. Room changes do not free the player.
 `Scenes/UI/game_ui.tscn` is a `Control` with `process_mode = ALWAYS`. Its
 children are:
 
-- `HUD` — health bones, cash, interaction icon.
+- `HUD` — health bones, cash, and contextual interaction prompt.
 - `InventoryPanel` — equipment, bag, stats sheet, tooltip.
+- `ChestPanel` and `ShopPanel` — treasure chest choices and hub purchases.
 - `DialogueBox` — shopkeeper text and a five-second timer.
 - `PauseMenu` — Resume, Settings, Quit, and run-loss warning.
 
@@ -208,23 +211,27 @@ pickups.
 | `Scenes/Managers/run_manager.tscn` | Autoload | Script is the actual state owner |
 | `Scenes/Characters/Player/skellington.tscn` | Game manager | Player, camera, UI |
 | `Scenes/Levels/hub.tscn` | Game manager, `Hub.tres` | Hub |
-| `Scenes/Levels/Rooms/Combat/01–06_combat_room.tscn` | Room resources | 04–06 contain one bat |
-| `Scenes/Levels/Rooms/Elite/01–02_elite_room.tscn` | Room resources | Empty |
-| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One item marker, 11-entry loot table |
-| `Scenes/Levels/Rooms/Boss/01_boss_room.tscn` | Room resource | Empty |
+| `Scenes/Levels/Rooms/Combat/01–10_combat_room.tscn` | Room resources | Combat scenes have enemy spawn areas; authored gargoyles in 07 |
+| `Scenes/Levels/Rooms/Elite/01–03_elite_room.tscn` | Room resources | Enemy spawns; authored gargoyles/statue in 02 |
+| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One reward marker; spawns a selectable chest from the 14-item table |
+| `Scenes/Levels/Rooms/Boss/01_boss_room.tscn` | Room resource | Enemy spawns and authored gargoyles; no unique boss character |
 | `Scenes/Levels/Rooms/Dungeon/dungeon.tscn` | Treasure room | Geometry sub-scene |
-| `Scenes/Characters/Enemies/bat_enemy.tscn` | Combat rooms 04–06 | `Bat` body |
-| `Scenes/Characters/Enemies/ghost_enemy.tscn` | Nothing | Defined but not placed |
+| `Scenes/Characters/Enemies/bat_enemy.tscn` | Rooms with enemy spawn areas | Dynamically spawned `Bat` body |
+| `Scenes/Characters/Enemies/ghost_enemy.tscn` | Elite rooms | Extra chaser enemy at qualifying depths |
+| `Scenes/Characters/Enemies/gargoyle_enemy.tscn` | Combat 07, Elite 02, Boss 01 | Stationary ranged enemy |
+| `Scenes/Characters/Props/gargoyle_statue.tscn` | Decorative room placements | Static prop, excluded from enemy count |
 | `Scenes/Characters/Enemies/bat.tscn` | `bat_enemy.tscn` | Animated model |
 | `Scenes/Characters/Enemies/ghost.tscn` | `ghost_enemy.tscn` | Animated model |
-| `Scenes/Characters/NPC/Shopkeeper.tscn` | Hub | Dialogue only |
+| `Scenes/Characters/NPC/Shopkeeper.tscn` | Hub | Opens stock-backed shop; dialogue is the empty-stock fallback |
 | `Scenes/Components/health_component.tscn` | Player/enemy scenes | Node component |
 | `Scenes/Components/weapon_component.tscn` | Player/enemy scenes | Attack spawner |
-| `Scenes/Components/interact_component.tscn` | Pickups, shopkeeper | Area3D |
+| `Scenes/Components/interact_component.tscn` | Pickups, loot chest, shopkeeper | Area3D |
 | `Scenes/Components/player_interact_component.tscn` | Player | Area3D detector |
 | `Scenes/Dynamics/Attack.tscn` | `Weapon` | Swing sprite and hitbox |
+| `Scenes/Dynamics/fireball_3d.tscn` | `GargoyleEnemy` | Ranged projectile with visual, collision, and impact effects |
 | `Scenes/Utility/Generation/door_3d.tscn` | Hub and `BaseRoom` | Transition trigger |
-| `Scenes/Items/item_pickup.tscn` | Hub, room loot, player drops | Pickup container |
+| `Scenes/Items/item_pickup.tscn` | Pickup-mode room loot, player drops, optional placed pickups | Pickup container |
+| `Scenes/Items/loot_chest.tscn` | Treasure-room clear | Offers item choices through `ChestPanel` |
 | `Scenes/Items/Weapons/01sword.tscn` | Sword item `model` | Visual model used at pickup |
 | `Scenes/Items/Weapons/01axe.tscn` | Axe item `model` | Visual model used at pickup |
 | `Scenes/Items/Armor/Head/01hat.tscn` | Hat item `model` | Visual model used at pickup |
@@ -232,6 +239,9 @@ pickups.
 | `Scenes/UI/hud.tscn` | Game UI | HUD |
 | `Scenes/UI/inventory_panel.tscn` | Game UI | Inventory |
 | `Scenes/UI/item_tooltip.tscn` | Inventory panel | Tooltip |
+| `Scenes/UI/chest_panel.tscn` | Game UI | Treasure reward choice |
+| `Scenes/UI/shop_panel.tscn` | Game UI | Hub purchases from `ShopStock` |
+| `Scenes/UI/item_comparison_view.tscn` | Chest/shop panels | Item stat preview |
 | `Scenes/UI/slot_widget.tscn` | Inventory panel | Slot widget |
 | `Scenes/UI/pause_menu.tscn` | Game UI | Pause menu |
 | `Scenes/Utility/debug_ui.tscn` | Autoload | Hidden log |
@@ -241,7 +251,6 @@ pickups.
 
 | Scene | Status |
 | --- | --- |
-| `Scenes/Levels/Rooms/Combat/07_combat_room.tscn` | No `RoomData`; never scanned into the pool |
 | `Scenes/Levels/Rooms/base_room.tscn` | Template scene; not referenced by a `RoomData` |
 | `Scenes/Levels/devroom.tscn` | Legacy test room; not referenced |
 | `Scenes/Items/coin.tscn` | Visual only; not referenced |
@@ -275,12 +284,12 @@ sheet when no row exists), but no player combat code reads them. Enemy AI also
 reads `total.windup_time` and `total.recovery_time`. See
 [Save and stats](save-and-stats.md) and [Stats roadmap](stats-plan.md).
 
-Cash is not part of this flow. It is a save-only field on the player's
-`PlayerStats` base sheet, not a `CharacterStats` stat and not a strategy. The
-only target storage is `PlayerStats.cash`; `Player.get_cash()` reads it and
-`add_cash()` / `spend_cash()` write it. The current worktree still has a
-duplicate `Player.cash` and invalid `stats.cash` reads, so this path does not
-run yet. See the [chest/shop runbook](guides/shop-inventory-and-chest-loot.md).
+Cash is a save-only field on the player's `PlayerStats` base sheet, not a
+`CharacterStats` stat and not a strategy. `Player.get_cash()` reads
+`PlayerStats.cash`; `add_cash()` and `spend_cash()` write it. The player loads
+and saves it through `SaveManager`. The hub's `ShopPanel` spends this cash on its
+configured `ShopStock`. The chest/shop runbook is a historical design document,
+not a current-state checklist.
 
 ### Items
 
@@ -324,21 +333,23 @@ Editing the exported array in the inspector has no runtime effect.
 | --- | --- | --- |
 | New process | Autoloads created, room/item scans run | All state |
 | Play Game | `game_manager` scene loaded, player loads save | Scene-local state |
-| Hub door entered | `RunManager` depth 1, `is_run_active = true`, random combat room | Hub is freed |
+| Hub door entered | `RunManager` floor/depth reset, `is_run_active = true`, random combat room | Hub is freed |
 | Room cleared | Loot and doors spawn | Nothing |
-| Door entered | `current_depth += 1`, next room requested | Current room is freed |
+| Normal door entered | `current_depth` advances, next room requested | Current room is freed |
+| Final post-boss treasure exit | `current_floor` increments, depth resets to 1, first combat room requested | Current room is freed |
 | Player death | After 1.5 s, `end_run()` saves, then reloads the game scene | Run depth, room, run loot; player reloads the last save (including cash) |
 | Pause → Quit in hub | Saves, then changes to main menu | Scene state; save persists |
 | Pause → Quit during run → confirm | Changes to main menu **without saving** | Run progress; `is_run_active` stays true |
 | Window close | Nothing explicit | Any unsaved progress |
 
+The default generator has 10 room slots per floor, periodic treasure at depth
+5, a boss at depth 10, then post-boss treasure before the next floor. The cycle
+repeats; there is no terminal victory state.
+
 The death reload is a full scene reload. It does **not** resume the run. The
 player's inventory, base stats, and cash revert to the last save (or defaults
-if no save exists); current health is reset to full. This is intentional in the
-current prototype but is a major missing feature, tracked as
-[NP-001](known-problems.md#np-001-no-run-save-or-resume). The current player
-startup error prevents this round trip from running until the cash ownership fix
-in the [chest/shop runbook](guides/shop-inventory-and-chest-loot.md) lands.
+if no save exists); current health is reset to full. Run progress is not saved,
+tracked as [NP-001](known-problems.md#np-001-no-run-save-or-resume).
 
 ---
 

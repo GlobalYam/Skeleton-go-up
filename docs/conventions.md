@@ -334,8 +334,11 @@ A run-room scene must satisfy all of these:
 
 Room clear behaviour:
 
-- On ready, `BaseRoom` counts every descendant of class `Enemy` and connects
-  `killed`.
+- On ready, `BaseRoom` counts descendants of class `Enemy` whose
+  `counts_toward_room_clear` flag is enabled, then connects their `killed`
+  signals. The normal room spawns happen before this count.
+- A non-counted enemy can opt into `despawn_when_room_cleared`; otherwise it
+  remains active after the counted enemies are gone.
 - Zero enemies clears immediately.
 - On clear, it spawns loot and requests two choices from `RunManager`.
 - It activates one placed door per choice, in child order of `Doors`.
@@ -411,7 +414,7 @@ When connecting:
   godot --headless --path . --quit-after 5
   ```
 
-  It should print `Loaded 11 rooms into the pool.`,
+  It should print `Loaded 16 rooms into the pool.`,
   `ItemRegistry: 14 items`, and the main-menu save-path line, then exit 0.
 - Play the **full game**, not only a room scene, when testing rooms, loot,
   doors, saving, or run depth. A room scene has no `RunManager` room request and

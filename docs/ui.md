@@ -1,9 +1,9 @@
 # UI and interaction
 
 The UI is a single always-processing `GameUI` overlay owned by the player
-scene. It contains the HUD, inventory, pause menu, dialogue box, and tooltips.
-The main menu is a separate scene. Interaction is a small `Area3D` pair that
-lets the player press `E` on pickups and the shopkeeper.
+scene. It contains the HUD, inventory, treasure chest selection, pause menu,
+dialogue box, and tooltips. The main menu is separate. Interaction uses an
+`Area3D` pair for pickups, treasure chests, and the shopkeeper.
 
 This page describes the current UI, including the parts that are placeholders or
 unreachable. The inventory data model is in [Inventory](inventory.md); pausing
@@ -17,11 +17,15 @@ and save behaviour are in [Save and stats](save-and-stats.md).
 | --- | --- | --- | --- |
 | `Scenes/UI/main_menu.tscn` | `main_menu.gd` | default | Main scene |
 | `Scenes/UI/game_ui.tscn` | `game_ui.gd` | **Always** (`process_mode = 3`) | Overlay root |
-| `Scenes/UI/hud.tscn` | `hud.gd` | inherits Always | Health, cash, interact icon |
+| `Scenes/UI/hud.tscn` | `hud.gd` | inherits Always | Health, cash, interaction icon and prompt |
 | `Scenes/UI/inventory_panel.tscn` | `inventory_panel.gd` | inherits Always | Equipment, bag, stat sheet |
 | `Scenes/UI/pause_menu.tscn` | `pause_menu.gd` | **Always** (`process_mode = 3`) | Pause, settings stub, quit |
 | `Scenes/UI/item_tooltip.tscn` | `item_tooltip.gd` | inherits Always | Item details |
 | `Scenes/UI/slot_widget.tscn` | `slot_widget.gd` | inherits Always | One inventory slot |
+| `Scenes/UI/chest_panel.tscn` | `chest_panel.gd` | inherits Always | Treasure chest choices and item comparison |
+| `Scenes/UI/item_comparison_view.tscn` | `item_comparison_view.gd` | inherits Always | Candidate item preview in chest UI |
+| `Scenes/UI/shop_panel.tscn` | `shop_panel.gd` | inherits Always | Hub stock, purchases, cash, and item comparison |
+| `Scenes/UI/interaction_prompt.tscn` | HUD child | inherits Always | Contextual action text and key hint |
 | `Scenes/Utility/debug_ui.tscn` | `debug_ui.gd` | autoload | Hidden log overlay |
 | `Scenes/Components/interact_component.tscn` | `interact_component.gd` | default | Interactable area |
 | `Scenes/Components/player_interact_component.tscn` | `player_interact_component.gd` | default | Player detector |
@@ -220,6 +224,21 @@ Invalid items hide the tooltip and print a message.
 
 ---
 
+## Treasure chest panel
+
+`GameUI` contains a hidden `ChestPanel`. When the player interacts with a
+`LootChest`, `GameUI.show_chest()` opens the panel and presents its offers as
+buttons with the item name, slot, and icon. Focusing an offer previews its stat
+changes in `ItemComparisonView`; selecting one calls `LootChest.choose()`, which
+hands the item to the player's inventory and consumes the chest on success.
+
+The current treasure-room resource offers three distinct item choices by
+default. The player takes one. The panel can also be closed with its close
+button or `Esc`. This is the treasure reward flow, separate from the stock-backed
+hub shop described below.
+
+---
+
 ## Pause menu
 
 `PauseMenu` is an always-processing full-rect `Control` under `GameUI`.
@@ -282,16 +301,20 @@ timer then hides the box after five seconds.
 
 The shopkeeper (`Scenes/Characters/NPC/Shopkeeper.tscn`) is a
 `CharacterBody3D` on the NPC layer (8) masking World + Player (3). It has an
-`InteractComponent` with a 1 m sphere. Its `on_interact()`:
+`InteractComponent` with a 1 m sphere and `Resources/Shop/hub_stock.tres`.
+Interacting plays the taunt animation and opens the shop panel when stock exists.
+If stock is empty or unassigned, it falls back to a random dialogue line and the
+five-second typewriter box.
 
-1. Finds the `game_ui` group.
-2. Plays the `skeleton-skeleton|taunt` animation.
-3. Picks a random line from a hardcoded array.
-4. Shows the dialogue box and starts the typewriter.
+## Shop panel
 
-There is no shop, no price list, no purchase action, and no way to advance or
-dismiss dialogue manually. Interacting again replaces the text and restarts the
-timer.
+`ShopPanel` is a hidden modal under `GameUI`. It reads the shopkeeper's
+`ShopStock.entries`, shows item prices and stock, previews item stat changes, and
+updates its cash label from `Player.get_cash()` / `cash_changed`. A purchase
+checks cash and inventory capacity, spends cash, acquires the item, decrements
+finite stock, saves, and refreshes the panel. Failed acquisition refunds cash.
+`-1` stock means unlimited. The hub shop is functional; the run generator does
+not currently produce a `SHOP` room.
 
 ---
 
@@ -308,29 +331,29 @@ timer.
 - the shopkeeper's instance is overridden to radius 1.0;
 - pickups use the default.
 
-On area entered, the player component stores the **last** `InteractComponent`
-and calls `game_ui.show_interact_icon()`. On area exited, it clears the target
-and calls `GameUI.hide_all()` if it was the current one. `GameUI.hide_all()`
-hides the dialogue box, interaction icon, and inventory panel. Walking away from
-an interactable while dialogue is open therefore hides the dialogue early.
+The player component keeps all overlapping `InteractComponent`s, then selects
+the highest priority and, among equal priorities, the nearest target. It reads
+each target's prompt and data each frame and updates the contextual prompt when
+the selected target changes. Pickups have higher priority than chests, which
+have higher priority than NPCs. Leaving an area removes only that target; it
+does not automatically hide an unrelated dialogue box.
 
 On `E`:
 
-- with a target: hide the icon, call `target.interact()`, then clear the target;
-- without a target: `GameUI.hide_all()`.
+- with a target: clear the selected target, call `target.interact()`, then
+  refresh candidates;
+- without a target: do nothing.
 
 Limitations:
 
-- only one interactable is remembered; overlapping areas resolve by the last
-  `area_entered`;
-- the icon stays hidden after an interaction until the player leaves and
-  re-enters;
-- the target does not need to be the nearest one;
-- there is no prompt text, only the hand icon;
+- overlapping interactables are resolved by priority and distance, not a
+  dedicated target-selection UI;
+- prompt visibility depends on the current target's prompt being non-empty;
+- there is no separate aim indicator;
 - `E` is also the debug cheat key when the console is visible.
 
 `InteractComponent.interact()` calls `on_interact()` on its parent if that method
-exists. `ItemPickup` and `Shopkeeper` both implement it.
+exists. `ItemPickup`, `LootChest`, and `Shopkeeper` implement it.
 
 ### Pickup flow
 
@@ -366,7 +389,7 @@ When visible, `E` does two extra things:
 - Player: adds `+1` to `max_health` and prints the new total.
 - Every enemy: emits `killed` and frees itself (bypassing death state and cash).
 
-Because `E` is also `interact`, pressing it near a pickup or the shopkeeper
+Because `E` is also `interact`, pressing it near a pickup, chest, or shopkeeper
 performs the normal interaction too. The console starts hidden, but the cheats
 are compiled into normal builds. See
 [NP-023](known-problems.md#np-023-debug-console-cheats-ship-enabled).
@@ -378,7 +401,7 @@ are compiled into normal builds. See
 | Action | Binding | Handler |
 | --- | --- | --- |
 | Attack | Left mouse button | Player idle/move states |
-| Interact | `E` | `Player._unhandled_input` |
+| Interact | `E` | `Player._unhandled_input`, `PlayerInteractComponent` |
 | Pause | `Esc` | `GameUI._unhandled_input` |
 | Inventory | `Tab`, `I` | `GameUI._unhandled_input` |
 | Debug console | Section key (physical 167) | `DebugUI._input` |
@@ -399,11 +422,11 @@ applies nothing. See
 - The stat sheet has no rows for stance, windup time, or recovery time, and it
   hides i-frames and life steal. It labels flat move speed as a percentage.
 - The tooltip receives comparison context but currently drops it.
-- The HUD cash label still reads the duplicate `Player.cash` field; it should
-  read `player.get_cash()` from `PlayerStats.cash`.
+- The HUD cash label reads `player.get_cash()` from `PlayerStats.cash`; cash
+  persistence works, but the shopkeeper still has no complete purchase flow.
 - The Sort button, Loadout label, and cooldown overlay are dead.
 - The interaction system remembers only one target and gives no text prompt.
-- The shopkeeper has dialogue but no shop.
+- The hub shop works, but there is no generated `SHOP` room.
 - The debug console ships with cheats and a non-obvious key.
 - There is no controller support, key rebinding, or accessibility menu.
 
