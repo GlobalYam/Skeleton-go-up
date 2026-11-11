@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bjyikkvbmr5fw"]
+
+[ext_resource type="PackedScene" uid="uid://imdncx1dept4" path="res://Assets/3D/import/cathedral_bench/cathedral_bench.fbx" id="1_6y04w"]
+
+[node name="cathedral_bench" unique_id=2088050925 instance=ExtResource("1_6y04w")]
+
+[node name="col" type="CSGBox3D" parent="." index="3" unique_id=1308102685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012207031, 0.37521097, 0)
+visible = false
+size = Vector3(4.719, 0.733, 0.605)

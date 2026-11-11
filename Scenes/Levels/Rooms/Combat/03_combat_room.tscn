@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cx8cp7fq6044l" path="res://Assets/3D/asset_scenes/railing.tscn" id="12_os2cw"]
 [ext_resource type="PackedScene" uid="uid://d22fphrr00jg6" path="res://Assets/3D/asset_scenes/railing_partial.tscn" id="16_gy6s2"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="16_pub14"]
+[ext_resource type="PackedScene" uid="uid://bjyikkvbmr5fw" path="res://Assets/3D/asset_scenes/cathedral_bench.tscn" id="17_gy6s2"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_5w228"]
 
@@ -262,157 +263,461 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, -2.9802322e-08, 0, 0, 0.
 
 [node name="_background" type="Node3D" parent="_meshes" unique_id=692926914]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/_background" unique_id=1418887241]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.073, -29, 5.946)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench" parent="_meshes/_background" unique_id=2088050925 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -43, -29.5, -30)
 
-[node name="CSGBox3D27" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1514529723]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 2.7561302)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D28" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=833978960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 5.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D29" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=317067373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 8.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D30" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1066942152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 11.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D31" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=935809277]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 14.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D32" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=490593704]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9073486e-05, 0, 17.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D33" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=2059631022]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5258789e-05, 0, 20.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D34" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=679148560]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 23.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D35" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1541396622]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D36" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1082831954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 29.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D37" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1849126781]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D38" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=2105703842]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 35.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D24" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=164851363]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -36)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D22" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=452796867]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -33)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D20" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1209723129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -30)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D18" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=210038418]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -27)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D16" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1875360707]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -24)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D14" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=845716463]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5258789e-05, 0, -21)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D12" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1780624636]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -18)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D10" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=825287566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.999999)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D8" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=922020960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.999999)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D7" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=361175357]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=393906224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=816115092]
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench" unique_id=689966569 instance=ExtResource("17_gy6s2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
-size = Vector3(10, 1, 1)
 
-[node name="CSGBox3D26" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1159935711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687445, 0, -8.999999)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3" unique_id=590822201 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
 
-[node name="CSGBox3D19" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1867687986]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687452, 0, -27.000004)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3" unique_id=217276331 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=853024629]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687443, 0, 0)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3" unique_id=1526282577 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=346312037]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687443, 0, -2.999999)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3" unique_id=1887481947 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1896173950]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687445, 0, -5.999999)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2092555466 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1332769189]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687445, 0, -11.999999)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=47870049 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=609204193]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687445, 0, -14.999999)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1101830027 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
 
-[node name="CSGBox3D13" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=175118966]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6874485, 0, -18)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1012026586 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
-[node name="CSGBox3D15" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1180262814]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687452, 0, -21)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1454946555 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
 
-[node name="CSGBox3D17" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=255502497]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687452, 0, -24)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=331212421 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
-[node name="CSGBox3D21" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=827509580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687454, 0, -30)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1931882928 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
 
-[node name="CSGBox3D23" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1822380694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687454, 0, -33)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=885055623 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
-[node name="CSGBox3D25" type="CSGBox3D" parent="_meshes/_background/CSGBox3D" unique_id=1596826055]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687454, 0, -36)
-size = Vector3(10, 1, 1)
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1752998543 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1925322446 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=907388919 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=785534091 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=324921982 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1410578912 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1088135385 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=222329613 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=236023436 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=989464364 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=954431490 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1197844933 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=965266205 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1312422958 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=128302218 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1779249300 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=474677947 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1761079760 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=464567223 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2071507794 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1753758542 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1206654214 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1567887722 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=931217631 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=252875280 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=314886909 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=240378681 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=354010464 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=18188854 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1943067639 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2040868067 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1903505753 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=28744432 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1838529472 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2085060174 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench" unique_id=356993937 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench4" parent="_meshes/_background/cathedral_bench" unique_id=1973821472 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 0)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4" unique_id=1308387391 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4" unique_id=144781570 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3" unique_id=17057668 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3" unique_id=2036796102 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3" unique_id=327798109 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3" unique_id=1385791962 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=512509130 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=259685426 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1278855982 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=626991407 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=724717418 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=112021851 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=599903094 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=919489271 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=26561689 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=171071775 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2081000921 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=405754685 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1630799752 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=220815574 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1745074611 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2136380499 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1408609970 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1558763897 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=295271284 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench2" parent="_meshes/_background" unique_id=1367257493 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, -1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 43, -29.5, -30)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2" unique_id=2054386400 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3" unique_id=762252015 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3" unique_id=302063861 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3" unique_id=350505653 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3" unique_id=1408534640 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=881513951 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1345396389 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=145272063 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1752308717 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=836503871 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=790959572 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1127743538 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=434624970 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1208274270 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1058817623 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=882332872 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=129448173 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1588280355 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1991866544 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1240371987 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1054201093 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=931774633 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2120297873 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=80350875 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=988504585 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=843968604 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=11721364 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=216784862 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=424366181 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=551709272 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1163273564 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1746780125 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1941038905 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=210988438 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1342687422 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=638086414 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1729361212 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=444237907 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=157959911 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2077082573 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=758312304 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1086730321 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1269615582 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1613729940 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1460289257 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=692495175 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1661667957 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1618612498 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2" unique_id=1447130974 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench4" parent="_meshes/_background/cathedral_bench2" unique_id=888522345 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 0)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4" unique_id=406219223 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4" unique_id=2011013448 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3" unique_id=822237076 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3" unique_id=1842176805 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3" unique_id=713878269 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3" unique_id=1490761026 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1282106511 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=624812981 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1805349799 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1362274372 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=895195546 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1091004353 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1317739104 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2086402458 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=771794352 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1943120075 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1313155995 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=120030818 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=2104081629 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=997195482 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1411491463 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=10623417 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=1329079367 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
+
+[node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=878762140 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=352896201 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
 
 [node name="pillar_01" parent="_meshes/_background" unique_id=1947093791 instance=ExtResource("7_5w228")]
 transform = Transform3D(-6.9, 0, -6.032172e-07, 0, 6.9, 0, 6.032172e-07, 0, -6.9, -6.500005, -29.8, -14.223179)
@@ -450,44 +755,44 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0,
 [node name="pillar_03" parent="_meshes/_background/pillar_04/pillar_03" unique_id=674980928 instance=ExtResource("7_5w228")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
 
-[node name="chains" parent="_meshes/_background" unique_id=1968703535 instance=ExtResource("16_pub14")]
-transform = Transform3D(0.0040323795, 0.5074259, 0.55227685, -0.30790985, 0.5260787, -0.48209065, -0.951407, -0.16810752, 0.15836279, -4.569071, 0.9298732, -17.620033)
-
-[node name="chains2" parent="_meshes/_background/chains" unique_id=501797931 instance=ExtResource("16_pub14")]
-transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
-
-[node name="chains2" parent="_meshes/_background/chains/chains2" unique_id=1561755205 instance=ExtResource("16_pub14")]
-transform = Transform3D(-1.0000001, -1.4901161e-08, -7.4505806e-08, -8.940697e-08, 0.25881898, 0.96592593, -2.9802322e-08, 0.96592593, -0.25881904, -1.2744216, -8.9968876e-07, 4.6122622e-07)
-
-[node name="chains2" parent="_meshes/_background/chains/chains2/chains2" unique_id=1624316783 instance=ExtResource("16_pub14")]
-transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
-
-[node name="chains2" parent="_meshes/_background/chains/chains2/chains2/chains2" unique_id=628088917 instance=ExtResource("16_pub14")]
-transform = Transform3D(-1.0000001, -1.4901161e-08, -7.4505806e-08, -8.940697e-08, 0.25881898, 0.96592593, -2.9802322e-08, 0.96592593, -0.25881904, -1.2744216, -8.9968876e-07, 4.6122622e-07)
-
-[node name="chains2" parent="_meshes/_background/chains/chains2/chains2/chains2/chains2" unique_id=1464196201 instance=ExtResource("16_pub14")]
-transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
-
-[node name="chains2" parent="_meshes/_background" unique_id=1224117862 instance=ExtResource("16_pub14")]
-transform = Transform3D(0.0040323497, -0.5334728, 0.52716, -0.30790988, 0.5008895, 0.50821245, -0.9514071, -0.16436706, -0.16224167, 4.568995, 0.93, -17.619638)
-
-[node name="chains2" parent="_meshes/_background/chains2" unique_id=695765854 instance=ExtResource("16_pub14")]
-transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
-
-[node name="chains2" parent="_meshes/_background/chains2/chains2" unique_id=2060716852 instance=ExtResource("16_pub14")]
-transform = Transform3D(-1.0000001, -1.4901161e-08, -7.4505806e-08, -8.940697e-08, 0.25881898, 0.96592593, -2.9802322e-08, 0.96592593, -0.25881904, -1.2744216, -8.9968876e-07, 4.6122622e-07)
-
-[node name="chains2" parent="_meshes/_background/chains2/chains2/chains2" unique_id=528286411 instance=ExtResource("16_pub14")]
-transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
-
-[node name="chains2" parent="_meshes/_background/chains2/chains2/chains2/chains2" unique_id=1416356919 instance=ExtResource("16_pub14")]
-transform = Transform3D(-1.0000001, -1.4901161e-08, -7.4505806e-08, -8.940697e-08, 0.25881898, 0.96592593, -2.9802322e-08, 0.96592593, -0.25881904, -1.2744216, -8.9968876e-07, 4.6122622e-07)
-
-[node name="chains2" parent="_meshes/_background/chains2/chains2/chains2/chains2/chains2" unique_id=2053331895 instance=ExtResource("16_pub14")]
-transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
-
 [node name="stair2" parent="_meshes/_background" unique_id=438503601 instance=ExtResource("9_wn6yb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02463037, -0.8604958, -20.152733)
+
+[node name="chains3" parent="_meshes/_background/stair2" unique_id=1968703535 instance=ExtResource("16_pub14")]
+transform = Transform3D(0.0040323795, 0.5074259, 0.55227685, -0.30790985, 0.5260787, -0.48209065, -0.951407, -0.16810752, 0.15836279, -4.593701, 1.790369, 2.5326996)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains3" unique_id=501797931 instance=ExtResource("16_pub14")]
+transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains3/chains2" unique_id=1561755205 instance=ExtResource("16_pub14")]
+transform = Transform3D(-1.0000001, -1.4901161e-08, -7.4505806e-08, -8.940697e-08, 0.25881898, 0.96592593, -2.9802322e-08, 0.96592593, -0.25881904, -1.2744216, -8.9968876e-07, 4.6122622e-07)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains3/chains2/chains2" unique_id=1624316783 instance=ExtResource("16_pub14")]
+transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains3/chains2/chains2/chains2" unique_id=628088917 instance=ExtResource("16_pub14")]
+transform = Transform3D(-1.0000001, -1.4901161e-08, -7.4505806e-08, -8.940697e-08, 0.25881898, 0.96592593, -2.9802322e-08, 0.96592593, -0.25881904, -1.2744216, -8.9968876e-07, 4.6122622e-07)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains3/chains2/chains2/chains2/chains2" unique_id=1464196201 instance=ExtResource("16_pub14")]
+transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
+
+[node name="chains4" parent="_meshes/_background/stair2" unique_id=1224117862 instance=ExtResource("16_pub14")]
+transform = Transform3D(0.0040323497, -0.5334728, 0.52716, -0.30790988, 0.5008895, 0.50821245, -0.9514071, -0.16436706, -0.16224167, 4.544365, 1.7904959, 2.5330944)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains4" unique_id=695765854 instance=ExtResource("16_pub14")]
+transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains4/chains2" unique_id=2060716852 instance=ExtResource("16_pub14")]
+transform = Transform3D(-1.0000001, -1.4901161e-08, -7.4505806e-08, -8.940697e-08, 0.25881898, 0.96592593, -2.9802322e-08, 0.96592593, -0.25881904, -1.2744216, -8.9968876e-07, 4.6122622e-07)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains4/chains2/chains2" unique_id=528286411 instance=ExtResource("16_pub14")]
+transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains4/chains2/chains2/chains2" unique_id=1416356919 instance=ExtResource("16_pub14")]
+transform = Transform3D(-1.0000001, -1.4901161e-08, -7.4505806e-08, -8.940697e-08, 0.25881898, 0.96592593, -2.9802322e-08, 0.96592593, -0.25881904, -1.2744216, -8.9968876e-07, 4.6122622e-07)
+
+[node name="chains2" parent="_meshes/_background/stair2/chains4/chains2/chains2/chains2/chains2" unique_id=2053331895 instance=ExtResource("16_pub14")]
+transform = Transform3D(-0.99999994, -7.725615e-08, 8.7410115e-09, -2.9802322e-08, 0.25881898, 0.9659258, -8.742276e-08, 0.96592575, -0.25881892, 7.7787857, -2.1846349e-08, 5.837788e-07)
 
 [node name="chains" parent="_meshes/_background/stair2" unique_id=1482329665 instance=ExtResource("16_pub14")]
 transform = Transform3D(-3.989142e-07, -10, -2.555994e-07, -2.9237165, -1.2779971e-07, 9.563047, -9.563047, 4.5621363e-07, -2.9237165, 5.6753645, -1.9395041, -2.0949059)
@@ -514,158 +819,6 @@ size = Vector3(100, 1, 150)
 transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, 0.34889433, -22.344723, 40.147087)
 size = Vector3(11.476482, 6.2745514, 13.448302)
 material = SubResource("FogMaterial_ivt4p")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/_background" unique_id=771385965]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, -40.418476, -29, 5.946)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D27" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=624318526]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 2.7561302)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D28" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=819143465]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 5.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D29" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=340383162]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 8.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D30" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1654334974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 11.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D31" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=406142475]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, 14.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D32" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1277540573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9073486e-05, 0, 17.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D33" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=881710339]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5258789e-05, 0, 20.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D34" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=371860847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 23.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D35" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=61424460]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D36" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=493950658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 29.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D37" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=807213136]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 32.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D38" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1558607079]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 35.75613)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D24" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=585380219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -36)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D22" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=333636135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -33)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D20" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1345077450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -30)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D18" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1846518292]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -27)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D16" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1410454287]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -24)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D14" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=318432469]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5258789e-05, 0, -21)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D12" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=203719188]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444092e-05, 0, -18)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D10" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=485882522]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14.999999)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D8" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1658774833]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.999999)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D7" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=327727972]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=2007303956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1832767908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D26" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1171735387]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687445, 0, -8.999999)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D19" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1027454122]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687452, 0, -27.000004)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=739333651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687443, 0, 0)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=545919456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687443, 0, -2.999999)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D6" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1572281771]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687445, 0, -5.999999)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D9" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=2039103982]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687445, 0, -11.999999)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D11" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1607635467]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687445, 0, -14.999999)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D13" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=414469020]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6874485, 0, -18)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D15" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=55227205]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687452, 0, -21)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D17" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1835254176]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687452, 0, -24)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D21" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=16223818]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687454, 0, -30)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D23" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=638822432]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687454, 0, -33)
-size = Vector3(10, 1, 1)
-
-[node name="CSGBox3D25" type="CSGBox3D" parent="_meshes/_background/CSGBox3D2" unique_id=1448450440]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.687454, 0, -36)
-size = Vector3(10, 1, 1)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 visible = false
