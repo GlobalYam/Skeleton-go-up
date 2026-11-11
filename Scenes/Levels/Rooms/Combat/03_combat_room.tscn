@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://d22fphrr00jg6" path="res://Assets/3D/asset_scenes/railing_partial.tscn" id="16_gy6s2"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="16_pub14"]
 [ext_resource type="PackedScene" uid="uid://bjyikkvbmr5fw" path="res://Assets/3D/asset_scenes/cathedral_bench.tscn" id="17_gy6s2"]
+[ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="18_gksmg"]
+[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="19_dq1yo"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_5w228"]
 
@@ -53,13 +55,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28208923, 27.557608)
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("4_pq36q")]
-transform = Transform3D(2, 0, -4.7683716e-07, 0, 2, 0, 4.7683716e-07, 0, 2, -5.9999986, 1.7929872, -45.234833)
+transform = Transform3D(2, 0, -4.7683716e-07, 0, 2, 0, 4.7683716e-07, 0, 2, -10, 1.793, -45.235)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=1669376351 instance=ExtResource("5_ivt4p")]
 transform = Transform3D(0.5, 0, 1.1920929e-07, 0, 0.5, 0, -1.1920929e-07, 0, 0.5, 0, 5, 0.17)
 
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("4_pq36q")]
-transform = Transform3D(2, 0, -4.7683716e-07, 0, 2, 0, 4.7683716e-07, 0, 2, 6.0000014, 1.7929872, -45.234833)
+transform = Transform3D(2, 0, -4.7683716e-07, 0, 2, 0, 4.7683716e-07, 0, 2, 10, 1.793, -45.235)
 
 [node name="RoomBanner" parent="Doors/Door2" unique_id=1758054609 instance=ExtResource("5_ivt4p")]
 transform = Transform3D(0.5, 0, 1.1920929e-07, 0, 0.5, 0, -1.1920929e-07, 0, 0.5, 0, 5, 0.17)
@@ -85,6 +87,31 @@ use_collision = true
 size = Vector3(50, 1, 45.5)
 
 [node name="_set_dressing" type="Node3D" parent="_meshes" unique_id=1240550006]
+
+[node name="cathedral_bench" parent="_meshes/_set_dressing" unique_id=2088050925 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 8.499997, 0, -7.0403004)
+
+[node name="cathedral_bench2" parent="_meshes/_set_dressing/cathedral_bench" unique_id=439022071 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="cathedral_bench2" parent="_meshes/_set_dressing/cathedral_bench/cathedral_bench2" unique_id=973438876 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9997025, 0, 16.999996)
+
+[node name="cathedral_bench2" parent="_meshes/_set_dressing/cathedral_bench/cathedral_bench2/cathedral_bench2" unique_id=1131283147 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="wall_window" type="CSGBox3D" parent="_meshes/_set_dressing" unique_id=1737026035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.69762e-06, 12.812466, 58.930492)
+material_override = ExtResource("11_ivt4p")
+use_collision = true
+size = Vector3(100, 84.62449, 5)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_meshes/_set_dressing/wall_window" unique_id=2102121051]
+transform = Transform3D(1, -8.742278e-08, -8.742278e-08, 8.742278e-08, -4.371139e-08, 1, -8.742278e-08, -1, -4.371138e-08, 3.3258402e-07, 14.916363, 3.8043175)
+operation = 2
+radius = 15.0
+height = 14.138184
+sides = 16
 
 [node name="banner" parent="_meshes/_set_dressing" unique_id=1898102527 instance=ExtResource("8_6uvc6")]
 transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, -25.21384, -1.1164408, 14.318722)
@@ -182,19 +209,6 @@ transform = Transform3D(20, 0, 0, 0, 20.000002, 0, 0, 0, 20, 25.8615, -28.9553, 
 [node name="pillar_03" parent="_meshes/_set_dressing" unique_id=2011256337 instance=ExtResource("7_5w228")]
 transform = Transform3D(-8.742276e-07, 0, 19.999996, 0, 20, 0, -19.999996, 0, -8.742276e-07, -23.786217, -28.9553, 58.570152)
 
-[node name="wall_window" type="CSGBox3D" parent="_meshes/_set_dressing" unique_id=1737026035]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.69762e-06, 38.830643, 58.930492)
-material_override = ExtResource("11_ivt4p")
-use_collision = true
-size = Vector3(100, 136.66084, 5)
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_meshes/_set_dressing/wall_window" unique_id=2102121051]
-transform = Transform3D(1, -8.742278e-08, -8.742278e-08, 8.742278e-08, -4.371139e-08, 1, -8.742278e-08, -1, -4.371138e-08, 3.3258402e-07, -11.101814, 3.8043175)
-operation = 2
-radius = 15.0
-height = 14.138184
-sides = 16
-
 [node name="pillar_08" parent="_meshes/_set_dressing" unique_id=1037770037 instance=ExtResource("7_5w228")]
 transform = Transform3D(-1, 0, -9.3780166e-08, 0, 0.38397977, 0, 8.742278e-08, 0, -1.07272, -4.5, 1.8, 11.9)
 
@@ -261,10 +275,27 @@ transform = Transform3D(-1.5, -4.052269e-08, -1.1535977e-07, 0, 1.426585, -0.428
 [node name="railing2" parent="_meshes/_set_dressing/railing8" unique_id=1776776205 instance=ExtResource("16_gy6s2")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.9999999, -2.9802322e-08, 0, 0, 0.9999999, 0, 1.1920929e-07, 2.3928602)
 
+[node name="Pot01Prop" parent="_meshes/_set_dressing" unique_id=1017159326 instance=ExtResource("18_gksmg")]
+transform = Transform3D(-0.4, 0, -6.039832e-08, 0, 0.7, 0, 6.039832e-08, 0, -0.4, 4.5, 1.5942894, 5.199155)
+
+[node name="Pot01Prop2" parent="_meshes/_set_dressing" unique_id=148381301 instance=ExtResource("18_gksmg")]
+transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.7, 0, -0.4, 0, -1.7484556e-08, -4.5, 1.594, 5.199455)
+
 [node name="_background" type="Node3D" parent="_meshes" unique_id=692926914]
 
-[node name="cathedral_bench" parent="_meshes/_background" unique_id=2088050925 instance=ExtResource("17_gy6s2")]
-transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -43, -29.5, -30)
+[node name="floor2" type="CSGBox3D" parent="_meshes/_background" unique_id=263266150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 8.29377)
+material_override = ExtResource("6_ewolu")
+use_collision = true
+size = Vector3(100, 1, 101.329956)
+
+[node name="FogVolume" type="FogVolume" parent="_meshes/_background" unique_id=1864016359]
+transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, 0.34889418, -22.344723, 11.46143)
+size = Vector3(11.476482, 6.2745514, 9.465103)
+material = SubResource("FogMaterial_ivt4p")
+
+[node name="cathedral_bench" parent="_meshes/_background" unique_id=1417853096 instance=ExtResource("17_gy6s2")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -43, -29.5, -37.915047)
 
 [node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench" unique_id=689966569 instance=ExtResource("17_gy6s2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
@@ -492,7 +523,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
 
 [node name="cathedral_bench2" parent="_meshes/_background" unique_id=1367257493 instance=ExtResource("17_gy6s2")]
-transform = Transform3D(1, 0, -1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 43, -29.5, -30)
+transform = Transform3D(1, 0, -1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 43, -29.5, -37.915047)
 
 [node name="cathedral_bench3" parent="_meshes/_background/cathedral_bench2" unique_id=2054386400 instance=ExtResource("17_gy6s2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
@@ -719,44 +750,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 [node name="cathedral_bench2" parent="_meshes/_background/cathedral_bench2/cathedral_bench4/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3/cathedral_bench3" unique_id=352896201 instance=ExtResource("17_gy6s2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.938118, 0, 0)
 
-[node name="pillar_01" parent="_meshes/_background" unique_id=1947093791 instance=ExtResource("7_5w228")]
-transform = Transform3D(-6.9, 0, -6.032172e-07, 0, 6.9, 0, 6.032172e-07, 0, -6.9, -6.500005, -29.8, -14.223179)
-
-[node name="pillar_03" parent="_meshes/_background/pillar_01" unique_id=448284739 instance=ExtResource("7_5w228")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
-
-[node name="pillar_03" parent="_meshes/_background/pillar_01/pillar_03" unique_id=1886415625 instance=ExtResource("7_5w228")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
-
-[node name="pillar_02" parent="_meshes/_background" unique_id=2125334842 instance=ExtResource("7_5w228")]
-transform = Transform3D(-6.9, 0, -6.032172e-07, 0, 6.9, 0, 6.032172e-07, 0, -6.9, 6.499995, -29.8, -14.223179)
-
-[node name="pillar_03" parent="_meshes/_background/pillar_02" unique_id=1086538513 instance=ExtResource("7_5w228")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
-
-[node name="pillar_03" parent="_meshes/_background/pillar_02/pillar_03" unique_id=1957907724 instance=ExtResource("7_5w228")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
-
-[node name="pillar_03" parent="_meshes/_background" unique_id=691683586 instance=ExtResource("7_5w228")]
-transform = Transform3D(-7.297097, 0, -6.379325e-07, 0, 7.297097, 0, 6.379325e-07, 0, -7.297097, -21.64727, -29.8, 14.32018)
-
-[node name="pillar_03" parent="_meshes/_background/pillar_03" unique_id=990334771 instance=ExtResource("7_5w228")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
-
-[node name="pillar_03" parent="_meshes/_background/pillar_03/pillar_03" unique_id=1881829216 instance=ExtResource("7_5w228")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
-
-[node name="pillar_04" parent="_meshes/_background" unique_id=738574244 instance=ExtResource("7_5w228")]
-transform = Transform3D(-7.297097, 0, -6.379325e-07, 0, 7.297097, 0, 6.379325e-07, 0, -7.297097, 21.647, -29.8, 14.32)
-
-[node name="pillar_03" parent="_meshes/_background/pillar_04" unique_id=912982630 instance=ExtResource("7_5w228")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
-
-[node name="pillar_03" parent="_meshes/_background/pillar_04/pillar_03" unique_id=674980928 instance=ExtResource("7_5w228")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
-
 [node name="stair2" parent="_meshes/_background" unique_id=438503601 instance=ExtResource("9_wn6yb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02463037, -0.8604958, -20.152733)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024630371, -0.8604958, -20.152733)
 
 [node name="chains3" parent="_meshes/_background/stair2" unique_id=1968703535 instance=ExtResource("16_pub14")]
 transform = Transform3D(0.0040323795, 0.5074259, 0.55227685, -0.30790985, 0.5260787, -0.48209065, -0.951407, -0.16810752, 0.15836279, -4.593701, 1.790369, 2.5326996)
@@ -809,16 +804,63 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6379864e-07, -1.7865255, -
 [node name="stair3" parent="_meshes/_background/stair2/stair3/stair3" unique_id=1388431899 instance=ExtResource("9_wn6yb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6379864e-07, -1.7865255, -5.340908)
 
-[node name="floor2" type="CSGBox3D" parent="_meshes/_background" unique_id=263266150]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 40.193)
-material_override = ExtResource("6_ewolu")
-use_collision = true
-size = Vector3(100, 1, 150)
+[node name="pillar_01" parent="_meshes/_background" unique_id=1947093791 instance=ExtResource("7_5w228")]
+transform = Transform3D(-6.9, 0, -6.032172e-07, 0, 6.9, 0, 6.032172e-07, 0, -6.9, -6.500005, -29.8, -14.223179)
 
-[node name="FogVolume" type="FogVolume" parent="_meshes/_background" unique_id=1864016359]
-transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, 0.34889433, -22.344723, 40.147087)
-size = Vector3(11.476482, 6.2745514, 13.448302)
-material = SubResource("FogMaterial_ivt4p")
+[node name="pillar_03" parent="_meshes/_background/pillar_01" unique_id=448284739 instance=ExtResource("7_5w228")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
+
+[node name="pillar_03" parent="_meshes/_background/pillar_01/pillar_03" unique_id=1886415625 instance=ExtResource("7_5w228")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
+
+[node name="pillar_02" parent="_meshes/_background" unique_id=2125334842 instance=ExtResource("7_5w228")]
+transform = Transform3D(-6.9, 0, -6.032172e-07, 0, 6.9, 0, 6.032172e-07, 0, -6.9, 6.499995, -29.8, -14.223179)
+
+[node name="pillar_03" parent="_meshes/_background/pillar_02" unique_id=1086538513 instance=ExtResource("7_5w228")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
+
+[node name="pillar_03" parent="_meshes/_background/pillar_02/pillar_03" unique_id=1957907724 instance=ExtResource("7_5w228")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
+
+[node name="pillar_03" parent="_meshes/_background" unique_id=691683586 instance=ExtResource("7_5w228")]
+transform = Transform3D(-7.297097, 0, -6.379325e-07, 0, 7.297097, 0, 6.379325e-07, 0, -7.297097, -21.64727, -29.8, 14.32018)
+
+[node name="pillar_03" parent="_meshes/_background/pillar_03" unique_id=990334771 instance=ExtResource("7_5w228")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
+
+[node name="pillar_03" parent="_meshes/_background/pillar_03/pillar_03" unique_id=1881829216 instance=ExtResource("7_5w228")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
+
+[node name="pillar_04" parent="_meshes/_background" unique_id=738574244 instance=ExtResource("7_5w228")]
+transform = Transform3D(-7.297097, 0, -6.379325e-07, 0, 7.297097, 0, 6.379325e-07, 0, -7.297097, 21.647, -29.8, 14.32)
+
+[node name="pillar_03" parent="_meshes/_background/pillar_04" unique_id=912982630 instance=ExtResource("7_5w228")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
+
+[node name="pillar_03" parent="_meshes/_background/pillar_04/pillar_03" unique_id=674980928 instance=ExtResource("7_5w228")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, -2)
+
+[node name="Arch" parent="_meshes/_background" unique_id=1690111666 instance=ExtResource("19_dq1yo")]
+transform = Transform3D(-7.438559e-07, 0, 3.5524294, 0, 23.86265, 0, -17.017437, 0, -1.5528164e-07, 49.13313, -29.44778, -40.280907)
+
+[node name="Arch2" parent="_meshes/_background/Arch" unique_id=264522229 instance=ExtResource("19_dq1yo")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.5797446, 0, 0.052896023)
+
+[node name="Arch2" parent="_meshes/_background/Arch/Arch2" unique_id=1471468952 instance=ExtResource("19_dq1yo")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.5797446, 0, -0.06499411)
+
+[node name="Arch2" parent="_meshes/_background/Arch/Arch2/Arch2" unique_id=455426806 instance=ExtResource("19_dq1yo")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -1.5797446, 0, 0.052896023)
+
+[node name="Arch2" parent="_meshes/_background" unique_id=823172292 instance=ExtResource("19_dq1yo")]
+transform = Transform3D(15.027661, 0, 1.4210855e-14, 0, 23.86265, 0, -5.0196958e-14, 0, 3.5524294, 37.664574, -29.448, 55.711227)
+visible = false
+
+[node name="wall_window" type="CSGBox3D" parent="_meshes/_background" unique_id=462586305]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 52.36845, 8.556484, 8.059132)
+material_override = ExtResource("11_ivt4p")
+use_collision = true
+size = Vector3(100, 76.112526, 5)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 visible = false

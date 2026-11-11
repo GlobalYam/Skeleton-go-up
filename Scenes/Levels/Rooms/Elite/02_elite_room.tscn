@@ -320,7 +320,7 @@ transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, -
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=1531621588]
 
 [node name="fog_plane" parent="_Meshes/_background" unique_id=837475757 instance=ExtResource("18_5134y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.5, 0)
 
 [node name="FogVolume" type="FogVolume" parent="_Meshes/_background" unique_id=1214704881]
 transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, 25.92279, -24.190666, -31.298208)

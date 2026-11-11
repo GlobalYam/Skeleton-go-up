@@ -7,4 +7,5 @@
 [node name="col" type="CSGBox3D" parent="." index="3" unique_id=1308102685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012207031, 0.37521097, 0)
 visible = false
+use_collision = true
 size = Vector3(4.719, 0.733, 0.605)
