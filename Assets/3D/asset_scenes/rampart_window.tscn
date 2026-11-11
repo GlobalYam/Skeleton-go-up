@@ -26,6 +26,7 @@ albedo_color = Color(0, 0, 0, 1)
 
 [node name="rampart_window" parent="." index="0" unique_id=397391381]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+cast_shadow = 0
 surface_material_override/0 = SubResource("StandardMaterial3D_ae80x")
 
 [node name="portal" type="MeshInstance3D" parent="." index="1" unique_id=1747950432]

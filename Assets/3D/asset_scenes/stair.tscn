@@ -11,7 +11,7 @@ use_collision = true
 size = Vector3(10, 0.62597656, 7.623932)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." index="2" unique_id=1559329909]
-transform = Transform3D(1, 1.7484552e-07, 3.82137e-15, -3.821371e-15, 4.371138e-08, -0.9999998, -1.7484555e-07, 0.9999998, 4.371138e-08, 6.6342386e-07, 0.0077193975, 2.3943076)
+transform = Transform3D(1, 1.7484552e-07, 3.82137e-15, -3.821371e-15, 4.371138e-08, -0.9999998, -1.7484555e-07, 0.9999998, 4.371138e-08, 0, 0.002, 2.434)
 visible = false
 use_collision = true
 size = Vector3(10, 0.62597656, 1.7961197)
