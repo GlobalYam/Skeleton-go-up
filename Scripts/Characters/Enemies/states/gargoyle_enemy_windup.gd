@@ -21,20 +21,21 @@ func exit():
 
 func physics_update(delta: float):
 	gargoyle.velocity = Vector3.ZERO
-
-	if player == null:
-		player = get_tree().get_first_node_in_group("player")
-	if player == null:
-		state_transitioned.emit(self, "enemyidle")
-		return
-
-	gargoyle.face_toward(player.global_position, delta)
+	var is_static := gargoyle.firing_mode == GargoyleEnemy.FiringMode.STATIC_DIRECTION
+	
+	if not is_static:
+		if player == null:
+			player = get_tree().get_first_node_in_group("player")
+		if player == null:
+			state_transitioned.emit(self, "enemyidle")
+			return
+		gargoyle.face_toward(player.global_position, delta)
 
 	timer += delta
 	if timer < gargoyle.stats.total.windup_time:
 		return
 
-	if not gargoyle.has_line_of_sight(player):
+	if not is_static and not gargoyle.has_line_of_sight(player):
 		state_transitioned.emit(self, "enemyidle")
 		return
 

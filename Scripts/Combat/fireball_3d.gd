@@ -10,7 +10,7 @@ extends Area3D
 ## Damage applied to the player. GargoyleEnemy.attack() overwrites this with its attack stat
 @export var damage := 1.0
 ## Seconds before an untouched fireball removes itself
-@export var lifetime := 6.0
+@export var lifetime := 9.0
 ## Seconds the impact burst and light remain after the flame is hidden
 @export var impact_lifetime := 0.4
 
@@ -24,6 +24,7 @@ var _impacted := false
 @onready var glow: OmniLight3D = $Glow
 @onready var burst: GPUParticles3D = $Burst
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var outer_flame: MeshInstance3D = $Visuals/OuterFlame
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -35,6 +36,13 @@ func launch(flight_direction: Vector3, attack_damage: float, shooter: Node3D) ->
 	direction = flight_direction.normalized()
 	if direction.is_zero_approx():
 		direction = Vector3.FORWARD
+	# The imported flame mesh points along its local +X axis. First aim local +Z
+	# at the trajectory, then rotate the mesh's +X axis onto that direction.
+	var up_axis := Vector3.UP
+	if absf(direction.dot(up_axis)) > 0.999:
+		up_axis = Vector3.FORWARD
+	var facing := Basis.looking_at(direction, up_axis, true)
+	outer_flame.global_basis = facing * Basis(Vector3.UP, PI / 2.0)
 	damage = attack_damage
 	source = shooter
 	monitoring = true

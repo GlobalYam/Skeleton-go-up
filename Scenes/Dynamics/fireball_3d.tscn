@@ -1,55 +1,48 @@
 [gd_scene format=3 uid="uid://cbmgjf1ldh8pa"]
 
-[ext_resource type="Script" uid="uid://o0vn1ub3f5kvu" path="res://Scripts/Combat/fireball_3d.gd" id="1_fireball"]
+[ext_resource type="Script" uid="uid://dfn2aokcqjxmk" path="res://Scripts/Combat/fireball_3d.gd" id="1_fireball"]
 [ext_resource type="ArrayMesh" uid="uid://c0gqaplsjdplm" path="res://Assets/3D/import/fireball/fireball_meshobj.obj" id="2_flame"]
 [ext_resource type="Shader" uid="uid://cswxldyo2itg4" path="res://Assets/3D/import/fireball/fireball_shader.tres" id="3_shader"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_flame"]
+render_priority = 0
 shader = ExtResource("3_shader")
 shader_parameter/color = Color(3.7598429, 1.2103559, 0, 1)
 shader_parameter/anim_speed = Vector2(0, 0.418)
 
 [sub_resource type="SphereMesh" id="SphereMesh_core"]
-radial_segments = 6
-rings = 6
 radius = 0.28
 height = 0.56
+radial_segments = 6
+rings = 6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_core"]
 shading_mode = 0
 albedo_color = Color(1, 0.55, 0.12, 1)
-emission_enabled = true
-emission = Color(1, 0.38, 0.04, 1)
-emission_energy_multiplier = 3.0
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_hit"]
-radius = 0.35
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ember"]
-shading_mode = 0
-transparency = 1
-vertex_color_use_as_albedo = true
-billboard_mode = 3
-albedo_color = Color(1, 0.55, 0.15, 1)
-emission_enabled = true
-emission = Color(1, 0.32, 0.02, 1)
-emission_energy_multiplier = 2.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_ember"]
-material = SubResource("StandardMaterial3D_ember")
-size = Vector2(0.08, 0.08)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_embers"]
 emission_shape = 1
 emission_sphere_radius = 0.16
 direction = Vector3(0, 1, 0)
-spread = 45.0
 initial_velocity_min = 0.25
 initial_velocity_max = 0.7
 gravity = Vector3(0, 0.5, 0)
 scale_min = 0.35
-scale_max = 1.0
 color = Color(1, 0.55, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ember"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.55, 0.15, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ember"]
+material = SubResource("StandardMaterial3D_ember")
+size = Vector2(0.08, 0.08)
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_burst"]
 emission_shape = 1
@@ -58,51 +51,53 @@ direction = Vector3(0, 1, 0)
 spread = 180.0
 initial_velocity_min = 2.0
 initial_velocity_max = 4.0
-gravity = Vector3(0, -2.0, 0)
+gravity = Vector3(0, -2, 0)
 scale_min = 0.5
 scale_max = 1.5
 color = Color(1, 0.6, 0.2, 1)
 
-[node name="Fireball3D" type="Area3D"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5134y"]
+height = 1.1989746
+
+[node name="Fireball3D" type="Area3D" unique_id=359246043]
 collision_layer = 0
 collision_mask = 3
 monitoring = false
 script = ExtResource("1_fireball")
 
-[node name="Visuals" type="Node3D" parent="."]
+[node name="Visuals" type="Node3D" parent="." unique_id=944494777]
 
-[node name="OuterFlame" type="MeshInstance3D" parent="Visuals"]
+[node name="OuterFlame" type="MeshInstance3D" parent="Visuals" unique_id=768977142]
 cast_shadow = 0
 mesh = ExtResource("2_flame")
 surface_material_override/0 = SubResource("ShaderMaterial_flame")
 
-[node name="Core" type="MeshInstance3D" parent="Visuals"]
+[node name="Core" type="MeshInstance3D" parent="Visuals" unique_id=364540140]
 mesh = SubResource("SphereMesh_core")
 surface_material_override/0 = SubResource("StandardMaterial3D_core")
 
-[node name="Embers" type="GPUParticles3D" parent="Visuals"]
+[node name="Embers" type="GPUParticles3D" parent="Visuals" unique_id=479560625]
 cast_shadow = 0
 amount = 16
 lifetime = 0.5
-local_coords = false
 process_material = SubResource("ParticleProcessMaterial_embers")
 draw_pass_1 = SubResource("QuadMesh_ember")
 
-[node name="Glow" type="OmniLight3D" parent="."]
+[node name="Glow" type="OmniLight3D" parent="." unique_id=1422664203]
 light_color = Color(1, 0.45, 0.1, 1)
 light_energy = 2.0
 omni_range = 4.0
 
-[node name="Burst" type="GPUParticles3D" parent="."]
+[node name="Burst" type="GPUParticles3D" parent="." unique_id=86271124]
 cast_shadow = 0
 emitting = false
 amount = 24
 lifetime = 0.4
 one_shot = true
 explosiveness = 1.0
-local_coords = false
 process_material = SubResource("ParticleProcessMaterial_burst")
 draw_pass_1 = SubResource("QuadMesh_ember")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("SphereShape3D_hit")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1499526436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.026977539, 0)
+shape = SubResource("CapsuleShape3D_5134y")

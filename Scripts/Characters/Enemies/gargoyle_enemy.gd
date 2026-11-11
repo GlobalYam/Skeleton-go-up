@@ -6,7 +6,11 @@ extends Enemy
 ## combat and windup states: it never navigates, never moves and never needs a floor.
 ## The shot itself lives here, where Enemy.attack() lives for melee enemies, so the recovery
 ## state can call it exactly like a weapon attack.
+enum FiringMode { TRACK_PLAYER, STATIC_DIRECTION}
 
+## Tracking aims at the player; Static Direction repeatedly fires along the
+## gargoyle root's placed +Z direction.
+@export var firing_mode: FiringMode = FiringMode.TRACK_PLAYER
 @export var fireball_scene: PackedScene = preload("res://Scenes/Dynamics/fireball_3d.tscn")
 ## Marker3D at the mouth. The model faces local +Z, so place it on the +Z side of the head
 @export var muzzle: Marker3D
@@ -17,7 +21,7 @@ extends Enemy
 ## Height above the player's origin that shots are aimed at. The player origin is at the feet
 @export var aim_height := 0.9
 ## Furthest horizontal distance the gargoyle will start a shot from
-@export var attack_range := 25.0
+@export var attack_range := 75.0
 ## Seconds between shots, counted from entering combat; the windup and recovery are added to it
 @export var attack_interval := 1.6
 ## How quickly the statue turns to face the player, in radians per second
@@ -27,6 +31,13 @@ extends Enemy
 @export var charge_fade := 0.15
 
 var _charge_tween: Tween
+var _static_firing_direction := Vector3(0.0, 0.0, 1.0)
+
+func _ready() -> void:
+	super._ready()
+	# The gargoyle model faces local +Z. Capture its placed world-facing direction
+	# once so later state changes cannot turn static shots toward the player.
+	_static_firing_direction = global_basis.z.normalized()
 
 func attack(direction: Vector3) -> void:
 	if fireball_scene == null:
@@ -36,14 +47,19 @@ func attack(direction: Vector3) -> void:
 		push_warning("Gargoyle %s has no muzzle marker" % name)
 		return
 
-	# Aim at the player's chest when possible. EnemyRecovery passes a direction from the
-	# gargoyle to the player; keep it as a fallback for a player that disappeared.
-	var target_position := global_position + direction
-	var player := get_tree().get_first_node_in_group("player") as Node3D
-	if player:
-		target_position = player.global_position + Vector3.UP * aim_height
-
-	var flight_direction := target_position - muzzle.global_position
+	
+	var flight_direction: Vector3
+	if firing_mode == FiringMode.STATIC_DIRECTION:
+		flight_direction = _static_firing_direction
+	else:
+		# EnemyRecovery passes a direction from the gargoyle to the player. Use
+		# the player's chest when available, and the passed direction as fallback.
+		var target_position := global_position + direction
+		var player := get_tree().get_first_node_in_group("player") as Node3D
+		if player:
+			target_position = player.global_position + Vector3.UP * aim_height
+		flight_direction = target_position - muzzle.global_position
+	
 	if flight_direction.is_zero_approx():
 		flight_direction = global_basis.z
 
