@@ -1,10 +1,10 @@
 # Combat
 
-Combat is a small, working melee pipeline: a weapon spawns a moving `Area3D`
-swing, the swing damages any body it overlaps, and a `HealthComponent` turns
-that damage into a hurt or death state. It is **not** a stat-driven combat
-system yet. The weapon always uses the same scene, reach, cooldown, and swing;
-equipment only changes the damage number.
+Combat has a working melee pipeline and one enemy projectile. Melee weapons
+spawn a moving `Area3D` swing; gargoyles launch `Fireball3D` projectiles. Both
+damage through `HealthComponent`, which sends characters to hurt or death
+states. Combat is **not** fully stat-driven: melee scene, reach, cooldown, and
+swing are fixed, while equipment primarily changes the damage value.
 
 This page describes the current source. For the intended weapon/effect model,
 see [Stats roadmap](stats-plan.md). For the player states that call into this
@@ -24,6 +24,8 @@ pipeline, see [Player](player.md).
 | `Scripts/Characters/Player/player_idle.gd` | `PlayerIdle` | Accepts attack input while standing |
 | `Scripts/Characters/Player/player_move.gd` | `PlayerMove` | Accepts attack input while moving |
 | `Scripts/Characters/Enemies/enemy_recovery.gd` | `EnemyRecovery` | Makes the enemy's one attack |
+| `Scripts/Combat/fireball_3d.gd` | `Fireball3D` | Gargoyle projectile movement, collision, damage, and impact cleanup |
+| `Scenes/Dynamics/fireball_3d.tscn` | — | Fireball mesh, particles, light, and hit area |
 
 The old `HitboxComponent`/`HurtboxComponent` scenes still exist under
 `Scenes/Components/`, but current characters do not use them for damage. The
@@ -56,7 +58,7 @@ HealthComponent.find_on(body)   (direct child only)
     │
     ▼
 HealthComponent.take_damage(amount)
-    │  current_health -= amount (never below 0)
+     │  current_health -= amount (can go below 0 on overkill)
     │  health_changed, hit
     │  at 0: died signal → StateMachine → PlayerDeath / EnemyDeath
     │        HitStopManager.hit_stop(0.02)
@@ -64,9 +66,32 @@ HealthComponent.take_damage(amount)
     │                      HitStopManager.hit_stop(0.02)
 ```
 
-Damage is instantaneous on overlap. There is no hit scan, projectile, attack
-wind-up for the player, block, dodge window, armour calculation, critical hit,
-or life steal.
+Melee damage is applied on overlap. Gargoyle fireballs travel to their first
+World or Player collision and damage the player on impact. There is no player
+projectile, block, dodge window, armour calculation, critical hit, or life steal.
+
+---
+
+## Gargoyle fireballs
+
+`GargoyleEnemy.attack()` creates a `Fireball3D` at the mouth marker after the
+enemy's windup. Tracking mode aims toward the player's chest; static-direction
+mode uses the gargoyle instance's captured facing and does not require a target.
+Both use the regular windup/recovery state flow.
+
+| Setting | Current value / behavior |
+| --- | --- |
+| Scene and script | `Scenes/Dynamics/fireball_3d.tscn`, `Scripts/Combat/fireball_3d.gd` |
+| Collision | Layer `0`, mask `3` (World + Player); ignores enemies |
+| Speed and lifetime | 10 m/s and 9 s by default (about 90 m unobstructed) |
+| Damage | Gargoyle's `stats.total.attack`, delivered through `HealthComponent` |
+| Visual orientation | Flame points along its travel direction |
+| Collision result | First world/player collision ends the projectile; player hits take damage |
+
+The gargoyle's tracking range is 75 m. Static shots have no target-range or
+target-line-of-sight check, but still stop on world collision and expire after
+their lifetime. See [Enemies](enemies.md#gargoyle-firing-and-projectile) for
+firing modes and room configuration.
 
 ---
 
@@ -181,21 +206,21 @@ and reads max health and stance from the `StatsComponent` next to it.
 
 | Member | What it does |
 | --- | --- |
-| `current_health` | Health left, between 0 and `stats.total.max_health` |
+| `current_health` | Health left; starts at max, but overkill can make it negative |
 | `fill()` | Sets health to full. `Player._ready()` and `Enemy._ready()` call it once max health is known |
 | `take_damage(amount)` | See below. Ignored once dead |
 | `heal(amount)` | Adds health, never above max. Ignored once dead. Nothing calls it yet |
 | `is_dead()` | `current_health <= 0` |
 | `health_changed(current, max_health)` | After every change to current or max health. The HUD listens |
-| `hit(amount)` | Every hit that got through. Nothing listens yet |
+| `hit(amount)` | Every hit that got through; connected damage-number components display it |
 | `staggered` | Enough damage to interrupt the owner, see [Stance](#stance). Not sent for a killing hit |
 | `died` | Once, when health reaches 0. The `StateMachine` switches to its death state |
 
 `take_damage(amount)`:
 
-1. Subtracts `amount` from `current_health`, stopping at 0.
+1. Subtracts `amount` from `current_health`; it does not clamp overkill to 0.
 2. Logs the hit to `DebugUI`.
-3. Emits `health_changed` and `hit`.
+3. Plays the hit sound, flashes the character, and emits `health_changed` and `hit`.
 4. At zero health emits `died`, calls `HitStopManager.hit_stop(0.02)` and stops.
    The character's `StateMachine` switches to its death state.
 5. Otherwise applies the stance rule; on a stagger emits `staggered` and calls
@@ -245,7 +270,8 @@ Enemy hurt and death are described in [Enemies](enemies.md). For combat
 purposes:
 
 - every hit that emits `staggered` sends the enemy to `EnemyHurt` (unless it is already hurt);
-- the bat's hurt stun is 0.15 s; the ghost uses the 1.0 s default;
+- the bat's hurt stun is 0.15 s, the gargoyle uses 0.3 s, and the ghost uses
+  the 1.0 s default;
 - reaching zero health sends the enemy to `EnemyDeath` from any state;
 - `EnemyDeath` emits `killed`, removes collision, awards cash, and frees the
   body after a delay.
@@ -267,8 +293,9 @@ HitStopManager.hit_stop(0.02)
 ```
 
 This freezes **all** scaled gameplay, not just the attacker or victim. The
-shake is positional noise on the Phantom Camera rig. There is no hit flash,
-knockback, damage number, or hit sound.
+shake is positional noise on the Phantom Camera rig. Hits also play an audio
+effect and flash the character; connected `DamageNumberComponent` nodes display
+damage values. There is no knockback.
 
 The hit-stop timer ignores time scale, so it ends in real time. Two overlapping
 hit stops both run their own coroutines; the last one to finish sets
@@ -336,7 +363,7 @@ No code changes are needed to tune the existing numbers:
 | Spawn distance / forward speed / tint | `WeaponComponent` on the character |
 | Swing shape, lifetime, sprite frames | `Scenes/Dynamics/Attack.tscn` and `attack.gd` defaults |
 | Player base damage / health / speed | `Resources/Characters/Player/average_skeleton.tres` |
-| Bat and ghost health, speed, damage, timings | `Resources/Characters/Enemy/*.tres` |
+| Bat, ghost, and gargoyle health, speed, damage, timings | `Resources/Characters/Enemy/*.tres` |
 | Stagger threshold | `CharacterStats.stance`, in the character's `.tres` |
 | Enemy cash reward | `cash_reward` on the enemy scene |
 | Hit-stop duration | Hardcoded `0.02` in `HealthComponent.take_damage()` |
@@ -350,21 +377,23 @@ system.
 
 ## Verifying combat
 
-1. Start the game. The hub has no item pickups, so the player starts unarmed
-   unless a save has equipment.
-2. Enter the hub door and follow doors until a combat room with a bat appears
-   (combat rooms 04–06).
+1. Start the game and enter the hub door.
+2. Enter any combat room with an `EnemySpawnArea`; bats spawn based on current
+   floor and depth. Elite rooms may also spawn ghosts, and selected rooms include
+   authored gargoyles.
 3. Hit the bat three times with the sword (5 health, 2 damage per hit). Without
    equipment it takes five hits (1 damage).
 4. Confirm the bat enters hurt, dies, awards cash, and the room opens doors.
 5. Pause during a swing and wait: the swing is freed while paused even though
    the screen is frozen.
-6. Open the debug console to see `Attack Confirm`, `Hit for`, and hit-stop
-   camera messages. See [UI](ui.md#debug-console).
+6. In a gargoyle room, test a player-tracking instance and a static-direction
+   instance. Confirm a fireball damages the player, stops on world geometry, and
+   visually points along its path. See [Enemies](enemies.md#gargoyle-firing-and-projectile)
+   for mode settings and [UI](ui.md#debug-console) for the debug console.
 
-The ghost scene uses the same pipeline but is not placed in any current room.
-Its 5 stance means it does not stagger until it has taken 5 damage, and its
-15 health and 5 attack make it much tougher than the bat.
+The ghost scene uses the same melee pipeline and can be spawned as an elite-room
+extra at qualifying depths. Its 5 stance means it does not stagger until it has
+taken 5 damage, and its 15 health and 5 attack make it much tougher than the bat.
 
 ---
 
@@ -373,12 +402,14 @@ Its 5 stance means it does not stagger until it has taken 5 damage, and its
 - Equipped weapons do not change reach, cooldown, swing, or visuals.
 - Attack speed, size, defence, crit, i-frames, and life steal are unused.
 - No blocking, dodging, parrying, knockback, or damage types.
-- No enemy health bar or damage numbers.
+- No enemy health bars; damage numbers are shown by the connected
+  `DamageNumberComponent`.
 - Attacks can hit unintended characters on layers 1–5.
 - Timers expire during pause.
-- Player and enemy attacks use the same red/white swing sprite with only a tint
-  difference.
-- No sound or hit VFX beyond the sprite and camera shake.
+- Player and melee enemy attacks use the same red/white swing sprite with only a
+  tint difference. Gargoyles use a separate fireball visual and impact burst.
+- Hits play a sound and flash the character; damage numbers and camera shake
+  provide additional feedback.
 
 The full register is in [Known problems](known-problems.md).
 

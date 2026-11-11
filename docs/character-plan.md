@@ -5,11 +5,11 @@ strategies, health, attacking, hit feedback and the state machine. It builds on
 the [stats plan](stats-plan.md), which covers items, rings and strategies, and
 changes where some of that plan's pieces live.
 
-This started as a plan, not a description of working code. Agreed 2026-10-23 on
-branch `StrategySystem`. Most of the shared stat, health, weapon and state-machine
-pieces are now in the `Chest` worktree: `CharacterStats`, `StatsComponent`, and
-the shared components exist. The plan still describes the target design and the
-remaining chunks. For what the code does today, read [Combat](combat.md),
+This started as a plan, not a description of working code. Most of the shared
+stat, health, and state-machine foundation is now implemented in the project:
+`CharacterStats`, `StatsComponent`, and the shared components exist. This page
+still describes the target design for weapons and other remaining chunks. For
+what the code does today, read [Combat](combat.md),
 [Player](player.md), [Enemies](enemies.md) and [Save and stats](save-and-stats.md).
 
 ---

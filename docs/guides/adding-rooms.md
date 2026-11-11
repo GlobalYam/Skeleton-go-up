@@ -272,22 +272,24 @@ For a combat test, place at least one bat and two doors.
 
 Loot is data-driven, not placed by hand:
 
-1. Add `ItemSpawnMarkers` and at least one `Marker3D`.
+1. Add `ItemSpawnMarkers` and at least one `Marker3D` for the reward spawn.
 2. Create or edit the room's `RoomData` resource.
 3. Put item resources into `loot_table`.
-4. Set `loot_count` (default `1`).
+4. Choose `loot_mode`: `PICKUPS` uses `loot_count`; `CHEST` uses
+   `loot_choice_count`.
 
 `BaseRoom._spawn_room_loot()` runs on room clear:
 
-- it picks from `loot_table` **with replacement**, so duplicates are possible;
-- it spawns at most `min(loot_count, marker_count)` items;
+- in `PICKUPS` mode it picks with replacement and spawns at most
+  `min(loot_count, marker_count)` items;
+- in `CHEST` mode it creates a `LootChest` with up to `loot_choice_count`
+  distinct offers at the first marker; the player selects one;
 - an empty table logs "Loot table is empty!" and spawns nothing;
 - a missing `RoomData` logs "RoomData is missing!" and spawns nothing.
 
-The treasure room has 11 table entries but one marker and `loot_count = 1`, so it
-spawns exactly one item. See
-[NP-009](../known-problems.md#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one).
-If you want more loot, increase both the marker count and `loot_count`.
+The current treasure room uses `CHEST` mode, has all 14 items in its table, and
+offers three choices by default. One marker is sufficient for a chest. For
+pickup mode, add markers and raise `loot_count` to spawn more items.
 
 Loot belongs to the room resource, not the scene. A copy of the treasure scene
 with the same `RoomData` uses the same table. Conversely, a new resource can point

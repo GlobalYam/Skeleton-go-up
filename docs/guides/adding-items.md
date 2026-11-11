@@ -193,11 +193,10 @@ Creating the `.tres` does not place it anywhere. Use one of the current paths.
 
 ### A. Hub pickup
 
-The hub has 12 hand-placed pickups. They respawn every time the hub is recreated;
-there is no "already taken" flag.
+The current hub has no free `ItemPickup` instances. To add a hand-placed pickup:
 
 1. Open `Scenes/Levels/hub.tscn`.
-2. Select the `Items` node under the hub root.
+2. Select the hub root or an appropriate dressing node.
 3. Right-click → **Instantiate Child Scene…** and choose
    `Scenes/Items/item_pickup.tscn`.
 4. Rename the instance, for example `CrownPickup`.
@@ -211,7 +210,8 @@ there is no "already taken" flag.
 the bag. If the bag is full, the pickup is rejected and only the debug console
 shows "Backpack full".
 
-See [NP-018](../known-problems.md#np-018-hub-pickups-respawn-and-duplicate-items-can-be-farmed).
+Any hand-placed hub pickup respawns when the hub scene is recreated. Do not add
+free pickups unless that repeatable source is intended.
 
 ### B. Room loot table
 
@@ -221,31 +221,39 @@ See [NP-018](../known-problems.md#np-018-hub-pickups-respawn-and-duplicate-items
 3. Add an array element and drag the item resource into it.
 4. Save the resource.
 
-The room must have `ItemSpawnMarkers` with direct `Marker3D` children. Loot spawns
-when the room clears. The treasure room currently has 11 entries, one marker, and
-`loot_count = 1`, so it spawns exactly one item from the table. To spawn more:
+Loot spawns when the room clears. The current treasure resource uses
+`loot_mode = CHEST`, has all 14 item resources in `loot_table`, and offers three
+distinct choices by default. The player chooses one item from the chest. Add the
+new resource to that table to make it obtainable there.
+
+For a room using `loot_mode = PICKUPS`, the scene needs `ItemSpawnMarkers` with
+direct `Marker3D` children. `loot_count` is capped by the marker count. To spawn
+more pickup-mode items:
 
 1. Open the room scene.
 2. Duplicate `ItemSpawnMarkers/ItemSpawn` so there is one marker per item.
 3. Set `loot_count` on the `RoomData` to the number of markers you want to use.
 4. Save both.
 
-Selection is uniform **with replacement**: duplicates are possible, and adding the
-same resource twice increases its chance. There is no weight field. See
-[NP-009](../known-problems.md#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one).
+Pickup-mode selection is uniform **with replacement**: duplicates are possible,
+and adding the same resource twice increases its chance. Chest mode filters
+duplicate IDs from its offers. There is no weight field.
 
 Any room with markers and a table can drop loot, not only the treasure room.
 Combat rooms currently have empty tables.
 
 ### C. Shop
 
-There is no shop. The shopkeeper in the hub only plays dialogue, cash has no
-spending path, and the `SHOP` room type is never selected. Cash is intended to
-be stored only on `PlayerStats.cash`; the current player still has a duplicate
-cash field and invalid `stats.cash` access. Do not build content that assumes a
-purchase path exists until the chest/shop runbook is implemented. See
-[NP-025](../known-problems.md#np-025-there-is-no-shop) and the
-[chest/shop runbook](shop-inventory-and-chest-loot.md).
+The hub shop is functional and spends saved `PlayerStats.cash`. To add an item:
+
+1. Open `Resources/Shop/hub_stock.tres`.
+2. Add a `ShopStockEntry` to `entries` and assign the item's `ItemData` resource.
+3. Set `price`; leave `stock = -1` for unlimited stock or set a finite count.
+4. Save the resource and test a purchase through the shopkeeper.
+
+There is no generated `SHOP` room, and selling/upgrading are not implemented.
+See [Inventory](../inventory.md#hub-shop) and the historical
+[chest/shop runbook](shop-inventory-and-chest-loot.md) for background.
 
 ### D. Direct placement in a run room
 

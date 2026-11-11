@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_tw0f7"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="4_0jnva"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="4_6ghrq"]
-[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="5_4vpxw"]
+[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/gargoyle_enemy.tscn" id="5_4vpxw"]
+[ext_resource type="PackedScene" uid="uid://0sxs234fs22q" path="res://Scenes/Characters/Props/gargoyle_statue.tscn" id="5_gstatue"]
 [ext_resource type="PackedScene" uid="uid://5dtfjrd0r5cp" path="res://Assets/3D/asset_scenes/rampart_wall.tscn" id="7_ict1k"]
 [ext_resource type="PackedScene" uid="uid://gjjcivv14o5q" path="res://Assets/3D/asset_scenes/rampart_tower.tscn" id="8_f86ld"]
 [ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="12_064u1"]
@@ -334,23 +335,23 @@ material = SubResource("FogMaterial_guj5u")
 
 [node name="_Enemies" type="Node3D" parent="." unique_id=362435584]
 
-[node name="Gargoyle3" parent="_Enemies" unique_id=1893705120 instance=ExtResource("5_4vpxw")]
+[node name="platform" parent="_Enemies" unique_id=236796796 instance=ExtResource("13_0jnva")]
+transform = Transform3D(-0.25000003, 0, 2.1871529e-08, 0, 0.25, 0, -2.1871529e-08, 0, -0.25000003, 2.9865642, 0.04197657, -12.002467)
+
+[node name="platform2" parent="_Enemies" unique_id=1595994685 instance=ExtResource("13_0jnva")]
+transform = Transform3D(0.25000003, 0, -1.4551915e-11, 0, 0.25, 0, 1.4551915e-11, 0, 0.25000003, 0, 0.45001453, 42.834377)
+
+[node name="platform3" parent="_Enemies" unique_id=963370700 instance=ExtResource("13_0jnva")]
+transform = Transform3D(-0.25000003, 0, 2.1871529e-08, 0, 0.25, 0, -2.1871529e-08, 0, -0.25000003, -3.0134358, 0.04197657, -12.118467)
+
+[node name="Gargoyle3" parent="_Enemies" unique_id=1893705120 instance=ExtResource("5_gstatue")]
 transform = Transform3D(-0.99999976, 0, 0.0006612221, 0, 1, 0, -0.0006612221, 0, -0.99999976, -0.013379812, 0.74260116, 43.247227)
 
-[node name="platform" parent="_Enemies/Gargoyle3" unique_id=1595994685 instance=ExtResource("13_0jnva")]
-transform = Transform3D(-0.24999997, 0, -0.00016530554, 0, 0.25, 0, 0.00016530554, 0, -0.24999997, -0.013106825, -0.29258662, 0.41285706)
-
 [node name="Gargoyle4" parent="_Enemies" unique_id=1242277135 instance=ExtResource("5_4vpxw")]
-transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, -3.000056, 0.3345632, -12.531316)
-
-[node name="platform" parent="_Enemies/Gargoyle4" unique_id=963370700 instance=ExtResource("13_0jnva")]
-transform = Transform3D(-0.24999997, 0, -0.00016530554, 0, 0.25, 0, 0.00016530554, 0, -0.24999997, -0.013106825, -0.29258662, 0.41285706)
+transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, -3.000056, 0.17202061, -12.531316)
 
 [node name="Gargoyle5" parent="_Enemies" unique_id=1911705053 instance=ExtResource("5_4vpxw")]
-transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, 2.999944, 0.3345632, -12.415316)
-
-[node name="platform" parent="_Enemies/Gargoyle5" unique_id=236796796 instance=ExtResource("13_0jnva")]
-transform = Transform3D(-0.24999997, 0, -0.00016530554, 0, 0.25, 0, 0.00016530554, 0, -0.24999997, -0.013106825, -0.29258662, 0.41285706)
+transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, 2.999944, 0.24255544, -12.415316)
 
 [node name="training_dummy" parent="_Enemies" unique_id=793531259 instance=ExtResource("12_064u1")]
 transform = Transform3D(1.7320505, 0, 1.0000005, 0, 2, 0, -1.0000005, 0, 1.7320505, -2.7523432, 2.861023e-06, 37.76093)

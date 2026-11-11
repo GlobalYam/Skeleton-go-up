@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://cwqkt6n62onxr" path="res://Assets/3D/asset_scenes/pillar_destroyed.tscn" id="4_gbvvc"]
 [ext_resource type="PackedScene" uid="uid://45ew17o42l0y" path="res://Assets/3D/asset_scenes/pillar_damaged.tscn" id="5_0cp3m"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="5_de8hr"]
-[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="6_k4ukw"]
+[ext_resource type="PackedScene" uid="uid://0sxs234fs22q" path="res://Scenes/Characters/Props/gargoyle_statue.tscn" id="6_k4ukw"]
+[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/gargoyle_enemy.tscn" id="12_0cp3m"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
@@ -205,3 +206,23 @@ size = Vector3(3.5525055, 3.6883545, 1)
 [node name="CSGBox3D3" type="CSGBox3D" parent="_Collission/StaticBody3D/CSGBox3D2" unique_id=1239649722]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5500715, 0, -1.2853203)
 size = Vector3(3.5525055, 3.6883545, 1)
+
+[node name="Gargoyles" type="Node3D" parent="." unique_id=374530737]
+
+[node name="GargoyleEnemy" parent="Gargoyles" unique_id=996385292 instance=ExtResource("12_0cp3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5576687, 1.0223894, 5.0779557)
+firing_mode = 1
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
+
+[node name="GargoyleEnemy2" parent="Gargoyles" unique_id=1217642007 instance=ExtResource("12_0cp3m")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5576687, 1.0223894, -5.584354)
+despawn_when_room_cleared = true
+
+[node name="GargoyleEnemy3" parent="Gargoyles" unique_id=431681178 instance=ExtResource("12_0cp3m")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -7.249548, 1.0223894, -5.584354)
+firing_mode = 1
+counts_toward_room_clear = false
+
+[node name="GargoyleEnemy4" parent="Gargoyles" unique_id=1015781293 instance=ExtResource("12_0cp3m")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -7.249548, 1.0223894, 5.6255097)

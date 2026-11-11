@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="2_7g5mi"]
 [ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_8mfbp"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_f8srw"]
-[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/Gargoyle.tscn" id="4_1jd5j"]
+[ext_resource type="PackedScene" uid="uid://ucubrdpd8tguk" path="res://Scenes/Characters/Props/gargoyle_statue.tscn" id="4_1jd5j"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/coffin_top.tscn" id="5_3ahrn"]
 [ext_resource type="PackedScene" uid="uid://ds2q41yclmw4t" path="res://Assets/3D/import/coffin/coffin_fabric_long.glb" id="6_f8srw"]
 [ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="8_d1llg"]

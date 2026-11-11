@@ -1,13 +1,14 @@
 # Chest-first implementation runbook
 
-> **What this is:** a step-by-step implementation guide for the treasure chest,
-> ground-item pickup and comparison, equipment-only inventory, optional backpack,
-> and the hub shop. It replaces the earlier, more abstract version of this guide.
+> **Status:** historical implementation proposal, not a current-state reference.
+> It describes proposed treasure chest, ground-item pickup/comparison,
+> equipment-only inventory, optional backpack, and hub shop work. Check the live
+> source before following any step; some foundations and fixes have since landed.
 >
-> **No game code has been changed to write this document.** Code blocks marked
-> **already implemented** mirror the current source. All other code blocks are
-> proposed changes for you to apply in the editor. The document itself changes
-> documentation only.
+> The cash single-source repair in the old Step 4.1 is already implemented:
+> cash lives on `PlayerStats.cash`, and the player loads/saves it. Do not apply
+> that old repair again. Treasure-room chests and a stock-backed hub shop now
+> exist; there is still no generated `SHOP` room, selling, or item-upgrade path.
 >
 > **Implementation order:** **chest → ground pickup → equipment-only inventory →
 > shop**. The chest comes first because it exercises the complete
@@ -18,11 +19,10 @@
 > deliberate. Do not build a temporary bag-only chest first; you would have to
 > rewrite it when equipment-only mode arrives.
 >
-> **If you are implementing now, first repair the cash path in Step 4.1, then
-> finish Phase 1, Step 1.2.** The cash work is a repair of existing source, not a
-> shop feature: enemy rewards currently do not increase cash, and
-> `Player.spend_cash()` is invalid. Section 0 records the current checkpoint, the
-> new stat contract, and the rules that keep the phases consistent.
+> **If implementing this proposal now, first audit the current inventory and
+> cash source.** Cash repair is complete, but the later proposed chest, pickup,
+> equipment-only UI, and shop steps may not match current code. Section 0 below
+> is a historical checkpoint; it is retained for context, not as a current audit.
 
 ---
 
@@ -30,12 +30,10 @@
 
 ### 0.1 Current checkpoint
 
-This checkpoint was audited against the current `Chest` worktree at `HEAD
-39dba28` (`Merge branch 'main' into Chest`). The working tree was clean and the
-`CharacterStats` / `StatsComponent` / strategy migration was already merged.
-The earlier startup-crash checkpoint is stale: `Player._ready()` no longer reads
-`stats.cash`, so the project now gets past startup. Cash is still broken, but it
-fails quietly rather than crashing at launch.
+This checkpoint was audited against an older `Chest` branch snapshot and is not
+the current repository state. The current project has a single `PlayerStats.cash`
+owner and a successful headless boot. Treat the detailed status lists in this
+section as historical notes until they are rechecked against the current source.
 
 The important distinction for this runbook is:
 

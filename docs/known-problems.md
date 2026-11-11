@@ -1,11 +1,9 @@
 # Known problems
 
-This is the current issue register for the repository. It replaces the old
-`P###` register, which was written against a much earlier build and contained
-claims that no longer apply. Every entry here was re-derived from source in the
-current `Chest` worktree, `HEAD` `0c6134b`, on Godot 4.7.2. The worktree is
-mid-migration, so entries that describe the cash/startup regression are marked
-as such rather than treated as finished behaviour.
+This is the issue register for the current project. It includes findings from
+older audits, so use each entry's status and the current source rather than
+assuming every historical issue is still open. The present project is on Godot
+4.7.2; a headless boot loads 16 room resources and 14 item resources.
 
 The register is intentionally broader than a bug tracker. It includes missing
 features, content gaps, misleading UI, dead code, and constraints that will bite
@@ -44,9 +42,9 @@ loses a run.
 
 ### Status
 
-All entries are **Open** unless marked **Dormant**. Dormant means the code is
-currently unreachable in normal play, but it is still wrong and will matter if
-the path is enabled.
+Entries may be **Open**, **Partially resolved**, **Fixed**, or **Dormant**.
+Dormant means the code is currently unreachable in normal play, but may matter
+if the path is enabled. Fixed entries remain for link continuity.
 
 ### IDs
 
@@ -69,8 +67,13 @@ stable when linking to it.
 | Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-004](#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), [NP-017](#np-017-save-omits-volatile-state-and-stack-data), [NP-022](#np-022-a-restore-can-create-invisible-bag-slots), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-029](#np-029-cash-ownership-is-split-and-breaks-startup), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-saving-has-no-run-checkpoint), [NP-054](#np-054-saved-equipment-is-stored-by-slot-enum-number), [NP-055](#np-055-loading-used-to-replace-the-players-stats-object), [NP-056](#np-056-the-item-registry-holds-separate-copies-of-every-item), [NP-057](#np-057-stats-names-four-different-things) |
 | Repository hygiene | [NP-046](#np-046-main-menu-prints-a-hardcoded-developer-save-path), [NP-047](#np-047-a-committed-editor-temp-file-remains), [NP-048](#np-048-room-and-item-registry-order-is-filesystem-dependent) |
 
-Counts: **1 Critical, 15 High, 22 Medium, 18 Low**. NP-055 is fixed in this
-worktree and is not counted among the open issues.
+Several earlier findings have since been resolved: room population (NP-003),
+Combat 07 registration (NP-008), treasure chest rewards (NP-009), enemy
+collision layers (NP-010), player animation playback (NP-013), ring
+obtainability (NP-019), cash ownership (NP-029), and navigation-region coverage
+(NP-049). Their IDs remain for link continuity; their entries are marked
+**Fixed** below. A dedicated boss encounter, generated shop room, terminal win
+state, and run checkpoint are still missing; the hub shop is implemented.
 
 ---
 
@@ -85,16 +88,15 @@ worktree and is not counted among the open issues.
 | Evidence | **Source + reproduced** (death reloads the last save) |
 | Status | Open |
 
-`SaveManager` writes base player stats, equipped/stored item IDs, play time,
-cash (target: `PlayerStats.cash`), and two always-zero counters. It does not
+`SaveManager` writes base player stats, equipped/stored item IDs, cash, play time,
+and game statistics. It does not
 write current health, run depth, current room, enemy kills, or the fact that a
-run is active. The cash path is currently broken by the duplicate `Player.cash`
-and invalid `stats.cash` accesses, so even that field cannot round-trip until
-the stat-migration fix lands. `RunManager.end_run()` saves, resets depth, and
-reloads the game scene; `Player._ready()` then loads the last save.
+run is active. `PlayerStats.cash` is the cash source of truth and is included in
+the save. `RunManager.end_run()` saves, resets the run, and reloads the game
+scene; `Player._ready()` then loads the last save.
 
 There is no checkpoint, autosave, suspend, or resume path. A run is a single
-session. Death and quitting both discard it.
+session. Death reloads the last saved player data and does not resume the run.
 
 **Impact:** The core loop cannot be completed or resumed. Death loses the run
 (though `end_run()` saves the current inventory/cash snapshot), and a crash or
@@ -119,20 +121,19 @@ each run as disposable. A death reload preserves the snapshot written by
 | Evidence | **Reproduced** (depth 10–12 sequence) |
 | Status | Open |
 
-`RunManager.get_next_choices()` returns a random `BOSS` room whenever
-`next_depth >= max_depth` (`max_depth = 10`). After the boss door is entered,
-depth increments and the next choice is another boss. `Door3D.is_final_door` is
-set when the door is created at max depth but nothing reads it. There is no
-victory check, win screen, run summary, or return-to-hub door.
+`RunManager` uses `RunGenerationConfig.rooms_per_floor` (default 10) to schedule
+a boss, followed by post-boss treasure and the next floor. The legacy
+`max_depth` export and `Door3D.is_final_door` are not the current control path.
+There is no terminal victory check, win screen, or run summary.
 
-The boss room itself also contains no boss, so the "fight" is an empty room that
-immediately opens another boss door. See
+The boss room is populated by enemy spawns and authored gargoyles, but has no
+dedicated boss character. See
 [NP-039](#np-039-boss-elite-and-shop-rooms-have-no-encounters).
 
-**Impact:** A run never ends in success. The player can only die, quit, or keep
-walking through identical empty boss rooms forever.
+**Impact:** The floor schedule repeats indefinitely; the player has no victory
+state or final completion screen.
 
-**Workaround:** None. Stop at depth 10 if you want to pretend the run is over.
+**Workaround:** None in normal play. Treat a boss/floor cycle as a milestone.
 
 **Related:** [NP-003](#np-003-most-run-rooms-are-empty),
 [NP-040](#np-040-there-is-no-safe-way-to-leave-a-run).
@@ -146,21 +147,16 @@ walking through identical empty boss rooms forever.
 | Severity | **High** |
 | Area | Runs / content |
 | Evidence | **Reproduced** (run sequence; room scene inspection) |
-| Status | Open |
+| Status | **Fixed** |
 
-The scan finds 11 `RoomData` resources: hub, boss, six combat rooms, two elite
-rooms, and one treasure room. Only combat rooms **04, 05, and 06** contain an
-enemy (one bat each). Combat 01–03, elite 01–02, boss 01, and treasure 01 have
-no enemies, so `BaseRoom` clears them immediately on entry.
+The current pool loads 16 room resources. Combat, elite, and boss scenes have
+`EnemySpawnArea` nodes, so `BaseRoom` spawns enemies from the current floor and
+depth. Some rooms also contain authored gargoyles. The treasure room is
+intentionally enemy-free. The earlier claim that most run rooms were empty is
+obsolete.
 
-The first room of a run is a random combat room, including the three empty ones.
-Most of a run is therefore walking into an empty room, waiting for doors, and
-walking through one.
-
-**Impact:** No combat for most of a run; the "dungeon" is mostly empty rooms.
-
-**Workaround:** None in normal play. The room pool can be edited only by adding
-or removing content resources, not by weighting toward rooms 04–06.
+**Resolution:** Encounter spawning now covers the populated run-room types. A
+dedicated boss and terminal win state remain separate issues.
 
 **Related:** [NP-002](#np-002-boss-repeats-forever-and-there-is-no-win-state),
 [NP-039](#np-039-boss-elite-and-shop-rooms-have-no-encounters),
@@ -209,27 +205,21 @@ saving.
 
 | | |
 | --- | --- |
-| Severity | **High** |
+| Severity | **Medium** |
 | Area | Content |
 | Evidence | **Source + resource** |
-| Status | Open |
+| Status | **Partially resolved** |
 
-The room pool has a boss room, two elite rooms, and a `SHOP` enum value, but:
+Boss and elite rooms now have normal dynamic enemy spawns, and selected rooms
+contain authored gargoyles. Elite rooms can spawn ghosts at qualifying depths.
+There is still no unique boss character or bespoke elite encounter, and no
+`SHOP` room resource or scene. The hub has a working stock-backed shop.
 
-- `01_boss_room.tscn` has no enemy and no boss scene exists;
-- `01_elite_room.tscn` and `02_elite_room.tscn` have no enemies;
-- no `SHOP` room resource or scene exists;
-- the shopkeeper in the hub only talks.
+**Impact:** The rooms contain combat, but dedicated boss/elite systems and a
+generated shop room are still absent.
 
-The boss and elite rooms clear on entry. The shop room type is never selected by
-the weighted roll, so it cannot appear even if a resource were added without
-updating the roll.
-
-**Impact:** Three headline room types are placeholders: no boss fight, no elite
-fight, no shop.
-
-**Workaround:** None. Use combat rooms 04–06 for the only current enemy
-encounter.
+**Next step:** Add distinct boss/elite content and register a shop room if those
+features are in scope.
 
 **Related:** [NP-002](#np-002-boss-repeats-forever-and-there-is-no-win-state),
 [NP-003](#np-003-most-run-rooms-are-empty),
@@ -323,18 +313,12 @@ Combined with room 05's single marker, choice is unreliable.
 | Severity | **Medium** |
 | Area | Room content |
 | Evidence | **Source + resource** |
-| Status | Open |
+| Status | **Fixed** |
 
-`Scenes/Levels/Rooms/Combat/07_combat_room.tscn` exists and has the `BaseRoom`
-script, a spawn point, two door markers, and an item marker, but there is no
-`Resources/Rooms/Combat/07Combat.tres`. The pool is built from resources, not
-scene files, so the scene is never loaded.
+`Resources/Rooms/Combat/07Combat.tres` now registers
+`Scenes/Levels/Rooms/Combat/07_combat_room.tscn` in the room pool.
 
-**Impact:** Finished-looking content is invisible. It is a common source of
-"why does this room never appear?" confusion.
-
-**Workaround:** Create a `RoomData` resource pointing at the scene, with a unique
-`room_name`, under `Resources/Rooms/Combat/`.
+**Resolution:** Combat 07 is available through normal room generation.
 
 **Related:** [NP-038](#np-038-room-pool-has-an-inspector-scan-mismatch-and-includes-the-hub),
 [Adding a room](guides/adding-rooms.md).
@@ -348,22 +332,15 @@ scene files, so the scene is never loaded.
 | Severity | **Medium** |
 | Area | Loot / content |
 | Evidence | **Source + resource** |
-| Status | Open |
+| Status | **Fixed** |
 
-`01Treasure.tres` has an 11-entry `loot_table`, but the scene has one
-`ItemSpawnMarkers/ItemSpawn`, and `RoomData.loot_count` is left at its default
-of 1. `BaseRoom._spawn_room_loot()` loops
-`mini(loot_count, item_spawners.size())`, so exactly one random item drops.
+`01Treasure.tres` now uses `loot_mode = CHEST` and includes all 14 item
+resources. `BaseRoom` creates a `LootChest` at the room's marker; by default it
+offers three distinct choices, and the player selects one. `loot_count` applies
+to pickup-mode rooms, not this chest-mode room.
 
-The table also excludes the Hat, so the Hat cannot be found anywhere since the
-hub's test pickups were removed. The two rings are absent too.
-
-**Impact:** The treasure room looks like a loot table but behaves like a single
-random pickup. Players see one item and no indication that ten others were
-possible.
-
-**Workaround:** Increase `loot_count` and add item markers in the editor; the
-count is capped by the marker count.
+**Resolution:** The treasure room now presents a selectable chest reward. The
+offer count is configured by `loot_choice_count`.
 
 **Related:** [NP-018](#np-018-hub-pickups-respawn-and-duplicate-items-can-be-farmed),
 [NP-019](#np-019-rings-are-unobtainable),
@@ -404,15 +381,13 @@ away and back.
 | Evidence | **Source** |
 | Status | **Fixed** (2026-11-03): the door icon and `starting_room_data` were removed; the hub door is a plain `is_hub_door` trigger |
 
-The hub door exports `starting_room_data = 01Combat.tres`. `Door3D._ready()`
-uses it only to set the door icon. On entry, the hub branch calls
-`RunManager.start_new_run()`, which picks a random `COMBAT` room and ignores
-`starting_room_data`.
+The earlier hub door exposed `starting_room_data` and an icon even though
+`RunManager.start_new_run()` chooses a random `COMBAT` room. Those misleading
+properties have since been removed. The first room is still random among the
+combat resources, all of which now have enemy spawn areas.
 
-**Impact:** The door icon and resource imply a specific first room; the actual
-first room is random and can be one of the empty combat rooms.
-
-**Workaround:** None; treat the icon as decorative.
+**Resolution:** The unused target data and icon were removed; random starting
+combat room selection is the documented behavior.
 
 **Related:** [NP-003](#np-003-most-run-rooms-are-empty).
 
@@ -478,19 +453,14 @@ the problem occurs.
 | Severity | **Medium** |
 | Area | Enemies / rooms |
 | Evidence | **Source + resource** |
-| Status | Open |
+| Status | **Fixed** |
 
-Combat rooms 04, 05, and 06 contain a `NavigationRegion3D` with a baked mesh.
-The other run rooms do not. The current empty rooms have no enemies, so this is
-not visible, but any enemy added to them will fail to path. `EnemyCombat` will
-target the player, receive a next path position equal to its own position (or no
-useful path), and either stand still or log `look_at` errors.
+Current combat, elite, and boss room scenes with enemy spawn areas include a
+`NavigationRegion3D`. Stationary gargoyles retain a `NavigationAgent3D` for the
+shared `Enemy` base but do not request paths.
 
-**Impact:** A content author can place a working enemy scene in a new room and
-get an apparently brain-dead enemy.
-
-**Workaround:** Add and bake a `NavigationRegion3D` in every room that contains
-a chasing enemy.
+**Resolution:** The earlier three-room limitation is obsolete. New rooms still
+need a baked region if they contain chasing enemies.
 
 **Related:** [NP-024](#np-024-enemy-chase-can-spam-look-at-errors),
 [Adding a room](guides/adding-rooms.md).
@@ -536,24 +506,15 @@ as non-functional.
 | Severity | **High** |
 | Area | Physics / enemies |
 | Evidence | **Source + reproduced** (collision asymmetry) |
-| Status | Open |
+| Status | **Fixed** |
 
-Neither `bat_enemy.tscn` nor `ghost_enemy.tscn` overrides collision layers, so
-enemy bodies use the default layer 1 (World) and mask 1. The project defines
-layer 3 as Enemy but nothing uses it.
+Bat, ghost, and gargoyle scenes set `collision_layer = 4` (Enemy) and
+`collision_mask = 5` (World + Enemy). Fireballs use layer `0`, mask `3` (World
++ Player). The player's mask includes Enemy.
 
-The player is layer 2 with mask 125, which includes layer 1. Therefore:
-
-- the player is physically blocked by an enemy;
-- the enemy does not collide with the player, because its mask excludes layer 2;
-- attacks still connect because attack masks are independent.
-
-**Impact:** Enemies behave like world props for movement. They can be pushed
-into or through the player depending on direction, and any future layer-based
-query will miss them.
-
-**Workaround:** Set enemy bodies to layer 3 and mask World + Player (1 + 2 = 3)
-in the editor.
+**Resolution:** Enemy bodies now use the named Enemy layer consistently. Their
+body mask does not include Player, so body collision remains one-sided; attacks
+use independent area masks.
 
 **Related:** [NP-016](#np-016-attacks-can-damage-unintended-characters),
 [Enemies](enemies.md).
@@ -628,20 +589,14 @@ constant in the state if the intended duration is different.
 | Severity | **Medium** |
 | Area | Player presentation |
 | Evidence | **Source + reproduced** |
-| Status | Open |
+| Status | **Fixed** |
 
-The player scene contains an animated skeleton model, but the player scripts
-never call an `AnimationPlayer` or `AnimationTree`. Movement slides the model and
-rotates it with `look_at`; the dash spins it; death rotates the whole body. The
-attack is a separate sprite. There is no walk, idle, hurt, attack, or death
-animation playback.
+The player now has a `PlayerAnimation` controller and an active animation tree
+for locomotion and attack playback. This earlier finding no longer describes
+the current scene.
 
-The shopkeeper does play a taunt animation, and enemies use `EnemyAnimation`.
-
-**Impact:** The player looks like a sliding statue. Attack and damage have no
-character animation.
-
-**Workaround:** None without adding an animation controller.
+**Resolution:** Player animation playback is implemented. Individual animation
+coverage and tuning may still need iteration.
 
 **Related:** [Player](player.md), [Enemies](enemies.md#animation).
 
@@ -864,19 +819,21 @@ children of the character, matching the player and enemy scenes.
 | Severity | **Low** |
 | Area | UI / UX |
 | Evidence | **Source + reproduced** |
-| Status | Open |
+| Status | **Partially resolved** |
 
 The player aims with the mouse and the camera math, but there is no cursor
 reticle, aim arrow, attack arc, or range indicator. The source has a `TODO: aim
 arrow`.
 
-Interaction shows only a hand/button icon. There is no "Press E to pick up
-Sword" text, no target name, and no indication when multiple interactables
-overlap.
+Interaction now shows contextual text such as "Pick up Sword", "Open treasure
+chest", or "Browse wares". When areas overlap, the system chooses by priority
+and then distance, but it does not show the alternate targets.
 
-**Impact:** Aiming and interaction are guesswork, especially for new players.
+**Impact:** Aiming still lacks an indicator; overlapping interactables can still
+hide lower-priority choices.
 
-**Workaround:** Watch the swing sprite and the hand icon.
+**Workaround:** Use the contextual prompt and watch the swing sprite to judge
+aim direction.
 
 **Related:** [Player](player.md), [UI](ui.md#interaction).
 
@@ -891,20 +848,15 @@ overlap.
 | Severity | **Medium** |
 | Area | Items / content |
 | Evidence | **Source + resource** |
-| Status | Open |
+| Status | **Fixed** |
 
-The Health Ring (`id = 4`) and Attack Ring (`id = 5`) exist as stackable
-`EquipmentData` resources. They are not in the
-treasure room's 11-entry loot table, and not placed in any room. There is no shop.
+The Health Ring (`id = 4`) and Attack Ring (`id = 5`) are stackable
+`EquipmentData` resources and are now included in the treasure chest's 14-item
+loot table. The chest UI presents their icons even though the rings have no 3D
+pickup model.
 
-The rings also have no pickup model. Even if placed, they would use the empty
-`Model` holder unless a model is assigned.
-
-**Impact:** Two of the 14 item resources cannot be seen or used in normal play.
-The ring slots in the UI are effectively decorative.
-
-**Workaround:** Add them to a hub pickup or the treasure table in the editor.
-Assign a model or accept an invisible pickup.
+**Resolution:** Both rings can be selected from a treasure chest. They still
+have no 3D model for a hand-placed pickup or equipped appearance.
 
 **Related:** [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one),
 [Inventory](inventory.md).
@@ -918,16 +870,18 @@ Assign a model or accept an invisible pickup.
 | Severity | **Medium** |
 | Area | Content / economy |
 | Evidence | **Source + resource** |
-| Status | Open |
+| Status | **Partially resolved** |
 
-`RoomData.RoomType` includes `SHOP`, but there is no shop room resource or scene,
-and the weighted roll never returns `SHOP`. The hub shopkeeper only plays
-dialogue. Cash has no spending path.
+The hub now has a stock-backed `ShopPanel`: the shopkeeper opens it, the player
+can buy configured items with saved cash, and successful purchases save. There
+is still no shop room resource or scene, and the weighted room roll never
+returns `SHOP`. Selling and item upgrades are also absent.
 
-**Impact:** The shop room type, shopkeeper framing, and cash economy are
-unfinished. There is no way to convert cash into items or upgrades.
+**Impact:** The hub shop can convert cash into its configured items, but the
+generated shop-room type and broader economy are unfinished.
 
-**Workaround:** None.
+**Next step:** Add a `SHOP` `RoomData` and scene, and include the type in the
+weighted room schedule if a run-based shop is desired.
 
 **Related:** [NP-029](#np-029-cash-ownership-is-split-and-breaks-startup),
 [NP-039](#np-039-boss-elite-and-shop-rooms-have-no-encounters).
@@ -975,10 +929,8 @@ because it affects both content and enemy behaviour.
 | Evidence | **Source** |
 | Status | Open |
 
-The save stores base stats, equipped item IDs, stored item IDs, play time, and
-two always-zero counters. It is intended to store cash on `PlayerStats.cash`,
-but the current duplicate `Player.cash` and invalid `stats.cash` accesses break
-that path. It omits:
+The save stores base stats, cash on `PlayerStats.cash`, equipped and stored item
+IDs, play time, and two currently unpopulated counters. It omits:
 
 - current health;
 - run active flag, depth, and current room;
@@ -989,10 +941,10 @@ that path. It omits:
 
 **Impact:** Progress is lossy even when a save exists. A stack of rings becomes
 separate single rings or is lost if the bag fills. Reloading always heals the
-player to full; cash cannot currently round-trip because player startup aborts.
+player to full; cash itself is persisted.
 
-**Workaround:** Save only after arranging the inventory; do not rely on stacks
-or cash until the cash ownership fix lands. See
+**Workaround:** Save only after arranging the inventory; do not rely on stack
+quantities. See
 [Save and stats](save-and-stats.md).
 
 **Related:** [NP-022](#np-022-a-restore-can-create-invisible-bag-slots),
@@ -1453,26 +1405,15 @@ backs up the file. There is no way to recover in-game.
 | Severity | **High** |
 | Area | Save / economy |
 | Evidence | **Source + reproduced** (headless startup) |
-| Status | Open |
+| Status | **Fixed** |
 
-Cash has two competing owners in the current worktree:
+Cash is stored on `PlayerStats.cash`. `Player.get_cash()`, `add_cash()`,
+`spend_cash()`, and the save hooks use that saved base sheet; there is no
+duplicate `Player.cash` field or `StatsComponent.cash` access. The current
+headless project boot succeeds.
 
-- `PlayerStats.cash` is the intended saved field;
-- `Player.cash` is a duplicate local value;
-- `Player._ready()`, `add_cash()`, `spend_cash()`, and the save hooks read or
-  write `stats.cash` on the `StatsComponent`, which has no such property.
-
-`Player._ready()` aborts at `player_script.gd:31` with
-`Invalid access to property or key 'cash' on a base object of type
-'Node (StatsComponent)'`, before `_on_inventory_changed()` and `health.fill()`.
-The HUD also reads `player.cash`.
-
-**Impact:** The player cannot finish startup, so cash, equipment sync, save
-loading, and the rest of the game loop do not run. There is still no shop, so
-even after the fix cash has no spending path.
-
-**Workaround:** None in the current source. Apply Step 4.1 of the
-[chest/shop runbook](guides/shop-inventory-and-chest-loot.md#step-41--make-cash-single-source-on-the-saved-stats).
+**Resolution:** The single-source cash migration is complete. A full shop
+purchase flow remains a separate missing feature.
 
 **Related:** [NP-025](#np-025-there-is-no-shop),
 [NP-017](#np-017-save-omits-volatile-state-and-stack-data),
@@ -1546,9 +1487,8 @@ with no run active. There is still no checkpoint or run-state save.
 
 What survives a death is the last save made at `end_run()` or a hub quit. The
 run itself is lost, and items picked up during the run are saved only by that
-end-of-run snapshot. Anything changed after the last save is lost. Cash is
-intended to travel with that snapshot as `PlayerStats.cash`; the current
-duplicate `Player.cash`/`stats.cash` path breaks it.
+end-of-run snapshot. Anything changed after the last save is lost. Cash travels
+with the snapshot as `PlayerStats.cash`.
 
 **Impact:** "Lost on death" and "kept between runs" are decided by when the
 player last quit, not by a rule. The run-item and ring plans in
@@ -1752,14 +1692,14 @@ change non-documentation files.
 Some gaps are not defects; they are simply not built yet. They are listed here
 so the register does not imply the code is broken:
 
-- no audio system;
+- no complete music/audio coverage (the audio manager and some sound effects exist);
 - no controller support;
 - no localization;
 - no accessibility options;
 - no pause-time settings menu;
 - no minimap or objective UI;
-- no shop, upgrades, or meta-progression;
-- no boss, elite, or ranged enemy;
+- no generated shop room, selling, item upgrades, or meta-progression (the hub shop works);
+- no dedicated boss character or bespoke elite encounter (gargoyle ranged enemies exist);
 - no victory state;
 - no run save/resume.
 
@@ -1778,11 +1718,11 @@ The previous docs described a different build. These claims are **not** current:
 | There is no inventory UI | Inventory, equipment, tooltips, and equip/unequip work |
 | The debug console is visible by default | Hidden (`visible = false`) |
 | Save version is 4 | Save version is **6** |
-| Project is on `Inventory` at `db7773e` | `Chest` worktree at `HEAD` `0c6134b` |
-| Enemies were removed from every room | Bat is in combat rooms 04–06 |
+| Project is on `Inventory` at `db7773e` | Current branch/commit are read from Git; this register avoids pinning to a snapshot |
+| Enemies were removed from every room | Combat, elite, and boss rooms have dynamic spawn areas; selected rooms also contain gargoyles |
 | Combat rooms use `SpawnPosition` and spawn the player at the origin | All current rooms use `SpawnPoint` |
-| There is no loot | Treasure room spawns one item; hub has 12 pickups |
-| The run reaches a boss and ends | Boss repeats forever; no win state |
+| There is no loot | Treasure room spawns a chest with three choices by default; hub has no free pickups |
+| The run reaches a boss and ends | Ten-room floor cycle, boss, post-boss treasure, then next floor; no terminal win state |
 
 Where the source and a document disagree, the source wins. Update the document
 or add a new `NP-###`; do not silently change the code to match stale prose.

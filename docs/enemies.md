@@ -1,14 +1,15 @@
 # Enemies
 
-Two enemy scenes exist: the **bat**, which is placed in combat rooms 04, 05,
-and 06, and the **ghost**, which is fully defined but not placed in any room.
-Both use the same `Enemy` body, state machine, navigation agent, `Weapon`, and
-`HealthComponent`. The AI chases the player, winds up, strikes exactly once,
-recovers, staggers when hit, and dies.
+The project has three enemy types: **bat**, **ghost**, and **gargoyle**. Bats are
+the default enemies spawned in rooms with an `EnemySpawnArea`; elite rooms can
+also spawn ghosts. Gargoyles are authored into selected combat, elite, and boss
+scenes. Bats and ghosts chase and use melee attacks. Gargoyles are stationary
+ranged enemies with player-tracking and static-direction modes, and fire
+`Fireball3D` projectiles.
 
-The enemy layer is wrong, the ghost has no home, and the current boss and elite
-rooms contain no enemies at all. Those content gaps are covered in
-[Known problems](known-problems.md#np-003-most-run-rooms-are-empty).
+Room-clear counts, collision layers, and the gargoyle room-clear options are
+described below. The run has encounters across combat, elite, and boss rooms,
+but there is no unique scripted boss character or final win state.
 
 ---
 
@@ -16,22 +17,26 @@ rooms contain no enemies at all. Those content gaps are covered in
 
 | Asset | Path | Used by |
 | --- | --- | --- |
-| Bat body | `Scenes/Characters/Enemies/bat_enemy.tscn` | Combat rooms 04–06 |
+| Bat body | `Scenes/Characters/Enemies/bat_enemy.tscn` | Spawned by `BaseRoom` in rooms with enemy spawn areas |
 | Bat model | `Scenes/Characters/Enemies/bat.tscn` | `bat_enemy.tscn` |
 | Bat stats | `Resources/Characters/Enemy/bat_stats.tres` | `bat_enemy.tscn` |
-| Ghost body | `Scenes/Characters/Enemies/ghost_enemy.tscn` | **Nothing** |
+| Ghost body | `Scenes/Characters/Enemies/ghost_enemy.tscn` | Additional enemy in elite rooms at qualifying depths |
 | Ghost model | `Scenes/Characters/Enemies/ghost.tscn` | `ghost_enemy.tscn` |
 | Ghost stats | `Resources/Characters/Enemy/ghost_stats.tres` | `ghost_enemy.tscn` |
-| Base script | `Scripts/Characters/Enemies/enemy_base.gd` | Both bodies |
-| State machine | `Scripts/Utility/state_machine.gd` (shared with the player) | Both bodies |
+| Gargoyle enemy | `Scenes/Characters/Enemies/gargoyle_enemy.tscn` | Authored encounters in Combat 07, Elite 02, and Boss 01 |
+| Gargoyle statue prop | `Scenes/Characters/Props/gargoyle_statue.tscn` | Decorative placements; not counted as an enemy |
+| Gargoyle stats | `Resources/Characters/Enemy/gargoyle_enemy_stats.tres` | `gargoyle_enemy.tscn` |
+| Fireball | `Scenes/Dynamics/fireball_3d.tscn`, `Scripts/Combat/fireball_3d.gd` | Gargoyle ranged attacks |
+| Base script | `Scripts/Characters/Enemies/enemy_base.gd` | Bat, ghost, and gargoyle bodies |
+| State machine | `Scripts/Utility/state_machine.gd` (shared with the player) | Enemy state machines |
 
 `Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` is an editor temporary
 file, not a usable scene. See
 [NP-047](known-problems.md#np-047-a-committed-editor-temp-file-remains).
 
-Neither enemy scene overrides `collision_layer` or `collision_mask`. They
-therefore sit on layer 1 (World) and mask only layer 1. See
-[NP-010](known-problems.md#np-010-enemies-use-the-world-layer).
+All three enemy bodies use `collision_layer = 4` (Enemy) and
+`collision_mask = 5` (World + Enemy). `Fireball3D` uses layer `0`, mask `3`
+(World + Player), so enemy bodies do not block their own projectiles.
 
 ---
 
@@ -97,12 +102,17 @@ not their health. The resource is never written to.
 | `state_machine: StateMachine` (from `Character`) | The enemy's states |
 | `@export var weapon: Weapon` | The shared attack spawner |
 | `@export var cash_reward: int` | Cash added to the player on death |
+| `@export var counts_toward_room_clear: bool` | Whether `BaseRoom` waits for this enemy's `killed` signal; defaults to `true` |
+| `@export var despawn_when_room_cleared: bool` | If not counted, whether `BaseRoom` removes it on clear; defaults to `false` |
 | `@onready var nav_agent` | `$NavigationAgent3D` |
 | `_physics_process()` | `move_and_slide()` and the debug kill key |
 | `attack(direction)` | Forwards to `weapon.attack(direction)` |
 
-The root is in the `enemy` group in both scenes, but no gameplay code queries
-that group. Room clearing uses the `Enemy` **class**, not the group.
+The root is in the `enemy` group, but room clear detection uses the `Enemy`
+**class**, not the group. `BaseRoom` counts only enemies whose
+`counts_toward_room_clear` is enabled. A non-counted gargoyle can remain as an
+active hazard after the room clears, or set `despawn_when_room_cleared` to have
+it removed when the counted enemies die. Both options are per instance.
 
 ### Debug kill
 
@@ -132,10 +142,10 @@ every enemy. Its states extend `State` (`Scripts/Utility/state.gd`).
    lower-case name. `change_to(state)` switches directly.
 7. Every change emits `state_changed(state)`, which `EnemyAnimation` listens to.
 
-Both enemy scenes set `hurt_state = EnemyHurt` and `death_state = EnemyDeath`.
-
-Both enemy scenes set `initial_state = EnemyCombat`, **not** `EnemyIdle`. Idle is
-only used as a recovery state for airborne enemies and after a stagger.
+Enemy scenes set `hurt_state = EnemyHurt` and `death_state = EnemyDeath`. Bat and
+ghost start in `EnemyCombat`; the stationary gargoyle starts in its custom
+`EnemyIdle` state. Its custom idle/combat/windup states do not navigate or add
+gravity, while recovery, hurt, and death use the shared enemy scripts.
 
 ### States
 
@@ -147,6 +157,9 @@ only used as a recovery state for airborne enemies and after a stagger.
 | `EnemyHurt` | `enemy_hurt.gd` | Stop, wait `stun_time` |
 | `EnemyDeath` | `enemy_death.gd` | Emit `killed`, award cash, remove collision, despawn |
 | `EnemyIdle` | `enemy_idle.gd` | Fall to the floor, then enter combat |
+| `EnemyIdle` (gargoyle) | `gargoyle_enemy_idle.gd` | Stay still briefly, then enter stationary ranged combat |
+| `EnemyCombat` (gargoyle) | `gargoyle_enemy_combat.gd` | Track/check a player, or start static firing without a target |
+| `EnemyWindup` (gargoyle) | `gargoyle_enemy_windup.gd` | Telegraph; tracking rechecks line of sight, static mode needs no player |
 
 ```text
             target_reached
@@ -257,11 +270,35 @@ continues while paused. See
 
 ---
 
+## Gargoyle firing and projectile
+
+`GargoyleEnemy` extends `Enemy`, keeps the required `NavigationAgent3D` child,
+but does not use navigation, floor checks, or movement. Its exported
+`firing_mode` has **Track Player** and **Static Direction** options:
+
+- Tracking mode turns toward the player, waits for the attack interval, and
+  checks the 75 m horizontal range and world-only line of sight before windup.
+- Static mode captures the room instance's world-facing local `+Z` direction on
+  ready. It repeats its attack cycle without requiring a player and does not
+  turn, range-check, or target-check. Rotate the placed instance to aim it.
+
+Both modes use the configured windup and recovery timing. `EnemyRecovery` calls
+the overridden `GargoyleEnemy.attack()`, which creates a fireball at `Muzzle`.
+`Fireball3D` travels at 10 m/s by default, uses a 9 s lifetime, collides with
+World or Player, damages the player's `HealthComponent`, and points its visible
+flame along the shot direction. World geometry can stop either mode's shots.
+
+Decorative gargoyles use `gargoyle_statue.tscn`, which has static collision but
+no `Enemy` script and therefore never participates in room clear counting.
+
+---
+
 ## Navigation
 
-Chasing relies on `NavigationAgent3D` and a baked navigation mesh. The three
-combat rooms that currently contain a bat each have a `NavigationRegion3D` with
-a baked mesh. Empty rooms do not.
+Bat and ghost chasing relies on `NavigationAgent3D` and a baked navigation mesh.
+Gargoyles keep the agent node because `Enemy` expects it, but their custom states
+never request a path. Room scenes with enemy spawn areas include navigation
+regions for the dynamically spawned chasers.
 
 Consequences:
 
@@ -283,23 +320,21 @@ Consequences:
 
 ### Physical collision
 
-Because enemy bodies are layer 1 / mask 1 and the player is layer 2 / mask 125:
+Enemy bodies are layer 3 (value 4), mask World + Enemy (value 5). The player is
+on layer 2 and its mask includes Enemy:
 
-- the player's mask includes layer 1, so the player is physically blocked by
-  the enemy;
-- the enemy's mask does not include the player, so the enemy does not collide
-  with the player;
-- attacks still connect because both attacks use mask 31.
-
-This is a layer bug, not a design choice. See
-[NP-010](known-problems.md#np-010-enemies-use-the-world-layer).
+- the player can physically collide with enemy bodies;
+- enemies collide with world geometry and one another, but their body mask does
+  not include the Player layer;
+- melee attacks use a separate area mask and can still hit enemies;
+- fireballs use their World + Player mask and ignore Enemy.
 
 ---
 
 ## Animation
 
-`EnemyAnimation` is a separate node on each enemy. On ready it searches the
-enemy for an `AnimationTree`, activates it, and switches it to **manual**
+`EnemyAnimation` is a separate node on the bat and ghost scenes. On ready it
+searches the enemy for an `AnimationTree`, activates it, and switches it to **manual**
 processing. `_process` advances the tree by `delta * speed`, and the state
 machine's `state_changed` signal picks the animation:
 
@@ -316,8 +351,11 @@ machine's `state_changed` signal picks the animation:
 proportionally between windup and recovery. The bat uses frame 20; the ghost
 uses 34. The exported animation names must exist in the model's tree.
 
-The player has no equivalent animation controller. See
-[NP-013](known-problems.md#np-013-player-animation-playback-is-absent).
+The player uses a separate `PlayerAnimation` controller with its own animation
+tree.
+
+The gargoyle is a static mesh and has no `EnemyAnimation` node; its muzzle light
+and fireball provide the attack telegraph and feedback.
 
 ---
 
@@ -325,12 +363,14 @@ The player has no equivalent animation controller. See
 
 | Enemy | Health | Speed | Attack | Windup | Recovery | Stance | Cash | Placed? |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bat | 5 | 7 | 1 | 0.35 s | 0.25 s | 0 | 1 | Combat 04, 05, 06 |
-| Ghost | 15 | 6 | 5 | 0.6 s | 1.2 s | 5 | 2 | **No** |
+| Bat | 5 | 7 | 1 | 0.35 s | 0.25 s | 0 | 1 | Dynamically spawned in rooms with enemy spawn areas |
+| Ghost | 15 | 6 | 5 | 0.6 s | 1.2 s | 5 | 2 | Additional dynamic spawn in elite rooms at qualifying depths |
+| Gargoyle | 10 | 0 | 1 | 0.8 s | 0.7 s | 4 | 1 | Authored in Combat 07, Elite 02, and Boss 01 |
 
 The ghost's `attack_distance` (3.0), `attack_speed` (1.5), red tint, death
 animation name, and 2.0 s despawn are scene overrides. It also has a larger
-model scale. It is otherwise the same AI.
+model scale. It is otherwise the same chaser AI. Gargoyle firing and room-clear
+settings can be changed per scene instance.
 
 ---
 
@@ -339,15 +379,18 @@ model scale. It is otherwise the same AI.
 1. Duplicate `bat_enemy.tscn` or `ghost_enemy.tscn` in the FileSystem dock.
 2. Duplicate the matching `CharacterStats` resource if the numbers differ, and
    assign it to the `StatsComponent` node's `base`.
-3. Assign `weapon`, `HealthComponent`, and `NavigationAgent3D` on the
-   root. The state machine expects all state nodes to remain children of
+3. Assign the required components on the root. Chasers need a `Weapon`; every
+   enemy needs `HealthComponent` and `NavigationAgent3D` because of the shared
+   base script. The state machine expects all state nodes to remain children of
    `StateMachine`, and needs `hurt_state` and `death_state` set.
 4. Keep `initial_state` set. Changing it to `EnemyIdle` makes the enemy fall
    first and then chase; the current scenes start in combat.
 5. Set `stance` in the enemy's stats `.tres`; set `cash_reward` and the hurt
    state's `stun_time` on the scene.
-6. Place the scene under a room that has a baked `NavigationRegion3D`.
-7. Test in the full game, not only with **Play Scene**: room counting, loot,
+6. Place chasers under a room with a baked `NavigationRegion3D`. A stationary
+   gargoyle does not need a path, but keep the agent node.
+7. Set room-clear participation on the instance if needed, then test in the full
+   game, not only with **Play Scene**: room counting, loot,
    and doors depend on `BaseRoom` and `RunManager`.
 
 Enemy scenes are found recursively as class `Enemy` by
@@ -360,17 +403,15 @@ For the complete room workflow, see [Adding a room](guides/adding-rooms.md).
 
 ## Known enemy limitations
 
-- Enemies use the World layer and collide one-sidedly with the player.
-- Only three run rooms contain an enemy; elite and boss rooms are empty.
-- The ghost is unused.
-- Navigation is only baked in the bat rooms.
+- No dedicated boss character or terminal victory state exists; the boss room
+  uses gargoyles and normal spawned enemies.
+- The ghost is an elite-room extra rather than the default enemy.
+- `BaseRoom` discovers and counts enemies once during `_ready()`; enemies added
+  later are not included automatically.
 - `look_at` errors can spam when the navigation point coincides with the body.
-- No enemy health bar, aggro indicator, patrol, ranged attack, or group AI.
-- Enemy attack can damage other enemies.
+- No enemy health bar, aggro indicator, patrol, or group AI.
+- Melee enemy attacks can damage other enemies; gargoyle fireballs ignore them.
 - Debug `E` kills bypass cash, animation, and death state.
-- Cash is awarded to the player, but the intended single storage is
-  `PlayerStats.cash`; the current duplicate `Player.cash` and `stats.cash`
-  accesses block player startup, and no shop spends cash yet.
 
 The complete register is in [Known problems](known-problems.md).
 

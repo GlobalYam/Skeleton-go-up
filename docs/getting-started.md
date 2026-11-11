@@ -61,7 +61,7 @@ All bindings live in `project.godot`. There is no in-game rebinding UI.
 | `move_right` | `D` | Move right on screen |
 | `dash` | `Space` | Short speed burst while moving |
 | `attack` | **Left mouse button** | Spawn a swing toward the cursor |
-| `interact` | `E` | Pick up loot, talk to the shopkeeper |
+| `interact` | `E` | Pick up loot, open treasure chests, browse the hub shop |
 | `pause` | `Esc` | Open/close the pause menu |
 | `toggle_inventory` | `Tab` or `I` | Open/close the inventory and pause the tree |
 | `toggle_console` | `§` (physical key 167, `KEY_SECTION`) | Show/hide the debug log; backtick is **not** bound |
@@ -112,9 +112,9 @@ The names come from `project.godot`:
 
 | Layer | Name | Current use |
 | --- | --- | --- |
-| 1 | World | World geometry; also the default layer of enemy bodies in practice |
+| 1 | World | World geometry |
 | 2 | Player | Player `CharacterBody3D` |
-| 3 | Enemy | Named, but the enemy scenes do not assign it |
+| 3 | Enemy | Bat, ghost, and gargoyle character bodies |
 | 4 | NPC | Shopkeeper body |
 | 5 | Interactable | `InteractComponent` areas |
 | 6 | Loot | Reserved; not used by current pickup logic |
@@ -125,15 +125,16 @@ Concrete masks in the current scenes:
 
 - Player: `collision_layer = 2`, `collision_mask = 125` (World, Enemy, NPC,
   Interactable, Loot, Hazard — not Components).
-- Enemy bodies: no layer/mask override, so they use layer 1 and mask 1.
+- Enemy bodies: layer 4 (Enemy), mask 5 (World + Enemy).
+- Gargoyle fireball: layer 0, mask 3 (World + Player).
 - Player attack: `collision_layer = 0`, `collision_mask = 31` (layers 1–5).
 - Interactable areas: layer 16 (layer 5), mask 0.
 - Player interaction area: layer 0, mask 16.
 - Door: `collision_mask = 2`, default collision layer.
 - Shopkeeper body: layer 8 (NPC), mask 3 (World + Player).
 
-The enemy layer mismatch and the resulting asymmetric collisions are recorded
-in [Known problems](known-problems.md#np-010-enemies-use-the-world-layer).
+The player's mask includes Enemy, while enemy bodies do not include Player in
+their mask. The fireball uses its own mask and ignores enemy bodies.
 
 ### Editor plugins
 
@@ -174,10 +175,9 @@ On first launch there is no save. The player's stats come from
 | Windup time | 0 |
 | Recovery time | 0 |
 
-Cash starts at `0` and belongs on the same saved `PlayerStats` sheet as
-`PlayerStats.cash`. It is not a `CharacterStats` stat. The current worktree still
-has a duplicate `Player.cash` and invalid `stats.cash` access, so the player
-does not finish startup until that is fixed.
+Cash starts at `0` and is stored on the saved `PlayerStats.cash` field. It is
+not a `CharacterStats` stat. The player loads and saves this base sheet through
+`SaveManager`.
 
 The save file is written to:
 
@@ -215,51 +215,39 @@ From the repository root, with Godot on `PATH`:
 godot --headless --path . --quit-after 5
 ```
 
-After the cash/stat fix in
-[Step 4.1](guides/shop-inventory-and-chest-loot.md#step-41--make-cash-single-source-on-the-saved-stats),
-a healthy boot prints the engine version, the room count, the item count, and
-the main-menu save-path debug line, then exits with code 0:
+A healthy headless boot prints the engine version, room and item counts, and
+save-path line, then exits with code 0. Current counts are:
 
 ```text
-Loaded 11 rooms into the pool.
+Loaded 16 rooms into the pool.
 ItemRegistry: 14 items
 Save file location for kasper: ...
 ```
 
-If the room count is not 11 or the item count is not 14, a resource is missing
-or an extra resource was added. Both counts are dynamic and expected to change
-when content is added.
-
-**Current worktree blocker:** the smoke test does *not* pass yet. Player startup
-stops with:
-
-```text
-Invalid access to property or key 'cash' on a base object of type
-'Node (StatsComponent)'.
-    at: Player._ready (player_script.gd:31)
-```
-
-This is the cash ownership regression, not a missing room or item resource.
+If the counts differ, room or item content may have changed; both counts are
+dynamic and expected to change when resources are added or removed. A missing
+save on first launch is normal.
 
 ### In-game smoke test
 
 Run this after fixing the cash/stat regression above.
 
 1. Main menu → **Play Game**. The hub appears.
-2. Walk over the sword, axe, helmet, and other pickups; press `E` near each.
+2. Browse the shopkeeper's wares and test the training dummy. The hub has no
+   free item pickups; treasure-room chests and the hub shop are item sources.
 3. Press `Tab`; the inventory opens and the game pauses. Equip an item with
    left click, hover for a tooltip, close with `Tab`.
 4. Walk into the hub door. A run starts in a random combat room.
-5. If the room has a bat, kill it: **five bare-handed hits**, **three hits**
-   with the Sword (+1 attack), or **two hits** with the Axe (+2 attack). Then
-   walk into a door.
+5. Rooms with enemy spawn areas add bats according to floor/depth. Elite rooms
+   may add ghosts; some encounters also contain gargoyles. Kill the counted
+   enemies to activate the doors, then continue through the floor route.
 6. Open the pause menu with `Esc`. If `RunManager.is_run_active` is true, the
    Quit button shows a warning that the run will be lost.
-7. Let the bat kill you or press `R`. The player falls, the game scene reloads,
-   and the last save is loaded.
+7. Let an enemy kill you or press `R`. The player falls, the game scene reloads,
+   and the last saved player data is loaded; run progress itself is not resumed.
 
-Things that are expected *not* to happen yet: a boss fight, a win screen, a shop,
-or a saved run position.
+Things that are expected *not* to happen yet: a terminal win screen, a saved
+run position, or a generated `SHOP` room and fully functional settings system.
 
 ---
 

@@ -118,15 +118,15 @@ not compare `bonus_stats`.
 There are **14** item resources under `Resources/Items/`. All are
 `EquipmentData`; none is a `WeaponData`.
 
-| ID | Name | Slot | Bonuses | Stackable | Hub | Treasure |
+| ID | Name | Slot | Bonuses | Stackable | Treasure chest | Hub shop |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Sword | Hand | Attack +1 | No | Yes | Yes |
 | 2 | Axe | Hand | Attack +2, Attack speed +3, Attack size +3 | No | Yes | Yes |
-| 3 | Hat | Head | Max health +1, Defence +1 | No | Yes | **No** |
-| 4 | Health Ring | Ring | Max health +1 | Yes (9999) | **No** | **No** |
-| 5 | Attack Ring | Ring | Attack +1 | Yes (9999) | **No** | **No** |
+| 3 | Hat | Head | Max health +1, Defence +1 | No | Yes | Yes |
+| 4 | Health Ring | Ring | Max health +1 | Yes (9999) | Yes | Yes |
+| 5 | Attack Ring | Ring | Attack +1 | Yes (9999) | Yes | Yes |
 | 6 | Helmet | Head | Max health +1, Defence +2 | No | Yes | Yes |
-| 7 | Glasses | Head | Attack +0.5, Crit chance +10 | No | Yes | Yes |
+| 7 | Glasses | Head | Attack +0.5, Crit chance +10 | No | Yes | **No** |
 | 8 | Chestplate | Chest | Max health +2, Defence +3 | No | Yes | Yes |
 | 9 | Belt | Legs | Max health +1, Defence +1 | No | Yes | Yes |
 | 10 | Skirt | Legs | Move speed +2 | No | Yes | Yes |
@@ -151,46 +151,49 @@ reference. Several icons are Easter-egg images rather than item art:
 - Health Ring uses a bone health icon.
 - The other equipment uses files under `Assets/2D/UI/ItemIcons/`.
 
-The rings have **no model scene** (`model = null`). They are also not placed in
-any scene, so this is not visible in normal play. Models are used only for the
-pickup; equipped items are never attached to the player. See
+The rings have **no model scene** (`model = null`); they can still be offered by
+the treasure chest. Models are used only for pickups; equipped items are never
+attached to the player. See
 [NP-035](known-problems.md#np-035-equipment-has-no-visible-model).
 
 ---
 
 ## Obtaining items
 
-### Hub pickups
+### Hub
 
-`Scenes/Levels/hub.tscn` contains an `Items` node with **12** `ItemPickup`
-instances: Sword, Axe, Helmet, Hat, Glasses, Chestplate, Belt, Skirt, Shoes,
-Boots, Bottle, Can. The two rings are absent.
-
-The hub is recreated from its scene every time it loads. The pickups therefore
-respawn after death, a room-change reload, or a return from a run. Items already
-in the inventory are not removed, so duplicates can be farmed. See
-[NP-018](known-problems.md#np-018-hub-pickups-respawn-and-duplicate-items-can-be-farmed).
+The current hub has no free `ItemPickup` instances. It includes a chest prop, but
+that instance has no offers configured and is decorative. Items are obtained
+from room loot; you can still add a hand-placed pickup when authoring a scene.
 
 ### Treasure room
 
-`Resources/Rooms/Treasure/01Treasure.tres` has an 11-entry `loot_table`:
-Axe, Sword, Helmet, Glasses, Chestplate, Belt, Skirt, Shoes, Boots, Bottle, Can.
-The Hat is excluded.
+`Resources/Rooms/Treasure/01Treasure.tres` has a 14-item `loot_table` containing
+all current item resources, including the Hat and both rings. Its
+`loot_mode` is `CHEST`.
 
-The treasure scene has exactly **one** `ItemSpawnMarkers/ItemSpawn` marker, and
-`RoomData.loot_count` is left at its default of **1**. A clear therefore spawns
-one random item, not eleven. See
-[NP-009](known-problems.md#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one).
+The treasure scene has one `ItemSpawnMarkers/ItemSpawn` marker. When the room
+clears, `BaseRoom` spawns a `LootChest` there. `loot_choice_count` defaults to 3;
+the chest offers up to three distinct items and gives the player one selected
+item. `loot_count` is used for pickup-mode rooms, not this chest-mode room.
 
-Loot is rolled when the room is cleared, with replacement if more than one
-marker is ever added. Combat, elite, and boss rooms have empty loot tables.
+Loot offers are generated when the room clears. Combat, elite, and boss rooms
+currently have empty loot tables.
 
 ### Rings
 
-The Health Ring and Attack Ring exist only as resources. They are not in the
-hub, the treasure table, or any room scene, and there is no shop. They cannot be
-obtained in normal play. See
-[NP-019](known-problems.md#np-019-rings-are-unobtainable).
+The Health Ring and Attack Ring have no model scene, but both are in the
+treasure chest loot table and hub shop stock. They can be obtained through
+either source.
+
+### Hub shop
+
+The shopkeeper has a `ShopStock` resource at `Resources/Shop/hub_stock.tres`.
+Interacting opens `ShopPanel`; the panel shows prices and stock, previews item
+stats, checks cash and inventory capacity, grants the item, and saves after a
+successful purchase. Most entries have unlimited stock; the stock field uses
+`-1` for unlimited. The current stock includes 13 of the 14 item resources;
+Glasses are only in the treasure chest table. There is no generated `SHOP` room.
 
 ### Drops
 
@@ -392,16 +395,17 @@ model, making the item obtainable, and testing the save round trip.
 - Weapon items do not change the weapon scene, reach, cooldown, or swing.
 - Item effects are inert; affixes are display-only.
 - Seven of ten bonuses have no gameplay effect.
-- Rings are unobtainable; the Hat is missing from the treasure table.
-- The treasure room rolls one item from an 11-item table.
-- Hub pickups respawn.
+- The hub has no free pickups; its item source is the stock-backed shop.
+- The treasure room offers three choices from the 14-item table; the player
+  claims one item.
 - Stack quantities, affixes, and cooldowns are not saved.
 - A restore can create bag slots with no UI.
 - Drag/drop only works between bag slots.
 - Inventory errors appear only in the hidden debug console.
 - Equipped items have no visible model.
 - Sort, loadout, and cooldown UI are dead.
-- There is no shop, selling, gold spending, or item upgrade path.
+- The hub shop supports buying from configured stock and spends saved cash; there
+  is no selling or item-upgrade path, and no generated `SHOP` room.
 
 The complete register is in [Known problems](known-problems.md).
 

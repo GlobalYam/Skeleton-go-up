@@ -5,12 +5,10 @@ sheet, cash, and item IDs**, plus a small amount of game-level data. It does not
 save current health, run state, stack quantities, affixes, cooldowns, shop stock,
 or room progress.
 
-The current `Chest` worktree is in the middle of the `CharacterStats` /
-`StatsComponent` migration. The new stat model is in place, but `Player` still
-has a duplicate `var cash` field and still reads `stats.cash` from the
-`StatsComponent`. That last access aborts `Player._ready()` before the save can
-be exercised. See [Current blocker](#current-blocker) and the
-[shop/inventory guide](guides/shop-inventory-and-chest-loot.md).
+The `CharacterStats` / `StatsComponent` migration is implemented. Cash is
+stored on `PlayerStats.cash`, and the player loads and saves it through
+`SaveManager`. The save format is version 6. Run progress, current health, and
+some inventory details are not persisted.
 
 The item side of the save is covered in [Inventory](inventory.md). Missing
 functionality is tracked in [Known problems](known-problems.md).
@@ -132,9 +130,8 @@ percentage, so the sheet and tooltips are misleading. See
 
 ## Cash: one owner
 
-**Target ownership: `PlayerStats.cash` is the only stored cash value.** There is
-no `Player.cash` field, no HUD cash cache, and no second cash field on a manager,
-shop, or `GameData`.
+`PlayerStats.cash` is the only stored cash value. There is no duplicate
+`Player.cash` field or second cash field on a manager or `GameData`.
 
 Use one save-sheet helper and one read-only getter on `Player`:
 
@@ -164,34 +161,11 @@ target.cash = get_cash()
 `PlayerStats`, so the saved cash arrives with the sheet. It does not need to
 copy cash into a separate field.
 
-### Current blocker
+### Cash reads and writes
 
-The source still has both of these mistakes:
-
-```gdscript
-# Scripts/Characters/Player/player_script.gd
-var cash: int = 0
-...
-cash = maxi(0, stats.cash)
-```
-
-`stats` is a `StatsComponent`, which has no `cash` property. A headless run of
-`Scenes/Managers/game_manager.tscn` stops at:
-
-```text
-Invalid access to property or key 'cash' on a base object of type
-'Node (StatsComponent)'.
-    at: Player._ready (player_script.gd:31)
-```
-
-`Player._ready()` aborts before `_on_inventory_changed()` and `health.fill()`,
-so the game is not a valid baseline until Step 4.1 of the
-[shop/inventory guide](guides/shop-inventory-and-chest-loot.md) removes the
-duplicate field and routes every access through `PlayerStats.cash`.
-
-The current `populate_save_data()` and `load_from_save_data()` also contain
-`stats.cash` accesses; they must use `get_cash()` and the saved base sheet in the
-same change.
+`Player.get_cash()` reads from its `stats.base as PlayerStats`. `add_cash()` and
+`spend_cash()` write to that same saved resource and emit `cash_changed`. The
+headless project boot succeeds with this path; no cash startup blocker remains.
 
 ---
 
@@ -304,7 +278,7 @@ UI widget. See
 
 ## When saving happens
 
-There are two save moments in the current source, plus one planned shop save:
+There are three explicit save moments in the current source:
 
 ```text
 Pause menu → Quit in the hub
@@ -315,7 +289,7 @@ RunManager.end_run()
     SaveManager.save_game()
     reload the game scene
 
-Planned: successful shop purchase
+Successful shop purchase
     ShopPanel._on_buy_pressed()
     SaveManager.save_game()
 ```
@@ -347,15 +321,15 @@ failed write is silent except for engine output. See
 
 ## When loading happens
 
-`Player._ready()` currently:
+`Player._ready()`:
 
 1. Connects `InventoryManager.stats_changed` to `_on_inventory_changed()`.
 2. Calls `SaveManager.load_game(1)`.
-3. Tries to copy cash into a local field (the startup error).
+3. Applies loaded equipment strategies and rebuilds total stats.
 4. Calls `_on_inventory_changed()`.
 5. Calls `health.fill()`.
 
-The target version removes step 3 and keeps the rest:
+The current sequence is:
 
 ```gdscript
 inventory_manager.stats_changed.connect(_on_inventory_changed)
@@ -435,19 +409,19 @@ fewer rings if the bag cannot hold them.
 
 ### Manual verification
 
-Do this after the cash/stat regression in
-[Step 4.1](guides/shop-inventory-and-chest-loot.md#step-41--make-cash-single-source-on-the-saved-stats)
-is fixed.
+Use this to verify the current save path:
 
 1. Delete `user://save_slot_1.tres` (or rename it).
 2. Start the game and confirm the HUD shows `Cash: 0`.
 3. Kill an enemy. The HUD must show its reward exactly once.
-4. Pick up the sword and helmet in the hub and equip both; check the stat sheet.
-5. Open the pause menu and choose Quit. The game saves because no run is active.
+4. Reach a treasure room, open its chest, choose an item, and check the stat
+   sheet after equipping it.
+5. Return to the hub after ending the run, then use the pause-menu Quit path to
+   save. Run progress itself is not saved.
 6. Inspect `user://save_slot_1.tres`: `cash` must equal the HUD value, and the
    equipped/storage ID arrays must match the inventory.
-7. Restart and click Play. Cash, the sword, the helmet, and the base stats must
-   match.
+7. Restart and click Play. Cash, the selected chest item, and the base stats
+   must match.
 8. Equip a health item, take damage, then quit to the menu. Relaunch: health is
    full, because current health is not saved.
 9. Start a run, take damage, quit from the warning. Relaunch: the run is gone,
@@ -473,7 +447,7 @@ file and affects no gameplay. See
 
 ## Known save/stat limitations
 
-- The `Player.cash` duplicate and invalid `stats.cash` accesses block startup.
+- Cash is saved on `PlayerStats.cash`; the earlier startup regression is fixed.
 - No run save, resume, checkpoint, or autosave.
 - One hardcoded slot and no load/new-game UI.
 - Version mismatch discards the save with no migration.

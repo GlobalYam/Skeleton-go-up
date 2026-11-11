@@ -1,13 +1,13 @@
 # Run generation: how to use and configure
 
-> **Status:** the configurable generator is implemented at HEAD `4ec8d07`.
-> This is a usage guide, not an implementation plan. No `.gd`, `.tscn`, or
-> `.tres` file was changed while writing it.
+> **Status:** the configurable floor generator is active in the current project.
+> This is a usage guide, not an implementation plan.
 >
 > The scheduling logic was exercised in a temporary project copy for the
 > default 10/5 case, 10/10, 3/2, two-treasure rooms, explicit depths, and a
 > two-room post-boss treasure chain. All produced the expected sequences. The
-> actual door traversal still needs a manual in-game smoke test.
+> A current headless boot loads 16 room resources. Door traversal still benefits
+> from an in-game smoke test after generator changes.
 
 The generator builds a linear chain of rooms. A **floor** is one boss cycle:
 
@@ -397,12 +397,22 @@ the room clears.
 ```gdscript
 @export var loot_table: Array[ItemData] = []
 @export var loot_count: int = 1
+@export_range(1, 5, 1) var loot_choice_count: int = 3
 ```
 
-`BaseRoom` spawns at most `min(loot_count, item_spawners.size())` items.
+`BaseRoom` handles loot by `RoomData.loot_mode`:
 
-The current treasure scene has **one** `ItemSpawn` marker, so `loot_count = 3`
-still spawns one item. To spawn three:
+- `PICKUPS`: spawn up to `min(loot_count, item_spawners.size())` pickups.
+- `CHEST`: spawn one `LootChest` at the first marker. The chest offers up to
+  `loot_choice_count` distinct item choices and the player claims one.
+
+The current treasure resource uses `CHEST`, has all 14 item resources in its
+loot table, and defaults to three choices. Its single `ItemSpawn` marker is
+enough for the chest. Changing `loot_count` does not change the chest's offers;
+change `loot_choice_count` instead.
+
+For a pickup-mode room, `loot_count` is capped by marker count. To spawn three
+pickup items:
 
 1. Open `01_treasure_room.tscn`.
 2. Add three direct `Marker3D` children under `ItemSpawnMarkers`.
@@ -432,17 +442,19 @@ The generator will return two distinct treasure resources when they exist.
 | --- | --- |
 | Number of rooms between treasures | `treasure_every_n_rooms` |
 | Number of treasure rooms placed in a row | `treasure_rooms_per_trigger` or `post_boss_treasure_rooms` |
-| Number of items inside a treasure room | `RoomData.loot_count` plus enough `ItemSpawnMarkers` |
+| Number of pickup-mode items | `RoomData.loot_count` plus enough `ItemSpawnMarkers` |
+| Number of options offered by a chest | `RoomData.loot_choice_count` |
 
 Use the first for "every 5/10/custom rooms", the second for multiple treasure
-rooms, and the third for loot quantity.
+rooms, and the last two for reward quantity/choice.
 
 ---
 
 ## 6. Adding or changing room content
 
 The room pool is folder-based. Any `.tres`/`.res` under `Resources/Rooms/` that
-loads as `RoomData` is appended at startup. The current pool has 13 resources.
+loads as `RoomData` is appended at startup. The current pool has 16 resources,
+including the hub.
 
 ### Room scene contract
 
@@ -486,8 +498,9 @@ There is currently one `BOSS` resource. Either:
 - duplicate the boss scene/resource and assign the new resource to
   `boss_room_override`.
 
-The boss room is currently empty, so it clears immediately. The scheduling loop
-is correct, but the encounter is not. See [Issues and fixes](#9-issues-and-fixes).
+The boss room has authored gargoyles plus the room's normal enemy spawns. There
+is no unique boss character or terminal win condition yet; see
+[Issues and fixes](#9-issues-and-fixes).
 
 ### Adding a treasure room
 
@@ -576,10 +589,10 @@ print("floor=", current_floor, " depth=", current_depth,
 godot --headless --path . --quit-after 3
 ```
 
-At the current HEAD this should report:
+In the current project this should report:
 
 ```text
-Loaded 13 rooms into the pool.
+Loaded 16 rooms into the pool.
 ```
 
 The headless check verifies parsing and room loading. It does not drive doors or
@@ -592,8 +605,7 @@ import cache, the autoload UIDs may not resolve yet.
 
 ### What was verified
 
-The scheduling functions were exercised in a temporary copy at HEAD `4ec8d07`
-for:
+The scheduling functions were exercised in a temporary project copy for:
 
 - default 10/5/1;
 - 10/10/1;
@@ -626,12 +638,19 @@ both.
 `random_treasure_chance = 0.0` by default. Normal rooms are 50% combat and 50%
 elite. Set `0.25` to restore the old 50/25/25 mix.
 
-### Empty rooms clear immediately
+### Encounter population
 
-Combat 01 has no enemies; combat 02–06 contain bats, and combat 07–08 contain
-gargoyles. The elite rooms and the boss room have no enemies. Generation still
-works, but the empty rooms are instant transitions. This is content, not
-scheduling.
+Combat, elite, and boss room scenes have `EnemySpawnArea` nodes. `BaseRoom`
+spawns `RunManager.current_depth * RunManager.current_floor` default enemies
+(bats) in a room with at least one spawn area. Elite rooms additionally spawn
+`floori(current_depth / 5.0) * current_floor` extra enemies (ghosts). Selected
+scenes also contain authored gargoyles; see [Enemies](enemies.md).
+
+Gargoyle instances expose `counts_toward_room_clear` and
+`despawn_when_room_cleared`. Non-counted gargoyles can remain active after the
+counted encounters finish, or be removed automatically when the room clears.
+The treasure room has no enemy spawn area and remains an enemy-free reward room.
+The boss room is populated but does not have a unique boss character.
 
 ### The hub still has `base_room.gd`
 
@@ -728,25 +747,14 @@ floor/depth or request a null room.
 
 **Fix:** Change it to `get_next_choices()`.
 
-### RG-05 — No duplicate-clear guard in `BaseRoom` (Low, open)
+### RG-05 — Duplicate-clear guard in `BaseRoom` (Fixed)
 
 **Where:** `Scripts/Utility/Generation/base_room.gd:44`
 
-**Issue:** If `on_room_cleared()` is called twice (duplicate enemy signal, a
-manually triggered clear, or a future retry), it spawns a second set of doors and
-loot.
+`BaseRoom.on_room_cleared()` now returns when `is_cleared` is already true, so a
+second call does not spawn a second set of loot or doors.
 
-**Fix:** Add a one-shot guard:
-
-```gdscript
-var has_cleared := false
-
-func on_room_cleared() -> void:
-    if room_data == null or has_cleared:
-        return
-    has_cleared = true
-    ...
-```
+**Resolution:** The existing `is_cleared` flag is the one-shot guard.
 
 ### RG-06 — `generation` is dereferenced without a guard (Low, open)
 
@@ -817,18 +825,19 @@ not seem to work.
 **Fix:** Add more `Marker3D` children under `ItemSpawnMarkers` and set
 `loot_count` to the number of markers you want to use.
 
-### RG-10 — Boss and elite rooms have no encounters (High content, open)
+### RG-10 — No unique boss encounter or shop room (Medium content, open)
 
 **Where:** `Scenes/Levels/Rooms/Boss/01_boss_room.tscn`,
 `Scenes/Levels/Rooms/Elite/01_elite_room.tscn`,
 `Scenes/Levels/Rooms/Elite/02_elite_room.tscn`
 
-**Issue:** These rooms contain no enemies. The boss clears immediately, so the
-mechanically correct boss → treasure → next-floor loop has no boss fight.
+**Issue:** Boss and elite rooms now have normal enemy spawns, and selected rooms
+contain authored gargoyles. There is still no dedicated boss character, unique
+elite encounter system, or `SHOP` room resource/scene. The boss room is an
+encounter, but not a distinct boss fight.
 
-**Fix:** Add the boss/elite encounters to the scenes, or assign a populated boss
-resource through `boss_room_override`. This is a content task, not a change to
-the schedule.
+**Next step:** Add a distinct boss encounter and implement/register a shop room
+if those systems are in scope. The current schedule itself is implemented.
 
 ### RG-11 — No floor/room HUD (Low, UX)
 
