@@ -4,6 +4,15 @@
 
 [node name="railing" unique_id=22384346 instance=ExtResource("1_smelx")]
 
+[node name="Cube_001" parent="." index="0" unique_id=982611441]
+cast_shadow = 0
+
+[node name="Cube_002" parent="." index="1" unique_id=1515356923]
+cast_shadow = 0
+
+[node name="Cube_003" parent="." index="2" unique_id=932680332]
+cast_shadow = 0
+
 [node name="CSGBox3D" type="CSGBox3D" parent="." index="3" unique_id=81421175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0006713867, 0.4707492, 9.1552734e-05)
 visible = false
