@@ -252,6 +252,8 @@ mesh = SubResource("ArrayMesh_rh0pw")
 
 [node name="Gargoyle" parent="_meshes" unique_id=1893705120 instance=ExtResource("2_lo4rg")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.00031, -3.6651149)
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
 
 [node name="Gargoyle2" parent="_meshes" unique_id=851429987 instance=ExtResource("2_lo4rg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9999459, 3.665)
@@ -259,10 +261,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9999459, 3.665)
 [node name="Gargoyle3" parent="_meshes" unique_id=386993028 instance=ExtResource("2_lo4rg")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.6650574, 1.00031, -5.7298672e-05)
 firing_mode = 1
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
 
 [node name="Gargoyle4" parent="_meshes" unique_id=648317192 instance=ExtResource("2_lo4rg")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6650574, 0.9999459, -5.7619083e-05)
 firing_mode = 1
+counts_toward_room_clear = false
 
 [node name="wall_CSGBox3D14" type="CSGBox3D" parent="_meshes" unique_id=994961672]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 0.7, 0, 1, 0, -4.371139e-08, -0.4008484, 3.4673684, -32.715096)

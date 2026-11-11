@@ -37,9 +37,13 @@ func _ready() -> void:
 	
 	_spawn_enemies()
 	
-	var enemies = find_children("*", "Enemy", true, false)
-	enemies_remaining = enemies.size()
-	for enemy in enemies:
+	var enemies: Array[Node]= find_children("*", "Enemy", true, false)
+	enemies_remaining = 0
+	for enemy_node: Node in enemies:
+		var enemy := enemy_node as Enemy
+		if enemy == null or not enemy.counts_toward_room_clear:
+			continue
+		enemies_remaining += 1
 		if not enemy.killed.is_connected(on_enemy_killed):
 			enemy.killed.connect(on_enemy_killed)
 	 
@@ -83,6 +87,10 @@ func on_room_cleared() -> void:
 	is_cleared = true
 
 	_spawn_room_loot()
+	
+	for enemy: Enemy in find_children("*", "Enemy", true, false):
+		if not enemy.counts_toward_room_clear and enemy.despawn_when_room_cleared:
+			enemy.queue_free()
 	
 	var choices = RunManager.get_next_choices(2)
 	var advances_floor := RunManager.next_door_advances_floor
