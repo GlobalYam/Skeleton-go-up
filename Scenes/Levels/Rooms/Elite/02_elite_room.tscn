@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="4_0jnva"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="4_6ghrq"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/gargoyle_enemy.tscn" id="5_4vpxw"]
-[ext_resource type="PackedScene" uid="uid://0sxs234fs22q" path="res://Scenes/Characters/Props/gargoyle_statue.tscn" id="5_gstatue"]
 [ext_resource type="PackedScene" uid="uid://5dtfjrd0r5cp" path="res://Assets/3D/asset_scenes/rampart_wall.tscn" id="7_ict1k"]
 [ext_resource type="PackedScene" uid="uid://gjjcivv14o5q" path="res://Assets/3D/asset_scenes/rampart_tower.tscn" id="8_f86ld"]
 [ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="12_064u1"]
@@ -41,6 +40,9 @@ polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4vpxw"]
 size = Vector3(52.46881, 6.8269653, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_to8yd"]
+size = Vector3(15.325806, 1.8175049, 1)
 
 [node name="02Elite" type="Node3D" unique_id=469947491]
 script = ExtResource("1_ndn5v")
@@ -344,14 +346,26 @@ transform = Transform3D(0.25000003, 0, -1.4551915e-11, 0, 0.25, 0, 1.4551915e-11
 [node name="platform3" parent="_Enemies" unique_id=963370700 instance=ExtResource("13_0jnva")]
 transform = Transform3D(-0.25000003, 0, 2.1871529e-08, 0, 0.25, 0, -2.1871529e-08, 0, -0.25000003, -3.0134358, 0.04197657, -12.118467)
 
-[node name="Gargoyle3" parent="_Enemies" unique_id=1893705120 instance=ExtResource("5_gstatue")]
-transform = Transform3D(-0.99999976, 0, 0.0006612221, 0, 1, 0, -0.0006612221, 0, -0.99999976, -0.013379812, 0.74260116, 43.247227)
-
 [node name="Gargoyle4" parent="_Enemies" unique_id=1242277135 instance=ExtResource("5_4vpxw")]
 transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, -3.000056, 0.17202061, -12.531316)
+firing_mode = 1
+attack_interval = 1.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
 
 [node name="Gargoyle5" parent="_Enemies" unique_id=1911705053 instance=ExtResource("5_4vpxw")]
 transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, 2.999944, 0.24255544, -12.415316)
+firing_mode = 1
+attack_interval = 2.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
+
+[node name="Gargoyle6" parent="_Enemies" unique_id=1893705120 instance=ExtResource("5_4vpxw")]
+transform = Transform3D(-0.9999999, 0, 0.00066139706, 0, 1, 0, -0.00066139706, 0, -0.9999999, 0, 0.743, 43.247)
+firing_mode = 1
+attack_interval = 3.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
 
 [node name="training_dummy" parent="_Enemies" unique_id=793531259 instance=ExtResource("12_064u1")]
 transform = Transform3D(1.7320505, 0, 1.0000005, 0, 2, 0, -1.0000005, 0, 1.7320505, -2.7523432, 2.861023e-06, 37.76093)
@@ -381,6 +395,6 @@ shape = SubResource("BoxShape3D_4vpxw")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.22299814, 1.3879743, -10.938902)
 shape = SubResource("BoxShape3D_4vpxw")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="_Collisions/StaticBody3D3" unique_id=446823161]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9548984, 1.3879743, 13.188194)
-shape = SubResource("BoxShape3D_4vpxw")
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="_Collisions/StaticBody3D3" unique_id=564284851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.932312, 0.40875244, 12.849022)
+shape = SubResource("BoxShape3D_to8yd")
