@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://c60g0kubiivkb" path="res://Assets/3D/asset_scenes/fog_plane.tscn" id="18_5134y"]
 [ext_resource type="PackedScene" uid="uid://bd6au7v3ltn1c" path="res://Assets/3D/asset_scenes/rampart_window.tscn" id="18_b3uic"]
 [ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="19_5134y"]
+[ext_resource type="PackedScene" uid="uid://b7dksue5eyrtg" path="res://Assets/3D/asset_scenes/planks.tscn" id="20_84a1k"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_84a1k"]
@@ -100,6 +101,15 @@ use_collision = true
 size = Vector3(10, 36.204346, 50.82186)
 
 [node name="_set_dressing" type="Node3D" parent="_Meshes" unique_id=1950686481]
+
+[node name="Coffin" parent="_Meshes/_set_dressing" unique_id=1482195399 instance=ExtResource("19_5134y")]
+transform = Transform3D(-2.0337245, 0.71189904, 0, -1.5861768, -0.9127649, 0, 0, 0, 0.639763, 5.3904386, -4.2431197, -16.436321)
+
+[node name="PlanksAsset" parent="_Meshes/_set_dressing" unique_id=434487202 instance=ExtResource("20_84a1k")]
+transform = Transform3D(3.8789282, 0, 0, 0, -1.6955335e-07, 3.8789282, 0, -3.8789282, -1.6955335e-07, 8.461885, -2.5322528, -11.112483)
+
+[node name="PlanksAsset2" parent="_Meshes/_set_dressing" unique_id=472504654 instance=ExtResource("20_84a1k")]
+transform = Transform3D(3.7866137, 0.841213, 0, 3.677059e-08, -1.6551816e-07, 3.8789282, 0.841213, -3.7866137, -1.6955335e-07, 6.7971144, -2.532253, -17.532982)
 
 [node name="Entrance_arch" parent="_Meshes/_set_dressing" unique_id=1838685819 instance=ExtResource("4_6ghrq")]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.460389, 0, 28)
@@ -350,7 +360,6 @@ transform = Transform3D(-0.25000003, 0, 2.1871529e-08, 0, 0.25, 0, -2.1871529e-0
 [node name="Gargoyle4" parent="_Enemies" unique_id=1242277135 instance=ExtResource("5_4vpxw")]
 transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, -3.000056, 0.17202061, -12.531316)
 firing_mode = 1
-fireball_speed = 25.0
 attack_interval = 1.0
 counts_toward_room_clear = false
 despawn_when_room_cleared = true
@@ -358,7 +367,6 @@ despawn_when_room_cleared = true
 [node name="Gargoyle5" parent="_Enemies" unique_id=1911705053 instance=ExtResource("5_4vpxw")]
 transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, 2.999944, 0.24255544, -12.415316)
 firing_mode = 1
-fireball_speed = 25.0
 attack_interval = 1.5
 charge_energy = 0.5
 counts_toward_room_clear = false
@@ -367,7 +375,6 @@ despawn_when_room_cleared = true
 [node name="Gargoyle6" parent="_Enemies" unique_id=1893705120 instance=ExtResource("5_4vpxw")]
 transform = Transform3D(-0.9999999, 0, 0.00066139706, 0, 1, 0, -0.00066139706, 0, -0.9999999, 0, 0.743, 43.247)
 firing_mode = 1
-fireball_speed = 25.0
 attack_interval = 0.5
 charge_energy = 0.5
 counts_toward_room_clear = false
@@ -404,6 +411,3 @@ shape = SubResource("BoxShape3D_4vpxw")
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="_Collisions/StaticBody3D3" unique_id=564284851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.932312, -0.29840636, 12.849022)
 shape = SubResource("BoxShape3D_to8yd")
-
-[node name="Coffin" parent="." unique_id=1482195399 instance=ExtResource("19_5134y")]
-transform = Transform3D(-1.5538943, 0.9238826, 0, -2.0584958, -0.69741017, 0, 0, 0, 0.639763, 6.7098837, -4.7699785, -18.39954)
