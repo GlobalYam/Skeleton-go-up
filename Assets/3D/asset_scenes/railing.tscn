@@ -115,14 +115,17 @@ shadow_mesh = SubResource("ArrayMesh_wh36x")
 
 [node name="railing_bottom" type="MeshInstance3D" parent="railing" index="0" unique_id=471047173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2, 0, 0, 0)
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_h1nd4")
 
 [node name="railing_middle" type="MeshInstance3D" parent="railing" index="1" unique_id=1801726860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2, 0, 0, 0)
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_vxalk")
 
 [node name="railing_top" type="MeshInstance3D" parent="railing" index="2" unique_id=1646449600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2, 0, 0, 0)
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_wtsxe")
 
 [node name="Cube_001" parent="." index="1" unique_id=982611441]
