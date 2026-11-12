@@ -282,73 +282,73 @@ mesh = SubResource("PlaneMesh_i10el")
 transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, -31.128847, 4.8756523, -8.206824)
 
 [node name="dungeon_door3" parent="_meshes/rampart_window2" unique_id=372629927 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(-4.4703484e-08, 0, 0.8000002, 0, 0.91241413, 0, -0.8000002, 0, -4.4703484e-08, 0, 0, 0)
+transform = Transform3D(-4.1017575e-08, 0, 0.8000002, 0, 0.945521, 0, -0.7340383, 0, -4.4703484e-08, 0.09282577, 0, 0.022892388)
 
 [node name="rampart_window4" parent="_meshes/rampart_window2" unique_id=602168709 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.0000005)
 
 [node name="dungeon_door4" parent="_meshes/rampart_window2/rampart_window4" unique_id=1267602862 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(-4.4703484e-08, 0, 0.8000001, 0, 0.91241413, 0, -0.8000001, 0, -4.4703484e-08, 0, 0, 0)
+transform = Transform3D(-4.1017575e-08, 0, 0.8000001, 0, 0.945521, 0, -0.7340382, 0, -4.4703484e-08, 0.092825755, 0, 0.022892384)
 
 [node name="rampart_window3" parent="_meshes/rampart_window2" unique_id=2004513618 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, -4.0000005)
 
 [node name="dungeon_door2" parent="_meshes/rampart_window2/rampart_window3" unique_id=186511208 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(-2.9802322e-08, 0, 0.8, 0, 0.91241413, 0, -0.8, 0, -2.9802322e-08, 0, 0, 0)
+transform = Transform3D(-2.734505e-08, 0, 0.8, 0, 0.945521, 0, -0.7340381, 0, -2.9802322e-08, 0.09282575, 0, 0.022892384)
 
 [node name="rampart_window3" parent="_meshes" unique_id=1316773468 instance=ExtResource("14_p61iu")]
 transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, -23.194689, 4.8756523, 22.293238)
 
 [node name="dungeon_door5" parent="_meshes/rampart_window3" unique_id=872522080 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(-7.4505806e-08, 0, 0.80000025, 0, 0.91241413, 0, -0.80000025, 0, -7.4505806e-08, 0, 0, 0)
+transform = Transform3D(-7.1649005e-08, 0, 0.80000025, 0, 0.9360275, 0, -0.7693256, 0, -7.4505806e-08, 0.10390109, 0, 0.0078035626)
 
 [node name="rampart_window4" parent="_meshes/rampart_window3" unique_id=773719079 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.0000005)
 
 [node name="dungeon_door6" parent="_meshes/rampart_window3/rampart_window4" unique_id=2061556009 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(-8.940697e-08, 0, 0.8000003, 0, 0.91241413, 0, -0.8000003, 0, -8.940697e-08, 0, 0, 0)
+transform = Transform3D(-8.597881e-08, 0, 0.8000003, 0, 0.9360275, 0, -0.7693257, 0, -8.940697e-08, 0.103901096, 0, 0.0078035616)
 
 [node name="rampart_window3" parent="_meshes/rampart_window3" unique_id=1142013908 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, -4.0000005)
 
 [node name="dungeon_door7" parent="_meshes/rampart_window3/rampart_window3" unique_id=1435412543 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(-8.940697e-08, 0, 0.8000003, 0, 0.91241413, 0, -0.8000003, 0, -8.940697e-08, 0, 0, 0)
+transform = Transform3D(-8.597881e-08, 0, 0.8000003, 0, 0.9360275, 0, -0.7693257, 0, -8.940697e-08, 0.103901096, 0, 0.0078035616)
 
 [node name="rampart_window4" parent="_meshes" unique_id=1035586140 instance=ExtResource("14_p61iu")]
 transform = Transform3D(-0.70710677, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, -0.70710677, 23.219828, 4.876, -22.318827)
 
 [node name="dungeon_door8" parent="_meshes/rampart_window4" unique_id=386553073 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(2.0861626e-07, 0, -0.8000004, 0, 0.91241413, 0, 0.8000004, 0, 2.0861626e-07, 0, 0, 0)
+transform = Transform3D(1.9622091e-07, 0, -0.8000004, 0, 0.935688, 0, 0.75246686, 0, 2.0861626e-07, 0.16359049, 0.021788117, 0.025650876)
 
 [node name="rampart_window4" parent="_meshes/rampart_window4" unique_id=460604370 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.0000005)
 
 [node name="dungeon_door9" parent="_meshes/rampart_window4/rampart_window4" unique_id=209315451 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(1.7881393e-07, 0, -0.8000003, 0, 0.91241413, 0, 0.8000003, 0, 1.7881393e-07, 0, 0, 0)
+transform = Transform3D(1.6818936e-07, 0, -0.8000003, 0, 0.935688, 0, 0.75246674, 0, 1.7881393e-07, 0.16359048, 0.021788117, 0.025650876)
 
 [node name="rampart_window3" parent="_meshes/rampart_window4" unique_id=196027313 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, -4.0000005)
 
 [node name="dungeon_door10" parent="_meshes/rampart_window4/rampart_window3" unique_id=1727138839 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(1.4901161e-07, 0, -0.8000003, 0, 0.91241413, 0, 0.8000003, 0, 1.4901161e-07, 0, 0, 0)
+transform = Transform3D(1.401578e-07, 0, -0.8000003, 0, 0.935688, 0, 0.75246674, 0, 1.4901161e-07, 0.16359048, 0.021788117, 0.025650883)
 
 [node name="rampart_window5" parent="_meshes" unique_id=777800625 instance=ExtResource("14_p61iu")]
 transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071067, -22.960697, 4.8756523, -22.571255)
 
 [node name="dungeon_door11" parent="_meshes/rampart_window5" unique_id=1765688065 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(1.243761e-07, 0, -0.8000004, 0, 0.91241413, 0, 0.8000004, 0, 1.243761e-07, 0, 0, 0)
+transform = Transform3D(1.18965616e-07, 0, -0.8000004, 0, 0.94218314, 0, 0.7651996, 0, 1.243761e-07, 0.09037229, 0, 0.03421783)
 
 [node name="rampart_window6" parent="_meshes/rampart_window5" unique_id=1408138669 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, 4.0000005)
 
 [node name="dungeon_door12" parent="_meshes/rampart_window5/rampart_window6" unique_id=805144998 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(5.9604645e-08, 0, -0.8000004, 0, 0.91241413, 0, 0.8000004, 0, 5.9604645e-08, 0, 0, 0)
+transform = Transform3D(5.7011782e-08, 0, -0.8000004, 0, 0.94218314, 0, 0.7651996, 0, 5.9604645e-08, 0.09037229, 0, 0.034217834)
 
 [node name="rampart_window7" parent="_meshes/rampart_window5" unique_id=1047319257 instance=ExtResource("14_p61iu")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, -4.0000005)
 
 [node name="dungeon_door13" parent="_meshes/rampart_window5/rampart_window7" unique_id=891927406 instance=ExtResource("11_b2c7y")]
-transform = Transform3D(5.9604645e-08, 0, -0.8000004, 0, 0.91241413, 0, 0.8000004, 0, 5.9604645e-08, 0, 0, 0)
+transform = Transform3D(5.7011782e-08, 0, -0.8000004, 0, 0.94218314, 0, 0.7651996, 0, 5.9604645e-08, 0.09037229, 0, 0.034217834)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 
