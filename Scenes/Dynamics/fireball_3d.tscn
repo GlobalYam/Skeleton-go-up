@@ -103,5 +103,5 @@ process_material = SubResource("ParticleProcessMaterial_burst")
 draw_pass_1 = SubResource("QuadMesh_ember")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1499526436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.026977539, 0)
+transform = Transform3D(0.65092987, 0, 0, 0, 0.65092987, 0, 0, 0, 0.65092987, 0, -0.026977539, 0)
 shape = SubResource("CapsuleShape3D_5134y")

@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="13_tw0f7"]
 [ext_resource type="PackedScene" uid="uid://c60g0kubiivkb" path="res://Assets/3D/asset_scenes/fog_plane.tscn" id="18_5134y"]
 [ext_resource type="PackedScene" uid="uid://bd6au7v3ltn1c" path="res://Assets/3D/asset_scenes/rampart_window.tscn" id="18_b3uic"]
+[ext_resource type="PackedScene" uid="uid://cv5fjfwpaq4yl" path="res://Assets/3D/asset_scenes/coffin_01.tscn" id="19_5134y"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_84a1k"]
@@ -51,7 +52,7 @@ script = ExtResource("1_ndn5v")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.634247, 8.120911)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_0jnva")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.9012394, 0, 1.0577791, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0577791, -6.726857)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9734821, 0.27409363, 27.885204)
@@ -59,16 +60,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9734821, 0.27409363, 27.88
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
 [node name="DoorPortal" parent="Doors" unique_id=848256822 instance=ExtResource("door_3d")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0.165, 0, -15.35)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, -15.35)
 
 [node name="RoomBanner" parent="Doors/DoorPortal" unique_id=1405305529 instance=ExtResource("3_tw0f7")]
 transform = Transform3D(0.3333333, 0, 0, 0, 0.3333333, 0, 0, 0, 0.3333333, 1.525318, 2.1930854, 0.32063913)
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.356, 0, -7.661)
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.4772882, 0, -7.661)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=1340230670 instance=ExtResource("3_tw0f7")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.9017688, 2.3747795, 0.20336843)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.9017689, 2.3747795, 0.26401234)
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1417097339]
 
@@ -100,8 +101,17 @@ size = Vector3(10, 36.204346, 50.82186)
 
 [node name="_set_dressing" type="Node3D" parent="_Meshes" unique_id=1950686481]
 
+[node name="Entrance_arch" parent="_Meshes/_set_dressing" unique_id=1838685819 instance=ExtResource("4_6ghrq")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.460389, 0, 28)
+
+[node name="torch2" parent="_Meshes/_set_dressing/Entrance_arch" unique_id=423591546 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7492819, 1.1366652, 0.4805014)
+
+[node name="torch3" parent="_Meshes/_set_dressing/Entrance_arch" unique_id=1277758113 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7800398, 1.1366652, 0.4805014)
+
 [node name="rampart_window" parent="_Meshes/_set_dressing" unique_id=1669583901 instance=ExtResource("18_b3uic")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9336033, 1.7, 20.319859)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.008813, 1.7, 20.319859)
 
 [node name="rampart_window2" parent="_Meshes/_set_dressing/rampart_window" unique_id=1615382852 instance=ExtResource("18_b3uic")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.999999)
@@ -126,9 +136,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.824629, 4.7683716e-06, -0.0
 
 [node name="pillar_05" parent="_Meshes/_set_dressing/pillar_03" unique_id=1077593866 instance=ExtResource("13_tw0f7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2369432, 4.7683716e-06, -0.00080409646)
-
-[node name="Door" parent="_Meshes/_set_dressing" unique_id=1838685819 instance=ExtResource("4_6ghrq")]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.3559, 0, 28)
 
 [node name="rampart_wall" parent="_Meshes/_set_dressing" unique_id=950236552 instance=ExtResource("7_ict1k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.043, 5.5422177, 0.2430582, 34.060997)
@@ -245,12 +252,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07589722, 4.720703, -22.168
 material_override = ExtResource("3_gah63")
 size = Vector3(23.637512, 11.119141, 14.506409)
 
-[node name="torch2" parent="_Meshes/_set_dressing" unique_id=423591546 instance=ExtResource("2_6ghrq")]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -4.0500307, 2.2733305, 26.501436)
-
-[node name="torch3" parent="_Meshes/_set_dressing" unique_id=1277758113 instance=ExtResource("2_6ghrq")]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -4.05003, 2.2733305, 29.56008)
-
 [node name="rampart_tower" parent="_Meshes/_set_dressing" unique_id=1762843504 instance=ExtResource("8_f86ld")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5110416, 43)
 
@@ -261,7 +262,7 @@ use_collision = true
 size = Vector3(1.5419922, 0.27618408, 46.981426)
 
 [node name="rampart_window2" parent="_Meshes/_set_dressing" unique_id=1735111108 instance=ExtResource("18_b3uic")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.01, -10, 28.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9475, -10, 28.5)
 
 [node name="rampart_window2" parent="_Meshes/_set_dressing/rampart_window2" unique_id=1495918105 instance=ExtResource("18_b3uic")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
@@ -279,7 +280,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 
 [node name="rampart_window3" parent="_Meshes/_set_dressing" unique_id=1367100183 instance=ExtResource("18_b3uic")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.01, -10, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9475, -10, 6)
 
 [node name="rampart_window2" parent="_Meshes/_set_dressing/rampart_window3" unique_id=1759921956 instance=ExtResource("18_b3uic")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
@@ -297,7 +298,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 
 [node name="rampart_window4" parent="_Meshes/_set_dressing" unique_id=102749059 instance=ExtResource("18_b3uic")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.01, -10, -16.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9475, -10, -16.5)
 
 [node name="rampart_window2" parent="_Meshes/_set_dressing/rampart_window4" unique_id=1494672100 instance=ExtResource("18_b3uic")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
@@ -349,6 +350,7 @@ transform = Transform3D(-0.25000003, 0, 2.1871529e-08, 0, 0.25, 0, -2.1871529e-0
 [node name="Gargoyle4" parent="_Enemies" unique_id=1242277135 instance=ExtResource("5_4vpxw")]
 transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, -3.000056, 0.17202061, -12.531316)
 firing_mode = 1
+fireball_speed = 25.0
 attack_interval = 1.0
 counts_toward_room_clear = false
 despawn_when_room_cleared = true
@@ -356,14 +358,18 @@ despawn_when_room_cleared = true
 [node name="Gargoyle5" parent="_Enemies" unique_id=1911705053 instance=ExtResource("5_4vpxw")]
 transform = Transform3D(0.99999976, 0, -0.0006613095, 0, 1, 0, 0.0006613095, 0, 0.99999976, 2.999944, 0.24255544, -12.415316)
 firing_mode = 1
-attack_interval = 2.0
+fireball_speed = 25.0
+attack_interval = 1.5
+charge_energy = 0.5
 counts_toward_room_clear = false
 despawn_when_room_cleared = true
 
 [node name="Gargoyle6" parent="_Enemies" unique_id=1893705120 instance=ExtResource("5_4vpxw")]
 transform = Transform3D(-0.9999999, 0, 0.00066139706, 0, 1, 0, -0.00066139706, 0, -0.9999999, 0, 0.743, 43.247)
 firing_mode = 1
-attack_interval = 3.0
+fireball_speed = 25.0
+attack_interval = 0.5
+charge_energy = 0.5
 counts_toward_room_clear = false
 despawn_when_room_cleared = true
 
@@ -396,5 +402,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.22
 shape = SubResource("BoxShape3D_4vpxw")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="_Collisions/StaticBody3D3" unique_id=564284851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.932312, 0.40875244, 12.849022)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.932312, -0.29840636, 12.849022)
 shape = SubResource("BoxShape3D_to8yd")
+
+[node name="Coffin" parent="." unique_id=1482195399 instance=ExtResource("19_5134y")]
+transform = Transform3D(-1.5538943, 0.9238826, 0, -2.0584958, -0.69741017, 0, 0, 0, 0.639763, 6.7098837, -4.7699785, -18.39954)
