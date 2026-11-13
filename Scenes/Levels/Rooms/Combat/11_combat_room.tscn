@@ -34,7 +34,7 @@ density_texture = SubResource("NoiseTexture3D_mf6cm")
 script = ExtResource("1_afcva")
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_vfijw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1976194, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.286624, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_ld404")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.5, 0)
