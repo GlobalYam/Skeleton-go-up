@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c0es1ixcqrqrl"]
+
+[ext_resource type="Texture2D" uid="uid://c7agh0tbr8yrn" path="res://Assets/2D/tile_textures/wall_tiles.png" id="1_x8y6h"]
+
+[resource]
+render_priority = 1
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("1_x8y6h")
+ao_enabled = true
+ao_light_affect = 0.36
+uv1_scale = Vector3(25, 25, 25)
+uv1_world_triplanar = true
+texture_filter = 2
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
