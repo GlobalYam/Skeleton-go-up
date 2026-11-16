@@ -302,7 +302,7 @@ size = Vector3(1, 1.3349609, 3.159668)
 material = ExtResource("9_yumr2")
 
 [node name="Shopkeeper" parent="." unique_id=1288696147 instance=ExtResource("5_nyuso")]
-transform = Transform3D(0.7320086, 0, -1.5675019, 0, 1.7299999, 0, 1.5675019, 0, 0.7320086, 6.715935, 0, -14.868882)
+transform = Transform3D(-1.112904, 0, -1.3245162, 0, 1.7299999, 0, 1.3245162, 0, -1.112904, 5.8143687, 0, -11.819024)
 
 [node name="DebugOnly" type="Node" parent="Shopkeeper" unique_id=1590027113]
 script = ExtResource("31_debug")
