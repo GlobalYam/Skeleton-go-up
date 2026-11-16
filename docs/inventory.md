@@ -115,16 +115,16 @@ not compare `bonus_stats`.
 
 ## Item catalogue
 
-There are **14** item resources under `Resources/Items/`. All are
-`EquipmentData`; none is a `WeaponData`.
+There are **12** item resources under `Resources/Items/`. All are
+`EquipmentData`; none is a `WeaponData`. IDs 4 and 5 were the Health Ring and
+Attack Ring, deleted on 2026-11-16; rings are now `RingData`, bought in the
+hub's ring shop and kept outside the inventory, see [Rings](rings.md).
 
 | ID | Name | Slot | Bonuses | Stackable | Treasure chest | Hub shop |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Sword | Hand | Attack +1 | No | Yes | Yes |
 | 2 | Axe | Hand | Attack +2, Attack speed +3, Attack size +3 | No | Yes | Yes |
 | 3 | Hat | Head | Max health +1, Defence +1 | No | Yes | Yes |
-| 4 | Health Ring | Ring | Max health +1 | Yes (9999) | Yes | Yes |
-| 5 | Attack Ring | Ring | Attack +1 | Yes (9999) | Yes | Yes |
 | 6 | Helmet | Head | Max health +1, Defence +2 | No | Yes | Yes |
 | 7 | Glasses | Head | Attack +0.5, Crit chance +10 | No | Yes | **No** |
 | 8 | Chestplate | Chest | Max health +2, Defence +3 | No | Yes | Yes |
@@ -142,17 +142,14 @@ displayed. See
 
 ### Icons and models
 
-Every item has an icon, and every item except the two rings has a model
-reference. Several icons are Easter-egg images rather than item art:
+Every item has an icon and a model reference. Several icons are Easter-egg images rather than item art:
 
-- Sword and Attack Ring use `Berserk.jpg`.
+- Sword uses `Berserk.jpg`.
 - Axe uses `MindBogglingEffects.png`.
 - Hat uses `Sombrero.jpg`.
-- Health Ring uses a bone health icon.
 - The other equipment uses files under `Assets/2D/UI/ItemIcons/`.
 
-The rings have **no model scene** (`model = null`); they can still be offered by
-the treasure chest. Models are used only for pickups; equipped items are never
+Models are used only for pickups; equipped items are never
 attached to the player. See
 [NP-035](known-problems.md#np-035-equipment-has-no-visible-model).
 
@@ -168,8 +165,8 @@ from room loot; you can still add a hand-placed pickup when authoring a scene.
 
 ### Treasure room
 
-`Resources/Rooms/Treasure/01Treasure.tres` has a 14-item `loot_table` containing
-all current item resources, including the Hat and both rings. Its
+`Resources/Rooms/Treasure/01Treasure.tres` has a 12-item `loot_table` containing
+all current item resources, including the Hat. Its
 `loot_mode` is `CHEST`.
 
 The treasure scene has one `ItemSpawnMarkers/ItemSpawn` marker. When the room
@@ -182,17 +179,18 @@ currently have empty loot tables.
 
 ### Rings
 
-The Health Ring and Attack Ring have no model scene, but both are in the
-treasure chest loot table and hub shop stock. They can be obtained through
-either source.
+Rings are no longer items. They are bought, upgraded and equipped at the hub's
+ring shop; see [Rings](rings.md). The old `RING_1` and `RING_2` equipment slots
+are still in `EquipmentSlot` and the inventory panel, but stay empty.
 
 ### Hub shop
 
-The shopkeeper has a `ShopStock` resource at `Resources/Shop/hub_stock.tres`.
+The shopkeeper (the "wares shop", shown only while the debug menu is open; see
+[Rings](rings.md#5-the-hub-shops)) has a `ShopStock` resource at `Resources/Shop/hub_stock.tres`.
 Interacting opens `ShopPanel`; the panel shows prices and stock, previews item
 stats, checks cash and inventory capacity, grants the item, and saves after a
 successful purchase. Most entries have unlimited stock; the stock field uses
-`-1` for unlimited. The current stock includes 13 of the 14 item resources;
+`-1` for unlimited. The current stock includes 11 of the 12 item resources;
 Glasses are only in the treasure chest table. There is no generated `SHOP` room.
 
 ### Drops
@@ -368,7 +366,7 @@ cooldowns. See
 - warns on empty IDs and duplicates;
 - keeps the **first** duplicate and ignores later ones;
 - ignores `.res` files entirely;
-- prints `ItemRegistry: 14 items` at the current commit.
+- prints `ItemRegistry: 12 items` at the current commit.
 
 Consequences:
 
@@ -396,7 +394,7 @@ model, making the item obtainable, and testing the save round trip.
 - Item effects are inert; affixes are display-only.
 - Seven of ten bonuses have no gameplay effect.
 - The hub has no free pickups; its item source is the stock-backed shop.
-- The treasure room offers three choices from the 14-item table; the player
+- The treasure room offers three choices from the 12-item table; the player
   claims one item.
 - Stack quantities, affixes, and cooldowns are not saved.
 - A restore can create bag slots with no UI.

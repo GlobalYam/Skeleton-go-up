@@ -3,7 +3,7 @@
 This is the issue register for the current project. It includes findings from
 older audits, so use each entry's status and the current source rather than
 assuming every historical issue is still open. The present project is on Godot
-4.7.2; a headless boot loads 16 room resources and 14 item resources.
+4.7.2; a headless boot loads 16 room resources and 12 item resources.
 
 The register is intentionally broader than a bug tracker. It includes missing
 features, content gaps, misleading UI, dead code, and constraints that will bite
@@ -334,7 +334,7 @@ Combined with room 05's single marker, choice is unreliable.
 | Evidence | **Source + resource** |
 | Status | **Fixed** |
 
-`01Treasure.tres` now uses `loot_mode = CHEST` and includes all 14 item
+`01Treasure.tres` now uses `loot_mode = CHEST` and includes all 12 item
 resources. `BaseRoom` creates a `LootChest` at the room's marker; by default it
 offers three distinct choices, and the player selects one. `loot_count` applies
 to pickup-mode rooms, not this chest-mode room.
@@ -857,6 +857,10 @@ pickup model.
 
 **Resolution:** Both rings can be selected from a treasure chest. They still
 have no 3D model for a hand-placed pickup or equipped appearance.
+
+**Update 2026-11-16:** both ring items were deleted. Rings are now `RingData`
+sold in the hub's ring shop, with levels and five ring slots; see
+[Rings](rings.md).
 
 **Related:** [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one),
 [Inventory](inventory.md).

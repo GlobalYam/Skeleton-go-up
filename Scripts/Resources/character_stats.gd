@@ -19,6 +19,8 @@ extends Resource
 @export var crit_multi: float = 1.5
 @export var iframes: int = 10
 @export var life_steal: float = 0.0
+## Percent more cash from kills, 0 for none. Raised by the Ring of Greed, see docs/rings.md
+@export var cash_gain: float = 0.0
 ## Damage shrugged off before a hit staggers. Smaller hits add up until they reach it.
 ## 0 means every hit staggers
 @export var stance: float = 0.0
@@ -34,7 +36,7 @@ extends Resource
 
 
 ## Shown as a percentage in the stat sheet and tooltips
-const PERCENT_KEYS: Array[StringName] = [&"move_speed", &"crit_chance"]
+const PERCENT_KEYS: Array[StringName] = [&"move_speed", &"crit_chance", &"cash_gain"]
 
 static var _stat_names: Array[StringName] = []
 

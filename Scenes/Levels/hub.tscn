@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="19_hlg7g"]
 [ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Assets/3D/asset_scenes/combat_room_banner.tscn" id="22_11n81"]
 [ext_resource type="PackedScene" uid="uid://brepq8ykkbkfl" path="res://Assets/3D/asset_scenes/treasure_room_banner.tscn" id="23_1dkmm"]
+[ext_resource type="PackedScene" uid="uid://cmot48qn1dguq" path="res://Scenes/Characters/NPC/ring_shop.tscn" id="30_rings"]
+[ext_resource type="Script" uid="uid://eu64jvd1hqw" path="res://Scripts/Utility/debug_only.gd" id="31_debug"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3hdg6"]
 
@@ -300,6 +302,12 @@ size = Vector3(1, 1.3349609, 3.159668)
 material = ExtResource("9_yumr2")
 
 [node name="Shopkeeper" parent="." unique_id=1288696147 instance=ExtResource("5_nyuso")]
+transform = Transform3D(0.7320086, 0, -1.5675019, 0, 1.7299999, 0, 1.5675019, 0, 0.7320086, 6.715935, 0, -14.868882)
+
+[node name="DebugOnly" type="Node" parent="Shopkeeper" unique_id=1590027113]
+script = ExtResource("31_debug")
+
+[node name="RingShop" parent="." unique_id=1172309464 instance=ExtResource("30_rings")]
 transform = Transform3D(1.2451901, 0, -1.201, 0, 1.73, 0, 1.201, 0, 1.2451901, 5.345659, 0, -17.66784)
 
 [node name="DoorPortal" parent="." unique_id=848256822 instance=ExtResource("7_vxfih")]

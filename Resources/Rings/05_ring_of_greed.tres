@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RingData" format=3 uid="uid://dlbmpmhj6e7h8"]
+
+[ext_resource type="Script" uid="uid://fgxsr1u2adc" path="res://Scripts/Resources/ring_data.gd" id="1_ring"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="2_bonus"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_strategy"]
+[ext_resource type="Texture2D" uid="uid://dsvhmbr3gd8js" path="res://Assets/2D/UI/Rings/ring_of_greed.png" id="4_icon"]
+
+[sub_resource type="Resource" id="StatBonusStrategy_level"]
+script = ExtResource("2_bonus")
+stat = "cash_gain"
+amount = 1.0
+
+[resource]
+script = ExtResource("1_ring")
+id = "greed"
+ring_name = "Ring of Greed"
+description = "Every level squeezes more cash out of the dead."
+strategies = Array[ExtResource("3_strategy")]([SubResource("StatBonusStrategy_level")])
+tier_icons = Array[Texture2D]([ExtResource("4_icon")])

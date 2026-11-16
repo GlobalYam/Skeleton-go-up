@@ -48,7 +48,9 @@ document.
 12. **[Stats roadmap](stats-plan.md)** — the intended item-strategy and weapon
     model. This is a plan, not a description of current behaviour. Its companion,
     the **[Character plan](character-plan.md)**, covers how players, enemies and
-    props share stats, health, attacks and the state machine.
+    props share stats, health, attacks and the state machine, and the
+    **[Rings plan](rings.md)** covers ring levels, slots, the ring shop and the
+    rings planned for later.
 13. **[Developer notes](kaspers-notes.md)** — the original working notes,
     preserved and checked against the current tree.
 
@@ -119,6 +121,7 @@ treasure, then the next floor; there is no final win screen.
 | [Known problems](known-problems.md) | What is broken, missing, or misleading? |
 | [Stats roadmap](stats-plan.md) | What is the intended item/weapon design? |
 | [Character plan](character-plan.md) | How will players, enemies and props share stats, health and weapons? |
+| [Rings plan](rings.md) | How will rings level up, get equipped and be sold in the hub? |
 | [Developer notes](kaspers-notes.md) | What did the original author observe? |
 | [Adding a room](guides/adding-rooms.md) | How do I add a complete new room? |
 | [Adding an item](guides/adding-items.md) | How do I add an item and make it obtainable? |
@@ -156,7 +159,7 @@ treasure, then the next floor; there is no final win screen.
   behavior.
 - Cash is stored on `PlayerStats`, not as a `CharacterStats` stat, so it does
   not appear in the generic stat list or item stat-strategy dropdown.
-- The headless smoke test currently loads 16 rooms and 14 item resources. These
+- The headless smoke test currently loads 16 rooms and 12 item resources. These
   counts change when content is added.
 - If a page disagrees with the current source, update that page rather than
   carrying forward an old branch/commit snapshot.

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RingData" format=3 uid="uid://dqd1vai4nl4v6"]
+
+[ext_resource type="Script" uid="uid://fgxsr1u2adc" path="res://Scripts/Resources/ring_data.gd" id="1_ring"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="2_bonus"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_strategy"]
+[ext_resource type="Texture2D" uid="uid://c3cyk36er3e2s" path="res://Assets/2D/UI/Rings/ring_of_dexterity.png" id="4_icon"]
+
+[sub_resource type="Resource" id="StatBonusStrategy_level"]
+script = ExtResource("2_bonus")
+stat = "attack_speed"
+amount = 5.0
+
+[resource]
+script = ExtResource("1_ring")
+id = "dexterity"
+ring_name = "Ring of Dexterity"
+description = "Every level swings a little faster."
+strategies = Array[ExtResource("3_strategy")]([SubResource("StatBonusStrategy_level")])
+tier_icons = Array[Texture2D]([ExtResource("4_icon")])

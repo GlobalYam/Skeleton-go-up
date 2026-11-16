@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RingCatalog" format=3 uid="uid://d1ywly6r2fyxl"]
+
+[ext_resource type="Script" uid="uid://bwrf3sc60a2my" path="res://Scripts/Resources/ring_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" uid="uid://fgxsr1u2adc" path="res://Scripts/Resources/ring_data.gd" id="2_ring"]
+[ext_resource type="Resource" uid="uid://o83s3y06gumr" path="res://Resources/Rings/01_ring_of_strength.tres" id="ring_strength"]
+[ext_resource type="Resource" uid="uid://buai1esydsnok" path="res://Resources/Rings/02_ring_of_vitality.tres" id="ring_vitality"]
+[ext_resource type="Resource" uid="uid://dqd1vai4nl4v6" path="res://Resources/Rings/03_ring_of_dexterity.tres" id="ring_dexterity"]
+[ext_resource type="Resource" uid="uid://56mc0f67gpvm" path="res://Resources/Rings/04_ring_of_haste.tres" id="ring_haste"]
+[ext_resource type="Resource" uid="uid://dlbmpmhj6e7h8" path="res://Resources/Rings/05_ring_of_greed.tres" id="ring_greed"]
+
+[resource]
+script = ExtResource("1_catalog")
+rings = Array[ExtResource("2_ring")]([ExtResource("ring_strength"), ExtResource("ring_vitality"), ExtResource("ring_dexterity"), ExtResource("ring_haste"), ExtResource("ring_greed")])

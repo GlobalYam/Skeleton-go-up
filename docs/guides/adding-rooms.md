@@ -287,7 +287,7 @@ Loot is data-driven, not placed by hand:
 - an empty table logs "Loot table is empty!" and spawns nothing;
 - a missing `RoomData` logs "RoomData is missing!" and spawns nothing.
 
-The current treasure room uses `CHEST` mode, has all 14 items in its table, and
+The current treasure room uses `CHEST` mode, has all 12 items in its table, and
 offers three choices by default. One marker is sufficient for a chest. For
 pickup mode, add markers and raise `loot_count` to spawn more items.
 

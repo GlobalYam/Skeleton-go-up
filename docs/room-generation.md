@@ -406,7 +406,7 @@ the room clears.
 - `CHEST`: spawn one `LootChest` at the first marker. The chest offers up to
   `loot_choice_count` distinct item choices and the player claims one.
 
-The current treasure resource uses `CHEST`, has all 14 item resources in its
+The current treasure resource uses `CHEST`, has all 12 item resources in its
 loot table, and defaults to three choices. Its single `ItemSpawn` marker is
 enough for the chest. Changing `loot_count` does not change the chest's offers;
 change `loot_choice_count` instead.

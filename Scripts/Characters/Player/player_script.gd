@@ -20,6 +20,7 @@ signal cash_changed(amount: int)
 @onready var skeleton: Node3D = %PlayerModel
 @onready var inventory_manager: InventoryManager = $InventoryManager
 @onready var animation: PlayerAnimation = $PlayerAnimation
+@onready var rings: RingComponent = RingComponent.find_on(self)
 
 var can_attack: bool = true
 
@@ -214,6 +215,8 @@ func populate_save_data(target: PlayerStats) -> void:
 	target.cash = get_cash()
 	target.equipped_ids      = inventory_manager.export_equipped_ids()
 	target.storage_ids      = inventory_manager.export_storage_ids()
+	target.ring_levels = rings.levels.duplicate()
+	target.equipped_rings = rings.slots.duplicate()
 
 func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
@@ -222,4 +225,6 @@ func load_from_save_data(source: PlayerStats) -> void:
 	stats.base = source.duplicate() as PlayerStats
 	cash_changed.emit(get_cash())
 	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
+	rings.restore(source.ring_levels, source.equipped_rings)
+	rings.apply()
 	_on_inventory_changed()

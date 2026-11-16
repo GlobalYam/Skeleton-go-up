@@ -415,7 +415,7 @@ When connecting:
   ```
 
   It should print `Loaded 16 rooms into the pool.`,
-  `ItemRegistry: 14 items`, and the main-menu save-path line, then exit 0.
+  `ItemRegistry: 12 items`, and the main-menu save-path line, then exit 0.
 - Play the **full game**, not only a room scene, when testing rooms, loot,
   doors, saving, or run depth. A room scene has no `RunManager` room request and
   no `room_data` unless loaded through the game manager, so loot will not spawn.

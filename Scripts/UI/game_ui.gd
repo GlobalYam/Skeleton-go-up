@@ -11,6 +11,7 @@ signal modal_closed
 @onready var inventory_panel: InventoryPanel = $InventoryPanel
 @onready var chest_panel: ChestPanel = $ChestPanel
 @onready var shop_panel: ShopPanel = $ShopPanel
+@onready var ring_shop_panel: RingShopPanel = $RingShopPanel
 
 var _active_modal: Control
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 		chest_panel.close_requested.connect(_on_chest_close_requested)
 	if not shop_panel.close_requested.is_connected(_on_shop_close_requested):
 		shop_panel.close_requested.connect(_on_shop_close_requested)
+	ring_shop_panel.close_requested.connect(close_ring_shop)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -36,6 +38,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if _active_modal == shop_panel:
 			close_shop()
+			accept_event()
+			return
+		if _active_modal == ring_shop_panel:
+			close_ring_shop()
 			accept_event()
 			return
 		if pause_menu != null:
@@ -86,6 +92,7 @@ func hide_all() -> void:
 	inventory_panel.hide()
 	chest_panel.hide()
 	shop_panel.hide()
+	ring_shop_panel.hide()
 
 func show_interact_icon() -> void:
 	hud.show_interact_icon()
@@ -140,6 +147,15 @@ func close_shop() -> void:
 
 func _on_shop_close_requested() -> void:
 	close_shop()
+
+func show_ring_shop() -> void:
+	if is_modal_open() or (pause_menu != null and pause_menu.visible):
+		return
+	if ring_shop_panel.open():
+		open_modal(ring_shop_panel)
+
+func close_ring_shop() -> void:
+	close_modal(ring_shop_panel)
 
 func inventory_full():
 	DebugUI.print("Backpack full")
