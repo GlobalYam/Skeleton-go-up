@@ -51,7 +51,7 @@ together for things that move.
 | Hurt and death | One shared state machine listens to `staggered` and `died` and switches to the character's hurt and death states | Each state wiring `damage_taken`, the hurt state polling health |
 | The state machine | One `StateMachine` and `State` for player, enemies and props; the states themselves stay different | Two copies of the machine |
 | Weapons | A `WeaponComponent` per weapon, each with its own `WeaponData` and cooldown; the player has a primary and a secondary | One weapon per character with its numbers on the component |
-| Attack numbers | Live on `WeaponData`, including windup and recovery; character stats do not hold attack numbers | Attack, attack speed and size as character stats |
+| Attack numbers | Live on `WeaponData`, including windup and recovery. The character's `attack` and `attack_speed` stats stay, as modifiers on top of the weapon: extra damage, and a shorter recovery (changed 2026-11-16, see [Rings](rings.md#stat-hooks-chunk-r3)) | Attack timing as character stats; attack speed and size as the weapon's base numbers on the character |
 | Save system | Not changed by this plan; only the two save functions on the player read through the new names. Save issues are recorded as NP-053 to NP-056 for whoever owns the save system | Fixing the save flow here |
 | Step 8 of the stats plan | Dropped: current health moves to `HealthComponent` in chunk C2 | A separate late step |
 
@@ -293,8 +293,8 @@ not inventory items.
 | `damage` | Damage of one hit, before strategies |
 | `attack_size` | Width and length of the hitbox and swing |
 | `attack_lifetime`, `attack_distance`, `attack_forward_speed` | How the attack moves |
-| `cooldown` | Seconds before this weapon can attack again |
-| `windup_time`, `recovery_time` | Attack timing, 0 for an instant player swing. Moved from the stats |
+| `windup_time` | Seconds of wind-up before the strike, 0 for an instant player swing. Moved from the stats |
+| `recovery_time` | Seconds after an attack before the weapon can attack again: **the weapon's cooldown** (there is no separate `cooldown` field). Moved from the stats; replaces `Weapon.cooldown` |
 | `swing_texture`, `attack_tint` | Look |
 | `destroy_on_environment` | The attack is freed when it touches a wall or the floor, for ranged attacks |
 | `strategies` | Attack strategies that belong to this weapon only |
@@ -302,7 +302,10 @@ not inventory items.
 ### `WeaponComponent`
 
 - Holds one `WeaponData` and its own cooldown, timed by the component itself
-  rather than a scene tree timer.
+  rather than a scene tree timer. The cooldown is
+  `recovery_time / (1 + attack_speed / 100)`, never below `min_cooldown`, where
+  `attack_speed` is the character's stat (the Ring of Dexterity raises it). Chunk R3
+  of the [rings plan](rings.md) uses the same formula on `Weapon.cooldown` first.
 - `attack(direction)` spawns the attack from the weapon's numbers, then copies the
   character's attack strategies (from the `StatsComponent`) followed by the
   weapon's own strategies onto it, and calls their `on_spawn`.
@@ -323,9 +326,21 @@ not inventory items.
 
 ### Character attack stats
 
-Character stats no longer hold attack numbers. What `attack`, `attack_speed` and
-`attack_size` did becomes attack strategies on items and rings (for example "+1
-damage", "-10% cooldown"), which apply to every weapon the character uses.
+Changed 2026-11-16 with the rings. The weapon holds the base numbers (damage,
+windup, recovery); two character stats stay as modifiers that apply to every weapon
+the character uses:
+
+- `attack` adds to the weapon's damage (the Ring of Strength raises it);
+- `attack_speed` is a percent that shortens the weapon's recovery, see
+  [`WeaponComponent`](#weaponcomponent) (the Ring of Dexterity raises it).
+
+`attack_size` and anything more specific (for example "+1 damage against ghosts")
+become attack strategies on items and rings.
+
+The player does not use the `windup_time` and `recovery_time` stats before W1:
+the save holds the player's whole base sheet, so old saves would load
+`recovery_time = 0` and have no cooldown. On `WeaponData`, which is not saved, that
+cannot happen.
 
 ### The Hand slot and the hand items
 
@@ -391,7 +406,7 @@ One stable feature per chunk. Each is reviewed and committed before the next.
 | C4 | Thin `Character` base; `Player` and `Enemy` extend it | One way to reach any character's parts |
 | 3 | Run equipment rules (stats plan step 3) | Hats stack, replacing destroys, pickup by interact |
 | 4 | Rings (stats plan step 4) | Meta progression |
-| W1 | `WeaponData` drives `WeaponComponent`; windup and recovery move to it; `AttackStrategy` with `on_spawn` and `Attack.on_hit` (stats plan steps 5 and 7) | Weapons that differ, attack strategies, ranged attacks |
+| W1 | `WeaponData` drives `WeaponComponent`; windup and recovery move to it, recovery is the cooldown and `attack_speed` shortens it; `AttackStrategy` with `on_spawn` and `Attack.on_hit` (stats plan steps 5 and 7) | Weapons that differ, attack strategies, ranged attacks |
 | 6 | The enemy spawner adds strategies to `enemy.stats` (stats plan step 6) | Enemy buffs by depth |
 | W2 | A secondary `WeaponComponent` on the player, the `secondary_attack` input, choosing weapons in the hub | Secondary attacks. Expected late in development |
 

@@ -6,7 +6,7 @@ at a time. A ring only changes stats, through the same strategies items use (see
 [stats plan](stats-plan.md)).
 
 Agreed 2026-11-16. Sections 1–3 and 5 are built (chunk R2); the stat hooks in
-section 4 are chunk R3. It replaces
+section 4 are chunk R3, planned and not built. It replaces
 step 4 of the [stats plan](stats-plan.md#steps) and its `RingCollection` sketch.
 Sections marked **Later** are written down so the first version does not block
 them; they are not built in the chunks below.
@@ -144,28 +144,55 @@ Prices start at `base_price` 5 with `price_growth` 1.15 for every ring.
 | 1 | Ring of Strength | `attack` +1 | None |
 | 2 | Ring of Vitality | `max_health` +1 | None (see [HUD bones](#7-known-limits)) |
 | 3 | Ring of Dexterity | `attack_speed` +5 (%) | The weapon cooldown reads it |
-| 4 | Ring of Haste | `move_speed` +0.5 | The dash cooldown scales with move speed |
+| 4 | Ring of Haste | `move_speed` +0.5 | None |
 | 5 | Ring of Greed | `cash_gain` +1 (%) | A new stat, read when cash is earned |
 
-### Stat hooks
+### Stat hooks (chunk R3)
 
-- **`attack_speed`** becomes a percent bonus where 0 is normal speed. The player's
-  weapon cooldown is `cooldown / (1 + attack_speed / 100)`, never below a
-  `min_cooldown` export on `Weapon`. The swing animation is sped up to fit the
-  cooldown (code owns timing). A percent bonus keeps old saves safe: the save holds
-  the whole base sheet, and old saves still carry the old default 10, which now only
-  means 10% faster.
-- **Dash cooldown** moves from the hard-coded 0.5 in `PlayerDash` to an export, and
-  is scaled by `stats.base.move_speed / stats.total.move_speed`: faster player,
-  shorter cooldown.
-- **`cash_gain`** is a new percent stat on `CharacterStats`, default 0 (the stat
-  itself is added in R2 so the Ring of Greed has something to raise). Enemy and
-  prop deaths call a new `Player.earn_cash(amount)`, which multiplies by
-  `1 + cash_gain / 100`; the fraction is rounded up at random in proportion to its
-  size (1 × 1.3 pays 2 three times in ten), so small bonuses still count. `add_cash`
-  stays the plain call for refunds and the shop.
-- `attack_speed` and `cash_gain` join `PERCENT_KEYS`; `move_speed`, which is metres
-  per second, leaves it.
+- **`attack_speed`** becomes a percent bonus where 0 is normal speed: the
+  `CharacterStats` default changes from 10 to 0. It shortens the weapon's
+  cooldown:
+
+  ```text
+  cooldown = recovery_time / (1 + attack_speed / 100)    never below min_cooldown
+  ```
+
+  The cooldown is the weapon's **recovery time**, the pause after an attack before
+  the next one. Until chunk W1 of the [character plan](character-plan.md#order)
+  that number is `Weapon.cooldown`; W1 replaces it with `WeaponData.recovery_time`
+  and the formula stays. `min_cooldown` (0.1 s) is a new export on `Weapon`.
+  - Why not the player's `recovery_time` stat now: the save holds the player's
+    whole base stat sheet and loading replaces the `.tres` values with it. Every
+    existing save has `recovery_time = 0`, so reading the stat would give old saves
+    no cooldown at all, and a value set in `average_skeleton.tres` would never reach
+    them. On `WeaponData`, which is not saved, the problem does not exist.
+  - Why a percent where 0 is normal: old saves keep the old default 10, which now
+    only means 10% faster.
+  - Enemies keep their own windup and recovery as they are. Whether attack speed
+    also shortens an enemy's recovery is decided with the enemy buffs (step 6 of
+    the [stats plan](stats-plan.md#steps)).
+  - At high attack speed the swing animation restarts before it ends. Following
+    "code owns timing", the swing should be sped up to fit the cooldown, which needs
+    a TimeScale node in the player's AnimationTree (editor work). Left for W1.
+- **`Weapon.attack_speed` is renamed `push_speed`.** It is the forward push given
+  to the swing, not a rate, and clashes with the stat. The export is set in
+  `weapon_component.gd`, `weapon_component.tscn` and `ghost_enemy.tscn`.
+- **`cash_gain`** is a percent stat on `CharacterStats`, default 0 (added in R2 so
+  the Ring of Greed has something to raise). Enemy and prop deaths call a new
+  `Player.earn_cash(amount)`, which multiplies by `1 + cash_gain / 100`; the
+  fraction is rounded up at random in proportion to its size (a reward of 1 at
+  +30% pays 2 three times in ten), so small bonuses still count. `add_cash` stays
+  the plain call for refunds and the shop.
+- `attack_speed` joins `PERCENT_KEYS`; `move_speed`, which is metres per second,
+  leaves it.
+
+### Idea: dash cooldown from move speed
+
+Not part of the Ring of Haste and not planned yet: an idea for a later rework of
+dashing in general. The dash cooldown (today a hard-coded 0.5 s in `PlayerDash`)
+would become an export and scale with `stats.base.move_speed /
+stats.total.move_speed`, so anything that makes the player faster also brings the
+dash back sooner.
 
 ---
 
@@ -242,7 +269,7 @@ It is built on `RingComponent` and `RingData` as they are; only the UI changes.
   levels overflow it. It needs a number past some count of bones.
 - **Uncapped move speed** eventually outruns physics and the camera. A cap or soft
   cap comes after playtesting.
-- **Uncapped attack speed** is held at `min_cooldown`.
+- **Uncapped attack speed** will be held at `min_cooldown` (R3).
 
 ---
 
@@ -252,7 +279,7 @@ It is built on `RingComponent` and `RingData` as they are; only the UI changes.
 | --- | --- | --- |
 | R1 | This document | Done |
 | R2 | `RingData`, `RingCatalog`, `RingComponent`, the save fields, the five ring `.tres` with placeholder sprites, old Health and Attack rings deleted (and removed from `hub_stock.tres` and the treasure loot table), the `cash_gain` stat, `DebugOnly`, ring shop scene, `RingShopPanel`, `RingSlotsRow`. Strength and Vitality work | Done |
-| R3 | Stat hooks: attack speed → weapon cooldown, dash cooldown from move speed, `cash_gain` and `earn_cash`, `PERCENT_KEYS` fix. Dexterity, Haste and Greed work | Not started |
+| R3 | [Stat hooks](#stat-hooks-chunk-r3): attack speed shortens the weapon cooldown (with `min_cooldown`, `attack_speed` default 0), `Weapon.attack_speed` renamed `push_speed`, `cash_gain` read by `earn_cash`, `PERCENT_KEYS` fix. Dexterity and Greed work (Haste already does) | Planned |
 
 After R2 the ring shop is placed and the Shopkeeper moved aside in the editor.
 
