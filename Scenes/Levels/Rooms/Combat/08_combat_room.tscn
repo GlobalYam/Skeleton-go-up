@@ -345,16 +345,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.505, 0, -3.5087163)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.90481e-05, 0.34320468, -17.766813)
 firing_mode = 1
 attack_interval = 0.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
 
 [node name="GargoyleEnemy" parent="Model/gargoyles" unique_id=1802128980 instance=ExtResource("14_7jppn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.65082, 0, 0.00012292543)
 firing_mode = 1
 attack_interval = 0.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
 
 [node name="GargoyleEnemy2" parent="Model/gargoyles" unique_id=925730764 instance=ExtResource("14_7jppn")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.650877, 0, 0.000180343)
 firing_mode = 1
 attack_interval = 0.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2052381114]
 navigation_mesh = SubResource("NavigationMesh_ae80x")

@@ -207,22 +207,28 @@ size = Vector3(3.5525055, 3.6883545, 1)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5500715, 0, -1.2853203)
 size = Vector3(3.5525055, 3.6883545, 1)
 
-[node name="Gargoyles" type="Node3D" parent="." unique_id=374530737]
+[node name="_Enemies" type="Node3D" parent="." unique_id=374530737]
 
-[node name="GargoyleEnemy" parent="Gargoyles" unique_id=996385292 instance=ExtResource("12_0cp3m")]
+[node name="GargoyleEnemy" parent="_Enemies" unique_id=996385292 instance=ExtResource("12_0cp3m")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5576687, 1.0223894, 5.0779557)
 firing_mode = 1
 counts_toward_room_clear = false
 despawn_when_room_cleared = true
 
-[node name="GargoyleEnemy2" parent="Gargoyles" unique_id=1217642007 instance=ExtResource("12_0cp3m")]
+[node name="GargoyleEnemy2" parent="_Enemies" unique_id=1217642007 instance=ExtResource("12_0cp3m")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.5576687, 1.0223894, -5.584354)
+firing_mode = 1
+counts_toward_room_clear = false
 despawn_when_room_cleared = true
 
-[node name="GargoyleEnemy3" parent="Gargoyles" unique_id=431681178 instance=ExtResource("12_0cp3m")]
+[node name="GargoyleEnemy3" parent="_Enemies" unique_id=431681178 instance=ExtResource("12_0cp3m")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -7.249548, 1.0223894, -5.584354)
 firing_mode = 1
 counts_toward_room_clear = false
+despawn_when_room_cleared = true
 
-[node name="GargoyleEnemy4" parent="Gargoyles" unique_id=1015781293 instance=ExtResource("12_0cp3m")]
+[node name="GargoyleEnemy4" parent="_Enemies" unique_id=1015781293 instance=ExtResource("12_0cp3m")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -7.249548, 1.0223894, 5.6255097)
+firing_mode = 1
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
