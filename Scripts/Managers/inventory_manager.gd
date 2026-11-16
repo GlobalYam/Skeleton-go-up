@@ -9,6 +9,8 @@ signal inventory_rejected(reason: String)
 @export var max_storage_slots: int = 16
 @export var backpack_enabled: bool = false
 
+@export_range(1, 10, 1) var ring_capacity: int = 2
+
 var storage: Array[InventoryItem] = []
 var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 	EquipmentSlot.Type.HAND: null,
@@ -16,21 +18,30 @@ var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 	EquipmentSlot.Type.CHEST: null,
 	EquipmentSlot.Type.LEGS: null,
 	EquipmentSlot.Type.SHOES: null,
-	EquipmentSlot.Type.RING_1: null,
-	EquipmentSlot.Type.RING_2: null,
 }
+## No fixed cap: every hat remains a separate selection.
+var hat_collection: Array[InventoryItem] = []
+## Ring ownership is its own collection, hardcapped at 10 distinct items.
+var ring_collection: Array[InventoryItem] = []
+## One equipped item per active ring position, sized to ring_capacity.
+var equipped_rings: Array[InventoryItem] = []
+
 var _unknown_ids: PackedStringArray = []
 
 func _ready() -> void:
+	ring_capacity = clampi(ring_capacity, 1, 10)
+	equipped_rings.resize(ring_capacity)
 	storage.resize(max_storage_slots)
 
 func get_equipped_items() -> Array[InventoryItem]:
-	var equipped: Array[InventoryItem] = []
-	for slot in equipment:
-		var item := equipment[slot] as InventoryItem
-		if item:
-			equipped.append(item)
-	return equipped
+	var result: Array[InventoryItem] = []
+	for item: InventoryItem in equipment.values():
+		if item != null:
+			result.append(item)
+	for ring: InventoryItem in equipped_rings:
+		if ring != null:
+			result.append(ring)
+	return result
 
 func get_equipped_item(slot: EquipmentSlot.Type) -> InventoryItem:
 	return equipment.get(slot, null) as InventoryItem
@@ -223,6 +234,23 @@ func acquire_item(item: InventoryItem, preferred_slot: EquipmentSlot.Type = Equi
 		result["reason"] = "This item cannot be equipped"
 		return result
 	
+	var data := item.data as EquipmentData
+	if data == null:
+		result["reason"] = "Item is not equipment"
+		return result
+	
+	if data.equipment_slot_type == EquipmentSlot.Type.HEAD:
+		result["ok"] = acquire_hat(item)
+		if not result["ok"]:
+			result["reason"] = "Could not add hat"
+		return result
+	
+	if data.equipment_slot_type in [EquipmentSlot.Type.RING_1, EquipmentSlot.Type.RING_2]:
+		result["ok"] = acquire_ring(item)
+		if not result["ok"]:
+			result["reason"] = "Ring collection is full (maximum 10)"
+		return result
+	
 	var previous := equipment.get(target_slot, null) as InventoryItem
 	if previous != null and previous != item and previous.can_stack_with(item) and previous.quantity + item.quantity <= previous.data.max_stack_size:
 		previous.quantity += item.quantity
@@ -248,6 +276,93 @@ func acquire_item(item: InventoryItem, preferred_slot: EquipmentSlot.Type = Equi
 	result["target_slot"] = target_slot
 	stats_changed.emit()
 	return result
+
+func acquire_hat(item: InventoryItem) -> bool:
+	if item == null or not item.is_valid():
+		return false
+	var data := item.data as EquipmentData
+	if data == null or data.equipment_slot_type != EquipmentSlot.Type.HEAD:
+		return false
+	hat_collection.append(item)
+	if equipment[EquipmentSlot.Type.HEAD] == null:
+		equipment[EquipmentSlot.Type.HEAD] == item
+	stats_changed.emit()
+	return true
+
+func equip_hat(item: InventoryItem) -> bool:
+	if item == null or not hat_collection.has(item):
+		return false
+	equipment[EquipmentSlot.Type.HEAD] = item
+	stats_changed.emit()
+	return true
+
+func unequip_hat() -> bool:
+	if equipment[EquipmentSlot.Type.HEAD] == null:
+		return false
+	equipment[EquipmentSlot.Type.HEAD] == null
+	stats_changed.emit()
+	return true
+
+func remove_hat(item: InventoryItem) -> bool:
+	if not hat_collection.has(item):
+		return false
+	hat_collection.erase(item)
+	if equipment[EquipmentSlot.Type.HEAD] == item:
+		equipment[EquipmentSlot.Type.HEAD] = null
+	stats_changed.emit()
+	return true
+
+
+func acquire_ring(item: InventoryItem) -> bool:
+	if item == null or not item.is_valid():
+		return false
+	var data := item.data as EquipmentData
+	if data == null:
+		return false
+	if data.equipment_slot_type != EquipmentSlot.Type.RING_1 and data.equipment_slot_type != EquipmentSlot.Type.RING_2:
+		return false
+	if ring_collection.size() >= 10:
+		return false
+	
+	ring_collection.append(item)
+	var empty_slot := equipped_rings.find(null)
+	if empty_slot != -1:
+		equipped_rings[empty_slot] = item
+	stats_changed.emit()
+	return true
+
+func equip_ring(item: InventoryItem, ring_index: int) -> bool:
+	if item == null or not ring_collection.has(item):
+		return false
+	if ring_index < 0 or ring_index >= ring_capacity:
+		return false
+	
+	var old_index := equipped_rings.find(item)
+	var displaced := equipped_rings[ring_index]
+	equipped_rings[ring_index] = item
+	if old_index != -1 and old_index != ring_index:
+		equipped_rings[old_index] = displaced
+	stats_changed.emit()
+	return true
+
+func unequip_ring(ring_index: int) -> bool:
+	if ring_index < 0 or ring_index >= ring_capacity:
+		return false
+	if equipped_rings[ring_index] == null:
+		return false
+	equipped_rings[ring_index] = null
+	stats_changed.emit()
+	return true
+
+func remove_ring(item: InventoryItem) -> bool:
+	if not ring_collection.has(item):
+		return false
+	ring_collection.erase(item)
+	for index in equipped_rings.size():
+		if equipped_rings[index] == item:
+			equipped_rings[index] = null
+	stats_changed.emit()
+	return true
 
 func preview_delta(candidate: InventoryItem, target_slot: EquipmentSlot.Type, stats: StatsComponent) -> Dictionary:
 	if stats == null or stats.base == null or candidate == null \

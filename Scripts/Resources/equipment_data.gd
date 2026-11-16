@@ -2,7 +2,7 @@ class_name EquipmentData
 extends ItemData
 
 @export var equipment_slot_type: EquipmentSlot.Type = EquipmentSlot.Type.NONE
-
+@export var visual_profile: EquipmentVisualProfile
 ## The item's plain stat bonuses as stat name to amount, added up from its StatBonusStrategy entries.
 ## Used by the tooltip
 func get_effective_stats() -> Dictionary:

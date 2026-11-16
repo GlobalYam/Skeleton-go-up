@@ -4,6 +4,10 @@ extends Character
 signal cash_changed(amount: int)
 
 @onready var player_model: Node3D = %PlayerModel
+@onready var equipment_visuals: EquipmentVisuals = player_model.find_child("EquipmentVisuals", true, false) as EquipmentVisuals
+@onready var skeleton: Node3D = %PlayerModel
+@onready var inventory_manager: InventoryManager = $InventoryManager
+@onready var animation: PlayerAnimation = $PlayerAnimation
 
 @export var pickup_scene: PackedScene
 @export var camera_3d: Camera3D
@@ -17,9 +21,6 @@ signal cash_changed(amount: int)
 ## TODO: aim arrow
 @export var aim_height := 1.0
 
-@onready var skeleton: Node3D = %PlayerModel
-@onready var inventory_manager: InventoryManager = $InventoryManager
-@onready var animation: PlayerAnimation = $PlayerAnimation
 
 var can_attack: bool = true
 
@@ -156,14 +157,18 @@ func acquire_item(item: InventoryItem) -> Dictionary:
 func drop_item(item: InventoryItem) -> void:
 	if item == null:
 		return
-
+	
+	if inventory_manager.remove_hat(item) or inventory_manager.remove_ring(item):
+		drop_item_instance(item)
+		return
+	
 	var slot := _slot_containing(item)
 	if slot != EquipmentSlot.Type.NONE:
 		var removed := inventory_manager.remove_equipped(slot)
 		if removed != null:
 			drop_item_instance(removed)
 		return
-
+	
 	if inventory_manager.remove_item(item):
 		drop_item_instance(item)
 
@@ -202,6 +207,8 @@ func _on_inventory_changed() -> void:
 		if not stats.has_source(item):
 			stats.add_source(item, item.data.strategies, StatsComponent.Group.RUN)
 	stats.rebuild()
+	if equipment_visuals != null:
+		equipment_visuals.refresh_from_inventory(inventory_manager)
 
 #Save and load functions
 func populate_save_data(target: PlayerStats) -> void:

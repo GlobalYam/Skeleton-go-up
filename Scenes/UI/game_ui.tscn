@@ -78,19 +78,8 @@ layout_mode = 1
 [node name="ChestPanel" parent="." unique_id=332092632 instance=ExtResource("6_tig4k")]
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
-[node name="ShopPanel" parent="." instance=ExtResource("7_shop")]
-visible = false
+[node name="ShopPanel" parent="." unique_id=1265800559 instance=ExtResource("7_shop")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [connection signal="timeout" from="DialogueBox/DialogueTimer" to="." method="_on_dialogue_timer_timeout"]

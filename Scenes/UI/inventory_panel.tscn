@@ -69,6 +69,52 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_yfio8")
 layout_mode = 2
 theme_override_constants/separation = 14
 
+[node name="ModelColumn" type="PanelContainer" parent="CenterContainer/Panel/Columns" unique_id=268467184]
+visible = false
+layout_mode = 2
+
+[node name="ModelTitle" type="Label" parent="CenterContainer/Panel/Columns/ModelColumn" unique_id=1955469822]
+layout_mode = 2
+
+[node name="ModelPreview" type="Control" parent="CenterContainer/Panel/Columns/ModelColumn" unique_id=965774924]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CenterContainer/Panel/Columns/ModelColumn/ModelPreview" unique_id=181131021]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PreviewViewport" type="SubViewport" parent="CenterContainer/Panel/Columns/ModelColumn/ModelPreview/SubViewportContainer" unique_id=1679297955]
+own_world_3d = true
+handle_input_locally = false
+render_target_update_mode = 0
+
+[node name="PreviewStage" type="Node3D" parent="CenterContainer/Panel/Columns/ModelColumn/ModelPreview/SubViewportContainer/PreviewViewport" unique_id=523343777]
+
+[node name="PreviewPivot" type="Node3D" parent="CenterContainer/Panel/Columns/ModelColumn/ModelPreview/SubViewportContainer/PreviewViewport/PreviewStage" unique_id=633471111]
+
+[node name="PreviewCamera" type="Camera3D" parent="CenterContainer/Panel/Columns/ModelColumn/ModelPreview/SubViewportContainer/PreviewViewport/PreviewStage" unique_id=567446982]
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="CenterContainer/Panel/Columns/ModelColumn/ModelPreview/SubViewportContainer/PreviewViewport/PreviewStage" unique_id=816434111]
+
+[node name="ControlsHint" type="Label" parent="CenterContainer/Panel/Columns/ModelColumn" unique_id=1932956224]
+layout_mode = 2
+
+[node name="EquipmentPanel" type="PanelContainer" parent="CenterContainer/Panel/Columns" unique_id=675714982]
+visible = false
+layout_mode = 2
+
+[node name="SelectedPart" type="Label" parent="CenterContainer/Panel/Columns/EquipmentPanel" unique_id=1571559978]
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="CenterContainer/Panel/Columns/EquipmentPanel" unique_id=878069491]
+layout_mode = 2
+item_count = 2
+popup/item_0/text = "Hand Item"
+popup/item_0/id = 0
+popup/item_1/text = "Ring Menu"
+popup/item_1/id = 1
+
 [node name="EquipColumn" type="PanelContainer" parent="CenterContainer/Panel/Columns" unique_id=2116115095]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nc73r")
@@ -161,6 +207,7 @@ slot_index = 7
 placeholder = "Ring"
 
 [node name="CenterColumn" type="VBoxContainer" parent="CenterContainer/Panel/Columns" unique_id=172335189]
+visible = false
 custom_minimum_size = Vector2(490, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
@@ -375,4 +422,5 @@ autowrap_mode = 3
 
 [node name="ItemTooltip" parent="." unique_id=1936982047 instance=ExtResource("4_o3pc6")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0

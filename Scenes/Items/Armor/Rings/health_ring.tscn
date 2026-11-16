@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dp4sobdv0q43s"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_nc73r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mvsam"]
+albedo_color = Color(0, 18.892157, 0, 1)
+
+[node name="HealthRing" type="Node3D" unique_id=1339040073]
+
+[node name="HealthRingMesh" type="MeshInstance3D" parent="." unique_id=1833206103]
+mesh = SubResource("TorusMesh_nc73r")
+surface_material_override/0 = SubResource("StandardMaterial3D_mvsam")

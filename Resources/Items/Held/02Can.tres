@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://dfb83t1hrxj0c" path="res://Assets/2D/UI/ItemIcons/can.PNG" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://dpwxmaeumsbxj" path="res://Assets/3D/pickups/can.glb" id="3_model"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_0t2lw"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_7fitq"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
@@ -16,9 +18,21 @@ script = ExtResource("stat_bonus_strategy")
 stat = "attack_speed"
 amount = 2.0
 
+[sub_resource type="Resource" id="Resource_kgw3n"]
+script = ExtResource("6_0t2lw")
+equipment_slot = 1
+socket_name = &"SocketHandLeft"
+metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
+
+[sub_resource type="Resource" id="Resource_x2t3m"]
+script = ExtResource("7_7fitq")
+placements = Array[ExtResource("6_0t2lw")]([SubResource("Resource_kgw3n")])
+metadata/_custom_type_script = "uid://blb81wxac0i2g"
+
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 1
+visual_profile = SubResource("Resource_x2t3m")
 id = "14"
 item_name = "Can"
 description = "Pure energy in a can."
