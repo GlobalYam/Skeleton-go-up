@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bk0ahy473prra" path="res://Scripts/UI/inventory_model_preview.gd" id="3_wqf6v"]
 [ext_resource type="Theme" uid="uid://chl2y11cao8pg" path="res://Assets/2D/UI/inventory_theme.tres" id="4_f6o3a"]
 [ext_resource type="Script" uid="uid://cyh2g2je2rjx7" path="res://Scripts/UI/equipment_panel.gd" id="5_6uq1j"]
+[ext_resource type="Script" uid="uid://db11jl4iebtec" path="res://Scripts/UI/player_stats_panel.gd" id="8_e50ts"]
 
 [node name="Inventory" type="Control" unique_id=597611527]
 layout_mode = 3
@@ -65,6 +66,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ModelPreview" type="SubViewportContainer" parent="HBoxContainer/CharacterViewer" unique_id=522713550]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.47680378
@@ -99,6 +101,7 @@ unique_name_in_owner = true
 [node name="PreviewLight" type="DirectionalLight3D" parent="HBoxContainer/CharacterViewer/ModelPreview/PreviewViewport" unique_id=1429485530]
 
 [node name="SelectedGearStats" type="Control" parent="HBoxContainer" unique_id=327549171]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("5_6uq1j")
@@ -245,9 +248,11 @@ layout_mode = 2
 text = "Drop"
 
 [node name="Stats" type="Control" parent="HBoxContainer" unique_id=1772455087]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("4_f6o3a")
+script = ExtResource("8_e50ts")
 
 [node name="ColorRect" type="ColorRect" parent="HBoxContainer/Stats" unique_id=893466632]
 layout_mode = 1
@@ -285,6 +290,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="StatsText" type="RichTextLabel" parent="HBoxContainer/Stats/ColorRect/VBoxContainer/Control" unique_id=1819557089]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0

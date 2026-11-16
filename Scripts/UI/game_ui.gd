@@ -8,7 +8,7 @@ signal modal_closed
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var hud: HUD = $HUD
 @onready var dialogue_timer: Timer = %DialogueTimer
-@onready var inventory: InventoryPanel = $InventoryPanel
+@onready var inventory: InventoryPanel = $Inventory
 @onready var chest_panel: ChestPanel = $ChestPanel
 @onready var shop_panel: ShopPanel = $ShopPanel
 

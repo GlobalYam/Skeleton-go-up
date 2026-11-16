@@ -64,7 +64,7 @@ func _gui_input(event: InputEvent) -> void:
 			_pick_equipment_part()
 			accept_event()
 	elif event is InputEventMouseMotion and _dragging:
-		preview_pivot.rotate_y(-event.relative.x * rotation_sensitivity)
+		preview_pivot.rotate_y(event.relative.x * rotation_sensitivity)
 		accept_event()
 
 func _pick_equipment_part() -> void:
