@@ -24,7 +24,8 @@ func _ready() -> void:
 		chest_panel.close_requested.connect(_on_chest_close_requested)
 	if not shop_panel.close_requested.is_connected(_on_shop_close_requested):
 		shop_panel.close_requested.connect(_on_shop_close_requested)
-	ring_shop_panel.close_requested.connect(close_ring_shop)
+	if not ring_shop_panel.close_requested.is_connected(close_ring_shop):
+		ring_shop_panel.close_requested.connect(close_ring_shop)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_inventory"):
@@ -53,7 +54,7 @@ func _input(event: InputEvent) -> void:
 			return
 		if _active_modal == ring_shop_panel:
 			close_ring_shop()
-			accept_event()
+			get_viewport().set_input_as_handled()
 			return
 		if pause_menu != null:
 			pause_menu.toggle_pause()

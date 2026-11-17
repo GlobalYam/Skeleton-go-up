@@ -21,9 +21,6 @@ signal cash_changed(amount: int)
 ## TODO: aim arrow
 @export var aim_height := 1.0
 
-@onready var skeleton: Node3D = %PlayerModel
-@onready var inventory_manager: InventoryManager = $InventoryManager
-@onready var animation: PlayerAnimation = $PlayerAnimation
 @onready var rings: RingComponent = RingComponent.find_on(self)
 
 var can_attack: bool = true
@@ -162,10 +159,6 @@ func drop_item(item: InventoryItem) -> void:
 	if item == null:
 		return
 	
-	if inventory_manager.remove_hat(item) or inventory_manager.remove_ring(item):
-		drop_item_instance(item)
-		return
-	
 	var slot := _slot_containing(item)
 	if slot != EquipmentSlot.Type.NONE:
 		var removed := inventory_manager.remove_equipped(slot)
@@ -223,8 +216,7 @@ func populate_save_data(target: PlayerStats) -> void:
 	# Every stat, so a new stat in CharacterStats is saved without changes here
 	target.copy_from(stats.base)
 	target.cash = get_cash()
-	target.equipped_ids      = inventory_manager.export_equipped_ids()
-	target.storage_ids      = inventory_manager.export_storage_ids()
+	target.single_equipment_ids = inventory_manager.export_single_equipment_ids()
 	target.ring_levels = rings.levels.duplicate()
 	target.equipped_rings = rings.slots.duplicate()
 

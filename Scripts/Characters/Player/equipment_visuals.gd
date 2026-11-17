@@ -51,14 +51,9 @@ func refresh_from_inventory(inventory: InventoryManager) -> void:
 		var item := inventory.get_equipped_item(slot)
 		if item == null or not item.is_valid():
 			continue
-		_spawn_item(item, slot, -1)
-	
-	for ring_index in inventory.equipped_rings.size():
-		var ring := inventory.equipped_rings[ring_index] as InventoryItem
-		if ring != null and ring.is_valid():
-			_spawn_item(ring, EquipmentSlot.Type.NONE, ring_index)
+		_spawn_item(item, slot)
 
-func _spawn_item(item: InventoryItem, slot: EquipmentSlot.Type, ring_index: int) -> void:
+func _spawn_item(item: InventoryItem, slot: EquipmentSlot.Type) -> void:
 	var data := item.data as EquipmentData
 	if data == null or data.visual_profile == null:
 		push_warning("No equipment visual profile for %s" % item.data.item_name)
@@ -72,21 +67,9 @@ func _spawn_item(item: InventoryItem, slot: EquipmentSlot.Type, ring_index: int)
 		push_warning("No wearable model for %s" % data.item_name)
 		return
 
-	if ring_index >= 0:
-		# One global layout replaces ten placement rows. See P3.3.
-		_add_visual(
-			visual_scene,
-			EquipmentVisualProfile.ring_socket_for(ring_index),
-			profile.ring_local_transform,
-			profile.ring_visual_scale,
-			profile.ring_auto_center,
-			profile.ring_world_offset
-		)
-		return
-
 	var matched := false
 	for placement: EquipmentVisualPlacement in profile.placements:
-		# Ring placements are ignored; rings are handled above.
+		# Old ring item placements are never spawned; rings use RingComponent.
 		if placement.ring_index != -1:
 			continue
 		if placement.equipment_slot != slot:

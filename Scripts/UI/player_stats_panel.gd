@@ -34,10 +34,11 @@ func refresh():
 		lines.append(row)
 	stats_text.text = "\n".join(lines)
 
-func _on_health_changed():
+func _on_health_changed(_current: float, _maximum: float) -> void:
 	refresh()
 
-func _on_cash_changed():
+
+func _on_cash_changed(_amount: int) -> void:
 	refresh()
 
 func _format_number(value: float) -> String:

@@ -17,6 +17,7 @@ static func _migrate_v6_to_v7(stats: PlayerStats):
 	var single: Dictionary = {}
 	var single_slots := {
 		"HAND": 0,
+		"HEAD": 1,
 		"CHEST": 2,
 		"LEGS": 3,
 		"SHOES": 4,
@@ -26,49 +27,21 @@ static func _migrate_v6_to_v7(stats: PlayerStats):
 		if not id.is_empty():
 			single[key] = id
 	stats.single_equipment_ids = single
-	
+
+	# Head is a normal single-item slot now.
 	stats.hat_ids.clear()
 	stats.equipped_hat_index = -1
-	var worn_head := _id_at(equipped, int(EquipmentSlot.Type.HEAD))
-	if not worn_head.is_empty():
-		stats.hat_ids.append(worn_head)
-		stats.equipped_hat_index = 0
-	for id in stored:
-		if id.is_empty():
-			continue
-		var data := ItemRegistery.get_item(id) as EquipmentData
-		if data == null:
-			push_warning("SaveMigration: unknown stored item id %s" % id)
-			continue
-		if data.equipment_slot_type == EquipmentSlot.Type.HEAD:
-			stats.hat_ids.append(id)
-	
-	stats.ring_ids.clear()
-	stats.equipped_ring_indices.clear()
+
+	# Old inventory ring items are obsolete. Rings are RingData bought in the ring
+	# shop now, so old equipped/stored ring ids are dropped with a warning.
 	for slot_index in [
 		int(EquipmentSlot.Type.RING_1),
 		int(EquipmentSlot.Type.RING_2),
 	]:
 		var id := _id_at(equipped, slot_index)
-		if id.is_empty():
-			stats.equipped_ring_indices.append(-1)
-			continue
-		stats.ring_ids.append(id)
-		stats.equipped_ring_indices.append(stats.ring_ids.size() - 1)
-	
-	for id in stored:
-		if id.is_empty() or stats.ring_ids.size() >= 10:
-			continue
-		var data := ItemRegistery.get_item(id) as EquipmentData
-		if data == null:
-			push_warning("Save migration: unknown stored item id %s" % id)
-			continue
-		if data.equipment_slot_type in [
-			EquipmentSlot.Type.RING_1,
-			EquipmentSlot.Type.RING_2,
-		]:
-			stats.ring_ids.append(id)
-	
+		if not id.is_empty():
+			push_warning("SaveMigration: old equipped ring '%s' discarded" % id)
+
 	stats.recovery_pickup_ids.clear()
 	for id in stored:
 		if id.is_empty():
@@ -76,6 +49,20 @@ static func _migrate_v6_to_v7(stats: PlayerStats):
 		var data := ItemRegistery.get_item(id) as EquipmentData
 		if data == null:
 			push_warning("Save migration: unknown stored item id %s" % id)
+			continue
+		if data.equipment_slot_type == EquipmentSlot.Type.HEAD:
+			# Older saves could store several hats. Head is now one slot: keep
+			# the first spare only if nothing is worn there.
+			if not stats.single_equipment_ids.has("HEAD"):
+				stats.single_equipment_ids["HEAD"] = id
+			else:
+				push_warning("SaveMigration: extra stored hat '%s' discarded" % id)
+			continue
+		if data.equipment_slot_type in [
+			EquipmentSlot.Type.RING_1,
+			EquipmentSlot.Type.RING_2,
+		]:
+			push_warning("SaveMigration: old stored ring '%s' discarded" % id)
 			continue
 		if data.equipment_slot_type in [
 			EquipmentSlot.Type.HAND,

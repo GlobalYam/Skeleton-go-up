@@ -211,7 +211,7 @@ bone_idx = 31
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("3_o774r")
-open_ring_menu = true
+
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D/SocketHandRight/EquipmentHitTarget" index="0" unique_id=1698660688]
 transform = Transform3D(0.99835795, -0.0004924238, 0.057383537, 0.0016044974, 0.99980986, -0.019393638, -0.05736442, 0.01945351, 0.9981617, 7.9093513, 0.5542097, -3.4123383)
@@ -231,7 +231,7 @@ transform = Transform3D(0.8069604, 0.44617185, -0.38696963, -0.09866305, 0.74784
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("3_o774r")
-open_ring_menu = true
+
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D/SocketHandLeft/EquipmentHitTarget" index="0" unique_id=1894504052]
 transform = Transform3D(0.99835795, -0.0004924238, 0.057383537, 0.0016044974, 0.99980986, -0.019393638, -0.05736442, 0.01945351, 0.9981617, 7.9093513, 0.5542097, -3.4123383)
