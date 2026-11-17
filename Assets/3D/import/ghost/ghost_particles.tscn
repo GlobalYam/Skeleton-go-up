@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://hoppop5e3cf0"]
+
+[ext_resource type="ArrayMesh" uid="uid://diae4etu1qkli" path="res://Assets/3D/import/ghost/ghost_trail.obj" id="1_3jqra"]
+[ext_resource type="Shader" uid="uid://odergq46xb2f" path="res://Assets/3D/import/ghost/ghost_particles.tres" id="1_870ll"]
+[ext_resource type="Texture2D" uid="uid://b0ubgpvanv1ay" path="res://addons/phantom_camera/examples/example_scenes/2D/effect_textures/noise_03.png" id="2_t7kwj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3jqra"]
+render_priority = 0
+shader = ExtResource("1_870ll")
+shader_parameter/TextureScale = Vector2(0.1, 0.1)
+shader_parameter/NoiseTexture = ExtResource("2_t7kwj")
+
+[sub_resource type="Curve" id="Curve_t7kwj"]
+_data = [Vector2(0, 0), 0.0, 2.8880317, 0, 0, Vector2(1, 1), -0.795218, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_870ll"]
+curve = SubResource("Curve_t7kwj")
+
+[sub_resource type="Gradient" id="Gradient_870ll"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2816092, 0.51724136, 0.82758623)
+colors = PackedColorArray(0.32375237, 0.32959408, 0.2514985, 1, 0.45634395, 0.39085743, 0.28431007, 1, 0.7411765, 0.6666667, 0.54901963, 1, 0.7411765, 0.7294118, 0.6117647, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qwfml"]
+gradient = SubResource("Gradient_870ll")
+
+[sub_resource type="Curve" id="Curve_3jqra"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.18243247), -1.8718691, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_3jqra"]
+curve = SubResource("Curve_3jqra")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_onsqj"]
+lifetime_randomness = 1.0
+particle_flag_rotate_y = true
+emission_shape = 2
+emission_sphere_radius = 0.3
+angle_min = -179.99998
+angle_max = 180.00002
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, 1.276, -6.645)
+spread = 0.0
+initial_velocity_max = 10.3
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(0.101, 0.101, 0.101)
+scale_3d_max = Vector3(0.229, 0.229, 0.229)
+scale_min = 0.0
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_3jqra")
+color_ramp = SubResource("GradientTexture1D_qwfml")
+alpha_curve = SubResource("CurveTexture_870ll")
+
+[node name="ghost_particles" type="Node3D" unique_id=173783216]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1879056394]
+material_override = SubResource("ShaderMaterial_3jqra")
+amount = 30
+amount_ratio = 0.7954
+lifetime = 0.17
+speed_scale = 0.13
+randomness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_onsqj")
+draw_pass_1 = ExtResource("1_3jqra")

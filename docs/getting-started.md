@@ -220,7 +220,7 @@ save-path line, then exits with code 0. Current counts are:
 
 ```text
 Loaded 16 rooms into the pool.
-ItemRegistry: 14 items
+ItemRegistry: 12 items
 Save file location for kasper: ...
 ```
 

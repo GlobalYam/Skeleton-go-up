@@ -17,7 +17,7 @@ an item that only changes the working stats.
 | Class | Use it for | Current state |
 | --- | --- | --- |
 | `ItemData` | A non-equippable collectible/quest item | Goes to the bag; there is no use, consume, or quest system |
-| `EquipmentData` | Anything that occupies an equipment slot, including weapons and rings | The only class used by the current 14 items |
+| `EquipmentData` | Anything that occupies an equipment slot, including weapons and rings | The only class used by the current 12 items |
 | `WeaponData` | A future weapon that defines its own attack | **Unused and unread**; do not use it for new content yet |
 
 For a weapon today, create an `EquipmentData` with `equipment_slot_type = HAND`
@@ -43,8 +43,6 @@ Current IDs in use:
 | `1` | Sword | Hand | +1 attack |
 | `2` | Axe | Hand | +2 attack |
 | `3` | Hat | Head | +1 max health |
-| `4` | Health Ring | Ring | +1 max health |
-| `5` | Attack Ring | Ring | +1 attack |
 | `6` | Helmet | Head | +1 max health |
 | `7` | Glasses | Head | +0.5 attack |
 | `8` | Chestplate | Chest | +2 max health |
@@ -55,7 +53,8 @@ Current IDs in use:
 | `13` | Bottle | Hand | +2 max health |
 | `14` | Can | Hand | +2 move speed |
 
-The next free ID is **`15`**. Check the boot log (`ItemRegistry: 14 items`) and
+IDs `4` and `5` belonged to the deleted ring items; do not reuse them, so old
+saves never load the wrong item. The next free ID is **`15`**. Check the boot log (`ItemRegistry: 12 items`) and
 the folder before choosing.
 
 Rules:
@@ -79,7 +78,6 @@ and [NP-048](../known-problems.md#np-048-room-and-item-registry-order-is-filesys
    - hand item/weapon: `Resources/Items/Weapons/01Sword.tres`;
    - head armor: `Resources/Items/Armor/Head/02Helmet.tres`;
    - chest/legs/shoes: the matching armor resource;
-   - ring: `Resources/Items/Rings/01HealthRing.tres`.
 2. Rename it with the folder's numbering pattern, for example
    `Resources/Items/Armor/Head/04Crown.tres`.
 3. Open it and change every field listed in step 4, especially `id`.
@@ -222,7 +220,7 @@ free pickups unless that repeatable source is intended.
 4. Save the resource.
 
 Loot spawns when the room clears. The current treasure resource uses
-`loot_mode = CHEST`, has all 14 item resources in `loot_table`, and offers three
+`loot_mode = CHEST`, has all 12 item resources in `loot_table`, and offers three
 distinct choices by default. The player chooses one item from the chest. Add the
 new resource to that table to make it obtainable there.
 

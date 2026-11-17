@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cmot48qn1dguq"]
+
+[ext_resource type="Script" uid="uid://dirt3l1lbhusd" path="res://Scripts/Characters/NPC/ring_shop.gd" id="1_shop"]
+[ext_resource type="PackedScene" uid="uid://b4414xs4o1lhe" path="res://Assets/Skeleton2/skeleton.fbx" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="3_interact"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.27294922
+height = 1.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.0
+
+[node name="RingShop" type="Node3D"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("1_shop")
+
+[node name="skeleton" parent="." instance=ExtResource("2_model")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="InteractComponent" parent="." instance=ExtResource("3_interact")]
+
+[node name="CollisionShape3D" parent="InteractComponent" index="0"]
+shape = SubResource("SphereShape3D_interact")

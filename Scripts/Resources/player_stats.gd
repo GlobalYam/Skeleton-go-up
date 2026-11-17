@@ -16,3 +16,8 @@ extends CharacterStats
 @export var inventory: Array[EquipmentData] = []
 @export var equipped_ids: Array[String] = []
 @export var storage_ids: Array[String] = []
+
+## Ring id -> level for every ring owned, and the ring id (or "") in each of the five ring slots.
+## Added 2026-11-16; older saves load with no rings. See docs/rings.md
+@export var ring_levels: Dictionary[String, int] = {}
+@export var equipped_rings: Array[String] = []

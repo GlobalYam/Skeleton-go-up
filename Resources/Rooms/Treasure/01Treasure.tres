@@ -10,9 +10,7 @@
 [ext_resource type="Resource" uid="uid://bk0t4u2t2tof5" path="res://Resources/Items/Held/01Bottle.tres" id="item_01Bottle"]
 [ext_resource type="Resource" uid="uid://ouavnsvw023u" path="res://Resources/Items/Armor/Chest/01Chestplate.tres" id="item_01Chestplate"]
 [ext_resource type="Resource" uid="uid://clynd5fnnx01g" path="res://Resources/Items/Armor/Head/01Hat.tres" id="item_01Hat"]
-[ext_resource type="Resource" uid="uid://c3ftdyklx57el" path="res://Resources/Items/Rings/01HealthRing.tres" id="item_01HealthRing"]
 [ext_resource type="Resource" uid="uid://cpnuam78iqh8w" path="res://Resources/Items/Armor/Shoes/01Shoes.tres" id="item_01Shoes"]
-[ext_resource type="Resource" uid="uid://c76txgh5nlkfl" path="res://Resources/Items/Rings/02AttackRing.tres" id="item_02AttackRing"]
 [ext_resource type="Resource" uid="uid://1a4is1fi8wl6" path="res://Resources/Items/Armor/Shoes/02Boots.tres" id="item_02Boots"]
 [ext_resource type="Resource" uid="uid://bo2xn2v6caocb" path="res://Resources/Items/Held/02Can.tres" id="item_02Can"]
 [ext_resource type="Resource" uid="uid://c2riqahqlic12" path="res://Resources/Items/Armor/Head/02Helmet.tres" id="item_02Helmet"]
@@ -26,5 +24,5 @@ room_type = 1
 room_scene = ExtResource("2_7jg71")
 reward_icon = ExtResource("1_2hch7")
 loot_mode = 1
-loot_table = Array[ExtResource("1_3pjld")]([ExtResource("2_rqds7"), ExtResource("2_486bx"), ExtResource("item_02Helmet"), ExtResource("item_03Glasses"), ExtResource("item_01Chestplate"), ExtResource("item_01Belt"), ExtResource("item_02Skirt"), ExtResource("item_01Shoes"), ExtResource("item_02Boots"), ExtResource("item_01Bottle"), ExtResource("item_02Can"), ExtResource("item_01Hat"), ExtResource("item_01HealthRing"), ExtResource("item_02AttackRing")])
+loot_table = Array[ExtResource("1_3pjld")]([ExtResource("2_rqds7"), ExtResource("2_486bx"), ExtResource("item_02Helmet"), ExtResource("item_03Glasses"), ExtResource("item_01Chestplate"), ExtResource("item_01Belt"), ExtResource("item_02Skirt"), ExtResource("item_01Shoes"), ExtResource("item_02Boots"), ExtResource("item_01Bottle"), ExtResource("item_02Can"), ExtResource("item_01Hat")])
 metadata/_custom_type_script = "uid://16wi2ingbg2f"

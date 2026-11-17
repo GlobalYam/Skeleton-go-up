@@ -213,7 +213,7 @@ pickups.
 | `Scenes/Levels/hub.tscn` | Game manager, `Hub.tres` | Hub |
 | `Scenes/Levels/Rooms/Combat/01–10_combat_room.tscn` | Room resources | Combat scenes have enemy spawn areas; authored gargoyles in 07 |
 | `Scenes/Levels/Rooms/Elite/01–03_elite_room.tscn` | Room resources | Enemy spawns; authored gargoyles/statue in 02 |
-| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One reward marker; spawns a selectable chest from the 14-item table |
+| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One reward marker; spawns a selectable chest from the 12-item table |
 | `Scenes/Levels/Rooms/Boss/01_boss_room.tscn` | Room resource | Enemy spawns and authored gargoyles; no unique boss character |
 | `Scenes/Levels/Rooms/Dungeon/dungeon.tscn` | Treasure room | Geometry sub-scene |
 | `Scenes/Characters/Enemies/bat_enemy.tscn` | Rooms with enemy spawn areas | Dynamically spawned `Bat` body |
@@ -222,7 +222,8 @@ pickups.
 | `Scenes/Characters/Props/gargoyle_statue.tscn` | Decorative room placements | Static prop, excluded from enemy count |
 | `Scenes/Characters/Enemies/bat.tscn` | `bat_enemy.tscn` | Animated model |
 | `Scenes/Characters/Enemies/ghost.tscn` | `ghost_enemy.tscn` | Animated model |
-| `Scenes/Characters/NPC/Shopkeeper.tscn` | Hub | Opens stock-backed shop; dialogue is the empty-stock fallback |
+| `Scenes/Characters/NPC/Shopkeeper.tscn` | Hub | The wares shop: opens stock-backed shop; dialogue is the empty-stock fallback. Hidden by a `DebugOnly` child unless the debug menu is open |
+| `Scenes/Characters/NPC/ring_shop.tscn` | Hub | Opens `RingShopPanel`; see [Rings](rings.md) |
 | `Scenes/Components/health_component.tscn` | Player/enemy scenes | Node component |
 | `Scenes/Components/weapon_component.tscn` | Player/enemy scenes | Attack spawner |
 | `Scenes/Components/interact_component.tscn` | Pickups, loot chest, shopkeeper | Area3D |
@@ -241,6 +242,8 @@ pickups.
 | `Scenes/UI/item_tooltip.tscn` | Inventory panel | Tooltip |
 | `Scenes/UI/chest_panel.tscn` | Game UI | Treasure reward choice |
 | `Scenes/UI/shop_panel.tscn` | Game UI | Hub purchases from `ShopStock` |
+| `Scenes/UI/ring_shop_panel.tscn` | Game UI | Buy, upgrade, equip and unequip rings |
+| `Scenes/UI/ring_slots_row.tscn` | Ring shop panel | The five worn rings |
 | `Scenes/UI/item_comparison_view.tscn` | Chest/shop panels | Item stat preview |
 | `Scenes/UI/slot_widget.tscn` | Inventory panel | Slot widget |
 | `Scenes/UI/pause_menu.tscn` | Game UI | Pause menu |

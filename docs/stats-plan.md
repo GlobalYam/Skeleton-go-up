@@ -30,7 +30,7 @@ where some pieces live: strategies moved from `StrategyComponent` into a
 | `Weapon` component | Owns scene, distance, speed, cooldown and tint; damage from `source.stats.total.attack` | The place attack strategies are applied |
 | `Attack._on_body_entered` | Calls `HealthComponent.take_damage(damage)` | The place hit strategies are applied |
 | Stacking | Identical stackable items merge into one `InventoryItem` with a `quantity` | Against the design: identical items never merge. Removed |
-| Rings | Ordinary `EquipmentData` in the two ring slots, stackable to 9999 | Become hub purchases with levels, outside the inventory |
+| Rings | Ordinary `EquipmentData` in the two ring slots, stackable to 9999 | Become hub purchases with levels, outside the inventory; see [Rings](rings.md) |
 | Pickups | Walking over an item takes it and equips it if the slot is free | Becomes interact to take, and equipping replaces |
 | Enemy stats | Duplicated per enemy in `Enemy._ready()` | Stat strategies on one bat do not leak to the others |
 
@@ -68,12 +68,11 @@ item: the level is how many times the ring has been bought.
 
 ### Rings
 
-- `RingCollection` holds the rings the player owns as ring id → level, and is
-  saved together with cash. It lives outside `InventoryManager`.
-- For now every owned ring is active. Whether the player picks some rings per run,
-  limited by finger count, is decided after playtesting. Only identical rings
-  stack on one finger, so a finger limit would limit the number of unique rings.
-- Ring effects are stat strategies only.
+Planned in detail in [Rings](rings.md) (2026-11-16), which replaces the
+`RingCollection` sketch that stood here. In short: a ring is an id and an uncapped
+level, kept in a `RingComponent` outside `InventoryManager` and saved on
+`PlayerStats`; up to five are worn; effects are stat strategies only; rings are
+bought, upgraded and equipped only in the hub's ring shop.
 
 ### Run items
 
@@ -243,7 +242,7 @@ order does not matter.
    worn is removed, a newly worn one added.
 2. The player calls `stats.add_source(item, item.data.strategies, StatsComponent.Group.RUN)` and
    `remove_source(old_item)`.
-3. `RingCollection` does the same for rings, in the `META` group.
+3. `RingComponent` does the same for worn rings, in the `META` group.
 4. When a run ends, `stats.clear_group(StatsComponent.Group.RUN)`.
 5. Once every source is added and removed, the player calls
    `stats.rebuild()` and clamps current health to the new max. Adding and removing
@@ -335,7 +334,7 @@ In short:
 | --- | --- | --- |
 | Max health, move speed, other character stats | `stats.base` (the `.tres`), rebuilt into `stats.total` | Stat strategies from rings and run items |
 | Current health | `StatsComponent`; `HealthComponent` from chunk C2 | Damage and healing |
-| Ring levels | `RingCollection`, saved | Buying a ring in the hub |
+| Ring levels | `RingComponent`, saved on `PlayerStats` | Buying a ring in the hub |
 | Cash | Saved with the rings | Kills during a run, spent in the hub |
 | Damage, size, lifetime, forward speed, swing sprite, tint | The `Attack`, filled from the weapon when it spawns | Attack strategies, `on_spawn` |
 | Damage one target takes | Worked out per hit | Attack strategies, `modify_hit_damage` |
@@ -395,7 +394,7 @@ Chunks C1 to C4 of the [character plan](character-plan.md#order) come before ste
 | 1 | Enemy timing in `EnemyStats`, strike frame on `EnemyAnimation`, tint on the weapon | Done |
 | 2 | `Strategy`, `StatStrategy`, `StatBonusStrategy` and `StrategyComponent` with sources and groups. Component on the player; every `bonus_*` converted; equip and unequip add and remove sources; health clamped; `ItemEffect` deleted | Done |
 | 3 | Run equipment rules: stacking and merging removed, hats stack in the head slot, equipping destroys the old item, pickup by interact, `clear_group(StatsComponent.Group.RUN)` when a run ends | Not started |
-| 4 | Rings: `RingData`, `RingCollection` with levels, saved with cash; rings leave the inventory slots. The hub shop comes after | Not started |
+| 4 | Rings: planned in [Rings](rings.md), chunks R1–R3 | R1 (plan) done |
 | 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Not started. Part of chunk W1 in the character plan |
 | 6 | The spawner gives each enemy its strategies, through `enemy.stats` (no scene change after C1) | Not started, needs the run flow spawner |
 | 7 | Weapons chosen in the hub: `Weapon` reads `WeaponData`, attack size from the weapon, attack bonus moves to an attack strategy | Not started. Chunk W1 (one weapon) and W2 (secondary weapon, hub choice) in the character plan |
@@ -405,7 +404,7 @@ Chunks C1 to C4 of the [character plan](character-plan.md#order) come before ste
 
 - Give new items their bonuses as `StatBonusStrategy` entries in `strategies`.
 - Do not build on stacking, `quantity` or `is_stackable`. Step 3 removes them.
-- Do not add rings as `EquipmentData`; step 4 gives them their own resource.
+- Do not add rings as `EquipmentData`; they get their own `RingData`, see [Rings](rings.md).
 - Do not add Hand-slot content until the weapon step decides what the slot is.
 - Keep new per-weapon attack numbers out of the `Weapon` component; they belong in
   `WeaponData` once chunk W1 lands.

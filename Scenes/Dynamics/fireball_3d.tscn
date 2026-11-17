@@ -5,7 +5,7 @@
 [ext_resource type="Shader" uid="uid://cswxldyo2itg4" path="res://Assets/3D/import/fireball/fireball_shader.tres" id="3_shader"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_flame"]
-render_priority = 0
+render_priority = 5
 shader = ExtResource("3_shader")
 shader_parameter/color = Color(3.7598429, 1.2103559, 0, 1)
 shader_parameter/anim_speed = Vector2(0, 0.418)
@@ -17,6 +17,7 @@ radial_segments = 6
 rings = 6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_core"]
+render_priority = 5
 shading_mode = 0
 albedo_color = Color(1, 0.55, 0.12, 1)
 
@@ -31,6 +32,7 @@ scale_min = 0.35
 color = Color(1, 0.55, 0.15, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ember"]
+render_priority = 5
 transparency = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
@@ -57,7 +59,8 @@ scale_max = 1.5
 color = Color(1, 0.6, 0.2, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5134y"]
-height = 1.1989746
+radius = 1.5600586
+height = 3.1201172
 
 [node name="Fireball3D" type="Area3D" unique_id=359246043]
 collision_layer = 0
@@ -73,6 +76,7 @@ mesh = ExtResource("2_flame")
 surface_material_override/0 = SubResource("ShaderMaterial_flame")
 
 [node name="Core" type="MeshInstance3D" parent="Visuals" unique_id=364540140]
+transform = Transform3D(1.764537, 0, 0, 0, 1.764537, 0, 0, 0, 1.764537, -0.2639132, 0, 0)
 mesh = SubResource("SphereMesh_core")
 surface_material_override/0 = SubResource("StandardMaterial3D_core")
 
@@ -85,8 +89,8 @@ draw_pass_1 = SubResource("QuadMesh_ember")
 
 [node name="Glow" type="OmniLight3D" parent="." unique_id=1422664203]
 light_color = Color(1, 0.45, 0.1, 1)
-light_energy = 2.0
-omni_range = 4.0
+light_energy = 6.0
+omni_range = 4.317522
 
 [node name="Burst" type="GPUParticles3D" parent="." unique_id=86271124]
 cast_shadow = 0
@@ -99,5 +103,5 @@ process_material = SubResource("ParticleProcessMaterial_burst")
 draw_pass_1 = SubResource("QuadMesh_ember")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1499526436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.026977539, 0)
+transform = Transform3D(0.71006775, 0, 0, 0, 0.71006775, 0, 0, 0, 0.71006775, 0, -0.026977539, 0)
 shape = SubResource("CapsuleShape3D_5134y")

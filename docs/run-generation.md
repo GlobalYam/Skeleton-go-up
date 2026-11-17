@@ -46,6 +46,6 @@ From the project root, run:
 godot --headless --path . --quit-after 5
 ```
 
-The current boot reports 16 rooms and 14 item resources. These counts change
+The current boot reports 16 rooms and 12 item resources. These counts change
 when resources are added or removed. For a room-by-room schedule test, use the
 matrix in [Run generation: how to use and configure](room-generation.md#7-testing-the-schedule).

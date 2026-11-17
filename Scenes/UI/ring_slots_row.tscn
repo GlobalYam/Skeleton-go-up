@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dnrwmpnd0jahd"]
+
+[ext_resource type="Script" uid="uid://cuili7tvy565w" path="res://Scripts/UI/ring_slots_row.gd" id="1_row"]
+
+[node name="RingSlotsRow" type="HBoxContainer"]
+theme_override_constants/separation = 8
+alignment = 1
+script = ExtResource("1_row")

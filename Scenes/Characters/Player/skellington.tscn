@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="15_k7m8l"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="16_cam3d"]
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="17_stats"]
+[ext_resource type="Script" uid="uid://vi5kfpofoksq" path="res://Scripts/Components/ring_component.gd" id="17_rings"]
 [ext_resource type="Script" uid="uid://bv8lep8gvwos0" path="res://Scripts/Characters/Player/player_animation.gd" id="18_anim"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="23_p7pm1"]
 
@@ -244,6 +245,9 @@ script = ExtResource("15_k7m8l")
 [node name="StatsComponent" type="Node" parent="." unique_id=1702938461]
 script = ExtResource("17_stats")
 base = ExtResource("3_stats")
+
+[node name="RingComponent" type="Node" parent="." unique_id=1462093751]
+script = ExtResource("17_rings")
 
 [node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("23_p7pm1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
