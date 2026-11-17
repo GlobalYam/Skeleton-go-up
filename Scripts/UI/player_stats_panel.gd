@@ -19,7 +19,7 @@ func refresh():
 	if player == null:
 		return
 	var lines := PackedStringArray()
-	lines.append("Health: ‰s : ‰s" % [
+	lines.append("Health: %s : %s" % [
 		_format_number(player.health.current_health),
 		_format_number(player.stats.total.max_health)
 	])
@@ -38,7 +38,7 @@ func _on_health_changed():
 	refresh()
 
 func _on_cash_changed():
-	refresh
+	refresh()
 
 func _format_number(value: float) -> String:
 	if is_equal_approx(value, roundf(value)):

@@ -76,6 +76,7 @@ anchor_bottom = 1.392
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_wqf6v")
+bracket_shadow = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="PreviewViewport" type="SubViewport" parent="HBoxContainer/CharacterViewer/ModelPreview" unique_id=257620367]

@@ -9,3 +9,6 @@ extends Resource
 @export var socket_name: StringName = &""
 ## Calibrated in the socket's local space.
 @export var local_transform: Transform3D = Transform3D.IDENTITY
+## Extra scale applied after local_transform. The player skeleton is authored at
+## 0.017 scale, so pickup-authored wearables need ~58.8235 (1 / 0.017) to render
+@export_range(0.0001, 1000.0, 0.0001) var visual_scale: float = 58.8235

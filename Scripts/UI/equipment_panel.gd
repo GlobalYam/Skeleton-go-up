@@ -29,7 +29,6 @@ func _ready() -> void:
 	hand_mode_selector.clear()
 	hand_mode_selector.add_item("Hand item")
 	hand_mode_selector.add_item("Rings")
-	ring_slot_selector.item_selected.connect(_on_ring_slot_selected)
 	hand_mode_selector.hide()
 	ring_slot_selector.hide()
 
@@ -38,7 +37,8 @@ func bind_player(source: Player) -> void:
 	inventory = player.inventory_manager
 
 func open_for_part(part: EquipmentHitTarget.Part, open_ring_menu: bool, preferred_ring_index: int):
-	pass
+	if inventory == null:
+		return
 	_part = part
 	_selected_item = null
 	hand_mode_selector.visible = part == EquipmentHitTarget.Part.HAND
@@ -76,6 +76,8 @@ func _on_hand_mode_selected(index: int) -> void:
 	_populate_items()
 
 func _rebuild_ring_slots():
+	if inventory == null:
+		return
 	ring_slot_selector.clear()
 	for index in inventory.ring_capacity:
 		ring_slot_selector.add_item("Ring %s" % (index + 1))
@@ -100,6 +102,7 @@ func _populate_items():
 	item_list.clear()
 	_listed_items.clear()
 	_selected_item = null
+	item_name.text = "No item Equipped"
 	item_effects.text = ""
 	item_description.text = "Select an item to see its details."
 	status.text = ""
@@ -146,7 +149,7 @@ func _slot_for_part(part: EquipmentHitTarget.Part) -> EquipmentSlot.Type:
 		_:
 			return EquipmentSlot.Type.NONE
 
-func _add_item_entry(item: InventoryItem, is_equipped: bool, worn_index: int = 1) -> void:
+func _add_item_entry(item: InventoryItem, is_equipped: bool, worn_index: int = -1) -> void:
 	var text := item.data.item_name
 	if _view == View.RINGS:
 		if worn_index >= 0:

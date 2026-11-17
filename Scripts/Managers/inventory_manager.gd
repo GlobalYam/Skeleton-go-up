@@ -285,7 +285,7 @@ func acquire_hat(item: InventoryItem) -> bool:
 		return false
 	hat_collection.append(item)
 	if equipment[EquipmentSlot.Type.HEAD] == null:
-		equipment[EquipmentSlot.Type.HEAD] == item
+		equipment[EquipmentSlot.Type.HEAD] = item
 	stats_changed.emit()
 	return true
 
@@ -299,7 +299,7 @@ func equip_hat(item: InventoryItem) -> bool:
 func unequip_hat() -> bool:
 	if equipment[EquipmentSlot.Type.HEAD] == null:
 		return false
-	equipment[EquipmentSlot.Type.HEAD] == null
+	equipment[EquipmentSlot.Type.HEAD] = null
 	stats_changed.emit()
 	return true
 
@@ -459,6 +459,23 @@ func _sort_comparator(a: InventoryItem, b: InventoryItem, mode: SortMode) -> boo
 		return primary < 0
 	return String(a.data.id) < String(b.data.id)
 
+func export_single_equipment_ids() -> Dictionary:
+	var out: Dictionary = {}
+	for slot: EquipmentSlot.Type in [
+		EquipmentSlot.Type.HAND,
+		EquipmentSlot.Type.CHEST,
+		EquipmentSlot.Type.LEGS,
+		EquipmentSlot.Type.SHOES,
+	] :
+		var item := equipment.get(slot) as InventoryItem
+		if item != null and item.data != null:
+			out[_slot_key(slot)] = item.data.id
+	return out
+
+func _slot_key(slot):
+	pass
+
+## REMOVE
 func export_equipped_ids() -> Array[String]:
 	var out: Array[String] = []
 	out.resize(int(EquipmentSlot.Type.RING_2) + 1)

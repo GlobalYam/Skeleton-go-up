@@ -30,17 +30,21 @@ func load_game(slot: int) -> bool:
 		push_warning("No save at: ", file_path)
 		return false
 	
-	var res = ResourceLoader.load(file_path, "", ResourceLoader.CACHE_MODE_REPLACE)
+	var res: SaveGame = ResourceLoader.load(file_path, "", ResourceLoader.CACHE_MODE_REPLACE)
 	if not res is SaveGame:
 		push_warning("Not a SaveGame: ", file_path)
 		return false
 	
-	if res.version != SaveGame.CURRENT_VERSION:
-
-		push_warning("Save at %s is version %d, expected %d — discarding"
+	if res.version > SaveGame.CURRENT_VERSION:
+		push_warning("Save at %s is version %d, newer than %d — discarding"
 			% [file_path, res.version, SaveGame.CURRENT_VERSION])
 		return false
-		#Load Player Data
+	
+	if res.version < SaveGame.CURRENT_VERSION:
+		var old_version := res.version
+		SaveMigration.migrate(res)
+		push_warning("Migrated save at %s from version %d to %d"
+			% [file_path, old_version, SaveGame.CURRENT_VERSION])
 	current_save = res
 	var player = get_tree().get_first_node_in_group("player")
 	if player and player.has_method("load_from_save_data"):

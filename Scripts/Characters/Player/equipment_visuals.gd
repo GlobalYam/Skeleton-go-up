@@ -20,6 +20,8 @@ func refresh_from_inventory(inventory: InventoryManager) -> void:
 		return
 	
 	for slot: EquipmentSlot.Type in inventory.equipment:
+		if slot == EquipmentSlot.Type.RING_1 or slot == EquipmentSlot.Type.RING_2:
+			continue
 		var item := inventory.get_equipped_item(slot)
 		if item == null or not item.is_valid():
 			continue
@@ -42,6 +44,7 @@ func _spawn_item(item: InventoryItem, slot: EquipmentSlot.Type, ring_index: int)
 		visual_scene = data.model
 	if visual_scene == null:
 		push_warning("No wearable model for %s" % item.data.item_name)
+		return
 	
 	var matched := false
 	for placement: EquipmentVisualPlacement in profile.placements:
@@ -68,7 +71,14 @@ func _add_visuals(scene: PackedScene, placement: EquipmentVisualPlacement) -> vo
 	if visual == null:
 		push_warning("Wearable scene root must be Node3D: %s" % scene.resource_path)
 		return
+	
+	for node in visual.find_children("*", "CollisionObject3D", true, false):
+		if node.get_parent() != null:
+			node.get_parent().remove_child(node)
+		node.queue_free()
+	
 	visual.transform = placement.local_transform
+	visual.scale = visual.scale * placement.visual_scale
 	socket.add_child(visual)
 	_live_visuals.append(visual)
 
