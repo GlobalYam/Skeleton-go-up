@@ -1,6 +1,8 @@
 class_name EquipmentPanel
 extends Control
 
+signal live_models_toggled(enabled: bool)
+
 enum View { SINGLE_SLOT, HATS, HAND, RINGS}
 
 @onready var selected_part: Label = %SelectedPart
@@ -14,6 +16,7 @@ enum View { SINGLE_SLOT, HATS, HAND, RINGS}
 @onready var equip_button: Button = %EquipButton
 @onready var unequip_button: Button = %UnequipButton
 @onready var drop_button: Button = %DropButton
+@onready var live_models_toggle: CheckButton = %LiveModelsToggle
 
 var player: Player
 var inventory: InventoryManager
@@ -31,10 +34,20 @@ func _ready() -> void:
 	hand_mode_selector.add_item("Rings")
 	hand_mode_selector.hide()
 	ring_slot_selector.hide()
+	live_models_toggle.toggled.connect(_on_live_models_toggled)
 
 func bind_player(source: Player) -> void:
 	player = source
 	inventory = player.inventory_manager
+	var visuals := player.equipment_visuals
+	live_models_toggle.disabled = visuals == null
+	live_models_toggle.set_pressed_no_signal(
+		visuals == null or visuals.live_visuals_enabled)
+
+func _on_live_models_toggled(enabled: bool) -> void:
+	if player != null and player.equipment_visuals != null:
+		player.equipment_visuals.set_live_visuals_enabled(enabled)
+	live_models_toggled.emit(enabled)
 
 func open_for_part(part: EquipmentHitTarget.Part, open_ring_menu: bool, preferred_ring_index: int):
 	if inventory == null:

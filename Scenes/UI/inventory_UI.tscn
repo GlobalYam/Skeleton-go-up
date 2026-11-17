@@ -242,6 +242,12 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Drop"
 
+[node name="LiveModelsToggle" type="CheckButton" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=197456321]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Equipment models"
+button_pressed = false
+
 [node name="Stats" type="Control" parent="HBoxContainer" unique_id=1772455087]
 unique_name_in_owner = true
 layout_mode = 2

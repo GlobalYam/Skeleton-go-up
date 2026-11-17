@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://vhr3p3e3n7gf"]
 
 [ext_resource type="PackedScene" uid="uid://clnfxq1a1too2" path="res://Assets/Skeleton/Skelly.glb" id="1_fmpga"]
+[ext_resource type="PackedScene" uid="uid://3tdghxhhb342" path="res://Assets/3D/import/Gear/Weapons/sword.glb" id="2_q0cth"]
 [ext_resource type="Script" uid="uid://b1qpnfdpv6pox" path="res://Scripts/UI/equipment_hit_target.gd" id="3_o774r"]
+[ext_resource type="PackedScene" uid="uid://dr6e4qhqhysll" path="res://Assets/3D/import/Gear/Hats/newsboyhat.glb" id="6_ko73j"]
 [ext_resource type="Script" uid="uid://ddkkwv88ulu57" path="res://Scripts/Characters/Player/equipment_visuals.gd" id="7_65262"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1ohit"]
@@ -215,6 +217,10 @@ open_ring_menu = true
 transform = Transform3D(0.99835795, -0.0004924238, 0.057383537, 0.0016044974, 0.99980986, -0.019393638, -0.05736442, 0.01945351, 0.9981617, 7.9093513, 0.5542097, -3.4123383)
 shape = SubResource("CapsuleShape3D_1ohit")
 
+[node name="PlaceholderSword" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D/SocketHandRight" groups=["equipment_placeholder"] instance=ExtResource("2_q0cth")]
+transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
+visible = false
+
 [node name="SocketHandLeft" type="BoneAttachment3D" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D" index="2" unique_id=822591136]
 transform = Transform3D(-0.039864108, 0.5386067, -0.8416134, 0.80488646, 0.516412, 0.29236335, 0.59208834, -0.66574866, -0.45410338, 26.772125, 45.463573, -59.78495)
 bone_name = "Skelly_index_001_L"
@@ -248,6 +254,10 @@ part = 1
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D/SocketHead/EquipmentHitTarget" index="0" unique_id=673096271]
 transform = Transform3D(0.9965681, 0.06738381, 0.04817956, -0.06683603, 0.9976793, -0.012972072, -0.04894311, 0.009706765, 0.9987515, -3.1387253, 1.934185, 1.8997936)
 shape = SubResource("CapsuleShape3D_3uokd")
+
+[node name="PlaceholderHat" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D/SocketHead" groups=["equipment_placeholder"] instance=ExtResource("6_ko73j")]
+transform = Transform3D(-1.1918028e-05, 99.999985, 1.3311849e-05, 4.097125e-07, 1.5893355e-06, 100.000015, 99.99999, 1.2073707e-05, -3.941308e-07, -151.51741, 0.5031589, 3.5873167e-05)
+visible = false
 
 [node name="SocketChest" type="BoneAttachment3D" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D" index="4" unique_id=932409374]
 transform = Transform3D(-0.05159077, -0.33336616, 0.9413847, 0.19399774, 0.9213382, 0.3368989, -0.9796444, 0.20000751, 0.017139679, 2.6464312, -1.3810856, -115.0856)

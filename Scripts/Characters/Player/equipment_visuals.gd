@@ -1,8 +1,14 @@
 class_name EquipmentVisuals
 extends Node
 
+## Toggles the profile-driven equipment visuals on the live player. When this is
+## off, the static hat/sword placeholders in player_model.tscn are shown instead.
+@export var live_visuals_enabled := true
+
 var _sockets: Dictionary[StringName, BoneAttachment3D] = {}
 var _live_visuals: Array[Node3D] = []
+var _placeholder_nodes: Array[Node3D] = []
+var _last_inventory: InventoryManager
 
 func _ready() -> void:
 	var skeleton := get_parent() as Skeleton3D
@@ -14,9 +20,29 @@ func _ready() -> void:
 		if child is BoneAttachment3D and String(child.name).begins_with("Socket"):
 			_sockets[StringName(child.name)] = child
 
+	for node in skeleton.find_children("*", "Node3D", true, false):
+		if node.is_in_group("equipment_placeholder"):
+			_placeholder_nodes.append(node as Node3D)
+	_update_placeholder_visibility()
+
+func set_live_visuals_enabled(enabled: bool) -> void:
+	if live_visuals_enabled == enabled:
+		return
+	live_visuals_enabled = enabled
+	_update_placeholder_visibility()
+	if _last_inventory != null:
+		refresh_from_inventory(_last_inventory)
+
+func _update_placeholder_visibility() -> void:
+	for node in _placeholder_nodes:
+		if is_instance_valid(node):
+			node.visible = not live_visuals_enabled
+
 func refresh_from_inventory(inventory: InventoryManager) -> void:
+	_last_inventory = inventory
 	_clear_visuals()
-	if inventory == null:
+	_update_placeholder_visibility()
+	if not live_visuals_enabled or inventory == null:
 		return
 	
 	for slot: EquipmentSlot.Type in inventory.equipment:

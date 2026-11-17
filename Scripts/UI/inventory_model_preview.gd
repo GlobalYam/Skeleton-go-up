@@ -103,6 +103,12 @@ func clear_selection() -> void:
 	_set_hover_target(null)
 
 
+## Mirrors the live player's equipment-model toggle on the preview model.
+func set_live_equipment_enabled(enabled: bool) -> void:
+	if _visuals != null:
+		_visuals.set_live_visuals_enabled(enabled)
+
+
 func _input(event: InputEvent) -> void:
 	# A hidden preview must never consume input: the shop and chest modals are
 	# full-screen and overlap this control's stale rectangle. An inactive preview
