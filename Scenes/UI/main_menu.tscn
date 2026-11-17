@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://nefp0jjcqfsh" path="res://Scripts/UI/main_menu.gd" id="1_i2xx2"]
 [ext_resource type="PackedScene" uid="uid://cxpaqw1cwnigy" path="res://Scenes/Managers/game_manager.tscn" id="2_u7lva"]
 [ext_resource type="FontFile" uid="uid://dc7sqxlok3u2k" path="res://addons/phantom_camera/fonts/editundo.ttf" id="4_mrfpk"]
-[ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Assets/Skeleton/skeleton.tscn" id="4_u7lva"]
+[ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Scenes/Characters/Player/player_model.tscn" id="4_u7lva"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u7lva"]
 sky_top_color = Color(0, 0, 0, 1)

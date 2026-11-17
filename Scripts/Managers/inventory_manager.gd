@@ -16,21 +16,19 @@ var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 	EquipmentSlot.Type.CHEST: null,
 	EquipmentSlot.Type.LEGS: null,
 	EquipmentSlot.Type.SHOES: null,
-	EquipmentSlot.Type.RING_1: null,
-	EquipmentSlot.Type.RING_2: null,
 }
+
 var _unknown_ids: PackedStringArray = []
 
 func _ready() -> void:
 	storage.resize(max_storage_slots)
 
 func get_equipped_items() -> Array[InventoryItem]:
-	var equipped: Array[InventoryItem] = []
-	for slot in equipment:
-		var item := equipment[slot] as InventoryItem
-		if item:
-			equipped.append(item)
-	return equipped
+	var result: Array[InventoryItem] = []
+	for item: InventoryItem in equipment.values():
+		if item != null:
+			result.append(item)
+	return result
 
 func get_equipped_item(slot: EquipmentSlot.Type) -> InventoryItem:
 	return equipment.get(slot, null) as InventoryItem
@@ -223,6 +221,15 @@ func acquire_item(item: InventoryItem, preferred_slot: EquipmentSlot.Type = Equi
 		result["reason"] = "This item cannot be equipped"
 		return result
 	
+	var data := item.data as EquipmentData
+	if data == null:
+		result["reason"] = "Item is not equipment"
+		return result
+	
+	if data.equipment_slot_type in [EquipmentSlot.Type.RING_1, EquipmentSlot.Type.RING_2]:
+		result["reason"] = "Rings are handled by the ring shop."
+		return result
+
 	var previous := equipment.get(target_slot, null) as InventoryItem
 	if previous != null and previous != item and previous.can_stack_with(item) and previous.quantity + item.quantity <= previous.data.max_stack_size:
 		previous.quantity += item.quantity
@@ -344,60 +351,78 @@ func _sort_comparator(a: InventoryItem, b: InventoryItem, mode: SortMode) -> boo
 		return primary < 0
 	return String(a.data.id) < String(b.data.id)
 
-func export_equipped_ids() -> Array[String]:
+func export_single_equipment_ids() -> Dictionary:
+	var out: Dictionary = {}
+	for slot: EquipmentSlot.Type in [
+		EquipmentSlot.Type.HAND,
+		EquipmentSlot.Type.HEAD,
+		EquipmentSlot.Type.CHEST,
+		EquipmentSlot.Type.LEGS,
+		EquipmentSlot.Type.SHOES,
+	] :
+		var item := equipment.get(slot) as InventoryItem
+		if item != null and item.data != null:
+			out[_slot_key(slot)] = item.data.id
+	return out
+
+func export_ids(items: Array[InventoryItem]) -> Array[String]:
 	var out: Array[String] = []
-	out.resize(int(EquipmentSlot.Type.RING_2) + 1)
+	for item in items:
+		out.append(item.data.id if item != null and item.data != null else "")
+	return out
+
+func restore_from_save(stats: PlayerStats) -> void:
+	if stats == null:
+		return
 	for slot: EquipmentSlot.Type in equipment:
-		var item := equipment[slot] as InventoryItem
-		out[int(slot)] = "" if item == null or item.data == null else item.data.id 
-	return out
-
-func export_storage_ids() -> Array[String]:
-	var out: Array[String] = []
-	out.resize(storage.size())
-	for i in storage.size():
-		var item := storage[i]
-		out[i] = "" if item == null or item.data == null else item.data.id
-	return out
-
-func restore_from_ids(equipped: Array[String], stored: Array[String]) -> void:
-	for slot in equipment:
 		equipment[slot] = null
-	storage.resize(maxi(max_storage_slots, stored.size()))
-	for i in storage.size():
-		storage[i] = null
-	
-	var last_slot: int = int(EquipmentSlot.Type.RING_2)
-	for i in mini(equipped.size(), last_slot + 1):
-		var id: String = equipped[i]
-		if id.is_empty():
+
+	for key in stats.single_equipment_ids:
+		var slot := _slot_from_key(String(key))
+		if slot == EquipmentSlot.Type.NONE:
 			continue
-		var data := ItemRegistery.get_item(id)
-		if data == null:
-			_unknown(id)
-			continue
-		if not data is EquipmentData:
-			push_warning("ItemRegistry: %s is not equipment, not equipping" % id)
-			continue
-		var equipment_data := data as EquipmentData
-		var slot: EquipmentSlot.Type = i
-		if not _is_valid_slot_for_item(equipment_data, slot):
-			push_warning("Item '%s' is not valid for slot %d, skipping" % [id, i])
-			continue
-		equipment[slot] = InventoryItem.new(equipment_data)
-	for i in stored.size():
-		var id: String = stored[i]
-		if id.is_empty():
-			continue
-		var data := ItemRegistery.get_item(id)
-		if data == null:
-			_unknown(id)
-			continue
-		var item := InventoryItem.new(data)
-		if i < storage.size():
-			storage[i] = item
-		elif not add_item(item):
-			push_warning("Bag full while restoring '%s'" % id)
+		var item := _item_from_id(String(stats.single_equipment_ids[key]))
+		if item != null:
+			equipment[slot] = item
+
+	# Legacy v7 saves used a hat collection. Load exactly one Head item from it;
+	# the rest of the collection is intentionally dropped now that Head is a
+	# normal single-item slot.
+	if equipment[EquipmentSlot.Type.HEAD] == null and not stats.hat_ids.is_empty():
+		var index := clampi(stats.equipped_hat_index, 0, stats.hat_ids.size() - 1)
+		var legacy_hat := _item_from_id(stats.hat_ids[index])
+		if legacy_hat != null:
+			equipment[EquipmentSlot.Type.HEAD] = legacy_hat
+
+func _item_from_id(id: String) -> InventoryItem:
+	if id.is_empty():
+		return null
+	var data := ItemRegistery.get_item(id)
+	if data == null:
+		_unknown(id)
+		return null
+	if not data is EquipmentData:
+		push_warning("ItemRegistry: %s is not equipment, not restoring" % id)
+		return null
+	return InventoryItem.new(data)
+
+static func _slot_key(slot: EquipmentSlot.Type) -> String:
+	return EquipmentSlot.SLOT_NAMES[int(slot)].to_upper()
+
+static func _slot_from_key(key: String) -> EquipmentSlot.Type:
+	match key.to_upper():
+		"HAND":
+			return EquipmentSlot.Type.HAND
+		"HEAD":
+			return EquipmentSlot.Type.HEAD
+		"CHEST":
+			return EquipmentSlot.Type.CHEST
+		"LEGS":
+			return EquipmentSlot.Type.LEGS
+		"SHOES":
+			return EquipmentSlot.Type.SHOES
+		_:
+			return EquipmentSlot.Type.NONE
 
 func _unknown(id: String) -> void:
 	push_warning("Save references unknown item id: " + id)

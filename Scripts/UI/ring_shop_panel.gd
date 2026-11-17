@@ -26,8 +26,8 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Player
 	if player != null and not player.is_node_ready():
 		await player.ready
-	if player != null:
-		player.cash_changed.connect(func(_amount: int) -> void: _update_cash())
+	if player != null and not player.cash_changed.is_connected(_update_cash):
+		player.cash_changed.connect(_update_cash)
 
 ## Called by GameUI when the ring shop is interacted with
 func open() -> bool:
@@ -114,5 +114,5 @@ func _on_slot_pressed(slot: int) -> void:
 		SaveManager.save_game()
 		_refresh()
 
-func _update_cash() -> void:
+func _update_cash(_amount: int = 0) -> void:
 	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)

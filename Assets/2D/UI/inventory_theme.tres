@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://chl2y11cao8pg"]
 
+[ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="1_0y61j"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fobv0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tvoky"]
@@ -62,6 +64,8 @@ corner_radius_bottom_left = 4
 
 [resource]
 Button/colors/font_color = Color(0.9098039, 0.91764706, 0.9411765, 1)
+Button/constants/outline_size = 4
+Button/fonts/font = ExtResource("1_0y61j")
 Button/styles/focus = SubResource("StyleBoxEmpty_fobv0")
 Button/styles/hover = SubResource("StyleBoxFlat_tvoky")
 Button/styles/normal = SubResource("StyleBoxFlat_2ir5b")
@@ -69,6 +73,10 @@ Button/styles/pressed = SubResource("StyleBoxFlat_iu4yy")
 Label/colors/font_color = Color(0.9098039, 0.91764706, 0.9411765, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 0.8)
 Label/constants/outline_size = 4
+Label/fonts/font = ExtResource("1_0y61j")
 Panel/styles/panel = SubResource("StyleBoxFlat_42net")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_b3681")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_3uiev")
+RichTextLabel/constants/outline_size = 4
+RichTextLabel/fonts/mono_font = ExtResource("1_0y61j")
+RichTextLabel/fonts/normal_font = ExtResource("1_0y61j")

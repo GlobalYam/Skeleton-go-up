@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://cq0q4f8eg7l6o" path="res://Assets/2D/UI/ItemIcons/chestplate.PNG" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://cer3faamnu8o" path="res://Assets/3D/pickups/chestplate.glb" id="3_model"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_cedor"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_cgw2u"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
@@ -15,9 +17,22 @@ script = ExtResource("stat_bonus_strategy")
 stat = "defence"
 amount = 3.0
 
+[sub_resource type="Resource" id="Resource_t3l0t"]
+script = ExtResource("6_cedor")
+equipment_slot = 3
+socket_name = &"SocketChest"
+world_offset = Vector3(0, 0, 0.03)
+metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
+
+[sub_resource type="Resource" id="Resource_45gkn"]
+script = ExtResource("7_cgw2u")
+placements = Array[ExtResource("6_cedor")]([SubResource("Resource_t3l0t")])
+metadata/_custom_type_script = "uid://blb81wxac0i2g"
+
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 3
+visual_profile = SubResource("Resource_45gkn")
 id = "8"
 item_name = "Chestplate"
 description = "Heavy plate for the ribcage."

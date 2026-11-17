@@ -4,6 +4,10 @@ extends Character
 signal cash_changed(amount: int)
 
 @onready var player_model: Node3D = %PlayerModel
+@onready var equipment_visuals: EquipmentVisuals = player_model.find_child("EquipmentVisuals", true, false) as EquipmentVisuals
+@onready var skeleton: Node3D = %PlayerModel
+@onready var inventory_manager: InventoryManager = $InventoryManager
+@onready var animation: PlayerAnimation = $PlayerAnimation
 
 @export var pickup_scene: PackedScene
 @export var camera_3d: Camera3D
@@ -17,9 +21,6 @@ signal cash_changed(amount: int)
 ## TODO: aim arrow
 @export var aim_height := 1.0
 
-@onready var skeleton: Node3D = %PlayerModel
-@onready var inventory_manager: InventoryManager = $InventoryManager
-@onready var animation: PlayerAnimation = $PlayerAnimation
 @onready var rings: RingComponent = RingComponent.find_on(self)
 
 var can_attack: bool = true
@@ -157,14 +158,14 @@ func acquire_item(item: InventoryItem) -> Dictionary:
 func drop_item(item: InventoryItem) -> void:
 	if item == null:
 		return
-
+	
 	var slot := _slot_containing(item)
 	if slot != EquipmentSlot.Type.NONE:
 		var removed := inventory_manager.remove_equipped(slot)
 		if removed != null:
 			drop_item_instance(removed)
 		return
-
+	
 	if inventory_manager.remove_item(item):
 		drop_item_instance(item)
 
@@ -203,6 +204,8 @@ func _on_inventory_changed() -> void:
 		if not stats.has_source(item):
 			stats.add_source(item, item.data.strategies, StatsComponent.Group.RUN)
 	stats.rebuild()
+	if equipment_visuals != null:
+		equipment_visuals.refresh_from_inventory(inventory_manager)
 
 #Save and load functions
 func populate_save_data(target: PlayerStats) -> void:
@@ -213,8 +216,7 @@ func populate_save_data(target: PlayerStats) -> void:
 	# Every stat, so a new stat in CharacterStats is saved without changes here
 	target.copy_from(stats.base)
 	target.cash = get_cash()
-	target.equipped_ids      = inventory_manager.export_equipped_ids()
-	target.storage_ids      = inventory_manager.export_storage_ids()
+	target.single_equipment_ids = inventory_manager.export_single_equipment_ids()
 	target.ring_levels = rings.levels.duplicate()
 	target.equipped_rings = rings.slots.duplicate()
 
@@ -224,7 +226,12 @@ func load_from_save_data(source: PlayerStats) -> void:
 		return
 	stats.base = source.duplicate() as PlayerStats
 	cash_changed.emit(get_cash())
-	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
+	inventory_manager.restore_from_save(source)
 	rings.restore(source.ring_levels, source.equipped_rings)
 	rings.apply()
 	_on_inventory_changed()
+	for id in source.recovery_pickup_ids:
+		var data := ItemRegistery.get_item(id)
+		if data != null:
+			drop_item_instance(InventoryItem.new(data))
+	source.recovery_pickup_ids.clear()

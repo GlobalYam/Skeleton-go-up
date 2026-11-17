@@ -8,7 +8,7 @@ signal modal_closed
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var hud: HUD = $HUD
 @onready var dialogue_timer: Timer = %DialogueTimer
-@onready var inventory_panel: InventoryPanel = $InventoryPanel
+@onready var inventory: InventoryPanel = $Inventory
 @onready var chest_panel: ChestPanel = $ChestPanel
 @onready var shop_panel: ShopPanel = $ShopPanel
 @onready var ring_shop_panel: RingShopPanel = $RingShopPanel
@@ -24,39 +24,42 @@ func _ready() -> void:
 		chest_panel.close_requested.connect(_on_chest_close_requested)
 	if not shop_panel.close_requested.is_connected(_on_shop_close_requested):
 		shop_panel.close_requested.connect(_on_shop_close_requested)
-	ring_shop_panel.close_requested.connect(close_ring_shop)
+	if not ring_shop_panel.close_requested.is_connected(close_ring_shop):
+		ring_shop_panel.close_requested.connect(close_ring_shop)
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_inventory"):
+		if inventory.visible:
+			hide_inventory()
+			get_viewport().set_input_as_handled()
+			return
+		if is_modal_open() or (pause_menu != null and pause_menu.visible):
+			return
+		show_inventory()
+		get_viewport().set_input_as_handled()
+		return
+		
 	if event.is_action_pressed("pause"):
 		if _active_modal == chest_panel:
 			close_chest()
-			accept_event()
+			get_viewport().set_input_as_handled()
 			return
-		if _active_modal == inventory_panel:
-			hide_inventory_panel()
-			accept_event()
+		if _active_modal == inventory:
+			hide_inventory()
+			get_viewport().set_input_as_handled()
 			return
 		if _active_modal == shop_panel:
 			close_shop()
-			accept_event()
+			get_viewport().set_input_as_handled()
 			return
 		if _active_modal == ring_shop_panel:
 			close_ring_shop()
-			accept_event()
+			get_viewport().set_input_as_handled()
 			return
 		if pause_menu != null:
 			pause_menu.toggle_pause()
 			hud.toggle_hud()
-		return
-
-	if event.is_action_pressed("toggle_inventory"):
-		if _active_modal == inventory_panel:
-			hide_inventory_panel()
-			accept_event()
-			return
-		if is_modal_open():
-			return
-		show_inventory_panel()
+		get_viewport().set_input_as_handled()
 
 func is_modal_open() -> bool:
 	return _active_modal != null
@@ -89,7 +92,7 @@ func hide_all() -> void:
 	hide_interaction_prompt()
 	if _active_modal != null:
 		close_modal(_active_modal)
-	inventory_panel.hide()
+	inventory.hide()
 	chest_panel.hide()
 	shop_panel.hide()
 	ring_shop_panel.hide()
@@ -113,16 +116,16 @@ func show_dialogue_box() -> void:
 func hide_dialogue_box() -> void:
 	dialogue_box.hide()
 
-func show_inventory_panel() -> void:
+func show_inventory() -> void:
 	if is_modal_open() or (pause_menu != null and pause_menu.visible):
 		return
-	open_modal(inventory_panel)
+	open_modal(inventory)
 
-func hide_inventory_panel() -> void:
-	if _active_modal == inventory_panel:
-		close_modal(inventory_panel)
+func hide_inventory() -> void:
+	if _active_modal == inventory:
+		close_modal(inventory)
 	else:
-		inventory_panel.hide()
+		inventory.hide()
 
 func show_chest(chest: LootChest) -> void:
 	if is_modal_open() or (pause_menu != null and pause_menu.visible):

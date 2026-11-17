@@ -6,6 +6,18 @@ extends CharacterStats
 
 @export var cash: int = 0
 
+@export var single_equipment_ids: Dictionary = {}
+## Legacy hat collection from before Head became a normal single-item slot.
+## New saves store the worn head item in single_equipment_ids["HEAD"].
+@export var hat_ids: Array[String] = []
+@export var equipped_hat_index: int = -1
+## Legacy fields from the deleted inventory-ring experiment. Kept so old v7 saves
+## still load; rings now use RingComponent and are saved in ring_levels/equipped_rings.
+@export var ring_ids: Array[String] = []
+@export var equipped_ring_indices: Array[int] = []
+@export var recovery_pickup_ids: Array[String] = []
+
+## Legacy v6 fields, read only by SaveMigration.
 @export var inventory: Array[EquipmentData] = []
 @export var equipped_ids: Array[String] = []
 @export var storage_ids: Array[String] = []

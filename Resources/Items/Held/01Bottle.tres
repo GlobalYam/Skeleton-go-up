@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://2d42tsu3jka8" path="res://Assets/2D/UI/ItemIcons/bottle.PNG" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://c5v32skhhiqev" path="res://Assets/3D/pickups/bottle.glb" id="3_model"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_th8pv"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_pmn4d"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
@@ -15,9 +17,23 @@ script = ExtResource("stat_bonus_strategy")
 stat = "life_steal"
 amount = 0.1
 
+[sub_resource type="Resource" id="Resource_q0pye"]
+script = ExtResource("6_th8pv")
+equipment_slot = 1
+socket_name = &"SocketHandLeft"
+auto_center = false
+world_offset = Vector3(0, -0.02, 0.02)
+metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
+
+[sub_resource type="Resource" id="Resource_qj2ak"]
+script = ExtResource("7_pmn4d")
+placements = Array[ExtResource("6_th8pv")]([SubResource("Resource_q0pye")])
+metadata/_custom_type_script = "uid://blb81wxac0i2g"
+
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 1
+visual_profile = SubResource("Resource_qj2ak")
 id = "13"
 item_name = "Bottle"
 description = "Something to keep you going."
