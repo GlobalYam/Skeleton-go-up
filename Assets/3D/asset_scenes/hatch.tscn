@@ -88,8 +88,10 @@ shadow_mesh = SubResource("ArrayMesh_r1n70")
 
 [node name="chain" type="MeshInstance3D" parent="." unique_id=798935778]
 transform = Transform3D(0.43818325, 0, 0.07399048, 0.07399048, 0, -0.43818325, 0, 0.44438624, 0, 0.7841202, 0.27224728, 0.0024841833)
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_6ttmh")
 
 [node name="hatch" type="MeshInstance3D" parent="." unique_id=1624526952]
 transform = Transform3D(0.06367891, 0, 0, 0, 0.10298721, 0, 0, 0, 0.9955877, 1.0019164, 0.10328885, -0.060685184)
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_xyqf1")
