@@ -1,0 +1,49 @@
+[gd_scene format=4 uid="uid://chsbfymwyy3rr"]
+
+[ext_resource type="Material" uid="uid://0kbdtd24bev4" path="res://Assets/Materials/diningset2.tres" id="1_dv0wb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ntea2"]
+resource_name = "diningset2"
+cull_mode = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xpmyv"]
+_surfaces = [{
+"aabb": AABB(-0.42144775, 0.58191264, -0.67863864, 0.8419565, 0.42299473, 1.3565606),
+"format": 34896613377,
+"index_count": 96,
+"index_data": PackedByteArray("EQASABMADAARAAsAEQAKAAsADAANABEAEQATAAoAEwACAAoAFAARAA0AEQAUABIAFAANAA4AFQAUAA4AFQAOAA8ADwAAABUADwAQAAAAFAAVABYAAAAWABUAFAAWABIAAAAJABYACQABABYAEgAWAAEACQAIAAEABwABAAgABwAGAAEAEgABABcAFwABAAYAEwASABcAFwAGAAUAEwAXABgAGAAXAAUAEwAYAAIAGAAFAAMAAwACABgAAwAEAAIA"),
+"lods": [0.2082904, PackedByteArray("AAABAAIAAwAEAAIAAgAFAAMAAgABAAUAAQAGAAUABwAGAAEABwABAAgACQAIAAEAAAAJAAEAAAACAAoAAAAKAAsADAAAAAsADAANAAAAAAANAA4AAAAOAA8ADwAQAAAA")],
+"name": "diningset2",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 25,
+"vertex_data": PackedByteArray("/////4kZAAC7xyn/FfcAAEkA//9/4wAAjDgTGjL4AABJAAAAf+MAACSANTf//wAAu8dnG8n3AAD//5ttAeIAAP////8B4gAA/////xCAAABJAP//EIAAAEkA//8cGQAAAACYO7IYAAAVNygdVwUAAAyAmVoAAAAAu8c1UpUHAAD//ysbiRkAAIw4//+OBwAAJID//xCAAACMOP//EIAAACSA//8iAAAAu8f//64HAAC7x///EIAAACSA///+/wAAjDj//4f3AAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_t8l3m"]
+resource_name = "cloth_tableround_Cube_010"
+_surfaces = [{
+"aabb": AABB(-0.42144775, 0.58191264, -0.67863864, 0.8419565, 0.42299473, 1.3565606),
+"attribute_data": PackedByteArray("ubfpIHir92cShitkzoQ+Q2WF0CBnuCtDRbeaYxKGK2TJnvN8QY9+fj+Bv354q/dnXK4ifre6THNFt5pjubfpIGmewgpcrnkLDL2MCAKOMQY/gdULZYXQID6RAB2anhBDUJAkQ9iRGmilnr9piZ5DG+WsGkPjq+wc2JEaaKWev2njq+wciZ5DGz6RAB0="),
+"format": 34896613399,
+"index_count": 96,
+"index_data": PackedByteArray("FgAXABgAFgADAAQAFgAYAAMAGAACAAMAGAAZAAIAGAAaABkAGAAXABoAFgAbABcAFwABABoAGwAcABcAFwAcAAEAGwAdABwAAAAcAB0AAAAFABwABQABABwABQAGAAEAHgAIAAkACQAHAB4ACQAKAAcAHgAfAAgAHwAMAAgAHwALAAwADQAMAAsADQALAA4AIAAQABEAEQAPACAAEQASAA8AIAAhABAAIQATABAAIQAiABMAFAATACIAFAAiABUA"),
+"lods": [0.2082904, PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAFAAEABQAGAAEABwAIAAkACQAKAAcABwALAAgACwAMAAgADQAMAAsADQALAA4ADwAQABEAEQASAA8ADwATABAAFAATAA8AFAAPABUA")],
+"material": SubResource("StandardMaterial3D_ntea2"),
+"name": "diningset2",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 35,
+"vertex_data": PackedByteArray("/////4kZKMC7xyn/FfcKwEkA//9/407ASQD//xCA/79JAP//HBlOwP////8QgPq//////wHid8BJAP//f+P4lySANTf//0iAjDgTGjL4s5BJAAAAf+OxlrvHKf8V9xORu8dnG8n3XY///5ttAeJomP////8B4k2Z/////4kZZf0MgJlaAACA/7vHNVKVB6f+//8rG4kZ6f0VNygdVwUS/gAAmDuyGPH8SQD//xwZbvyMOP//jgcLwCSA//8QgPy/jDj//xCAAMCMOP//h/clwCSA///+//q/JID//yIA/7+7x///EID5v7vH//+uBxTAjDj//4f3v5AkgP///v9HgLvH//+uB5H+JID//yIAiv+MOP//jgf0/bzxIIdu+vJ06eyKiYf/D3959vRsgv7QfHv0mmhRsQf1irdfUtWrJvhhpkr32IgaMt+HLC7MilIuA4wQNPPcZXNz/8KAHOWQdtnewXXO9yGZmPW9oVDzi6Pd+7x3of9ef1L9VYEb8vGGgP8zf+r/138l/26Aa/VJhaK0LPcvugdP+ORUdUH//3+W9qOZ")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_xpmyv")
+
+[node name="Node3D" type="Node3D" unique_id=2115678765]
+
+[node name="cloth_tableround" type="Node3D" parent="." unique_id=646108585]
+
+[node name="cloth_tableround_001" type="MeshInstance3D" parent="cloth_tableround" unique_id=1174634986]
+material_override = ExtResource("1_dv0wb")
+mesh = SubResource("ArrayMesh_t8l3m")

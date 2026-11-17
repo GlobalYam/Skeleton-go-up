@@ -1,0 +1,47 @@
+[gd_scene format=4 uid="uid://blklbmhtknir2"]
+
+[ext_resource type="Material" uid="uid://0kbdtd24bev4" path="res://Assets/Materials/diningset2.tres" id="1_cpnnw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vkljp"]
+resource_name = "diningset2"
+cull_mode = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wtay3"]
+_surfaces = [{
+"aabb": AABB(-0.30801266, 0.18049712, -0.28013456, 0.6160253, 0.5017776, 0.6974882),
+"format": 34896613377,
+"index_count": 15,
+"index_data": PackedByteArray("AAABAAIAAwAAAAIAAwACAAQABQAEAAIABQACAAYA"),
+"name": "diningset2",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 7,
+"vertex_data": PackedByteArray("/38AAP//AAAAAGEl//8AAAAA/////wAA//8Yd///AAD///////8AAP////8AAAAAAAD//wAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7kv20"]
+resource_name = "cloth_throne_Cube_010"
+_surfaces = [{
+"aabb": AABB(-0.30801266, 0.18049712, -0.28013456, 0.6160253, 0.5017776, 0.6974882),
+"attribute_data": PackedByteArray("ec/ubLG8d2ixvFZOQeKyXkHiVk5B4s4jsbxWTrG8ziNB4lZO"),
+"format": 34896613399,
+"index_count": 15,
+"index_data": PackedByteArray("AAABAAIAAwAAAAIAAwACAAQABQAGAAcABQAIAAYA"),
+"material": SubResource("StandardMaterial3D_vkljp"),
+"name": "diningset2",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 9,
+"vertex_data": PackedByteArray("/38AAP//AIAAAGEl//8AgAAA/////wCA//8Yd///AID///////8AgP////8AAP+/AAD//////78AAP//AAD/v/////////+//3////9/////f////3////9///////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_wtay3")
+
+[node name="Node3D" type="Node3D" unique_id=590970228]
+
+[node name="cloth_throne" type="Node3D" parent="." unique_id=573034548]
+
+[node name="cloth_throne_001" type="MeshInstance3D" parent="cloth_throne" unique_id=755587594]
+material_override = ExtResource("1_cpnnw")
+mesh = SubResource("ArrayMesh_7kv20")
