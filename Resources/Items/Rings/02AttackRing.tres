@@ -13,25 +13,8 @@ script = ExtResource("stat_bonus_strategy")
 stat = "attack"
 amount = 1.0
 
-[sub_resource type="Resource" id="Resource_bfkcm"]
-script = ExtResource("5_7na1w")
-equipment_slot = 6
-ring_index = 0
-socket_name = &"SocketRing1"
-visual_scale = 0.6
-metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
-
-[sub_resource type="Resource" id="Resource_7na1w"]
-script = ExtResource("5_7na1w")
-equipment_slot = 7
-ring_index = 1
-socket_name = &"SocketRing2"
-visual_scale = 0.6
-metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
-
 [sub_resource type="Resource" id="Resource_62yaj"]
 script = ExtResource("6_i1sdd")
-placements = Array[ExtResource("5_7na1w")]([SubResource("Resource_bfkcm"), SubResource("Resource_7na1w")])
 metadata/_custom_type_script = "uid://blb81wxac0i2g"
 
 [resource]

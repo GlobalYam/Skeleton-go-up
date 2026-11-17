@@ -219,8 +219,15 @@ func populate_save_data(target: PlayerStats) -> void:
 	# Every stat, so a new stat in CharacterStats is saved without changes here
 	target.copy_from(stats.base)
 	target.cash = get_cash()
-	target.equipped_ids      = inventory_manager.export_equipped_ids()
-	target.storage_ids      = inventory_manager.export_storage_ids()
+	target.single_equipment_ids = inventory_manager.export_single_equipment_ids()
+	target.hat_ids = inventory_manager.export_ids(
+		inventory_manager.hat_collection)
+	target.equipped_hat_index = inventory_manager.hat_collection.find(
+		inventory_manager.equipment.get(EquipmentSlot.Type.HEAD))
+	target.ring_ids = inventory_manager.export_ids(
+		inventory_manager.ring_collection)
+	target.equipped_ring_indices = \
+		inventory_manager.export_equipped_ring_indices()
 
 func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
@@ -228,5 +235,10 @@ func load_from_save_data(source: PlayerStats) -> void:
 		return
 	stats.base = source.duplicate() as PlayerStats
 	cash_changed.emit(get_cash())
-	inventory_manager.restore_from_ids(source.equipped_ids, source.storage_ids)
+	inventory_manager.restore_from_save(source)
 	_on_inventory_changed()
+	for id in source.recovery_pickup_ids:
+		var data := ItemRegistery.get_item(id)
+		if data != null:
+			drop_item_instance(InventoryItem.new(data))
+	source.recovery_pickup_ids.clear()

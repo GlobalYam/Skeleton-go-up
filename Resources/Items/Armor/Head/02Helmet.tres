@@ -21,6 +21,7 @@ amount = 2.0
 script = ExtResource("6_foxma")
 equipment_slot = 2
 socket_name = &"SocketHead"
+world_offset = Vector3(0, 0.06, 0)
 metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
 
 [sub_resource type="Resource" id="Resource_e50ts"]

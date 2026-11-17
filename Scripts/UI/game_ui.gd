@@ -24,33 +24,35 @@ func _ready() -> void:
 	if not shop_panel.close_requested.is_connected(_on_shop_close_requested):
 		shop_panel.close_requested.connect(_on_shop_close_requested)
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_inventory"):
+		if inventory.visible:
+			hide_inventory()
+			get_viewport().set_input_as_handled()
+			return
+		if is_modal_open() or (pause_menu != null and pause_menu.visible):
+			return
+		show_inventory()
+		get_viewport().set_input_as_handled()
+		return
+		
 	if event.is_action_pressed("pause"):
 		if _active_modal == chest_panel:
 			close_chest()
-			accept_event()
+			get_viewport().set_input_as_handled()
 			return
 		if _active_modal == inventory:
 			hide_inventory()
-			accept_event()
+			get_viewport().set_input_as_handled()
 			return
 		if _active_modal == shop_panel:
 			close_shop()
-			accept_event()
+			get_viewport().set_input_as_handled()
 			return
 		if pause_menu != null:
 			pause_menu.toggle_pause()
 			hud.toggle_hud()
-		return
-
-	if event.is_action_pressed("toggle_inventory"):
-		if _active_modal == inventory:
-			hide_inventory()
-			accept_event()
-			return
-		if is_modal_open():
-			return
-		show_inventory()
+		get_viewport().set_input_as_handled()
 
 func is_modal_open() -> bool:
 	return _active_modal != null

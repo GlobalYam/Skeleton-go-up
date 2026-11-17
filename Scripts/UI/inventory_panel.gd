@@ -30,7 +30,11 @@ func _on_inventory_changed():
 
 func _on_visibility_changed():
 	if is_visible_in_tree():
+		model_preview.set_active(true)
 		_refresh_panels()
+	else:
+		# Do not keep a stale selection/hover while the screen is closed.
+		model_preview.set_active(false)
 
 func _refresh_panels():
 	if inventory == null:

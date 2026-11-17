@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://o3ls70krr6dj" path="res://Assets/2D/UI/modular_pieces/bone_border_combined.png" id="1_3bndp"]
 [ext_resource type="Script" uid="uid://cwwu0cp2vv2ou" path="res://Scripts/UI/inventory_panel.gd" id="1_45gkn"]
-[ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Scenes/Characters/Player/player_model.tscn" id="2_3bndp"]
 [ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="2_7iboo"]
 [ext_resource type="Script" uid="uid://bk0ahy473prra" path="res://Scripts/UI/inventory_model_preview.gd" id="3_wqf6v"]
 [ext_resource type="Theme" uid="uid://chl2y11cao8pg" path="res://Assets/2D/UI/inventory_theme.tres" id="4_f6o3a"]
@@ -68,16 +67,14 @@ size_flags_horizontal = 3
 [node name="ModelPreview" type="SubViewportContainer" parent="HBoxContainer/CharacterViewer" unique_id=522713550]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.47680378
-anchor_top = -0.224
-anchor_right = 1.4393036
-anchor_bottom = 1.392
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+stretch = true
+mouse_filter = 0
 script = ExtResource("3_wqf6v")
-bracket_shadow = Color(0, 0, 0, 1)
-metadata/_edit_use_anchors_ = true
 
 [node name="PreviewViewport" type="SubViewport" parent="HBoxContainer/CharacterViewer/ModelPreview" unique_id=257620367]
 unique_name_in_owner = true
@@ -85,19 +82,16 @@ own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(571, 808)
-size_2d_override = Vector2i(-381, 0)
 render_target_update_mode = 4
 
 [node name="PreviewCamera" type="Camera3D" parent="HBoxContainer/CharacterViewer/ModelPreview/PreviewViewport" unique_id=1345783699]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31506348, 1.3645134, 11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 11)
 projection = 1
-size = 6.0
+size = 4.5
 
 [node name="PreviewPivot" type="Node3D" parent="HBoxContainer/CharacterViewer/ModelPreview/PreviewViewport" unique_id=1232002225]
 unique_name_in_owner = true
-
-[node name="PlayerModel" parent="HBoxContainer/CharacterViewer/ModelPreview/PreviewViewport/PreviewPivot" unique_id=948236862 instance=ExtResource("2_3bndp")]
 
 [node name="PreviewLight" type="DirectionalLight3D" parent="HBoxContainer/CharacterViewer/ModelPreview/PreviewViewport" unique_id=1429485530]
 

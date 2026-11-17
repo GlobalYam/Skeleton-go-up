@@ -472,64 +472,82 @@ func export_single_equipment_ids() -> Dictionary:
 			out[_slot_key(slot)] = item.data.id
 	return out
 
-func _slot_key(slot):
-	pass
-
-## REMOVE
-func export_equipped_ids() -> Array[String]:
+func export_ids(items: Array[InventoryItem]) -> Array[String]:
 	var out: Array[String] = []
-	out.resize(int(EquipmentSlot.Type.RING_2) + 1)
+	for item in items:
+		out.append(item.data.id if item != null and item.data != null else "")
+	return out
+
+func export_equipped_ring_indices() -> Array[int]:
+	var out: Array[int] = []
+	for ring in equipped_rings:
+		out.append(ring_collection.find(ring) if ring != null else -1)
+	return out
+
+func restore_from_save(stats: PlayerStats) -> void:
+	if stats == null:
+		return
+	ring_capacity = clampi(ring_capacity, 1, 10)
+	equipped_rings.resize(ring_capacity)
+	for i in equipped_rings.size():
+		equipped_rings[i] = null
+	hat_collection.clear()
+	ring_collection.clear()
 	for slot: EquipmentSlot.Type in equipment:
-		var item := equipment[slot] as InventoryItem
-		out[int(slot)] = "" if item == null or item.data == null else item.data.id 
-	return out
-
-func export_storage_ids() -> Array[String]:
-	var out: Array[String] = []
-	out.resize(storage.size())
-	for i in storage.size():
-		var item := storage[i]
-		out[i] = "" if item == null or item.data == null else item.data.id
-	return out
-
-func restore_from_ids(equipped: Array[String], stored: Array[String]) -> void:
-	for slot in equipment:
 		equipment[slot] = null
-	storage.resize(maxi(max_storage_slots, stored.size()))
-	for i in storage.size():
-		storage[i] = null
 	
-	var last_slot: int = int(EquipmentSlot.Type.RING_2)
-	for i in mini(equipped.size(), last_slot + 1):
-		var id: String = equipped[i]
-		if id.is_empty():
+	for key in stats.single_equipment_ids:
+		var slot := _slot_from_key(String(key))
+		if slot == EquipmentSlot.Type.NONE:
 			continue
-		var data := ItemRegistery.get_item(id)
-		if data == null:
-			_unknown(id)
-			continue
-		if not data is EquipmentData:
-			push_warning("ItemRegistry: %s is not equipment, not equipping" % id)
-			continue
-		var equipment_data := data as EquipmentData
-		var slot: EquipmentSlot.Type = i
-		if not _is_valid_slot_for_item(equipment_data, slot):
-			push_warning("Item '%s' is not valid for slot %d, skipping" % [id, i])
-			continue
-		equipment[slot] = InventoryItem.new(equipment_data)
-	for i in stored.size():
-		var id: String = stored[i]
-		if id.is_empty():
-			continue
-		var data := ItemRegistery.get_item(id)
-		if data == null:
-			_unknown(id)
-			continue
-		var item := InventoryItem.new(data)
-		if i < storage.size():
-			storage[i] = item
-		elif not add_item(item):
-			push_warning("Bag full while restoring '%s'" % id)
+		var item := _item_from_id(String(stats.single_equipment_ids[key]))
+		if item != null:
+			equipment[slot] = item
+	
+	for id in stats.hat_ids:
+		var hat := _item_from_id(id)
+		if hat != null:
+			hat_collection.append(hat)
+	if stats.equipped_hat_index >= 0 and stats.equipped_hat_index < hat_collection.size():
+		equipment[EquipmentSlot.Type.HEAD] = hat_collection[stats.equipped_hat_index]
+	
+	for id in stats.ring_ids:
+		var ring := _item_from_id(id)
+		if ring != null and ring_collection.size() < 10:
+			ring_collection.append(ring)
+	var positions := mini(stats.equipped_ring_indices.size(), ring_capacity)
+	for position in positions:
+		var index := stats.equipped_ring_indices[position]
+		if index >= 0 and index < ring_collection.size():
+			equipped_rings[position] = ring_collection[index]
+
+func _item_from_id(id: String) -> InventoryItem:
+	if id.is_empty():
+		return null
+	var data := ItemRegistery.get_item(id)
+	if data == null:
+		_unknown(id)
+		return null
+	if not data is EquipmentData:
+		push_warning("ItemRegistry: %s is not equipment, not restoring" % id)
+		return null
+	return InventoryItem.new(data)
+
+static func _slot_key(slot: EquipmentSlot.Type) -> String:
+	return EquipmentSlot.SLOT_NAMES[int(slot)].to_upper()
+
+static func _slot_from_key(key: String) -> EquipmentSlot.Type:
+	match key.to_upper():
+		"HAND":
+			return EquipmentSlot.Type.HAND
+		"CHEST":
+			return EquipmentSlot.Type.CHEST
+		"LEGS":
+			return EquipmentSlot.Type.LEGS
+		"SHOES":
+			return EquipmentSlot.Type.SHOES
+		_:
+			return EquipmentSlot.Type.NONE
 
 func _unknown(id: String) -> void:
 	push_warning("Save references unknown item id: " + id)

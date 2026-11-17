@@ -12,3 +12,10 @@ extends Resource
 ## Extra scale applied after local_transform. The player skeleton is authored at
 ## 0.017 scale, so pickup-authored wearables need ~58.8235 (1 / 0.017) to render
 @export_range(0.0001, 1000.0, 0.0001) var visual_scale: float = 58.8235
+## Move the model so the centre of its mesh bounds lands on the socket origin.
+## Leave false for held items whose origin is the grip (sword, axe, bottle, can).
+@export var auto_center := true
+## Final nudge in metres in the character's model space. +Y is up, +Z is the
+## character's forward direction in the preview. This is not affected by the
+## socket's rot, so it is much easier to tune than Transform3D.origin.
+@export var world_offset := Vector3.ZERO

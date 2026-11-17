@@ -48,7 +48,7 @@ func open_for_part(part: EquipmentHitTarget.Part, open_ring_menu: bool, preferre
 			selected_part.text = "Hats"
 		EquipmentHitTarget.Part.HAND:
 			_view = View.RINGS if open_ring_menu else View.HAND
-			selected_part.text = "Hand / Rings"
+			selected_part.text = "Rings" if _view == View.RINGS else "Hand Item"
 			hand_mode_selector.select(1 if _view == View.RINGS else 0)
 		EquipmentHitTarget.Part.CHEST:
 			_view = View.SINGLE_SLOT
