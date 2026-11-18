@@ -1,12 +1,20 @@
 [gd_scene format=3 uid="uid://bl8iks3p2qw8e"]
 
-[ext_resource type="Texture2D" uid="uid://o3ls70krr6dj" path="res://Assets/2D/UI/modular_pieces/bone_border_combined.png" id="1_3bndp"]
 [ext_resource type="Script" uid="uid://cwwu0cp2vv2ou" path="res://Scripts/UI/inventory_panel.gd" id="1_45gkn"]
 [ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="2_7iboo"]
+[ext_resource type="Shader" uid="uid://bfeb8wmb8x17x" path="res://Scenes/UI/inventory_UI_background.gdshader" id="2_r3jwx"]
 [ext_resource type="Script" uid="uid://bk0ahy473prra" path="res://Scripts/UI/inventory_model_preview.gd" id="3_wqf6v"]
+[ext_resource type="Texture2D" uid="uid://ccghjf7ymbh0h" path="res://Assets/2D/UI/modular_pieces/bg_scrollable_01.png" id="3_xja2p"]
 [ext_resource type="Theme" uid="uid://chl2y11cao8pg" path="res://Assets/2D/UI/inventory_theme.tres" id="4_f6o3a"]
+[ext_resource type="Texture2D" uid="uid://duaf85bfdefjo" path="res://Assets/2D/UI/modular_pieces/inventory_border.png" id="4_lnt6j"]
 [ext_resource type="Script" uid="uid://cyh2g2je2rjx7" path="res://Scripts/UI/equipment_panel.gd" id="5_6uq1j"]
+[ext_resource type="Texture2D" uid="uid://b7be7u0lbmkr5" path="res://Assets/2D/UI/modular_pieces/inventory_sheets.png" id="7_rro0v"]
 [ext_resource type="Script" uid="uid://db11jl4iebtec" path="res://Scripts/UI/player_stats_panel.gd" id="8_e50ts"]
+[ext_resource type="Texture2D" uid="uid://bskwfxyv2yiek" path="res://Assets/2D/UI/modular_pieces/X_01.png" id="11_t3l0t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3wyvi"]
+shader = ExtResource("2_r3jwx")
+shader_parameter/speed = 0.3
 
 [node name="Inventory" type="Control" unique_id=597611527]
 layout_mode = 3
@@ -18,15 +26,18 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_45gkn")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1982716642]
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1413686965]
+material = SubResource("ShaderMaterial_3wyvi")
 layout_mode = 1
 anchors_preset = -1
+anchor_left = -0.00021701888
 anchor_top = 0.025462955
-anchor_right = 1.0
+anchor_right = 1.0000001
 anchor_bottom = 0.974537
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.37036458, 0.37036446, 0.37036443, 1)
+texture = ExtResource("3_xja2p")
+stretch_mode = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="border" type="NinePatchRect" parent="." unique_id=379548055]
@@ -40,7 +51,7 @@ offset_right = 6.2000732
 offset_bottom = -5.200012
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_3bndp")
+texture = ExtResource("4_lnt6j")
 patch_margin_left = 18
 patch_margin_top = 18
 patch_margin_right = 18
@@ -101,19 +112,26 @@ layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("5_6uq1j")
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer/SelectedGearStats" unique_id=402226706]
+[node name="ColorRect" type="NinePatchRect" parent="HBoxContainer/SelectedGearStats" unique_id=1311918973]
 layout_mode = 1
 anchors_preset = -1
+anchor_left = -0.0074074487
 anchor_top = 0.02548262
 anchor_right = 1.0
 anchor_bottom = 0.97451735
 offset_left = 15.0
-offset_top = 15.0
+offset_top = 15.000001
 offset_right = -10.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.27752784, 0.2775277, 0.27752766, 1)
+texture = ExtResource("7_rro0v")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainerOld" type="VBoxContainer" parent="HBoxContainer/SelectedGearStats/ColorRect" unique_id=1811790079]
@@ -159,6 +177,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 10.25869
+offset_right = -10.200012
+offset_bottom = -10.258667
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("4_f6o3a")
@@ -246,7 +268,7 @@ size_flags_horizontal = 3
 theme = ExtResource("4_f6o3a")
 script = ExtResource("8_e50ts")
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Stats" unique_id=893466632]
+[node name="ColorRect" type="NinePatchRect" parent="HBoxContainer/Stats" unique_id=614847985]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -257,7 +279,13 @@ offset_right = -15.200012
 offset_bottom = -28.200012
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+texture = ExtResource("7_rro0v")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Stats/ColorRect" unique_id=890727810]
 layout_mode = 1
@@ -310,6 +338,25 @@ text = "- Stats
 - Stats
 - Stats
 - Stats"
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=2102256307]
+visible = false
+layout_mode = 0
+offset_left = 888.8
+offset_top = 8.199997
+offset_right = 928.8
+offset_bottom = 48.199997
+scale = Vector2(0.88709116, 0.89756966)
+color = Color(0.4392157, 0.4, 0.30588236, 1)
+
+[node name="X01" type="TextureRect" parent="ColorRect2" unique_id=32948070]
+layout_mode = 0
+offset_left = 5.636366
+offset_top = 6.684714
+offset_right = 19.224623
+offset_bottom = 17.484713
+scale = Vector2(2.3181818, 2.5)
+texture = ExtResource("11_t3l0t")
 
 [connection signal="item_selected" from="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer/ItemList" to="HBoxContainer/SelectedGearStats" method="_on_item_selected"]
 [connection signal="pressed" from="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer/ButtonContainer/EquipButton" to="HBoxContainer/SelectedGearStats" method="_on_equip_button_pressed"]
