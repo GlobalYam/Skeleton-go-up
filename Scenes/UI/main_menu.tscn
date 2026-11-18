@@ -107,6 +107,7 @@ flat = true
 [node name="SettingsButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1307330843]
 layout_mode = 2
 size_flags_horizontal = 0
+theme_override_colors/font_hover_color = Color(0.9831709, 0.46416122, 0.49345708, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 18
 theme_override_fonts/font = ExtResource("4_mrfpk")
@@ -117,6 +118,7 @@ flat = true
 [node name="QuitButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1752253770]
 layout_mode = 2
 size_flags_horizontal = 0
+theme_override_colors/font_hover_color = Color(0.9831709, 0.46416122, 0.49345708, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 18
 theme_override_fonts/font = ExtResource("4_mrfpk")

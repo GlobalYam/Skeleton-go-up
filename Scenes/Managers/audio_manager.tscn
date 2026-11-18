@@ -4,7 +4,11 @@
 [ext_resource type="Script" uid="uid://brq3mnph2rxrx" path="res://Scripts/Audio/sound_effect_settings.gd" id="2_dm4xc"]
 [ext_resource type="AudioStream" uid="uid://d1li36l68sbid" path="res://Assets/Audio/chest_open.ogg" id="3_8q406"]
 [ext_resource type="AudioStream" uid="uid://d5ab2klnaow2" path="res://Assets/Audio/chest_shine.ogg" id="4_dm4xc"]
-[ext_resource type="AudioStream" uid="uid://c6wiscut5l3sj" path="res://Assets/Audio/hitbass2gain.ogg" id="5_8q406"]
+[ext_resource type="AudioStream" uid="uid://cwulhu22wpan8" path="res://Assets/Audio/hit.wav" id="5_8q406"]
+[ext_resource type="AudioStream" uid="uid://bbk1x6iik5mcf" path="res://Assets/Audio/enemyspawn.wav" id="6_brptx"]
+[ext_resource type="AudioStream" uid="uid://x65u5ba3th4c" path="res://Assets/Audio/door.wav" id="7_kd5to"]
+[ext_resource type="AudioStream" uid="uid://bf5jgnxeh866h" path="res://Assets/Audio/finalbossenemyspawn.wav" id="8_uwgts"]
+[ext_resource type="AudioStream" uid="uid://dkxtebn826lx6" path="res://Assets/Audio/coins_1.wav" id="9_57ce3"]
 
 [sub_resource type="Resource" id="Resource_k08w0"]
 resource_name = "Chest Open"
@@ -25,13 +29,57 @@ metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 [sub_resource type="Resource" id="Resource_y7np8"]
 resource_name = "Hit 1"
 script = ExtResource("2_dm4xc")
-limit = 10
 type = 3
 sound_effect = ExtResource("5_8q406")
 volume_randomness = 2.6
-pitch_randomness = 0.1
+pitch_randomness = 0.2
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="Resource" id="Resource_8q406"]
+resource_name = "Enemy Spawn"
+script = ExtResource("2_dm4xc")
+limit = 1
+type = 4
+sound_effect = ExtResource("6_brptx")
+volume_randomness = 0.3
+pitch_randomness = 0.15
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="Resource" id="Resource_kd5to"]
+resource_name = "Boss Spawn"
+script = ExtResource("2_dm4xc")
+type = 5
+sound_effect = ExtResource("8_uwgts")
+volume_randomness = 0.3
+pitch_randomness = 0.2
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="Resource" id="Resource_brptx"]
+resource_name = "Door"
+script = ExtResource("2_dm4xc")
+limit = 1
+type = 6
+sound_effect = ExtResource("7_kd5to")
+volume = -9.0
+volume_randomness = 0.3
+pitch_randomness = 0.2
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="Resource" id="Resource_uwgts"]
+resource_name = "Coin"
+script = ExtResource("2_dm4xc")
+type = 7
+sound_effect = ExtResource("9_57ce3")
+volume = -5.0
+volume_randomness = 0.3
+pitch_randomness = 0.2
+bus_name = &"SFX"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [node name="AudioManager" type="Node3D" unique_id=2018543830]
 script = ExtResource("1_fjpqp")
-sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8")])
+sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8"), SubResource("Resource_8q406"), SubResource("Resource_kd5to"), SubResource("Resource_brptx"), SubResource("Resource_uwgts")])

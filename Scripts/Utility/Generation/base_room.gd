@@ -75,6 +75,10 @@ func _spawn_enemies() -> void:
 		var enemy := scene.instantiate() as Node3D
 		add_child(enemy)
 		enemy.global_position = spot
+	if room_data.room_type == RoomData.RoomType.BOSS:
+		AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.BOSS_SPAWN)
+		return
+	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.ENEMY_SPAWN)
 
 func on_enemy_killed() -> void:
 	enemies_remaining -= 1
@@ -84,6 +88,7 @@ func on_enemy_killed() -> void:
 func on_room_cleared() -> void:
 	if room_data == null or is_cleared:
 		return
+	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.DOOR)
 	is_cleared = true
 
 	_spawn_room_loot()

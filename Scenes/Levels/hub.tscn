@@ -22,6 +22,9 @@
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="19_hlg7g"]
 [ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Assets/3D/asset_scenes/combat_room_banner.tscn" id="22_11n81"]
 [ext_resource type="PackedScene" uid="uid://brepq8ykkbkfl" path="res://Assets/3D/asset_scenes/treasure_room_banner.tscn" id="23_1dkmm"]
+[ext_resource type="Script" uid="uid://n7sxfmdjji4e" path="res://Scripts/Audio/hub_audio.gd" id="25_5hh7b"]
+[ext_resource type="AudioStream" uid="uid://c8etrkunsxoor" path="res://Assets/Audio/hubsong.wav" id="25_k1wqn"]
+[ext_resource type="Script" uid="uid://gfg5pqsfkdc7" path="res://Scripts/Audio/audio_manager_helper.gd" id="26_5hh7b"]
 [ext_resource type="PackedScene" uid="uid://cmot48qn1dguq" path="res://Scenes/Characters/NPC/ring_shop.tscn" id="30_rings"]
 [ext_resource type="Script" uid="uid://eu64jvd1hqw" path="res://Scripts/Utility/debug_only.gd" id="31_debug"]
 
@@ -419,3 +422,14 @@ transform = Transform3D(0.307373, 0, 0.7251468, 0, 0.7876015, 0, -0.7251468, 0, 
 
 [node name="banner" parent="banner" unique_id=497619347 instance=ExtResource("23_1dkmm")]
 transform = Transform3D(0.9382635, 0, 0, 0, 0.93826354, 0, 0, 0, 0.9382635, -2.3379688, 0, -6.9906076e-09)
+
+[node name="Audio" type="Node3D" parent="." unique_id=478051470]
+script = ExtResource("25_5hh7b")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Audio" unique_id=2113527973]
+stream = ExtResource("25_k1wqn")
+bus = &"Music"
+script = ExtResource("26_5hh7b")
+player_name = "hub_song"
+manager_type = 2
+manager_name_3d = &"AudioManager"
