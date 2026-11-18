@@ -14,7 +14,10 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3wyvi"]
 shader = ExtResource("2_r3jwx")
-shader_parameter/speed = 0.3
+shader_parameter/speed = 0.1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ae80x"]
+content_margin_left = 2.0
 
 [node name="Inventory" type="Control" unique_id=597611527]
 layout_mode = 3
@@ -187,6 +190,7 @@ theme = ExtResource("4_f6o3a")
 
 [node name="SelectedPart" type="Label" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=2016441614]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 theme = ExtResource("4_f6o3a")
 theme_override_font_sizes/font_size = 36
@@ -296,6 +300,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Label" type="Label" parent="HBoxContainer/Stats/ColorRect/VBoxContainer" unique_id=1801293246]
+custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.25
@@ -322,6 +327,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 theme_override_fonts/normal_font = ExtResource("2_7iboo")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ae80x")
 text = "- Stats
 - Stats
 - Stats
