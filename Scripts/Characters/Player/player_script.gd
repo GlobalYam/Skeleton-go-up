@@ -201,6 +201,10 @@ func _on_inventory_changed() -> void:
 		if not stats.has_source(item):
 			stats.add_source(item, item.data.strategies, StatsComponent.Group.RUN)
 	stats.rebuild()
+	# The main hand only ever holds a weapon item; an empty hand is the unarmed attack
+	var held := inventory_manager.get_equipped_item(EquipmentSlot.Type.HAND)
+	var held_data := (held.data as WeaponItemData) if held != null else null
+	player_weapon.set_weapon(held_data.weapon if held_data != null else null)
 	if equipment_visuals != null:
 		equipment_visuals.refresh_from_inventory(inventory_manager)
 

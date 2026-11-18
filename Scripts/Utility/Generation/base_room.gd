@@ -93,7 +93,7 @@ func on_room_cleared() -> void:
 			enemy.queue_free()
 	
 	var choices = RunManager.get_next_choices(2)
-	var advances_floor := RunManager.next_door_advances_floor
+	var advances_floor: bool = RunManager.next_door_advances_floor
 	
 	if choices.is_empty():
 		push_error("BaseRoom: no next rooms were returned")

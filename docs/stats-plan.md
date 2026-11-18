@@ -320,7 +320,7 @@ In short:
   forward speed, cooldown, windup, recovery, look, and a flag for ranged attacks
   that break on walls. It also has its own attack strategies.
 - Each `WeaponComponent` holds one `WeaponData` and its own cooldown. The player has
-  a primary and a secondary, both chosen in the hub; a boss can have several.
+  one, chosen in the hub; a boss can have several. Off-hand weapons are out of scope for now and may never be built.
 - Character stats no longer hold attack numbers. Item and ring bonuses to attack
   become attack strategies that apply to every weapon.
 - There is one attack scene, sized from the weapon's `attack_size`. A new weapon
@@ -362,12 +362,12 @@ In short:
 | Hats | Any number stack in the head slot, as separate entries | One hat |
 | Other body slots | One item; a new one destroys the old | Swapping back to the bag |
 | Picking up | Press interact | Walking over it |
-| Weapons | Chosen in the hub, `WeaponData` not an item; a primary and a secondary `WeaponComponent` for the player | An item in the hand slot |
+| Weapons | Chosen in the hub, `WeaponData` not an item; one `WeaponComponent` for the player (off-hand weapons out of scope for now and may never be built) | An item in the hand slot |
 
 ### Still open
 
-- **The Hand slot** and the current Bottle, Can, Sword and Axe items. Decided in
-  the weapon step.
+- ~~The Hand slot~~: decided 2026-11-18 in the [character plan](character-plan.md#the-hand-slot-and-the-hand-items):
+  a held weapon replaces the innate attack; weapons are sold in the hub, not found.
 - **Quitting mid-run.** Whether run items and depth are saved so the run resumes,
   or lost like a death.
 - **All rings or a choice.** All owned rings are active for now; a per-run choice
@@ -395,9 +395,9 @@ Chunks C1 to C4 of the [character plan](character-plan.md#order) come before ste
 | 2 | `Strategy`, `StatStrategy`, `StatBonusStrategy` and `StrategyComponent` with sources and groups. Component on the player; every `bonus_*` converted; equip and unequip add and remove sources; health clamped; `ItemEffect` deleted | Done |
 | 3 | Run equipment rules: stacking and merging removed, hats stack in the head slot, equipping destroys the old item, pickup by interact, `clear_group(StatsComponent.Group.RUN)` when a run ends | Not started |
 | 4 | Rings: planned in [Rings](rings.md), chunks R1–R3 | R1 (plan) done |
-| 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Not started. Part of chunk W1 in the character plan |
+| 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Done in chunk W1. No item has an attack strategy yet: real ones come after the rest of the plan |
 | 6 | The spawner gives each enemy its strategies, through `enemy.stats` (no scene change after C1) | Not started, needs the run flow spawner |
-| 7 | Weapons chosen in the hub: `Weapon` reads `WeaponData`, attack size from the weapon, attack bonus moves to an attack strategy | Not started. Chunk W1 (one weapon) and W2 (secondary weapon, hub choice) in the character plan |
+| 7 | Weapons chosen in the hub: `Weapon` reads `WeaponData`, attack size from the weapon, attack bonus moves to an attack strategy | `Weapon` reads `WeaponData`: done in W1 (the attack bonus and `attack_size` stay stats, as modifiers). Hub choice not started. Chunk W1 (one weapon) and W2 (hub choice) in the character plan. Off-hand weapons are out of scope for now and may never be built |
 | 8 | ~~Remove unused stats, move current health into `HealthComponent`~~ | Dropped: current health moves in chunk C2; unused stats stay an open point |
 
 ### Working alongside this
@@ -405,6 +405,7 @@ Chunks C1 to C4 of the [character plan](character-plan.md#order) come before ste
 - Give new items their bonuses as `StatBonusStrategy` entries in `strategies`.
 - Do not build on stacking, `quantity` or `is_stackable`. Step 3 removes them.
 - Do not add rings as `EquipmentData`; they get their own `RingData`, see [Rings](rings.md).
-- Do not add Hand-slot content until the weapon step decides what the slot is.
+- A new weapon is a `<name>_weapon` `WeaponData` plus a `<name>_item` `WeaponItemData` (main hand), sold in the hub.
+- Held items that are not weapons are `EquipmentData` for the `OFF_HAND` slot, found as treasure.
 - Keep new per-weapon attack numbers out of the `Weapon` component; they belong in
   `WeaponData` once chunk W1 lands.

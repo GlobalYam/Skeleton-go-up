@@ -1,26 +1,60 @@
 extends Node
 class_name Weapon
 
-@export var attack_scene : PackedScene = preload("res://Scenes/Dynamics/Attack.tscn")
+## Makes a character's attacks from one WeaponData. Times its own cooldown, so several weapons on
+## one character never block each other. See docs/character-plan.md
+## The character's own attack (innate) is always kept. A held weapon (equipped) replaces it while
+## held; taking the weapon away goes back to the innate attack
 
-@export var attack_distance := 1.5
-## Forward speed the attack adds on top of the wielder's velocity
-@export var attack_speed := 1.0
-@export var cooldown := 0.4
-## Colour the attack's swing is tinted with, white leaves it as drawn
-@export var attack_tint := Color.WHITE
+@export var attack_scene : PackedScene = preload("res://Scenes/Dynamics/Attack.tscn")
+## The character's own attack, used when nothing is held: player_unarmed, bat_unarmed. Never cleared
+@export var innate: WeaponData
+## The cooldown never goes below this, however high attack speed gets
+@export var min_cooldown := 0.1
 
 @onready var source: Character = get_owner()
 
-var can_attack := true
+## The held weapon, null when unarmed. Set through set_weapon()
+var equipped: WeaponData
+## The weapon attacks are made with: the held one, or the innate one when nothing is held
+var data: WeaponData:
+	get:
+		return equipped if equipped != null else innate
+
+## Seconds left before the next attack
+var cooldown_left := 0.0
+var can_attack: bool:
+	get:
+		return cooldown_left <= 0.0
+
+func _physics_process(delta: float) -> void:
+	if cooldown_left > 0.0:
+		cooldown_left -= delta
+
+## Holds a weapon, or goes back to the innate attack with null. The cooldown already running is kept,
+## so swapping weapons never skips it
+func set_weapon(new_weapon: WeaponData) -> void:
+	equipped = new_weapon
+
+## Seconds between attacks: the weapon's recovery, shortened by the character's attack speed (a
+## percent, 0 for normal speed), never below min_cooldown
+func get_cooldown() -> float:
+	if data == null:
+		return min_cooldown
+	var attack_speed := 0.0
+	if source and source.stats:
+		attack_speed = source.stats.total.attack_speed
+	return maxf(min_cooldown, data.recovery_time / (1.0 + attack_speed / 100.0))
 
 ## direction is the world-space direction the wielder wants to attack in, only the horizontal part is used.
 ## Falls back to the wielder's forward (-Z) if no direction is given
 func attack(direction := Vector3.ZERO) -> void:
 	if not can_attack:
 		return
-	can_attack = false
-	get_tree().create_timer(cooldown).timeout.connect(func(): can_attack = true)
+	if data == null:
+		push_warning("Weapon on %s has no WeaponData" % source.name)
+		return
+	cooldown_left = get_cooldown()
 
 	var forward := Vector3(direction.x, 0, direction.z)
 	if forward.is_zero_approx():
@@ -30,18 +64,32 @@ func attack(direction := Vector3.ZERO) -> void:
 
 	var spawned_attack : Attack = attack_scene.instantiate()
 	spawned_attack.source = source
-	# Players and enemies both carry their attack stat in stats
-	spawned_attack.damage = source.stats.total.attack
-	
+	# The weapon's damage plus what items and rings add to the attack stat. The base attack on the
+	# stat sheet is not used: weapons own the base damage, and old saves still hold an attack of 1
+	spawned_attack.damage = data.damage + source.stats.get_bonus(&"attack")
+	spawned_attack.size = data.attack_size * source.stats.total.attack_size
+	spawned_attack.lifetime = data.attack_lifetime
+	spawned_attack.destroy_on_environment = data.destroy_on_environment
+	# Copies, so an item swapped mid-swing never changes an attack already in the air
+	spawned_attack.strategies = source.stats.get_attack_strategies()
+	spawned_attack.strategies.append_array(data.strategies)
+
 	# Added to the level, not the wielder, so it stays where it spawned and is freed with the level.
 	# Must be in the tree before setting global_position
 	GameManager.spawn_parent(self).add_child(spawned_attack)
-	spawned_attack.global_position = source.global_position + forward * attack_distance
+	spawned_attack.global_position = source.global_position + forward * data.attack_distance
 	spawned_attack.look_at(spawned_attack.global_position + forward, Vector3.UP)
-	spawned_attack.swing.modulate = attack_tint
+	if data.swing_texture:
+		spawned_attack.swing.texture = data.swing_texture
+	spawned_attack.swing.modulate = data.attack_tint
 
 	# Only inherit horizontal velocity, no gravity
 	# this is currently pre-collision velocity so hugging walls makes attacks weird, might not really matter
 	var inherited_velocity := Vector3(source.velocity.x, 0, source.velocity.z)
-	spawned_attack.velocity = inherited_velocity + forward * attack_speed
+	# Travel speed only: the attack_velocity stat is a percent on the weapon's own, attack_speed is not involved
+	var travel_speed := data.attack_velocity * (1.0 + source.stats.total.attack_velocity / 100.0)
+	spawned_attack.velocity = inherited_velocity + forward * travel_speed
+
+	for strategy in spawned_attack.strategies:
+		strategy.on_spawn(spawned_attack)
 	DebugUI.print("Attack Confirm")

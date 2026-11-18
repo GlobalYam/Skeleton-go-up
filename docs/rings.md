@@ -6,7 +6,8 @@ at a time. A ring only changes stats, through the same strategies items use (see
 [stats plan](stats-plan.md)).
 
 Agreed 2026-11-16. Sections 1–3 and 5 are built (chunk R2); the stat hooks in
-section 4 are chunk R3, planned and not built. It replaces
+section 4 are chunk R3; its attack speed half was built with chunk W1 of the
+character plan (2026-11-18), the cash half is still to do. It replaces
 step 4 of the [stats plan](stats-plan.md#steps) and its `RingCollection` sketch.
 Sections marked **Later** are written down so the first version does not block
 them; they are not built in the chunks below.
@@ -149,6 +150,12 @@ Prices start at `base_price` 5 with `price_growth` 1.15 for every ring.
 
 ### Stat hooks (chunk R3)
 
+**Status 2026-11-18:** the `attack_speed` hook, `min_cooldown`, the default of 0 and
+the `PERCENT_KEYS` fix were built in chunk W1, on `WeaponData.recovery_time`
+directly. The `push_speed` rename is no longer needed: the `Weapon` exports moved
+into `WeaponData` (`attack_velocity`). What is left of R3 is `cash_gain` and
+`earn_cash`.
+
 - **`attack_speed`** becomes a percent bonus where 0 is normal speed: the
   `CharacterStats` default changes from 10 to 0. It shortens the weapon's
   cooldown:
@@ -269,7 +276,7 @@ It is built on `RingComponent` and `RingData` as they are; only the UI changes.
   levels overflow it. It needs a number past some count of bones.
 - **Uncapped move speed** eventually outruns physics and the camera. A cap or soft
   cap comes after playtesting.
-- **Uncapped attack speed** will be held at `min_cooldown` (R3).
+- **Uncapped attack speed** is held at `min_cooldown` (0.1 s).
 
 ---
 
@@ -279,7 +286,7 @@ It is built on `RingComponent` and `RingData` as they are; only the UI changes.
 | --- | --- | --- |
 | R1 | This document | Done |
 | R2 | `RingData`, `RingCatalog`, `RingComponent`, the save fields, the five ring `.tres` with placeholder sprites, old Health and Attack rings deleted (and removed from `hub_stock.tres` and the treasure loot table), the `cash_gain` stat, `DebugOnly`, ring shop scene, `RingShopPanel`, `RingSlotsRow`. Strength and Vitality work | Done |
-| R3 | [Stat hooks](#stat-hooks-chunk-r3): attack speed shortens the weapon cooldown (with `min_cooldown`, `attack_speed` default 0), `Weapon.attack_speed` renamed `push_speed`, `cash_gain` read by `earn_cash`, `PERCENT_KEYS` fix. Dexterity and Greed work (Haste already does) | Planned |
+| R3 | [Stat hooks](#stat-hooks-chunk-r3): ~~attack speed shortens the weapon cooldown (with `min_cooldown`, `attack_speed` default 0), `Weapon.attack_speed` renamed `push_speed`, `PERCENT_KEYS` fix~~ (done in W1, Dexterity works); `cash_gain` read by `earn_cash` so Greed works | Half done |
 
 After R2 the ring shop is placed and the Shopkeeper moved aside in the editor.
 

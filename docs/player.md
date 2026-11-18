@@ -278,26 +278,20 @@ break the compensation.
 ### Weapon
 
 The player's `WeaponComponent` is instantiated from
-`Scenes/Components/weapon_component.tscn`. Its fixed values are:
+`Scenes/Components/weapon_component.tscn` and reads
+`Resources/Weapons/player_unarmed.tres`: damage 1, 3 × 3 m, 1.5 m forward, 2.0
+travel speed (`attack_velocity`), 0.75 s recovery (the cooldown), white tint. See
+[Combat](combat.md#weapons) for every field.
 
-| Value | Default | Read? |
-| --- | --- | --- |
-| Attack scene | `Attack.tscn` | Yes |
-| Attack distance | 1.5 | Yes |
-| Attack speed (forward) | 1.0 | Yes |
-| Cooldown | 0.65 s | Yes |
-| Attack tint | white | Yes |
+`player_unarmed` is the player's innate weapon. Holding the Sword or the Mace in
+the main hand replaces it with that item's `WeaponData`; an empty main hand is
+unarmed. The Bottle and Can go in the off-hand and do not change the attack. Items' `attack` bonuses still add to the
+weapon's damage and `attack_speed` shortens the cooldown.
 
-The `Weapon` does **not** read `WeaponData`, the equipped weapon resource, or
-the player's attack speed/size stats. Equipping a sword or axe only changes
-`total.attack`; reach, cooldown, swing size, and visuals stay the same. This is
-the largest gap between the inventory and combat systems. See
-[NP-014](known-problems.md#np-014-weapondata-is-unused).
-
-The weapon spawns `Attack.tscn` into the current level, sets its damage to
-`source.stats.total.attack`, positions it 1.5 m forward, points it along the
-aim direction, and gives it inherited horizontal velocity plus 1.0 forward
-speed. See [Combat](combat.md) for the hit pipeline.
+The weapon spawns `Attack.tscn` into the current level with damage
+`data.damage + stats.get_bonus(attack)`, positions it `attack_distance` forward,
+points it along the aim direction, and gives it inherited horizontal velocity plus
+the weapon's travel speed (`attack_velocity`, raised by the stat of the same name). See [Combat](combat.md) for the hit pipeline.
 
 ---
 

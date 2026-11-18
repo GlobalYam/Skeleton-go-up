@@ -11,7 +11,7 @@ func enter():
 	windup_timer = 0.0
 
 
-# The windup only, as long as the stats say. The strike itself is made by EnemyRecovery, which this state leads into
+# The windup only, as long as the enemy's weapon says. The strike itself is made by EnemyRecovery, which this state leads into
 func physics_update(_delta: float):
 	if !enemy.is_on_floor():
 		state_transitioned.emit(self, "enemyidle")
@@ -22,5 +22,5 @@ func physics_update(_delta: float):
 		enemy.nav_agent.set_target_position(player.global_position)
 		enemy.look_at(Vector3(player.global_position.x, enemy.global_position.y, player.global_position.z), Vector3.UP)
 	windup_timer += _delta
-	if windup_timer >= enemy.stats.total.windup_time:
+	if windup_timer >= enemy.get_windup_time():
 		state_transitioned.emit(self, "enemyrecovery")

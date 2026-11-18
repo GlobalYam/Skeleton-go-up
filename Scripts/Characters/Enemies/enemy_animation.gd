@@ -4,7 +4,7 @@ extends Node
 ## Plays an enemy model's animations to match the state the enemy is in.
 ## The model needs an AnimationTree whose root is a state machine. The names below are
 ## the tree's state names, the defaults fit the bat.
-## The enemy's stats own the timing: the attack animation is played faster or slower so that it
+## The enemy's weapon owns the timing: the attack animation is played faster or slower so that it
 ## reaches its strike point when the windup ends and its last frame when the recovery ends
 
 @export var state_machine: StateMachine
@@ -72,8 +72,8 @@ func _on_state_changed(state: State) -> void:
 ## start to strike point for the windup, strike point to end for the recovery
 func _attack_speed(is_windup: bool) -> float:
 	var animation := _get_animation(attack_animation)
-	var windup := enemy.stats.total.windup_time
-	var recovery := enemy.stats.total.recovery_time
+	var windup := enemy.get_windup_time()
+	var recovery := enemy.get_recovery_time()
 	if animation == null or windup <= 0.0 or recovery <= 0.0:
 		return 1.0
 	var strike_time := animation.length * windup / (windup + recovery)

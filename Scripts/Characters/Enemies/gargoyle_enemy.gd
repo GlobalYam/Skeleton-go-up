@@ -75,6 +75,13 @@ func attack(direction: Vector3) -> void:
 	fireball.speed = fireball_speed
 	fireball.launch(flight_direction, stats.total.attack, self)
 
+## The gargoyle has no Weapon, so its timing stays on its stat sheet
+func get_windup_time() -> float:
+	return stats.total.windup_time
+
+func get_recovery_time() -> float:
+	return stats.total.recovery_time
+
 ## Turns the whole statue toward a point on the horizontal plane. The model faces +Z, so the
 ## model front is used.
 func face_toward(target_position: Vector3, delta: float) -> void:

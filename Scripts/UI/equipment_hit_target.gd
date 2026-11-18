@@ -1,7 +1,9 @@
 class_name EquipmentHitTarget
 extends Area3D
 
-enum Part { HAND, HEAD, CHEST, LEGS, SHOES }
+## HAND is the main hand (weapons), OFF_HAND the other hand (held items). Appended last so
+## existing scenes keep their values
+enum Part { HAND, HEAD, CHEST, LEGS, SHOES, OFF_HAND }
 
 ## The equipment region represented by this clickable area.
 @export var part: Part = Part.HAND

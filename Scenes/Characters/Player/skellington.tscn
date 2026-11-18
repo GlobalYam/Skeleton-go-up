@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://vi5kfpofoksq" path="res://Scripts/Components/ring_component.gd" id="17_rings"]
 [ext_resource type="Script" uid="uid://bv8lep8gvwos0" path="res://Scripts/Characters/Player/player_animation.gd" id="18_anim"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="23_p7pm1"]
+[ext_resource type="Resource" path="res://Resources/Weapons/player_unarmed.tres" id="w1_weapon"]
 
 [sub_resource type="Resource" id="Resource_ujfka"]
 script = ExtResource("3_176hj")
@@ -237,7 +238,7 @@ unique_name_in_owner = true
 script = ExtResource("13_yj7pg")
 
 [node name="WeaponComponent" parent="." unique_id=1411482679 instance=ExtResource("14_jji7m")]
-cooldown = 0.65
+innate = ExtResource("w1_weapon")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=667128695]
 script = ExtResource("15_k7m8l")

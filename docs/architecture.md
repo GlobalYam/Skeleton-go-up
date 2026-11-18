@@ -233,8 +233,7 @@ pickups.
 | `Scenes/Utility/Generation/door_3d.tscn` | Hub and `BaseRoom` | Transition trigger |
 | `Scenes/Items/item_pickup.tscn` | Pickup-mode room loot, player drops, optional placed pickups | Pickup container |
 | `Scenes/Items/loot_chest.tscn` | Treasure-room clear | Offers item choices through `ChestPanel` |
-| `Scenes/Items/Weapons/01sword.tscn` | Sword item `model` | Visual model used at pickup |
-| `Scenes/Items/Weapons/01axe.tscn` | Axe item `model` | Visual model used at pickup |
+| `Assets/3D/import/Gear/Weapons/sword.glb`, `Assets/3D/asset_scenes/weapons/morningstar.tscn` (the glb scaled to 0.118) | Sword and Mace item `model` | Pickup and held models |
 | `Scenes/Items/Armor/Head/01hat.tscn` | Hat item `model` | Visual model used at pickup |
 | `Scenes/UI/game_ui.tscn` | Player scene | UI root |
 | `Scenes/UI/hud.tscn` | Game UI | HUD |

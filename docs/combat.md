@@ -3,8 +3,9 @@
 Combat has a working melee pipeline and one enemy projectile. Melee weapons
 spawn a moving `Area3D` swing; gargoyles launch `Fireball3D` projectiles. Both
 damage through `HealthComponent`, which sends characters to hurt or death
-states. Combat is **not** fully stat-driven: melee scene, reach, cooldown, and
-swing are fixed, while equipment primarily changes the damage value.
+states. Each melee weapon's numbers (damage, size, reach, timing, look) come from
+its `WeaponData` resource (chunk W1); items and rings add to damage, size and
+attack speed, and attack strategies can change an attack when it spawns or hits.
 
 This page describes the current source. For the intended weapon/effect model,
 see [Stats roadmap](stats-plan.md). For the player states that call into this
@@ -16,8 +17,11 @@ pipeline, see [Player](player.md).
 
 | File | Class | Responsibility |
 | --- | --- | --- |
-| `Scripts/Components/weapon_component.gd` | `Weapon` | Cooldown, aim fallback, spawns and positions an `Attack` |
-| `Scripts/Combat/attack.gd` | `Attack` | Moves the swing, tracks hits, applies damage |
+| `Scripts/Items/Weapons/weapon_data.gd` | `WeaponData` | Every number of one weapon's attack, its look and its own attack strategies |
+| `Resources/Weapons/*.tres` | — | `player_unarmed` (player), `bat_unarmed`, `ghost_unarmed` |
+| `Scripts/Components/weapon_component.gd` | `Weapon` | Reads a `WeaponData`; cooldown, aim fallback, spawns an `Attack` and runs `on_spawn` |
+| `Scripts/Combat/attack.gd` | `Attack` | Moves the swing, tracks hits, runs `modify_hit_damage`, applies damage |
+| `Scripts/Strategies/attack_strategy.gd` | `AttackStrategy` | Base for strategies that change an attack: `on_spawn`, `modify_hit_damage` |
 | `Scripts/Components/health_component.gd` | `HealthComponent` | Owns current health; damage, healing, stance, `staggered`/`died`, hit stop |
 | `Scenes/Components/weapon_component.tscn` | — | Bare `Node` with the `Weapon` script |
 | `Scenes/Dynamics/Attack.tscn` | — | `Area3D` swing: sprite, shape, defaults |
@@ -45,17 +49,22 @@ Player.attack()
     │  get_aim_direction() from the mouse and the tilted camera
     ▼
 Weapon.attack(direction)
-    │  cooldown check
+    │  cooldown check, then the cooldown starts
+    │  damage = data.damage + stats.get_bonus(attack)
+    │  size = data.attack_size × stats.total.attack_size
+    │  strategies = character's attack strategies, then the weapon's
     │  instantiate Attack.tscn into the current level
-    │  damage = source.stats.total.attack
-    │  position 1.5 m forward, point along direction
+    │  position attack_distance forward, point along direction
+    │  on_spawn(attack) for each strategy
     ▼
 Attack (Area3D)
-    │  moves every physics frame; lives 0.25 s
-    │  body_entered → skip source and already-hit bodies
+    │  moves every physics frame; lives attack_lifetime
+    │  body_entered → skip source, already-hit bodies, enemy-on-enemy
+    │               world body: freed if destroy_on_environment
     ▼
-HealthComponent.find_on(body)   (direct child only)
-    │
+Attack.on_hit(body)
+    │  HealthComponent.find_on(body)   (direct child only)
+    │  damage through each strategy's modify_hit_damage, in order
     ▼
 HealthComponent.take_damage(amount)
      │  current_health -= amount (can go below 0 on overkill)
@@ -95,43 +104,83 @@ firing modes and room configuration.
 
 ---
 
-## The player's weapon
+## Weapons
 
-The player's `WeaponComponent` is an instance of
-`Scenes/Components/weapon_component.tscn` in `skellington.tscn`. The scene
-overrides the script default cooldown:
+Every `Weapon` component attacks with one `WeaponData`, read through `data`:
+the held weapon (`equipped`) if there is one, otherwise the character's own
+(`innate`, assigned in the character's scene).
 
-| Setting | Script default | Player scene | Used? |
-| --- | --- | --- | --- |
-| Attack scene | `Scenes/Dynamics/Attack.tscn` | same | Yes |
-| `attack_distance` | 1.5 m | 1.5 m | Yes |
-| `attack_speed` | 1.0 m/s forward | **2.0 m/s** (set in `weapon_component.tscn`) | Yes |
-| `cooldown` | 0.4 s | **0.65 s** | Yes |
-| `attack_tint` | white | white | Yes |
+Held weapons (2026-11-18): every `Weapon` keeps the character's own attack in
+`innate` (`player_unarmed`, `bat_unarmed`, ...) and never forgets it. The **main
+hand** (`EquipmentSlot.Type.HAND`) only accepts `WeaponItemData`, an `EquipmentData`
+with a `weapon`: the Sword and the Mace. While one is held it replaces the innate
+attack: `Player._on_inventory_changed()` calls `Weapon.set_weapon()` with its
+weapon, or `null` for an empty hand. Held items that are not weapons (Bottle, Can)
+are a separate kind of item for the **off-hand** (`OFF_HAND`) and never touch
+attacks. Weapons are not found in runs: for now they are bought in the hub's wares
+shop, a weapon shop comes later. Off-hand items are treasure.
 
-`Weapon.attack()`:
+| Weapon | Damage | Size | Distance | Travel | Recovery |
+| --- | --- | --- | --- | --- | --- |
+| `player_unarmed` | 1 | 3 × 3 | 1.5 | 2.0 | 0.75 |
+| `sword_weapon` (`sword_item`, `sword.glb`) | 2 | 3 × 3 | 1.5 | 2.0 | 0.55 |
+| `mace_weapon` (`mace_item`, `morningstar.tscn`) | 4 | 4.5 × 4.5 | 2.0 | 1.5 | 1.85 |
 
-1. Returns immediately if `can_attack` is false.
-2. Starts a one-shot cooldown timer and sets `can_attack = false`.
-3. Uses the horizontal part of the requested direction. If it is zero, it uses
-   the wielder's forward (`-global_basis.z`).
-4. Instantiates `Attack.tscn`, sets `source` to the wielder, sets
-   `damage = source.stats.total.attack`, and adds it to
-   `GameManager.spawn_parent()`: the current room or hub, not the wielder, so it
-   is freed with the level on a room change.
-5. Places it `attack_distance` metres forward and points it along the direction.
-6. Tints the swing sprite.
-7. Adds the wielder's horizontal velocity to the attack's forward speed.
+The innate weapons of every character:
 
-The cooldown is per `Weapon` instance. The player's cooldown is **0.65 s** and
-the enemy's default is **0.4 s**. The timer uses `SceneTree.create_timer()` with
-its default pause behaviour, so it continues to run while the tree is paused.
-See [NP-020](known-problems.md#np-020-attack-and-despawn-timers-expire-while-paused).
+| `WeaponData` field | Meaning | Player | Bat | Ghost |
+| --- | --- | --- | --- | --- |
+| `damage` | Damage of one hit, before bonuses | 1 | 1 | 5 |
+| `attack_size` | Width and length in metres, hitbox and swing | 3 × 3 | 3 × 3 | 3 × 3 |
+| `attack_lifetime` | Seconds the attack stays | 0.25 | 0.25 | 0.25 |
+| `attack_distance` | Metres in front of the wielder | 1.5 | 1.5 | 3.0 |
+| `attack_velocity` | Travel speed in m/s, added to the wielder's velocity. Not attack speed | 2.0 | 2.0 | 1.5 |
+| `destroy_on_environment` | Freed on touching world geometry, for ranged attacks | no | no | no |
+| `windup_time` | Enemy windup before the strike | 0 | 0.35 | 0.6 |
+| `recovery_time` | The cooldown; an enemy stands still this long after striking | 0.75 | 0.25 | 1.2 |
+| `swing_texture`, `attack_tint` | Look; an empty texture keeps the scene's | white | red | red |
+| `strategies` | The weapon's own attack strategies | none | none | none |
 
-The weapon does **not** read the equipped item, `WeaponData`, `attack_speed`,
-`attack_size`, or any model. A sword, axe, bottle, and bare hands all produce the
-same swing. Only the damage number changes. See
-[NP-014](known-problems.md#np-014-weapondata-is-unused).
+`Weapon.set_weapon(data)` swaps the weapon (for the hub, chunk W2).
+
+### Cooldown
+
+The component times its own cooldown in `_physics_process`, so it stops while the
+game is paused. `get_cooldown()` is
+
+```text
+recovery_time / (1 + attack_speed / 100)    never below min_cooldown (0.1 s)
+```
+
+where `attack_speed` is the character's stat, a percent with 0 as normal speed
+(the Ring of Dexterity raises it). Old saves still hold the former default 10,
+which now means 10% faster. Enemies use the same number for their recovery
+state, so the next windup starts once the weapon can attack again.
+
+**Attack speed and attack velocity are separate.** `attack_speed` is how often
+attacks come out (the cooldown above). `attack_velocity` is how fast an attack
+travels: the weapon's `attack_velocity` times `1 + attack_velocity / 100`, where
+the second is the character's stat, a percent with 0 as the weapon's own speed.
+The Ring of Dexterity raises only `attack_speed`.
+
+### Damage, size and strategies
+
+- **Damage** is `data.damage + stats.get_bonus(&"attack")`: the weapon's damage
+  plus what items and rings add to `attack`. The base `attack` on the stat sheet
+  is not used; old saves hold 1 there and the save is unchanged.
+- **Size** is `data.attack_size × stats.total.attack_size` (the stat defaults to 1;
+  no item raises it now).
+- **Attack strategies**: the character's (from its `StatsComponent`, in source
+  order) followed by the weapon's are copied onto the attack, then each one's
+  `on_spawn(attack)` runs. On every hit, the damage goes through each strategy's
+  `modify_hit_damage(attack, target, damage)` before `take_damage`. Strategies
+  keep no state; per-attack state belongs on the `Attack`. No item has an attack
+  strategy yet: real ones are planned after the rest of the plan is done.
+
+The player's swing is instant: the player does not use `windup_time`. Melee
+enemies read windup and recovery through `Enemy.get_windup_time()` and
+`get_recovery_time()`; the gargoyle, which has no `Weapon`, overrides them to read
+its stat sheet.
 
 ### Aim direction
 
@@ -159,46 +208,22 @@ source.
 
 | Property | Value |
 | --- | --- |
-| Root | `Area3D`, `collision_layer = 0`, `collision_mask = 31` |
+| Root | `Area3D`, `collision_layer = 0`, `collision_mask = 6` (Player + Enemy) |
 | Collision shape | `BoxShape3D`, size `(3, 1, 3)`, centred 1 m above the attack origin |
 | Visual | `Sprite3D` with `attack_swing.png`, 6 × 3 frames (18 total) |
 | Script defaults | `lifetime = 0.25`, `damage = 1.0` |
 
-`Attack._ready()` connects `body_entered` and starts a lifetime timer.
-`_physics_process()` moves the node by `velocity * delta`. `_process()` advances
-the sprite frame across the lifetime.
+`Attack._ready()` connects `body_entered`, gives the attack its own copy of the
+box shape and sizes the shape and swing from `size` (zero keeps the scene's
+3 × 3). `size` and `lifetime` can still be changed after spawning, for example
+by an attack strategy. `_physics_process()` moves the node by `velocity * delta`;
+`_process()` advances the sprite frame across the lifetime and frees the attack
+when it ends. With `destroy_on_environment` the mask also includes World, and the
+first world body frees the attack.
 
-Collision mask 31 covers physics layers 1–5: World, Player, Enemy, NPC, and
-Interactable. The attack can therefore overlap:
-
-- the player (for enemy attacks),
-- enemy bodies,
-- the shopkeeper body (no `HealthComponent`, so no damage),
-- and other bodies on those layers.
-
-Only `body_entered` is handled; `Area3D` interactables do not produce a body
-event. A body is skipped only when it is the attack's `source` or is already in
-`hit_bodies`. An enemy's swing can damage a **different** enemy, and a player's
-swing can damage any other character in front of it. This is recorded as
-[NP-016](known-problems.md#np-016-attacks-can-damage-unintended-characters).
-
-Each attack can hit several different bodies, but each body at most once. It is
-not destroyed on hit; it remains for the rest of its lifetime.
-
-### Damage value
-
-`Weapon.attack()` overwrites the attack's `damage` with
-`source.stats.total.attack`:
-
-- Player: `attack + equipment bonus` (1 by default, 2 with the sword,
-  3 with the axe).
-- Bat: `attack` in `bat_stats.tres` (1 by default).
-- Ghost: 5.
-
-There is no attack stat on `WeaponData` in the live path. Enemy stats and player
-stats use the same `Weapon` component.
-
----
+A body is skipped when it is the attack's `source`, is already in `hit_bodies`,
+or when an enemy's attack touches another enemy. Each attack can hit several
+different bodies, but each body at most once. It is not destroyed on a hit.
 
 ## Health and death
 
@@ -359,12 +384,10 @@ No code changes are needed to tune the existing numbers:
 
 | What | Where |
 | --- | --- |
-| Player swing cooldown | `WeaponComponent` in `Scenes/Characters/Player/skellington.tscn` (`0.65`) |
-| Enemy swing cooldown | `WeaponComponent` in the enemy scene (`0.4` default) |
-| Spawn distance / forward speed / tint | `WeaponComponent` on the character |
+| Damage, size, reach, travel speed, timing, tint of a weapon | Its `WeaponData` in `Resources/Weapons/` (`player_unarmed`, `bat_unarmed`, `ghost_unarmed`) |
 | Swing shape, lifetime, sprite frames | `Scenes/Dynamics/Attack.tscn` and `attack.gd` defaults |
 | Player base damage / health / speed | `Resources/Characters/Player/average_skeleton.tres` |
-| Bat, ghost, and gargoyle health, speed, damage, timings | `Resources/Characters/Enemy/*.tres` |
+| Bat, ghost, and gargoyle health and speed; gargoyle damage and timings | `Resources/Characters/Enemy/*.tres` |
 | Stagger threshold | `CharacterStats.stance`, in the character's `.tres` |
 | Enemy cash reward | `cash_reward` on the enemy scene |
 | Hit-stop duration | Hardcoded `0.02` in `HealthComponent.take_damage()` |

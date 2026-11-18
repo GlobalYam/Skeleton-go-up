@@ -50,8 +50,10 @@ Current IDs in use:
 | `10` | Skirt | Legs | +2 move speed |
 | `11` | Shoes | Shoes | +2 move speed |
 | `12` | Boots | Shoes | +1 move speed |
-| `13` | Bottle | Hand | +2 max health |
-| `14` | Can | Hand | +2 move speed |
+| `13` | Bottle | Off-hand | +2 max health |
+| `14` | Can | Off-hand | +2 move speed |
+| `15` | Sword | Main hand | Weapon `sword_weapon` |
+| `16` | Mace | Main hand | Weapon `mace_weapon` |
 
 IDs `4` and `5` belonged to the deleted ring items; do not reuse them, so old
 saves never load the wrong item. The next free ID is **`15`**. Check the boot log (`ItemRegistry: 12 items`) and
@@ -75,7 +77,12 @@ and [NP-048](../known-problems.md#np-048-room-and-item-registry-order-is-filesys
 ### Recommended: duplicate a template
 
 1. In the FileSystem dock, duplicate the closest existing resource:
-   - hand item/weapon: `Resources/Items/Weapons/01Sword.tres`;
+   - hand item/weapon: `Resources/Items/Weapons/sword_item.tres`. A weapon is two
+     files named after it: `<name>_item.tres` here (the item) and
+     `Resources/Weapons/<name>_weapon.tres` (its `WeaponData`, set as the item's
+     `weapon`). Weapon items use `WeaponItemData` and the main hand; a held
+     item that is not a weapon uses `EquipmentData` and `OFF_HAND` (copy
+     `Resources/Items/Held/01Bottle.tres`), see [Combat](../combat.md#weapons);
    - head armor: `Resources/Items/Armor/Head/02Helmet.tres`;
    - chest/legs/shoes: the matching armor resource;
 2. Rename it with the folder's numbering pattern, for example

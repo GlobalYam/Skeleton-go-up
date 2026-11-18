@@ -5,4 +5,4 @@
 [node name="morningstar" type="Node3D" unique_id=939930748]
 
 [node name="morningstar2" parent="." unique_id=1571723732 instance=ExtResource("1_v13kd")]
-transform = Transform3D(0.118249595, 0, 0, 0, 0.118249595, 0, 0, 0, 0.118249595, 0, 0, 0)
+transform = Transform3D(0.118249595, 0, 0, 0, 0.118249595, 0, 0, 0, 0.118249595, 0, 0.29285643, 0)

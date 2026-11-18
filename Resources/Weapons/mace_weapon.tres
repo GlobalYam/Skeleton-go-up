@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dgjcyi3cwdxjv"]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_d1xfa"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = "mace_weapon"
+weapon_name = "Mace"
+damage = 4.0
+attack_size = Vector2(4.5, 4.5)
+attack_distance = 2.0
+attack_velocity = 1.5
+recovery_time = 1.85

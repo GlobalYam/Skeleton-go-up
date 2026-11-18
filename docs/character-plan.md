@@ -50,7 +50,7 @@ together for things that move.
 | Hit feedback | `HealthComponent` owns i-frames and stagger, and emits `hit`; hit stop and knockback listen to it | The attack or each hurt state deciding |
 | Hurt and death | One shared state machine listens to `staggered` and `died` and switches to the character's hurt and death states | Each state wiring `damage_taken`, the hurt state polling health |
 | The state machine | One `StateMachine` and `State` for player, enemies and props; the states themselves stay different | Two copies of the machine |
-| Weapons | A `WeaponComponent` per weapon, each with its own `WeaponData` and cooldown; the player has a primary and a secondary | One weapon per character with its numbers on the component |
+| Weapons | A `WeaponComponent` per weapon, each with its own `WeaponData` and cooldown; the player has one weapon (an off-hand weapon is out of scope for now and may never be built) | One weapon per character with its numbers on the component |
 | Attack numbers | Live on `WeaponData`, including windup and recovery. The character's `attack` and `attack_speed` stats stay, as modifiers on top of the weapon: extra damage, and a shorter recovery (changed 2026-11-16, see [Rings](rings.md#stat-hooks-chunk-r3)) | Attack timing as character stats; attack speed and size as the weapon's base numbers on the character |
 | Save system | Not changed by this plan; only the two save functions on the player read through the new names. Save issues are recorded as NP-053 to NP-056 for whoever owns the save system | Fixing the save flow here |
 | Step 8 of the stats plan | Dropped: current health moves to `HealthComponent` in chunk C2 | A separate late step |
@@ -244,8 +244,8 @@ Built in C4 (`Scripts/Characters/character.gd`):
   checked by the editor.
 - No shared movement helpers yet: the player and enemies share no movement code.
   They go here when they do.
-- Weapons are referenced by the subclass: the player has a primary and a
-  secondary, an enemy usually one, a boss as many as it needs.
+- Weapons are referenced by the subclass: the player has one, an enemy usually
+  one, a boss as many as it needs.
 
 ### Hit flash
 
@@ -292,7 +292,7 @@ not inventory items.
 | `id`, `weapon_name`, `icon` | For the hub choice |
 | `damage` | Damage of one hit, before strategies |
 | `attack_size` | Width and length of the hitbox and swing |
-| `attack_lifetime`, `attack_distance`, `attack_forward_speed` | How the attack moves |
+| `attack_lifetime`, `attack_distance`, `attack_velocity` | How the attack moves |
 | `windup_time` | Seconds of wind-up before the strike, 0 for an instant player swing. Moved from the stats |
 | `recovery_time` | Seconds after an attack before the weapon can attack again: **the weapon's cooldown** (there is no separate `cooldown` field). Moved from the stats; replaces `Weapon.cooldown` |
 | `swing_texture`, `attack_tint` | Look |
@@ -310,14 +310,17 @@ not inventory items.
   character's attack strategies (from the `StatsComponent`) followed by the
   weapon's own strategies onto it, and calls their `on_spawn`.
 - `set_weapon(data)` swaps the weapon, for the hub.
-- A character can have several. Each has its own cooldown, so a primary and a
-  secondary never block each other.
+- A character can have several, such as a boss. Each has its own cooldown, so two
+  weapons never block each other.
 
 ### Player and bosses
 
-- The player has a primary and a secondary `WeaponComponent`. `attack` uses the
-  primary; a new `secondary_attack` input uses the secondary. Both are chosen in
-  the hub with `set_weapon`.
+- The player has one `WeaponComponent`, used by `attack` and chosen in the hub with
+  `set_weapon`.
+- **Off-hand weapons are out of scope** (decided 2026-11-18): a second
+  `WeaponComponent` on the player with a `secondary_attack` input may never be
+  built. Nothing in W1 depends on it; if it comes back, it is a second component
+  as described above.
 - Remembering the hub choice between sessions needs the save system (the chosen
   weapon ids), so it waits for whoever owns it. Until then the scene's weapons are
   the default.
@@ -344,9 +347,17 @@ cannot happen.
 
 ### The Hand slot and the hand items
 
-With weapons chosen in the hub, the Hand slot has no weapon to hold. What happens
-to the slot and to the Bottle, Can, Sword and Axe items is still open (see the
-stats plan).
+Decided 2026-11-18. Held weapons (2026-11-18): every `Weapon` keeps the character's own attack in
+`innate` (`player_unarmed`, `bat_unarmed`, ...) and never forgets it. The **main
+hand** (`EquipmentSlot.Type.HAND`) only accepts `WeaponItemData`, an `EquipmentData`
+with a `weapon`: the Sword and the Mace. While one is held it replaces the innate
+attack: `Player._on_inventory_changed()` calls `Weapon.set_weapon()` with its
+weapon, or `null` for an empty hand. Held items that are not weapons (Bottle, Can)
+are a separate kind of item for the **off-hand** (`OFF_HAND`) and never touch
+attacks. Weapons are not found in runs: for now they are bought in the hub's wares
+shop, a weapon shop comes later. Off-hand items are treasure.
+The old Sword and Axe items are removed; their bonuses became `sword_weapon` and
+`mace_weapon`.
 
 ## 7. Props
 
@@ -406,9 +417,9 @@ One stable feature per chunk. Each is reviewed and committed before the next.
 | C4 | Thin `Character` base; `Player` and `Enemy` extend it | One way to reach any character's parts |
 | 3 | Run equipment rules (stats plan step 3) | Hats stack, replacing destroys, pickup by interact |
 | 4 | Rings (stats plan step 4) | Meta progression |
-| W1 | `WeaponData` drives `WeaponComponent`; windup and recovery move to it, recovery is the cooldown and `attack_speed` shortens it; `AttackStrategy` with `on_spawn` and `Attack.on_hit` (stats plan steps 5 and 7) | Weapons that differ, attack strategies, ranged attacks |
+| W1 | `WeaponData` drives `WeaponComponent`; windup and recovery move to it, recovery is the cooldown and `attack_speed` shortens it; `AttackStrategy` with `on_spawn` and `Attack.on_hit` (stats plan steps 5 and 7). **Built 2026-11-18**: damage is weapon damage plus the `attack` bonus only, `attack_size` stays a stat multiplier, `destroy_on_environment` included, the gargoyle keeps its stat timing | Weapons that differ, attack strategies, ranged attacks |
 | 6 | The enemy spawner adds strategies to `enemy.stats` (stats plan step 6) | Enemy buffs by depth |
-| W2 | A secondary `WeaponComponent` on the player, the `secondary_attack` input, choosing weapons in the hub | Secondary attacks. Expected late in development |
+| W2 | Choosing the weapon in the hub. ~~A secondary `WeaponComponent` and the `secondary_attack` input~~: off-hand weapons are out of scope for now and may never be built | Weapon choice. Expected late in development |
 
 ---
 
@@ -417,7 +428,8 @@ One stable feature per chunk. Each is reviewed and committed before the next.
 - **Order of chunks 3 and 4 against W1.** The table above keeps the stats plan's
   order; W1 could move earlier if weapons matter more than rings.
 - **I-frame time.** An export on `HealthComponent` or the `iframes` stat.
-- **The Hand slot** and the Bottle, Can, Sword and Axe items.
+- ~~The Hand slot~~: decided 2026-11-18, see [The Hand slot](#the-hand-slot-and-the-hand-items).
+- **The weapon shop** in the hub, replacing the wares shop for weapons.
 - **Saving the hub weapon choice.** Needs the save system's owner.
 - **Knockback.** Who applies it (a listener on `hit`, or an attack strategy) and
   where resistance lives.

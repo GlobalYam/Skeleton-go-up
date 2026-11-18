@@ -27,3 +27,12 @@ func _physics_process(_delta: float) -> void:
 
 func attack(direction: Vector3):
 	weapon.attack(direction)
+
+## Seconds the windup lasts. From the weapon; an enemy without one, such as the gargoyle, overrides it
+func get_windup_time() -> float:
+	return weapon.data.windup_time
+
+## Seconds the enemy stands still after striking: the weapon's cooldown, so the next windup only
+## starts once the weapon can attack again
+func get_recovery_time() -> float:
+	return weapon.get_cooldown()

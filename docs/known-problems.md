@@ -609,9 +609,13 @@ coverage and tuning may still need iteration.
 | Severity | **High** |
 | Area | Items / combat |
 | Evidence | **Source + reproduced** (equipping only changes damage) |
-| Status | Open |
+| Status | **Fixed** (chunk W1) |
 
-`WeaponData` declares weapon scene, damage, size, lifetime, distance, forward
+**Resolution:** every `Weapon` reads a `WeaponData` (`Resources/Weapons/`), which
+holds damage, size, reach, timing and look. See [Combat](combat.md#weapons). The
+Sword and Axe are still `EquipmentData` stat items; the Hand slot is an open point.
+
+Original finding: `WeaponData` declares weapon scene, damage, size, lifetime, distance, forward
 speed, cooldown, swing texture, and tint. No `.tres` in the project uses it; the
 Sword and Axe are plain `EquipmentData`. `Weapon.attack()` reads only the fixed
 `Weapon` component values and sets damage from `stats.total.attack`.
@@ -702,8 +706,12 @@ range.
 | Evidence | **Source + reproduced** (original pause bug) |
 | Status | Open |
 
-`Attack._ready()` uses `get_tree().create_timer(lifetime)` and `Weapon.attack()`
-uses `get_tree().create_timer(cooldown)`. `SceneTree.create_timer()` defaults to
+**Update (W1):** the attack lifetime and the weapon cooldown are now counted in
+`_process`/`_physics_process` and stop while paused. The despawn delay below is
+still open.
+
+Originally `Attack._ready()` used `get_tree().create_timer(lifetime)` and `Weapon.attack()`
+used `get_tree().create_timer(cooldown)`. `SceneTree.create_timer()` defaults to
 `process_always = true`, so these timers continue while `SceneTree.paused` is
 true. `EnemyDeath` uses the same default for its despawn delay.
 

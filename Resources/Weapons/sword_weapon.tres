@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://b0f6tfe8e7510"]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_ntl8a"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = "sword_weapon"
+weapon_name = "Sword"
+damage = 2.0
+attack_velocity = 2.0
+recovery_time = 0.55

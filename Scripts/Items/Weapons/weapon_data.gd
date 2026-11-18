@@ -1,25 +1,44 @@
 class_name WeaponData
-extends EquipmentData
+extends Resource
 
-## How a weapon attacks. A weapon is an item like any other, with these values on top.
-## The attack values are not read yet: the Weapon component still has its own, see docs/stats-plan.md
+## One weapon: every number of its attack, its look and its own attack strategies. Read by the
+## Weapon component (WeaponComponent in the docs). Not an inventory item: weapons are chosen,
+## not picked up. A new weapon is one .tres of this. See docs/character-plan.md
 
-@export var weapon_scene: PackedScene
+@export var id: String = ""
+@export var weapon_name: String = ""
+@export var icon: Texture2D
 
 @export_group("Attack")
-## Damage of one hit, before item effects change it
+## Damage of one hit. The character's attack bonus from items and rings is added on top
 @export var damage := 1.0
-## Width and length of the attack in metres, hitbox and swing alike. A spear is narrow and long
+## Width and length of the attack in metres, hitbox and swing alike. A spear is narrow and long.
+## The character's attack_size stat multiplies it
 @export var attack_size := Vector2(3.0, 3.0)
 ## Seconds the attack stays in the level
 @export var attack_lifetime := 0.25
 ## How far in front of the wielder the attack appears
 @export var attack_distance := 1.5
-## Forward speed the attack adds on top of the wielder's velocity
-@export var attack_forward_speed := 1.0
-## Seconds before the wielder can attack again
-@export var cooldown := 0.4
-## Sprite sheet of the swing
+## How fast the attack travels forward, in metres per second, on top of the wielder's velocity.
+## Not attack speed: attack speed is how often the weapon attacks. The character's attack_velocity
+## stat raises it
+@export var attack_velocity := 1.0
+## The attack is freed when it touches world geometry, for ranged attacks such as projectiles
+@export var destroy_on_environment := false
+
+@export_group("Timing")
+## Seconds the wielder winds up before it strikes, the player's chance to get out of the way.
+## 0 for an instant swing. Enemies only: the player always swings at once
+@export var windup_time := 0.0
+## Seconds after an attack before this weapon can attack again: the weapon's cooldown.
+## The character's attack_speed stat shortens it (attacks come out more often, they do not travel faster). An enemy stands still for this long after striking
+@export var recovery_time := 0.4
+
+@export_group("Look")
+## Sprite sheet of the swing. Empty keeps the attack scene's own
 @export var swing_texture: Texture2D
 ## Colour the swing is tinted with, white leaves it as drawn
 @export var attack_tint := Color.WHITE
+
+## Attack strategies that belong to this weapon only. They run after the character's own
+@export var strategies: Array[AttackStrategy] = []

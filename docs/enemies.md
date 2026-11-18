@@ -45,6 +45,12 @@ All three enemy bodies use `collision_layer = 4` (Enemy) and
 Enemies use the same `CharacterStats` resource as the player
 (`bat_stats.tres`, `ghost_stats.tres`), assigned to the `base` of their
 `StatsComponent` node. Only a few fields are read by the AI or damage code.
+Since chunk W1 a melee enemy's damage, reach and timing come from the
+`WeaponData` on its `Weapon` (`Resources/Weapons/bat_unarmed.tres`,
+`ghost_unarmed.tres`; the ghost holds a spear, but it cannot be swapped, so it
+counts as the ghost's unarmed attack for now), see [Combat](combat.md#weapons). The `attack`,
+`windup_time` and `recovery_time` stats are then not read; strategies that add to
+`attack` or `attack_speed` still apply on top of the weapon.
 
 ### Bat
 
@@ -52,10 +58,10 @@ Enemies use the same `CharacterStats` resource as the player
 | --- | --- | --- |
 | `max_health` | 5 | Yes |
 | `move_speed` | 7 | Yes, chase speed |
-| `attack` | 1 (default) | Yes, `total.attack` |
-| `windup_time` | 0.35 s | Yes |
-| `recovery_time` | 0.25 s | Yes |
-| `attack_speed` | 10 | No |
+| `attack` | 1 (default) | Only its bonus; damage 1 is on `bat_unarmed.tres` |
+| `windup_time` | 0.35 s | No; 0.35 s is on `bat_unarmed.tres` |
+| `recovery_time` | 0.25 s | No; 0.25 s is on `bat_unarmed.tres` |
+| `attack_speed` | 0 (default) | Yes, shortens the weapon cooldown |
 | `attack_size` | 1 | No |
 | `defence` | 1 | No |
 | `crit_chance` | 10 | No |
@@ -70,14 +76,14 @@ Enemies use the same `CharacterStats` resource as the player
 | --- | --- | --- |
 | `max_health` | 15 | Yes |
 | `move_speed` | 6 | Yes |
-| `attack` | 5 | Yes |
-| `windup_time` | 0.6 | Yes |
-| `recovery_time` | 1.2 | Yes |
+| `attack` | 5 | Only its bonus; damage 5 is on `ghost_unarmed.tres` |
+| `windup_time` | 0.6 | No; on `ghost_unarmed.tres` |
+| `recovery_time` | 1.2 | No; on `ghost_unarmed.tres` |
 | `stance` | 5.0 | Yes |
 | `cash_reward` | 2 (scene override) | Yes |
 | `despawn_time` | 2.0 (scene override) | Yes |
-| weapon `attack_distance` | 3.0 (scene override) | Yes |
-| weapon `attack_speed` | 1.5 (scene override) | Yes |
+| weapon `attack_distance` | 3.0 (`ghost_unarmed.tres`) | Yes |
+| weapon `attack_velocity` | 1.5 (`ghost_unarmed.tres`) | Yes |
 
 The bat uses the defaults `stance = 0.0`, `cash_reward = 1`, and
 `despawn_time = 1.5`. Its scene overrides the hurt state's `stun_time` to 0.15;
@@ -216,7 +222,8 @@ the enemy to `EnemyWindup`. The agent's `target_desired_distance` is 3.0 m, so
 - stops horizontal movement;
 - keeps turning toward the player for the whole windup;
 - adds physics delta to a local timer;
-- enters `EnemyRecovery` at `stats.windup_time`.
+- enters `EnemyRecovery` at `enemy.get_windup_time()` (the weapon's `windup_time`;
+  the gargoyle overrides it with its stat).
 
 It does not re-check range. A player who runs away during the windup is still
 swung at.
@@ -231,11 +238,13 @@ swung at.
 - computes a direction to the player, or zero if there is no player;
 - calls `enemy.attack(direction)` immediately on entry;
 - keeps the body still while the timer runs;
-- returns to `EnemyCombat` at `stats.recovery_time`.
+- returns to `EnemyCombat` at `enemy.get_recovery_time()`: the weapon's cooldown,
+  `recovery_time` shortened by attack speed (the gargoyle reads its stat).
 
 Because the strike happens on entry, an enemy staggered during windup never
 attacks. The weapon's own cooldown can still suppress the strike if it has not
-finished; no attack is queued.
+finished; no attack is queued. Since the recovery lasts the weapon's own cooldown,
+this no longer happens in the normal windup, strike, recovery loop.
 
 ### Hurt
 

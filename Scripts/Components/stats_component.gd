@@ -66,6 +66,16 @@ func get_stat_strategies(except_source: Variant = null) -> Array[StatStrategy]:
 		out.append_array(stat_strategies_in(entry.strategies))
 	return out
 
+## Every attack strategy held, in order. A new list on each call, so the weapon can give every
+## attack its own copy
+func get_attack_strategies() -> Array[AttackStrategy]:
+	var out: Array[AttackStrategy] = []
+	for entry in _entries:
+		for strategy in entry.strategies:
+			if strategy is AttackStrategy:
+				out.append(strategy)
+	return out
+
 ## Rebuilds total from base and every held stat strategy, then emits changed once
 func rebuild() -> void:
 	apply_strategies(total, base, get_stat_strategies())

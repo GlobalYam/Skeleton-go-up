@@ -12,7 +12,13 @@ extends Resource
 @export var max_health: float = 1.0
 @export var move_speed: float = 5.0
 @export var attack: float = 1.0
-@export var attack_speed: float = 10.0
+## Percent more attacks, 0 for normal speed. Shortens the weapon's cooldown, see Weapon.get_cooldown().
+## Does not change how fast an attack travels, that is attack_velocity
+@export var attack_speed: float = 0.0
+## Percent faster attack travel, 0 for the weapon's own WeaponData.attack_velocity.
+## Does not change how often the weapon attacks, that is attack_speed
+@export var attack_velocity: float = 0.0
+## Multiplies the size of the weapon's attack, 1 for the weapon's own size
 @export var attack_size: float = 1.0
 @export var defence: float = 1.0
 @export var crit_chance: float = 10.0
@@ -26,9 +32,10 @@ extends Resource
 @export var stance: float = 0.0
 
 @export_group("Attack timing")
+## Only read by enemies without a Weapon, such as the gargoyle. Everyone else takes windup and
+## recovery from their WeaponData (chunk W1). Kept as stats because the save holds the whole sheet
 ## Seconds the character winds up before it strikes, the player's chance to get out of the way.
-## The attack animation is sped up or slowed down so its strike point lands at the end of this time.
-## 0 for the player, whose swing is instant
+## The attack animation is sped up or slowed down so its strike point lands at the end of this time
 @export var windup_time: float = 0.5
 ## Seconds the character stands still after striking, before it starts chasing again.
 ## The rest of the attack animation is sped up or slowed down to end with this time
@@ -36,7 +43,7 @@ extends Resource
 
 
 ## Shown as a percentage in the stat sheet and tooltips
-const PERCENT_KEYS: Array[StringName] = [&"move_speed", &"crit_chance", &"cash_gain"]
+const PERCENT_KEYS: Array[StringName] = [&"attack_speed", &"attack_velocity", &"crit_chance", &"cash_gain"]
 
 static var _stat_names: Array[StringName] = []
 

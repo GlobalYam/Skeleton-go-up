@@ -19,7 +19,7 @@ amount = 0.1
 
 [sub_resource type="Resource" id="Resource_q0pye"]
 script = ExtResource("6_th8pv")
-equipment_slot = 1
+equipment_slot = 8
 socket_name = &"SocketHandLeft"
 auto_center = false
 world_offset = Vector3(0, -0.02, 0.02)
@@ -32,7 +32,7 @@ metadata/_custom_type_script = "uid://blb81wxac0i2g"
 
 [resource]
 script = ExtResource("1_equip")
-equipment_slot_type = 1
+equipment_slot_type = 8
 visual_profile = SubResource("Resource_qj2ak")
 id = "13"
 item_name = "Bottle"

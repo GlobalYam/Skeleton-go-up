@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://bsifulg6h7ily" path="res://Scripts/Characters/Enemies/states/enemy_recovery.gd" id="13_recovery"]
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_5vm3k"]
+[ext_resource type="Resource" path="res://Resources/Weapons/ghost_unarmed.tres" id="w1_weapon"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ghost"]
 size = Vector3(1, 2, 1)
@@ -69,9 +70,7 @@ script = ExtResource("13_stats")
 base = ExtResource("2_stats")
 
 [node name="WeaponComponent" parent="." unique_id=967571009 instance=ExtResource("11_weapon")]
-attack_distance = 3.0
-attack_speed = 1.5
-attack_tint = Color(1, 0.25, 0.25, 1)
+innate = ExtResource("w1_weapon")
 
 [node name="EnemyAnimation" type="Node" parent="." unique_id=1318590384 node_paths=PackedStringArray("state_machine")]
 script = ExtResource("12_anim")

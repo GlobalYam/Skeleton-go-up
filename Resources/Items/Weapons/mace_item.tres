@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponItemData" format=3 uid="uid://b6lsxxgo5vr2h"]
+
+[ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="1_equip"]
+[ext_resource type="PackedScene" uid="uid://ccsn50ud2bwam" path="res://Assets/3D/asset_scenes/weapons/morningstar.tscn" id="2_model"]
+[ext_resource type="Texture2D" uid="uid://d0ljkixp6qehv" path="res://Assets/Easter eggs/MindBogglingEffects.png" id="3_icon"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_re0kv"]
+[ext_resource type="Resource" path="res://Resources/Weapons/mace_weapon.tres" id="4_weapon"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="5_placement"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="6_profile"]
+
+[sub_resource type="Resource" id="Placement_hand"]
+script = ExtResource("5_placement")
+equipment_slot = 1
+socket_name = &"SocketHandRight"
+local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
+visual_scale = 1.0
+auto_center = false
+
+[sub_resource type="Resource" id="Profile_hand"]
+script = ExtResource("6_profile")
+placements = Array[ExtResource("5_placement")]([SubResource("Placement_hand")])
+
+[resource]
+script = ExtResource("1_equip")
+weapon = ExtResource("4_weapon")
+equipment_slot_type = 1
+visual_profile = SubResource("Profile_hand")
+id = "16"
+item_name = "Mace"
+description = "A heavy morningstar. Damage 4, a wide, slow swing."
+model = ExtResource("2_model")
+icon = ExtResource("3_icon")

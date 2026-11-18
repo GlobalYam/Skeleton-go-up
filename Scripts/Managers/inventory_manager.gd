@@ -16,6 +16,7 @@ var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 	EquipmentSlot.Type.CHEST: null,
 	EquipmentSlot.Type.LEGS: null,
 	EquipmentSlot.Type.SHOES: null,
+	EquipmentSlot.Type.OFF_HAND: null,
 }
 
 var _unknown_ids: PackedStringArray = []
@@ -75,7 +76,11 @@ func unequip_slot(slot: EquipmentSlot.Type) -> bool:
 	inventory_rejected.emit("Backpack full!")
 	return false
 
+## Whether an item may go in a slot: its own slot, either ring slot for a ring, and the main hand
+## only for a weapon item. Used when equipping and when loading a save
 func _is_valid_slot_for_item(item: EquipmentData, slot: EquipmentSlot.Type) -> bool:
+	if item.equipment_slot_type == EquipmentSlot.Type.HAND and not item is WeaponItemData:
+		return false
 	match item.equipment_slot_type:
 		EquipmentSlot.Type.RING_1, EquipmentSlot.Type.RING_2:
 			return slot == EquipmentSlot.Type.RING_1 or slot == EquipmentSlot.Type.RING_2
@@ -359,6 +364,7 @@ func export_single_equipment_ids() -> Dictionary:
 		EquipmentSlot.Type.CHEST,
 		EquipmentSlot.Type.LEGS,
 		EquipmentSlot.Type.SHOES,
+		EquipmentSlot.Type.OFF_HAND,
 	] :
 		var item := equipment.get(slot) as InventoryItem
 		if item != null and item.data != null:
@@ -382,8 +388,13 @@ func restore_from_save(stats: PlayerStats) -> void:
 		if slot == EquipmentSlot.Type.NONE:
 			continue
 		var item := _item_from_id(String(stats.single_equipment_ids[key]))
-		if item != null:
-			equipment[slot] = item
+		if item == null:
+			continue
+		# The same rule as equipping, so a save can never put an item in a slot it does not belong in
+		if not _is_valid_slot_for_item(item.data, slot):
+			push_warning("Save puts %s in the %s slot, where it does not belong; not restoring" % [item.data.item_name, key])
+			continue
+		equipment[slot] = item
 
 	# Legacy v7 saves used a hat collection. Load exactly one Head item from it;
 	# the rest of the collection is intentionally dropped now that Head is a
@@ -406,8 +417,9 @@ func _item_from_id(id: String) -> InventoryItem:
 		return null
 	return InventoryItem.new(data)
 
+## The key a slot is saved under: the enum name, such as HAND or OFF_HAND. Not the display name
 static func _slot_key(slot: EquipmentSlot.Type) -> String:
-	return EquipmentSlot.SLOT_NAMES[int(slot)].to_upper()
+	return EquipmentSlot.Type.keys()[int(slot)]
 
 static func _slot_from_key(key: String) -> EquipmentSlot.Type:
 	match key.to_upper():
@@ -421,6 +433,8 @@ static func _slot_from_key(key: String) -> EquipmentSlot.Type:
 			return EquipmentSlot.Type.LEGS
 		"SHOES":
 			return EquipmentSlot.Type.SHOES
+		"OFF_HAND":
+			return EquipmentSlot.Type.OFF_HAND
 		_:
 			return EquipmentSlot.Type.NONE
 

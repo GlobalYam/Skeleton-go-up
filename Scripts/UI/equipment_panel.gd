@@ -59,7 +59,10 @@ func open_for_part(
 			selected_part.text = "Head"
 		EquipmentHitTarget.Part.HAND:
 			_view = View.HAND
-			selected_part.text = "Hand Item"
+			selected_part.text = "Main Hand"
+		EquipmentHitTarget.Part.OFF_HAND:
+			_view = View.SINGLE_SLOT
+			selected_part.text = "Off-hand"
 		EquipmentHitTarget.Part.CHEST:
 			_view = View.SINGLE_SLOT
 			selected_part.text = "Chest"
@@ -114,6 +117,8 @@ func _slot_for_part(part: EquipmentHitTarget.Part) -> EquipmentSlot.Type:
 			return EquipmentSlot.Type.LEGS
 		EquipmentHitTarget.Part.SHOES:
 			return EquipmentSlot.Type.SHOES
+		EquipmentHitTarget.Part.OFF_HAND:
+			return EquipmentSlot.Type.OFF_HAND
 		_:
 			return EquipmentSlot.Type.NONE
 

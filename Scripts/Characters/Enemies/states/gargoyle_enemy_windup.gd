@@ -32,7 +32,7 @@ func physics_update(delta: float):
 		gargoyle.face_toward(player.global_position, delta)
 
 	timer += delta
-	if timer < gargoyle.stats.total.windup_time:
+	if timer < gargoyle.get_windup_time():
 		return
 
 	if not is_static and not gargoyle.has_line_of_sight(player):

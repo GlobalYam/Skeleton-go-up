@@ -48,10 +48,13 @@ and an `amount`, embedded in the item's `.tres`:
 | `max_health` | Added to the player's max health |
 | `move_speed` | Added to move speed |
 | `attack` | Added to weapon damage |
-| `attack_speed`, `attack_size`, `defence`, `crit_chance`, `crit_multi` | Displayed, not used |
+| `attack_speed` | Percent more attacks: shortens the weapon cooldown |
+| `attack_velocity` | Percent faster attack travel; not how often attacks come out |
+| `attack_size` | Multiplies the weapon's attack size |
+| `defence`, `crit_chance`, `crit_multi` | Displayed, not used |
 | `iframes`, `life_steal` | Hidden in sheet, not used |
 | `stance` | Works: damage shrugged off before a hit staggers; no sheet row |
-| `windup_time`, `recovery_time` | Existing stats, but no sheet row; player attacks do not read them |
+| `windup_time`, `recovery_time` | Existing stats, but no sheet row; only the gargoyle reads them. Weapons hold their own |
 
 `get_effective_stats()` adds up the item's `StatBonusStrategy` entries per stat,
 skipping zeros; the tooltip uses it. `get_slot_type_ord()` returns the enum value,
@@ -59,13 +62,22 @@ used for sorting.
 
 ### `WeaponData`
 
-`Scripts/Items/Weapons/weapon_data.gd`, extends `EquipmentData`.
+`Scripts/Items/Weapons/weapon_data.gd`. Since chunk W1 it extends `Resource`, not
+`EquipmentData`: weapons are not inventory items. Each `Weapon` component reads
+one, see [Combat](combat.md#weapons). Main hand items are `WeaponItemData`
+(`Scripts/Resources/weapon_item_data.gd`, extends `EquipmentData`, adds `weapon`):
+the Sword and Mace attack with their weapon while held.
 
-It adds `weapon_scene`, `damage`, `attack_size`, `attack_lifetime`,
-`attack_distance`, `attack_forward_speed`, `cooldown`, `swing_texture`, and
-`attack_tint`. **No resource in the project uses `WeaponData`, and the `Weapon`
-component never reads it.** The two weapon items are plain `EquipmentData`.
-See [NP-014](known-problems.md#np-014-weapondata-is-unused).
+### Slot rules
+
+An item's `equipment_slot_type` decides its slot. `_is_valid_slot_for_item()`
+allows only that slot (either ring slot for rings), and the main hand only for a
+`WeaponItemData`. Equipping, picking up and **loading a save** all use it: a save
+that puts an item in the wrong slot loads without it and logs a warning. Held items
+that are not weapons (Bottle, Can) use `OFF_HAND`, appended last to
+`EquipmentSlot.Type` so the other slot numbers in item files stay the same. Slots
+are saved under their enum name (`HAND`, `OFF_HAND`), not their display name
+("Main Hand", "Off-hand").
 
 ### Strategies
 
@@ -122,8 +134,6 @@ hub's ring shop and kept outside the inventory, see [Rings](rings.md).
 
 | ID | Name | Slot | Bonuses | Stackable | Treasure chest | Hub shop |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Sword | Hand | Attack +1 | No | Yes | Yes |
-| 2 | Axe | Hand | Attack +2, Attack speed +3, Attack size +3 | No | Yes | Yes |
 | 3 | Hat | Head | Max health +1, Defence +1 | No | Yes | Yes |
 | 6 | Helmet | Head | Max health +1, Defence +2 | No | Yes | Yes |
 | 7 | Glasses | Head | Attack +0.5, Crit chance +10 | No | Yes | **No** |
@@ -132,8 +142,14 @@ hub's ring shop and kept outside the inventory, see [Rings](rings.md).
 | 10 | Skirt | Legs | Move speed +2 | No | Yes | Yes |
 | 11 | Shoes | Shoes | Move speed +2 | No | Yes | Yes |
 | 12 | Boots | Shoes | Move speed +1, Defence +2 | No | Yes | Yes |
-| 13 | Bottle | Hand | Max health +2, Life steal +0.1 | No | Yes | Yes |
-| 14 | Can | Hand | Move speed +2, Attack speed +2 | No | Yes | Yes |
+| 13 | Bottle | Off-hand | Max health +2, Life steal +0.1 | No | Yes | Yes |
+| 14 | Can | Off-hand | Move speed +2, Attack speed +2 | No | Yes | Yes |
+| 15 | Sword | Main hand | None: weapon `sword_weapon` (damage 2) | No | **No** | Yes (wares shop, 4) |
+| 16 | Mace | Main hand | None: weapon `mace_weapon` (damage 4, wide, slow) | No | **No** | Yes (wares shop, 6) |
+
+The old Sword (id 1) and Axe (id 2) were removed on 2026-11-18. A save that still
+holds either loads without it, with an unknown-id warning; the save format is
+unchanged.
 
 Only max health, move speed, attack, and stance affect player gameplay. Enemy
 AI also reads its own windup and recovery times. The rest are stored and
@@ -144,8 +160,8 @@ displayed. See
 
 Every item has an icon and a model reference. Several icons are Easter-egg images rather than item art:
 
-- Sword uses `Berserk.jpg`.
-- Axe uses `MindBogglingEffects.png`.
+- Sword uses `Berserk.jpg` (placeholder until weapon icons exist).
+- Mace uses `MindBogglingEffects.png` (placeholder).
 - Hat uses `Sombrero.jpg`.
 - The other equipment uses files under `Assets/2D/UI/ItemIcons/`.
 
@@ -390,7 +406,7 @@ model, making the item obtainable, and testing the save round trip.
 
 ## Known inventory limitations
 
-- Weapon items do not change the weapon scene, reach, cooldown, or swing.
+- Weapons are sold in the wares shop as Hand items until the weapon shop exists.
 - Item effects are inert; affixes are display-only.
 - Seven of ten bonuses have no gameplay effect.
 - The hub has no free pickups; its item source is the stock-backed shop.
