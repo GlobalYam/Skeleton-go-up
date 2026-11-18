@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cr3inghgc0ufg"]
+
+[ext_resource type="Texture2D" uid="uid://7341gy4hrfp1" path="res://Assets/3D/import/logs/log_BaseColor.png" id="1_wx6x8"]
+
+[resource]
+resource_name = "Gargoyle"
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_wx6x8")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
