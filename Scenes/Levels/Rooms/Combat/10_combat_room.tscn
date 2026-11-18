@@ -274,23 +274,23 @@ shadow_mesh = SubResource("ArrayMesh_fi88l")
 script = ExtResource("1_di2wf")
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_gfosx")]
-transform = Transform3D(4.368, 0, 0, 0, 4.368, 0, 0, 0, 4.368, 0, -37, 0)
+transform = Transform3D(3.7058997, 0, 0, 0, 3.7058997, 0, 0, 0, 3.7058997, 0.17224264, -31.761404, -0.37442136)
 visible = false
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_g1fue")]
-transform = Transform3D(4.0694566, 0, 0, 0, 3.7485003, 0, 0, 0, 2.9153404, -3.3276277, 0.5, -17.941017)
+transform = Transform3D(3.4526093, 0, 0, 0, 3.1803038, 0, 0, 0, 2.473434, -2.6509838, 0.054355383, -15.595944)
 
 [node name="EnemySpawnArea2" parent="." unique_id=659651544 instance=ExtResource("3_g1fue")]
-transform = Transform3D(1.8498536, 0, 0, 0, 3.7485003, 0, 0, 0, 3.9843068, -21.062187, 0.5, -3.231195)
+transform = Transform3D(1.5694532, 0, 0, 0, 3.1803038, 0, 0, 0, 3.3803668, -17.697344, 0.054355383, -3.1158328)
 
 [node name="EnemySpawnArea3" parent="." unique_id=795937867 instance=ExtResource("3_g1fue")]
-transform = Transform3D(1.3905728, 0, 1.9137632, 0, 3.7485003, 0, -1.5416583, 0, 1.7262105, -15.44093, 0.5, 18.361265)
+transform = Transform3D(1.1797901, 0, 1.6236755, 0, 3.1803038, 0, -1.3079741, 0, 1.464552, -12.928156, 0.054355383, 15.203647)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.705734, 0, 22.094875)
+transform = Transform3D(0.84842026, 0, 0, 0, 0.84842026, 0, 0, 0, 0.84842026, 17.739407, -0.36985445, 18.371319)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
-transform = Transform3D(2.6898973, 0, 0, 0, 2.6898973, 0, 0, 0, 2.6898973, 0, 0, -18.195036)
+transform = Transform3D(2.2821634, 0, 0, 0, 2.2821634, 0, 0, 0, 2.2821634, 0.17224264, -0.36985445, -15.811459)
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("4_rr72r")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -2.2845259, 0, -5.061866)
@@ -305,6 +305,7 @@ transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.965
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5, 2.672, 0)
 
 [node name="_meshes" type="Node3D" parent="." unique_id=1819731907]
+transform = Transform3D(0.84842026, 0, 0, 0, 0.84842026, 0, 0, 0, 0.84842026, 0.17224264, -0.36985445, -0.37442136)
 
 [node name="benches" type="Node3D" parent="_meshes" unique_id=1219435130]
 transform = Transform3D(3.2727864, 0, 0.6158664, 0, 2.3795254, 0, -0.8769404, 0, 2.2984452, -11.089627, 9.917818, -37.22058)
@@ -554,6 +555,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0, -4.0000
 transform = Transform3D(5.7011782e-08, 0, -0.8000004, 0, 0.94218314, 0, 0.7651996, 0, 5.9604645e-08, 0.09037229, 0, 0.034217834)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
+transform = Transform3D(0.84842026, 0, 0, 0, 0.84842026, 0, 0, 0, 0.84842026, 0.17224264, -0.36985445, -0.37442136)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_collisions" unique_id=1896930414]
 navigation_mesh = SubResource("NavigationMesh_ytecs")
@@ -593,9 +595,6 @@ mesh = SubResource("ArrayMesh_fdame")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="_collisions/NavigationRegion3D/walls/StaticBody3D" unique_id=508962563]
 shape = SubResource("ConcavePolygonShape3D_p61iu")
 
-[node name="ball_and_chain3" parent="_collisions/NavigationRegion3D" unique_id=1082139512 instance=ExtResource("8_stlh5")]
-transform = Transform3D(0.62000537, 0, 5.409709, 0, 5.4451222, 0, -5.409709, 0, 0.62000537, 2.350945, 0, -2.241814)
-
 [node name="StaticBody3D" type="StaticBody3D" parent="_collisions" unique_id=910753450]
 
 [node name="Gargoyle" type="MeshInstance3D" parent="_collisions" unique_id=831293988]
@@ -613,8 +612,11 @@ transform = Transform3D(-0.9545737, -0.19962855, 0.6008255, -0.14013037, 1.12667
 material_override = ExtResource("15_divxl")
 mesh = SubResource("ArrayMesh_q7h26")
 
+[node name="ball_and_chain3" parent="." unique_id=1082139512 instance=ExtResource("8_stlh5")]
+transform = Transform3D(0.62000537, 0, 5.409709, 0, 5.4451222, 0, -5.409709, 0, 0.62000537, 2.350945, 0, -2.241814)
+
 [node name="walls" type="MeshInstance3D" parent="." unique_id=761767501]
-transform = Transform3D(0.8697886, 0, -0.2330592, 0, 0.6614304, 0, 0.2330592, 0, 0.8697886, 0, -0.9000001, 0)
+transform = Transform3D(0.7379463, 0, -0.19773215, 0, 0.561171, 0, 0.19773215, 0, 0.7379463, 0.17224264, -1.1334329, -0.37442136)
 material_override = ExtResource("19_b2c7y")
 mesh = SubResource("ArrayMesh_st32q")
 
@@ -624,7 +626,7 @@ mesh = SubResource("ArrayMesh_st32q")
 shape = SubResource("ConcavePolygonShape3D_g5pxx")
 
 [node name="10_gargoyle" type="Node3D" parent="." unique_id=1103350957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.48818, 12, -25.790173)
+transform = Transform3D(0.84842026, 0, 0, 0, 0.84842026, 0, 0, 0, 0.84842026, 26.039032, 9.81119, -22.255325)
 
 [node name="Gargoyle" type="MeshInstance3D" parent="10_gargoyle" unique_id=1644655976]
 material_override = ExtResource("15_divxl")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ccsn50ud2bwam"]
+
+[ext_resource type="PackedScene" uid="uid://cet5rwjm5jojl" path="res://Assets/3D/import/Gear/Weapons/morningstar.glb" id="1_v13kd"]
+
+[node name="morningstar" type="Node3D" unique_id=939930748]
+
+[node name="morningstar2" parent="." unique_id=1571723732 instance=ExtResource("1_v13kd")]
+transform = Transform3D(0.118249595, 0, 0, 0, 0.118249595, 0, 0, 0, 0.118249595, 0, 0, 0)
