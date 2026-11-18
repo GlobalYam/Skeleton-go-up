@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_v2a1q"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_laatv"]
 [ext_resource type="PackedScene" uid="uid://bdkta7mif5rch" path="res://Assets/2D/decals/floor_round_plane.tscn" id="8_v2a1q"]
+[ext_resource type="PackedScene" uid="uid://20v8a3x1fco1" path="res://Assets/3D/asset_scenes/tree.tscn" id="9_r1vb4"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ae80x"]
@@ -91,6 +92,7 @@ sides = 32
 
 [node name="tree" type="CSGBox3D" parent="_Meshes" unique_id=1061201459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7486873, 0)
+visible = false
 size = Vector3(1, 9.53833, 1)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="_Meshes/tree" unique_id=1422885235]
@@ -178,3 +180,6 @@ size = Vector3(59.40857, 19.365997, 63.766968)
 
 [node name="RoundFloorPlane" parent="." unique_id=1228964870 instance=ExtResource("8_v2a1q")]
 transform = Transform3D(1.9837284, 0, 0, 0, 1.9837284, 0, 0, 0, 1.9837284, 0, 0.749429, 0)
+
+[node name="Node3D" parent="." unique_id=1159345400 instance=ExtResource("9_r1vb4")]
+transform = Transform3D(0.49298555, 0, -0.08345826, 0, 0.5, 0, 0.08345826, 0, 0.49298555, 0.050888777, -0.34135267, 0.32350445)
