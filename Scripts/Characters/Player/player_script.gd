@@ -179,10 +179,7 @@ func drop_item_instance(item: InventoryItem) -> void:
 		return
 	pickup.setup_from_inventory_item(item)
 
-	var parent := get_tree().current_scene
-	if parent == null:
-		parent = get_parent()
-	parent.add_child(pickup)
+	GameManager.spawn_parent(self).add_child(pickup)
 	pickup.global_position = global_position + Vector3.FORWARD * 1.5
 
 func _slot_containing(item: InventoryItem) -> EquipmentSlot.Type:

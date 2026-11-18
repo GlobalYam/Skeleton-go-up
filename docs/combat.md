@@ -46,7 +46,7 @@ Player.attack()
     ▼
 Weapon.attack(direction)
     │  cooldown check
-    │  instantiate Attack.tscn into the current scene
+    │  instantiate Attack.tscn into the current level
     │  damage = source.stats.total.attack
     │  position 1.5 m forward, point along direction
     ▼
@@ -117,7 +117,8 @@ overrides the script default cooldown:
    the wielder's forward (`-global_basis.z`).
 4. Instantiates `Attack.tscn`, sets `source` to the wielder, sets
    `damage = source.stats.total.attack`, and adds it to
-   `get_tree().current_scene` (not to the wielder).
+   `GameManager.spawn_parent()`: the current room or hub, not the wielder, so it
+   is freed with the level on a room change.
 5. Places it `attack_distance` metres forward and points it along the direction.
 6. Tints the swing sprite.
 7. Adds the wielder's horizontal velocity to the attack's forward speed.

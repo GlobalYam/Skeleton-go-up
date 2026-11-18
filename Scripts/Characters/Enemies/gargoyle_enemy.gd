@@ -68,11 +68,9 @@ func attack(direction: Vector3) -> void:
 		push_error("Gargoyle %s: fireball_scene is not a Fireball3D" % name)
 		return
 
-	# Added to the level, not the gargoyle, so a fireball outlives its shooter
-	var level := get_tree().current_scene
-	if level == null:
-		level = get_tree().root
-	level.add_child(fireball)
+	# Added to the level, not the gargoyle, so a fireball outlives its shooter but is freed with the
+	# level on a room change
+	GameManager.spawn_parent(self).add_child(fireball)
 	fireball.global_position = muzzle.global_position
 	fireball.speed = fireball_speed
 	fireball.launch(flight_direction, stats.total.attack, self)

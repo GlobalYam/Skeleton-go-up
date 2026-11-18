@@ -33,9 +33,9 @@ func attack(direction := Vector3.ZERO) -> void:
 	# Players and enemies both carry their attack stat in stats
 	spawned_attack.damage = source.stats.total.attack
 	
-	# Added to the level, not the wielder, so it stays where it spawned.
+	# Added to the level, not the wielder, so it stays where it spawned and is freed with the level.
 	# Must be in the tree before setting global_position
-	get_tree().current_scene.add_child(spawned_attack)
+	GameManager.spawn_parent(self).add_child(spawned_attack)
 	spawned_attack.global_position = source.global_position + forward * attack_distance
 	spawned_attack.look_at(spawned_attack.global_position + forward, Vector3.UP)
 	spawned_attack.swing.modulate = attack_tint

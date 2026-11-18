@@ -200,7 +200,7 @@ The player can right-click a **bag** item to drop it:
 1. If the item is equipped, try to unequip it. If the bag is full, stop.
 2. Remove it from storage.
 3. Instantiate `item_pickup.tscn` in front of the player.
-4. Set its `item_data` and add it to the current scene.
+4. Set its `item_data` and add it to the current level (`GameManager.spawn_parent()`).
 
 Dropping recreates the pickup from `ItemData`, so quantity, affixes, and
 cooldowns are lost. Equipped items cannot be right-clicked in the gear slots

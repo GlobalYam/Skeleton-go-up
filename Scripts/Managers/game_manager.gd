@@ -1,3 +1,4 @@
+class_name GameManager
 extends Node3D
 
 @onready var level_container: Node3D = $LevelContainer
@@ -28,6 +29,27 @@ func _process(delta: float) -> void:
 
 func enemies_killed():
 	enemies_killed_amount += 1
+
+## The level the player is in now: the hub or the current room. Skips a level already queued
+## for deletion during a room change
+func get_current_level() -> Node:
+	for child in level_container.get_children():
+		if not child.is_queued_for_deletion():
+			return child
+	return null
+
+## Where attacks, projectiles and dropped items are added, so they are freed with the level on a
+## room change. Falls back to the current scene when there is no game manager, e.g. a test scene
+static func spawn_parent(from: Node) -> Node:
+	var tree := from.get_tree()
+	var game_manager := tree.get_first_node_in_group("game_manager") as GameManager
+	if game_manager:
+		var level := game_manager.get_current_level()
+		if level:
+			return level
+	if tree.current_scene:
+		return tree.current_scene
+	return tree.root
 
 func get_spawn_point() -> Marker3D:
 	return hub.get_node_or_null("SpawnPoint")

@@ -294,7 +294,7 @@ the player's attack speed/size stats. Equipping a sword or axe only changes
 the largest gap between the inventory and combat systems. See
 [NP-014](known-problems.md#np-014-weapondata-is-unused).
 
-The weapon spawns `Attack.tscn` into the current scene, sets its damage to
+The weapon spawns `Attack.tscn` into the current level, sets its damage to
 `source.stats.total.attack`, positions it 1.5 m forward, points it along the
 aim direction, and gives it inherited horizontal velocity plus 1.0 forward
 speed. See [Combat](combat.md) for the hit pipeline.
