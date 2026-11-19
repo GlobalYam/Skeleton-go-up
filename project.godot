@@ -32,6 +32,7 @@ SettingsManager="*uid://sxfbn1t12yn1"
 HitStopManager="*uid://cqd23xn1daix"
 ItemRegistery="*uid://doh2wnfkw2a4n"
 AudioManager="*uid://rpmgyhdjh1ur"
+TransitionScreen="*uid://c3jn2lff7sjr4"
 
 [display]
 

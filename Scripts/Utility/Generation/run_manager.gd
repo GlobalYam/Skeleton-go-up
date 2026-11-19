@@ -60,6 +60,8 @@ func end_run() -> void:
 	get_tree().reload_current_scene()
 
 func request_room_change(data: RoomData) -> void:
+	TransitionScreen.transition()
+	await TransitionScreen.on_transition_finished
 	previous_room = current_room
 	current_room = data
 	room_change_requested.emit(data)
