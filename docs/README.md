@@ -158,7 +158,7 @@ treasure, then the next floor; there is no final win screen.
   the source and the system pages before treating any proposed step as current
   behavior.
 - Cash is stored on `PlayerStats`, not as a `CharacterStats` stat, so it does
-  not appear in the generic stat list or item stat-strategy dropdown.
+  not appear in the generic stat list or item stat-strategy fields.
 - The headless smoke test currently loads 16 rooms and 12 item resources. These
   counts change when content is added.
 - If a page disagrees with the current source, update that page rather than

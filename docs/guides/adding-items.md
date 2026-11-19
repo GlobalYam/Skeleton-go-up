@@ -51,7 +51,7 @@ Current IDs in use:
 | `11` | Shoes | Shoes | +2 move speed |
 | `12` | Boots | Shoes | +1 move speed |
 | `13` | Bottle | Off-hand | +2 max health |
-| `14` | Can | Off-hand | +2 move speed |
+| `14` | Can | Off-hand | +20% attack speed, +50% attack velocity, crackle trail |
 | `15` | Sword | Main hand | Weapon `sword_weapon` |
 | `16` | Mace | Main hand | Weapon `mace_weapon` |
 
@@ -119,7 +119,7 @@ root, and a save restore by ID will not find an item elsewhere.
 | `model` | Recommended | `PackedScene` shown on the ground; missing model makes the pickup invisible |
 | `is_stackable` | No | Default `false`. Only the two rings set `true` today |
 | `max_stack_size` | No | Default `1`. Set above 1 only with `is_stackable = true` |
-| `strategies` | No | What the item does. Add `StatBonusStrategy` entries for its bonuses, see below |
+| `strategies` | No | What the item does. One `StatBonusStrategy` for its bonuses, see below |
 
 A pickup with no `model` is still interactable: the `ItemPickup` scene has its
 own interaction area and collision shape even when the visual holder is empty.
@@ -131,43 +131,95 @@ own interaction area and collision shape even when the visual holder is empty.
 | `equipment_slot_type` | See the enum table below |
 
 To give the item a bonus: in the Inspector, open `strategies`, add an element,
-choose **New StatBonusStrategy**, then pick the `stat` and set the `amount`. Add
-one entry per stat. The strategies are saved inside the item's `.tres`.
+choose **New StatBonusStrategy**, then open it: every stat is listed, all at 0.
+Set the ones the item changes and leave the rest at 0. One `StatBonusStrategy`
+per item. The strategies are saved inside the item's `.tres`.
 
 | `stat` | Effect |
 | --- | --- |
 | `max_health` | **Works**: adds to `stats.total.max_health` |
 | `move_speed` | **Works**: adds to `stats.total.move_speed` |
-| `attack` | **Works**: adds to `stats.total.attack`, which is weapon damage |
-| `attack_speed` | Displayed only; not read by combat |
-| `attack_size` | Displayed only; not read by combat |
+| `attack` | **Works**: added to the weapon's damage |
+| `attack_speed` | **Works**: percent; attacks come out more often (shorter cooldown) |
+| `attack_velocity` | **Works**: flat m/s added to the weapon's travel speed; attacks travel faster. Not how often they come out |
+| `attack_size` | **Works**: multiplies the weapon's attack size (1 = the weapon's own) |
 | `defence` | Displayed only; not read by combat |
 | `crit_chance` | Displayed only; not read by combat |
 | `crit_multi` | Displayed only; not read by combat |
 | `iframes` | Displayed only in item data; the stat-sheet row is hidden |
 | `life_steal` | Displayed in tooltips only; not read by combat |
 | `stance` | **Works**: damage shrugged off before a hit staggers; no stat-sheet row |
-| `windup_time`, `recovery_time` | Existing stats; no player sheet row and player combat does not read them |
+| `windup_time`, `recovery_time` | Existing stats; only the gargoyle reads them. Weapons hold their own |
 
 `equipment_slot_type` values:
 
 | Value | Slot |
 | --- | --- |
 | `0` | `NONE` (cannot equip) |
-| `1` | `HAND` |
+| `1` | `HAND`, the main hand: weapon items (`WeaponItemData`) only |
 | `2` | `HEAD` |
 | `3` | `CHEST` |
 | `4` | `LEGS` |
 | `5` | `SHOES` |
 | `6` | `RING_1` |
 | `7` | `RING_2` |
+| `8` | `OFF_HAND`: held items that are not weapons |
 
 Use `6` for rings. `_is_valid_slot_for_item()` treats both ring values as valid
 for either ring slot, so a ring resource with `6` can occupy slot 1 or 2.
 
-For weapons today, use `HAND` and a bonus on `attack`. The Axe's
-`attack_speed` and `attack_size` bonuses are displayed but have no effect; the
-player's swing stays identical to the Sword's.
+Rings are no longer items (see [Rings](../rings.md)). For a weapon, make a
+`WeaponItemData` in `HAND` with its `weapon` set, see step 3. Anything else held
+in a hand is `EquipmentData` in `OFF_HAND`.
+
+### Attack strategies: the Can as a worked example
+
+Stat bonuses change numbers. To change the attack itself (its look, or the
+damage per hit), add an **attack strategy** to the same `strategies` list. The
+Can (`Resources/Items/Held/02Can.tres`, off-hand) is the example item and has
+two entries:
+
+| Entry | What it does |
+| --- | --- |
+| `StatBonusStrategy`: `attack_speed` 20, `attack_velocity` 10, every other stat 0 | Attacks come out 20% more often and travel 10 m/s faster |
+| `AttackTrailStrategy`, `trail_scene` = `Scenes/Dynamics/crackle_trail.tscn` | Every attack leaves a crackle trail in the attack's own colour |
+
+How the trail works:
+
+- `AttackTrailStrategy` (`Scripts/Strategies/attack_trail_strategy.gd`) extends
+  `AttackStrategy`. Its `on_spawn(attack)` runs once per attack, after the weapon
+  has set up the attack. It adds `trail_scene` to the level (`GameManager.spawn_parent`),
+  `offset` (1 m up) above the attack's origin. It also sets the particles' colour to the swing's
+  (`swing.modulate`, from the weapon's `attack_tint`) on a copy of the process
+  material, so the trail always matches the attack.
+- `crackle_trail.tscn` is a `GPUParticles3D` with the `AttackTrail` script
+  (`Scripts/Effects/attack_trail.gd`). It follows the attack each physics frame.
+  When the attack is gone it stops emitting, lets the last particles play out
+  (`lifetime / speed_scale`) and frees itself, so the trail lingers after the
+  attack. Being in the level, it is still freed on a room change. **Local Coords
+  off** is what makes it a trail: particles stay where they were emitted while
+  the attack moves on. Any other trail scene needs the same script on its root.
+- The look is all in the scene, tuned in the Inspector:
+  - draw pass: a `QuadMesh` (0.6 × 0.6 m) whose material shows
+    `Assets/2D/Effects/crackle-Sheet.png` (8 frames of 32 × 32, white, so the
+    colour tints it): unshaded, alpha, nearest filter, **Billboard: Particle
+    Billboard**, **Particles Anim** H Frames 8, V Frames 1, Loop off, and
+    **Vertex Color: Use as Albedo** on (so the process material's colour tints it);
+  - process material: emission shape Sphere (radius 1.2 m, the spawn area),
+    `initial_velocity` 1-2.5 in every direction with damping 1.5-3 (sparks burst
+    out and slow down), `anim_speed` 1 (the 8 frames play once over each
+    particle's life), no gravity. `color` is overwritten by the strategy;
+  - node: `amount` 20 (`amount_ratio` 0.665), `lifetime` 0.88 s at
+    `speed_scale` 1.9, **Local Coords off** (the particles stay where they were
+    emitted, which is what makes a trail).
+
+To make another attack effect: copy `crackle_trail.tscn`, change the texture
+and frame count, and add a new `AttackTrailStrategy` pointing at it. For
+something the existing strategies cannot do, write a new script that extends
+`AttackStrategy` and overrides `on_spawn` (change the attack when it appears)
+or `modify_hit_damage` (change the damage per hit). Strategies keep no state:
+one `.tres` may be shared by many items, so anything that changes during one
+attack belongs on the `Attack`.
 
 ### What the player actually gets
 
@@ -326,7 +378,7 @@ right-click on a bag item to drop it. See
 - [ ] Class is `EquipmentData` for anything equippable.
 - [ ] `equipment_slot_type` matches the intended slot; rings use `6`.
 - [ ] Only max health, move speed, attack, and stance bonuses are expected to work.
-- [ ] Bonuses are `StatBonusStrategy` entries in `strategies`, one per stat.
+- [ ] Bonuses are one `StatBonusStrategy` in `strategies`, unaffected stats at 0.
 - [ ] `is_stackable` / `max_stack_size` intentional; stack loss on save accepted.
 - [ ] Item placed through a hub pickup, a room loot table, or both.
 - [ ] Loot room has enough markers for the requested `loot_count`.

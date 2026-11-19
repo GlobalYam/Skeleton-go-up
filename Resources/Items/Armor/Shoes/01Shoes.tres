@@ -4,14 +4,32 @@
 [ext_resource type="Texture2D" uid="uid://3ckhkcf8kjrg" path="res://Assets/2D/UI/ItemIcons/shoes.PNG" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://cfhjfdmt7bbcc" path="res://Assets/3D/pickups/shoes.glb" id="3_model"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_bh7jg"]
+[ext_resource type="Script" uid="uid://brf42dcnev6bb" path="res://Scripts/Strategies/attack_trail_strategy.gd" id="6_uclik"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_uclik"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
-[sub_resource type="Resource" id="StatBonusStrategy_move_speed"]
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("stat_bonus_strategy")
-stat = "move_speed"
-amount = 2.0
+max_health = 0.0
+move_speed = 2.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_lu7jy"]
+script = ExtResource("6_uclik")
+metadata/_custom_type_script = "uid://brf42dcnev6bb"
 
 [sub_resource type="Resource" id="Resource_cgume"]
 script = ExtResource("6_bh7jg")
@@ -41,5 +59,5 @@ item_name = "Shoes"
 description = "Good running shoes."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_move_speed")])
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_lu7jy")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -45,8 +45,10 @@ func describe_levels(levels: int) -> String:
 	var lines: PackedStringArray = []
 	for strategy in strategies:
 		var bonus := strategy as StatBonusStrategy
-		if bonus:
-			var key := StringName(bonus.stat)
+		if bonus == null:
+			continue
+		var bonuses := bonus.get_bonuses()
+		for key: StringName in bonuses:
 			lines.append("%s %s" % [CharacterStats.get_stat_label(key),
-				CharacterStats.format_key_value(key, bonus.amount * levels)])
+				CharacterStats.format_key_value(key, float(bonuses[key]) * levels)])
 	return "\n".join(lines)

@@ -5,7 +5,7 @@ extends Resource
 ## these, the starting numbers (base, a shared .tres that nothing writes to) and the numbers after
 ## every strategy ran (total, what gameplay reads). See docs/character-plan.md
 ## Every int or float export here is a stat. Adding a stat is adding an export: the stat sheet,
-## tooltips, StatBonusStrategy's dropdown and the save all read the list from stat_names()
+## tooltips, StatBonusStrategy's list of fields and the save all read the list from stat_names()
 ## The defaults below are a rough default enemy, so a new enemy's .tres only needs the stats it
 ## changes. The player's numbers are all written out in average_skeleton.tres
 
@@ -15,7 +15,7 @@ extends Resource
 ## Percent more attacks, 0 for normal speed. Shortens the weapon's cooldown, see Weapon.get_cooldown().
 ## Does not change how fast an attack travels, that is attack_velocity
 @export var attack_speed: float = 0.0
-## Percent faster attack travel, 0 for the weapon's own WeaponData.attack_velocity.
+## Metres per second added to the weapon's own WeaponData.attack_velocity, 0 for none.
 ## Does not change how often the weapon attacks, that is attack_speed
 @export var attack_velocity: float = 0.0
 ## Multiplies the size of the weapon's attack, 1 for the weapon's own size
@@ -43,7 +43,7 @@ extends Resource
 
 
 ## Shown as a percentage in the stat sheet and tooltips
-const PERCENT_KEYS: Array[StringName] = [&"attack_speed", &"attack_velocity", &"crit_chance", &"cash_gain"]
+const PERCENT_KEYS: Array[StringName] = [&"attack_speed", &"crit_chance", &"cash_gain"]
 
 static var _stat_names: Array[StringName] = []
 

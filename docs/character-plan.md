@@ -74,7 +74,7 @@ extends Resource
 @export var recovery_time: float = 0.0
 
 ## The stats, read from this script's exports in declaration order. The stat sheet,
-## tooltips, StatBonusStrategy's dropdown and the save use it
+## tooltips, StatBonusStrategy's fields and the save use it
 static func stat_names() -> Array[StringName]
 ## Copies every stat from another sheet
 func copy_from(other: CharacterStats) -> void

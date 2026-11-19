@@ -24,7 +24,7 @@ where some pieces live: strategies moved from `StrategyComponent` into a
 
 | Piece | State | Consequence |
 | --- | --- | --- |
-| Item stats | `StatBonusStrategy` entries in `ItemData.strategies`, run by the player's `StatsComponent` | Three of the ten stats do anything |
+| Item stats | One `StatBonusStrategy` in `ItemData.strategies`, run by the player's `StatsComponent` | Three of the ten stats do anything |
 | `ItemEffect` | Deleted | Replaced by strategies |
 | `WeaponData` | Declared, no `.tres` uses it, `Weapon` ignores it | Every weapon swings the same; only damage changes |
 | `Weapon` component | Owns scene, distance, speed, cooldown and tint; damage from `source.stats.total.attack` | The place attack strategies are applied |
@@ -118,19 +118,23 @@ func apply(_stats: Resource) -> void:
 	pass
 ```
 
-One generic strategy covers every current item bonus, with the stat and the amount
-set in the `.tres`:
+One generic strategy covers every item and ring bonus. Since 2026-11-18 an item has
+one `StatBonusStrategy` that lists every stat of `CharacterStats.stat_names()` in the
+Inspector, 0 for the stats it leaves alone (it used to be one entry per stat, each
+with a `stat` dropdown and an `amount`):
 
 ```gdscript
+@tool
 class_name StatBonusStrategy
 extends StatStrategy
 
-## A dropdown of CharacterStats.stat_names() in the inspector
-@export var stat: String
-@export var amount: float
+var _amounts: Dictionary  # stat name to amount, stats at 0 left out
 
 func apply(stats: CharacterStats) -> void:
-	stats.set(stat, stats.get(stat) + amount)
+	for key in _amounts:
+		stats.set(key, stats.get(key) + _amounts[key])
+
+# _get_property_list() / _get() / _set() show one float field per stat
 ```
 
 Stats are rebuilt from base after the component changes: `base` is copied into
@@ -395,14 +399,14 @@ Chunks C1 to C4 of the [character plan](character-plan.md#order) come before ste
 | 2 | `Strategy`, `StatStrategy`, `StatBonusStrategy` and `StrategyComponent` with sources and groups. Component on the player; every `bonus_*` converted; equip and unequip add and remove sources; health clamped; `ItemEffect` deleted | Done |
 | 3 | Run equipment rules: stacking and merging removed, hats stack in the head slot, equipping destroys the old item, pickup by interact, `clear_group(StatsComponent.Group.RUN)` when a run ends | Not started |
 | 4 | Rings: planned in [Rings](rings.md), chunks R1–R3 | R1 (plan) done |
-| 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Done in chunk W1. No item has an attack strategy yet: real ones come after the rest of the plan |
+| 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Done in chunk W1. First real one: the Can's `AttackTrailStrategy` (crackle trail), 2026-11-18 |
 | 6 | The spawner gives each enemy its strategies, through `enemy.stats` (no scene change after C1) | Not started, needs the run flow spawner |
 | 7 | Weapons chosen in the hub: `Weapon` reads `WeaponData`, attack size from the weapon, attack bonus moves to an attack strategy | `Weapon` reads `WeaponData`: done in W1 (the attack bonus and `attack_size` stay stats, as modifiers). Hub choice not started. Chunk W1 (one weapon) and W2 (hub choice) in the character plan. Off-hand weapons are out of scope for now and may never be built |
 | 8 | ~~Remove unused stats, move current health into `HealthComponent`~~ | Dropped: current health moves in chunk C2; unused stats stay an open point |
 
 ### Working alongside this
 
-- Give new items their bonuses as `StatBonusStrategy` entries in `strategies`.
+- Give new items their bonuses with one `StatBonusStrategy` in `strategies`.
 - Do not build on stacking, `quantity` or `is_stackable`. Step 3 removes them.
 - Do not add rings as `EquipmentData`; they get their own `RingData`, see [Rings](rings.md).
 - A new weapon is a `<name>_weapon` `WeaponData` plus a `<name>_item` `WeaponItemData` (main hand), sold in the hub.

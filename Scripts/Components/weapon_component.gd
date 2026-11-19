@@ -86,8 +86,8 @@ func attack(direction := Vector3.ZERO) -> void:
 	# Only inherit horizontal velocity, no gravity
 	# this is currently pre-collision velocity so hugging walls makes attacks weird, might not really matter
 	var inherited_velocity := Vector3(source.velocity.x, 0, source.velocity.z)
-	# Travel speed only: the attack_velocity stat is a percent on the weapon's own, attack_speed is not involved
-	var travel_speed := data.attack_velocity * (1.0 + source.stats.total.attack_velocity / 100.0)
+	# Travel speed only: the attack_velocity stat is flat m/s added to the weapon's own, attack_speed is not involved
+	var travel_speed := data.attack_velocity + source.stats.total.attack_velocity
 	spawned_attack.velocity = inherited_velocity + forward * travel_speed
 
 	for strategy in spawned_attack.strategies:

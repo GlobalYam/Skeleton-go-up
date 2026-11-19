@@ -282,7 +282,7 @@ Rules:
   old saves, implement a migration before bumping, or document that saves are
   discarded.
 - A new stat is one int or float export on `CharacterStats`. The stat sheet order,
-  tooltips, `StatBonusStrategy`'s dropdown and the save all read
+  tooltips, `StatBonusStrategy`'s fields and the save all read
   `CharacterStats.stat_names()`. Also:
   - give it a default that suits a rough default enemy, and write the player's
     value into `average_skeleton.tres`;
@@ -361,7 +361,7 @@ See [Run generation](run-generation.md) and
 - Leave `is_stackable` and `max_stack_size` at their defaults. Stacking is a
   placeholder, loses quantity on save, and is removed by the
   [stats plan](stats-plan.md): identical items never merge.
-- Bonuses are `StatBonusStrategy` entries in `strategies`. Only max health, move
+- Bonuses are one `StatBonusStrategy` in `strategies`, every stat listed, 0 if unaffected. Only max health, move
   speed, attack, and stance currently affect gameplay.
 - Attack strategies are not built yet; do not add other kinds of strategy.
 - The resource lives under `Resources/Items/` and is `.tres`.

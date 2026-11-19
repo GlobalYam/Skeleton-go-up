@@ -159,8 +159,8 @@ state, so the next windup starts once the weapon can attack again.
 
 **Attack speed and attack velocity are separate.** `attack_speed` is how often
 attacks come out (the cooldown above). `attack_velocity` is how fast an attack
-travels: the weapon's `attack_velocity` times `1 + attack_velocity / 100`, where
-the second is the character's stat, a percent with 0 as the weapon's own speed.
+travels: the weapon's `attack_velocity` plus the character's `attack_velocity`
+stat, a flat number of m/s with 0 as the weapon's own speed.
 The Ring of Dexterity raises only `attack_speed`.
 
 ### Damage, size and strategies
@@ -174,8 +174,9 @@ The Ring of Dexterity raises only `attack_speed`.
   order) followed by the weapon's are copied onto the attack, then each one's
   `on_spawn(attack)` runs. On every hit, the damage goes through each strategy's
   `modify_hit_damage(attack, target, damage)` before `take_damage`. Strategies
-  keep no state; per-attack state belongs on the `Attack`. No item has an attack
-  strategy yet: real ones are planned after the rest of the plan is done.
+  keep no state; per-attack state belongs on the `Attack`. The first one in use is
+  `AttackTrailStrategy` on the Can: it adds a particle scene
+  (`crackle_trail.tscn`) as a child of each attack, which disappears with it. See the [adding items guide](guides/adding-items.md#attack-strategies-the-can-as-a-worked-example).
 
 The player's swing is instant: the player does not use `windup_time`. Melee
 enemies read windup and recovery through `Enemy.get_windup_time()` and

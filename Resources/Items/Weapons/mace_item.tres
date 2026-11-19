@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ccsn50ud2bwam" path="res://Assets/3D/asset_scenes/weapons/morningstar.tscn" id="2_model"]
 [ext_resource type="Texture2D" uid="uid://d0ljkixp6qehv" path="res://Assets/Easter eggs/MindBogglingEffects.png" id="3_icon"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_re0kv"]
-[ext_resource type="Resource" path="res://Resources/Weapons/mace_weapon.tres" id="4_weapon"]
+[ext_resource type="Resource" uid="uid://dgjcyi3cwdxjv" path="res://Resources/Weapons/mace_weapon.tres" id="4_weapon"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="5_placement"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="6_profile"]
 

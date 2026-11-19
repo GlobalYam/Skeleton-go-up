@@ -40,8 +40,8 @@ slots replace and destroy, and identical items never merge.
 | --- | --- | --- |
 | `equipment_slot_type` | `EquipmentSlot.Type` | Hand, Head, Chest, Legs, Shoes, Ring 1, Ring 2, or NONE |
 
-Item bonuses are `StatBonusStrategy` entries in `strategies`, each with a `stat`
-and an `amount`, embedded in the item's `.tres`:
+Item bonuses are one `StatBonusStrategy` in `strategies`, embedded in the item's
+`.tres`. It lists every stat, 0 for the ones the item leaves alone:
 
 | `stat` | Gameplay |
 | --- | --- |
@@ -49,15 +49,14 @@ and an `amount`, embedded in the item's `.tres`:
 | `move_speed` | Added to move speed |
 | `attack` | Added to weapon damage |
 | `attack_speed` | Percent more attacks: shortens the weapon cooldown |
-| `attack_velocity` | Percent faster attack travel; not how often attacks come out |
+| `attack_velocity` | m/s added to attack travel speed (flat); not how often attacks come out |
 | `attack_size` | Multiplies the weapon's attack size |
 | `defence`, `crit_chance`, `crit_multi` | Displayed, not used |
 | `iframes`, `life_steal` | Hidden in sheet, not used |
 | `stance` | Works: damage shrugged off before a hit staggers; no sheet row |
 | `windup_time`, `recovery_time` | Existing stats, but no sheet row; only the gargoyle reads them. Weapons hold their own |
 
-`get_effective_stats()` adds up the item's `StatBonusStrategy` entries per stat,
-skipping zeros; the tooltip uses it. `get_slot_type_ord()` returns the enum value,
+`get_effective_stats()` returns the `StatBonusStrategy`'s stats that are not 0; the tooltip uses it. `get_slot_type_ord()` returns the enum value,
 used for sorting.
 
 ### `WeaponData`
@@ -143,7 +142,7 @@ hub's ring shop and kept outside the inventory, see [Rings](rings.md).
 | 11 | Shoes | Shoes | Move speed +2 | No | Yes | Yes |
 | 12 | Boots | Shoes | Move speed +1, Defence +2 | No | Yes | Yes |
 | 13 | Bottle | Off-hand | Max health +2, Life steal +0.1 | No | Yes | Yes |
-| 14 | Can | Off-hand | Move speed +2, Attack speed +2 | No | Yes | Yes |
+| 14 | Can | Off-hand | Attack speed +20, Attack velocity +50, crackle trail (`AttackTrailStrategy`) | No | Yes | Yes |
 | 15 | Sword | Main hand | None: weapon `sword_weapon` (damage 2) | No | **No** | Yes (wares shop, 4) |
 | 16 | Mace | Main hand | None: weapon `mace_weapon` (damage 4, wide, slow) | No | **No** | Yes (wares shop, 6) |
 

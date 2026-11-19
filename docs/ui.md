@@ -207,7 +207,7 @@ appears in normal play.
 - an `if equipped:` block with the stat difference when a bag item is hovered;
 - action hints.
 
-Effective stats combine the item's `StatBonusStrategy` entries with
+Effective stats combine the stats of the item's `StatBonusStrategy` with
 `InventoryItem.bonus_stats` (affixes). Affixes are not generated anywhere yet.
 Stats are formatted through `CharacterStats.format_key_value()`: `move_speed`
 and `crit_chance` are formatted as percentages. Move speed is actually a flat

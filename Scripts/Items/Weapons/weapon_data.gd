@@ -21,7 +21,7 @@ extends Resource
 @export var attack_distance := 1.5
 ## How fast the attack travels forward, in metres per second, on top of the wielder's velocity.
 ## Not attack speed: attack speed is how often the weapon attacks. The character's attack_velocity
-## stat raises it
+## stat is added to it (flat m/s)
 @export var attack_velocity := 1.0
 ## The attack is freed when it touches world geometry, for ranged attacks such as projectiles
 @export var destroy_on_environment := false

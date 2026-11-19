@@ -40,7 +40,7 @@ functionality is tracked in [Known problems](known-problems.md).
 `crit_chance`, `crit_multi`, `iframes`, `life_steal`, `stance`, `windup_time`,
 and `recovery_time`). Every int or float export on `CharacterStats` is a stat.
 `CharacterStats.stat_names()` reads the list from the script, so adding an export
-adds a stat to the sheet, tooltips, `StatBonusStrategy`'s dropdown, and the save.
+adds a stat to the sheet, tooltips, `StatBonusStrategy`'s list of fields, and the save.
 
 `StatsComponent` is a node on the player and on every enemy, reached as
 `player.stats` or `enemy.stats`. It holds two sheets:

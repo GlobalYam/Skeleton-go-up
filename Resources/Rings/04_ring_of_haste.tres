@@ -5,15 +5,28 @@
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_strategy"]
 [ext_resource type="Texture2D" uid="uid://c0d4y7g3rbqsr" path="res://Assets/2D/UI/Rings/ring_of_haste.png" id="4_icon"]
 
-[sub_resource type="Resource" id="StatBonusStrategy_level"]
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("2_bonus")
-stat = "move_speed"
-amount = 0.5
+max_health = 0.0
+move_speed = 0.5
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
 
 [resource]
 script = ExtResource("1_ring")
 id = "haste"
 ring_name = "Ring of Haste"
 description = "Every level runs a little faster, and dashes come back sooner."
-strategies = Array[ExtResource("3_strategy")]([SubResource("StatBonusStrategy_level")])
+strategies = Array[ExtResource("3_strategy")]([SubResource("StatBonusStrategy_stats")])
 tier_icons = Array[Texture2D]([ExtResource("4_icon")])
