@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="8_5l5xe"]
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="8_aw0ps"]
 [ext_resource type="PackedScene" uid="uid://bx8wtey4trmrt" path="res://Assets/3D/asset_scenes/table.tscn" id="8_ddsb7"]
+[ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="8_x0bvk"]
 [ext_resource type="PackedScene" uid="uid://brscavlkk65rk" path="res://Assets/3D/asset_scenes/stool1.tscn" id="9_0arng"]
 [ext_resource type="PackedScene" uid="uid://cx8cp7fq6044l" path="res://Assets/3D/asset_scenes/railing.tscn" id="9_lssch"]
 [ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="9_x0bvk"]
@@ -117,7 +118,7 @@ visible = false
 
 [node name="wall" type="CSGBox3D" parent="_meshes" unique_id=1795579767]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.683899, 6.2711697, -6.7565184)
-material_override = ExtResource("7_3vuan")
+material_override = ExtResource("8_x0bvk")
 use_collision = true
 size = Vector3(28.514038, 12.54274, 2)
 
@@ -140,6 +141,30 @@ operation = 2
 radius = 2.0
 height = 22.125122
 sides = 16
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="_meshes/wall/CSGCylinder3D2" unique_id=1284391504]
+transform = Transform3D(1, 0, 0, 0, 1, 8.3518705e-23, 0, 0, 1, -18.562632, -5.979908, 5.088623)
+operation = 2
+radius = 1.4804688
+height = 22.125122
+sides = 16
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall/CSGCylinder3D2/CSGCylinder3D4" unique_id=1273269050]
+transform = Transform3D(1, 0, 0, 0, 1, 8.3518705e-23, 0, 0, 1, 0.016174316, 4.9369507, 1.5886245)
+operation = 2
+size = Vector3(2.9327393, 10.873901, 4.177246)
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="_meshes/wall/CSGCylinder3D2" unique_id=275186514]
+transform = Transform3D(1, 0, 0, 0, 1, 8.3518705e-23, 0, 0, 1, -8.525467, -5.979908, 5.088623)
+operation = 2
+radius = 1.4804688
+height = 22.125122
+sides = 16
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall/CSGCylinder3D2/CSGCylinder3D5" unique_id=166157299]
+transform = Transform3D(1, 0, 0, 0, 1, 8.3518705e-23, 0, 0, 1, 0.016174316, 4.9369507, 1.5886245)
+operation = 2
+size = Vector3(2.9327393, 10.873901, 4.177246)
 
 [node name="_background" type="Node3D" parent="_meshes" unique_id=799933681]
 
@@ -177,7 +202,7 @@ size = Vector3(3.98, 0.365, 8.15753)
 
 [node name="wall" type="CSGBox3D" parent="_meshes/_background" unique_id=1621026149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7175293, 2.825872, -23.199215)
-material_override = ExtResource("7_3vuan")
+material_override = ExtResource("8_x0bvk")
 use_collision = true
 size = Vector3(73.83508, 21.32, 5)
 
