@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="10_mu0yg"]
 [ext_resource type="PackedScene" uid="uid://c00h8kfetiv2f" path="res://Scenes/Characters/Props/pot_04_prop.tscn" id="11_35tjp"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="12_6dy1q"]
+[ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="12_yccyv"]
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="14_yccyv"]
 [ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="15_y1f53"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="16_ax7tm"]
@@ -92,6 +93,38 @@ shadow_mesh = SubResource("ArrayMesh_3w0yl")
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_yuorg"]
 data = PackedVector3Array(14.472099, 0, -22.841599, -14.945, 10, -22.841599, -14.945, 0, -22.841599, 14.472099, 0, -22.841599, 14.472099, 10, -22.841599, -14.945, 10, -22.841599, -14.945, 0, -22.841599, -14.945, 10, 13.370299, -14.945, 0, 13.370299, -14.945, 0, -22.841599, -14.945, 10, -22.841599, -14.945, 10, 13.370299, 14.472099, 0, -21.841599, -13.945, 10, -21.841599, 14.472099, 10, -21.841599, 14.472099, 0, -21.841599, -13.945, 0, -21.841599, -13.945, 10, -21.841599, -13.945, 0, -21.841599, -13.945, 10, 13.370299, -13.945, 10, -21.841599, -13.945, 0, -21.841599, -13.945, 0, 13.370299, -13.945, 10, 13.370299, -14.945, 0, 13.370299, -13.945, 0, -21.841599, -14.945, 0, -22.841599, -14.945, 0, 13.370299, -13.945, 0, 13.370299, -13.945, 0, -21.841599, -14.945, 0, -22.841599, -13.945, 0, -21.841599, 14.472099, 0, -21.841599, -14.945, 0, -22.841599, 14.472099, 0, -21.841599, 14.472099, 0, -22.841599, 14.472099, 0, -22.841599, 14.472099, 10, -21.841599, 14.472099, 10, -22.841599, 14.472099, 0, -22.841599, 14.472099, 0, -21.841599, 14.472099, 10, -21.841599, -14.945, 10, 13.370299, -13.945, 0, 13.370299, -14.945, 0, 13.370299, -14.945, 10, 13.370299, -13.945, 10, 13.370299, -13.945, 0, 13.370299)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r2p83"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xa68d"]
+_surfaces = [{
+"aabb": AABB(-14.945026, 0, -22.841606, 29.417154, 10, 36.211933),
+"format": 34359742465,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAAACAAQABAACAAUAAQAAAAYABgAAAAQABQAGAAQABwAGAAUABgAIAAkABwAIAAYABwAKAAgACwAKAAcACgALAAwADAALAA0ADgANAAsABwAPAAsABwAQAA8AEQAQAAcAEQASABAAEwASABEAFAASABMAFAATABUAEQAWABMAFwAWABEA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("1B5vwQAAAADb7FVB1B5vwQAAAACcu7bB1B5vwQAAIEHb7FVB1B5vwQAAIEGcu7bB1B5fwQAAAADb7FVB1B5fwQAAIEHb7FVB1B5fwQAAAACcu67B1B5fwQAAIEGcu67BiewpwbEnlkCcu67BkNwtwQAAAACcu67B/MENwfMytECcu67BOP3qQNmMIECcu67BTYzowJK3j0Ccu67B6GbmwAAAAACcu67BKN3mQAAAAACcu67BuVDuQAgAkUCcu67BmI8PQSems0Ccu67B1o1nQQAAIEGcu67Bb/4sQenckkCcu67B1o1nQQAAAACcu67BpsEuQY3lnz+cu67BZWovQQAAAACcu67B1o1nQQAAAACcu7bB1o1nQQAAIEGcu7bB")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_kb5vo"]
+resource_name = "06_combat_room_04_combat_room_v01_Plane_001_001"
+_surfaces = [{
+"aabb": AABB(-14.945026, 0, -22.841606, 29.417154, 10, 36.211933),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/"),
+"format": 34359742487,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABwAFAAQACAAFAAcACAAHAAkABAAGAAoACgAGAAsACgALAAwADQAOAAwADwAMAA4AEAAMAA8ADAAQAAoACgAQABEACgARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMA"),
+"material": SubResource("StandardMaterial3D_r2p83"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("1B5vwQAAAADb7FVB1B5vwQAAAACcu7bB1B5vwQAAIEHb7FVB1B5vwQAAIEGcu7bB1o1nQQAAIEGcu67Bb/4sQenckkCcu67BmI8PQSems0Ccu67B1o1nQQAAAACcu67BpsEuQY3lnz+cu67BZWovQQAAAACcu67B1B5fwQAAIEGcu67BuVDuQAgAkUCcu67BOP3qQNmMIECcu67BKN3mQAAAAACcu67B6GbmwAAAAACcu67BTYzowJK3j0Ccu67B/MENwfMytECcu67BiewpwbEnlkCcu67B1B5fwQAAAACcu67BkNwtwQAAAACcu67B1B5fwQAAIEGcu67B1B5fwQAAAACcu67B1B5fwQAAIEHb7FVB1B5fwQAAAADb7FVB1B5vwQAAAACcu7bB1B5vwQAAAADb7FVB1B5fwQAAAACcu67B1B5fwQAAAADb7FVB1o1nQQAAIEGcu7bB1o1nQQAAAACcu7bB1o1nQQAAIEGcu67B1o1nQQAAAACcu67B1B5vwQAAAADb7FVB1B5vwQAAIEHb7FVB1B5fwQAAAADb7FVB1B5fwQAAIEHb7FVBAAD/f////78AAP9/////vwAA/3////+/AAD/f////7//f/9/////P/9//3////8//3//f////z//f/9/////P/9//3////8//3//f////z//f/9/////P/9//3////8//3//f////z//f/9/////P/9//3////8//3//f////z//f/9/////P/9//3////8//3//f////z//f/9/////P////3////+/////f////7////9/////v////3////+//38AAP///7//fwAA////v/9/AAD///+//38AAP///7////9/////v////3////+/////f////7////9/////v/9//3////8//3//f////z//f/9/////P/9//3////8/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_xa68d")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5i1x"]
 
@@ -266,6 +299,7 @@ mesh = SubResource("ArrayMesh_lei63")
 shape = SubResource("ConcavePolygonShape3D_53v4d")
 
 [node name="walls" type="MeshInstance3D" parent="04_combat_room_v01" unique_id=943419116]
+visible = false
 material_override = ExtResource("2_0jmyr")
 mesh = SubResource("ArrayMesh_2hbsh")
 
@@ -273,6 +307,10 @@ mesh = SubResource("ArrayMesh_2hbsh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="04_combat_room_v01/walls/StaticBody3D" unique_id=1309241059]
 shape = SubResource("ConcavePolygonShape3D_yuorg")
+
+[node name="walls2" type="MeshInstance3D" parent="04_combat_room_v01" unique_id=1132924439]
+material_override = ExtResource("12_yccyv")
+mesh = SubResource("ArrayMesh_kb5vo")
 
 [node name="on_wall_stones_002" type="MeshInstance3D" parent="04_combat_room_v01" unique_id=870839264]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.815588, -0.5, 0)
