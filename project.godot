@@ -15,7 +15,7 @@ run/main_scene="uid://qhl1dfc2uht3"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.7404891, 0.36721677, 0.3228406, 1)
 boot_splash/image="uid://d0ljkixp6qehv"
-config/icon="res://icon.svg"
+config/icon="uid://bljlpnr7a614m"
 config/windows_native_icon="res://Assets/2D/icons/game_icons.ico"
 
 [audio]
