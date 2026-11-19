@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://xyoqg1vditox"]
+
+[ext_resource type="Script" uid="uid://4tf6rw7bmj04" path="res://Scripts/Effects/attack_trail.gd" id="1_trail"]
+[ext_resource type="Texture2D" uid="uid://ca4vj8r6s8r8h" path="res://Assets/2D/Effects/crackle-Sheet.png" id="2_crackle"]
+
+[sub_resource type="ParticleProcessMaterial" id="Process_crackle"]
+emission_shape = 1
+emission_sphere_radius = 1.2
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.5
+gravity = Vector3(0, 0, 0)
+damping_min = 1.5
+damping_max = 3.0
+scale_min = 0.6
+color = Color(0.6, 1, 0.35, 1)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Material_crackle"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_crackle")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Quad_crackle"]
+material = SubResource("Material_crackle")
+size = Vector2(0.6, 0.6)
+
+[node name="CrackleTrail" type="GPUParticles3D" unique_id=1435999665]
+amount = 20
+amount_ratio = 0.665
+lifetime = 0.88
+speed_scale = 2.26
+explosiveness = 0.1
+randomness = 0.75
+process_material = SubResource("Process_crackle")
+draw_pass_1 = SubResource("Quad_crackle")
+script = ExtResource("1_trail")
