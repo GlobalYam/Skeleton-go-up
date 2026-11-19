@@ -46,16 +46,16 @@ shadow_mesh = SubResource("ArrayMesh_1pn6h")
 [sub_resource type="BoxShape3D" id="BoxShape3D_0avvt"]
 size = Vector3(0.45792767, 1.996644, 0.45457503)
 
-[node name="Node3D" type="Node3D" unique_id=636336998]
+[node name="log_straight" type="Node3D" unique_id=636336998]
 
-[node name="log_straight2" type="Node3D" parent="." unique_id=2036304562]
-
-[node name="log_straight" type="MeshInstance3D" parent="log_straight2" unique_id=862628395]
+[node name="log_straight" type="MeshInstance3D" parent="." unique_id=862628395]
 material_override = ExtResource("1_0sf85")
 mesh = SubResource("ArrayMesh_cvirw")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="log_straight2/log_straight" unique_id=2028924071]
+[node name="StaticBody3D" type="StaticBody3D" parent="log_straight" unique_id=2028924071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018155187, 0.998322, -0.014937893)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="log_straight2/log_straight/StaticBody3D" unique_id=1385647128]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="log_straight/StaticBody3D" unique_id=1385647128]
 shape = SubResource("BoxShape3D_0avvt")
+
+[node name="log_straight2" type="Node3D" parent="." unique_id=2036304562]

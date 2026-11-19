@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://71glepuja3mc"
-path.s3tc="res://.godot/imported/clouds_2.png-49872654ebe3b9809a5ee64e60d1aaaf.s3tc.ctex"
+uid="uid://c1fuwcrrcjkrk"
+path.s3tc="res://.godot/imported/noise_clouds.png-eaaf706ce4391c7926a9d9d301b833d7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/3D/import/fog/clouds_2.png"
-dest_files=["res://.godot/imported/clouds_2.png-49872654ebe3b9809a5ee64e60d1aaaf.s3tc.ctex"]
+source_file="res://Assets/3D/import/water_shader/noise_clouds.png"
+dest_files=["res://.godot/imported/noise_clouds.png-eaaf706ce4391c7926a9d9d301b833d7.s3tc.ctex"]
 
 [params]
 

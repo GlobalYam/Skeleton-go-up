@@ -9,13 +9,13 @@
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="7_3vuan"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="8_5l5xe"]
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="8_aw0ps"]
-[ext_resource type="PackedScene" uid="uid://dnkb853238dw6" path="res://Assets/3D/asset_scenes/dungeon_door.tscn" id="9_5l5xe"]
 [ext_resource type="PackedScene" uid="uid://cx8cp7fq6044l" path="res://Assets/3D/asset_scenes/railing.tscn" id="9_lssch"]
+[ext_resource type="PackedScene" uid="uid://bw8dnbsjnvgjk" path="res://Assets/3D/asset_scenes/log_straight.tscn" id="10_atvvw"]
 [ext_resource type="PackedScene" uid="uid://chryc7dp0cbnm" path="res://Assets/3D/asset_scenes/crate.tscn" id="11_w1w1e"]
 [ext_resource type="PackedScene" uid="uid://cdgowlq4knoc0" path="res://Assets/3D/asset_scenes/cratelong.tscn" id="12_gamcy"]
 [ext_resource type="PackedScene" uid="uid://b7dksue5eyrtg" path="res://Assets/3D/asset_scenes/planks.tscn" id="12_lssch"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_to8yd"]
+[ext_resource type="PackedScene" uid="uid://bo75euynb2mxf" path="res://Assets/3D/asset_scenes/dungeon_door_hingeless.tscn" id="14_atvvw"]
+[ext_resource type="PackedScene" uid="uid://bl4dc1kyq0l26" path="res://Assets/3D/asset_scenes/combat_11_water.tscn" id="15_gamcy"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_5l5xe"]
 
@@ -64,16 +64,16 @@ transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -1.6, 2.5, 0.18)
 [node name="_level" type="Node3D" parent="_meshes" unique_id=2035651916]
 
 [node name="floor" type="CSGBox3D" parent="_meshes/_level" unique_id=2046629543]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.700012, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.700012, -3.7087479, 0)
 material_override = ExtResource("6_pw4l4")
 use_collision = true
-size = Vector3(16, 1, 15)
+size = Vector3(16, 7.4174957, 15)
 
 [node name="floor2" type="CSGBox3D" parent="_meshes/_level" unique_id=1529112327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7999878, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7999878, -3.7094498, 0)
 material_override = ExtResource("6_pw4l4")
 use_collision = true
-size = Vector3(17, 1, 15)
+size = Vector3(17, 7.4188995, 15)
 
 [node name="floor3" type="CSGBox3D" parent="_meshes/_level" unique_id=1124575869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.200012, -0.5, 0)
@@ -89,23 +89,29 @@ material_override = ExtResource("7_3vuan")
 use_collision = true
 size = Vector3(13, 0.3, 8)
 
+[node name="floor4" type="CSGBox3D" parent="_meshes/_level" unique_id=821835779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0307655, -7.9233484, -17.958542)
+material_override = ExtResource("6_pw4l4")
+use_collision = true
+size = Vector3(63.466057, 1, 50.91104)
+
 [node name="_setdressing" type="Node3D" parent="_meshes" unique_id=490925873]
 
 [node name="wall" type="CSGBox3D" parent="_meshes/_setdressing" unique_id=1795579767]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.683899, 6.2700176, -6.5135374)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.683899, 6.2711697, -6.7565184)
 material_override = ExtResource("7_3vuan")
 use_collision = true
-size = Vector3(29, 12.545044, 2)
+size = Vector3(28.514038, 12.54274, 2)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="_meshes/_setdressing/wall" unique_id=212950128]
-transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 7.0000005, 2.2274783, -9.526699)
+transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 6.75702, 2.226326, -9.526699)
 operation = 2
 radius = 2.0
 height = 22.125122
 sides = 16
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_meshes/_setdressing/wall" unique_id=1447413113]
-transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 7, 2.227478, -2.5680313)
+transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 6.757019, 2.226326, -2.5680313)
 radius = 2.875
 height = 5.5424805
 sides = 16
@@ -117,211 +123,179 @@ radius = 2.0
 height = 22.125122
 sides = 16
 
-[node name="PlanksAsset4" parent="_meshes/_setdressing" unique_id=434487202 instance=ExtResource("12_lssch")]
+[node name="Pier_1" parent="_meshes/_setdressing" unique_id=434487202 instance=ExtResource("12_lssch")]
 transform = Transform3D(-4.3255363, 1.721459e-07, -8.30175e-08, -1.8907524e-07, 0, 1.8992194, 3.7815042e-07, 1.9691195, -3.118572e-15, 14.854013, -0.7814414, -1.7401665)
 
-[node name="PlanksAsset5" parent="_meshes/_setdressing/PlanksAsset4" unique_id=109089451 instance=ExtResource("12_lssch")]
+[node name="PlanksAsset5" parent="_meshes/_setdressing/Pier_1" unique_id=109089451 instance=ExtResource("12_lssch")]
 transform = Transform3D(-1, -3.9797587e-08, -3.8384833e-08, 1.9204035e-07, -1, 1.4224634e-14, -1.9910837e-07, -3.962016e-15, 1, -0.0011746883, 1.4148707, 0)
 
-[node name="PlanksAsset2" parent="_meshes/_setdressing/PlanksAsset4/PlanksAsset5" unique_id=701674436 instance=ExtResource("12_lssch")]
+[node name="PlanksAsset2" parent="_meshes/_setdressing/Pier_1/PlanksAsset5" unique_id=701674436 instance=ExtResource("12_lssch")]
 transform = Transform3D(-1.0069985, 0.045267645, -1.7763568e-15, -0.101417854, -0.99743205, 8.4703295e-22, -1.4210855e-14, -3.9968025e-15, 1.0000001, -0.06422353, 3.8350768, 0.01444608)
 
-[node name="PlanksAsset3" parent="_meshes/_setdressing/PlanksAsset4/PlanksAsset5" unique_id=1098875927 instance=ExtResource("12_lssch")]
+[node name="PlanksAsset3" parent="_meshes/_setdressing/Pier_1/PlanksAsset5" unique_id=1098875927 instance=ExtResource("12_lssch")]
 transform = Transform3D(0.99999166, -0.0024495109, -0.04562763, 0.0045201764, 1.2050544, 5.6279696e-09, 0.0456749, -0.000111889254, 0.99895877, 0.029736757, 2.3281665, 0.0144461095)
 
-[node name="railing" parent="_meshes/_setdressing/PlanksAsset4/PlanksAsset5" unique_id=22384346 instance=ExtResource("9_lssch")]
+[node name="railing" parent="_meshes/_setdressing/Pier_1/PlanksAsset5" unique_id=22384346 instance=ExtResource("9_lssch")]
 transform = Transform3D(0.87098724, -3.2967549e-09, 0, 3.3881318e-21, 2.146702e-16, -0.4810235, 6.011702e-08, 0.119092144, 1.05879093e-22, 0.75255656, 3.46001, 0.20512116)
 
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset4/PlanksAsset5/railing" unique_id=2143473548 instance=ExtResource("9_lssch")]
+[node name="railing2" parent="_meshes/_setdressing/Pier_1/PlanksAsset5/railing" unique_id=2143473548 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
 
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset4/PlanksAsset5/railing" unique_id=687716908 instance=ExtResource("9_lssch")]
+[node name="railing3" parent="_meshes/_setdressing/Pier_1/PlanksAsset5/railing" unique_id=687716908 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
 
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset4/PlanksAsset5" unique_id=1491442588 instance=ExtResource("9_lssch")]
+[node name="railing2" parent="_meshes/_setdressing/Pier_1/PlanksAsset5" unique_id=1491442588 instance=ExtResource("9_lssch")]
 transform = Transform3D(0.87098724, -3.2967549e-09, 0, 5.9292306e-21, 2.146702e-16, -0.4810235, 6.011702e-08, 0.119092144, 1.05879074e-22, -0.73177767, 3.459086, 0.20512113)
 
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset4/PlanksAsset5/railing2" unique_id=1538105980 instance=ExtResource("9_lssch")]
+[node name="railing2" parent="_meshes/_setdressing/Pier_1/PlanksAsset5/railing2" unique_id=1538105980 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
 
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset4/PlanksAsset5/railing2" unique_id=554895050 instance=ExtResource("9_lssch")]
+[node name="railing3" parent="_meshes/_setdressing/Pier_1/PlanksAsset5/railing2" unique_id=554895050 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
 
-[node name="PlanksAsset2" parent="_meshes/_setdressing/PlanksAsset4" unique_id=574830875 instance=ExtResource("12_lssch")]
+[node name="PlanksAsset2" parent="_meshes/_setdressing/Pier_1" unique_id=574830875 instance=ExtResource("12_lssch")]
 transform = Transform3D(-1.0069985, 0.04526765, -1.7763568e-15, -0.10141786, -0.997432, 0, -1.4612675e-14, -3.5077527e-15, 1.0000001, -0.08031082, 3.8350787, 0.01444608)
 
-[node name="PlanksAsset3" parent="_meshes/_setdressing/PlanksAsset4" unique_id=1313716302 instance=ExtResource("12_lssch")]
+[node name="PlanksAsset3" parent="_meshes/_setdressing/Pier_1" unique_id=1313716302 instance=ExtResource("12_lssch")]
 transform = Transform3D(0.99999166, -0.0024495109, -0.04562763, 0.0045201764, 1.2050544, 5.62797e-09, 0.0456749, -0.000111889254, 0.99895877, 0.029919624, 2.3281674, 0.0144461095)
 
-[node name="railing" parent="_meshes/_setdressing/PlanksAsset4" unique_id=919554094 instance=ExtResource("9_lssch")]
+[node name="railing" parent="_meshes/_setdressing/Pier_1" unique_id=919554094 instance=ExtResource("9_lssch")]
 transform = Transform3D(0.87098724, -3.2967549e-09, 0, -5.684342e-14, 2.1467023e-16, -0.4810235, 6.011702e-08, 0.119092144, -8.4703295e-22, 0.7266798, 3.7188454, 0.20512122)
 
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset4/railing" unique_id=1305018298 instance=ExtResource("9_lssch")]
+[node name="railing2" parent="_meshes/_setdressing/Pier_1/railing" unique_id=1305018298 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
 
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset4/railing" unique_id=1945582061 instance=ExtResource("9_lssch")]
+[node name="railing3" parent="_meshes/_setdressing/Pier_1/railing" unique_id=1945582061 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
 
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset4" unique_id=1160556768 instance=ExtResource("9_lssch")]
+[node name="railing2" parent="_meshes/_setdressing/Pier_1" unique_id=1160556768 instance=ExtResource("9_lssch")]
 transform = Transform3D(0.87098724, -3.2967549e-09, 0, -5.684342e-14, 2.1467023e-16, -0.4810235, 6.011702e-08, 0.119092144, -8.4703295e-22, -0.7527211, 3.7188458, 0.20512116)
 
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset4/railing2" unique_id=525329231 instance=ExtResource("9_lssch")]
+[node name="railing2" parent="_meshes/_setdressing/Pier_1/railing2" unique_id=525329231 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
 
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset4/railing2" unique_id=1496057695 instance=ExtResource("9_lssch")]
+[node name="railing3" parent="_meshes/_setdressing/Pier_1/railing2" unique_id=1496057695 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
 
-[node name="dock_pilings3" type="CSGBox3D" parent="_meshes/_setdressing/PlanksAsset4" unique_id=1525129522]
-transform = Transform3D(-1.0105427e-08, -1.0105424e-08, -0.23118521, -0.50784117, 2.7745388e-15, 2.219845e-08, -1.0060377e-15, 0.5265321, -2.3015454e-08, -0.9115844, 4.249288, -0.033592314)
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
+[node name="log_straight" parent="_meshes/_setdressing/Pier_1" unique_id=636336998 instance=ExtResource("10_atvvw")]
+transform = Transform3D(-0.4209926, -5.0775082e-08, 3.6804337e-08, 8.0847585e-08, 1.3940771e-14, 0.924788, -4.1911576e-08, 2.645582, 3.664027e-15, -0.9063835, -2.2359915, -3.6097279)
 
-[node name="floor5" type="CSGBox3D" parent="_meshes/_setdressing/PlanksAsset4/dock_pilings3" unique_id=253368458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.784452, 0, 9.536743e-07)
-material_override = ExtResource("7_3vuan")
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
+[node name="log_straight3" parent="_meshes/_setdressing/Pier_1/log_straight" unique_id=1181029872 instance=ExtResource("10_atvvw")]
+transform = Transform3D(1, -7.803796e-15, -7.803796e-15, -1.4141447e-15, 1, 1.009742e-28, 7.803796e-15, 8.077936e-28, 0.9999998, 0, 0, 3.7053149)
 
-[node name="floor4" type="CSGBox3D" parent="_meshes/_setdressing/PlanksAsset4/dock_pilings3" unique_id=953049380]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0206194, 0, 0)
-material_override = ExtResource("7_3vuan")
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
+[node name="log_straight3" parent="_meshes/_setdressing/Pier_1/log_straight/log_straight3" unique_id=916833395 instance=ExtResource("10_atvvw")]
+transform = Transform3D(1, -7.803796e-15, -7.8037976e-15, -1.4141444e-15, 1, 1.2621774e-28, 7.8037925e-15, 1.6155871e-27, 0.99999976, 0, 0, 3.3111284)
 
-[node name="dock_pilings" type="CSGBox3D" parent="_meshes/_setdressing" unique_id=1583238463]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.766516, -0.9303064, -7.667669)
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="floor5" type="CSGBox3D" parent="_meshes/_setdressing/dock_pilings" unique_id=1321455843]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.784452, 0, 9.536743e-07)
-material_override = ExtResource("7_3vuan")
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="floor4" type="CSGBox3D" parent="_meshes/_setdressing/dock_pilings" unique_id=664958276]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0206194, 0, 0)
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="dock_pilings2" type="CSGBox3D" parent="_meshes/_setdressing" unique_id=1423120952]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.515491, -0.9303064, -7.667669)
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="floor5" type="CSGBox3D" parent="_meshes/_setdressing/dock_pilings2" unique_id=423145368]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.784452, 0, 9.536743e-07)
-material_override = ExtResource("7_3vuan")
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="floor4" type="CSGBox3D" parent="_meshes/_setdressing/dock_pilings2" unique_id=449541656]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0206194, 0, 0)
-material_override = ExtResource("7_3vuan")
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="PlanksAsset" parent="_meshes/_setdressing" unique_id=2909432 instance=ExtResource("12_lssch")]
-transform = Transform3D(-1.3108733e-07, -2.0131476, 0, -1.3108733e-07, 0, 1.8992192, -2.9989285, 8.799747e-08, -8.30175e-08, -3.0692072, -0.8665074, 0.026159763)
-
-[node name="PlanksAsset2" parent="_meshes/_setdressing/PlanksAsset" unique_id=1952651014 instance=ExtResource("12_lssch")]
-transform = Transform3D(-1.0069985, 0.04526764, -1.7763568e-15, -0.10141786, -0.9974321, 0, -1.4210855e-14, -4.2188475e-15, 1.0000001, -0.13833816, 3.8350768, 0.01444605)
-
-[node name="PlanksAsset3" parent="_meshes/_setdressing/PlanksAsset" unique_id=550898435 instance=ExtResource("12_lssch")]
-transform = Transform3D(0.99999166, -0.0024495106, -0.04562763, 0.0045201764, 1.2050544, 5.62797e-09, 0.0456749, -0.000111889254, 0.99895877, -0.09337102, 2.328167, 0.01444608)
-
-[node name="railing" parent="_meshes/_setdressing/PlanksAsset" unique_id=1001662596 instance=ExtResource("9_lssch")]
-transform = Transform3D(0.87098724, -3.2967546e-09, 0, 0, 2.1467018e-16, -0.4810235, 6.011702e-08, 0.119092144, 1.0587912e-22, 0.6417696, 3.7188454, 0.20512116)
-
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset/railing" unique_id=2036267857 instance=ExtResource("9_lssch")]
-transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
-
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset/railing" unique_id=1358141356 instance=ExtResource("9_lssch")]
-transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
-
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset" unique_id=601247385 instance=ExtResource("9_lssch")]
-transform = Transform3D(0.87098724, -3.2967546e-09, 0, 0, 2.1467018e-16, -0.4810235, 6.011702e-08, 0.119092144, 1.0587912e-22, -0.60109663, 3.7188454, 0.2051211)
-
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset/railing2" unique_id=1316586057 instance=ExtResource("9_lssch")]
-transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
-
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset/railing2" unique_id=1077363374 instance=ExtResource("9_lssch")]
-transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
-
-[node name="floor4" type="CSGBox3D" parent="_meshes/_setdressing/PlanksAsset" unique_id=1975636698]
-transform = Transform3D(-1.4575669e-08, -1.4575668e-08, -0.33345243, -0.4967346, 9.491035e-16, 2.1712959e-08, -1.0060373e-15, 0.52653223, -2.3015454e-08, -0.8230856, 4.1581516, 0.046285003)
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="floor5" type="CSGBox3D" parent="_meshes/_setdressing/PlanksAsset/floor4" unique_id=417788495]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.9901915)
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="floor4" type="CSGBox3D" parent="_meshes/_setdressing/PlanksAsset/floor4/floor5" unique_id=2079411522]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.497377, 0, 0)
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="floor4" type="CSGBox3D" parent="_meshes/_setdressing/PlanksAsset/floor4" unique_id=1335592351]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.497377, 0, 0)
-material_override = ExtResource("7_3vuan")
-use_collision = true
-size = Vector3(0.5, 6, 0.5)
-
-[node name="PlanksAsset2" parent="_meshes/_setdressing" unique_id=708489615 instance=ExtResource("12_lssch")]
+[node name="Pier_2" parent="_meshes/_setdressing" unique_id=708489615 instance=ExtResource("12_lssch")]
 transform = Transform3D(-4.3255363, 1.721459e-07, -8.30175e-08, -1.8907524e-07, 0, 1.8992194, 3.7815042e-07, 1.9691195, -3.118572e-15, -15.709606, -0.8665074, -16.035025)
 
-[node name="PlanksAsset2" parent="_meshes/_setdressing/PlanksAsset2" unique_id=481054969 instance=ExtResource("12_lssch")]
-transform = Transform3D(-1.0069985, 0.04526765, -1.7763568e-15, -0.10141786, -0.997432, 0, -1.4612675e-14, -3.5077527e-15, 1.0000001, -0.08031082, 3.8350787, 0.01444608)
+[node name="PlanksAsset4" parent="_meshes/_setdressing/Pier_2" unique_id=171306941 instance=ExtResource("12_lssch")]
+transform = Transform3D(-1, -3.9797587e-08, -3.8384833e-08, 1.9204035e-07, -1, 1.4224634e-14, -1.9910837e-07, -3.962016e-15, 1, -0.0011746883, 1.4148712, 0)
 
-[node name="PlanksAsset3" parent="_meshes/_setdressing/PlanksAsset2" unique_id=2087274338 instance=ExtResource("12_lssch")]
-transform = Transform3D(0.99999166, -0.0024495109, -0.04562763, 0.0045201764, 1.2050544, 5.62797e-09, 0.0456749, -0.000111889254, 0.99895877, 0.029919624, 2.3281674, 0.0144461095)
-
-[node name="railing" parent="_meshes/_setdressing/PlanksAsset2" unique_id=2088024539 instance=ExtResource("9_lssch")]
-transform = Transform3D(0.87098724, -3.2967549e-09, 0, -5.684342e-14, 2.1467023e-16, -0.4810235, 6.011702e-08, 0.119092144, -8.4703295e-22, 0.7266798, 3.7188454, 0.20512122)
-
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset2/railing" unique_id=153633719 instance=ExtResource("9_lssch")]
-transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
-
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset2/railing" unique_id=1917395602 instance=ExtResource("9_lssch")]
-transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
-
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset2" unique_id=457634853 instance=ExtResource("9_lssch")]
-transform = Transform3D(0.87098724, -3.2967549e-09, 0, -5.684342e-14, 2.1467023e-16, -0.4810235, 6.011702e-08, 0.119092144, -8.4703295e-22, -0.7527211, 3.7188458, 0.20512116)
-
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset2/railing2" unique_id=247826227 instance=ExtResource("9_lssch")]
-transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
-
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset2/railing2" unique_id=274341500 instance=ExtResource("9_lssch")]
-transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
-
-[node name="PlanksAsset3" parent="_meshes/_setdressing" unique_id=171306941 instance=ExtResource("12_lssch")]
-transform = Transform3D(4.3255363, 0, 8.30175e-08, -1.8907524e-07, 8.3395457e-22, 1.8992194, -2.842171e-14, -1.9691195, 1.03761926e-14, -15.704525, -0.8665074, -13.248975)
-
-[node name="PlanksAsset2" parent="_meshes/_setdressing/PlanksAsset3" unique_id=1663077237 instance=ExtResource("12_lssch")]
+[node name="PlanksAsset2" parent="_meshes/_setdressing/Pier_2/PlanksAsset4" unique_id=1663077237 instance=ExtResource("12_lssch")]
 transform = Transform3D(-1.0069985, 0.045267645, -1.7763568e-15, -0.101417854, -0.99743205, 8.4703295e-22, -1.4210855e-14, -3.9968025e-15, 1.0000001, -0.06422353, 3.8350768, 0.01444608)
 
-[node name="PlanksAsset3" parent="_meshes/_setdressing/PlanksAsset3" unique_id=2040603929 instance=ExtResource("12_lssch")]
+[node name="PlanksAsset3" parent="_meshes/_setdressing/Pier_2/PlanksAsset4" unique_id=2040603929 instance=ExtResource("12_lssch")]
 transform = Transform3D(0.99999166, -0.0024495109, -0.04562763, 0.0045201764, 1.2050544, 5.6279696e-09, 0.0456749, -0.000111889254, 0.99895877, 0.029736757, 2.3281665, 0.0144461095)
 
-[node name="railing" parent="_meshes/_setdressing/PlanksAsset3" unique_id=2055055539 instance=ExtResource("9_lssch")]
+[node name="railing" parent="_meshes/_setdressing/Pier_2/PlanksAsset4" unique_id=2055055539 instance=ExtResource("9_lssch")]
 transform = Transform3D(0.87098724, -3.2967549e-09, 0, 3.3881318e-21, 2.146702e-16, -0.4810235, 6.011702e-08, 0.119092144, 1.05879093e-22, 0.75255656, 3.46001, 0.20512116)
 
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset3/railing" unique_id=1865406742 instance=ExtResource("9_lssch")]
+[node name="railing2" parent="_meshes/_setdressing/Pier_2/PlanksAsset4/railing" unique_id=1865406742 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
 
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset3/railing" unique_id=1937626868 instance=ExtResource("9_lssch")]
+[node name="railing3" parent="_meshes/_setdressing/Pier_2/PlanksAsset4/railing" unique_id=1937626868 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
 
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset3" unique_id=640789583 instance=ExtResource("9_lssch")]
+[node name="railing2" parent="_meshes/_setdressing/Pier_2/PlanksAsset4" unique_id=640789583 instance=ExtResource("9_lssch")]
 transform = Transform3D(0.87098724, -3.2967549e-09, 0, 5.9292306e-21, 2.146702e-16, -0.4810235, 6.011702e-08, 0.119092144, 1.05879074e-22, -0.73177767, 3.459086, 0.20512113)
 
-[node name="railing2" parent="_meshes/_setdressing/PlanksAsset3/railing2" unique_id=517817812 instance=ExtResource("9_lssch")]
+[node name="railing2" parent="_meshes/_setdressing/Pier_2/PlanksAsset4/railing2" unique_id=517817812 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
 
-[node name="railing3" parent="_meshes/_setdressing/PlanksAsset3/railing2" unique_id=395948007 instance=ExtResource("9_lssch")]
+[node name="railing3" parent="_meshes/_setdressing/Pier_2/PlanksAsset4/railing2" unique_id=395948007 instance=ExtResource("9_lssch")]
 transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
+
+[node name="PlanksAsset2" parent="_meshes/_setdressing/Pier_2" unique_id=481054969 instance=ExtResource("12_lssch")]
+transform = Transform3D(-1.0069985, 0.04526765, -1.7763568e-15, -0.10141786, -0.997432, 0, -1.4612675e-14, -3.5077527e-15, 1.0000001, -0.08031082, 3.8350787, 0.01444608)
+
+[node name="PlanksAsset3" parent="_meshes/_setdressing/Pier_2" unique_id=2087274338 instance=ExtResource("12_lssch")]
+transform = Transform3D(0.99999166, -0.0024495109, -0.04562763, 0.0045201764, 1.2050544, 5.62797e-09, 0.0456749, -0.000111889254, 0.99895877, 0.029919624, 2.3281674, 0.0144461095)
+
+[node name="railing" parent="_meshes/_setdressing/Pier_2" unique_id=2088024539 instance=ExtResource("9_lssch")]
+transform = Transform3D(0.87098724, -3.2967549e-09, 0, -5.684342e-14, 2.1467023e-16, -0.4810235, 6.011702e-08, 0.119092144, -8.4703295e-22, 0.7266798, 3.7188454, 0.20512122)
+
+[node name="railing2" parent="_meshes/_setdressing/Pier_2/railing" unique_id=153633719 instance=ExtResource("9_lssch")]
+transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
+
+[node name="railing3" parent="_meshes/_setdressing/Pier_2/railing" unique_id=1917395602 instance=ExtResource("9_lssch")]
+transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
+
+[node name="railing2" parent="_meshes/_setdressing/Pier_2" unique_id=457634853 instance=ExtResource("9_lssch")]
+transform = Transform3D(0.87098724, -3.2967549e-09, 0, -5.684342e-14, 2.1467023e-16, -0.4810235, 6.011702e-08, 0.119092144, -8.4703295e-22, -0.7527211, 3.7188458, 0.20512116)
+
+[node name="railing2" parent="_meshes/_setdressing/Pier_2/railing2" unique_id=247826227 instance=ExtResource("9_lssch")]
+transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
+
+[node name="railing3" parent="_meshes/_setdressing/Pier_2/railing2" unique_id=274341500 instance=ExtResource("9_lssch")]
+transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
+
+[node name="log_straight" parent="_meshes/_setdressing/Pier_2" unique_id=342871440 instance=ExtResource("10_atvvw")]
+transform = Transform3D(0.4209926, -4.759825e-07, -1.1765188e-07, -1.17651936e-07, 4.645637e-15, -0.92478794, 4.1911576e-08, 2.6455822, -1.1712734e-14, -0.9063833, 4.1304045, -3.6097279)
+
+[node name="log_straight4" parent="_meshes/_setdressing/Pier_2/log_straight" unique_id=155109182 instance=ExtResource("10_atvvw")]
+transform = Transform3D(0.25881907, 1.1368684e-13, 0.9659255, -1.780151e-15, 1.0000001, -1.3659575e-15, -0.9659255, -1.09812956e-13, 0.25881892, 0, 0, 6.716331)
+
+[node name="log_straight3" parent="_meshes/_setdressing/Pier_2/log_straight" unique_id=2027375387 instance=ExtResource("10_atvvw")]
+transform = Transform3D(-0.25881904, 1.8887005e-20, 0.9659255, -1.4141144e-15, 1, -9.62056e-21, -0.96592575, 1.3552527e-20, -0.25881895, 0, 0, 3.182849)
+
+[node name="log_straight2" parent="_meshes/_setdressing/Pier_2" unique_id=586037016 instance=ExtResource("10_atvvw")]
+transform = Transform3D(-0.4209926, -5.077508e-08, 3.6804337e-08, 8.084759e-08, 1.394077e-14, 0.92478794, -4.191158e-08, 2.645582, 3.664027e-15, 0.8909602, -2.2359915, -3.6097279)
+
+[node name="log_straight3" parent="_meshes/_setdressing/Pier_2/log_straight2" unique_id=116796113 instance=ExtResource("10_atvvw")]
+transform = Transform3D(1, -7.803796e-15, -7.803796e-15, -1.4141447e-15, 1, 1.009742e-28, 7.803796e-15, 8.077936e-28, 0.9999998, 0, 0, 3.7053149)
+
+[node name="log_straight3" parent="_meshes/_setdressing/Pier_2/log_straight2/log_straight3" unique_id=1157901410 instance=ExtResource("10_atvvw")]
+transform = Transform3D(1, -7.803796e-15, -7.8037976e-15, -1.4141444e-15, 1, 1.2621774e-28, 7.8037925e-15, 1.6155871e-27, 0.99999976, 1.3121831e-15, -1.4912215e-29, 3.1429818)
+
+[node name="Bridge" parent="_meshes/_setdressing" unique_id=2909432 instance=ExtResource("12_lssch")]
+transform = Transform3D(-1.3108733e-07, -2.0131476, 0, -1.3108733e-07, 0, 1.8992192, -2.9989285, 8.799747e-08, -8.30175e-08, -3.0692072, -0.8665074, 0.026159763)
+
+[node name="PlanksAsset2" parent="_meshes/_setdressing/Bridge" unique_id=1952651014 instance=ExtResource("12_lssch")]
+transform = Transform3D(-1.0069985, 0.04526764, -1.7763568e-15, -0.10141786, -0.9974321, 0, -1.4210855e-14, -4.2188475e-15, 1.0000001, -0.13833816, 3.8350768, 0.01444605)
+
+[node name="PlanksAsset3" parent="_meshes/_setdressing/Bridge" unique_id=550898435 instance=ExtResource("12_lssch")]
+transform = Transform3D(0.99999166, -0.0024495106, -0.04562763, 0.0045201764, 1.2050544, 5.62797e-09, 0.0456749, -0.000111889254, 0.99895877, -0.09337102, 2.328167, 0.01444608)
+
+[node name="railing" parent="_meshes/_setdressing/Bridge" unique_id=1001662596 instance=ExtResource("9_lssch")]
+transform = Transform3D(0.87098724, -3.2967546e-09, 0, 0, 2.1467018e-16, -0.4810235, 6.011702e-08, 0.119092144, 1.0587912e-22, 0.6417696, 3.7188454, 0.20512116)
+
+[node name="railing2" parent="_meshes/_setdressing/Bridge/railing" unique_id=2036267857 instance=ExtResource("9_lssch")]
+transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
+
+[node name="railing3" parent="_meshes/_setdressing/Bridge/railing" unique_id=1358141356 instance=ExtResource("9_lssch")]
+transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
+
+[node name="railing2" parent="_meshes/_setdressing/Bridge" unique_id=601247385 instance=ExtResource("9_lssch")]
+transform = Transform3D(0.87098724, -3.2967546e-09, 0, 0, 2.1467018e-16, -0.4810235, 6.011702e-08, 0.119092144, 1.0587912e-22, -0.60109663, 3.7188454, 0.2051211)
+
+[node name="railing2" parent="_meshes/_setdressing/Bridge/railing2" unique_id=1316586057 instance=ExtResource("9_lssch")]
+transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 2.3907566)
+
+[node name="railing3" parent="_meshes/_setdressing/Bridge/railing2" unique_id=1077363374 instance=ExtResource("9_lssch")]
+transform = Transform3D(1, 0, 1.7763568e-15, 0, 0.99999994, 0, -7.1054274e-15, 0, 1.0000001, -5.9604645e-08, 0, 4.788455)
+
+[node name="log_straight" parent="_meshes/_setdressing/Bridge" unique_id=378709645 instance=ExtResource("10_atvvw")]
+transform = Transform3D(-2.7391055e-08, -7.285507e-08, -0.62663424, -0.9334792, 4.7440033e-15, 4.0803673e-08, -1.890577e-15, 2.6318212, -4.325136e-08, 0.83193207, 1.0445535, -3.4366627)
+
+[node name="log_straight3" parent="_meshes/_setdressing/Bridge/log_straight" unique_id=1660201216 instance=ExtResource("10_atvvw")]
+transform = Transform3D(0.70710677, 1.009742e-28, -0.70710665, -1.2621775e-29, 1, 1.2621775e-29, 0.70710665, 1.6940659e-21, 0.70710677, -3.2064548, 0, 0)
+
+[node name="log_straight2" parent="_meshes/_setdressing/Bridge" unique_id=1404792542 instance=ExtResource("10_atvvw")]
+transform = Transform3D(1.0899839e-07, -7.285507e-08, 0.62663424, 0.9334792, 4.744003e-15, -9.5585776e-08, -1.4802878e-15, 2.631821, -8.557905e-09, -0.81930333, 3.9760077, -3.4366622)
+
+[node name="log_straight3" parent="_meshes/_setdressing/Bridge/log_straight2" unique_id=1424932968 instance=ExtResource("10_atvvw")]
+transform = Transform3D(1.3113416e-07, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 1.3113416e-07, -3.1116948, 4.8390066e-23, -4.6910962e-08)
 
 [node name="pillar_02" parent="_meshes/_setdressing" unique_id=518933795 instance=ExtResource("8_aw0ps")]
 transform = Transform3D(1, 0, 0, 0, 0.85135186, 0, 0, 0, 1, 11.733412, -0.55712116, -6.934984)
@@ -457,8 +431,12 @@ transform = Transform3D(-0.026095167, 0, -0.7164209, 0, 0.56250894, 0, 0.7164209
 
 [node name="_background" type="Node3D" parent="_meshes" unique_id=799933681]
 
+[node name="dungeon_door_hingeless" parent="_meshes/_background" unique_id=823163268 instance=ExtResource("14_atvvw")]
+transform = Transform3D(-3.496911e-07, 0, 5, 0, 4.196226, 0, -8, 0, -2.1855695e-07, -26.243319, -5.399558, -14.220303)
+
 [node name="sewer_water" type="CSGBox3D" parent="_meshes/_background" unique_id=366559749]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.945278, 6.815985, -13.582998)
+visible = false
 size = Vector3(3.98, 0.365, 6.067778)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_meshes/_background/sewer_water" unique_id=1184393958]
@@ -499,17 +477,25 @@ size = Vector3(10.38, 19.932, 5.915)
 [node name="Arch" parent="_meshes/_background/wall" unique_id=372379443 instance=ExtResource("8_5l5xe")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 10, 2.505702, -12.513624, 0.044664383)
 
-[node name="DungeonDoorClosed" parent="_meshes/_background/wall/Arch" unique_id=206758089 instance=ExtResource("9_5l5xe")]
-transform = Transform3D(1.2828438, 0, 0, 0, 0.71137005, 0, 0, 0, 0.5, -0.0114168525, 1.6047243, 0.010438681)
-
-[node name="water" type="MeshInstance3D" parent="_meshes/_background" unique_id=1190108666]
-transform = Transform3D(-1.2494801e-06, 0, 50.594112, 0, 34.952763, 0, -28.584772, 0, -2.2115387e-06, -5.9260445, -2.1636124, -20.48308)
-mesh = SubResource("PlaneMesh_to8yd")
+[node name="dungeon_door_hingeless2" parent="_meshes/_background/wall/Arch" unique_id=403265693 instance=ExtResource("14_atvvw")]
+transform = Transform3D(0.849, 0, 1.4206197e-08, 0, 0.415, 0, -9.2777395e-09, 0, 1.3, 0, 1.4122633, 0)
 
 [node name="FogVolume" type="FogVolume" parent="_meshes/_background" unique_id=1624885429]
 transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, -0.1145792, -0.9064479, -19.692795)
 size = Vector3(7.076518, 1.1198196, 5.268038)
 material = SubResource("FogMaterial_vv42t")
+
+[node name="combat_11_water_uv" parent="_meshes/_background" unique_id=1382297736 instance=ExtResource("15_gamcy")]
+
+[node name="opaque_for_foam_because_no_work_on_wall" type="CSGBox3D" parent="_meshes/_background" unique_id=883424616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.897562, -4.0114746, -21.211786)
+cast_shadow = 0
+size = Vector3(27.269226, 9.022949, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/_background/opaque_for_foam_because_no_work_on_wall" unique_id=1739678297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.657825, 0, 0)
+cast_shadow = 0
+size = Vector3(27.577759, 9.022949, 1)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 
