@@ -8,6 +8,8 @@ signal floor_changed(current_floor)
 @export var max_depth: int = 10
 @export var generation: RunGenerationConfig
 
+
+
 var current_floor: int = 1
 var current_depth: int = 1
 var current_room: RoomData
@@ -238,10 +240,11 @@ func _roll_weighted_type(depth: int) -> RoomData.RoomType:
 	if depth < 2:
 		return RoomData.RoomType.COMBAT
 	
-	var roll := randf()
-	if roll < 0.50:
+	var max_value: int = generation.combat_room_chance + generation.elite_room_chance + generation.random_treasure_chance
+	var roll := randi_range(0, max_value)
+	if roll < generation.combat_room_chance:
 		return RoomData.RoomType.COMBAT
-	elif roll < 0.50 + generation.random_treasure_chance:
+	elif roll < generation.combat_room_chance + generation.random_treasure_chance:
 		return RoomData.RoomType.TREASURE
 	return RoomData.RoomType.ELITE
 

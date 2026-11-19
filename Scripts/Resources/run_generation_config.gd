@@ -20,7 +20,7 @@ extends Resource
 
 ## Chance for an extra random treasure room in a normal slot.
 ## Set to 0.0 if the cadence must be exact.
-@export_range(0.0, 0.5, 0.01) var random_treasure_chance: float = 0.0
+@export var random_treasure_chance: int = 0
 
 @export_category("Room Overrides")
 ## Optional: force a specific boss resource instead of a random BOSS room.
@@ -28,3 +28,9 @@ extends Resource
 
 ## Optional: a special treasure room for the post-boss slot.
 @export var post_boss_treasure_override: RoomData
+
+@export_category("Room Chances")
+
+@export var combat_room_chance: int = 75
+
+@export var elite_room_chance: int = 25

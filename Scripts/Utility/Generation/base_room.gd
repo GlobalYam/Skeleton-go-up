@@ -89,7 +89,6 @@ func on_room_cleared() -> void:
 	if room_data == null or is_cleared:
 		return
 	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.DOOR)
-	is_cleared = true
 
 	_spawn_room_loot()
 	
@@ -98,7 +97,13 @@ func on_room_cleared() -> void:
 			enemy.queue_free()
 	
 	var choices = RunManager.get_next_choices(2)
+	if choices.has(room_data):
+		choices.clear()
+		print("Duplicate room, recalling function")
+		on_room_cleared()
+		return
 	var advances_floor: bool = RunManager.next_door_advances_floor
+	is_cleared = true
 	
 	if choices.is_empty():
 		push_error("BaseRoom: no next rooms were returned")
