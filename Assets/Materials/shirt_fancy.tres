@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://deqntde21pfgd"]
+
+[ext_resource type="Texture2D" uid="uid://b85jiq04554em" path="res://Assets/3D/import/Gear/Chest/shirt_fancy_Shirt_fancy_BaseColor.png" id="1_jmdsx"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_jmdsx")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0

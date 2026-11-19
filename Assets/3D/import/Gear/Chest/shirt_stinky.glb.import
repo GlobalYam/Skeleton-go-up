@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://11fnlxq6ccga"
+uid="uid://du4bh18hakjid"
 path="res://.godot/imported/shirt_stinky.glb-8068744cbb25eb97cfb7d58f0c33242f.scn"
 
 [deps]
@@ -29,7 +29,7 @@ meshes/create_shadow_meshes=true
 meshes/light_baking=1
 meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
-skins/use_named_skins=true
+skins/use_named_skins=false
 animation/import=true
 animation/fps=30
 animation/trimming=false
