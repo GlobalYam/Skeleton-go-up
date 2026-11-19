@@ -9,13 +9,17 @@
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="7_3vuan"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="8_5l5xe"]
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="8_aw0ps"]
+[ext_resource type="PackedScene" uid="uid://bx8wtey4trmrt" path="res://Assets/3D/asset_scenes/table.tscn" id="8_ddsb7"]
+[ext_resource type="PackedScene" uid="uid://brscavlkk65rk" path="res://Assets/3D/asset_scenes/stool1.tscn" id="9_0arng"]
 [ext_resource type="PackedScene" uid="uid://cx8cp7fq6044l" path="res://Assets/3D/asset_scenes/railing.tscn" id="9_lssch"]
+[ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="9_x0bvk"]
 [ext_resource type="PackedScene" uid="uid://bw8dnbsjnvgjk" path="res://Assets/3D/asset_scenes/log_straight.tscn" id="10_atvvw"]
 [ext_resource type="PackedScene" uid="uid://chryc7dp0cbnm" path="res://Assets/3D/asset_scenes/crate.tscn" id="11_w1w1e"]
 [ext_resource type="PackedScene" uid="uid://cdgowlq4knoc0" path="res://Assets/3D/asset_scenes/cratelong.tscn" id="12_gamcy"]
 [ext_resource type="PackedScene" uid="uid://b7dksue5eyrtg" path="res://Assets/3D/asset_scenes/planks.tscn" id="12_lssch"]
 [ext_resource type="PackedScene" uid="uid://bo75euynb2mxf" path="res://Assets/3D/asset_scenes/dungeon_door_hingeless.tscn" id="14_atvvw"]
 [ext_resource type="PackedScene" uid="uid://bl4dc1kyq0l26" path="res://Assets/3D/asset_scenes/combat_11_water.tscn" id="15_gamcy"]
+[ext_resource type="PackedScene" uid="uid://ccsn50ud2bwam" path="res://Assets/3D/asset_scenes/weapons/morningstar.tscn" id="19_x0bvk"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_5l5xe"]
 
@@ -96,6 +100,24 @@ use_collision = true
 size = Vector3(63.466057, 1, 50.91104)
 
 [node name="_setdressing" type="Node3D" parent="_meshes" unique_id=490925873]
+
+[node name="table" parent="_meshes/_setdressing" unique_id=1666878321 instance=ExtResource("8_ddsb7")]
+transform = Transform3D(1.9990625, 0, -0.045928888, 0, 1.5, 0, 0.061238505, 0, 1.4992967, 6.6747756, 1.9669533e-06, -5.526911)
+
+[node name="stool" parent="_meshes/_setdressing/table" unique_id=1657654627 instance=ExtResource("9_0arng")]
+transform = Transform3D(-0.34421054, 0, -0.6095234, 0, 0.93333316, 0, 0.8126982, 0, -0.45894748, -0.7167618, -1.9470847e-06, 1.262289)
+
+[node name="morningstar" parent="_meshes/_setdressing/table" unique_id=939930748 instance=ExtResource("19_x0bvk")]
+transform = Transform3D(-0.76592857, 0.38441232, 0.088568546, -0.48266944, -1.0157094, 0.2344034, 0.2090047, 0.15876898, 1.1183425, 1.2422762, 1.0524445, -0.16556144)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/_setdressing/table" unique_id=446217291]
+transform = Transform3D(0.46328434, 0, -0.5641134, 0, 0.8291226, 0, 0.41511923, 0, 0.6073911, -0.16763067, 1.0314252, 0.24455404)
+material_override = ExtResource("9_x0bvk")
+size = Vector3(0.045776367, 0.04156494, 0.37475586)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/_setdressing/table" unique_id=1788649248]
+transform = Transform3D(0.61972743, 0, 0.05700749, 0, 0.8291225, 0, -0.053850885, 0, 0.82699007, -0.39970183, 1.0033844, 0.12572718)
+size = Vector3(0.6020508, 0.01171875, 0.82470703)
 
 [node name="wall" type="CSGBox3D" parent="_meshes/_setdressing" unique_id=1795579767]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -26.683899, 6.2711697, -6.7565184)
