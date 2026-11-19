@@ -1,8 +1,12 @@
 [gd_scene format=3 uid="uid://bkqq1wkvpf7xm"]
 
 [ext_resource type="PackedScene" uid="uid://b120hukogyunq" path="res://Assets/3D/import/stairs/stair.fbx" id="1_0u3cl"]
+[ext_resource type="PackedScene" uid="uid://dkq1xs4ph8ygx" path="res://Assets/3D/import/stairs/stairs.glb" id="2_3cyd6"]
 
 [node name="stair" unique_id=2101410682 instance=ExtResource("1_0u3cl")]
+
+[node name="Cube_001" parent="." index="0" unique_id=487440389]
+visible = false
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." index="1" unique_id=1231775480]
 transform = Transform3D(1, 1.2524608e-09, 4.3255222e-10, -1.3248989e-09, 0.95005584, 0.3120793, -2.0085227e-11, -0.3120793, 0.95005584, -5.081232e-10, -0.5864083, -1.4029405)
@@ -15,3 +19,5 @@ transform = Transform3D(1, 1.7484552e-07, 3.82137e-15, -3.821371e-15, 4.371138e-
 visible = false
 use_collision = true
 size = Vector3(10, 0.62597656, 1.7961197)
+
+[node name="stairs" parent="." index="3" unique_id=1671862393 instance=ExtResource("2_3cyd6")]
