@@ -115,6 +115,30 @@ radius = 15.0
 height = 14.138184
 sides = 16
 
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_meshes/_set_dressing/wall_window" unique_id=1998779292]
+transform = Transform3D(1.1176183, -8.15624e-08, -8.15624e-08, 9.77053e-08, -4.07812e-08, 0.93296504, -9.77053e-08, -0.93296504, -4.078119e-08, -9.992963, -7.643743, -4.0242076)
+operation = 2
+radius = 1.36
+height = 119.581
+sides = 16
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/_set_dressing/wall_window" unique_id=1631744443]
+transform = Transform3D(1.1176183, -2.7018606e-07, -8.15624e-08, 9.77053e-08, -1.3509303e-07, 0.93296504, -9.77053e-08, -3.090568, -4.078119e-08, -9.992955, -9.640168, 1.8996315)
+operation = 2
+size = Vector3(2.7763672, 4.833496, 4.4970093)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_meshes/_set_dressing/wall_window" unique_id=1176495477]
+transform = Transform3D(1.1176183, -8.15624e-08, -8.15624e-08, 9.77053e-08, -4.07812e-08, 0.93296504, -9.77053e-08, -0.93296504, -4.078119e-08, 9.997388, -7.643741, -4.0242095)
+operation = 2
+radius = 1.36
+height = 119.581
+sides = 16
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/_set_dressing/wall_window" unique_id=1091368245]
+transform = Transform3D(1.1176183, -2.7018606e-07, -8.15624e-08, 9.77053e-08, -1.3509303e-07, 0.93296504, -9.77053e-08, -3.090568, -4.078119e-08, 9.9973955, -9.640166, 1.8996297)
+operation = 2
+size = Vector3(2.7763672, 4.833496, 4.4970093)
+
 [node name="banner" parent="_meshes/_set_dressing" unique_id=1898102527 instance=ExtResource("8_6uvc6")]
 transform = Transform3D(-1.7484555e-07, 0, 4, 0, 4, 0, -4, 0, -1.7484555e-07, -25.21384, -1.1164408, 14.318722)
 
