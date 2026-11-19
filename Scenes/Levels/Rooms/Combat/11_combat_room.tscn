@@ -142,27 +142,27 @@ radius = 2.0
 height = 22.125122
 sides = 16
 
-[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="_meshes/wall/CSGCylinder3D2" unique_id=1284391504]
-transform = Transform3D(1, 0, 0, 0, 1, 8.3518705e-23, 0, 0, 1, -18.562632, -5.979908, 5.088623)
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="_meshes/wall" unique_id=275186514]
+transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, -1.7684474, -2.862297, -8.547939)
 operation = 2
 radius = 1.4804688
 height = 22.125122
 sides = 16
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall/CSGCylinder3D2/CSGCylinder3D4" unique_id=1273269050]
-transform = Transform3D(1, 0, 0, 0, 1, 8.3518705e-23, 0, 0, 1, 0.016174316, 4.9369507, 1.5886245)
+[node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/wall" unique_id=166157299]
+transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, -1.7522731, -4.450922, -3.6109886)
 operation = 2
 size = Vector3(2.9327393, 10.873901, 4.177246)
 
-[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="_meshes/wall/CSGCylinder3D2" unique_id=275186514]
-transform = Transform3D(1, 0, 0, 0, 1, 8.3518705e-23, 0, 0, 1, -8.525467, -5.979908, 5.088623)
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="_meshes/wall" unique_id=1284391504]
+transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, -11.805613, -2.8622975, -8.547939)
 operation = 2
 radius = 1.4804688
 height = 22.125122
 sides = 16
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall/CSGCylinder3D2/CSGCylinder3D5" unique_id=166157299]
-transform = Transform3D(1, 0, 0, 0, 1, 8.3518705e-23, 0, 0, 1, 0.016174316, 4.9369507, 1.5886245)
+[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall" unique_id=1273269050]
+transform = Transform3D(1, -4.371139e-08, 4.371139e-08, 4.371139e-08, -4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, -11.789438, -4.450922, -3.6109886)
 operation = 2
 size = Vector3(2.9327393, 10.873901, 4.177246)
 
