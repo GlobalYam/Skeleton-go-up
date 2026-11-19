@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="8_pub14"]
 [ext_resource type="PackedScene" uid="uid://d2nltjg20fjik" path="res://Assets/3D/asset_scenes/skeleton_pose_1.tscn" id="8_wn6yb"]
 [ext_resource type="PackedScene" uid="uid://c00h8kfetiv2f" path="res://Scenes/Characters/Props/pot_04_prop.tscn" id="9_6uvc6"]
+[ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="9_rvg8j"]
 [ext_resource type="PackedScene" uid="uid://bkqq1wkvpf7xm" path="res://Assets/3D/asset_scenes/stair.tscn" id="9_wn6yb"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="11_ivt4p"]
 [ext_resource type="PackedScene" uid="uid://cx8cp7fq6044l" path="res://Assets/3D/asset_scenes/railing.tscn" id="12_os2cw"]
@@ -104,7 +105,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
 
 [node name="wall_window" type="CSGBox3D" parent="_meshes/_set_dressing" unique_id=1737026035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.69762e-06, 12.812466, 58.930492)
-material_override = ExtResource("11_ivt4p")
+material_override = ExtResource("9_rvg8j")
 use_collision = true
 size = Vector3(100, 84.62449, 5)
 
