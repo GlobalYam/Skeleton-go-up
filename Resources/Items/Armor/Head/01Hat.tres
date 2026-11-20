@@ -3,10 +3,16 @@
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_lqx3c"]
 [ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_uiim7"]
 [ext_resource type="PackedScene" uid="uid://c6366l0ggxnhq" path="res://Scenes/Items/Armor/Head/01hat.tscn" id="2_lmlbq"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_vcplh"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_da06y"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_vcplh"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+
+[sub_resource type="Resource" id="Resource_i74hi"]
+script = ExtResource("4_vcplh")
+max_value = 5.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("stat_bonus_strategy")
@@ -48,4 +54,6 @@ description = "A Green jesus hat"
 model = ExtResource("2_lmlbq")
 icon = ExtResource("1_uiim7")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+stat_rolls = Array[ExtResource("4_vcplh")]([SubResource("Resource_i74hi")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

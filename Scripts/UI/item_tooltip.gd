@@ -72,7 +72,7 @@ func _place_near(target: Vector2) -> void:
 		clampf(target.x, 0.0, maxf(0.0, screen.x - extent.x)),
 		clampf(target.y, 0.0, maxf(0.0, screen.y - extent.y)))
 
-func _build_stats(item: InventoryItem, context: Dictionary = {}) -> String:
+func _build_stats(item: InventoryItem, _context: Dictionary = {}) -> String:
 	var lines: Array[String] = []
 	var effective: Dictionary = item.get_effective_stats()
 	for key: StringName in CharacterStats.stat_names():
@@ -80,13 +80,14 @@ func _build_stats(item: InventoryItem, context: Dictionary = {}) -> String:
 		if is_zero_approx(amount):
 			continue
 		lines.append("%s : %s" % [CharacterStats.get_stat_label(key), CharacterStats.format_key_value(key, amount)])
-	var roll_line = _build_roll_line(item, context)
-	if not roll_line.is_empty():
-		if not lines.is_empty():
-			lines.append("")
-		lines.append(roll_line)
+	#var roll_line = _build_roll_line(item, _context)
+	#if not roll_line.is_empty():
+		#if not lines.is_empty():
+			#lines.append("")
+		#lines.append(roll_line)
 	return "\n".join(lines)
 
+# For a min and max showing line in the tooltip
 func _build_roll_line(item: InventoryItem, context: Dictionary = {}) -> String:
 	if not bool(context.get("show_rolls", true)):
 		return ""

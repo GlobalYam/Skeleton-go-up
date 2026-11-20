@@ -3,10 +3,26 @@
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://bvk7nthwk8x55" path="res://Assets/2D/UI/ItemIcons/glasses.PNG" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://bdx7n51tiqypf" path="res://Assets/3D/pickups/glasses.glb" id="3_model"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_nqwex"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_p7y7g"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_nqwex"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+
+[sub_resource type="Resource" id="Resource_rdsbo"]
+script = ExtResource("4_nqwex")
+stat = &"attack"
+min_value = 0.5
+max_value = 2.5
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_ix72t"]
+script = ExtResource("4_nqwex")
+stat = &"crit_chance"
+min_value = 10.0
+max_value = 25.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("stat_bonus_strategy")
@@ -48,4 +64,6 @@ description = "Now you can see where the weak spots are."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+stat_rolls = Array[ExtResource("4_nqwex")]([SubResource("Resource_rdsbo"), SubResource("Resource_ix72t")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -121,7 +121,7 @@ func get_pool(tags: Array[StringName], match_all: bool = true) -> Array[ItemData
 			out.append(item)
 	return out
 
-func pick_weighted(pool: Array[ItemData], count: int, rng: RandomNumberGenerator, exclude_ids: Array[ItemData] = []) -> Array[ItemData]:
+func pick_weighted(pool: Array[ItemData], count: int, rng: RandomNumberGenerator, exclude_ids: Array[String] = []) -> Array[ItemData]:
 	var remaining: Array[ItemData] = []
 	for item in pool:
 		if item == null or item.loot_weight <= 0.0 or item.id in exclude_ids:

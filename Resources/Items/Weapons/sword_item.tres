@@ -3,10 +3,45 @@
 [ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="1_equip"]
 [ext_resource type="PackedScene" uid="uid://3tdghxhhb342" path="res://Assets/3D/import/Gear/Weapons/sword.glb" id="2_model"]
 [ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="3_icon"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_76lde"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_b8dhw"]
 [ext_resource type="Resource" uid="uid://b0f6tfe8e7510" path="res://Resources/Weapons/sword_weapon.tres" id="4_weapon"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="5_placement"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_o6ri7"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="6_profile"]
+
+[sub_resource type="Resource" id="Resource_xdpe2"]
+script = ExtResource("4_76lde")
+stat = &"attack"
+min_value = 2.0
+max_value = 4.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_ou5wd"]
+script = ExtResource("4_76lde")
+stat = &"attack_speed"
+min_value = 10.0
+max_value = 20.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_ghpvq"]
+script = ExtResource("6_o6ri7")
+max_health = 0.0
+move_speed = 0.0
+attack = 2.0
+attack_speed = 10.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+metadata/_custom_type_script = "uid://bruqhrkur6mm5"
 
 [sub_resource type="Resource" id="Placement_hand"]
 script = ExtResource("5_placement")
@@ -30,3 +65,6 @@ item_name = "Sword"
 description = "A proper sword. Damage 2."
 model = ExtResource("2_model")
 icon = ExtResource("3_icon")
+strategies = Array[ExtResource("4_b8dhw")]([SubResource("Resource_ghpvq")])
+loot_tags = Array[StringName]([&"treasure", &"weapon"])
+stat_rolls = Array[ExtResource("4_76lde")]([SubResource("Resource_xdpe2"), SubResource("Resource_ou5wd")])

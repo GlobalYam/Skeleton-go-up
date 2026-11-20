@@ -3,10 +3,16 @@
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://c05isuhchi60t" path="res://Assets/2D/UI/ItemIcons/belt.PNG" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://b81odurvwudwg" path="res://Assets/3D/pickups/belt.glb" id="3_model"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_1qk7u"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_cgume"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_1qk7u"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+
+[sub_resource type="Resource" id="Resource_nqwex"]
+script = ExtResource("4_1qk7u")
+max_value = 3.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("stat_bonus_strategy")
@@ -48,4 +54,6 @@ description = "Keeps everything together."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
+stat_rolls = Array[ExtResource("4_1qk7u")]([SubResource("Resource_nqwex")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"
