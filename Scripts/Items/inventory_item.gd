@@ -35,14 +35,18 @@ func is_equippable() -> bool:
 
 func get_effective_stats() -> Dictionary:
 	var merged: Dictionary = {}
-	if data is EquipmentData:
-		merged = (data as EquipmentData).get_effective_stats()
+	for strategy in get_strategies():
+		if strategy is StatBonusStrategy:
+			var bonuses := (strategy as StatBonusStrategy).get_bonuses()
+			for key: StringName in bonuses:
+				merged[key] = float(merged.get(key, 0.0) + float(bonuses[key]))
 	for key: StringName in bonus_stats:
 		merged[key] = float(merged.get(key, 0.0) + float(bonus_stats[key]))
 	return merged
 
 func can_stack_with(other: InventoryItem) -> bool:
 	return other != null and other.data == data \
+		and rolled_stats.is_empty() and other.rolled_stats.is_empty() \
 		and affixes.is_empty() and other.affixes.is_empty()
 
 func start_cooldown(seconds: float) -> void:
@@ -60,6 +64,25 @@ func get_strategies() -> Array[Strategy]:
 	if _instance_strategies.is_empty():
 		_instance_strategies = build_instance_strategies()
 	return _instance_strategies
+
+func get_roll_data() -> Dictionary:
+	if rolled_stats.is_empty():
+		return {}
+	return {"stats": _string_keys(rolled_stats), "seed": roll_seed}
+
+func apply_roll_data(saved: Dictionary) -> void:
+	rolled_stats.clear()
+	var saved_stats: Dictionary = saved.get("stats", {})
+	for key in saved_stats:
+		rolled_stats[StringName(key)] = float(saved_stats[key])
+	roll_seed = int(saved.get("seed", 0))
+	clear_roll_cache()
+
+static func _string_keys(source: Dictionary) -> Dictionary:
+	var out: Dictionary = {}
+	for key in source:
+		out[String(key)] = source[key]
+	return out
 
 func build_instance_strategies() -> Array[Strategy]:
 	var out: Array[Strategy] = []

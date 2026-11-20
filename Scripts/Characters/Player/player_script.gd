@@ -199,7 +199,7 @@ func _on_inventory_changed() -> void:
 			stats.remove_source(source)
 	for item in worn:
 		if not stats.has_source(item):
-			stats.add_source(item, item.data.strategies, StatsComponent.Group.RUN)
+			stats.add_source(item, item.get_strategies(), StatsComponent.Group.RUN)
 	stats.rebuild()
 	# The main hand only ever holds a weapon item; an empty hand is the unarmed attack
 	var held := inventory_manager.get_equipped_item(EquipmentSlot.Type.HAND)

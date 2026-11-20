@@ -115,7 +115,9 @@ func add_item(item: InventoryItem) -> bool:
 ## Placeholder: stacking stands in until items carry effects. Each item will then exist on its own,
 ## as its own entry in the arrays of effects its owner runs, see docs/stats-plan.md
 func _add_to_existing_stack(item: InventoryItem) -> bool:
-	if not item.data.is_stackable:
+	if item == null or item.data == null or not item.data.is_stackable:
+		return false
+	if not item.rolled_stats.is_empty():
 		return false
 	for stack: InventoryItem in equipment.values() + storage:
 		if stack != null and stack != item and stack.can_stack_with(item) \
@@ -275,7 +277,7 @@ func preview_delta(candidate: InventoryItem, target_slot: EquipmentSlot.Type, st
 	# The preview sheet is a CharacterStats of its own, so the player is untouched.
 	var held: Array[StatStrategy] = stats.get_stat_strategies(current)
 	if not stats.has_source(candidate):
-		held.append_array(StatsComponent.stat_strategies_in(candidate.data.strategies))
+		held.append_array(StatsComponent.stat_strategies_in(candidate.get_strategies()))
 
 	var preview := CharacterStats.new()
 	StatsComponent.apply_strategies(preview, stats.base, held)
