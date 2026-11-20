@@ -5,6 +5,5 @@
 [resource]
 script = ExtResource("1_i74hi")
 rooms_per_floor = 15
-treasure_every_n_rooms = 3
-treasure_rooms_per_trigger = 5
+treasure_every_n_rooms = 0
 metadata/_custom_type_script = "uid://bufugmke7j0aq"
