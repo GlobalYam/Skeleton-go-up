@@ -112,7 +112,7 @@ not their health. The resource is never written to.
 | `health: HealthComponent` (from `Character`) | Current health, damage, stagger, death |
 | `state_machine: StateMachine` (from `Character`) | The enemy's states |
 | `@export var weapon: Weapon` | The shared attack spawner |
-| `@export var cash_reward: int` | Cash added to the player on death |
+| `cash_reward`, `death_effect`, `area_radius` (from `Character`, Death group) | Cash paid on death, the death particles (empty: the shared burst), and the radius they emit from. See [Effects](effects.md) |
 | `@export var counts_toward_room_clear: bool` | Whether `BaseRoom` waits for this enemy's `killed` signal; defaults to `true` |
 | `@export var despawn_when_room_cleared: bool` | If not counted, whether `BaseRoom` removes it on clear; defaults to `false` |
 | `@onready var nav_agent` | `$NavigationAgent3D` |
@@ -422,11 +422,14 @@ another hit can re-enter hurt immediately.
 
 1. Sets `collision_layer = 0` so the body cannot be hit or block movement.
 2. Emits `killed`, which decrements the room's enemy count.
-3. Finds the player and calls `player.add_cash(cash_reward)`.
+3. Calls `enemy.die()`, the death every character shares (`Character.die()`): it
+   pays the player `cash_reward` through `earn_cash` (so the Ring of Greed adds to
+   it) with the coin sound, and spawns the death effect round the body. See
+   [Effects](effects.md).
 4. Starts a despawn timer and frees the body when it expires.
 
-The body is still visible while it despawns. There is no loot drop, death sound,
-or score counter. `GameManager.enemies_killed()` exists but is never called, so
+The body is still visible while it despawns. There is no loot drop or score
+counter. `GameManager.enemies_killed()` exists but is never called, so
 kill statistics stay zero. See
 [NP-030](known-problems.md#np-030-kill-and-run-statistics-never-update).
 

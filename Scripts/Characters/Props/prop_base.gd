@@ -7,8 +7,6 @@ signal killed
 
 # Weapons not yet used, disabled currently 
 #@export var weapon: Weapon
-## Cash the player gets for killing this prop
-@export var cash_reward: int = 1
 @export var prop_model: Node3D
 
 func _ready() -> void:

@@ -10,8 +10,6 @@ signal killed
 @export var despawn_when_room_cleared: bool = false
 
 @export var weapon: Weapon
-## Cash the player gets for killing this enemy
-@export var cash_reward: int = 1
 ## Elite enemies get a combat token first: while any elite is in the room and a token is free, at
 ## least one elite holds one (see BaseRoom._hand_out_tokens)
 @export var is_elite: bool = false

@@ -14,10 +14,9 @@ func enter():
 	prop.collision_layer = 0
 	# Nothing listens yet: rooms only wait for enemies, see BaseRoom
 	prop.killed.emit()
-	var player: Player = get_tree().get_first_node_in_group("player")
-	if player:
-		player.earn_cash(prop.cash_reward)
-	
+	# Cash and the death effect, shared by every character
+	prop.die()
+
 	if prop.prop_model.has_method("explode"):
 		# Get the current health of the prop (0 or less)
 		# add intensity based on how much excess damage was dealt 
