@@ -82,6 +82,10 @@ func get_windup_time() -> float:
 func get_recovery_time() -> float:
 	return stats.total.recovery_time
 
+## The gargoyle has no Weapon, so its reach is its own attack_range
+func get_attack_reach() -> float:
+	return attack_range
+
 ## Turns the whole statue toward a point on the horizontal plane. The model faces +Z, so the
 ## model front is used.
 func face_toward(target_position: Vector3, delta: float) -> void:

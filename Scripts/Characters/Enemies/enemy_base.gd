@@ -13,17 +13,66 @@ signal killed
 ## Cash the player gets for killing this enemy
 @export var cash_reward: int = 1
 
+## Points tried by choose_point_in_range before it falls back to the straight line
+const POINT_TRIES := 8
+## How far snapping a point onto the navmesh may move it before it counts as off the ground
+const MAX_SNAP_DISTANCE := 0.5
+
 func _ready() -> void:
 	DebugUI.print("Enemy " + name + " initialized")
 	health.fill()
 
-
 func _physics_process(_delta: float) -> void:
+	# Draws the path to where the enemy is going while the debug menu is open
+	nav_agent.debug_enabled = DebugUI.visible
 	if DebugUI.visible:
 		if Input.is_action_just_pressed("interact"):
 			killed.emit()
 			queue_free()
 	move_and_slide()
+
+## A random point on the walkable ground from which an attack of the given reach can hit target.
+## flank_angle, in degrees, is how far round the target from the enemy's current side the point may
+## be: 0 keeps the enemy on the straight line to the target, 90 lets it go out to either side, 180
+## anywhere round it. Falls back to the straight line if no tried point is on the ground
+func choose_point_in_range(target: Node3D, reach: float, flank_angle: float) -> Vector3:
+	var map: RID = nav_agent.get_navigation_map()
+	var center := target.global_position
+	var side := global_position - center
+	var min_reach_fraction = 0.5
+	var max_reach_fraction = 0.9
+	
+	side.y = 0.0
+	if side.is_zero_approx():
+		side = global_basis.z
+	side = side.normalized()
+
+	for i in POINT_TRIES:
+		var angle := deg_to_rad(randf_range(-flank_angle, flank_angle))
+		var distance := reach * randf_range(min_reach_fraction, max_reach_fraction)
+		var point := center + side.rotated(Vector3.UP, angle) * distance
+		var ground := NavigationServer3D.map_get_closest_point(map, point)
+		if _flat_distance(ground, point) <= MAX_SNAP_DISTANCE and _flat_distance(ground, center) <= reach:
+			return ground
+	return NavigationServer3D.map_get_closest_point(map, center)
+
+## Distance along the ground, ignoring height: the navmesh sits a little above the floor
+func _flat_distance(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z))
+
+## Turns to look at a point on the enemy's own height. Skipped when the point is where the enemy
+## stands, which look_at cannot do
+func face_point(point: Vector3) -> void:
+	var flat := Vector3(point.x, global_position.y, point.z)
+	if not flat.is_equal_approx(global_position):
+		look_at(flat, Vector3.UP)
+
+## How far this enemy's attack reaches. From the weapon; an enemy without one overrides it
+func get_attack_reach() -> float:
+	return weapon.get_reach()
+
+func target_in_reach(target: Character) -> bool:
+	return global_position.distance_to(target.global_position) <= get_attack_reach()
 
 func attack(direction: Vector3):
 	weapon.attack(direction)

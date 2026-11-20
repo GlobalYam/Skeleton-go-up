@@ -250,8 +250,8 @@ A chasing enemy needs a navigation mesh. The three bat rooms contain a
 6. Save the scene. The baked mesh is stored in the scene; moving geometry after a
    bake requires another bake.
 
-Without a baked mesh, `EnemyCombat` gets no useful next path point and may stand
-still or spam `look_at` errors. See
+Without a baked mesh, `EnemyCombatPursue` gets no useful next path point and the
+enemy stands still (`choose_point_in_range` has no ground to snap to). See
 [NP-024](../known-problems.md#np-024-enemy-chase-can-spam-look-at-errors) and
 [NP-049](../known-problems.md#np-049-navigation-is-baked-only-in-the-three-bat-rooms).
 
