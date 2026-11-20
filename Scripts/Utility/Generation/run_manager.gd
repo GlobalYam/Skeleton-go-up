@@ -21,8 +21,6 @@ var is_run_active: bool = false
 var is_in_post_boss_treasure: bool = false
 var post_boss_treasures_left: int = 0
 
-# Consecutive guaranteed treasure rooms at a periodic trigger
-var periodic_treasure_chain_left: int = 0
 
 # Read by BaseRoom right after get_next_choises()
 var next_door_advances_floor: bool = false
@@ -35,7 +33,6 @@ func _reset_transition_state() -> void:
 	is_in_post_boss_treasure = false
 	next_door_advances_floor = false
 	post_boss_treasures_left = 0
-	periodic_treasure_chain_left = 0
 
 func start_new_run() -> void:
 	current_depth = 1
@@ -68,13 +65,33 @@ func request_room_change(data: RoomData) -> void:
 	current_room = data
 	room_change_requested.emit(data)
 
+## A new floor. Depth goes to 0: the first room's door then adds 1 (combat) or elite_skip (elite)
 func increase_floor() -> void:
 	current_floor += 1
-	current_depth = 1
+	current_depth = 0
 	floor_changed.emit()
 	_reset_transition_state()
 
-func get_next_choices(count: int = 2)-> Array[RoomData]:
+## Moves depth on for the room a door leads to: +1 for a combat room, +elite_skip for an elite
+## room (it skips ahead, so it is harder and the boss comes sooner), straight to the boss depth for
+## the boss. A floor exit starts the next floor first. Called by DoorPortal.enter()
+func advance_depth(room: RoomData, floor_exit: bool) -> void:
+	if floor_exit:
+		increase_floor()
+	match room.room_type:
+		RoomData.RoomType.BOSS:
+			current_depth = generation.rooms_per_floor
+		RoomData.RoomType.ELITE:
+			current_depth += generation.elite_skip
+		_:
+			current_depth += 1
+
+## The rooms behind the doors of the room just cleared:
+## - after the boss: the treasure room, then a floor exit offering combat or elite;
+## - when the next room is the boss (depth rooms_per_floor): the boss only;
+## - when an elite skip would reach the boss: combat or the boss;
+## - otherwise: combat or elite. See docs/run-generation.md
+func get_next_choices() -> Array[RoomData]:
 	next_door_advances_floor = false
 	
 	if current_room != null and current_room.room_type == RoomData.RoomType.BOSS:
@@ -90,30 +107,20 @@ func get_next_choices(count: int = 2)-> Array[RoomData]:
 		is_in_post_boss_treasure = false
 		post_boss_treasures_left = 0
 		next_door_advances_floor = true
-		return _first_room_choices()
+		return _combat_or_elite_choices()
 	
-	var next_depth: int = current_depth + 1
-	
-	
-	if next_depth >= generation.rooms_per_floor:
+	var boss_depth: int = generation.rooms_per_floor
+	if current_depth + 1 >= boss_depth:
 		return _boss_choices()
 	
-	if periodic_treasure_chain_left > 0:
-		periodic_treasure_chain_left -= 1
-		return _treasure_choices(count)
+	if current_depth + generation.elite_skip >= boss_depth:
+		var result := _combat_or_elite_choices()
+		# The skip would land on the boss: the second door goes there instead of to an elite room
+		result = result.filter(func(r: RoomData): return r.room_type != RoomData.RoomType.ELITE)
+		result.append_array(_boss_choices())
+		return result
 	
-	if _is_treasure_slot(next_depth):
-		periodic_treasure_chain_left = maxi(generation.treasure_rooms_per_trigger - 1, 0)
-		return _treasure_choices(count)
-	
-	return _normal_choices(count)
-
-func _is_treasure_slot(depth: int) -> bool:
-	if not generation.treasure_depths.is_empty():
-		return generation.treasure_depths.has(depth)
-	if generation.treasure_every_n_rooms <= 0:
-		return false
-	return depth % generation.treasure_every_n_rooms == 0
+	return _combat_or_elite_choices()
 
 func _boss_choices() -> Array[RoomData]:
 	var result: Array[RoomData] = []
@@ -121,90 +128,51 @@ func _boss_choices() -> Array[RoomData]:
 		result.append(generation.boss_room_override)
 		return result
 	
-	var bosses := _get_rooms_by_type(RoomData.RoomType.BOSS)
-	if bosses.is_empty():
-		push_error("RunManager: No BOSS rooms in roompool; using a normal room")
-		return _normal_choices(1)
-	
-	result.append(bosses.pick_random())
+	var boss := _pick_room(RoomData.RoomType.BOSS)
+	if boss == null:
+		push_error("RunManager: No BOSS rooms in roompool; using a combat room")
+		boss = _pick_room(RoomData.RoomType.COMBAT)
+	if boss != null:
+		result.append(boss)
 	return result
-	
-func _treasure_choices(count: int) -> Array[RoomData]:
-	var treasures := _get_rooms_by_type(RoomData.RoomType.TREASURE)
-	if treasures.is_empty():
-		push_error("RunManager: No TREASURE rooms in roompool; using a normal room")
-		return _normal_choices(count)
-	
-	return _pick_distinct(treasures, count)
 
 func _post_boss_treasure_choices() -> Array[RoomData]:
 	var data := generation.post_boss_treasure_override
 	
 	if data == null:
-		var treasures := _get_rooms_by_type(RoomData.RoomType.TREASURE)
-		if not treasures.is_empty():
-			data = treasures.pick_random()
+		data = _pick_room(RoomData.RoomType.TREASURE)
 	
 	if data == null:
 		push_error("RunManager: No TREASURE room for post-boss slot")
 		is_in_post_boss_treasure = false
 		post_boss_treasures_left = 0
 		next_door_advances_floor = true
-		return _first_room_choices()
+		return _combat_or_elite_choices()
 	
 	var result: Array[RoomData] = []
 	result.append(data)
 	return result
 
-func _first_room_choices() -> Array[RoomData]:
-	var starts := _get_rooms_by_type(RoomData.RoomType.COMBAT)
-	if starts.is_empty():
-		return _normal_choices(1)
-	
+## One combat room and one elite room, in random door order. Just the combat room if there are no
+## elite rooms
+func _combat_or_elite_choices() -> Array[RoomData]:
 	var result: Array[RoomData] = []
-	result.append(starts.pick_random())
+	for type in [RoomData.RoomType.COMBAT, RoomData.RoomType.ELITE]:
+		var room := _pick_room(type)
+		if room != null:
+			result.append(room)
+	result.shuffle()
 	return result
 
-func _normal_choices(count: int) -> Array[RoomData]:
-	var choices: Array[RoomData] = []
-	var attempts: int = 0
-	
-	while choices.size() < count and attempts < 20:
-		attempts += 1
-		var type := _roll_weighted_type(current_depth + 1)
-		var rooms := _get_rooms_by_type(type)
-		if rooms.is_empty():
-			continue
-		var selected = rooms.pick_random()
-		if not choices.has(selected):
-			choices.append(selected)
-	
-	if choices.size() < count:
-		for room in room_pool:
-			if room.room_type in [
-				RoomData.RoomType.BOSS,
-				RoomData.RoomType.HUB,
-				RoomData.RoomType.SHOP,
-				RoomData.RoomType.TREASURE,
-			]:
-				continue
-			if not choices.has(room):
-				choices.append(room)
-				if choices.size() >= count:
-					break
-	
-	return choices
-
-
-func _pick_distinct(rooms: Array[RoomData], count: int) -> Array[RoomData]:
-	var copy := rooms.duplicate()
-	copy.shuffle()
-	
-	var result: Array[RoomData] = []
-	for i in mini(count, copy.size()):
-		result.append(copy[i])
-	return result
-
+## A random room of a type, not the room the player is in now (unless it is the only one), so a
+## door never leads back into the same room. Null if the pool has none of that type
+func _pick_room(type: RoomData.RoomType) -> RoomData:
+	var rooms := _get_rooms_by_type(type)
+	if rooms.size() > 1:
+		rooms = rooms.filter(func(r: RoomData): return r != current_room)
+	if rooms.is_empty():
+		return null
+	return rooms.pick_random()
 
 
 func _load_rooms_from_path(path: String) -> void:
@@ -235,18 +203,6 @@ func _recursive_scan(path: String) -> void:
 		dir.list_dir_end()
 	else:
 		printerr("An error occurred when trying to access the path: ", path)
-
-func _roll_weighted_type(depth: int) -> RoomData.RoomType:
-	if depth < 2:
-		return RoomData.RoomType.COMBAT
-	
-	var max_value: int = generation.combat_room_chance + generation.elite_room_chance + generation.random_treasure_chance
-	var roll := randi_range(0, max_value)
-	if roll < generation.combat_room_chance:
-		return RoomData.RoomType.COMBAT
-	elif roll < generation.combat_room_chance + generation.random_treasure_chance:
-		return RoomData.RoomType.TREASURE
-	return RoomData.RoomType.ELITE
 
 func _get_rooms_by_type(type: RoomData.RoomType) -> Array[RoomData]:
 	return room_pool.filter(func(r: RoomData): return r.room_type == type)

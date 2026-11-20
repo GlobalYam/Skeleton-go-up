@@ -132,7 +132,7 @@ Do **not** add:
 - When the room loads, `BaseRoom` spawns all its enemies at once, each at a
   random spot in a random area. A spot closer than `spawn_spacing` (1.5 m) to an
   earlier one is re-picked, up to 10 tries. Enemies fall to the floor from there.
-- How many: bats = depth × floor; elite rooms add extras = (depth / 5) × floor,
+- How many: bats = depth × floor; elite rooms add extras = max(1, depth / 5) × floor,
   each picked at random from `elite_extra_enemies` (ghost and walking gargoyle).
   The scenes are `BaseRoom` exports (`spawn_enemy`, `elite_extra_enemies`).
 - A room without spawn areas spawns nothing. Hand-placed enemies still count

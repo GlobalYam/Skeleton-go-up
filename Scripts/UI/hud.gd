@@ -22,8 +22,6 @@ var player_health: HealthComponent
 @onready var broken_bone := _bone_texture(BROKEN_BONE)
 var inventory_manager: InventoryManager
 
-var current_room = 0
-
 
 func _ready() -> void:
 	if player:
@@ -61,15 +59,19 @@ func update_cash(_amount: int = 0) -> void:
 	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)
 
 func update_floor(_amount: int = 0) -> void:
-	current_room = 0
 	floor_label.text = "Floor: %d" % (RunManager.current_floor if player != null else 0)
 
-func update_room(data) -> void:
-	if RunManager.current_room == null:
+## The room's depth out of the boss depth, such as "Room: 4/10". Depth, not rooms entered: an
+## elite door skips ahead (RunManager.advance_depth), so room 4 can be the second room of a floor.
+## The treasure room after the boss is past the last depth, so it shows by name
+func update_room(_data = null) -> void:
+	var room := RunManager.current_room
+	if room == null:
 		room_label.text = "Room: Skelly's Grave"
+	elif room.room_type == RoomData.RoomType.TREASURE:
+		room_label.text = "Room: Treasure"
 	else:
-		current_room += 1
-		room_label.text = "Room: %d" % (current_room if player != null else 0)
+		room_label.text = "Room: %d/%d" % [RunManager.current_depth, RunManager.generation.rooms_per_floor]
 
 ## One bone per point of max health: whole while the player has it, broken and faded once it is lost
 func update_health(current: float, maximum: float) -> void:

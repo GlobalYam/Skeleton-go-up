@@ -19,7 +19,7 @@ var _is_skipping: bool = false
 
 ## Spawned in the room's EnemySpawnAreas: depth x floor of them
 @export var spawn_enemy: PackedScene = preload("uid://do33to7n4ofmj") # bat_enemy.tscn
-## Spawned on top of those in elite rooms: depth / 5 x floor of them
+## Spawned on top of those in elite rooms: max(1, depth / 5) x floor of them
 @export var elite_extra_enemies: Array[PackedScene] = [
 		preload("uid://c5wohpo6566ib"),  # ghost_enemy.tscn
 		preload("uid://cfxxeppspy0vr"),  # walking_gargoyle_enemy.tscn
@@ -106,7 +106,8 @@ func _spawn_enemies() -> void:
 	for i in RunManager.current_depth * RunManager.current_floor:
 		scenes.append(spawn_enemy)
 	if room_data and room_data.room_type == RoomData.RoomType.ELITE and not elite_extra_enemies.is_empty():
-		for i in floori(RunManager.current_depth / 5.0) * RunManager.current_floor:
+		# At least one elite enemy, even in an early elite room
+		for i in maxi(1, floori(RunManager.current_depth / 5.0)) * RunManager.current_floor:
 			var elite_enemy = elite_extra_enemies.pick_random()
 			scenes.append(elite_enemy)
 	var taken: Array[Vector3] = []
@@ -142,7 +143,7 @@ func on_room_cleared() -> void:
 		if not enemy.counts_toward_room_clear and enemy.despawn_when_room_cleared:
 			enemy.queue_free()
 	
-	var choices = RunManager.get_next_choices(2)
+	var choices = RunManager.get_next_choices()
 	if choices.has(room_data) and room_data.room_type != RoomData.RoomType.TREASURE:
 		choices.clear()
 		print("Duplicate room, recalling function")

@@ -6,6 +6,11 @@ extends Resource
 ## Minimum 2: room 1 is always the run's first room.
 @export_range(2, 100, 1) var rooms_per_floor: int = 10
 
+## How many depths an elite room skips ahead: from depth 2, the elite door leads to depth 5.
+## A combat room is always +1. If the skip would reach the boss, the boss is offered instead
+@export_range(1, 10, 1) var elite_skip: int = 3
+
+## Unused since 2026-11-20: treasure only comes after the boss now. Kept so old values stay in the .tres
 ## 0 disables periodic treasure rooms. 5 means depths 5, 10, 15, ...
 @export_range(0, 100, 1) var treasure_every_n_rooms: int = 5
 
@@ -30,6 +35,7 @@ extends Resource
 @export var post_boss_treasure_override: RoomData
 
 @export_category("Room Chances")
+## Unused since 2026-11-20: every room offers one combat and one elite door now
 
 @export var combat_room_chance: int = 75
 
