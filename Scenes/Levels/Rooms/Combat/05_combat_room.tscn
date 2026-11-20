@@ -377,3 +377,13 @@ transform = Transform3D(1.4184632, 2.6772733e-07, 4.147814, -1.2627079e-07, 4.38
 
 [node name="torch5" parent="." unique_id=388728020 instance=ExtResource("9_4vfef")]
 transform = Transform3D(-3.5069826, 1.9161547e-07, 2.630108, 3.8329386e-08, 4.3836513, -2.6826078e-07, -2.630108, -1.9161547e-07, -3.5069826, -5.7051167, 4.065003, 8.02785)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=782632582]
+transform = Transform3D(0.18906653, -0.9731985, -0.13091406, 0.38585022, -0.04896704, 0.92126095, -0.9029803, -0.22469284, 0.3662509, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+directional_shadow_split_3 = 0.39

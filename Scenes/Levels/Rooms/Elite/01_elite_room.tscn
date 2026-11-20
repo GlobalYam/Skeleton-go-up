@@ -258,3 +258,12 @@ size = Vector3(1.0185547, 1, 1)
 [node name="CSGBox3D4" type="CSGBox3D" parent="_collision/NavigationRegion3D/floor_col/CSGBox3D9" unique_id=1755266021]
 transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, 0, 0, 0.99999994, -0.0021977425, 0, 2.7309122)
 size = Vector3(1.0229492, 1, 1)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=390339451]
+transform = Transform3D(0.18906653, -0.9731985, -0.13091406, 0.38585022, -0.04896704, 0.92126095, -0.9029803, -0.22469284, 0.3662509, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0

@@ -419,3 +419,12 @@ transform = Transform3D(0.38506058, 0, 0.15949732, 0, 0.41678658, 0, -0.15949732
 
 [node name="skeleton_pose2" parent="platform/platform2" unique_id=910724810 instance=ExtResource("14_5efoy")]
 transform = Transform3D(10.802972, 0, -4.474738, 0, 11.693052, 0, 4.474738, 0, 10.802972, -0.5032265, 0.846515, -0.3299864)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1921334934]
+transform = Transform3D(0.18906653, -0.9731985, -0.13091406, 0.38585022, -0.04896704, 0.92126095, -0.9029803, -0.22469284, 0.3662509, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0

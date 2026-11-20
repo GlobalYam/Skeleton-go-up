@@ -433,3 +433,11 @@ script = ExtResource("26_5hh7b")
 player_name = "hub_song"
 manager_type = 2
 manager_name_3d = &"AudioManager"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=359398396]
+transform = Transform3D(0.86339533, -0.48860338, 0.12575664, 0, 0.24925624, 0.96843743, -0.5045276, -0.8361447, 0.21520674, -0.14645529, 10.833651, -0.25062823)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0

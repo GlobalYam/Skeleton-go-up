@@ -271,3 +271,12 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.55
 size = Vector3(3.5525055, 3.6883545, 1)
 
 [node name="_Enemies" type="Node3D" parent="." unique_id=374530737]
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1627197911]
+transform = Transform3D(0.101188295, -0.9710072, -0.21657759, 0.72353196, -0.0775907, 0.6859163, -0.6828341, -0.22610754, 0.69470346, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0

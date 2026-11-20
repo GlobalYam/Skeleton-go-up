@@ -1074,3 +1074,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.854004, 29.39348)
 visible = false
 use_collision = true
 size = Vector3(30, 8.708008, 1)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1450538496]
+transform = Transform3D(-0.17673019, 0.9731505, 0.14746022, -0.77203864, -0.22998846, 0.59250456, 0.6105103, -0.009131551, 0.79195565, -19.912739, 7.3004236, -31.053616)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
