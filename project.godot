@@ -13,8 +13,9 @@ config_version=5
 config/name="NumbersGoUp"
 run/main_scene="uid://qhl1dfc2uht3"
 config/features=PackedStringArray("4.7", "Forward Plus")
-boot_splash/bg_color=Color(0.7404891, 0.36721677, 0.3228406, 1)
-boot_splash/image="uid://d0ljkixp6qehv"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/stretch_mode=4
+boot_splash/image="uid://nisw2r02rk63"
 config/icon="uid://bljlpnr7a614m"
 config/windows_native_icon="res://Assets/2D/icons/game_icons.ico"
 
