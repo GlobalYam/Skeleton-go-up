@@ -7,6 +7,9 @@ extends CharacterStats
 @export var cash: int = 0
 
 @export var single_equipment_ids: Dictionary = {}
+## Slot key ("CHEST", "HAND", ...) -> {"stats": {stat: value}, "seed": int}.
+## Empty for items without rolls and for saves older than v8.
+@export var item_rolls: Dictionary = {}
 ## Legacy hat collection from before Head became a normal single-item slot.
 ## New saves store the worn head item in single_equipment_ids["HEAD"].
 @export var hat_ids: Array[String] = []

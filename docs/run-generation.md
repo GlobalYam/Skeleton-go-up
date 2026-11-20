@@ -39,14 +39,40 @@ fastest later floor:          T → E3 → E6 → E9 → B10 → T
 all combat:                   T → 1 → 2 → … → 9 → B10 → T
 ```
 
-The cycle repeats indefinitely; there is no terminal win state. Depth starts
-again each floor (so an elite skip only helps on that floor); the floor number
-keeps raising the enemy counts.
+`N` is a weighted combat or elite room, `T` a treasure room, `B` the boss-room
+resource, and `T→` the post-boss treasure exit that starts the next floor. The
+cycle repeats indefinitely; there is no terminal win state. The room pool
+currently loads 17 resources, including the hub.
+
+The script defaults are 10/5, but `Resources/Run/run_generation_config.tres` can
+override them; read that file before testing a schedule.
+
 
 `RunGenerationConfig` still has the older fields `treasure_every_n_rooms`,
 `treasure_depths`, `treasure_rooms_per_trigger`, `random_treasure_chance`,
 `combat_room_chance` and `elite_room_chance`. They are **unused** since
 2026-11-20 and kept only so their values stay in the `.tres`.
+
+## Loot and item rolls
+
+`BaseRoom._spawn_room_loot()` asks `ItemFactory.pick_room_items()` for the
+room's items when it clears. The explicit `RoomData.loot_table` path is the one
+that works today: `CHEST` rooms build one `LootChest`, and `PICKUPS` rooms create
+pickup instances.
+
+Chest offers and pickup items are created through `ItemFactory.create()`, which
+rolls any `ItemData.stat_rolls` into per-instance `InventoryItem.rolled_stats`.
+The tooltip and equipment panel show the rolled values, and equipped rolls are
+saved in `PlayerStats.item_rolls` (save v8). A rolled item never stacks.
+
+The tag fields (`RoomData.loot_tags`, `ItemData.loot_tags`/`loot_weight`) are
+scaffolded but not usable yet: `ItemRegistery.get_pool()` is a stub. Use
+explicit `loot_table` entries. The hub shop also does not roll stats yet. See
+[Inventory](inventory.md#per-instance-random-stats) and
+[Adding an item](guides/adding-items.md#random-stat-ranges).
+The cycle repeats indefinitely; there is no terminal win state. Depth starts
+again each floor (so an elite skip only helps on that floor); the floor number
+keeps raising the enemy counts.
 
 ## Encounters and room clear
 
@@ -80,6 +106,6 @@ From the project root, run:
 godot --headless --path . --quit-after 5
 ```
 
-The current boot reports 16 rooms and 12 item resources. These counts change
+The current boot reports 17 rooms and 12 item resources. These counts change
 when resources are added or removed. For a room-by-room schedule test, use the
 matrix in [Run generation: how to use and configure](room-generation.md#7-testing-the-schedule).

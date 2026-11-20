@@ -72,7 +72,7 @@ func _place_near(target: Vector2) -> void:
 		clampf(target.x, 0.0, maxf(0.0, screen.x - extent.x)),
 		clampf(target.y, 0.0, maxf(0.0, screen.y - extent.y)))
 
-func _build_stats(item: InventoryItem, context: Dictionary = {}) -> String:
+func _build_stats(item: InventoryItem, _context: Dictionary = {}) -> String:
 	var lines: Array[String] = []
 	var effective: Dictionary = item.get_effective_stats()
 	for key: StringName in CharacterStats.stat_names():
@@ -80,26 +80,37 @@ func _build_stats(item: InventoryItem, context: Dictionary = {}) -> String:
 		if is_zero_approx(amount):
 			continue
 		lines.append("%s : %s" % [CharacterStats.get_stat_label(key), CharacterStats.format_key_value(key, amount)])
-	
-	var delta: Dictionary = context.get("delta", {}) as Dictionary
-	var change_lines: Array[String] = []
-	for key: StringName in CharacterStats.stat_names():
-		if not delta.has(key):
-			continue
-		var change: float = float(delta[key])
-		if is_zero_approx(change):
-			continue
-		change_lines.append("%s : %s" % [CharacterStats.get_stat_label(key),
-				CharacterStats.format_key_value(key, change)])
-	
-	if not change_lines.is_empty():
-		if not lines.is_empty():
-			lines.append("")
-		lines.append("if equipped: ")
-		lines.append_array(change_lines)
-	
-	
+	#var roll_line = _build_roll_line(item, _context)
+	#if not roll_line.is_empty():
+		#if not lines.is_empty():
+			#lines.append("")
+		#lines.append(roll_line)
 	return "\n".join(lines)
+
+# For a min and max showing line in the tooltip
+func _build_roll_line(item: InventoryItem, context: Dictionary = {}) -> String:
+	if not bool(context.get("show_rolls", true)):
+		return ""
+	if item == null or item.data == null:
+		return ""
+	var ranges := ItemFactory.get_ranges_for(item.data)
+	if ranges.is_empty():
+		return ""
+	
+	var parts: PackedStringArray = []
+	for range_res in ranges:
+		if range_res == null:
+			continue
+		var label := CharacterStats.get_stat_label(range_res.stat)
+		if item.rolled_stats.has(range_res.stat):
+			var value := float(item.rolled_stats[range_res.stat])
+			parts.append("%s %s (%s)" % [label, _format_roll(value), range_res.describe()])
+		else:
+			parts.append(range_res.describe())
+	return "Rolled: " + " · ".join(parts)
+
+func _format_roll(value):
+	return str(int(value)) if is_equal_approx(value, roundf(value)) else "%.1f" % value
 
 func _build_hints(item: InventoryItem, context: Dictionary = {}) -> Array[String]:
 	if not bool(context.get("show_hints", true)):

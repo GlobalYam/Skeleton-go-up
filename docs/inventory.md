@@ -1,17 +1,28 @@
 # Inventory and items
 
-The inventory is an implemented equipment-and-bag system with a working UI. It
-supports seven equipment slots, a 16-slot bag, stacking, stat bonuses, tooltips,
-left-click equip/unequip, right-click dropping from the bag, and ID-based save
-restoration. It is not a complete item system: weapon resources do not drive
-combat, item effects are never executed, most bonuses do nothing, and several
-UI paths are unfinished.
+The inventory is an implemented equipment-and-bag system with per-instance
+random stat rolls on new chest and pickup items. It supports six equipment
+slots, a 16-slot bag, stat strategies, tooltips, left-click equip/unequip,
+right-click dropping from the bag, and save restoration by item ID plus rolled
+values.
 
-This page covers item definitions, the manager, pickups, obtainability, and the
-item catalogue. The screen layout and input details are in [UI](ui.md). The
-future design is in [Stats roadmap](stats-plan.md): rings become hub purchases
-with levels, run items are lost on death, hats stack in the head slot, other
-slots replace and destroy, and identical items never merge.
+This page covers the current item model, per-instance rolls, the manager,
+pickups, obtainability, the registry, and the item catalogue. The screen layout
+and input details are in [UI](ui.md). The longer-term design is in the
+[stats plan](stats-plan.md).
+
+> **Current state of random stats**
+>
+> - `StatRollRange`, `InventoryItem.rolled_stats`, `ItemFactory`, and save
+>   version 8 are implemented.
+> - Treasure chests and pickup items roll when they are created.
+> - The hub shop **does not roll yet**; it still creates plain
+>   `InventoryItem.new()` offers.
+> - No item has `stat_rolls` in its `.tres` yet, so no roll is visible in normal
+>   play until an item is authored with a range.
+> - Loot tags and weighted pools are scaffolded in `ItemData` and `RoomData`,
+>   but `ItemRegistery.get_pool()` is still a stub and `pick_weighted()` does not
+>   exist. Keep using explicit `loot_table` lists for now.
 
 ---
 
@@ -23,14 +34,22 @@ slots replace and destroy, and identical items never merge.
 
 | Field | Type | Purpose |
 | --- | --- | --- |
-| `id` | `String` | Unique save key |
+| `id` | `String` | Unique, permanent save key |
 | `item_name` | `String` | Display name |
 | `description` | `String` (multiline) | Tooltip text |
 | `model` | `PackedScene` | 3D model used by `ItemPickup` |
 | `icon` | `Texture2D` | Inventory and tooltip icon |
-| `is_stackable` | `bool` | Allows merging identical items |
+| `is_stackable` | `bool` | Allows merging identical items. Do not use on rolled items |
 | `max_stack_size` | `int` | Maximum quantity per stack |
-| `strategies` | `Array[Strategy]` | What the item does while worn. Stat strategies work; attack strategies are not built yet |
+| `strategies` | `Array[Strategy]` | What the item does while worn |
+| `loot_tags` | `Array[StringName]` | Planned automatic-pool tags (`treasure`, `armor`, `head`, ...) |
+| `loot_weight` | `float` | Relative chance in a planned weighted pool; `0` removes it |
+| `stat_rolls` | `Array[StatRollRange]` | Per-instance stat ranges |
+| `quality_names` | `Array[String]` | Optional quality labels, worst to best |
+
+`get_loot_warnings()` returns authoring problems: empty ID, negative weight,
+null/duplicate/unknown stat ranges, and non-positive steps. The planned registry
+replacement calls it; the current registry does not yet.
 
 ### `EquipmentData`
 
@@ -40,98 +59,176 @@ slots replace and destroy, and identical items never merge.
 | --- | --- | --- |
 | `equipment_slot_type` | `EquipmentSlot.Type` | Hand, Head, Chest, Legs, Shoes, Ring 1, Ring 2, or NONE |
 
-Item bonuses are one `StatBonusStrategy` in `strategies`, embedded in the item's
-`.tres`. It lists every stat, 0 for the ones the item leaves alone:
+Item bonuses are one `StatBonusStrategy` in `strategies`, embedded in the
+item's `.tres`. It lists every stat, 0 for the ones the item leaves alone.
 
-| `stat` | Gameplay |
+`EquipmentData.get_effective_stats()` sums the authored strategy. **Tooltips and
+the equipment panel do not use it for worn items anymore**; they use
+`InventoryItem.get_effective_stats()`, which includes the per-instance rolls.
+
+### `WeaponData` and `WeaponItemData`
+
+`WeaponData` (`Scripts/Items/Weapons/weapon_data.gd`) is the attack definition
+read by the `Weapon` component. It is not an inventory item.
+
+Main-hand items are `WeaponItemData` (`Scripts/Resources/weapon_item_data.gd`),
+which extends `EquipmentData` and adds `weapon: WeaponData`. The Sword and Mace
+use it. Other held items, such as the Bottle and Can, are plain `EquipmentData`
+in `OFF_HAND`.
+
+### `StatRollRange`
+
+`Scripts/Resources/stat_roll_range.gd`, extends `Resource`.
+
+| Field | Purpose |
 | --- | --- |
-| `max_health` | Added to the player's max health |
-| `move_speed` | Added to move speed |
-| `attack` | Added to weapon damage |
-| `attack_speed` | Percent more attacks: shortens the weapon cooldown |
-| `attack_velocity` | m/s added to attack travel speed (flat); not how often attacks come out |
-| `attack_size` | Multiplies the weapon's attack size |
-| `defence`, `crit_chance`, `crit_multi` | Displayed, not used |
-| `iframes`, `life_steal` | Hidden in sheet, not used |
-| `stance` | Works: damage shrugged off before a hit staggers; no sheet row |
-| `windup_time`, `recovery_time` | Existing stats, but no sheet row; only the gargoyle reads them. Weapons hold their own |
+| `stat` | Stat name from `CharacterStats.stat_names()` |
+| `min_value`, `max_value` | Inclusive range; order is normalized |
+| `step` | `1` for whole numbers, `0.5` for half steps; clamped above 0 |
+| `distribution` | Optional `Curve` sampled 0–1 to bias the roll; null is uniform |
 
-`get_effective_stats()` returns the `StatBonusStrategy`'s stats that are not 0; the tooltip uses it. `get_slot_type_ord()` returns the enum value,
-used for sorting.
-
-### `WeaponData`
-
-`Scripts/Items/Weapons/weapon_data.gd`. Since chunk W1 it extends `Resource`, not
-`EquipmentData`: weapons are not inventory items. Each `Weapon` component reads
-one, see [Combat](combat.md#weapons). Main hand items are `WeaponItemData`
-(`Scripts/Resources/weapon_item_data.gd`, extends `EquipmentData`, adds `weapon`):
-the Sword and Mace attack with their weapon while held.
+`roll(rng)` returns a stepped value in the range. `describe()` returns text such
+as `Max Health 1..10` for the tooltip.
 
 ### Slot rules
 
 An item's `equipment_slot_type` decides its slot. `_is_valid_slot_for_item()`
 allows only that slot (either ring slot for rings), and the main hand only for a
-`WeaponItemData`. Equipping, picking up and **loading a save** all use it: a save
-that puts an item in the wrong slot loads without it and logs a warning. Held items
-that are not weapons (Bottle, Can) use `OFF_HAND`, appended last to
-`EquipmentSlot.Type` so the other slot numbers in item files stay the same. Slots
-are saved under their enum name (`HAND`, `OFF_HAND`), not their display name
-("Main Hand", "Off-hand").
+`WeaponItemData`. Equipping, picking up and loading a save all use it: a save
+that puts an item in the wrong slot loads without it and logs a warning.
+
+Ring items are obsolete; rings are `RingData` bought in the hub and kept in
+`RingComponent`. The `RING_1`/`RING_2` equipment slots still exist but stay
+empty.
 
 ### Strategies
 
-`Scripts/Strategies/`. `Strategy` is the shared base. `StatStrategy` has one hook,
-`apply(sheet)`, called on the holder's `total` stat sheet every time it is rebuilt.
-`StatBonusStrategy` is the generic one every current item uses: it adds `amount`
-to one stat of the sheet. Attack strategies are not built yet. See the
-[stats plan](stats-plan.md).
+`Scripts/Strategies/`. `Strategy` is the shared base. `StatStrategy` has one
+hook, `apply(sheet)`, called on the holder's total sheet every time it is
+rebuilt. `StatBonusStrategy` is the generic stat strategy. `AttackStrategy` and
+`AttackTrailStrategy` change attacks. See [Stats roadmap](stats-plan.md).
 
-### `EquipmentSlot`
+---
 
-`Scripts/Resources/equipment_slot.gd` is an enum holder, not a resource:
+## Per-instance random stats
 
-| Value | Name | UI label |
+### Model
+
+- `ItemData.stat_rolls` declares **ranges** shared by every instance.
+- `ItemFactory.create(data, rng)` creates one `InventoryItem` and rolls its
+  `rolled_stats` and `roll_seed`.
+- `InventoryItem.get_strategies()` duplicates the item's authored strategies and
+  **replaces** the amount for each rolled stat. Stats without a range keep their
+  authored amount.
+- The shared `StatBonusStrategy` inside the `.tres` is never mutated.
+- `InventoryItem.get_effective_stats()` reads the instance strategies, so the
+  tooltip, comparison card, and equipment panel agree.
+- Rolled items never stack: `can_stack_with()` returns false when either item
+  has rolls.
+- The roll happens once. Equipping, showing a tooltip, and loading a save do not
+  reroll.
+
+### Why the authored value stays
+
+The Chestplate still has `max_health = 2` in its base strategy. That value is the
+fallback for saves written before v8 and for any instance created without a
+roll. A roll of 7 **replaces** it for that instance; it does not add 7 to 2.
+
+### Where rolls happen
+
+| Source | Rolls? | Notes |
 | --- | --- | --- |
-| 0 | `NONE` | — (not equippable) |
-| 1 | `HAND` | Hand |
-| 2 | `HEAD` | Head |
-| 3 | `CHEST` | Chest |
-| 4 | `LEGS` | Legs |
-| 5 | `SHOES` | Shoes |
-| 6 | `RING_1` | Ring |
-| 7 | `RING_2` | Ring |
+| Treasure chest offer | Yes | `LootChest.setup()` calls `ItemFactory.create()` per offer |
+| Pickup-mode room item | Yes | `BaseRoom` creates the instance before `ItemPickup._ready()` |
+| Hand-placed pickup | Yes | `ItemPickup._ready()` calls `ItemFactory.create()` |
+| Dropped and re-picked item | Preserved | `setup_from_inventory_item()` keeps the same instance |
+| Hub shop preview/purchase | **No** | `ShopPanel` still uses `InventoryItem.new()` |
+| Save restore | Preserved, not rerolled | `InventoryManager._item_from_id()` applies `item_rolls` |
 
-Ring items use `RING_1` in their resource but validate against either ring slot.
-When left-clicking a ring, the panel picks Ring 1 if empty, then Ring 2, then
-replaces Ring 1.
+### Tooltip
 
-### `InventoryItem`
+`ItemTooltip._build_stats()` shows the rolled value through
+`item.get_effective_stats()` and appends a line such as:
 
-A runtime `RefCounted` wrapper:
+```text
+Rolled: Max Health 7 (Max Health 1..10)
+```
+
+### Saving rolls
+
+`PlayerStats.item_rolls` stores, per equipped slot:
+
+```text
+"CHEST": { "stats": { "max_health": 7.0 }, "seed": 123456789 }
+```
+
+`Player.populate_save_data()` writes `inventory_manager.export_equipped_rolls()`;
+`Player.load_from_save_data()` restores through
+`InventoryManager.restore_from_save()`. The bag is not saved, so a rolled item
+in the bag loses its roll on reload.
+
+See [Save and stats](save-and-stats.md#item-ids-and-rolls) for the save details.
+
+---
+
+## `InventoryItem`
+
+`Scripts/Items/inventory_item.gd`, a runtime `RefCounted` wrapper.
 
 | Field | Purpose |
 | --- | --- |
 | `data` | The `ItemData` resource |
-| `quantity` | Stack size |
-| `bonus_stats` | Per-instance affix bonuses (tooltip only) |
-| `affixes` | Affix labels; blocks stacking when non-empty |
+| `quantity` | Stack size; rolled items are forced to 1 |
+| `rolled_stats` | Per-instance stat values, `StringName` → `float` |
+| `roll_seed` | Seed used for the roll, for debugging |
+| `bonus_stats` | Legacy affix bonuses; still tooltip-only |
+| `affixes` | Affix labels; block stacking when non-empty |
 | `cooldown_until_ms` | Runtime cooldown timestamp |
+| `_instance_strategies` | Cache of duplicated strategies with rolls applied |
 
-`get_effective_stats()` merges the resource's `EquipmentData` bonuses with
-`bonus_stats`. `is_equippable()` is true when the slot is not `NONE`.
-`can_stack_with()` requires the same `data` object and empty affixes; it does
-not compare `bonus_stats`.
+| Method | Behaviour |
+| --- | --- |
+| `get_strategies()` | Shared `data.strategies` when there are no rolls; otherwise cached per-instance copies |
+| `get_effective_stats()` | Sums the instance `StatBonusStrategy` amounts plus legacy `bonus_stats` |
+| `can_stack_with(other)` | Same `data`, empty affixes, and **both items unrolled** |
+| `get_roll_data()` | Save dictionary (`stats`, `seed`) or `{}` |
+| `apply_roll_data(saved)` | Restores rolled values and clears the strategy cache |
+| `clear_roll_cache()` | Rebuilds the instance strategies after a reroll |
+
+`InventoryItem.get_slot_type()` returns `NONE` for non-equipment data.
+`is_equippable()` is true when the slot is not `NONE`.
+
+---
+
+## `ItemFactory`
+
+`Scripts/Items/item_factory.gd`, a static helper.
+
+| Function | Purpose |
+| --- | --- |
+| `create(data, rng = null)` | Creates one `InventoryItem`; rolls stats if `data.stat_rolls` is non-empty; forces quantity 1 for rolled items |
+| `roll_stats(ranges, rng)` | Rolls a dictionary of stat values |
+| `make_rng(seed = -1)` | Creates a `RandomNumberGenerator`; `-1` randomizes |
+| `reroll(item, seed = -1)` | Debug/reroll support; remove and re-add the stats source if the item is worn |
+| `get_ranges_for(data)` | Returns `data.stat_rolls` (no per-slot profile fallback yet) |
+| `pick_room_items(room, count, rng = null)` | Resolves a room's explicit table or tag pool before rolling |
+
+`pick_room_items()` is wired into `BaseRoom`. The explicit-table branch works,
+but its Fisher–Yates shuffle currently uses `randi_range(0, 1)` instead of
+`randi_range(0, i)`, so selection is biased toward the first entries. The tag
+branch calls the registry stub and is not usable yet.
+
+`create()` uses a per-item seed derived from the supplied RNG, so the same seed
+reproduces the same values and different items from one RNG still differ.
 
 ---
 
 ## Item catalogue
 
 There are **12** item resources under `Resources/Items/`. All are
-`EquipmentData`; none is a `WeaponData`. IDs 4 and 5 were the Health Ring and
-Attack Ring, deleted on 2026-11-16; rings are now `RingData`, bought in the
-hub's ring shop and kept outside the inventory, see [Rings](rings.md).
+`EquipmentData` or `WeaponItemData`; rings are `RingData`.
 
-| ID | Name | Slot | Bonuses | Stackable | Treasure chest | Hub shop |
+| ID | Name | Slot | Authored bonuses | Stackable | Treasure chest | Hub shop |
 | --- | --- | --- | --- | --- | --- | --- |
 | 3 | Hat | Head | Max health +1, Defence +1 | No | Yes | Yes |
 | 6 | Helmet | Head | Max health +1, Defence +2 | No | Yes | Yes |
@@ -142,30 +239,34 @@ hub's ring shop and kept outside the inventory, see [Rings](rings.md).
 | 11 | Shoes | Shoes | Move speed +2 | No | Yes | Yes |
 | 12 | Boots | Shoes | Move speed +1, Defence +2 | No | Yes | Yes |
 | 13 | Bottle | Off-hand | Max health +2, Life steal +0.1 | No | Yes | Yes |
-| 14 | Can | Off-hand | Attack speed +20, Attack velocity +50, crackle trail (`AttackTrailStrategy`) | No | Yes | Yes |
-| 15 | Sword | Main hand | None: weapon `sword_weapon` (damage 2) | No | **No** | Yes (wares shop, 4) |
-| 16 | Mace | Main hand | None: weapon `mace_weapon` (damage 4, wide, slow) | No | **No** | Yes (wares shop, 6) |
+| 14 | Can | Off-hand | Attack speed +20, Attack velocity +10, crackle trail | No | Yes | Yes |
+| 15 | Sword | Main hand | Weapon `sword_weapon` (damage 2) | No | Yes | Yes |
+| 16 | Mace | Main hand | Weapon `mace_weapon` (damage 4, wide, slow) | No | Yes | Yes |
 
-The old Sword (id 1) and Axe (id 2) were removed on 2026-11-18. A save that still
-holds either loads without it, with an unknown-id warning; the save format is
-unchanged.
+The old Sword (id 1) and Axe (id 2) were removed. A save that still holds either
+loads without it, with an unknown-id warning.
 
-Only max health, move speed, attack, and stance affect player gameplay. Enemy
-AI also reads its own windup and recovery times. The rest are stored and
-displayed. See
+No item currently has `stat_rolls`, so the catalogue's authored values are what
+players see until an item is authored with a range. The Chestplate is the
+intended first example: `max_health` 1–10.
+
+Only max health, move speed, attack, attack speed, attack velocity, attack size,
+and stance affect player gameplay. Enemy AI also reads its own windup and
+recovery times. The rest are stored and displayed. See
 [NP-015](known-problems.md#np-015-only-four-player-stats-affect-gameplay).
 
 ### Icons and models
 
-Every item has an icon and a model reference. Several icons are Easter-egg images rather than item art:
+Every item has an icon and a model reference. Several icons are Easter-egg
+images rather than item art:
 
-- Sword uses `Berserk.jpg` (placeholder until weapon icons exist).
-- Mace uses `MindBogglingEffects.png` (placeholder).
+- Sword uses `Berserk.jpg`.
+- Mace uses `MindBogglingEffects.png`.
 - Hat uses `Sombrero.jpg`.
 - The other equipment uses files under `Assets/2D/UI/ItemIcons/`.
 
-Models are used only for pickups; equipped items are never
-attached to the player. See
+Models are used for pickups and equipped visuals where an
+`EquipmentVisualProfile` exists. See
 [NP-035](known-problems.md#np-035-equipment-has-no-visible-model).
 
 ---
@@ -175,74 +276,97 @@ attached to the player. See
 ### Hub
 
 The current hub has no free `ItemPickup` instances. It includes a chest prop, but
-that instance has no offers configured and is decorative. Items are obtained
-from room loot; you can still add a hand-placed pickup when authoring a scene.
+that instance has no offers configured and is decorative. Items come from room
+loot and the hub shop; you can still add a hand-placed pickup when authoring a
+scene.
 
 ### Treasure room
 
-`Resources/Rooms/Treasure/01Treasure.tres` has a 12-item `loot_table` containing
-all current item resources, including the Hat. Its
-`loot_mode` is `CHEST`.
+`Resources/Rooms/Treasure/01Treasure.tres` uses `loot_mode = CHEST` and an
+explicit 12-item `loot_table`. `BaseRoom` calls
+`ItemFactory.pick_room_items()` on clear, then `LootChest.setup()` rolls each
+offer through `ItemFactory.create()`.
 
-The treasure scene has one `ItemSpawnMarkers/ItemSpawn` marker. When the room
-clears, `BaseRoom` spawns a `LootChest` there. `loot_choice_count` defaults to 3;
-the chest offers up to three distinct items and gives the player one selected
-item. `loot_count` is used for pickup-mode rooms, not this chest-mode room.
+The treasure scene has one `ItemSpawnMarkers/ItemSpawn` marker. `loot_choice_count`
+defaults to 3; the chest offers up to three distinct items and the player claims
+one. `loot_count` is for pickup-mode rooms.
 
-Loot offers are generated when the room clears. Combat, elite, and boss rooms
-currently have empty loot tables.
+Combat, elite, and boss rooms have empty loot tables.
+
+### Automatic loot tags (scaffolded)
+
+`RoomData` already exports:
+
+```gdscript
+@export var loot_tags: Array[StringName] = []
+@export var loot_tags_match_all: bool = true
+@export var loot_exclude_ids: Array[String] = []
+```
+
+and `ItemData` exports `loot_tags` and `loot_weight`. The intent is that a room
+can say `loot_tags = [&"treasure"]` instead of listing items.
+
+**This path is not usable yet.** `ItemRegistery.get_pool()` is a stub, there is
+no tag index, and `pick_weighted()` does not exist. Do not set `loot_tags` on a
+room until the registry pool is implemented. Use `loot_table` for now.
 
 ### Rings
 
-Rings are no longer items. They are bought, upgraded and equipped at the hub's
-ring shop; see [Rings](rings.md). The old `RING_1` and `RING_2` equipment slots
-are still in `EquipmentSlot` and the inventory panel, but stay empty.
+Rings are `RingData`, bought and upgraded at the hub's ring shop; see
+[Rings](rings.md). They are not `InventoryItem`s.
 
 ### Hub shop
 
 The shopkeeper (the "wares shop", shown only while the debug menu is open; see
-[Rings](rings.md#5-the-hub-shops)) has a `ShopStock` resource at `Resources/Shop/hub_stock.tres`.
-Interacting opens `ShopPanel`; the panel shows prices and stock, previews item
-stats, checks cash and inventory capacity, grants the item, and saves after a
-successful purchase. Most entries have unlimited stock; the stock field uses
-`-1` for unlimited. The current stock includes 11 of the 12 item resources;
-Glasses are only in the treasure chest table. There is no generated `SHOP` room.
+[Rings](rings.md#5-the-hub-shops)) has a `ShopStock` resource at
+`Resources/Shop/hub_stock.tres`. Interacting opens `ShopPanel`; the panel shows
+prices and stock, previews item stats, checks cash and inventory capacity, grants
+the item, and saves after a successful purchase.
+
+The current stock contains 11 of the 12 item resources; Glasses are only in the
+treasure chest table. There is no generated `SHOP` room.
+
+**The shop does not roll stats yet.** `ShopPanel` uses
+`InventoryItem.new(entry.item)` for the preview and the purchase, so shop items
+have empty `rolled_stats`. A future fix should cache one
+`ItemFactory.create(entry.item)` per offer and use it for both.
 
 ### Drops
 
 The player can right-click a **bag** item to drop it:
 
-1. If the item is equipped, try to unequip it. If the bag is full, stop.
+1. If the item is equipped, try to unequip it first.
 2. Remove it from storage.
-3. Instantiate `item_pickup.tscn` in front of the player.
-4. Set its `item_data` and add it to the current level (`GameManager.spawn_parent()`).
+3. Instantiate `item_pickup.tscn` and call
+   `setup_from_inventory_item(item)`.
+4. Add it to the current level (`GameManager.spawn_parent()`).
 
-Dropping recreates the pickup from `ItemData`, so quantity, affixes, and
-cooldowns are lost. Equipped items cannot be right-clicked in the gear slots
-because those slots do not connect the secondary-click signal. Dropped pickups
-are cleared on the next room change by `GameManager`'s `item_pickup` group sweep.
+Dropping preserves the same `InventoryItem`, including `rolled_stats`, quantity,
+affixes, and cooldowns. The pickup is cleared on the next room change by
+`GameManager`'s `item_pickup` group sweep, so a dropped item is lost if the room
+changes.
 
 ### Pickup flow
 
 `ItemPickup._ready()`:
 
-- creates `InventoryItem.new(item_data)` with quantity 1;
+- creates a rolled instance with `ItemFactory.create(item_data)` if no instance
+  was supplied;
+- keeps a supplied instance intact (dropped items, room pickups);
 - uses `model_scene` if set, otherwise `item_data.model`;
 - instantiates the model under `Model`.
 
 `ItemPickup.on_interact()`:
 
 1. Ignores an already-taken or data-less pickup.
-2. Finds the player's `InventoryManager`.
-3. Calls `add_item()`.
-4. If the bag is full, logs and leaves the pickup in the world.
-5. If the item ended up in storage, calls `equip_to_free_slot()`.
-6. Marks itself taken and frees itself.
+2. Finds the player.
+3. Calls `player.acquire_item(inventory_item)`.
+4. Leaves the pickup in the world if acquisition fails.
+5. Marks itself taken and frees itself.
 
-Auto-equip means the first sword, helmet, shoes, and so on go straight onto the
-character if their slot is empty. Rings would equip to Ring 1 or Ring 2 if they
-were obtainable. A stacked item merges into an existing stack and is not
-auto-equipped.
+`Player.acquire_item()` routes through `InventoryManager.acquire_item()`. In the
+default equipment-only mode, an item equips into its slot and a replaced item is
+dropped as a pickup. In backpack mode it may go to the bag.
 
 ---
 
@@ -255,12 +379,12 @@ auto-equipped.
 - `max_storage_slots = 16`.
 - `storage` is an `Array[InventoryItem]` resized to 16 on ready.
 - Empty slots are `null`.
-- `equipment` is a dictionary keyed by `EquipmentSlot.Type` with seven slots:
-  Hand, Head, Chest, Legs, Shoes, Ring 1, Ring 2.
+- `equipment` is a dictionary keyed by `EquipmentSlot.Type` with six slots:
+  Hand, Head, Chest, Legs, Shoes, Off-hand.
 
-The bag is not resizable in normal play.
+The bag is not resizable in normal play and is not saved.
 
-### Adding
+### Adding and stacking
 
 `add_item(item)`:
 
@@ -270,21 +394,17 @@ The bag is not resizable in normal play.
 4. Places the item in the first null slot.
 5. Emits `stats_changed` on success.
 
-**Important:** `add_item()` returning false does not emit
-`inventory_rejected`. Only pickups and the UI produce a message, and only to
-`DebugUI`.
-
 Stacking rules:
 
 - only if the incoming `ItemData.is_stackable` is true;
 - same `data` object;
-- neither stack has affixes;
+- neither item has `rolled_stats`;
+- neither item has affixes;
 - combined quantity must not exceed `max_stack_size`;
 - a stack can merge into an equipped stack as well as a stored one.
 
-The stacking implementation is a placeholder and is removed by the
-[stats plan](stats-plan.md): identical items never merge, hats stack as separate
-entries in the head slot, and rings get levels outside the inventory.
+Rolled items are unique instances and never merge. Do not set
+`is_stackable = true` on an item with `stat_rolls`.
 
 ### Equipping
 
@@ -303,71 +423,47 @@ Validation:
 - Every other item must match its exact slot.
 - `NONE` items are not equippable.
 
-`equip_to_free_slot(item)` iterates the equipment dictionary in insertion order
-and equips into the first empty valid slot. This is what makes pickups
-auto-equip.
-
-### Unequipping
-
-`unequip_slot(slot)`:
-
-- returns false for an empty slot;
-- finds the first empty bag slot and moves the item there;
-- emits `stats_changed` on success;
-- emits `inventory_rejected("Backpack full!")` on failure.
-
-There is no drop-to-ground fallback for a full bag.
-
-### Removing and moving
-
-- `remove_item(item)` removes an item from **storage only** and emits
-  `stats_changed`. It does not unequip.
-- `move(from, to)` moves a storage item into another index, overwriting the
-  destination. It is not used by the current UI.
-- `exchange(container, a, b)` swaps two entries. If the items are stackable and
-  compatible, it merges the source into the destination instead. It returns
-  `null` when the source is fully consumed, otherwise the remaining source item.
-  It does not emit `stats_changed`; the caller refreshes.
-- `sort_in_place(mode)` exists and supports TYPE/NAME, but no UI calls it. The
-  Sort button is hidden.
+`equip_to_free_slot(item)` equips into the first empty valid slot.
 
 ### Bonuses
 
-The player's `StatsComponent` (`Scripts/Components/stats_component.gd`, reached as
-`player.stats`) holds every strategy applying to it, each tagged with its source and a group.
-On `stats_changed` the player syncs it with what is worn:
+The player's `StatsComponent` holds every strategy applying to it, each tagged
+with its source and group. On `stats_changed` the player syncs it with what is
+worn:
 
 - an item no longer worn is removed with `remove_source(item)`;
 - a newly worn item is added with
-  `add_source(item, item.data.strategies, StatsComponent.Group.RUN)`, after
+  `add_source(item, item.get_strategies(), StatsComponent.Group.RUN)`, after
   everything already held, so strategies apply in equip order.
 
-Changing the component does not touch the stats. The player rebuilds once at
-the end of the sync with `stats.rebuild()`: `stats.base` is copied into `stats.total`
-and each stat strategy runs on it in order. Current health is then clamped to the new max health.
-Rebuilding once means swapping one max health item for another does not clamp
-health to the lower max in between.
+`item.get_strategies()` returns the shared authored strategies for unrolled
+items and per-instance copies for rolled items. The player rebuilds once at the
+end with `stats.rebuild()`, so a swap never clamps health to an in-between
+maximum.
 
-The source is the `InventoryItem`, so two identical items are two sources. A
-stack with `quantity` above 1 counts once; stacking is removed in the next step
-of the [stats plan](stats-plan.md). `InventoryItem.bonus_stats` (affixes) is still
-tooltip-only.
+The source is the `InventoryItem`, so two identical items are two sources.
+`InventoryItem.bonus_stats` (legacy affixes) is still tooltip-only.
 
-### Saving IDs
+### Preview
 
-- `export_equipped_ids()` returns an 8-entry `Array[String]` indexed by slot
-  enum. Empty slots are `""`.
-- `export_storage_ids()` returns one ID per storage slot, including empty
-  strings.
-- `restore_from_ids(equipped, stored)` clears the inventory, resizes storage to
-  `max(16, stored.size())`, looks up each ID in `ItemRegistery`, and creates
-  fresh `InventoryItem`s with quantity 1.
+`InventoryManager.preview_delta()` builds a separate `CharacterStats` from
+`stats.get_stat_strategies(current)` and
+`candidate.get_strategies()`, so the comparison card sees the candidate's rolled
+values. It never mutates the player.
 
-Restoration validates equipment slot types and skips invalid or unknown items
-with a warning. It cannot restore quantities, affixes, bonus stats, or
-cooldowns. See
-[NP-017](known-problems.md#np-017-save-omits-volatile-state-and-stack-data) and
-[NP-022](known-problems.md#np-022-a-restore-can-create-invisible-bag-slots).
+### Saving
+
+- `export_single_equipment_ids()` returns slot key → item ID for equipped items.
+- `export_equipped_rolls()` returns slot key → `{"stats", "seed"}` for items
+  with rolls.
+- `restore_from_save(stats)` clears equipment, recreates items by ID, applies
+  `stats.item_rolls`, validates the slot, and restores legacy hats.
+- **The bag is not saved.** Storage IDs are legacy `PlayerStats` fields from v6
+  and are not written by the current player. A rolled item in the bag loses its
+  roll on reload.
+- Restoration cannot restore quantities, affixes, `bonus_stats`, or cooldowns.
+  See [NP-017](known-problems.md#np-017-save-omits-volatile-state-and-stack-data)
+  and [NP-022](known-problems.md#np-022-a-restore-can-create-invisible-bag-slots).
 
 ---
 
@@ -376,46 +472,53 @@ cooldowns. See
 `ItemRegistery` is an autoload (the misspelling is part of the project):
 
 - recursively scans `res://Resources/Items/` at startup;
-- loads every `.tres` file;
+- loads only `.tres` files;
 - registers resources that are `ItemData`, keyed by `id`;
 - warns on empty IDs and duplicates;
-- keeps the **first** duplicate and ignores later ones;
+- keeps the **first** duplicate in filesystem order;
 - ignores `.res` files entirely;
+- does not index `loot_tags` or expose weights;
+- has a `get_pool(aa, aas)` stub that does nothing;
 - prints `ItemRegistry: 12 items` at the current commit.
 
 Consequences:
 
-- an item resource saved outside `Resources/Items/` is not registered;
-- an item with a duplicate ID may be replaced by whichever file is scanned
-  first, which is filesystem-order dependent;
+- an item resource outside `Resources/Items/` is not registered;
+- a duplicate ID may load the wrong file depending on filesystem order;
 - a `.res` item is invisible to the registry and cannot be restored from a save;
-- renaming an ID breaks existing saves.
+- renaming an ID breaks existing saves;
+- tag-based room loot cannot work until the registry pool is implemented.
 
-See [NP-033](known-problems.md#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id).
+See [NP-033](known-problems.md#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id)
+and [NP-048](known-problems.md#np-048-room-and-item-registry-order-is-filesystem-dependent).
+The planned rewrite (sorted `.tres`/`.res` scan, tag index, weights) is described
+in the working notes, not implemented.
 
 ---
 
 ## Editor workflow
 
-For a step-by-step editor-only workflow, see [Adding an item](guides/adding-items.md).
-It covers duplicating a resource, choosing a type and slot, creating an icon and
-model, making the item obtainable, and testing the save round trip.
+For a step-by-step editor-only workflow, see
+[Adding an item](guides/adding-items.md). It covers choosing a class and ID,
+filling in the new random-stat and loot-pool fields, making the item obtainable,
+and testing rolls and the save round trip.
 
 ---
 
 ## Known inventory limitations
 
-- Weapons are sold in the wares shop as Hand items until the weapon shop exists.
-- Item effects are inert; affixes are display-only.
-- Seven of ten bonuses have no gameplay effect.
-- The hub has no free pickups; its item source is the stock-backed shop.
-- The treasure room offers three choices from the 12-item table; the player
-  claims one item.
+- The shop does not roll item stats yet.
+- The item registry tag pool is a stub; use explicit `loot_table` lists.
+- No item currently defines `stat_rolls`; the Chestplate 1–10 example is not
+  authored yet.
+- The bag is not saved, so bag item rolls are lost on reload.
+- `pick_room_items()` has a shuffle bug for explicit tables.
+- `BaseRoom` warns "Loot table is empty!" for rooms with no loot configuration.
 - Stack quantities, affixes, and cooldowns are not saved.
 - A restore can create bag slots with no UI.
 - Drag/drop only works between bag slots.
 - Inventory errors appear only in the hidden debug console.
-- Equipped items have no visible model.
+- Equipped items use visual profiles where authored; some placeholders remain.
 - Sort, loadout, and cooldown UI are dead.
 - The hub shop supports buying from configured stock and spends saved cash; there
   is no selling or item-upgrade path, and no generated `SHOP` room.

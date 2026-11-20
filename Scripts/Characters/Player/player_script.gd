@@ -208,7 +208,7 @@ func _on_inventory_changed() -> void:
 			stats.remove_source(source)
 	for item in worn:
 		if not stats.has_source(item):
-			stats.add_source(item, item.data.strategies, StatsComponent.Group.RUN)
+			stats.add_source(item, item.get_strategies(), StatsComponent.Group.RUN)
 	stats.rebuild()
 	# The main hand only ever holds a weapon item; an empty hand is the unarmed attack
 	var held := inventory_manager.get_equipped_item(EquipmentSlot.Type.HAND)
@@ -227,6 +227,7 @@ func populate_save_data(target: PlayerStats) -> void:
 	target.copy_from(stats.base)
 	target.cash = get_cash()
 	target.single_equipment_ids = inventory_manager.export_single_equipment_ids()
+	target.item_rolls = inventory_manager.export_equipped_rolls()
 	target.ring_levels = rings.levels.duplicate()
 	target.equipped_rings = rings.slots.duplicate()
 
@@ -234,7 +235,7 @@ func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
 		print("Save not loaded. No source in load_from_save_data.")
 		return
-	stats.base = source.duplicate() as PlayerStats
+	stats.base = source.duplicate(true) as PlayerStats
 	cash_changed.emit(get_cash())
 	inventory_manager.restore_from_save(source)
 	rings.restore(source.ring_levels, source.equipped_rings)

@@ -3,12 +3,27 @@
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://dfb83t1hrxj0c" path="res://Assets/2D/UI/ItemIcons/can.PNG" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://dpwxmaeumsbxj" path="res://Assets/3D/pickups/can.glb" id="3_model"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_m1ttk"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_0t2lw"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_7fitq"]
 [ext_resource type="Script" uid="uid://brf42dcnev6bb" path="res://Scripts/Strategies/attack_trail_strategy.gd" id="attack_trail_strategy"]
 [ext_resource type="PackedScene" uid="uid://xyoqg1vditox" path="res://Scenes/Dynamics/crackle_trail.tscn" id="crackle_trail"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+
+[sub_resource type="Resource" id="Resource_x2t3m"]
+script = ExtResource("4_m1ttk")
+stat = &"attack_speed"
+min_value = 20.0
+max_value = 40.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_kgw3n"]
+script = ExtResource("4_m1ttk")
+stat = &"attack_velocity"
+min_value = 10.0
+max_value = 20.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("stat_bonus_strategy")
@@ -33,7 +48,7 @@ script = ExtResource("attack_trail_strategy")
 trail_scene = ExtResource("crackle_trail")
 metadata/_custom_type_script = "uid://brf42dcnev6bb"
 
-[sub_resource type="Resource" id="Resource_kgw3n"]
+[sub_resource type="Resource" id="Resource_0lb6r"]
 script = ExtResource("6_0t2lw")
 equipment_slot = 8
 socket_name = &"SocketHandLeft"
@@ -41,19 +56,21 @@ auto_center = false
 world_offset = Vector3(0, -0.02, 0.02)
 metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
 
-[sub_resource type="Resource" id="Resource_x2t3m"]
+[sub_resource type="Resource" id="Resource_ju6y1"]
 script = ExtResource("7_7fitq")
-placements = Array[ExtResource("6_0t2lw")]([SubResource("Resource_kgw3n")])
+placements = Array[ExtResource("6_0t2lw")]([SubResource("Resource_0lb6r")])
 metadata/_custom_type_script = "uid://blb81wxac0i2g"
 
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 8
-visual_profile = SubResource("Resource_x2t3m")
+visual_profile = SubResource("Resource_ju6y1")
 id = "14"
 item_name = "Can"
 description = "Pure energy in a can. Your attacks come out faster, fly faster and crackle."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_g7cyg")])
+loot_tags = Array[StringName]([&"treasure", &"held"])
+stat_rolls = Array[ExtResource("4_m1ttk")]([SubResource("Resource_x2t3m"), SubResource("Resource_kgw3n")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -15,7 +15,7 @@
 > The scheduling logic was exercised in a temporary project copy for the
 > default 10/5 case, 10/10, 3/2, two-treasure rooms, explicit depths, and a
 > two-room post-boss treasure chain. All produced the expected sequences. The
-> A current headless boot loads 16 room resources. Door traversal still benefits
+> A current headless boot loads 17 room resources. Door traversal still benefits
 > from an in-game smoke test after generator changes.
 
 The generator builds a linear chain of rooms. A **floor** is one boss cycle:
@@ -406,12 +406,17 @@ the room clears.
 
 ### Custom loot amount
 
-`RoomData` already has:
+`RoomData` has:
 
 ```gdscript
 @export var loot_table: Array[ItemData] = []
 @export var loot_count: int = 1
 @export_range(1, 5, 1) var loot_choice_count: int = 3
+
+# Planned automatic pool; not usable until the registry pool is implemented.
+@export var loot_tags: Array[StringName] = []
+@export var loot_tags_match_all: bool = true
+@export var loot_exclude_ids: Array[String] = []
 ```
 
 `BaseRoom` handles loot by `RoomData.loot_mode`:
@@ -424,6 +429,12 @@ The current treasure resource uses `CHEST`, has all 12 item resources in its
 loot table, and defaults to three choices. Its single `ItemSpawn` marker is
 enough for the chest. Changing `loot_count` does not change the chest's offers;
 change `loot_choice_count` instead.
+
+Each chest offer and room pickup is created through `ItemFactory.create()`, so
+an item with `stat_rolls` gets its own per-instance values. See
+[Inventory](inventory.md#per-instance-random-stats). Tag-based selection
+(`loot_tags`) is scaffolded but currently errors because
+`ItemRegistery.get_pool()` is a stub; use `loot_table`.
 
 For a pickup-mode room, `loot_count` is capped by marker count. To spawn three
 pickup items:
@@ -467,7 +478,7 @@ rooms, and the last two for reward quantity/choice.
 ## 6. Adding or changing room content
 
 The room pool is folder-based. Any `.tres`/`.res` under `Resources/Rooms/` that
-loads as `RoomData` is appended at startup. The current pool has 16 resources,
+loads as `RoomData` is appended at startup. The current pool has 17 resources,
 including the hub.
 
 ### Room scene contract
@@ -606,7 +617,7 @@ godot --headless --path . --quit-after 3
 In the current project this should report:
 
 ```text
-Loaded 16 rooms into the pool.
+Loaded 17 rooms into the pool.
 ```
 
 The headless check verifies parsing and room loading. It does not drive doors or

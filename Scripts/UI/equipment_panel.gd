@@ -146,7 +146,7 @@ func _select_item(item: InventoryItem) -> void:
 	var data := item.data as EquipmentData
 	item_name.text = data.item_name
 	item_description.text = data.description
-	var bonuses := data.get_effective_stats()
+	var bonuses := item.get_effective_stats()
 	var lines := PackedStringArray()
 	for key in bonuses:
 		lines.append("%s %s" % [

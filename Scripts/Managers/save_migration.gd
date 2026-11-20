@@ -6,6 +6,8 @@ static func migrate(save: SaveGame):
 		return
 	if save.version < 7:
 		_migrate_v6_to_v7(save.player_stats)
+	if save.version < 8:
+		_migrate_v7_to_v8(save.player_stats)
 	save.version = SaveGame.CURRENT_VERSION
 
 static func _migrate_v6_to_v7(stats: PlayerStats):
@@ -71,6 +73,17 @@ static func _migrate_v6_to_v7(stats: PlayerStats):
 			EquipmentSlot.Type.SHOES,
 		]:
 			stats.recovery_pickup_ids.append(id)
+
+static func _migrate_v7_to_v8(stats: PlayerStats) -> void:
+	if stats == null:
+		return
+	# v7 items had fixed authored stats only. Leave item_rolls empty so those
+	# items keep their authored values instead of being rerolled on load.
+	# New items created after this version always write their roll.
+	if not (stats.item_rolls is Dictionary):
+		stats.item_rolls = {}
+
+
 
 static func _id_at(ids: Array[String], index: int) -> String:
 	return ids[index] if index >= 0 and index < ids.size() else ""

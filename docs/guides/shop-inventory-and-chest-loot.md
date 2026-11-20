@@ -23,6 +23,14 @@
 > cash source.** Cash repair is complete, but the later proposed chest, pickup,
 > equipment-only UI, and shop steps may not match current code. Section 0 below
 > is a historical checkpoint; it is retained for context, not as a current audit.
+>
+> **2026-11-20 update:** Per-instance random stats are now implemented for
+> chest and pickup items through `StatRollRange`, `ItemFactory`, and
+> `InventoryItem.rolled_stats`; equipped rolls save in `PlayerStats.item_rolls`
+> (save v8). The shop still creates plain items and does not roll. Tag-based
+> loot pools are scaffolded but blocked by a registry stub. Use
+> [Inventory](../inventory.md) and [Adding an item](adding-items.md) for the
+> current item workflow; the steps below remain historical.
 
 ---
 
@@ -76,7 +84,8 @@ The important distinction for this runbook is:
   already contains an empty `ChestPanel` instance. There is no chest script,
   panel script, or chest scene under `Scenes/Items/`.
 - `RunManager.end_run()` saves before reloading, and the pause-menu hub quit
-  saves. `SaveGame.CURRENT_VERSION` is `6`.
+  saves. `SaveGame.CURRENT_VERSION` is `8` (this checkpoint originally said 6;
+  v6/v7 saves migrate to v8).
 - Save/load already carries the base `PlayerStats` sheet and item ID arrays.
   `PlayerStats.cash` exists as the intended saved field, but it is not yet
   populated by the current player hooks.

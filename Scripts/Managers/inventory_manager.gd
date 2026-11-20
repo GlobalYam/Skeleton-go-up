@@ -115,7 +115,9 @@ func add_item(item: InventoryItem) -> bool:
 ## Placeholder: stacking stands in until items carry effects. Each item will then exist on its own,
 ## as its own entry in the arrays of effects its owner runs, see docs/stats-plan.md
 func _add_to_existing_stack(item: InventoryItem) -> bool:
-	if not item.data.is_stackable:
+	if item == null or item.data == null or not item.data.is_stackable:
+		return false
+	if not item.rolled_stats.is_empty():
 		return false
 	for stack: InventoryItem in equipment.values() + storage:
 		if stack != null and stack != item and stack.can_stack_with(item) \
@@ -275,7 +277,7 @@ func preview_delta(candidate: InventoryItem, target_slot: EquipmentSlot.Type, st
 	# The preview sheet is a CharacterStats of its own, so the player is untouched.
 	var held: Array[StatStrategy] = stats.get_stat_strategies(current)
 	if not stats.has_source(candidate):
-		held.append_array(StatsComponent.stat_strategies_in(candidate.data.strategies))
+		held.append_array(StatsComponent.stat_strategies_in(candidate.get_strategies()))
 
 	var preview := CharacterStats.new()
 	StatsComponent.apply_strategies(preview, stats.base, held)
@@ -377,6 +379,17 @@ func export_ids(items: Array[InventoryItem]) -> Array[String]:
 		out.append(item.data.id if item != null and item.data != null else "")
 	return out
 
+func export_equipped_rolls() -> Dictionary:
+	var out: Dictionary = {}
+	for slot: EquipmentSlot.Type in equipment:
+		var item := equipment.get(slot, null) as InventoryItem
+		if item == null:
+			continue
+		var roll := item.get_roll_data()
+		if not roll.is_empty():
+			out[_slot_key(slot)] = roll
+	return out
+
 func restore_from_save(stats: PlayerStats) -> void:
 	if stats == null:
 		return
@@ -387,7 +400,8 @@ func restore_from_save(stats: PlayerStats) -> void:
 		var slot := _slot_from_key(String(key))
 		if slot == EquipmentSlot.Type.NONE:
 			continue
-		var item := _item_from_id(String(stats.single_equipment_ids[key]))
+		var roll_data: Dictionary = stats.item_rolls.get(String(key), {})
+		var item := _item_from_id(String(stats.single_equipment_ids[key]), roll_data)
 		if item == null:
 			continue
 		# The same rule as equipping, so a save can never put an item in a slot it does not belong in
@@ -405,7 +419,7 @@ func restore_from_save(stats: PlayerStats) -> void:
 		if legacy_hat != null:
 			equipment[EquipmentSlot.Type.HEAD] = legacy_hat
 
-func _item_from_id(id: String) -> InventoryItem:
+func _item_from_id(id: String, roll_data: Dictionary = {}) -> InventoryItem:
 	if id.is_empty():
 		return null
 	var data := ItemRegistery.get_item(id)
@@ -415,7 +429,10 @@ func _item_from_id(id: String) -> InventoryItem:
 	if not data is EquipmentData:
 		push_warning("ItemRegistry: %s is not equipment, not restoring" % id)
 		return null
-	return InventoryItem.new(data)
+	var item := InventoryItem.new(data)
+	if not roll_data.is_empty():
+		item.apply_roll_data(roll_data)
+	return item
 
 ## The key a slot is saved under: the enum name, such as HAND or OFF_HAND. Not the display name
 static func _slot_key(slot: EquipmentSlot.Type) -> String:

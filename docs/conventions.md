@@ -352,23 +352,30 @@ See [Run generation](run-generation.md) and
 
 ## Item content contract
 
-- Resource extends `ItemData` or `EquipmentData` (not `WeaponData` unless you
-  are implementing weapon data).
+- Resource extends `ItemData` or `EquipmentData` (or `WeaponItemData` for a
+  main-hand weapon).
 - `id` is unique, non-empty, and permanent.
 - `item_name`, `description`, `icon`, and `model` are set.
 - `equipment_slot_type` is correct for equippable items; `NONE` means the item
-  cannot be equipped.
+  cannot be equipped. Held non-weapons use `OFF_HAND` (`8`); main-hand weapons
+  use `WeaponItemData` in `HAND`.
 - Leave `is_stackable` and `max_stack_size` at their defaults. Stacking is a
-  placeholder, loses quantity on save, and is removed by the
-  [stats plan](stats-plan.md): identical items never merge.
-- Bonuses are one `StatBonusStrategy` in `strategies`, every stat listed, 0 if unaffected. Only max health, move
-  speed, attack, and stance currently affect gameplay.
-- Attack strategies are not built yet; do not add other kinds of strategy.
+  placeholder, loses quantity on save, and rolled items never stack.
+- Fixed bonuses are one `StatBonusStrategy` in `strategies`, every stat listed, 0
+  if unaffected. Max health, move speed, attack, attack speed, attack velocity,
+  attack size, and stance affect gameplay.
+- Random stats use `stat_rolls`; the roll replaces the authored amount for that
+  stat. Keep the authored value as the legacy fallback. Do not put rolls on a
+  stackable item.
+- Attack strategies are supported; see `AttackTrailStrategy` and the Can.
+- `loot_tags` and `loot_weight` are scaffolded for automatic pools but are not
+  usable until the registry pool exists. Use `loot_table` for now.
 - The resource lives under `Resources/Items/` and is `.tres`.
-- It is made obtainable through a hub `ItemPickup`, a room `loot_table`, or a
-  future shop. Creating the resource alone does not place it.
-- Pickup models are visual only. Equipped models are not attached to the player.
-- Tooltips read the resource, so a missing icon/name is visible immediately.
+- It is made obtainable through a room `loot_table`, the hub shop stock, or a hub
+  `ItemPickup`. Creating the resource alone does not place it.
+- Pickup models are visual only where no equipment visual profile exists.
+- Tooltips read the instance, so a missing icon/name is visible immediately and
+  rolled values come from `InventoryItem.get_effective_stats()`.
 
 See [Inventory](inventory.md) and [Adding an item](guides/adding-items.md).
 
@@ -414,7 +421,7 @@ When connecting:
   godot --headless --path . --quit-after 5
   ```
 
-  It should print `Loaded 16 rooms into the pool.`,
+  It should print `Loaded 17 rooms into the pool.`,
   `ItemRegistry: 12 items`, and the main-menu save-path line, then exit 0.
 - Play the **full game**, not only a room scene, when testing rooms, loot,
   doors, saving, or run depth. A room scene has no `RunManager` room request and

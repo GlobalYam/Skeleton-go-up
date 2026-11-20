@@ -14,7 +14,7 @@ var is_taken: bool
 
 func _ready() -> void:
 	if inventory_item == null:
-		inventory_item = InventoryItem.new(item_data)
+		inventory_item = ItemFactory.create(item_data)
 	_instantiate_model()
 
 func setup_from_inventory_item(item: InventoryItem) -> void:
