@@ -54,7 +54,7 @@ script = ExtResource("1_ndn5v")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.634247, 8.120911)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_0jnva")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0577791, -6.726857)
+transform = Transform3D(1.6439105, 0, 0, 0, 1, 0, 0, 0, 1.6744609, 0, 1.0577791, -5.235672)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9734821, 0.27409363, 27.885204)
