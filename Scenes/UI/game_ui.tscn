@@ -28,6 +28,7 @@ visible = false
 layout_mode = 1
 
 [node name="DialogueBox" type="VBoxContainer" parent="." unique_id=882484694]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

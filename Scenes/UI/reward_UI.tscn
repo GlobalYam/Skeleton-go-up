@@ -54,6 +54,7 @@ grow_vertical = 2
 alignment = 1
 
 [node name="Reward1" type="Control" parent="HBoxContainer" unique_id=1243289139]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -86,6 +87,15 @@ patch_margin_bottom = 16
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
+[node name="Button" type="Button" parent="HBoxContainer/Reward1/Border" unique_id=1806035025]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward1" unique_id=594166363]
 layout_mode = 1
 anchors_preset = -1
@@ -97,30 +107,32 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Item SubViewport" type="SubViewportContainer" parent="HBoxContainer/Reward1/VBoxContainer" unique_id=1565929436]
+[node name="ItemSubViewport" type="SubViewportContainer" parent="HBoxContainer/Reward1/VBoxContainer" unique_id=1565929436]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.0
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Reward1/VBoxContainer/Item SubViewport" unique_id=1343329309]
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Reward1/VBoxContainer/ItemSubViewport" unique_id=1343329309]
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(204, 196)
 render_target_update_mode = 4
 
-[node name="Camera3D" type="Camera3D" parent="HBoxContainer/Reward1/VBoxContainer/Item SubViewport/SubViewport" unique_id=1953234796]
+[node name="Camera3D" type="Camera3D" parent="HBoxContainer/Reward1/VBoxContainer/ItemSubViewport/SubViewport" unique_id=1953234796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7119727, 1.4650271)
 fov = 21.932741
 
-[node name="crown2" parent="HBoxContainer/Reward1/VBoxContainer/Item SubViewport/SubViewport" unique_id=1464967473 instance=ExtResource("3_mxgqg")]
+[node name="crown2" parent="HBoxContainer/Reward1/VBoxContainer/ItemSubViewport/SubViewport" unique_id=1464967473 instance=ExtResource("3_mxgqg")]
 
 [node name="ReplaceItem" type="Control" parent="HBoxContainer/Reward1/VBoxContainer" unique_id=815420087]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.33
 
-[node name="AutoSizeLabel" type="Label" parent="HBoxContainer/Reward1/VBoxContainer/ReplaceItem" unique_id=1983710002]
+[node name="ReplaceItem" type="Label" parent="HBoxContainer/Reward1/VBoxContainer/ReplaceItem" unique_id=1983710002]
+unique_name_in_owner = true
 modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
 layout_mode = 1
 anchors_preset = -1
@@ -161,6 +173,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 0.33
 
 [node name="ItemName" type="Label" parent="HBoxContainer/Reward1/VBoxContainer/ItemNAme" unique_id=1539427212]
+unique_name_in_owner = true
 modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -209,6 +222,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 
 [node name="ItemEffect" type="RichTextLabel" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control" unique_id=1660777404]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -250,6 +264,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="FlavorText" type="RichTextLabel" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect/VBoxContainer/Control2" unique_id=1707441580]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -268,6 +283,7 @@ scroll_active = false
 horizontal_alignment = 1
 
 [node name="Reward2" type="Control" parent="HBoxContainer" unique_id=2018174815]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -481,6 +497,7 @@ scroll_active = false
 horizontal_alignment = 1
 
 [node name="Reward3" type="Control" parent="HBoxContainer" unique_id=281377649]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -694,6 +711,7 @@ scroll_active = false
 horizontal_alignment = 1
 
 [node name="Reward4" type="Control" parent="HBoxContainer" unique_id=442269098]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 

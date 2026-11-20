@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xud3uldevsh8" path="res://Scripts/UI/chest_panel.gd" id="1_chest"]
 [ext_resource type="Theme" uid="uid://chl2y11cao8pg" path="res://Assets/2D/UI/inventory_theme.tres" id="2_theme"]
-[ext_resource type="PackedScene" path="res://Scenes/UI/item_comparison_view.tscn" id="3_cmp"]
+[ext_resource type="PackedScene" uid="uid://dqwbp18al0gr6" path="res://Scenes/UI/item_comparison_view.tscn" id="3_cmp"]
 
 [node name="ChestPanel" type="Control" unique_id=332092632]
 layout_mode = 3
