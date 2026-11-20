@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqdsjib8hynqd"]
 
 [ext_resource type="Texture2D" uid="uid://dig0tdpj0u358" path="res://Assets/2D/UI/modular_pieces/combined.png" id="1_gtkbi"]
+[ext_resource type="Script" uid="uid://c5mkrj5ueb4i3" path="res://Scenes/UI/reward_ui.gd" id="1_w010j"]
 [ext_resource type="Texture2D" uid="uid://1b2bu2rs7qia" path="res://Assets/2D/UI/chest_ui/reward_border.png" id="2_skafm"]
 [ext_resource type="PackedScene" uid="uid://d34mu0f5rslip" path="res://Assets/3D/import/Gear/Hats/crown.glb" id="3_mxgqg"]
 [ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="4_6piqp"]
@@ -17,6 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_w010j")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1313741244]
 layout_mode = 1

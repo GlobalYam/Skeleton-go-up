@@ -81,6 +81,7 @@ visible = false
 layout_mode = 1
 
 [node name="ShopPanel" parent="." unique_id=1265800559 instance=ExtResource("7_shop")]
+visible = false
 layout_mode = 1
 
 [node name="RingShopPanel" parent="." unique_id=1844276950 instance=ExtResource("8_rings")]
