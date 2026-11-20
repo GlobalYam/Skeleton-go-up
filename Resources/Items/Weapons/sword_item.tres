@@ -62,7 +62,8 @@ equipment_slot_type = 1
 visual_profile = SubResource("Profile_hand")
 id = "15"
 item_name = "Sword"
-description = "A proper sword. Damage 2."
+description = "A proper sword. 
+A true classic you cant go wrong with."
 model = ExtResource("2_model")
 icon = ExtResource("3_icon")
 strategies = Array[ExtResource("4_b8dhw")]([SubResource("Resource_ghpvq")])

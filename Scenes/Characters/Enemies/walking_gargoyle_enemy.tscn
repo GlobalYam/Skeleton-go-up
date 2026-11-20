@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_j66tt"]
 [ext_resource type="Resource" uid="uid://by6xg17sqck40" path="res://Resources/Characters/Enemy/walking_gargoyle_stats.tres" id="14_c317v"]
 [ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="15_haahq"]
-[ext_resource type="Resource" uid="uid://cxc5tvdbw583f" path="res://Resources/Weapons/walking_gargoyle_unarmed.tres" id="16_igqrv"]
+[ext_resource type="Resource" uid="uid://cxc5tvdbw583f" path="res://Resources/Weapons/unarmed/walking_gargoyle_unarmed.tres" id="16_igqrv"]
 [ext_resource type="Script" uid="uid://bdwflp3tt7kot" path="res://Scripts/Characters/Enemies/enemy_animation.gd" id="17_jrulw"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="18_6ew7c"]
 [ext_resource type="Script" uid="uid://w2ulr486obl6" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]

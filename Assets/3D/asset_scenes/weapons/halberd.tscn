@@ -45,10 +45,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lclm7")
 
-[node name="halberd" type="Node3D" unique_id=583306944]
+[node name="haldberg" type="Node3D" unique_id=583306944]
 
 [node name="halberd2" type="Node3D" parent="." unique_id=454261241]
 
 [node name="halberd" type="MeshInstance3D" parent="halberd2" unique_id=1761595887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.63955116, 0)
 material_override = ExtResource("1_8sgdo")
 mesh = SubResource("ArrayMesh_aobtg")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://bsg2m6ea0p0md"]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_1j1of"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_qs55v"]
+
+[resource]
+script = ExtResource("1_1j1of")
+id = "dagger_weapon"
+weapon_name = "Dagger"
+attack_size = Vector2(2, 2)
+attack_distance = 2.0
+attack_velocity = 3.0
+recovery_time = 0.2

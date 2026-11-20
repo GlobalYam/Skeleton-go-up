@@ -1,0 +1,119 @@
+class_name WeaponRackPanel
+extends Control
+
+## The weapon rack's window: every weapon on the rack with its state. A locked weapon is unlocked
+## once with cash; an unlocked one is taken for free, as a fresh copy with no stat roll. "Put away"
+## empties the hand. Unlocks are kept in the save (PlayerStats.unlocked_weapon_ids), like rings.
+## The layout is the shop panel's. See docs/inventory.md
+
+signal close_requested
+
+@onready var offer_list: VBoxContainer = %OfferList
+@onready var comparison: ItemComparisonView = %Comparison
+@onready var cash_label: Label = %CashLabel
+@onready var status_label: Label = %StatusLabel
+@onready var close_button: Button = %CloseButton
+
+var player: Player
+var rack: WeaponRack
+
+func _ready() -> void:
+	hide()
+	close_button.pressed.connect(close_requested.emit)
+	player = get_tree().get_first_node_in_group("player") as Player
+	if player != null and not player.is_node_ready():
+		await player.ready
+	if player != null and not player.cash_changed.is_connected(_on_cash_changed):
+		player.cash_changed.connect(_on_cash_changed)
+
+## Shows the rack's weapons. False if the rack has none
+func open(source: WeaponRack) -> bool:
+	if source == null or source.stock == null or source.stock.entries.is_empty():
+		return false
+	rack = source
+	_refresh()
+	status_label.text = ""
+	show()
+	return true
+
+func _refresh() -> void:
+	for child in offer_list.get_children():
+		offer_list.remove_child(child)
+		child.queue_free()
+	for entry in rack.stock.entries:
+		if entry != null and entry.item is WeaponItemData:
+			_add_weapon_button(entry)
+	_add_put_away_button()
+	_update_cash()
+	comparison.clear()
+
+func _add_weapon_button(entry: ShopStockEntry) -> void:
+	var weapon := entry.item as WeaponItemData
+	var state: String
+	var held := player != null and player.get_held_weapon_id() == weapon.id
+	if held:
+		state = "Equipped"
+	elif player != null and player.is_weapon_unlocked(weapon.id):
+		state = "Equip"
+	else:
+		state = "Unlock: %d cash" % maxi(1, entry.price)
+	var button := _make_button("%s\n%s" % [weapon.item_name, state], weapon.icon)
+	button.disabled = held
+	button.pressed.connect(_on_weapon_pressed.bind(entry))
+	button.mouse_entered.connect(_on_weapon_focused.bind(weapon))
+	button.focus_entered.connect(_on_weapon_focused.bind(weapon))
+	offer_list.add_child(button)
+
+func _add_put_away_button() -> void:
+	var unarmed := player == null or player.get_held_weapon_id() == ""
+	var button := _make_button("Put away\n%s" % ("Bare hands" if unarmed else "Back to bare hands"), null)
+	button.disabled = unarmed
+	button.pressed.connect(_on_put_away_pressed)
+	button.mouse_entered.connect(comparison.clear)
+	offer_list.add_child(button)
+
+func _make_button(text: String, icon: Texture2D) -> Button:
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(280, 64)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.text = text
+	button.icon = icon
+	button.expand_icon = true
+	button.add_theme_constant_override("icon_max_width", 40)
+	return button
+
+func _on_weapon_focused(weapon: WeaponItemData) -> void:
+	comparison.show_preview(InventoryItem.new(weapon))
+
+## Unlocks a locked weapon (spending the cash), then holds it
+func _on_weapon_pressed(entry: ShopStockEntry) -> void:
+	if player == null:
+		return
+	var weapon := entry.item as WeaponItemData
+	if not player.is_weapon_unlocked(weapon.id):
+		var cost := maxi(1, entry.price)
+		if not player.spend_cash(cost):
+			status_label.text = "Not enough cash."
+			return
+		player.unlock_weapon(weapon.id)
+	if not player.take_weapon(weapon):
+		status_label.text = "Could not take the %s." % weapon.item_name
+		_refresh()
+		return
+	SaveManager.save_game()
+	_refresh()
+	status_label.text = "Took the %s." % weapon.item_name
+
+func _on_put_away_pressed() -> void:
+	if player == null:
+		return
+	player.put_away_weapon()
+	SaveManager.save_game()
+	_refresh()
+	status_label.text = "Put the weapon away."
+
+func _on_cash_changed(_amount: int) -> void:
+	_update_cash()
+
+func _update_cash() -> void:
+	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)

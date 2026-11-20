@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cn8fn5io25m18" path="res://Scenes/UI/chest_panel.tscn" id="6_tig4k"]
 [ext_resource type="PackedScene" uid="uid://g7kxkbk8hf37" path="res://Scenes/UI/shop_panel.tscn" id="7_shop"]
 [ext_resource type="PackedScene" uid="uid://difxkqs7fw6oa" path="res://Scenes/UI/ring_shop_panel.tscn" id="8_rings"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/weapon_rack_panel.tscn" id="9_weapon_rack"]
 
 [node name="GameUI" type="Control" unique_id=1779677791 groups=["game_ui"]]
 process_mode = 3
@@ -84,6 +85,9 @@ layout_mode = 1
 layout_mode = 1
 
 [node name="RingShopPanel" parent="." unique_id=1844276950 instance=ExtResource("8_rings")]
+layout_mode = 1
+
+[node name="WeaponRackPanel" parent="." unique_id=1530617284 instance=ExtResource("9_weapon_rack")]
 layout_mode = 1
 
 [connection signal="timeout" from="DialogueBox/DialogueTimer" to="." method="_on_dialogue_timer_timeout"]

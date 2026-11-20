@@ -29,3 +29,8 @@ extends CharacterStats
 ## Added 2026-11-16; older saves load with no rings. See docs/rings.md
 @export var ring_levels: Dictionary[String, int] = {}
 @export var equipped_rings: Array[String] = []
+
+## Item ids of the weapons unlocked at the hub's weapon rack. Once unlocked a weapon can be taken
+## from the rack at any time, like an owned ring. Added 2026-11-20; older saves load with none
+## (a weapon already held then counts as unlocked). See docs/inventory.md
+@export var unlocked_weapon_ids: Array[String] = []

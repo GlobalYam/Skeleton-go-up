@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="WeaponItemData" format=3 uid="uid://brxtedvs1tmq4"]
+
+[ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="1_mj3by"]
+[ext_resource type="PackedScene" uid="uid://jivf8clqreik" path="res://Assets/3D/asset_scenes/weapons/dagger.tscn" id="2_mj3by"]
+[ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="3_7a7du"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_6mpne"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_v46rm"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_xqexl"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="7_glw6n"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="8_l0xf2"]
+[ext_resource type="Resource" uid="uid://bsg2m6ea0p0md" path="res://Resources/Weapons/dagger_weapon.tres" id="9_mj3by"]
+
+[sub_resource type="Resource" id="Resource_xdpe2"]
+script = ExtResource("4_6mpne")
+stat = &"attack"
+min_value = 2.0
+max_value = 4.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_ou5wd"]
+script = ExtResource("4_6mpne")
+stat = &"attack_speed"
+min_value = 10.0
+max_value = 20.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_ghpvq"]
+script = ExtResource("6_xqexl")
+max_health = 0.0
+move_speed = 0.0
+attack = 2.0
+attack_speed = 10.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+metadata/_custom_type_script = "uid://bruqhrkur6mm5"
+
+[sub_resource type="Resource" id="Placement_hand"]
+script = ExtResource("7_glw6n")
+equipment_slot = 1
+socket_name = &"SocketHandRight"
+local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
+visual_scale = 1.0
+auto_center = false
+
+[sub_resource type="Resource" id="Profile_hand"]
+script = ExtResource("8_l0xf2")
+placements = Array[ExtResource("7_glw6n")]([SubResource("Placement_hand")])
+
+[resource]
+script = ExtResource("3_7a7du")
+weapon = ExtResource("9_mj3by")
+equipment_slot_type = 1
+visual_profile = SubResource("Profile_hand")
+id = "18"
+item_name = "Dagger"
+description = "A short dagger."
+model = ExtResource("2_mj3by")
+icon = ExtResource("1_mj3by")
+strategies = Array[ExtResource("5_v46rm")]([SubResource("Resource_ghpvq")])
+loot_tags = Array[StringName]([&"treasure", &"weapon"])
+stat_rolls = Array[ExtResource("4_6mpne")]([SubResource("Resource_xdpe2"), SubResource("Resource_ou5wd")])
