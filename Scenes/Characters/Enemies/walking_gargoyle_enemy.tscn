@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://cxc5tvdbw583f" path="res://Resources/Weapons/walking_gargoyle_unarmed.tres" id="16_igqrv"]
 [ext_resource type="Script" uid="uid://bdwflp3tt7kot" path="res://Scripts/Characters/Enemies/enemy_animation.gd" id="17_jrulw"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="18_6ew7c"]
+[ext_resource type="Script" uid="uid://w2ulr486obl6" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bat"]
 size = Vector3(1.1359863, 3.0258179, 1.7226563)
@@ -65,6 +66,9 @@ script = ExtResource("10_brm03")
 
 [node name="EnemyCombatPursue" type="Node" parent="StateMachine" unique_id=402631576]
 script = ExtResource("11_t4afg")
+
+[node name="EnemyCombatPosition" type="Node" parent="StateMachine" unique_id=1469209169]
+script = ExtResource("20_combat_position")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=738438874]
 target_desired_distance = 0.5

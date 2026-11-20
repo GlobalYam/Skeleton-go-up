@@ -218,10 +218,12 @@ pickups.
 | `Scenes/Levels/Rooms/Dungeon/dungeon.tscn` | Treasure room | Geometry sub-scene |
 | `Scenes/Characters/Enemies/bat_enemy.tscn` | Rooms with enemy spawn areas | Dynamically spawned `Bat` body |
 | `Scenes/Characters/Enemies/ghost_enemy.tscn` | Elite rooms | Extra chaser enemy at qualifying depths |
-| `Scenes/Characters/Enemies/gargoyle_enemy.tscn` | Combat 07, Elite 02, Boss 01 | Stationary ranged enemy |
+| `Scenes/Characters/Enemies/walking_gargoyle_enemy.tscn` | Elite rooms | Extra chaser enemy at qualifying depths |
+| `Scenes/Characters/Enemies/static_gargoyle_enemy.tscn` | Combat 07, Elite 02, Boss 01 | Stationary ranged enemy |
 | `Scenes/Characters/Props/gargoyle_statue.tscn` | Decorative room placements | Static prop, excluded from enemy count |
-| `Scenes/Characters/Enemies/bat.tscn` | `bat_enemy.tscn` | Animated model |
-| `Scenes/Characters/Enemies/ghost.tscn` | `ghost_enemy.tscn` | Animated model |
+| `Scenes/Characters/Enemies/Asset-Scenes/bat.tscn` | `bat_enemy.tscn` | Animated model |
+| `Scenes/Characters/Enemies/Asset-Scenes/ghost.tscn` | `ghost_enemy.tscn` | Animated model |
+| `Scenes/Characters/Enemies/Asset-Scenes/walking_gargoyle.tscn` | `walking_gargoyle_enemy.tscn` | Animated model (`gargoyle.glb` + `gargoyle_anim_tree.tres`) |
 | `Scenes/Characters/NPC/Shopkeeper.tscn` | Hub | The wares shop: opens stock-backed shop; dialogue is the empty-stock fallback. Hidden by a `DebugOnly` child unless the debug menu is open |
 | `Scenes/Characters/NPC/ring_shop.tscn` | Hub | Opens `RingShopPanel`; see [Rings](rings.md) |
 | `Scenes/Components/health_component.tscn` | Player/enemy scenes | Node component |
