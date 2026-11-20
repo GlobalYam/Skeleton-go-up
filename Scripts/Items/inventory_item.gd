@@ -14,6 +14,11 @@ var affixes: Array[String] = []
 
 var cooldown_until_ms: int = 0
 
+var rolled_stats: Dictionary = {}
+var roll_seed: int = 0
+var _instance_strategies: Array[Strategy] = []
+
+
 func _init(defenition: ItemData = null, amount: int = 1) -> void:
 	data = defenition
 	quantity = maxi(1, amount)
@@ -46,3 +51,41 @@ func start_cooldown(seconds: float) -> void:
 
 func is_on_cooldown() -> bool:
 	return cooldown_until_ms > 0 and Time.get_ticks_msec() < cooldown_until_ms
+
+func get_strategies() -> Array[Strategy]:
+	if data == null:
+		return []
+	if rolled_stats.is_empty():
+		return data.strategies
+	if _instance_strategies.is_empty():
+		_instance_strategies = build_instance_strategies()
+	return _instance_strategies
+
+func build_instance_strategies() -> Array[Strategy]:
+	var out: Array[Strategy] = []
+	var has_stat_bonus := false
+	
+	for strategy in data.strategies:
+		if strategy == null:
+			continue
+		var copy := strategy.duplicate() as Strategy
+		if copy == null:
+			continue
+		if copy is StatBonusStrategy:
+			has_stat_bonus = true
+			var bonus := copy as StatBonusStrategy
+			for key in rolled_stats:
+				var stat_key := StringName(key)
+				bonus.set(stat_key, float(rolled_stats[key]))
+		out.append(copy)
+	
+	if not has_stat_bonus:
+		var bonus := StatBonusStrategy.new()
+		for key in rolled_stats:
+			bonus.set(StringName(key), float(rolled_stats[key]))
+		out.append(bonus)
+	
+	return out
+
+func clear_roll_cache() -> void:
+	_instance_strategies.clear()
