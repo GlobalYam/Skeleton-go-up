@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://3tdghxhhb342" path="res://Assets/3D/import/Gear/Weapons/sword.glb" id="23_1at5n"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="24_1at5n"]
 [ext_resource type="PackedScene" uid="uid://bw8dnbsjnvgjk" path="res://Assets/3D/asset_scenes/log_straight.tscn" id="25_1j7su"]
+[ext_resource type="PackedScene" uid="uid://dxt8jibimvaox" path="res://Assets/3D/asset_scenes/stool2.tscn" id="26_2dr5s"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_d86bf"]
@@ -449,3 +450,6 @@ transform = Transform3D(0.92437774, 0.38147846, 0, 1.6674953e-08, -4.0405833e-08
 
 [node name="log_straight2" parent="." unique_id=1375709381 instance=ExtResource("25_1j7su")]
 transform = Transform3D(0.47900304, 0.12628199, 4.440892e-16, 5.519961e-09, -2.093789e-08, -0.49536964, -0.12628199, 0.47900307, -2.1653294e-08, -4.3332176, 1.5534883, 0.8400292)
+
+[node name="Node3D" parent="." unique_id=1658161659 instance=ExtResource("26_2dr5s")]
+transform = Transform3D(0.9358145, 0, 0.3524928, 0, 1, 0, -0.3524928, 0, 0.9358145, -4.4930267, 0, 5.397854)
