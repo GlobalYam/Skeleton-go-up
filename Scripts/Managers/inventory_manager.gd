@@ -379,6 +379,17 @@ func export_ids(items: Array[InventoryItem]) -> Array[String]:
 		out.append(item.data.id if item != null and item.data != null else "")
 	return out
 
+func export_equipped_rolls() -> Dictionary:
+	var out: Dictionary = {}
+	for slot: EquipmentSlot.Type in equipment:
+		var item := equipment.get(slot, null) as InventoryItem
+		if item == null:
+			continue
+		var roll := item.get_roll_data()
+		if not roll.is_empty():
+			out[_slot_key(slot)] = roll
+	return out
+
 func restore_from_save(stats: PlayerStats) -> void:
 	if stats == null:
 		return
@@ -389,7 +400,8 @@ func restore_from_save(stats: PlayerStats) -> void:
 		var slot := _slot_from_key(String(key))
 		if slot == EquipmentSlot.Type.NONE:
 			continue
-		var item := _item_from_id(String(stats.single_equipment_ids[key]))
+		var roll_data: Dictionary = stats.item_rolls.get(String(key), {})
+		var item := _item_from_id(String(stats.single_equipment_ids[key]), roll_data)
 		if item == null:
 			continue
 		# The same rule as equipping, so a save can never put an item in a slot it does not belong in
@@ -407,7 +419,7 @@ func restore_from_save(stats: PlayerStats) -> void:
 		if legacy_hat != null:
 			equipment[EquipmentSlot.Type.HEAD] = legacy_hat
 
-func _item_from_id(id: String) -> InventoryItem:
+func _item_from_id(id: String, roll_data: Dictionary = {}) -> InventoryItem:
 	if id.is_empty():
 		return null
 	var data := ItemRegistery.get_item(id)
@@ -417,7 +429,10 @@ func _item_from_id(id: String) -> InventoryItem:
 	if not data is EquipmentData:
 		push_warning("ItemRegistry: %s is not equipment, not restoring" % id)
 		return null
-	return InventoryItem.new(data)
+	var item := InventoryItem.new(data)
+	if not roll_data.is_empty():
+		item.apply_roll_data(roll_data)
+	return item
 
 ## The key a slot is saved under: the enum name, such as HAND or OFF_HAND. Not the display name
 static func _slot_key(slot: EquipmentSlot.Type) -> String:

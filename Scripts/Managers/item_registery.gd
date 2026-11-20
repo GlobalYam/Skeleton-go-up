@@ -21,6 +21,9 @@ func register(item: ItemData) -> void:
 func get_item(id: String) -> ItemData:
 	return _items.get(id, null) as ItemData
 
+func get_pool(aa, aas):
+	pass
+
 func has_item(id: String) -> bool:
 	return _items.has(id)
 

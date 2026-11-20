@@ -153,26 +153,28 @@ func _spawn_room_loot() -> void:
 	if room_data == null:
 		DebugUI.print("RoomData is missing!")
 		return
-	if room_data.loot_table.is_empty():
-		DebugUI.print("Loot table is empty!")
+	
+	var count := room_data.loot_choice_count if room_data.loot_mode == RoomData.LootMode.CHEST \
+		else room_data.loot_count
+	var table := ItemFactory.pick_room_items(room_data, count)
+	if table.is_empty():
+		push_warning("Loot table is empty!")
 		return
-
+	
 	if room_data.loot_mode == RoomData.LootMode.CHEST:
-		_spawn_loot_chest()
+		_spawn_loot_chest(table)
 		return
 
-	for i in mini(room_data.loot_count, item_spawners.size()):
-		var item: ItemData = room_data.loot_table.pick_random()
+	for i in mini(table.size(), item_spawners.size()):
 		var pickup := item_pickup.instantiate() as ItemPickup
-		pickup.item_data = item
+		pickup.setup_from_inventory_item(ItemFactory.create(table[i]))
 		item_spawners[i].add_child(pickup)
 
-
-func _spawn_loot_chest() -> void:
+func _spawn_loot_chest(table: Array[ItemData]) -> void:
 	if item_spawners.is_empty():
 		push_error("BaseRoom: loot mode is CHEST but no ItemSpawn marker exists.")
 		return
-
+	
 	var chest := loot_chest_scene.instantiate() as LootChest
 	if chest == null:
 		push_error("BaseRoom: loot_chest.tscn does not instantiate as LootChest.")
@@ -180,5 +182,5 @@ func _spawn_loot_chest() -> void:
 
 	# setup() is deliberately called before add_child(). LootChest._ready() can then
 	# assume offers are already populated.
-	chest.setup(room_data.loot_table, room_data.loot_choice_count)
+	chest.setup(table, mini(table.size(), room_data.loot_choice_count))
 	item_spawners[0].add_child(chest)
