@@ -78,7 +78,7 @@ static func pick_room_items(room: RoomData, count: int, rng: RandomNumberGenerat
 			copy.append(item)
 	
 	for i in range(copy.size() - 1, 0, -1):
-		var j := roll_rng.randi_range(0,1)
+		var j := roll_rng.randi_range(0, i)
 		var swap := copy[i]
 		copy[i] = copy[j]
 		copy[j] = swap

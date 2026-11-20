@@ -158,11 +158,15 @@ func _spawn_room_loot() -> void:
 		DebugUI.print("RoomData is missing!")
 		return
 	
+	var has_loot_config := not room_data.loot_table.is_empty() or not room_data.loot_tags.is_empty()
+	if not has_loot_config:
+		return
+	
 	var count := room_data.loot_choice_count if room_data.loot_mode == RoomData.LootMode.CHEST \
 		else room_data.loot_count
 	var table := ItemFactory.pick_room_items(room_data, count)
 	if table.is_empty():
-		push_warning("Loot table is empty!")
+		push_warning("Room %s has loot configured but the pool returned nothing" % room_data.room_name)
 		return
 	
 	if room_data.loot_mode == RoomData.LootMode.CHEST:
