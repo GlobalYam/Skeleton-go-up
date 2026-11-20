@@ -38,7 +38,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_wtay3")
 
-[node name="Node3D" type="Node3D" unique_id=590970228]
+[node name="cloth 3" type="Node3D" unique_id=590970228]
 
 [node name="cloth_throne" type="Node3D" parent="." unique_id=573034548]
 

@@ -46,7 +46,7 @@ shadow_mesh = SubResource("ArrayMesh_2a0al")
 [sub_resource type="BoxShape3D" id="BoxShape3D_7ej5u"]
 size = Vector3(2.4804747, 0.99794006, 1.3552527)
 
-[node name="Node3D" type="Node3D" unique_id=1666878321]
+[node name="table" type="Node3D" unique_id=1666878321]
 
 [node name="table" type="Node3D" parent="." unique_id=1472770945]
 
