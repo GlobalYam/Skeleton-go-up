@@ -12,6 +12,9 @@ signal killed
 @export var weapon: Weapon
 ## Cash the player gets for killing this enemy
 @export var cash_reward: int = 1
+## Elite enemies get a combat token first: while any elite is in the room and a token is free, at
+## least one elite holds one (see BaseRoom._hand_out_tokens)
+@export var is_elite: bool = false
 
 @export_group("Positioning")
 ## Beyond this flat distance from the player, the combat states send the enemy to EnemyCombatPosition,
@@ -19,6 +22,10 @@ signal killed
 @export var position_outer_range := 18.0
 ## EnemyCombatPosition walks the enemy back until it is within this flat distance of the player
 @export var position_inner_range := 12.0
+
+## Whether this enemy holds one of its room's combat tokens (BaseRoom.combat_tokens). Holders chase
+## the player straight on in EnemyCombat; the others circle and position in EnemyCombatIdle/Pursue
+var has_token := false
 
 ## Points tried by choose_point_in_range before it falls back to the straight line
 const POINT_TRIES := 8
@@ -89,8 +96,8 @@ func choose_point_in_range(target: Node3D, reach: float, flank_angle: float) -> 
 	var map: RID = nav_agent.get_navigation_map()
 	var center := target.global_position
 	var side := global_position - center
-	var min_reach_fraction = 0.5
-	var max_reach_fraction = 0.9
+	var min_reach_fraction = 0.2
+	var max_reach_fraction = 0.6
 	
 	side.y = 0.0
 	if side.is_zero_approx():
@@ -127,6 +134,16 @@ func face_point(point: Vector3) -> void:
 ## How far this enemy's attack reaches. From the weapon; an enemy without one overrides it
 func get_attack_reach() -> float:
 	return weapon.get_reach()
+
+## Whether this enemy can use a combat token: it needs both the token state (EnemyCombat) and the
+## normal loop (EnemyCombatIdle). The static gargoyle has neither in that form, so it never gets one
+func can_take_token() -> bool:
+	return state_machine.states.has("enemycombat") and state_machine.states.has("enemycombatidle")
+
+## The combat state to go to when the enemy is ready to fight: EnemyCombat with a token, otherwise
+## EnemyCombatIdle
+func combat_state_name() -> String:
+	return "enemycombat" if has_token else "enemycombatidle"
 
 ## Whether target is further than position_outer_range away, measured flat
 func outside_outer_range(target: Node3D) -> bool:

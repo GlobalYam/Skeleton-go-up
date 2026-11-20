@@ -26,6 +26,13 @@ var _is_skipping: bool = false
 ]
 ## Spawned enemies are kept at least this far apart, when a free spot is found within 10 tries
 @export var spawn_spacing: float = 1.5
+## How many enemies in this room may hold a combat token at a time. Holders chase the player straight
+## on (EnemyCombat) instead of circling (EnemyCombatIdle/Pursue). When a holder dies, its token goes
+## to another enemy. 0 turns tokens off
+@export var combat_tokens: int = 2
+
+# Living enemies in the room that can hold a token
+var _token_enemies: Array[Enemy] = []
 
 func _ready() -> void:
 	if doors_node != null:
@@ -44,15 +51,50 @@ func _ready() -> void:
 	enemies_remaining = 0
 	for enemy_node: Node in enemies:
 		var enemy := enemy_node as Enemy
+		if enemy != null and enemy.can_take_token():
+			_token_enemies.append(enemy)
+			enemy.killed.connect(_on_token_enemy_killed.bind(enemy))
 		if enemy == null or not enemy.counts_toward_room_clear:
 			continue
 		enemies_remaining += 1
 		if not enemy.killed.is_connected(on_enemy_killed):
 			enemy.killed.connect(on_enemy_killed)
 	 
+	# Deferred: GameManager adds the room first and moves the player to its SpawnPoint after, so
+	# "closest to the player" has to wait until the end of this frame
+	_hand_out_tokens.call_deferred()
 	if enemies_remaining <= 0:
 		on_room_cleared()
 	DebugUI.print(name)
+
+## Gives combat tokens to the enemies without one that are closest to the player, until
+## combat_tokens enemies hold one, or every enemy does. Random if there is no player yet.
+## Elites first: if no elite holds a token, the closest elite without one gets the first free token.
+## Tokens are never taken from a holder, so this only applies when one is free
+func _hand_out_tokens() -> void:
+	var holders := _token_enemies.filter(func(enemy: Enemy) -> bool: return enemy.has_token).size()
+	var waiting := _token_enemies.filter(func(enemy: Enemy) -> bool: return not enemy.has_token)
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player:
+		var player_pos := player.global_position
+		waiting.sort_custom(func(a: Enemy, b: Enemy) -> bool:
+			return a.global_position.distance_squared_to(player_pos) < b.global_position.distance_squared_to(player_pos))
+	else:
+		waiting.shuffle()
+	var elite_holds := _token_enemies.any(func(enemy: Enemy) -> bool: return enemy.has_token and enemy.is_elite)
+	if not elite_holds:
+		var elite_index := waiting.find_custom(func(enemy: Enemy) -> bool: return enemy.is_elite)
+		if elite_index > 0:
+			waiting.push_front(waiting.pop_at(elite_index))
+	for enemy: Enemy in waiting.slice(0, maxi(combat_tokens - holders, 0)):
+		enemy.has_token = true
+
+## A dying enemy gives its token back, and it goes to another enemy
+func _on_token_enemy_killed(enemy: Enemy) -> void:
+	_token_enemies.erase(enemy)
+	if enemy.has_token:
+		enemy.has_token = false
+		_hand_out_tokens()
 
 ## Spawns the room's enemies at random spots in its EnemySpawnAreas, all at once. They fall to the
 ## floor from there. A room without spawn areas spawns nothing

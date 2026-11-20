@@ -28,6 +28,7 @@ collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_c317v")
 weapon = NodePath("WeaponComponent")
+is_elite = true
 
 [node name="Model" parent="." unique_id=1632067316 instance=ExtResource("2_c317v")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.4, 0)
@@ -92,5 +93,4 @@ strike_frame = 65
 [node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("18_6ew7c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
 [connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

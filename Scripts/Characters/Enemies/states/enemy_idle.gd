@@ -16,4 +16,5 @@ func physics_update(_delta: float):
 		enemy.velocity += enemy.get_gravity() * _delta
 	else:
 		enemy.velocity = Vector3.ZERO
-		state_transitioned.emit(self, "EnemyCombatIdle")
+		# Token holders chase straight on, the others circle
+		state_transitioned.emit(self, enemy.combat_state_name())

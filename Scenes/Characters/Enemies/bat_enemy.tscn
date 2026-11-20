@@ -91,5 +91,4 @@ strike_frame = 20
 [node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("15_4ppji")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
 [connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

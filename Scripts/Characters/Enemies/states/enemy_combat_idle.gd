@@ -29,6 +29,11 @@ func physics_update(_delta: float):
 	if player == null:
 		return
 
+	# Given a combat token: chase straight on instead
+	if enemy.has_token:
+		state_transitioned.emit(self, "enemycombat")
+		return
+
 	# If the player is within attack reach, choose violence
 	if enemy.target_in_reach(player):
 		state_transitioned.emit(self, "enemywindup")
