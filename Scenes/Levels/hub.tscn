@@ -15,13 +15,15 @@
 [ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="13_6e5rp"]
 [ext_resource type="PackedScene" uid="uid://dm1vhaa2tf6vp" path="res://Assets/3D/asset_scenes/displaybox.tscn" id="14_11n81"]
 [ext_resource type="PackedScene" uid="uid://bdkta7mif5rch" path="res://Assets/2D/decals/floor_round_plane.tscn" id="15_2r7h2"]
-[ext_resource type="PackedScene" uid="uid://dqbea7r2th382" path="res://Assets/3D/import/Gear/Weapons/sword_wood.glb" id="16_5dqyx"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="16_pot"]
 [ext_resource type="PackedScene" uid="uid://dxexnoh5dx5wh" path="res://Assets/3D/import/Gear/Weapons/sword_iron.glb" id="17_hlg7g"]
 [ext_resource type="PackedScene" uid="uid://3tdghxhhb342" path="res://Assets/3D/import/Gear/Weapons/sword.glb" id="18_6e5rp"]
+[ext_resource type="PackedScene" uid="uid://b8oc4fp4m8md2" path="res://Assets/3D/import/Gear/Weapons/brokensword.glb" id="19_8o5u1"]
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="19_hlg7g"]
 [ext_resource type="PackedScene" uid="uid://cto2yvmotuw5u" path="res://Assets/3D/asset_scenes/combat_room_banner.tscn" id="22_11n81"]
+[ext_resource type="PackedScene" uid="uid://b8uu7kbuelgof" path="res://Assets/3D/import/Gear/Weapons/halberd.glb" id="22_owdgl"]
 [ext_resource type="PackedScene" uid="uid://brepq8ykkbkfl" path="res://Assets/3D/asset_scenes/treasure_room_banner.tscn" id="23_1dkmm"]
+[ext_resource type="PackedScene" uid="uid://cet5rwjm5jojl" path="res://Assets/3D/import/Gear/Weapons/morningstar.glb" id="23_qden5"]
 [ext_resource type="Script" uid="uid://n7sxfmdjji4e" path="res://Scripts/Audio/hub_audio.gd" id="25_5hh7b"]
 [ext_resource type="AudioStream" uid="uid://c8etrkunsxoor" path="res://Assets/Audio/hubsong.wav" id="25_k1wqn"]
 [ext_resource type="Script" uid="uid://gfg5pqsfkdc7" path="res://Scripts/Audio/audio_manager_helper.gd" id="26_5hh7b"]
@@ -354,7 +356,7 @@ material_override = ExtResource("13_6e5rp")
 mesh = SubResource("ArrayMesh_cibke")
 
 [node name="hub_wall_stones" type="MeshInstance3D" parent="hub" unique_id=1570216202]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.254228, 4.376371, -12.727123)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.254228, 4.3711867, -12.727123)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_4xu7o")
 surface_material_override/0 = ExtResource("13_1b43e")
@@ -401,19 +403,30 @@ transform = Transform3D(0.48641273, 0, 0, 0, 0.48641273, 0, 0, 0, 0.48641273, -4
 [node name="Pot01Prop" parent="." unique_id=1725475468 instance=ExtResource("16_pot")]
 transform = Transform3D(0.5429629, 0, 0, 0, 0.5429629, 0, 0, 0, 0.5429629, -12.099262, 0.053575993, -12.55322)
 
-[node name="sword_wood2" parent="." unique_id=113447189 instance=ExtResource("16_5dqyx")]
-transform = Transform3D(2.3069196, 0, 0.98337555, 0, 2.507769, 0, -0.98337555, 0, 2.3069196, -10.065059, 1.7326987, -17.378492)
+[node name="brokensword" parent="." unique_id=585627790 instance=ExtResource("19_8o5u1")]
+transform = Transform3D(0.9480086, 0.057877585, 0.37535843, -0.059238877, 1.0195085, -0.0075866273, -0.375146, -0.014730516, 0.9497434, -11.036476, 1.7934544, -16.950863)
 
-[node name="sword_iron" parent="sword_wood2" unique_id=725147251 instance=ExtResource("17_hlg7g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39249745, 0, -1.4901161e-08)
+[node name="sword_iron" parent="." unique_id=725147251 instance=ExtResource("17_hlg7g")]
+transform = Transform3D(2.3329709, 0, 0.91986537, 0, 2.507769, 0, -0.91986537, 0, 2.3329709, -8.947457, 1.7326987, -17.827463)
 
-[node name="sword2" parent="sword_wood2/sword_iron" unique_id=857994473 instance=ExtResource("18_6e5rp")]
+[node name="sword2" parent="sword_iron" unique_id=857994473 instance=ExtResource("18_6e5rp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41688874, 0, -1.6763806e-08)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="sword_wood2" unique_id=1993425353]
-transform = Transform3D(0.054230396, 0, 1.8626451e-09, 0, 0.05423039, 0, -1.8626451e-09, 0, 0.054230396, 0.440562, 0, 0.014074802)
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1993425353]
+transform = Transform3D(0.12651794, 0, 0.049884666, 0, 0.1359973, 0, -0.049884666, 0, 0.12651794, -8.822377, 1.7326987, -17.83884)
 material_override = ExtResource("12_xaor2")
 size = Vector3(21.1875, 1, 1.519104)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=998027083]
+transform = Transform3D(0.12651794, 0, 0.049884666, 0, 0.1359973, 0, -0.049884666, 0, 0.12651794, -10.667243, 1.7326987, -17.000772)
+material_override = ExtResource("12_xaor2")
+size = Vector3(10.113831, 1, 3.0330353)
+
+[node name="halberd2" parent="." unique_id=1956671399 instance=ExtResource("22_owdgl")]
+transform = Transform3D(1.3285931, 0, 0.5323408, 0, 1.4312744, 0, -0.5323408, 0, 1.3285931, -9.7717495, 0.50140584, -17.463009)
+
+[node name="morningstar2" parent="." unique_id=1571723732 instance=ExtResource("23_qden5")]
+transform = Transform3D(0.17032379, 0, -0.004663609, 0, 0.17038764, 0, 0.004663609, 0, 0.17032379, -10.407866, 1.8873377, -17.121157)
 
 [node name="Pot02Prop" parent="." unique_id=426438178 instance=ExtResource("19_hlg7g")]
 transform = Transform3D(0.5020808, 0, 0, 0, 0.5020808, 0, 0, 0, 0.5020808, -12.072475, 0.0041503906, -13.83621)

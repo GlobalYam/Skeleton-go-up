@@ -15,7 +15,7 @@ func enter():
 	enemy.killed.emit()
 	var player: Player = get_tree().get_first_node_in_group("player")
 	if player:
-		player.add_cash(enemy.cash_reward)
+		player.earn_cash(enemy.cash_reward)
 		AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.COIN)
 	get_tree().create_timer(despawn_time).timeout.connect(enemy.queue_free)
 

@@ -1,5 +1,14 @@
 # Run generation: how to use and configure
 
+> **Out of date since 2026-11-20.** The room route changed: every room offers one
+> combat and one elite door, an elite door skips `elite_skip` (3) depths ahead,
+> and treasure only comes after the boss. The current route is in
+> [Run generation](run-generation.md#current-route-since-2026-11-20). In this
+> guide, `rooms_per_floor`, `post_boss_treasure_rooms` and the two overrides
+> still apply; everything about periodic treasure, `treasure_depths`, random
+> treasure and the weighted combat/elite roll describes the old generator and
+> no longer happens. The settings table and precedence list below are updated.
+
 > **Status:** the configurable floor generator is active in the current project.
 > This is a usage guide, not an implementation plan.
 >
@@ -97,12 +106,14 @@ on `Resources/Run/run_generation_config.tres`.
 
 | Field | Default | Range | Effect |
 | --- | --- | --- | --- |
-| `rooms_per_floor` | `10` | 2–100 | The boss is room N. Also the last room slot in the floor. |
-| `treasure_every_n_rooms` | `5` | 0–100 | Guaranteed treasure at depths 5, 10, 15, … Set `0` to disable periodic treasure. The cadence restarts on each floor. |
-| `treasure_depths` | `[]` | int array | Exact room numbers to use as treasure slots. If non-empty, this list replaces the modulo interval. |
-| `treasure_rooms_per_trigger` | `1` | 1–10 | Number of treasure rooms placed back-to-back when a treasure slot triggers. |
+| `rooms_per_floor` | `10` | 2–100 | The boss depth. Also the depth a boss door jumps to. |
+| `elite_skip` | `3` | 1–10 | Depths an elite door moves on (a combat door is always 1). If the skip would reach the boss, the boss is offered instead. |
+| `treasure_every_n_rooms` | `5` | 0–100 | **Unused since 2026-11-20.** Was: guaranteed treasure at depths 5, 10, 15, … |
+| `treasure_depths` | `[]` | int array | **Unused since 2026-11-20.** Was: exact room numbers for treasure slots. |
+| `treasure_rooms_per_trigger` | `1` | 1–10 | **Unused since 2026-11-20.** Was: treasure rooms back-to-back per trigger. |
 | `post_boss_treasure_rooms` | `1` | 1–10 | Number of treasure rooms placed back-to-back after the boss. The last one exits the floor. |
-| `random_treasure_chance` | `0.0` | 0.0–0.5 | Chance that a normal slot rolls an extra treasure room. Set `0.0` for an exact cadence. |
+| `random_treasure_chance` | `0.0` | 0.0–0.5 | **Unused since 2026-11-20.** Was: chance of an extra treasure room. |
+| `combat_room_chance`, `elite_room_chance` | `75`, `25` | int | **Unused since 2026-11-20.** Was: the weighted roll per door. |
 | `boss_room_override` | `null` | `RoomData` | Force one boss resource. If empty, a random room with `room_type = BOSS` is chosen. |
 | `post_boss_treasure_override` | `null` | `RoomData` | Force a special treasure room after the boss. If empty, a random `TREASURE` room is used. |
 
@@ -207,17 +218,20 @@ semantics stay consistent, although the floor-exit flag is runtime state.
 
 ## 4. Precedence and room numbers
 
-`current_depth` is the room the player is currently in. When a room clears, the
-next room number is `current_depth + 1`.
+`current_depth` is the room the player is currently in. Entering a door moves
+it on by `RunManager.advance_depth()`: +1 for combat, +`elite_skip` for elite,
+straight to `rooms_per_floor` for the boss (since 2026-11-20).
 
-The generator resolves the next room in this order:
+The generator resolves the next doors in this order:
 
 1. **Leaving a boss** → guaranteed post-boss treasure.
 2. **Leaving a post-boss treasure** → another post-boss treasure, or the floor
-   exit if this was the last one.
-3. **Next room is the boss slot** (`next_depth >= rooms_per_floor`) → boss.
-4. **Next room is a treasure slot** → treasure.
-5. **Otherwise** → normal weighted combat/elite room.
+   exit (combat or elite on the next floor) if this was the last one.
+3. **Next depth is the boss** (`current_depth + 1 >= rooms_per_floor`) → boss only.
+4. **An elite skip would reach the boss** → combat or boss.
+5. **Otherwise** → combat or elite.
+
+The rest of this section and the next ones describe the old generator.
 
 The order matters:
 
@@ -654,7 +668,7 @@ elite. Set `0.25` to restore the old 50/25/25 mix.
 Combat, elite, and boss room scenes have `EnemySpawnArea` nodes. `BaseRoom`
 spawns `RunManager.current_depth * RunManager.current_floor` default enemies
 (bats) in a room with at least one spawn area. Elite rooms additionally spawn
-`floori(current_depth / 5.0) * current_floor` extra enemies (ghosts). Selected
+`maxi(1, floori(current_depth / 5.0)) * current_floor` extra enemies (ghosts, walking gargoyles). Selected
 scenes also contain authored gargoyles; see [Enemies](enemies.md).
 
 Gargoyle instances expose `counts_toward_room_clear` and

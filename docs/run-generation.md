@@ -5,14 +5,38 @@ configuration is `Resources/Run/run_generation_config.tres`; the detailed
 configuration reference, recipes, and troubleshooting guide is
 [Run generation: how to use and configure](room-generation.md).
 
-## Current default route
+## Current route (since 2026-11-20)
 
-The default configuration is 10 room slots per floor, periodic treasure every 5
-rooms, one boss at room 10, and one post-boss treasure before the next floor:
+A floor is 10 depths (`rooms_per_floor`), with the boss at depth 10. Every room
+offers **two doors, one combat and one elite**, except where the boss or the
+post-boss treasure is forced. The doors move depth on by different amounts
+(`RunManager.advance_depth`, called by `DoorPortal.enter()`):
+
+| Door | Depth |
+| --- | --- |
+| Combat room | +1 |
+| Elite room | +`elite_skip` (3): it skips ahead, so it is harder and the boss comes sooner |
+| Boss room | straight to `rooms_per_floor` (10) |
+| Floor exit (from the post-boss treasure) | floor +1, depth to 0, then the door's own +1 or +3 |
+
+What the doors of a cleared room offer (`RunManager.get_next_choices()`):
+
+| Situation | Doors |
+| --- | --- |
+| The run's first room (from the hub door) | one combat room at depth 1 |
+| Next depth would be the boss (at depth 9) | the **boss** only |
+| An elite skip would reach the boss (depth 7–8) | **combat** or the **boss** |
+| Any other combat or elite room | **combat** or **elite** |
+| The boss room | the **treasure** room only (`post_boss_treasure_rooms`, 1) |
+| The treasure room | **combat** or **elite** on the next floor (depth 1 or 3) |
+
+Treasure rooms only come after the boss. A door never leads back into the room
+the player is in (unless it is the only room of its type). Examples:
 
 ```text
-Floor 1: N N N N T N N N N B T→
-Floor 2: N N N N T N N N N B T→
+fastest floor 1 (from the hub):   1 → E4 → E7 → B10 → T
+fastest later floor:          T → E3 → E6 → E9 → B10 → T
+all combat:                   T → 1 → 2 → … → 9 → B10 → T
 ```
 
 `N` is a weighted combat or elite room, `T` a treasure room, `B` the boss-room
@@ -22,6 +46,12 @@ currently loads 17 resources, including the hub.
 
 The script defaults are 10/5, but `Resources/Run/run_generation_config.tres` can
 override them; read that file before testing a schedule.
+
+
+`RunGenerationConfig` still has the older fields `treasure_every_n_rooms`,
+`treasure_depths`, `treasure_rooms_per_trigger`, `random_treasure_chance`,
+`combat_room_chance` and `elite_room_chance`. They are **unused** since
+2026-11-20 and kept only so their values stay in the `.tres`.
 
 ## Loot and item rolls
 
@@ -40,12 +70,21 @@ scaffolded but not usable yet: `ItemRegistery.get_pool()` is a stub. Use
 explicit `loot_table` entries. The hub shop also does not roll stats yet. See
 [Inventory](inventory.md#per-instance-random-stats) and
 [Adding an item](guides/adding-items.md#random-stat-ranges).
+The cycle repeats indefinitely; there is no terminal win state. Depth starts
+again each floor (so an elite skip only helps on that floor); the floor number
+keeps raising the enemy counts.
 
 ## Encounters and room clear
 
 Combat, elite, and boss scenes have `EnemySpawnArea` nodes. `BaseRoom` creates
 `current_depth * current_floor` default enemies (bats) in rooms with spawn
-areas. Elite rooms can add ghosts based on depth and floor. Some scenes also
+areas. Elite rooms add `max(1, depth / 5) * floor` elite enemies, each picked
+from `elite_extra_enemies` (ghost, walking gargoyle), so every elite room has at
+least one. An elite door's skip raises depth, so the elite room itself and every
+room after it on that floor spawn more. Boss rooms spawn fewer regular enemies
+and many more elites: `boss_regular_share` (0.5) of the usual `depth * floor`
+bats and `boss_elites_per_floor` (4) × floor elites, both exports on
+`BaseRoom` (Boss room group), so floor 1's boss has 5 bats and 4 elites. Some scenes also
 contain authored gargoyles; the treasure room is enemy-free. The boss room has
 combat encounters, but no unique boss character.
 

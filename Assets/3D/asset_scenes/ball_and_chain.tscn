@@ -12,27 +12,26 @@ height = 1.7939453
 [node name="ball_and_chain2" unique_id=1082139512 instance=ExtResource("1_unifr")]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="ball_and_chain" parent_id_path=PackedInt32Array(1087834854) index="0" unique_id=759974622]
-visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ball_and_chain/StaticBody3D" index="0" unique_id=437449339]
 shape = SubResource("ConcavePolygonShape3D_unifr")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="ball_and_chain/StaticBody3D" index="1" unique_id=1900466522]
-transform = Transform3D(0.48487264, 0.21785232, -0.8470175, 0.8731761, -0.06564134, 0.4829643, 0.049616255, -0.9737718, -0.22205114, -1.2244861, -0.058279157, -0.9321028)
+transform = Transform3D(0.5410603, 0.24309735, -0.94517106, 0.9743609, -0.073247954, 0.5389309, 0.055365853, -1.0866138, -0.24778274, -1.2244861, -0.058279157, -0.93210274)
 shape = SubResource("CapsuleShape3D_ae80x")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="ball_and_chain/StaticBody3D" index="2" unique_id=854945721]
-transform = Transform3D(0.4848724, -0.86875373, -0.10082602, 0.873176, 0.48740396, -0.0005443059, 0.049616046, -0.08777496, 0.994904, -1.8321304, 0.33571938, -1.9277573)
+transform = Transform3D(0.5872714, -1.0522236, -0.12211919, 1.0575798, 0.5903375, -0.0006592609, 0.060094334, -0.10631192, 1.2050151, -1.8321303, 0.33571935, -1.9277571)
 shape = SubResource("CapsuleShape3D_ae80x")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="ball_and_chain/StaticBody3D" index="3" unique_id=1773169300]
-transform = Transform3D(0.48487243, -0.5207734, 0.7026337, 0.873176, 0.24267575, -0.4226954, 0.049616084, 0.8184765, 0.57239383, -2.8923376, 0.8941175, -1.3939402)
+transform = Transform3D(0.59200895, -0.63584256, 0.8578864, 1.0661114, 0.29629695, -0.5160935, 0.06057917, 0.99932563, 0.69886893, -2.8923376, 0.8941175, -1.3939403)
 shape = SubResource("CapsuleShape3D_ae80x")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="ball_and_chain/StaticBody3D" index="4" unique_id=1741119129]
-transform = Transform3D(0.48487192, 0.69517314, 0.53069055, 0.8731756, -0.41921046, -0.24864922, 0.049616124, 0.5839486, -0.81027246, -2.7871797, 0.76016426, -0.06418876)
+transform = Transform3D(0.59743494, 0.8565576, 0.6538903, 1.0758833, -0.51653016, -0.30637312, 0.061134506, 0.71951216, -0.998377, -2.876413, 0.8130478, -0.12283197)
 shape = SubResource("CapsuleShape3D_ae80x")
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="ball_and_chain/StaticBody3D" index="5" unique_id=1471990196]
-transform = Transform3D(0.48487192, 0.69517314, 0.53069055, 0.8731756, -0.41921046, -0.24864922, 0.049616124, 0.5839486, -0.81027246, -2.3196244, 0.4789648, 0.31535193)
+transform = Transform3D(0.59743494, 0.8565576, 0.6538903, 1.0758833, -0.51653016, -0.30637312, 0.061134506, 0.71951216, -0.998377, -2.300315, 0.46656808, 0.3448191)
 shape = SubResource("CapsuleShape3D_ae80x")

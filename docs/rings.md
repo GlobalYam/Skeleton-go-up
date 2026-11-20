@@ -138,7 +138,8 @@ exist any more; they go when the inventory UI is replaced.
 ## 4. The five rings
 
 Numbers are per level and live in each ring's `.tres`, to be tuned after playtesting.
-Prices start at `base_price` 5 with `price_growth` 1.15 for every ring.
+Prices start at `base_price` 5 with `price_growth` 1.15 for every ring, except the
+Ring of Greed: `base_price` 10, `price_growth` 1.5 (10, 15, 22, 34, 51, 76, ...).
 
 | # | Ring | Effect per level | Code it needs |
 | --- | --- | --- | --- |
@@ -146,15 +147,15 @@ Prices start at `base_price` 5 with `price_growth` 1.15 for every ring.
 | 2 | Ring of Vitality | `max_health` +1 | None (see [HUD bones](#7-known-limits)) |
 | 3 | Ring of Dexterity | `attack_speed` +5 (%) | The weapon cooldown reads it |
 | 4 | Ring of Haste | `move_speed` +0.5 | None |
-| 5 | Ring of Greed | `cash_gain` +1 (%) | A new stat, read when cash is earned |
+| 5 | Ring of Greed | `cash_gain` +1 (flat cash per kill) | `Player.earn_cash`, built |
 
 ### Stat hooks (chunk R3)
 
 **Status 2026-11-18:** the `attack_speed` hook, `min_cooldown`, the default of 0 and
 the `PERCENT_KEYS` fix were built in chunk W1, on `WeaponData.recovery_time`
 directly. The `push_speed` rename is no longer needed: the `Weapon` exports moved
-into `WeaponData` (`attack_velocity`). What is left of R3 is `cash_gain` and
-`earn_cash`.
+into `WeaponData` (`attack_velocity`). **2026-11-20:** `cash_gain` and
+`earn_cash` are built too, as a flat bonus (below), which finishes R3.
 
 - **`attack_speed`** becomes a percent bonus where 0 is normal speed: the
   `CharacterStats` default changes from 10 to 0. It shortens the weapon's
@@ -184,12 +185,13 @@ into `WeaponData` (`attack_velocity`). What is left of R3 is `cash_gain` and
 - **`Weapon.attack_speed` is renamed `push_speed`.** It is the forward push given
   to the swing, not a rate, and clashes with the stat. The export is set in
   `weapon_component.gd`, `weapon_component.tscn` and `ghost_enemy.tscn`.
-- **`cash_gain`** is a percent stat on `CharacterStats`, default 0 (added in R2 so
-  the Ring of Greed has something to raise). Enemy and prop deaths call a new
-  `Player.earn_cash(amount)`, which multiplies by `1 + cash_gain / 100`; the
-  fraction is rounded up at random in proportion to its size (a reward of 1 at
-  +30% pays 2 three times in ten), so small bonuses still count. `add_cash` stays
-  the plain call for refunds and the shop.
+- **`cash_gain`** is a **flat** stat on `CharacterStats`, default 0 (added in R2 so
+  the Ring of Greed has something to raise; not in `PERCENT_KEYS`, so it shows as
+  "+1", not "+1%"). Enemy and prop deaths call `Player.earn_cash(amount)`, which
+  pays `amount + cash_gain`, rounded to whole cash: a bat worth 1 pays 6 with the
+  ring at level 5. A reward of 0 pays nothing, so props that give no cash still
+  give none. `add_cash` stays the plain call for refunds and the shop. (The first
+  plan was a percent with random rounding; the user chose flat on 2026-11-20.)
 - `attack_speed` joins `PERCENT_KEYS`; `move_speed`, which is metres per second,
   leaves it.
 

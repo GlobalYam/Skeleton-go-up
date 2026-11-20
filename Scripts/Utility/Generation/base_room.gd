@@ -19,13 +19,20 @@ var _is_skipping: bool = false
 
 ## Spawned in the room's EnemySpawnAreas: depth x floor of them
 @export var spawn_enemy: PackedScene = preload("uid://do33to7n4ofmj") # bat_enemy.tscn
-## Spawned on top of those in elite rooms: depth / 5 x floor of them
+## Spawned on top of those in elite rooms: max(1, depth / 5) x floor of them
 @export var elite_extra_enemies: Array[PackedScene] = [
 		preload("uid://c5wohpo6566ib"),  # ghost_enemy.tscn
 		preload("uid://cfxxeppspy0vr"),  # walking_gargoyle_enemy.tscn
 ]
 ## Spawned enemies are kept at least this far apart, when a free spot is found within 10 tries
 @export var spawn_spacing: float = 1.5
+
+@export_group("Boss room")
+## Share of the usual depth x floor regular enemies a boss room spawns: 0.5 is half
+@export_range(0.0, 2.0, 0.05) var boss_regular_share: float = 0.5
+## Elite enemies a boss room spawns per floor, picked from elite_extra_enemies
+@export var boss_elites_per_floor: int = 4
+@export_group("")
 ## How many enemies in this room may hold a combat token at a time. Holders chase the player straight
 ## on (EnemyCombat) instead of circling (EnemyCombatIdle/Pursue). When a holder dies, its token goes
 ## to another enemy. 0 turns tokens off
@@ -102,13 +109,21 @@ func _spawn_enemies() -> void:
 	var areas: Array[Node] = find_children("*", "EnemySpawnArea", true, false)
 	if areas.is_empty():
 		return
+	var regular_count := RunManager.current_depth * RunManager.current_floor
+	var elite_count := 0
+	if room_data and room_data.room_type == RoomData.RoomType.ELITE:
+		# At least one elite enemy, even in an early elite room
+		elite_count = maxi(1, floori(RunManager.current_depth / 5.0)) * RunManager.current_floor
+	elif room_data and room_data.room_type == RoomData.RoomType.BOSS:
+		# Fewer regular enemies, many more elites
+		regular_count = roundi(regular_count * boss_regular_share)
+		elite_count = boss_elites_per_floor * RunManager.current_floor
 	var scenes: Array[PackedScene] = []
-	for i in RunManager.current_depth * RunManager.current_floor:
+	for i in regular_count:
 		scenes.append(spawn_enemy)
-	if room_data and room_data.room_type == RoomData.RoomType.ELITE and not elite_extra_enemies.is_empty():
-		for i in floori(RunManager.current_depth / 5.0) * RunManager.current_floor:
-			var elite_enemy = elite_extra_enemies.pick_random()
-			scenes.append(elite_enemy)
+	if not elite_extra_enemies.is_empty():
+		for i in elite_count:
+			scenes.append(elite_extra_enemies.pick_random())
 	var taken: Array[Vector3] = []
 	for scene in scenes:
 		var spot: Vector3 = areas.pick_random().random_point()
@@ -142,7 +157,7 @@ func on_room_cleared() -> void:
 		if not enemy.counts_toward_room_clear and enemy.despawn_when_room_cleared:
 			enemy.queue_free()
 	
-	var choices = RunManager.get_next_choices(2)
+	var choices = RunManager.get_next_choices()
 	if choices.has(room_data) and room_data.room_type != RoomData.RoomType.TREASURE:
 		choices.clear()
 		print("Duplicate room, recalling function")

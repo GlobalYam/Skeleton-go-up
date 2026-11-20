@@ -30,3 +30,5 @@ ring_name = "Ring of Greed"
 description = "Every level squeezes more cash out of the dead."
 strategies = Array[ExtResource("3_strategy")]([SubResource("StatBonusStrategy_stats")])
 tier_icons = Array[Texture2D]([ExtResource("4_icon")])
+base_price = 10
+price_growth = 1.5

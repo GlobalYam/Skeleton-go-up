@@ -60,9 +60,6 @@ func enter() -> void:
 
 	is_active = false
 
-	if is_floor_exit:
-		RunManager.increase_floor()
-	else:
-		RunManager.current_depth += 1
+	RunManager.advance_depth(target_room_data, is_floor_exit)
 
 	RunManager.request_room_change(target_room_data)
