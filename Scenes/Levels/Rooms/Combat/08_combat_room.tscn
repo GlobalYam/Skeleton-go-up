@@ -13,7 +13,7 @@
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="10_1s1x4"]
 [ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="11_7jppn"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="11_8mfbp"]
-[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/gargoyle_enemy.tscn" id="14_7jppn"]
+[ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/static_gargoyle_enemy.tscn" id="14_7jppn"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="15_d1llg"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 

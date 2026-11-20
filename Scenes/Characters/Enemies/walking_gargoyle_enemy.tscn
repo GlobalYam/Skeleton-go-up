@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cfxxeppspy0vr"]
+
+[ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_c317v"]
+[ext_resource type="PackedScene" uid="uid://l8736g3yuou1" path="res://Scenes/Characters/Enemies/Asset-Scenes/walking_gargoyle.tscn" id="2_c317v"]
+[ext_resource type="Script" uid="uid://cvc67mo72g78j" path="res://Scripts/Utility/state_machine.gd" id="3_nfeeq"]
+[ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/states/enemy_idle.gd" id="4_ke541"]
+[ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/states/enemy_combat.gd" id="5_pulo5"]
+[ext_resource type="Script" uid="uid://dtsa00rmq1rmt" path="res://Scripts/Characters/Enemies/states/enemy_windup.gd" id="6_ox8gd"]
+[ext_resource type="Script" uid="uid://bsifulg6h7ily" path="res://Scripts/Characters/Enemies/states/enemy_recovery.gd" id="7_2wmck"]
+[ext_resource type="Script" uid="uid://277ws4ldox26" path="res://Scripts/Characters/Enemies/states/enemy_hurt.gd" id="8_neqyn"]
+[ext_resource type="Script" uid="uid://i3w6wpvsl2tf" path="res://Scripts/Characters/Enemies/states/enemy_death.gd" id="9_j3dfu"]
+[ext_resource type="Script" uid="uid://b3uwuyp01uob2" path="res://Scripts/Characters/Enemies/states/enemy_combat_idle.gd" id="10_brm03"]
+[ext_resource type="Script" uid="uid://boccdpcpw1n3o" path="res://Scripts/Characters/Enemies/states/enemy_combat_pursue.gd" id="11_t4afg"]
+[ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="12_d042h"]
+[ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_j66tt"]
+[ext_resource type="Resource" uid="uid://by6xg17sqck40" path="res://Resources/Characters/Enemy/walking_gargoyle_stats.tres" id="14_c317v"]
+[ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="15_haahq"]
+[ext_resource type="Resource" uid="uid://cxc5tvdbw583f" path="res://Resources/Weapons/walking_gargoyle_unarmed.tres" id="16_igqrv"]
+[ext_resource type="Script" uid="uid://bdwflp3tt7kot" path="res://Scripts/Characters/Enemies/enemy_animation.gd" id="17_jrulw"]
+[ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="18_6ew7c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bat"]
+size = Vector3(1.1359863, 3.0258179, 1.7226563)
+
+[node name="WalkingGargoyle" type="CharacterBody3D" unique_id=30159407 node_paths=PackedStringArray("weapon") groups=["enemy"]]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_c317v")
+weapon = NodePath("WeaponComponent")
+
+[node name="Model" parent="." unique_id=1632067316 instance=ExtResource("2_c317v")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.4, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=453749595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020874023, 1.558258, 0.09277344)
+shape = SubResource("BoxShape3D_bat")
+
+[node name="StateMachine" type="Node" parent="." unique_id=2127653036 node_paths=PackedStringArray("initial_state", "hurt_state", "death_state")]
+script = ExtResource("3_nfeeq")
+initial_state = NodePath("EnemyIdle")
+hurt_state = NodePath("EnemyHurt")
+death_state = NodePath("EnemyDeath")
+
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=44079545]
+script = ExtResource("4_ke541")
+
+[node name="EnemyCombat" type="Node" parent="StateMachine" unique_id=74954837]
+script = ExtResource("5_pulo5")
+
+[node name="EnemyWindup" type="Node" parent="StateMachine" unique_id=1755105551]
+script = ExtResource("6_ox8gd")
+
+[node name="EnemyRecovery" type="Node" parent="StateMachine" unique_id=462617349]
+script = ExtResource("7_2wmck")
+
+[node name="EnemyHurt" type="Node" parent="StateMachine" unique_id=191890882]
+script = ExtResource("8_neqyn")
+stun_time = 0.15
+
+[node name="EnemyDeath" type="Node" parent="StateMachine" unique_id=81107424]
+script = ExtResource("9_j3dfu")
+
+[node name="EnemyCombatIdle" type="Node" parent="StateMachine" unique_id=132739361]
+script = ExtResource("10_brm03")
+
+[node name="EnemyCombatPursue" type="Node" parent="StateMachine" unique_id=402631576]
+script = ExtResource("11_t4afg")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=738438874]
+target_desired_distance = 0.5
+
+[node name="HealthComponent" type="Node" parent="." unique_id=690229019]
+script = ExtResource("12_d042h")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1408817243]
+script = ExtResource("13_j66tt")
+base = ExtResource("14_c317v")
+
+[node name="WeaponComponent" parent="." unique_id=230195200 instance=ExtResource("15_haahq")]
+innate = ExtResource("16_igqrv")
+
+[node name="EnemyAnimation" type="Node" parent="." unique_id=1969377454 node_paths=PackedStringArray("state_machine")]
+script = ExtResource("17_jrulw")
+state_machine = NodePath("../StateMachine")
+death_end_animation = ""
+strike_frame = 65
+
+[node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("18_6ew7c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
+[connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

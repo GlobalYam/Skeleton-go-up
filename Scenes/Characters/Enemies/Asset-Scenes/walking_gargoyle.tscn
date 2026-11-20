@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://l8736g3yuou1"]
+
+[ext_resource type="PackedScene" uid="uid://dice5uru15myg" path="res://Assets/3D/import/Gargoyle/gargoyle.glb" id="1_glb"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://djk7kqu7nwxq4" path="res://Assets/3D/import/Gargoyle/gargoyle_anim_tree.tres" id="2_tree"]
+
+[node name="walking_gargoyle" unique_id=1632067316 instance=ExtResource("1_glb")]
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(494159929) index="0" unique_id=510840632]
+root_node = NodePath("../..")
+tree_root = ExtResource("2_tree")
+anim_player = NodePath("..")
