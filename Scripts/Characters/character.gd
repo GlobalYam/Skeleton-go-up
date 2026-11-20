@@ -8,6 +8,39 @@ extends CharacterBody3D
 @onready var health: HealthComponent = HealthComponent.find_on(self)
 @onready var state_machine: StateMachine = StateMachine.find_on(self)
 
+@export_group("Death")
+## Cash the player gets when this character dies, paid through Player.earn_cash so the Ring of
+## Greed adds to it. 0 pays nothing
+@export var cash_reward: int = 1
+## Spawn a particle effect where this character dies
+@export var has_death_effect := true
+## The ParticleEmitter scene for this character's death. Empty uses the shared DEFAULT_DEATH_EFFECT
+@export var death_effect: PackedScene
+## Radius in metres of the area this character's effects emit from, such as the death burst round
+## its model. Set it per scene to fit the model
+@export var area_radius: float = 1.0
+@export_group("")
+
+## The death effect every character uses unless its scene picks another. Loaded when needed, not
+## preloaded: preloading it here would make Character depend on itself through the effect's script
+const DEFAULT_DEATH_EFFECT := "res://Scenes/Dynamics/death_burst.tscn"
+
+## What every character's death does, called once by its death state: pays the player this
+## character's cash_reward and spawns its death_effect round it. The death state keeps what
+## differs per kind, such as an enemy telling the room it is gone or a prop breaking apart
+func die() -> void:
+	if cash_reward > 0:
+		var player := get_tree().get_first_node_in_group("player")
+		if player and player.has_method("earn_cash"):
+			player.earn_cash(cash_reward)
+			AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.COIN)
+	if has_death_effect:
+		var effect := death_effect if death_effect else load(DEFAULT_DEATH_EFFECT) as PackedScene
+		var emitter := ParticleEmitter.spawn(effect, self, area_radius)
+		if emitter:
+			# Round the middle of the model, not the feet: the bat hovers, the ghost is tall
+			emitter.global_position = get_visual_center() + emitter.offset
+
 # One overlay per character, so hitting one bat never flashes the others
 var _flash_material: StandardMaterial3D
 var _flash_tween: Tween
@@ -33,6 +66,20 @@ func flash(duration: float = 0.2, color: Color = Color.WHITE) -> void:
 	_flash_tween = create_tween()
 	_flash_tween.tween_property(_flash_material, "albedo_color:a", 0.0, duration)
 	_flash_tween.tween_callback(_clear_flash)
+
+## The middle of the character's model: the bounds of its visible meshes, in world space. Labels
+## such as damage numbers are not meshes, so they do not count. The character's origin if it has
+## no meshes. Effects such as the death burst are centred on it
+func get_visual_center() -> Vector3:
+	var bounds := AABB()
+	var found := false
+	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		if not mesh.is_visible_in_tree():
+			continue
+		var box := mesh.global_transform * mesh.get_aabb()
+		bounds = box if not found else bounds.merge(box)
+		found = true
+	return bounds.get_center() if found else global_position
 
 func _clear_flash() -> void:
 	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):

@@ -13,10 +13,8 @@ func enter():
 	enemy.collision_layer = 0
 	# Tells the room this enemy is gone, see BaseRoom.on_enemy_killed
 	enemy.killed.emit()
-	var player: Player = get_tree().get_first_node_in_group("player")
-	if player:
-		player.earn_cash(enemy.cash_reward)
-		AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.COIN)
+	# Cash and the death effect, shared by every character
+	enemy.die()
 	get_tree().create_timer(despawn_time).timeout.connect(enemy.queue_free)
 
 func physics_update(_delta: float):
