@@ -5,8 +5,8 @@ class_name EnemyCombatIdle
 ## otherwise goes to EnemyCombatPursue once the timer runs out
 
 ## Shortest and longest wait, in seconds, before pursuing
-@export var min_wait_time := 0.1
-@export var max_wait_time := 0.5
+@export var min_wait_time := 0.05
+@export var max_wait_time := 0.3
 
 var player: Player
 var enemy: Enemy
@@ -29,9 +29,19 @@ func physics_update(_delta: float):
 	if player == null:
 		return
 
+	# Given a combat token: chase straight on instead
+	if enemy.has_token:
+		state_transitioned.emit(self, "enemycombat")
+		return
+
 	# If the player is within attack reach, choose violence
 	if enemy.target_in_reach(player):
 		state_transitioned.emit(self, "enemywindup")
+		return
+
+	# Too far from the player, likely off-screen: walk back first
+	if enemy.outside_outer_range(player):
+		state_transitioned.emit(self, "enemycombatposition")
 		return
 
 	enemy.face_point(player.global_position)

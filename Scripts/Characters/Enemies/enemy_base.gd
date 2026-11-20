@@ -12,6 +12,20 @@ signal killed
 @export var weapon: Weapon
 ## Cash the player gets for killing this enemy
 @export var cash_reward: int = 1
+## Elite enemies get a combat token first: while any elite is in the room and a token is free, at
+## least one elite holds one (see BaseRoom._hand_out_tokens)
+@export var is_elite: bool = false
+
+@export_group("Positioning")
+## Beyond this flat distance from the player, the combat states send the enemy to EnemyCombatPosition,
+## so it never spends long off-screen
+@export var position_outer_range := 18.0
+## EnemyCombatPosition walks the enemy back until it is within this flat distance of the player
+@export var position_inner_range := 12.0
+
+## Whether this enemy holds one of its room's combat tokens (BaseRoom.combat_tokens). Holders chase
+## the player straight on in EnemyCombat; the others circle and position in EnemyCombatIdle/Pursue
+var has_token := false
 
 ## Points tried by choose_point_in_range before it falls back to the straight line
 const POINT_TRIES := 8
@@ -25,11 +39,54 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	# Draws the path to where the enemy is going while the debug menu is open
 	nav_agent.debug_enabled = DebugUI.visible
+	_update_range_rings()
 	if DebugUI.visible:
 		if Input.is_action_just_pressed("interact"):
 			killed.emit()
 			queue_free()
 	move_and_slide()
+
+## Debug only: rings around the player showing this enemy's inner (green) and outer (red)
+## positioning ranges while the debug menu is open. Made the first time the menu opens
+var _range_rings: MeshInstance3D
+
+func _update_range_rings() -> void:
+	if not DebugUI.visible:
+		if _range_rings:
+			_range_rings.visible = false
+		return
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if player == null:
+		return
+	if _range_rings == null:
+		_range_rings = MeshInstance3D.new()
+		# Not moved or turned with the enemy: placed on the player every frame
+		_range_rings.top_level = true
+		_range_rings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_range_rings)
+	# Rebuilt every frame, so changing the ranges in the remote inspector shows at once
+	var mesh := ImmediateMesh.new()
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.vertex_color_use_as_albedo = true
+	material.no_depth_test = true
+	mesh.surface_begin(Mesh.PRIMITIVE_LINES, material)
+	_add_ring(mesh, position_inner_range, Color.GREEN)
+	_add_ring(mesh, position_outer_range, Color.RED)
+	mesh.surface_end()
+	_range_rings.mesh = mesh
+	_range_rings.global_position = player.global_position + Vector3.UP * 0.1
+	_range_rings.visible = true
+
+func _add_ring(mesh: ImmediateMesh, radius: float, color: Color) -> void:
+	const SEGMENTS := 64
+	for i in SEGMENTS:
+		var a := TAU * i / SEGMENTS
+		var b := TAU * (i + 1) / SEGMENTS
+		mesh.surface_set_color(color)
+		mesh.surface_add_vertex(Vector3(cos(a), 0.0, sin(a)) * radius)
+		mesh.surface_set_color(color)
+		mesh.surface_add_vertex(Vector3(cos(b), 0.0, sin(b)) * radius)
 
 ## A random point on the walkable ground from which an attack of the given reach can hit target.
 ## flank_angle, in degrees, is how far round the target from the enemy's current side the point may
@@ -39,8 +96,8 @@ func choose_point_in_range(target: Node3D, reach: float, flank_angle: float) -> 
 	var map: RID = nav_agent.get_navigation_map()
 	var center := target.global_position
 	var side := global_position - center
-	var min_reach_fraction = 0.5
-	var max_reach_fraction = 0.9
+	var min_reach_fraction = 0.2
+	var max_reach_fraction = 0.6
 	
 	side.y = 0.0
 	if side.is_zero_approx():
@@ -77,6 +134,24 @@ func face_point(point: Vector3) -> void:
 ## How far this enemy's attack reaches. From the weapon; an enemy without one overrides it
 func get_attack_reach() -> float:
 	return weapon.get_reach()
+
+## Whether this enemy can use a combat token: it needs both the token state (EnemyCombat) and the
+## normal loop (EnemyCombatIdle). The static gargoyle has neither in that form, so it never gets one
+func can_take_token() -> bool:
+	return state_machine.states.has("enemycombat") and state_machine.states.has("enemycombatidle")
+
+## The combat state to go to when the enemy is ready to fight: EnemyCombat with a token, otherwise
+## EnemyCombatIdle
+func combat_state_name() -> String:
+	return "enemycombat" if has_token else "enemycombatidle"
+
+## Whether target is further than position_outer_range away, measured flat
+func outside_outer_range(target: Node3D) -> bool:
+	return _flat_distance(global_position, target.global_position) > position_outer_range
+
+## Whether target is within position_inner_range, measured flat
+func inside_inner_range(target: Node3D) -> bool:
+	return _flat_distance(global_position, target.global_position) <= position_inner_range
 
 func target_in_reach(target: Character) -> bool:
 	return global_position.distance_to(target.global_position) <= get_attack_reach()

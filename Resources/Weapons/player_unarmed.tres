@@ -7,5 +7,6 @@
 script = ExtResource("1_weapon")
 id = "player_unarmed"
 weapon_name = "Player Unarmed"
+attack_size = Vector2(2, 2)
 attack_velocity = 2.0
 recovery_time = 0.75

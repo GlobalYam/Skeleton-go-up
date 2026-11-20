@@ -43,11 +43,21 @@ func physics_update(_delta: float):
 		state_transitioned.emit(self, "enemycombatidle")
 		return
 
+	# Given a combat token: chase straight on instead
+	if enemy.has_token:
+		state_transitioned.emit(self, "enemycombat")
+		return
+
 	# If the player comes within attack reach, stop and attack
 	if enemy.target_in_reach(player):
 		state_transitioned.emit(self, "enemywindup")
 		return
-	
+
+	# Too far from the player, likely off-screen: walk back first
+	if enemy.outside_outer_range(player):
+		state_transitioned.emit(self, "enemycombatposition")
+		return
+
 	# When done, go to idle
 	if enemy.nav_agent.is_navigation_finished():
 		state_transitioned.emit(self, "enemycombatidle")

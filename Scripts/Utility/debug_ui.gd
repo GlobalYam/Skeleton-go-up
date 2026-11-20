@@ -15,6 +15,26 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_console"):
 		toggle_visibility()
+	# P while the debug menu is open: wipe the save and start fresh, for playtesting
+	elif visible and event is InputEventKey and event.pressed and not event.echo \
+			and event.physical_keycode == KEY_P:
+		reset_save()
+
+## Deletes save slot 1 and restarts from the hub as a new player. Clears the run without saving it,
+## unlike RunManager.end_run(), so the old progress still in memory is not written back
+func reset_save() -> void:
+	var path := SaveManager.SAVE_PATH_FORMAT % 1
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+	SaveManager.current_save = SaveGame.new()
+	RunManager.is_run_active = false
+	RunManager.current_depth = 1
+	RunManager.current_floor = 1
+	RunManager.current_room = null
+	RunManager.previous_room = null
+	RunManager._reset_transition_state()
+	print("Save reset")
+	get_tree().reload_current_scene()
 
 
 func toggle_visibility() -> void:

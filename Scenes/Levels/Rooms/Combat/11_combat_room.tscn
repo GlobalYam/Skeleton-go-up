@@ -633,16 +633,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.8
 visible = false
 use_collision = true
 size = Vector3(15.46405, 5.6445313, 1)
-HEAD
-
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1244474247]
-transform = Transform3D(0.18906654, -0.8501363, -0.49144876, 0.38585028, -0.39590195, 0.8332954, -0.9029803, -0.34717384, 0.2531736, 8.871864, 13.291288, 2.2848644)
-light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
-light_energy = 0.9
-shadow_enabled = true
-shadow_opacity = 0.79
-shadow_blur = 2.0
-directional_shadow_mode = 0
 
 [node name="pillar_01" parent="." unique_id=613522275 instance=ExtResource("23_ffwr5")]
 transform = Transform3D(6.9783816, 0, 0, 0, 6.9783816, 0, 0, 0, 6.9783816, -26.166641, -12.030294, -21.48761)
@@ -656,4 +646,20 @@ transform = Transform3D(2.9367027, 0, 2.9367027, 0, 7.0066857, 0, -2.9367027, 0,
 [node name="pillar_03" parent="." unique_id=1916540065 instance=ExtResource("23_ffwr5")]
 transform = Transform3D(4.153125, 0, 0, 0, 7.0066857, 0, 0, 0, 4.153125, 20.626646, -11.859688, -21.284435)
 
-dabaece7fa079ebec5ae3496addd3443cae7a453
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=865937766]
+transform = Transform3D(0.8670382, -0.34858787, -0.35599345, 0.4874126, 0.44526973, 0.75110847, -0.103314176, -0.8247554, 0.5559719, -21.652254, 21.11012, 0.1928215)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=155823668]
+transform = Transform3D(0.18326822, -0.8808421, 0.43649703, -0.51299244, 0.29307815, 0.80681115, -0.8386011, -0.37178254, -0.39815336, -14.056623, 14.621737, 1.1879451)
+light_color = Color(0.5787086, 0.7460192, 0.9913395, 1)
+light_energy = 0.5
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0

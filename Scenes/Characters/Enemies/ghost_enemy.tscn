@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://b3uwuyp01uob2" path="res://Scripts/Characters/Enemies/states/enemy_combat_idle.gd" id="16_combat_idle"]
 [ext_resource type="Script" uid="uid://boccdpcpw1n3o" path="res://Scripts/Characters/Enemies/states/enemy_combat_pursue.gd" id="17_combat_pursue"]
 [ext_resource type="Resource" path="res://Resources/Weapons/ghost_unarmed.tres" id="w1_weapon"]
+[ext_resource type="Script" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ghost"]
 size = Vector3(1, 2, 1)
@@ -28,6 +29,7 @@ collision_mask = 5
 script = ExtResource("1_base")
 weapon = NodePath("WeaponComponent")
 cash_reward = 2
+is_elite = true
 
 [node name="Model" parent="." unique_id=527789612 instance=ExtResource("3_model")]
 transform = Transform3D(-1.3, 0, -1e-07, 0, 1.3, 0, 1e-07, 0, -1.3, 0, -0.5, 0)
@@ -67,6 +69,9 @@ script = ExtResource("16_combat_idle")
 [node name="EnemyCombatPursue" type="Node" parent="StateMachine" unique_id=937512846]
 script = ExtResource("17_combat_pursue")
 
+[node name="EnemyCombatPosition" type="Node" parent="StateMachine" unique_id=1926164476]
+script = ExtResource("20_combat_position")
+
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=696113859]
 target_desired_distance = 0.5
 
@@ -90,5 +95,4 @@ strike_frame = 34
 [node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("15_5vm3k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[connection signal="target_reached" from="NavigationAgent3D" to="StateMachine/EnemyCombat" method="_on_navigation_agent_3d_target_reached"]
 [connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://n7sxfmdjji4e" path="res://Scripts/Audio/hub_audio.gd" id="25_5hh7b"]
 [ext_resource type="AudioStream" uid="uid://c8etrkunsxoor" path="res://Assets/Audio/hubsong.wav" id="25_k1wqn"]
 [ext_resource type="Script" uid="uid://gfg5pqsfkdc7" path="res://Scripts/Audio/audio_manager_helper.gd" id="26_5hh7b"]
+[ext_resource type="PackedScene" uid="uid://bkltv0lovf63b" path="res://Scenes/Items/coin_drop.tscn" id="28_07mdp"]
 [ext_resource type="PackedScene" uid="uid://cmot48qn1dguq" path="res://Scenes/Characters/NPC/ring_shop.tscn" id="30_rings"]
 [ext_resource type="Script" uid="uid://eu64jvd1hqw" path="res://Scripts/Utility/debug_only.gd" id="31_debug"]
 
@@ -442,3 +443,6 @@ shadow_enabled = true
 shadow_bias = 0.001
 shadow_opacity = 0.79
 shadow_blur = 2.0
+
+[node name="CoinDrop" parent="." unique_id=1374459364 instance=ExtResource("28_07mdp")]
+transform = Transform3D(10.94, 0, 0, 0, 10.94, 0, 0, 0, 10.94, -1.3766594, 1.2942219, -9.51905)

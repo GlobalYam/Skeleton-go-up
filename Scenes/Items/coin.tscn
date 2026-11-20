@@ -8,5 +8,5 @@ albedo_texture = ExtResource("2_6ldys")
 
 [node name="coin2" unique_id=360911878 instance=ExtResource("1_1qb6n")]
 
-[node name="coin" parent="." index="0" unique_id=1429401611]
+[node name="coin" parent="." index="0" unique_id=1346433371]
 material_override = SubResource("StandardMaterial3D_s7ppx")
