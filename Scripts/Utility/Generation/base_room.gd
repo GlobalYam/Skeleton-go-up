@@ -20,7 +20,10 @@ var _is_skipping: bool = false
 ## Spawned in the room's EnemySpawnAreas: depth x floor of them
 @export var spawn_enemy: PackedScene = preload("uid://do33to7n4ofmj") # bat_enemy.tscn
 ## Spawned on top of those in elite rooms: depth / 5 x floor of them
-@export var elite_extra_enemy: PackedScene = preload("uid://c5wohpo6566ib") # ghost_enemy.tscn
+@export var elite_extra_enemies: Array[PackedScene] = [
+		preload("uid://c5wohpo6566ib"),  # ghost_enemy.tscn
+		preload("uid://cfxxeppspy0vr"),  # walking_gargoyle_enemy.tscn
+]
 ## Spawned enemies are kept at least this far apart, when a free spot is found within 10 tries
 @export var spawn_spacing: float = 1.5
 
@@ -60,9 +63,10 @@ func _spawn_enemies() -> void:
 	var scenes: Array[PackedScene] = []
 	for i in RunManager.current_depth * RunManager.current_floor:
 		scenes.append(spawn_enemy)
-	if room_data and room_data.room_type == RoomData.RoomType.ELITE:
+	if room_data and room_data.room_type == RoomData.RoomType.ELITE and not elite_extra_enemies.is_empty():
 		for i in floori(RunManager.current_depth / 5.0) * RunManager.current_floor:
-			scenes.append(elite_extra_enemy)
+			var elite_enemy = elite_extra_enemies.pick_random()
+			scenes.append(elite_enemy)
 	var taken: Array[Vector3] = []
 	for scene in scenes:
 		var spot: Vector3 = areas.pick_random().random_point()

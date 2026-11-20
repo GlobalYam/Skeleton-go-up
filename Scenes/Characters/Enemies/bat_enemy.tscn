@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
 [ext_resource type="Resource" uid="uid://dcwn35ljtlgui" path="res://Resources/Characters/Enemy/bat_stats.tres" id="2_stats"]
-[ext_resource type="PackedScene" uid="uid://dyu8awam2u4am" path="res://Scenes/Characters/Enemies/bat.tscn" id="3_model"]
+[ext_resource type="PackedScene" uid="uid://dyu8awam2u4am" path="res://Scenes/Characters/Enemies/Asset-Scenes/bat.tscn" id="3_model"]
 [ext_resource type="Script" uid="uid://cvc67mo72g78j" path="res://Scripts/Utility/state_machine.gd" id="4_machine"]
 [ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/states/enemy_idle.gd" id="5_idle"]
 [ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/states/enemy_combat.gd" id="6_combat"]

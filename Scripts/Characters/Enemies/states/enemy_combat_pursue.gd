@@ -9,6 +9,9 @@ class_name EnemyCombatPursue
 ## See Enemy.choose_point_in_range
 @export var flank_angle := 90.0
 
+## Propability that the enemy chooses a completely random point in the level
+@export var random_move_propability := 0.3
+
 ## Stuck timer: how long the enemy can stay stuck (not moving) until it gives up
 @export var stuck_time_max = 0.2 
 @onready var stuck_time_current = stuck_time_max
@@ -20,7 +23,12 @@ func enter():
 	enemy = get_parent().character
 	player = get_tree().get_first_node_in_group("player")
 	stuck_time_current = stuck_time_max
-	if player:
+	if player == null:
+		return
+	# 
+	if randf() < random_move_propability:
+		enemy.nav_agent.set_target_position(enemy.choose_random_point())
+	else:
 		enemy.nav_agent.set_target_position(
 			enemy.choose_point_in_range(player, enemy.get_attack_reach(), flank_angle))
 
@@ -40,10 +48,22 @@ func physics_update(_delta: float):
 		state_transitioned.emit(self, "enemywindup")
 		return
 	
-	# Check if stuck, if stuck for long enough, 
-	var real_velocity := enemy.get_real_velocity();
-	var speed := real_velocity.length();
-	if speed < enemy.stats.total.move_speed * 0.2:
+	# When done, go to idle
+	if enemy.nav_agent.is_navigation_finished():
+		state_transitioned.emit(self, "enemycombatidle")
+		return
+	var next_nav_point: Vector3 = enemy.nav_agent.get_next_path_position()
+	# Flat, so a path point a little above the enemy's origin never lifts it off the floor
+	var direction := next_nav_point - enemy.global_position
+	direction.y = 0.0
+	direction = direction.normalized()
+
+	# Stuck: barely getting closer to the next path point, for example pushing into or sliding
+	# along another enemy. Counts the real movement since last frame along the way it wants to go,
+	# so sliding sideways or jittering in place counts as stuck too
+	var real_velocity := enemy.get_real_velocity()
+	var progress := Vector3(real_velocity.x, 0.0, real_velocity.z).dot(direction)
+	if progress < enemy.stats.total.move_speed * 0.2:
 		stuck_time_current -= _delta
 		if stuck_time_current <= 0:
 			state_transitioned.emit(self, "enemycombatidle")
@@ -51,11 +71,6 @@ func physics_update(_delta: float):
 	else:
 		# reset when movement is back to regular
 		stuck_time_current = stuck_time_max
-	
-	# When done, go to idle
-	if enemy.nav_agent.is_navigation_finished():
-		state_transitioned.emit(self, "enemycombatidle")
-		return
-	var next_nav_point: Vector3 = enemy.nav_agent.get_next_path_position()
+
 	enemy.face_point(next_nav_point)
-	enemy.velocity = (next_nav_point - enemy.global_position).normalized() * enemy.stats.total.move_speed
+	enemy.velocity = direction * enemy.stats.total.move_speed

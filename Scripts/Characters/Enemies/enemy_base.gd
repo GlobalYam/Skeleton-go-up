@@ -56,6 +56,13 @@ func choose_point_in_range(target: Node3D, reach: float, flank_angle: float) -> 
 			return ground
 	return NavigationServer3D.map_get_closest_point(map, center)
 
+## A random point anywhere on the walkable ground
+func choose_random_point() -> Vector3:
+	var map: RID = nav_agent.get_navigation_map()
+	if NavigationServer3D.map_get_iteration_id(map) == 0:
+		return global_position
+	return NavigationServer3D.map_get_random_point(map, nav_agent.navigation_layers, true)
+
 ## Distance along the ground, ignoring height: the navmesh sits a little above the floor
 func _flat_distance(a: Vector3, b: Vector3) -> float:
 	return Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z))
