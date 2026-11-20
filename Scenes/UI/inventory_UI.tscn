@@ -254,12 +254,14 @@ text = "Drop"
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+theme = ExtResource("10_xja2p")
 text = "Equip"
 
 [node name="UnequipButton" type="Button" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer/ButtonContainer" unique_id=950329285]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+theme = ExtResource("4_f6o3a")
 text = "unequip"
 
 [node name="LiveModelsToggle" type="CheckButton" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=197456321]

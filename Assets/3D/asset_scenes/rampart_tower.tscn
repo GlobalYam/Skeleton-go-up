@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://gjjcivv14o5q"]
 
 [ext_resource type="PackedScene" uid="uid://8cjjpw27wyfa" path="res://Assets/3D/import/rampart/rampart_tower.glb" id="1_u3g3i"]
-[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_sirpq"]
+[ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="2_sirpq"]
 
 [node name="rampart_tower" unique_id=1762843504 instance=ExtResource("1_u3g3i")]
 
-[node name="rampant_tower" parent="." index="0" unique_id=1055460854]
+[node name="rampant_tower" parent="." index="0" unique_id=544465215]
 material_override = ExtResource("2_sirpq")

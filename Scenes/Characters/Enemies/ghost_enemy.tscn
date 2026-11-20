@@ -15,9 +15,9 @@
 [ext_resource type="Script" uid="uid://bsifulg6h7ily" path="res://Scripts/Characters/Enemies/states/enemy_recovery.gd" id="13_recovery"]
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_5vm3k"]
-[ext_resource type="Resource" path="res://Resources/Weapons/ghost_unarmed.tres" id="w1_weapon"]
 [ext_resource type="Script" uid="uid://b3uwuyp01uob2" path="res://Scripts/Characters/Enemies/states/enemy_combat_idle.gd" id="16_combat_idle"]
 [ext_resource type="Script" uid="uid://boccdpcpw1n3o" path="res://Scripts/Characters/Enemies/states/enemy_combat_pursue.gd" id="17_combat_pursue"]
+[ext_resource type="Resource" path="res://Resources/Weapons/ghost_unarmed.tres" id="w1_weapon"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ghost"]
 size = Vector3(1, 2, 1)

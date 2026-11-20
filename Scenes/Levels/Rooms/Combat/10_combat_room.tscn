@@ -637,3 +637,12 @@ transform = Transform3D(0.99983215, 0.015758157, -0.009348171, -0.015819706, 0.9
 transform = Transform3D(-0.7586279, 1.0513761e-09, 0.25393677, 1.0069727e-09, 0.8000001, -2.1482103e-09, -0.2539368, -9.313225e-10, -0.75862783, -58.11668, -0.50359386, 54.21765)
 material_override = ExtResource("15_divxl")
 mesh = SubResource("ArrayMesh_c5ty8")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1347050735]
+transform = Transform3D(0.11074781, -0.89244765, -0.43734664, 0.7565072, -0.20968865, 0.6194573, -0.64454, -0.39945942, 0.65192056, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0

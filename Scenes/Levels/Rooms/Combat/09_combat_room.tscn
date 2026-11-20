@@ -198,3 +198,12 @@ debug_color = Color(0.9838951, 0.119195215, 3.85046e-07, 0.42000002)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.079217, 2.255651, 17.150066)
 shape = SubResource("BoxShape3D_wnhr5")
 debug_color = Color(0.9838951, 0.119195215, 3.85046e-07, 0.42000002)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1295506981]
+transform = Transform3D(0.18906653, -0.9731985, -0.13091406, 0.38585022, -0.04896704, 0.92126095, -0.9029803, -0.22469284, 0.3662509, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0

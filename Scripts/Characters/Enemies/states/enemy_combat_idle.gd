@@ -5,8 +5,8 @@ class_name EnemyCombatIdle
 ## otherwise goes to EnemyCombatPursue once the timer runs out
 
 ## Shortest and longest wait, in seconds, before pursuing
-@export var min_wait_time := 0.5
-@export var max_wait_time := 1.5
+@export var min_wait_time := 0.1
+@export var max_wait_time := 0.5
 
 var player: Player
 var enemy: Enemy

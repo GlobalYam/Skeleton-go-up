@@ -229,6 +229,9 @@ frame:
 
 - with no player, goes back to `EnemyCombatIdle`;
 - if the player is within reach, stops and goes to `EnemyWindup`;
+- if its real speed (`get_real_velocity()`) stays under 20% of `move_speed`
+  for `stuck_time_max` (0.2 s), it counts as stuck and goes back to
+  `EnemyCombatIdle`, which picks a new point; moving normally resets the timer;
 - when `nav_agent.is_navigation_finished()`, goes back to `EnemyCombatIdle`;
 - otherwise faces the next path point and moves toward it at
   `stats.total.move_speed`.
@@ -240,9 +243,6 @@ The agent's `target_desired_distance` must be small (0.5 m on the bat and ghost)
 "Finished" means within that distance of the point; at the old 3.0 m an enemy
 could stop up to 3 m short of a point that is already near the edge of reach,
 then loop between idle and pursue without ever attacking.
-
-`EnemyAnimation` has no case for the two new states, so both play the idle
-animation, pursue included.
 
 ### Choosing a point
 
@@ -439,8 +439,8 @@ machine's `state_changed` signal picks the animation:
 | --- | --- | --- |
 | `EnemyWindup` | attack, cut to start | scaled so the strike frame lands at the end of windup |
 | `EnemyRecovery` | attack, continuing | scaled so the last frame lands at the end of recovery |
-| `EnemyCombat` | move | 1.0 |
-| `EnemyCombatIdle`, `EnemyCombatPursue` | idle (no case yet, pursue should move) | 1.0 |
+| `EnemyCombat`, `EnemyCombatPursue` | move | 1.0 |
+| `EnemyCombatIdle` | idle (the default case) | 1.0 |
 | `EnemyHurt` | hurt | 1.0 |
 | `EnemyDeath` | death start, then optional death end | 1.0 |
 | Everything else | idle | 1.0 |

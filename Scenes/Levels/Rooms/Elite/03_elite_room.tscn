@@ -463,3 +463,12 @@ transform = Transform3D(1.0039334, -0.42790338, 0.30877134, 0.34652865, 0.034139
 
 [node name="chain_wall_holder2" parent="." unique_id=40262724 instance=ExtResource("19_dq1yo")]
 transform = Transform3D(1.0039334, -0.42790338, 0.30877134, 0.34652865, 0.03413904, -1.0793867, 0.39794335, 1.049789, 0.16095947, -9.08289, 1.3015776, -7.0203624)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1251165415]
+transform = Transform3D(0.18906653, -0.8743456, -0.4469604, 0.38585022, -0.35240895, 0.8526004, -0.9029804, -0.33365795, 0.2707378, -22.099686, 29.904654, 2.8990412)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0

@@ -59,6 +59,7 @@ shadow_opacity = 0.6
 
 [node name="floating_particles" type="GPUParticles3D" parent="." index="2" unique_id=1477525743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41178915, 0)
+cast_shadow = 0
 amount = 10
 lifetime = 6.37
 preprocess = 15.0

@@ -1,44 +1,35 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c05ljphgfcykg"]
 
-[ext_resource type="Script" path="res://Scripts/UI/interaction_prompt.gd" id="1_prompt"]
-[ext_resource type="PackedScene" path="res://Scenes/UI/item_comparison_view.tscn" id="2_cmp"]
+[ext_resource type="Script" uid="uid://d0q418dy6ikup" path="res://Scripts/UI/interaction_prompt.gd" id="1_prompt"]
+[ext_resource type="Texture2D" uid="uid://bu14up88ctsas" path="res://Assets/2D/UI/modular_pieces/Button_02.png" id="1_wev3a"]
+[ext_resource type="PackedScene" uid="uid://dqwbp18al0gr6" path="res://Scenes/UI/item_comparison_view.tscn" id="2_cmp"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
-content_margin_left = 14.0
-content_margin_top = 6.0
-content_margin_right = 14.0
-content_margin_bottom = 6.0
-bg_color = Color(0.0627451, 0.07450981, 0.09411765, 0.85)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.22745098, 0.25490198, 0.32156864, 0.9)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tdncj"]
+texture = ExtResource("1_wev3a")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[node name="InteractionPrompt" type="PanelContainer"]
+[node name="InteractionPrompt" type="PanelContainer" unique_id=1633978308]
 visible = false
-layout_mode = 3
-anchors_preset = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+theme_override_styles/panel = SubResource("StyleBoxTexture_tdncj")
 script = ExtResource("1_prompt")
 
-[node name="VBox" type="VBoxContainer" parent="."]
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1032572758]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="PromptLabel" type="Label" parent="VBox"]
+[node name="PromptLabel" type="Label" parent="VBox" unique_id=50382586]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 
-[node name="Comparison" parent="VBox" instance=ExtResource("2_cmp")]
-visible = false
+[node name="Comparison" parent="VBox" unique_id=116726466 instance=ExtResource("2_cmp")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(620, 190)
+visible = false
 layout_mode = 2

@@ -338,8 +338,10 @@ material_override = ExtResource("12_e6fen")
 mesh = SubResource("ArrayMesh_nnrra")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/04_combat_room_v01/walls2" unique_id=1519173113]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/04_combat_room_v01/walls2/StaticBody3D" unique_id=1448676634]
+visible = false
 shape = SubResource("ConcavePolygonShape3D_e6fen")
 
 [node name="on_wall_stones_002" type="MeshInstance3D" parent="NavigationRegion3D/04_combat_room_v01" unique_id=325903043]
@@ -453,3 +455,11 @@ transform = Transform3D(0.47900304, 0.12628199, 4.440892e-16, 5.519961e-09, -2.0
 
 [node name="Node3D" parent="." unique_id=1658161659 instance=ExtResource("26_2dr5s")]
 transform = Transform3D(0.9358145, 0, 0.3524928, 0, 1, 0, -0.3524928, 0, 0.9358145, -4.4930267, 0, 5.397854)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1786007319]
+transform = Transform3D(0.2365342, -0.971538, -0.012865239, 0.35871735, 0.0750138, 0.93042725, -0.9029803, -0.22469285, 0.36625087, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0

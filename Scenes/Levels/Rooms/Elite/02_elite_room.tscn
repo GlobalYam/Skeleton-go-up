@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="4_0jnva"]
 [ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="4_6ghrq"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/gargoyle_enemy.tscn" id="5_4vpxw"]
+[ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="7_guj5u"]
 [ext_resource type="PackedScene" uid="uid://5dtfjrd0r5cp" path="res://Assets/3D/asset_scenes/rampart_wall.tscn" id="7_ict1k"]
 [ext_resource type="PackedScene" uid="uid://gjjcivv14o5q" path="res://Assets/3D/asset_scenes/rampart_tower.tscn" id="8_f86ld"]
 [ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="12_064u1"]
@@ -90,7 +91,7 @@ size = Vector3(10, 1, 55.69713)
 
 [node name="floor2" type="CSGBox3D" parent="_Meshes/_level" unique_id=234392919]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, -20.803263, 4.537361)
-material_override = ExtResource("3_gah63")
+material_override = ExtResource("7_guj5u")
 use_collision = true
 size = Vector3(10, 39.551514, 67.798996)
 
@@ -215,7 +216,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 4.748652, 1.4305115e-06, -14.
 
 [node name="Wall" type="CSGBox3D" parent="_Meshes/_set_dressing" unique_id=592555718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.497101, -1.8672371, 11.635)
-material_override = ExtResource("3_gah63")
+material_override = ExtResource("7_guj5u")
 use_collision = true
 size = Vector3(7.090332, 19.569336, 53.41491)
 
@@ -231,6 +232,28 @@ operation = 2
 radius = 8.0
 height = 12.79541
 sides = 32
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Meshes/_set_dressing/Wall" unique_id=1800984495]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 5.454624, 16.371971)
+operation = 2
+radius = 1.3071289
+height = 8.763672
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_set_dressing/Wall" unique_id=1309760608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5047607, 16.343552)
+operation = 2
+size = Vector3(10.540039, 3.6750488, 2.6489258)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_set_dressing/Wall" unique_id=630866482]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 5.454624, -19.246628)
+operation = 2
+radius = 1.3071289
+height = 8.763672
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Meshes/_set_dressing/Wall" unique_id=63520801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5047607, -19.275047)
+operation = 2
+size = Vector3(10.540039, 3.6750488, 2.6489258)
 
 [node name="greeble3" type="CSGBox3D" parent="_Meshes/_set_dressing" unique_id=2027296735]
 transform = Transform3D(-4.3711385e-08, 0, -1, 0, 0.99999994, 0, 0.99999994, 0, -4.371139e-08, -27.795904, 7.0740147, 36.840126)
@@ -259,8 +282,19 @@ size = Vector3(1.5419922, 0.27618408, 67.798996)
 
 [node name="guard_tower" type="CSGBox3D" parent="_Meshes/_set_dressing" unique_id=1543390469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07589722, 4.720703, -22.16882)
-material_override = ExtResource("3_gah63")
+material_override = ExtResource("7_guj5u")
 size = Vector3(23.637512, 11.119141, 14.506409)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_set_dressing/guard_tower" unique_id=140754395]
+transform = Transform3D(2.6849468e-15, -8.758993e-08, -1.7090638, -1.4052271, -8.758993e-08, 0, -6.142442e-08, 2.0038242, -7.470555e-08, -0.024285365, 0.61045027, 1.171566)
+operation = 2
+radius = 1.3071289
+height = 8.763672
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Meshes/_set_dressing/guard_tower" unique_id=1548689243]
+transform = Transform3D(-8.758993e-08, 0, -1.7090638, 0, 1.4052271, 0, 2.0038242, 0, -7.470555e-08, 0.024285361, -2.1295505, 1.171566)
+operation = 2
+size = Vector3(10.540039, 3.6750488, 2.6489258)
 
 [node name="rampart_tower" parent="_Meshes/_set_dressing" unique_id=1762843504 instance=ExtResource("8_f86ld")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5110416, 43)
@@ -411,3 +445,12 @@ shape = SubResource("BoxShape3D_4vpxw")
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="_Collisions/StaticBody3D3" unique_id=564284851]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.932312, -0.29840636, 12.849022)
 shape = SubResource("BoxShape3D_to8yd")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=963856507]
+transform = Transform3D(0.3845596, -0.92170733, 0.050690122, -0.38582644, -0.11060482, 0.9159173, -0.8386012, -0.37178227, -0.39815322, -22.425623, 17.406311, -2.344411)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
