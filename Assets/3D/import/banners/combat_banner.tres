@@ -7,6 +7,6 @@ transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
 cull_mode = 2
-shading_mode = 0
+diffuse_mode = 3
 albedo_texture = ExtResource("1_q3ied")
 texture_filter = 2

@@ -6,7 +6,7 @@
 cull_mode = 2
 specular_mode = 1
 albedo_texture = ExtResource("1_wn0e2")
-ao_light_affect = 0.36
+ao_light_affect = 0.45
 uv1_scale = Vector3(0.75, 0.75, 0.75)
 uv1_triplanar = true
 uv1_world_triplanar = true
