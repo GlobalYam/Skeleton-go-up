@@ -16,7 +16,7 @@ func enter():
 	prop.killed.emit()
 	var player: Player = get_tree().get_first_node_in_group("player")
 	if player:
-		player.add_cash(prop.cash_reward)
+		player.earn_cash(prop.cash_reward)
 	
 	if prop.prop_model.has_method("explode"):
 		# Get the current health of the prop (0 or less)

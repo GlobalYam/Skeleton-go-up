@@ -132,6 +132,15 @@ func add_cash(amount: int) -> void:
 	cash_changed.emit(get_cash())
 
 
+## Cash from a kill: the reward plus the cash_gain stat (flat, from the Ring of Greed), rounded to
+## whole cash. Nothing for a reward of 0, so props that pay nothing stay at nothing.
+## add_cash stays the plain call for refunds and the shop
+func earn_cash(amount: int) -> void:
+	if amount <= 0:
+		return
+	add_cash(amount + roundi(stats.total.cash_gain))
+
+
 func spend_cash(amount: int) -> bool:
 	if amount < 0 or get_cash() < amount:
 		return false
