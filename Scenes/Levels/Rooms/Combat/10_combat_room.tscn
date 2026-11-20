@@ -276,13 +276,10 @@ transform = Transform3D(3.7058997, 0, 0, 0, 3.7058997, 0, 0, 0, 3.7058997, 0.172
 visible = false
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_g1fue")]
-transform = Transform3D(3.4526093, 0, 0, 0, 3.1803038, 0, 0, 0, 2.473434, -2.6509838, 0.054355383, -15.595944)
-
-[node name="EnemySpawnArea2" parent="." unique_id=659651544 instance=ExtResource("3_g1fue")]
-transform = Transform3D(1.5694532, 0, 0, 0, 3.1803038, 0, 0, 0, 3.3803668, -17.697344, 0.054355383, -3.1158328)
+transform = Transform3D(1.264164, 0, 0.9808599, 0, 3.1803038, 0, -0.5460882, 0, 2.2706363, -0.9730283, 0.054355383, -16.32078)
 
 [node name="EnemySpawnArea3" parent="." unique_id=795937867 instance=ExtResource("3_g1fue")]
-transform = Transform3D(1.1797901, 0, 1.6236755, 0, 3.1803038, 0, -1.3079741, 0, 1.464552, -12.928156, 0.054355383, 15.203647)
+transform = Transform3D(1.1089102, 0, 1.3830869, 0, 3.1803038, 0, -1.2293931, 0, 1.2475417, -8.808951, 0.054355383, 10.636891)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(0.84842026, 0, 0, 0, 0.84842026, 0, 0, 0, 0.84842026, 17.739407, -0.36985445, 18.371319)
