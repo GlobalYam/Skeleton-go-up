@@ -29,7 +29,7 @@ input_name = "camera_position_world"
 [sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_51n1v"]
 
 [sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_o1852"]
-constant = 5.0
+constant = 4.0
 
 [sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_l03im"]
 default_input_values = [0, 0.0, 1, 0.5]
@@ -121,7 +121,7 @@ operator = 2
 [sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_mfa4l"]
 
 [sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_mfa4l"]
-constant = 0.9
+constant = 1.0
 
 [sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_g4l20"]
 constant = 2.0
@@ -352,7 +352,7 @@ nodes/fragment/178/position = Vector2(2626.6667, -1773.3334)
 nodes/fragment/180/node = SubResource("VisualShaderNodeTexture_uvdgc")
 nodes/fragment/180/position = Vector2(1533.3334, -760)
 nodes/fragment/181/node = SubResource("VisualShaderNodeMix_51n1v")
-nodes/fragment/181/position = Vector2(2120, -986.6667)
+nodes/fragment/181/position = Vector2(2120, -1040)
 nodes/fragment/182/node = SubResource("VisualShaderNodeMix_mfa4l")
 nodes/fragment/182/position = Vector2(2626.6667, -1493.3334)
 nodes/fragment/185/node = SubResource("VisualShaderNodeUVFunc_mfa4l")
@@ -360,7 +360,7 @@ nodes/fragment/185/position = Vector2(746.6667, -573.3333)
 nodes/fragment/187/node = SubResource("VisualShaderNodeMix_g4l20")
 nodes/fragment/187/position = Vector2(1800, -760)
 nodes/fragment/188/node = SubResource("VisualShaderNodeFloatFunc_joaqx")
-nodes/fragment/188/position = Vector2(2333.3333, -986.6667)
+nodes/fragment/188/position = Vector2(2333.3333, -1040)
 nodes/fragment/189/node = SubResource("VisualShaderNodeUVFunc_anrg3")
 nodes/fragment/189/position = Vector2(1253.3334, -573.3333)
 nodes/fragment/190/node = SubResource("VisualShaderNodeFloatOp_0cjoe")
@@ -370,5 +370,5 @@ nodes/fragment/194/position = Vector2(1573.3334, -346.66666)
 nodes/fragment/195/node = SubResource("VisualShaderNodeFloatConstant_mfa4l")
 nodes/fragment/195/position = Vector2(1346.6666, -66.666664)
 nodes/fragment/196/node = SubResource("VisualShaderNodeFloatConstant_g4l20")
-nodes/fragment/196/position = Vector2(1506.6666, -973.3333)
-nodes/fragment/connections = PackedInt32Array(52, 0, 53, 0, 53, 0, 54, 0, 63, 0, 64, 0, 64, 0, 65, 0, 69, 0, 70, 0, 71, 0, 69, 1, 71, 0, 63, 1, 55, 0, 75, 0, 75, 0, 76, 0, 75, 1, 77, 0, 77, 0, 76, 1, 80, 0, 74, 1, 54, 0, 80, 0, 70, 0, 81, 0, 81, 0, 80, 1, 82, 0, 79, 1, 65, 0, 83, 0, 83, 0, 82, 1, 54, 0, 82, 0, 62, 0, 84, 0, 84, 0, 63, 0, 84, 0, 69, 0, 84, 0, 93, 0, 71, 0, 94, 0, 93, 0, 95, 0, 94, 0, 95, 1, 95, 0, 97, 0, 97, 0, 98, 0, 98, 0, 99, 0, 51, 0, 52, 0, 108, 0, 51, 1, 76, 0, 114, 0, 114, 0, 74, 0, 114, 0, 79, 0, 117, 0, 118, 0, 118, 2, 119, 0, 124, 0, 125, 0, 136, 0, 138, 1, 138, 0, 137, 0, 139, 0, 138, 0, 140, 0, 139, 0, 141, 0, 140, 0, 142, 0, 141, 0, 119, 0, 142, 1, 143, 0, 141, 1, 144, 0, 143, 0, 144, 0, 140, 1, 125, 1, 144, 0, 151, 0, 54, 1, 79, 0, 152, 0, 74, 0, 153, 0, 152, 0, 154, 1, 154, 0, 113, 1, 74, 0, 155, 0, 79, 0, 156, 0, 155, 0, 157, 0, 156, 0, 157, 1, 157, 0, 113, 0, 165, 0, 142, 0, 99, 0, 154, 2, 99, 0, 157, 2, 165, 0, 175, 0, 119, 0, 175, 1, 175, 0, 176, 2, 113, 0, 178, 0, 153, 0, 154, 0, 187, 0, 181, 2, 180, 0, 187, 1, 181, 0, 188, 0, 188, 0, 182, 2, 188, 0, 178, 2, 185, 0, 189, 0, 189, 0, 180, 0, 84, 0, 190, 0, 176, 0, 177, 0, 137, 0, 194, 0, 194, 0, 182, 0, 182, 0, 0, 1, 178, 0, 0, 0, 195, 0, 194, 2, 177, 0, 181, 0, 190, 0, 189, 2, 196, 0, 187, 2)
+nodes/fragment/196/position = Vector2(1533.3334, -973.3333)
+nodes/fragment/connections = PackedInt32Array(52, 0, 53, 0, 53, 0, 54, 0, 63, 0, 64, 0, 64, 0, 65, 0, 69, 0, 70, 0, 71, 0, 69, 1, 71, 0, 63, 1, 55, 0, 75, 0, 75, 0, 76, 0, 75, 1, 77, 0, 77, 0, 76, 1, 80, 0, 74, 1, 54, 0, 80, 0, 70, 0, 81, 0, 81, 0, 80, 1, 82, 0, 79, 1, 65, 0, 83, 0, 83, 0, 82, 1, 54, 0, 82, 0, 62, 0, 84, 0, 84, 0, 63, 0, 84, 0, 69, 0, 84, 0, 93, 0, 71, 0, 94, 0, 93, 0, 95, 0, 94, 0, 95, 1, 95, 0, 97, 0, 97, 0, 98, 0, 98, 0, 99, 0, 51, 0, 52, 0, 108, 0, 51, 1, 76, 0, 114, 0, 114, 0, 74, 0, 114, 0, 79, 0, 117, 0, 118, 0, 118, 2, 119, 0, 124, 0, 125, 0, 136, 0, 138, 1, 138, 0, 137, 0, 139, 0, 138, 0, 140, 0, 139, 0, 141, 0, 140, 0, 142, 0, 141, 0, 119, 0, 142, 1, 143, 0, 141, 1, 144, 0, 143, 0, 144, 0, 140, 1, 125, 1, 144, 0, 151, 0, 54, 1, 79, 0, 152, 0, 74, 0, 153, 0, 152, 0, 154, 1, 154, 0, 113, 1, 74, 0, 155, 0, 79, 0, 156, 0, 155, 0, 157, 0, 156, 0, 157, 1, 157, 0, 113, 0, 165, 0, 142, 0, 99, 0, 154, 2, 99, 0, 157, 2, 165, 0, 175, 0, 119, 0, 175, 1, 175, 0, 176, 2, 113, 0, 178, 0, 153, 0, 154, 0, 187, 0, 181, 2, 180, 0, 187, 1, 181, 0, 188, 0, 188, 0, 182, 2, 188, 0, 178, 2, 185, 0, 189, 0, 189, 0, 180, 0, 84, 0, 190, 0, 176, 0, 177, 0, 137, 0, 194, 0, 194, 0, 182, 0, 182, 0, 0, 1, 195, 0, 194, 2, 177, 0, 181, 0, 190, 0, 189, 2, 196, 0, 187, 2, 178, 0, 0, 0)
