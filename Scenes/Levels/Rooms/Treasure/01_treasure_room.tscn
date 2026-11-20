@@ -10,8 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="6_h0luv"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="10_bg8ao"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="10_h0luv"]
-[ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="12_yjdnx"]
-[ext_resource type="PackedScene" uid="uid://bblnm2x1ovfo2" path="res://Assets/3D/asset_scenes/chain_wall_holder.tscn" id="13_32423"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [node name="TreasureRoom" type="Node3D" unique_id=469947491]
@@ -135,8 +133,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.504337, 2.9539795, 4.52805
 cast_shadow = 0
 use_collision = true
 size = Vector3(1, 6.020752, 22.862076)
-
-[node name="chains" parent="." unique_id=628088917 instance=ExtResource("12_yjdnx")]
-transform = Transform3D(-7.016045e-16, 0, -0.78993654, 0.7899364, -3.452922e-08, 0, -3.452922e-08, -0.78993654, 0, -8.615088, 0.91800296, 11.245762)
-
-[node name="chain_wall_holder" parent="chains" unique_id=244193373 instance=ExtResource("13_32423")]
