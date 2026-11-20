@@ -3,7 +3,8 @@
 This is the documentation index for **NumbersGoUp**, a Godot 4.7.2 isometric
 dungeon prototype. It describes the current scripts, scenes, resources, and
 runtime behavior. The project now includes the configurable floor generator,
-cash persistence, dynamic bat/ghost encounters, and the ranged gargoyle feature.
+cash persistence, dynamic bat/ghost encounters, the ranged gargoyle feature, and
+per-instance random item stats on new chest and pickup items.
 
 The project is a prototype, not a finished game. The documentation separates
 three things everywhere:
@@ -65,7 +66,8 @@ work, not a current-state checklist.
 - **[Adding a room](guides/adding-rooms.md)** — scene structure, markers,
   navigation, the `RoomData` resource, loot, and testing.
 - **[Adding an item](guides/adding-items.md)** — item/equipment/weapon resources,
-  IDs, icons, models, hub placement, loot tables, and save compatibility.
+  IDs, icons, models, random stat ranges, explicit loot tables, the scaffolded
+  tag pools, and save compatibility.
 - **[Chest-first inventory and shop runbook](guides/shop-inventory-and-chest-loot.md)** —
   a historical design runbook; treasure chest and hub shop features are now
   implemented, while additional inventory changes remain proposed.
@@ -81,26 +83,30 @@ work, not a current-state checklist.
 | Player movement, fixed isometric camera, dash, attack | Working |
 | Player and enemy health, damage, death, cash reward | Working; cash is stored on `PlayerStats` |
 | Run generation, weighted room choice, floors, doors | Working; configurable through `RunGenerationConfig` |
-| Room clearing and loot spawning | Working; treasure rooms offer a selectable chest reward, and enemies can opt out of the clear count |
+| Room clearing and loot spawning | Working; treasure rooms offer a selectable chest reward, chest/pickup creation supports per-instance rolls (no item defines ranges yet), and enemies can opt out of the clear count |
 | Inventory screen, equipment, tooltips, auto-equip | Working; drag/drop only exchanges bag slots |
+| Random item stats | Pipeline implemented for chest/pickup; shop rolls and tag-based pools are not finished |
 | Stats: max health, move speed, attack, stance | Affect gameplay |
+| Stats: attack speed, attack velocity, attack size | Affect weapon cooldown, travel, and hitbox |
 | Stats: windup and recovery time | Enemy AI reads them; player values are 0 |
-| Stats: defence, crit, i-frames, life steal, attack speed, attack size | Display/data only |
-| Save/load of base stats, cash, and item IDs | Working, save version 6; no run checkpoint |
+| Stats: defence, crit, i-frames, life steal | Display/data only |
+| Save/load of base stats, cash, item IDs, item rolls, rings | Working, save version 8; no run checkpoint |
 | Cash ownership | `PlayerStats.cash` is the persisted source of truth |
 | Run save/resume, complete kill statistics | Not implemented or not fully wired |
 | Terminal win condition | Not implemented; floors continue after the boss/treasure sequence |
 | Unique boss encounter and generated shop room | Not implemented; the boss room contains gargoyles and normal spawns, while the hub shop works |
 | Settings | Placeholder buttons only |
 
-The runtime room pool contains 16 resources, including the hub. Combat, elite,
+The runtime room pool contains 17 resources, including the hub. Combat, elite,
 and boss scenes have enemy spawn areas; `BaseRoom` creates bats based on current
-floor and depth, and elite rooms may also add ghosts. Several rooms contain
-authored gargoyles, with per-instance firing and room-clear settings. The
-treasure room is enemy-free and spawns a chest with three item choices by
-default. The hub shop sells its configured stock for saved cash; there are no
-free hub item pickups. The default floor cycle is ten rooms, a boss, post-boss
-treasure, then the next floor; there is no final win screen.
+floor and depth, and elite rooms may also add ghosts or walking gargoyles.
+Several rooms contain authored gargoyles, with per-instance firing and room-clear
+settings. The treasure room is enemy-free and spawns a chest with three item
+choices by default; each offer is created through `ItemFactory` and rolls
+per-instance stats when the item defines a range. The hub shop sells its
+configured stock for saved cash; there are no free hub item pickups. The default
+floor cycle is ten rooms, a boss, post-boss treasure, then the next floor; there
+is no final win screen.
 
 ---
 
@@ -146,6 +152,9 @@ treasure, then the next floor; there is no final win screen.
 - **Total stats** — `stats.total`, the base after every stat strategy ran; what
   gameplay reads. Rebuilt whenever the equipment changes, not saved.
 - **Bonus** — `total` minus `base` for one stat, shown in the inventory sheet.
+- **Roll** — a per-instance stat value created by `ItemFactory` from an item's
+  `stat_rolls`; stored on `InventoryItem.rolled_stats` and saved in
+  `PlayerStats.item_rolls`.
 - **Cash** — `PlayerStats.cash`, a save-only field on the player's base sheet,
   not a `CharacterStats` stat. Read it through `Player.get_cash()`.
 - **Dormant** — code or UI that exists but is not reached in normal play.
@@ -159,7 +168,7 @@ treasure, then the next floor; there is no final win screen.
   behavior.
 - Cash is stored on `PlayerStats`, not as a `CharacterStats` stat, so it does
   not appear in the generic stat list or item stat-strategy fields.
-- The headless smoke test currently loads 16 rooms and 12 item resources. These
+- The headless smoke test currently loads 17 rooms and 12 item resources. These
   counts change when content is added.
 - If a page disagrees with the current source, update that page rather than
   carrying forward an old branch/commit snapshot.

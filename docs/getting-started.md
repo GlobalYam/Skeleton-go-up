@@ -219,7 +219,7 @@ A healthy headless boot prints the engine version, room and item counts, and
 save-path line, then exits with code 0. Current counts are:
 
 ```text
-Loaded 16 rooms into the pool.
+Loaded 17 rooms into the pool.
 ItemRegistry: 12 items
 Save file location for kasper: ...
 ```
@@ -279,7 +279,7 @@ Important resource roots:
 | Symptom | Likely cause |
 | --- | --- |
 | "No save at: user://save_slot_1.tres" | First launch, or project name changed |
-| Save was ignored after an update | `SaveGame.CURRENT_VERSION` changed; there is no migration |
+| Save was ignored after an update | A newer save version is discarded; older v6/v7 saves migrate to v8. Back up the file before changing the schema |
 | Room count is wrong | A `.tres` under `Resources/Rooms/` is missing, extra, or not a `RoomData` |
 | Item count is wrong | A `.tres` under `Resources/Items/` is missing, extra, or has an empty/duplicate `id` |
 | Player spawns at the world origin | The room is missing a direct child `SpawnPoint` |

@@ -54,7 +54,7 @@ quitting to the main menu.
 | `DebugUI` | On-screen log queue and visibility | Yes |
 | `HitStopManager` | `Engine.time_scale` freeze and camera shake | Yes |
 | `SettingsManager` | `user://settings.cfg` ConfigFile | Yes |
-| `ItemRegistery` | `id → ItemData` dictionary | Yes |
+| `ItemRegistery` | `id → ItemData` dictionary; tag pool is scaffolded | Yes |
 | `PhantomCameraManager` | Phantom Camera addon singleton | Yes |
 
 ### Why `RunManager` state matters
@@ -118,7 +118,9 @@ On clear it:
 
 1. Optionally removes non-counted enemies whose
    `despawn_when_room_cleared` is enabled.
-2. Spawns up to `min(loot_count, item_spawners.size())` random loot pickups.
+2. Asks `ItemFactory.pick_room_items()` for the room's items. `CHEST` mode
+   creates one `LootChest` with rolled offers; `PICKUPS` mode creates rolled
+   pickup instances.
 3. Requests two choices from `RunManager`.
 4. Gives each placed door one choice with `setup_door()`, in child order, which
    activates it, and shows the `RoomBanner`s under it as that room's type. Doors
@@ -213,7 +215,7 @@ pickups.
 | `Scenes/Levels/hub.tscn` | Game manager, `Hub.tres` | Hub |
 | `Scenes/Levels/Rooms/Combat/01–10_combat_room.tscn` | Room resources | Combat scenes have enemy spawn areas; authored gargoyles in 07 |
 | `Scenes/Levels/Rooms/Elite/01–03_elite_room.tscn` | Room resources | Enemy spawns; authored gargoyles/statue in 02 |
-| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One reward marker; spawns a selectable chest from the 12-item table |
+| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One reward marker; spawns a selectable chest from the explicit 12-item table; offers roll through `ItemFactory` |
 | `Scenes/Levels/Rooms/Boss/01_boss_room.tscn` | Room resource | Enemy spawns and authored gargoyles; no unique boss character |
 | `Scenes/Levels/Rooms/Dungeon/dungeon.tscn` | Treasure room | Geometry sub-scene |
 | `Scenes/Characters/Enemies/bat_enemy.tscn` | Rooms with enemy spawn areas | Dynamically spawned `Bat` body |
@@ -299,16 +301,20 @@ not a current-state checklist.
 
 ```text
 Resources/Items/**/*.tres
-    │  ItemRegistery scans at startup
+    │  ItemRegistery scans at startup (tag pool scaffolded)
     ▼
 id → ItemData dictionary
-    │  InventoryManager exports/restores IDs
+    │  ItemFactory.create() on chest/pickup
     ▼
-SaveGame.player_stats.equipped_ids / storage_ids
+InventoryItem { data, rolled_stats, roll_seed }
+    │  Player/Inventory use item.get_strategies()
+    ▼
+SaveGame.player_stats.single_equipment_ids + item_rolls
 ```
 
-Item pickups carry a direct `ItemData` reference; the registry is only needed
-for restoring IDs from a save and for ID uniqueness.
+Item pickups carry a direct `ItemData`/`InventoryItem` reference; the registry is
+needed for restoring IDs from a save, ID uniqueness, and the planned tag pool.
+The shop still creates plain `InventoryItem.new()` offers, so it does not roll.
 
 ### Rooms
 
@@ -341,7 +347,7 @@ Editing the exported array in the inspector has no runtime effect.
 | Room cleared | Loot and doors spawn | Nothing |
 | Normal door entered | `current_depth` advances, next room requested | Current room is freed |
 | Final post-boss treasure exit | `current_floor` increments, depth resets to 1, first combat room requested | Current room is freed |
-| Player death | After 1.5 s, `end_run()` saves, then reloads the game scene | Run depth, room, run loot; player reloads the last save (including cash) |
+| Player death | After 1.5 s, `end_run()` saves, then reloads the game scene | Run depth, room, run loot; player reloads the last save (cash, equipped items and rolls, rings) |
 | Pause → Quit in hub | Saves, then changes to main menu | Scene state; save persists |
 | Pause → Quit during run → confirm | Changes to main menu **without saving** | Run progress; `is_run_active` stays true |
 | Window close | Nothing explicit | Any unsaved progress |

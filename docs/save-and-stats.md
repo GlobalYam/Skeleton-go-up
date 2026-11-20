@@ -1,14 +1,14 @@
 # Save system and stats
 
 The save is a single `SaveGame` resource. It persists the player's **base stat
-sheet, cash, and item IDs**, plus a small amount of game-level data. It does not
-save current health, run state, stack quantities, affixes, cooldowns, shop stock,
-or room progress.
+sheet, cash, equipped item IDs, equipped item rolls, and rings**, plus a small
+amount of game-level data. It does not save current health, run state, bag
+contents, stack quantities, affixes, cooldowns, shop stock, or room progress.
 
 The `CharacterStats` / `StatsComponent` migration is implemented. Cash is
 stored on `PlayerStats.cash`, and the player loads and saves it through
-`SaveManager`. The save format is version 6. Run progress, current health, and
-some inventory details are not persisted.
+`SaveManager`. The save format is **version 8**. Run progress, current health,
+and bag contents are not persisted.
 
 The item side of the save is covered in [Inventory](inventory.md). Missing
 functionality is tracked in [Known problems](known-problems.md).
@@ -25,10 +25,11 @@ functionality is tracked in [Known problems](known-problems.md).
 | `Scripts/Resources/save_game.gd` | `SaveGame` | Root resource written to disk |
 | `Scripts/Resources/game_data.gd` | `GameData` | Play time and lifetime counters |
 | `Scripts/Managers/save_manager.gd` | `SaveManager` autoload | Reads/writes the save file |
-| `Scripts/Resources/item_data.gd` | `ItemData` | Item definition used by IDs |
+| `Scripts/Resources/item_data.gd` | `ItemData` | Item definition used by IDs, including random-stat ranges |
 | `Scripts/Resources/equipment_data.gd` | `EquipmentData` | Equippable item definition |
 | `Scripts/Resources/equipment_slot.gd` | `EquipmentSlot` | Slot enum and display names |
-| `Scripts/Managers/inventory_manager.gd` | `InventoryManager` | Exports/restores item ID arrays |
+| `Scripts/Items/item_factory.gd` | `ItemFactory` | Static item creation and stat rolling |
+| `Scripts/Managers/inventory_manager.gd` | `InventoryManager` | Exports/restores item IDs and rolls |
 | `Scripts/Managers/settings_manager.gd` | `SettingsManager` autoload | Separate `settings.cfg`; inert |
 
 ---
@@ -58,8 +59,10 @@ holding a reference to it stays valid. The bonus shown in the inventory sheet is
 
 The player's `stats.base` is a `PlayerStats` resource, not a plain
 `CharacterStats`. `PlayerStats` extends `CharacterStats` and adds the save-only
-fields: `cash`, `inventory`, `equipped_ids`, and `storage_ids`. An item strategy
-changes `total`; it never writes `base` or the saved cash.
+fields: `cash`, `single_equipment_ids`, `item_rolls`, `ring_levels`, and
+`equipped_rings`. Legacy fields such as `storage_ids` remain for v6 migration
+but are not written by the current player. An item strategy changes `total`; it
+never writes `base` or the saved cash.
 
 ### Sources and previews
 
@@ -68,7 +71,7 @@ Items do not carry `bonus_*` fields anymore. Their effects are
 keeps the component in step with the worn items:
 
 - remove every `RUN` source that is no longer worn;
-- add each new `InventoryItem` as a source with `item.data.strategies` and
+- add each new `InventoryItem` as a source with `item.get_strategies()` and
   `StatsComponent.Group.RUN`;
 - call `stats.rebuild()` once, so a swap never clamps health to an in-between
   maximum.
@@ -175,8 +178,8 @@ headless project boot succeeds with this path; no cash startup blocker remains.
 
 | Field | Type | Contents |
 | --- | --- | --- |
-| `version` | `int` | `SaveGame.CURRENT_VERSION` = **6** |
-| `player_stats` | `PlayerStats` | Base stats, cash, equipped/storage item IDs |
+| `version` | `int` | `SaveGame.CURRENT_VERSION` = **8** |
+| `player_stats` | `PlayerStats` | Base stats, cash, equipped item IDs and rolls, ring levels/slots |
 | `game_data` | `GameData` | Play time, kill statistics, runs beaten |
 
 `GameData` fields:
@@ -217,17 +220,21 @@ The project name is part of that path. Changing `config/name` in
 no slot picker, no load button, and no new-game choice. See
 [NP-027](known-problems.md#np-027-one-hardcoded-save-slot-and-no-load-option).
 
-### Item ID arrays
+### Item IDs and rolls
 
-The save does not embed item resources. It stores strings:
+The save does not embed item resources. It stores strings and small roll
+dictionaries:
 
-- `equipped_ids`: one ID per equipment slot index (0–7, with index 0 `NONE`
-  usually empty);
-- `storage_ids`: one ID per bag slot (normally 16 entries).
+- `single_equipment_ids`: slot key (`HAND`, `HEAD`, `CHEST`, `LEGS`, `SHOES`,
+  `OFF_HAND`) → item ID;
+- `item_rolls`: slot key → `{"stats": {stat: value}, "seed": int}` for items
+  with per-instance rolls.
 
-`InventoryManager.export_equipped_ids()` and `export_storage_ids()` write the ID
-of each item and an empty string for empty slots. On load,
-`restore_from_ids()` looks each ID up through the `ItemRegistery` autoload.
+`InventoryManager.export_single_equipment_ids()` writes the IDs.
+`export_equipped_rolls()` writes the roll dictionaries. On load,
+`restore_from_save()` looks each ID up through the `ItemRegistery` autoload,
+creates an `InventoryItem`, and applies `item_rolls` with
+`apply_roll_data()`.
 
 That means:
 
@@ -236,11 +243,16 @@ That means:
 - changing an item's slot type can make its saved slot invalid, so it is skipped;
 - the registry must have scanned the item before the player loads (it is an
   autoload and scans at startup);
-- the save is only as stable as the item IDs.
+- the save is only as stable as the item IDs;
+- a rolled item without saved roll data loads with its authored stats.
 
-Unknown IDs produce a warning and are collected in the registry's
-`_unknown_ids` array, but nothing displays them. See
+Unknown IDs produce a warning and are collected in `InventoryManager._unknown_ids`,
+but nothing displays them. See
 [NP-033](known-problems.md#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id).
+
+**The bag is not saved.** `InventoryManager.storage` is runtime-only; the legacy
+`storage_ids` field is only read by the v6 migration. A rolled item left in the
+bag loses its roll on reload.
 
 ---
 
@@ -249,12 +261,14 @@ Unknown IDs produce a warning and are collected in the registry's
 | State | Saved? | Notes |
 | --- | --- | --- |
 | Base player stats | Yes | Every int/float export on `CharacterStats` |
-| Cash | Target: yes | Only `PlayerStats.cash`; current player access is broken |
-| Equipment IDs | Yes | Slot-indexed strings |
-| Bag item IDs | Yes | Slot-indexed strings |
+| Cash | Yes | Only `PlayerStats.cash`, through `Player.get_cash()` |
+| Equipped item IDs | Yes | Slot-keyed dictionary |
+| Equipped item rolls | Yes | Slot-keyed `item_rolls` dictionaries |
+| Ring levels and slots | Yes | `ring_levels`, `equipped_rings` |
 | Play time | Yes | Accumulated per game scene |
 | Current health | No | `health.fill()` resets to full |
 | Equipment bonuses | No | Recomputed from item strategies after load |
+| Bag items and their rolls | **No** | Storage is runtime-only |
 | Run active flag | No | Session-only |
 | Current depth / room | No | Session-only |
 | Enemy kills | Counter only, always zero | Not connected |
@@ -263,15 +277,14 @@ Unknown IDs produce a warning and are collected in the registry's
 | Affixes / `bonus_stats` | **No** | Lost |
 | Item cooldowns | **No** | Reset |
 | Shop stock | No | Runtime-only |
-| Shop or permanent upgrades | No | No shop exists |
+| Shop or permanent upgrades | No | No generated shop room |
 
-Item quantity loss is particularly visible for rings: they are stackable up to
-9999, but a save writes one ID per slot and a load creates quantity 1. See
+Item quantity loss is particularly visible for stackable items: a save writes one
+ID per slot and a load creates quantity 1. See
 [NP-017](known-problems.md#np-017-save-omits-volatile-state-and-stack-data).
 
-A restore can also resize the in-memory bag beyond the 16 visible slots if a
-save contains more stored IDs. The extra items occupy storage indices with no
-UI widget. See
+A restore can also create in-memory bag slots with no UI if a legacy save has
+more stored IDs than the current 16-slot panel. See
 [NP-022](known-problems.md#np-022-a-restore-can-create-invisible-bag-slots).
 
 ---
@@ -343,21 +356,22 @@ health.fill()
 1. Returns `false` if the file does not exist.
 2. Loads with `CACHE_MODE_REPLACE`.
 3. Returns `false` if the resource is not a `SaveGame`.
-4. Returns `false` if `version != SaveGame.CURRENT_VERSION`.
-5. Stores the resource in `current_save`.
-6. Calls `player.load_from_save_data(current_save.player_stats)`.
-7. Calls `game_manager.load_from_save_data(current_save.game_data)`.
-8. Prints `Game loaded succefully from ...` and returns `true`.
+4. Returns `false` if `version` is newer than `SaveGame.CURRENT_VERSION`.
+5. Calls `SaveMigration.migrate()` when `version` is older.
+6. Stores the resource in `current_save`.
+7. Calls `player.load_from_save_data(current_save.player_stats)`.
+8. Calls `game_manager.load_from_save_data(current_save.game_data)`.
+9. Prints `Game loaded succefully from ...` and returns `true`.
 
 `Player.load_from_save_data(source)`:
 
-1. Replaces `stats.base` with `source.duplicate() as PlayerStats`.
-2. Restores equipped and stored item IDs through `InventoryManager`.
+1. Replaces `stats.base` with `source.duplicate(true) as PlayerStats`.
+2. Restores equipped item IDs and their rolls through `InventoryManager`.
 3. Calls `_on_inventory_changed()` to sync sources and rebuild `stats.total`.
 4. Emits `cash_changed` with `get_cash()` so any live listener refreshes.
 
-The saved cash is already part of the duplicated `PlayerStats`; it is not copied
-into `Player.cash`.
+The saved cash and `item_rolls` are already part of the duplicated
+`PlayerStats`; they are not copied into separate fields.
 
 If any step returns `false`, the player keeps `average_skeleton.tres`. There is
 no error panel and no "new game" flow. The HUD waits for the player's ready
@@ -365,17 +379,23 @@ signal and then reads whatever stats the player ended up with.
 
 ### Version gate
 
-`SaveGame.CURRENT_VERSION` is **6**. A file with any other version is refused:
+`SaveGame.CURRENT_VERSION` is **8**. A file with a newer version is refused:
 
 ```text
-Save at ... is version N, expected 6 — discarding
+Save at ... is version N, newer than 8 — discarding
 ```
 
-There is no migration and no backup. `load_game()` returns `false`, and the
-caller does not delete the file. A local version-5 save is therefore rejected by
-the current build. The next successful save writes a new version-6 file over the
-old one. If you need to preserve an old save, copy it out of the `user://`
-directory before launching a build with a different version.
+A file with an older version is passed to `SaveMigration.migrate()`:
+
+- v6 → v7 converts the old equipped/storage arrays to slot-keyed IDs;
+- v7 → v8 is a no-op that leaves `item_rolls` empty, so old items keep their
+  authored stats instead of being rerolled.
+
+There is no backup and no user-facing prompt. `load_game()` returns `false` for
+a newer file and the caller does not delete it. The next successful save writes a
+new version-8 file over the old one. If you need to preserve an old save, copy
+it out of the `user://` directory before launching a build with a different
+version.
 
 See [NP-028](known-problems.md#np-028-a-version-mismatch-discards-the-save).
 
@@ -388,13 +408,15 @@ A successful save/load round trip preserves:
 - every base stat on `CharacterStats`;
 - `PlayerStats.cash`;
 - equipped item IDs and their slots;
-- stored item IDs and their slots;
+- equipped item rolls (`item_rolls`);
+- ring levels and worn ring slots;
 - play time at the moment of the save.
 
 It does not preserve:
 
 - current health;
 - run state;
+- bag contents or bag item rolls;
 - item quantities;
 - affixes or `bonus_stats`;
 - cooldowns;
@@ -403,9 +425,9 @@ It does not preserve:
 - any kill or room statistics.
 
 A character saved with the sword in Hand and the helmet in Head loads with those
-items equipped and the correct strategy-derived bonuses. A character saved with
-a stack of two Health Rings loads two separate slots with quantity 1 each, or
-fewer rings if the bag cannot hold them.
+items equipped, their rolls restored, and the correct strategy-derived bonuses.
+A character saved with a rolled chestplate in Chest loads the same rolled value,
+not a new roll.
 
 ### Manual verification
 
@@ -450,9 +472,12 @@ file and affects no gameplay. See
 - Cash is saved on `PlayerStats.cash`; the earlier startup regression is fixed.
 - No run save, resume, checkpoint, or autosave.
 - One hardcoded slot and no load/new-game UI.
-- Version mismatch discards the save with no migration.
-- Health, run state, quantities, affixes, cooldowns, and shop stock are not saved.
+- A newer save version is discarded; older versions go through
+  `SaveMigration` (v6→v7→v8). There is no backup or prompt.
+- Health, run state, bag contents, quantities, affixes, cooldowns, and shop stock
+  are not saved.
 - Item IDs are the only link to item definitions; renaming IDs loses items.
+- Equipped item rolls are saved; bag item rolls are not.
 - Kill and run statistics are never recorded.
 - Save failures have no UI.
 - Most player stats still have no gameplay effect.

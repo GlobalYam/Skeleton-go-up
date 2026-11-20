@@ -3,7 +3,7 @@
 This is the issue register for the current project. It includes findings from
 older audits, so use each entry's status and the current source rather than
 assuming every historical issue is still open. The present project is on Godot
-4.7.2; a headless boot loads 16 room resources and 12 item resources.
+4.7.2; a headless boot loads 17 room resources and 12 item resources.
 
 The register is intentionally broader than a bug tracker. It includes missing
 features, content gaps, misleading UI, dead code, and constraints that will bite
@@ -59,10 +59,10 @@ stable when linking to it.
 | Area | IDs |
 | --- | --- |
 | Runs and progression | [NP-001](#np-001-no-run-save-or-resume), [NP-002](#np-002-boss-repeats-forever-and-there-is-no-win-state), [NP-003](#np-003-most-run-rooms-are-empty), [NP-004](#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), [NP-039](#np-039-boss-elite-and-shop-rooms-have-no-encounters), [NP-040](#np-040-there-is-no-safe-way-to-leave-a-run), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-saving-has-no-run-checkpoint) |
-| Rooms and doors | [NP-006](#np-006-combat-room-05-has-only-one-door-marker), [NP-007](#np-007-room-choice-can-return-fewer-than-two-options), [NP-008](#np-008-combat-room-07-is-unreachable), [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one), [NP-036](#np-036-doors-spawned-on-the-player-do-not-activate-until-re-entered), [NP-037](#np-037-hub-door-target-data-is-ignored), [NP-038](#np-038-room-pool-has-an-inspector-scan-mismatch-and-includes-the-hub), [NP-048](#np-048-room-and-item-registry-order-is-filesystem-dependent), [NP-049](#np-049-navigation-is-baked-only-in-the-three-bat-rooms), [NP-050](#np-050-runmanager-contains-dead-state-and-a-dead-hub-check) |
+| Rooms and doors | [NP-006](#np-006-combat-room-05-has-only-one-door-marker), [NP-007](#np-007-room-choice-can-return-fewer-than-two-options), [NP-008](#np-008-combat-room-07-is-unreachable), [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one), [NP-036](#np-036-doors-spawned-on-the-player-do-not-activate-until-re-entered), [NP-037](#np-037-hub-door-target-data-is-ignored), [NP-038](#np-038-room-pool-has-an-inspector-scan-mismatch-and-includes-the-hub), [NP-048](#np-048-room-and-item-registry-order-is-filesystem-dependent), [NP-049](#np-049-navigation-is-baked-only-in-the-three-bat-rooms), [NP-050](#np-050-runmanager-contains-dead-state-and-a-dead-hub-check), [NP-060](#np-060-explicit-room-loot-selection-is-biased), [NP-061](#np-061-rooms-without-loot-warn-on-every-clear) |
 | Combat and stats | [NP-010](#np-010-enemies-use-the-world-layer), [NP-011](#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames), [NP-012](#np-012-dash-lasts-about-02-seconds), [NP-013](#np-013-player-animation-playback-is-absent), [NP-014](#np-014-weapondata-is-unused), [NP-015](#np-015-only-four-player-stats-affect-gameplay), [NP-016](#np-016-attacks-can-damage-unintended-characters), [NP-020](#np-020-attack-and-despawn-timers-expire-while-paused), [NP-024](#np-024-enemy-chase-can-spam-look-at-errors), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-041](#np-041-healthcomponent-assumes-stats-and-a-direct-child-layout), [NP-051](#np-051-there-is-no-aim-indicator-or-interaction-text) |
 | Enemies and content | [NP-003](#np-003-most-run-rooms-are-empty), [NP-019](#np-019-rings-are-unobtainable), [NP-025](#np-025-there-is-no-shop), [NP-039](#np-039-boss-elite-and-shop-rooms-have-no-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-049](#np-049-navigation-is-baked-only-in-the-three-bat-rooms) |
-| Items and inventory | [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one), [NP-017](#np-017-save-omits-volatile-state-and-stack-data), [NP-018](#np-018-hub-pickups-respawn-and-duplicate-items-can-be-farmed), [NP-019](#np-019-rings-are-unobtainable), [NP-021](#np-021-inventory-drag-and-drop-is-incomplete), [NP-022](#np-022-a-restore-can-create-invisible-bag-slots), [NP-032](#np-032-inventory-feedback-is-hidden-in-the-debug-console), [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id), [NP-034](#np-034-stat-sheet-and-tooltip-labels-are-misleading), [NP-035](#np-035-equipment-has-no-visible-model), [NP-043](#np-043-item-effects-are-declared-but-never-executed), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken), [NP-045](#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code), [NP-054](#np-054-saved-equipment-is-stored-by-slot-enum-number), [NP-056](#np-056-the-item-registry-holds-separate-copies-of-every-item) |
+| Items and inventory | [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one), [NP-017](#np-017-save-omits-volatile-state-and-stack-data), [NP-018](#np-018-hub-pickups-respawn-and-duplicate-items-can-be-farmed), [NP-019](#np-019-rings-are-unobtainable), [NP-021](#np-021-inventory-drag-and-drop-is-incomplete), [NP-022](#np-022-a-restore-can-create-invisible-bag-slots), [NP-032](#np-032-inventory-feedback-is-hidden-in-the-debug-console), [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id), [NP-034](#np-034-stat-sheet-and-tooltip-labels-are-misleading), [NP-035](#np-035-equipment-has-no-visible-model), [NP-043](#np-043-item-effects-are-declared-but-never-executed), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken), [NP-045](#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code), [NP-054](#np-054-saved-equipment-is-stored-by-slot-enum-number), [NP-056](#np-056-the-item-registry-holds-separate-copies-of-every-item), [NP-058](#np-058-tag-loot-pools-are-scaffolded-but-not-implemented), [NP-059](#np-059-the-shop-does-not-roll-item-stats) |
 | UI and input | [NP-005](#np-005-pause-and-inventory-overlays-can-desynchronise), [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-settings-are-inert), [NP-032](#np-032-inventory-feedback-is-hidden-in-the-debug-console), [NP-034](#np-034-stat-sheet-and-tooltip-labels-are-misleading), [NP-036](#np-036-doors-spawned-on-the-player-do-not-activate-until-re-entered), [NP-041](#np-041-healthcomponent-assumes-stats-and-a-direct-child-layout), [NP-045](#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code), [NP-051](#np-051-there-is-no-aim-indicator-or-interaction-text) |
 | Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-004](#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), [NP-017](#np-017-save-omits-volatile-state-and-stack-data), [NP-022](#np-022-a-restore-can-create-invisible-bag-slots), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-029](#np-029-cash-ownership-is-split-and-breaks-startup), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-saving-has-no-run-checkpoint), [NP-054](#np-054-saved-equipment-is-stored-by-slot-enum-number), [NP-055](#np-055-loading-used-to-replace-the-players-stats-object), [NP-056](#np-056-the-item-registry-holds-separate-copies-of-every-item), [NP-057](#np-057-stats-names-four-different-things) |
 | Repository hygiene | [NP-046](#np-046-main-menu-prints-a-hardcoded-developer-save-path), [NP-047](#np-047-a-committed-editor-temp-file-remains), [NP-048](#np-048-room-and-item-registry-order-is-filesystem-dependent) |
@@ -149,7 +149,7 @@ state or final completion screen.
 | Evidence | **Reproduced** (run sequence; room scene inspection) |
 | Status | **Fixed** |
 
-The current pool loads 16 room resources. Combat, elite, and boss scenes have
+The current pool loads 17 room resources. Combat, elite, and boss scenes have
 `EnemySpawnArea` nodes, so `BaseRoom` spawns enemies from the current floor and
 depth. Some rooms also contain authored gargoyles. The treasure room is
 intentionally enemy-free. The earlier claim that most run rooms were empty is
@@ -334,13 +334,16 @@ Combined with room 05's single marker, choice is unreliable.
 | Evidence | **Source + resource** |
 | Status | **Fixed** |
 
-`01Treasure.tres` now uses `loot_mode = CHEST` and includes all 12 item
-resources. `BaseRoom` creates a `LootChest` at the room's marker; by default it
-offers three distinct choices, and the player selects one. `loot_count` applies
-to pickup-mode rooms, not this chest-mode room.
+`01Treasure.tres` uses `loot_mode = CHEST` and includes all 12 item resources.
+`BaseRoom` creates a `LootChest` at the room's marker; by default it offers
+three distinct choices, and the player selects one. Each offer is created
+through `ItemFactory.create()`, so an item with `stat_rolls` rolls its own
+per-instance values. `loot_count` applies to pickup-mode rooms, not this
+chest-mode room. No item currently defines `stat_rolls`.
 
-**Resolution:** The treasure room now presents a selectable chest reward. The
-offer count is configured by `loot_choice_count`.
+**Resolution:** The treasure room presents a selectable chest reward with
+per-instance stats when the item defines ranges. The offer count is configured
+by `loot_choice_count`.
 
 **Related:** [NP-018](#np-018-hub-pickups-respawn-and-duplicate-items-can-be-farmed),
 [NP-019](#np-019-rings-are-unobtainable),
@@ -612,13 +615,13 @@ coverage and tuning may still need iteration.
 | Status | **Fixed** (chunk W1) |
 
 **Resolution:** every `Weapon` reads a `WeaponData` (`Resources/Weapons/`), which
-holds damage, size, reach, timing and look. See [Combat](combat.md#weapons). The
-Sword and Axe are still `EquipmentData` stat items; the Hand slot is an open point.
+holds damage, size, reach, timing and look. See [Combat](combat.md#weapons).
+Main-hand weapons are `WeaponItemData` resources (Sword and Mace) that point at
+their `WeaponData`. The Hand slot is no longer an open point.
 
-Original finding: `WeaponData` declares weapon scene, damage, size, lifetime, distance, forward
-speed, cooldown, swing texture, and tint. No `.tres` in the project uses it; the
-Sword and Axe are plain `EquipmentData`. `Weapon.attack()` reads only the fixed
-`Weapon` component values and sets damage from `stats.total.attack`.
+Original finding (historical): `WeaponData` declared weapon scene, damage, size,
+lifetime, distance, forward speed, cooldown, swing texture, and tint; no `.tres`
+used it at the time, and the old Sword/Axe were plain `EquipmentData`.
 
 **Impact:** Weapons are cosmetic stat sticks. Reach, cooldown, swing, and visual
 identity do not change. Tuning a `WeaponData` resource has no effect.
@@ -635,28 +638,31 @@ shared swing. Do not create `WeaponData` resources expecting them to work.
 
 | | |
 | --- | --- |
-| Severity | **High** |
+| Severity | **Medium** |
 | Area | Stats |
 | Evidence | **Source** |
-| Status | Open |
+| Status | **Partially resolved** |
 
-`CharacterStats` declares thirteen stats. Gameplay reads only:
+`CharacterStats` declares thirteen stats. Gameplay reads:
 
 - `total.max_health` for initial health and the HUD;
 - `total.move_speed` for walking and dash speed;
-- `total.attack` for weapon damage;
+- `total.attack` as a bonus to weapon damage;
+- `total.attack_speed` to shorten the weapon cooldown;
+- `total.attack_velocity` as flat attack travel speed;
+- `total.attack_size` as a multiplier on the weapon's attack size;
 - `total.stance` as the `HealthComponent` stagger threshold.
 
-Attack speed, attack size, defence, crit chance, crit multiplier, i-frames, and
-life steal are saved, displayed, and ignored. `windup_time` and `recovery_time`
-are read by enemy AI but not by player combat. Enemy stats have the same unused
-fields.
+Defence, crit chance, crit multiplier, i-frames, and life steal are saved,
+displayed, and ignored by combat. `windup_time` and `recovery_time` are read by
+enemy AI; player weapon timing comes from `WeaponData`. Enemy stats have the same
+unused fields.
 
-**Impact:** Most of the equipment sheet is decorative. Items that look like
-meaningful upgrades (Axe attack speed, Glasses crit, Bottle life steal) do not
-change combat.
+**Impact:** Several equipment stats now work, but defence, crit, i-frames, and
+life steal still fool the player.
 
-**Workaround:** Judge items by max health, move speed, attack, and stance.
+**Workaround:** Judge items by max health, move speed, attack, attack speed,
+attack velocity, attack size, and stance.
 
 **Related:** [NP-014](#np-014-weapondata-is-unused),
 [NP-043](#np-043-item-effects-are-declared-but-never-executed),
@@ -939,24 +945,25 @@ because it affects both content and enemy behaviour.
 | Severity | **High** |
 | Area | Save / inventory |
 | Evidence | **Source** |
-| Status | Open |
+| Status | **Partially resolved** |
 
-The save stores base stats, cash on `PlayerStats.cash`, equipped and stored item
-IDs, play time, and two currently unpopulated counters. It omits:
+The save stores base stats, cash on `PlayerStats.cash`, equipped item IDs and
+their per-instance rolls (`item_rolls`), ring levels/slots, and play time. It
+still omits:
 
 - current health;
 - run active flag, depth, and current room;
-- item quantities (all restored stacks become quantity 1);
+- bag contents and bag item rolls (storage is not saved);
+- item quantities (restored items become quantity 1);
 - per-item `bonus_stats` and affixes;
 - cooldowns;
 - kill and run statistics (the fields exist but are never populated).
 
-**Impact:** Progress is lossy even when a save exists. A stack of rings becomes
-separate single rings or is lost if the bag fills. Reloading always heals the
-player to full; cash itself is persisted.
+**Impact:** Equipped items and their rolled stats survive a reload; bag items do
+not. Reloading always heals the player to full, and run progress is lost.
 
-**Workaround:** Save only after arranging the inventory; do not rely on stack
-quantities. See
+**Workaround:** Keep rolled items equipped or in the room, and save only after
+arranging equipment. Do not rely on bag persistence or stack quantities. See
 [Save and stats](save-and-stats.md).
 
 **Related:** [NP-022](#np-022-a-restore-can-create-invisible-bag-slots),
@@ -1091,7 +1098,7 @@ bag is full, the slot is wrong, or the pickup is broken.
 | --- | --- |
 | Severity | **Medium** |
 | Area | Items / registry |
-| Evidence | **Source + reproduced** (startup count 14) |
+| Evidence | **Source + reproduced** (startup count 12) |
 | Status | Open |
 
 `ItemRegistery` recursively scans `Resources/Items/` and loads only files whose
@@ -1151,17 +1158,18 @@ percentage, and five stats have no visible row.
 | Severity | **Low** |
 | Area | Items / presentation |
 | Evidence | **Source** |
-| Status | Open |
+| Status | **Partially resolved** |
 
-`ItemData.model` is used only by `ItemPickup` to show an item on the ground.
-Equipping an item never attaches its model to the player's skeleton, hand bone,
-or weapon slot. The player always uses the same skeleton model and the same
-attack sprite. Weapon items are therefore invisible in combat.
+`ItemData.model` is used by `ItemPickup` for ground models. Equipped visuals go
+through `EquipmentVisuals` and an `EquipmentVisualProfile`; items with a profile
+are attached to the player's sockets. Items without a profile fall back to the
+static placeholders in `player_model.tscn` or have no visible equipped model.
+`ItemData.model` alone is not attached.
 
-**Impact:** Equipment progression has no visual feedback beyond the inventory
-icon and numbers.
+**Impact:** Visual feedback depends on each item authoring a profile; some
+items still have no distinct equipped look.
 
-**Workaround:** None.
+**Workaround:** Add an `EquipmentVisualProfile` with placements to the item.
 
 **Related:** [NP-014](#np-014-weapondata-is-unused),
 [Inventory](inventory.md).
@@ -1178,16 +1186,16 @@ icon and numbers.
 | Status | Open |
 
 **Partly fixed on `StrategySystem`.** `ItemEffect` is gone. Items carry
-`strategies: Array[Strategy]`, every item bonus is a `StatBonusStrategy`, and the
-player's `StatsComponent` runs the stat strategies whenever its stats are
-rebuilt. Attack strategies (per-attack changes, on-hit effects) are not built yet,
-and `InventoryItem.bonus_stats` (affixes) is still merged only for tooltips.
+`strategies: Array[Strategy]`; `StatBonusStrategy` is run by the player's
+`StatsComponent`, and `AttackStrategy`/`AttackTrailStrategy` run on spawned
+attacks. Per-instance random stat rolls are applied by
+`InventoryItem.get_strategies()`. On-hit effect strategies are not built, and
+`InventoryItem.bonus_stats` (affixes) is still merged only for tooltips.
 
-**Impact:** Stat changes go through strategies. On-hit effects and per-attack
-changes do not exist yet.
+**Impact:** Fixed and rolled stat changes work. On-hit effects do not.
 
-**Workaround:** Use `StatBonusStrategy` for max health, move speed, attack, and
-stance; the other stats are data-only.
+**Workaround:** Use `StatBonusStrategy` for the stats gameplay reads; use
+`AttackStrategy` for attack appearance or per-hit damage changes.
 
 **Planned fix:** attack strategies in the [stats plan](stats-plan.md), kept in the
 same `StatsComponent`.
@@ -1388,19 +1396,22 @@ recover an older save without manipulating the filesystem.
 | Severity | **High** |
 | Area | Save |
 | Evidence | **Source** |
-| Status | Open |
+| Status | **Partially resolved** |
 
 `SaveManager.load_game()` compares the file's `version` against
-`SaveGame.CURRENT_VERSION` (currently **6**). Any mismatch logs a warning,
-returns `false`, and leaves the player on scene defaults. There is no migration,
-backup, or prompt. The next save overwrites the old file.
+`SaveGame.CURRENT_VERSION` (currently **8**). A **newer** file is discarded with
+a warning and the player stays on scene defaults. An **older** file goes through
+`SaveMigration.migrate()`:
 
-The old documentation described version 4; the current version is 6. A save
-written by any other build, including a version-5 save from an earlier checkout,
-is treated as incompatible.
+- v6 → v7 converts the old equipped/storage arrays to slot-keyed IDs;
+- v7 → v8 is a no-op that leaves `item_rolls` empty, so old items keep their
+  authored stats instead of being rerolled.
 
-**Impact:** Updating the save schema silently wipes characters unless the player
-backs up the file. There is no way to recover in-game.
+There is no backup and no user prompt. The next save overwrites the old file.
+
+**Impact:** Updating to a build with a newer save schema discards the save unless
+the player backs it up. Older v6/v7 saves load, but bag contents and volatile
+state are still lost.
 
 **Workaround:** Copy `user://save_slot_1.tres` before changing
 `CURRENT_VERSION` or opening a build with a different version.
@@ -1521,22 +1532,17 @@ be kept.
 | --- | --- |
 | Severity | **Medium** |
 | Area | Save / inventory |
-| Evidence | **Source** (branch `StrategySystem`, `e5e7fe2`) |
-| Status | Open |
+| Evidence | **Source** |
+| Status | **Fixed** |
 
-`InventoryManager.export_equipped_ids()` writes each worn item at index
-`int(slot)` of an array sized up to `EquipmentSlot.Type.RING_2`, and
-`restore_from_ids()` reads it back the same way. The save does not record which
-slot an entry belongs to, only its position.
+Current saves store equipped items in `PlayerStats.single_equipment_ids`, keyed by
+the slot enum *name* (`HAND`, `HEAD`, `CHEST`, ...), not by array index. The
+loader maps those keys with `_slot_from_key()` and validates the slot. Reordering
+`EquipmentSlot.Type` no longer moves items between slots. Legacy v6 arrays are
+converted by `SaveMigration`.
 
-**Impact:** Reordering, adding or removing a value in `EquipmentSlot.Type` puts
-items from older saves into the wrong slots, or drops them as invalid for the
-slot. The ring step in [stats-plan.md](stats-plan.md) removes the ring slots,
-which will hit this.
-
-**Workaround:** Only add new slot types at the end of the enum, or bump
-`SaveGame.CURRENT_VERSION` (which discards old saves, see
-[NP-028](#np-028-a-version-mismatch-discards-the-save)).
+**Resolution:** Slot keys replaced positional arrays in v6→v7 migration and the
+current v8 save format.
 
 **Related:** [NP-028](#np-028-a-version-mismatch-discards-the-save).
 
@@ -1699,6 +1705,113 @@ change non-documentation files.
 
 ---
 
+## NP-058: Tag loot pools are scaffolded but not implemented
+
+| | |
+| --- | --- |
+| Severity | **Medium** |
+| Area | Items / loot |
+| Evidence | **Source** |
+| Status | Open |
+
+`ItemData` exports `loot_tags`/`loot_weight`, `RoomData` exports
+`loot_tags`/`loot_tags_match_all`/`loot_exclude_ids`, and
+`ItemFactory.pick_room_items()` already branches on room tags. The registry side
+is missing:
+
+- `ItemRegistery.get_pool(aa, aas)` is a stub (`pass`) and returns `null`;
+- `ItemRegistery.pick_weighted()` does not exist;
+- there is no tag index;
+- the registry still scans only `.tres`, in filesystem order.
+
+Setting `loot_tags` on a room currently errors when the room clears.
+
+**Workaround:** Use explicit `RoomData.loot_table` entries. Do not put
+`loot_tags` on a room.
+
+**Next step:** Implement the registry pool (sorted `.tres`/`.res` scan, tag
+index, weighted selection) before authoring tags.
+
+**Related:** [Inventory](inventory.md#automatic-loot-tags-scaffolded),
+[Adding an item](guides/adding-items.md#b-tag-based-room-pools-scaffolded-not-usable).
+
+---
+
+## NP-059: The shop does not roll item stats
+
+| | |
+| --- | --- |
+| Severity | **Medium** |
+| Area | Items / shop |
+| Evidence | **Source** |
+| Status | Open |
+
+`ShopPanel` creates plain `InventoryItem.new(entry.item)` instances for the
+tooltip preview and the purchase. Items with `stat_rolls` therefore have empty
+`rolled_stats` when bought, and the preview is not the instance that is
+purchased.
+
+Chest and pickup paths already use `ItemFactory.create()`; save v8 restores
+equipped rolls.
+
+**Workaround:** Test random stats through chests or pickups, not the shop.
+
+**Next step:** Cache one `ItemFactory.create(entry.item)` per offer and use that
+instance for both `show_preview()` and `acquire_item()`.
+
+**Related:** [Inventory](inventory.md#hub-shop),
+[Adding an item](guides/adding-items.md#c-shop).
+
+---
+
+## NP-060: Explicit room loot selection is biased
+
+| | |
+| --- | --- |
+| Severity | **Low** |
+| Area | Loot / rooms |
+| Evidence | **Source** |
+| Status | Open |
+
+`ItemFactory.pick_room_items()` shuffles an explicit `loot_table` with:
+
+```gdscript
+var j := roll_rng.randi_range(0, 1)
+```
+
+This is a Fisher–Yates shuffle, but `j` must be in `[0, i]`. With the current
+code most entries never move and chest/pickup offers are biased toward the first
+authored entries.
+
+**Fix:** Use `roll_rng.randi_range(0, i)`.
+
+**Related:** [Adding a room](guides/adding-rooms.md#7-loot-optional),
+[Inventory](inventory.md#itemfactory).
+
+---
+
+## NP-061: Rooms without loot warn on every clear
+
+| | |
+| --- | --- |
+| Severity | **Low** |
+| Area | Loot / rooms |
+| Evidence | **Source** |
+| Status | Open |
+
+`BaseRoom._spawn_room_loot()` calls `ItemFactory.pick_room_items()` for every
+room. Combat, elite, and boss rooms normally have an empty `loot_table` and no
+`loot_tags`, so the result is empty and the room calls
+`push_warning("Loot table is empty!")` on every clear.
+
+**Fix:** Return early when both `loot_table` and `loot_tags` are empty; only warn
+when loot was configured but the selection returned nothing.
+
+**Related:** [Run generation](run-generation.md#loot-and-item-rolls),
+[Adding a room](guides/adding-rooms.md#7-loot-optional).
+
+---
+
 ## Behaviours that are missing but intentional
 
 Some gaps are not defects; they are simply not built yet. They are listed here
@@ -1729,7 +1842,7 @@ The previous docs described a different build. These claims are **not** current:
 | `HealthComponent` does not apply damage and nothing can die | Damage and death work for player and bat |
 | There is no inventory UI | Inventory, equipment, tooltips, and equip/unequip work |
 | The debug console is visible by default | Hidden (`visible = false`) |
-| Save version is 4 | Save version is **6** |
+| Save version is 4 | Save version is **8**; v6/v7 saves migrate, newer saves are discarded |
 | Project is on `Inventory` at `db7773e` | Current branch/commit are read from Git; this register avoids pinning to a snapshot |
 | Enemies were removed from every room | Combat, elite, and boss rooms have dynamic spawn areas; selected rooms also contain gargoyles |
 | Combat rooms use `SpawnPosition` and spawn the player at the origin | All current rooms use `SpawnPoint` |

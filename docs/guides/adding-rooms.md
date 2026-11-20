@@ -279,18 +279,27 @@ Loot is data-driven, not placed by hand:
 4. Choose `loot_mode`: `PICKUPS` uses `loot_count`; `CHEST` uses
    `loot_choice_count`.
 
-`BaseRoom._spawn_room_loot()` runs on room clear:
+`BaseRoom._spawn_room_loot()` runs on room clear and asks
+`ItemFactory.pick_room_items()` for the items:
 
-- in `PICKUPS` mode it picks with replacement and spawns at most
-  `min(loot_count, marker_count)` items;
+- in `PICKUPS` mode it spawns at most `min(loot_count, marker_count)` items;
 - in `CHEST` mode it creates a `LootChest` with up to `loot_choice_count`
   distinct offers at the first marker; the player selects one;
-- an empty table logs "Loot table is empty!" and spawns nothing;
+- chest offers and pickups are created through `ItemFactory.create()`, so any
+  `stat_rolls` on the item become per-instance values;
+- a room with no `loot_table` and no `loot_tags` currently logs
+  "Loot table is empty!"; ignore it for combat rooms or add the planned early
+  return;
 - a missing `RoomData` logs "RoomData is missing!" and spawns nothing.
 
 The current treasure room uses `CHEST` mode, has all 12 items in its table, and
 offers three choices by default. One marker is sufficient for a chest. For
 pickup mode, add markers and raise `loot_count` to spawn more items.
+
+The tag fields `loot_tags`, `loot_tags_match_all`, and `loot_exclude_ids` are
+scaffolded but **not usable yet**: `ItemRegistery.get_pool()` is a stub and
+`pick_weighted()` does not exist. Use an explicit `loot_table` until the
+registry pool is implemented.
 
 Loot belongs to the room resource, not the scene. A copy of the treasure scene
 with the same `RoomData` uses the same table. Conversely, a new resource can point
@@ -313,7 +322,9 @@ at an old scene with a different table.
 | `room_scene` | Drag the room scene from FileSystem into this field |
 | `reward_icon` | Not shown anywhere any more; leave empty |
 | `loot_table` | Optional array of `ItemData` resources |
-| `loot_count` | Number of items to spawn, capped by markers |
+| `loot_count` | Number of items to spawn in `PICKUPS` mode, capped by markers |
+| `loot_choice_count` | Number of chest offers in `CHEST` mode |
+| `loot_tags`, `loot_tags_match_all`, `loot_exclude_ids` | Scaffolded automatic pool; not usable until the registry pool exists |
 
 The existing `04Combat.tres` leaves `room_type` at its default of `COMBAT` (0).
 The treasure resource sets `room_type = 1`, elite `= 2`, boss `= 4`, and the hub
@@ -335,7 +346,7 @@ not representative.
 1. Save the scene and resource.
 2. Run `godot --headless --path . --quit-after 5` from the repository root. The
    boot log should show one more room than before:
-   `Loaded 12 rooms into the pool.` (11 before your room).
+   `Loaded 18 rooms into the pool.` (17 before your room).
 3. Press **F5**, click **Play Game**, and start runs until the room appears:
    - a new combat room can be the first room, so repeated runs are enough;
    - treasure and elite rooms need a few doors;
@@ -368,7 +379,7 @@ bad test run. The run itself is not saved.
 | Door does not trigger | Player was already standing in it when the room cleared; move the spawn or the door; see NP-036 |
 | Enemy stands still | Navigation missing, not baked, or geometry not included in the bake |
 | Loot never spawns | No `ItemSpawnMarkers`, empty `loot_table`, or `loot_count = 0` |
-| Loot is always the same | Table has one entry, or duplicates are being picked with replacement |
+| Loot is always the same | Table has one entry, or the explicit-table shuffle is biased by the current bug |
 | `look_at` errors every frame | Navigation target coincides with the enemy; check the bake and marker positions |
 
 ---
@@ -386,7 +397,7 @@ bad test run. The run itself is not saved.
 - [ ] `RoomData` saved under `Resources/Rooms/` with a unique `room_name`.
 - [ ] `room_type` matches the intended roll.
 - [ ] `room_scene` points at the new scene.
-- [ ] Optional `loot_table` set.
+- [ ] Optional `loot_table` set; do not rely on `loot_tags` yet.
 - [ ] Headless boot count increased by one.
 - [ ] Full-run test passed; no new console errors.
 

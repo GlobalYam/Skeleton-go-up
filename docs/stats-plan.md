@@ -18,20 +18,30 @@ where some pieces live: strategies moved from `StrategyComponent` into a
 [Save and stats](save-and-stats.md), [Combat](combat.md) and
 [Inventory](inventory.md).
 
+> **2026-11-20 update — per-instance stat rolls are implemented.**
+> `StatRollRange` + `ItemData.stat_rolls` + `ItemFactory.create()` +
+> `InventoryItem.rolled_stats` now give chest and pickup items their own stat
+> values. A roll replaces the authored amount for that stat; old saves keep the
+> authored fallback. Equipped rolls save in `PlayerStats.item_rolls` (v8).
+> Still missing: the shop does not roll, no item has `stat_rolls` authored yet,
+> and tag-based loot pools are scaffolded behind a registry stub. The rest of
+> this page is the forward-looking plan.
+
 ---
 
 ## Current state
 
 | Piece | State | Consequence |
 | --- | --- | --- |
-| Item stats | One `StatBonusStrategy` in `ItemData.strategies`, run by the player's `StatsComponent` | Three of the ten stats do anything |
+| Item stats | One `StatBonusStrategy` in `ItemData.strategies`, optionally overridden per instance by `stat_rolls` | Several stats affect gameplay; others are data-only |
+| Random stat rolls | `StatRollRange` + `ItemFactory` + `InventoryItem.rolled_stats`; chest/pickup only | New items can roll 1–10 style ranges; shop and tag pools are not finished |
 | `ItemEffect` | Deleted | Replaced by strategies |
-| `WeaponData` | Declared, no `.tres` uses it, `Weapon` ignores it | Every weapon swings the same; only damage changes |
-| `Weapon` component | Owns scene, distance, speed, cooldown and tint; damage from `source.stats.total.attack` | The place attack strategies are applied |
-| `Attack._on_body_entered` | Calls `HealthComponent.take_damage(damage)` | The place hit strategies are applied |
-| Stacking | Identical stackable items merge into one `InventoryItem` with a `quantity` | Against the design: identical items never merge. Removed |
-| Rings | Ordinary `EquipmentData` in the two ring slots, stackable to 9999 | Become hub purchases with levels, outside the inventory; see [Rings](rings.md) |
-| Pickups | Walking over an item takes it and equips it if the slot is free | Becomes interact to take, and equipping replaces |
+| `WeaponData` | Used by `Weapon` since W1; `WeaponItemData` holds the main-hand item | Weapons have their own damage, size, timing and look |
+| `Weapon` component | Owns scene, distance, speed, cooldown and tint; damage from `data.damage + stats.get_bonus("attack")` | The place attack strategies are applied |
+| `Attack._on_body_entered` | Calls `Attack.on_hit()` with the attack's strategies | The place hit strategies are applied |
+| Stacking | Identical stackable items merge into one `InventoryItem` with a `quantity` | Rolled items never merge; stacking remains a placeholder for unrolled items |
+| Rings | Ordinary `EquipmentData` in the two ring slots, stackable to 9999 | Became hub purchases with levels; see [Rings](rings.md) |
+| Pickups | Interact to take; acquisition equips or replaces | Already interact-based |
 | Enemy stats | Duplicated per enemy in `Enemy._ready()` | Stat strategies on one bat do not leak to the others |
 
 The live damage path today:
@@ -58,10 +68,16 @@ stats.total.attack
 
 ### Identical items never merge
 
-Every item is always its own `InventoryItem`, in the bag, in a slot and in the hat
-stack. Two identical hats are two entries. `InventoryItem.quantity`,
+**Plan:** every item is always its own `InventoryItem`, in the bag, in a slot and
+in the hat stack. Two identical hats are two entries. `InventoryItem.quantity`,
 `ItemData.is_stackable` / `max_stack_size`, the merging in `InventoryManager` and
 the multiplying by stack size in `PlayerStats` are removed.
+
+**Current code:** stacking still exists for unrolled items, but per-instance
+random rolls already make an item unique: `InventoryItem.can_stack_with()`
+returns false when either item has `rolled_stats`, and
+`InventoryManager._add_to_existing_stack()` refuses rolled items. The full
+stacking removal remains step 3 below.
 
 The only count in the system is a ring's level, and a ring is not an inventory
 item: the level is how many times the ring has been bought.
