@@ -447,6 +447,34 @@ transform = Transform3D(3.292515, 0, 0, 0, 3.292515, 0, 0, 0, 3.292515, -3.66839
 [node name="torch3" parent="." unique_id=700478651 instance=ExtResource("24_1at5n")]
 transform = Transform3D(3.293, 0, 0, 0, 3.293, 0, 0, 0, 3.293, 3.668, 3.887717, -16.666)
 
+[node name="torch4" parent="." unique_id=1002260349 instance=ExtResource("24_1at5n")]
+transform = Transform3D(-1.439204e-07, 1.439204e-07, 3.292515, -1.439204e-07, 3.292515, -1.439204e-07, -3.292515, -1.439204e-07, -1.4392039e-07, -13.08868, 3.8875656, 7.0378613)
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="torch4" unique_id=2146920108]
+transform = Transform3D(0.3037192, 3.5527137e-15, 0, -2.6645353e-15, 0.3037192, -2.0842235e-15, 8.881784e-16, -3.078664e-16, 0.3037192, 0, 0.335, 0)
+light_color = Color(0.7, 0.5525333, 0.14699998, 1)
+
+[node name="torch5" parent="." unique_id=1915360001 instance=ExtResource("24_1at5n")]
+transform = Transform3D(-1.4394162e-07, 1.4394162e-07, 3.2930005, -1.4394162e-07, 3.2930005, -1.4394162e-07, -3.2930005, -1.4394162e-07, -1.439416e-07, -13.089121, 3.8877168, -0.29853106)
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="torch5" unique_id=818106709]
+transform = Transform3D(0.30367443, 3.5527137e-15, 8.881784e-16, -3.5527137e-15, 0.30367443, -2.9724874e-15, 0, 1.4684049e-15, 0.30367443, 0, 0.335, 0)
+light_color = Color(0.7, 0.5525333, 0.14699998, 1)
+
+[node name="torch7" parent="." unique_id=1230303302 instance=ExtResource("24_1at5n")]
+transform = Transform3D(-1.4394162e-07, 1.4394162e-07, 3.2930005, -1.4394162e-07, 3.2930005, -1.4394162e-07, -3.2930005, -1.4394162e-07, -1.439416e-07, -13.089121, 3.8877168, -7.6347427)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="torch7" unique_id=1366072035]
+transform = Transform3D(0.30367443, 2.6645353e-15, 8.881784e-16, -1.7763568e-15, 0.30367443, -2.9724874e-15, 0, 1.4684048e-15, 0.30367443, 0, 0.335, 0)
+light_color = Color(0.7, 0.5525333, 0.14699998, 1)
+
+[node name="torch9" parent="." unique_id=1170557222 instance=ExtResource("24_1at5n")]
+transform = Transform3D(-1.4394162e-07, 1.4394162e-07, 3.2930005, -1.4394162e-07, 3.2930005, -1.4394162e-07, -3.2930005, -1.4394162e-07, -1.439416e-07, -13.089121, 3.8877168, -14.971896)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="torch9" unique_id=1498281752]
+transform = Transform3D(0.30367443, 0, 1.7763568e-15, -8.881784e-16, 0.30367443, -3.0795212e-16, 0, 5.8022625e-16, 0.30367443, 0, 0.3352909, 0)
+light_color = Color(0.7, 0.5525333, 0.14699998, 1)
+
 [node name="Pot02Prop" parent="." unique_id=1725475468 instance=ExtResource("8_fatx5")]
 transform = Transform3D(0.43604344, 0, 0, 0, 0.43604344, 0, 0, 0, 0.43604344, 5.4561768, 1.4628906, 3.738274)
 
@@ -464,8 +492,47 @@ transform = Transform3D(0.9358145, 0, 0.3524928, 0, 1, 0, -0.3524928, 0, 0.93581
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1786007319]
 transform = Transform3D(0.2365342, -0.971538, -0.012865239, 0.35871735, 0.0750138, 0.93042725, -0.9029803, -0.22469285, 0.36625087, 8.871864, 13.291288, 2.2848644)
-light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
-light_energy = 0.9
+light_color = Color(0.6417105, 0.79629016, 0.96404237, 1)
+light_energy = 1.367
 shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=951198239]
+transform = Transform3D(0.36991474, -0.8401755, 0.39657062, 0.2186084, 0.49357706, 0.8417792, -0.9029803, -0.22469284, 0.36625087, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.6417105, 0.79629016, 0.96404237, 1)
+light_energy = 0.2
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=487405296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.887086, 0.049621105, -4.255104)
+material_override = ExtResource("13_t8tdt")
+size = Vector3(0.1, 0.1, 35.23169)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1757314192]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.665439, 0.049621105, -21.793211)
+material_override = ExtResource("13_t8tdt")
+size = Vector3(0.1, 0.1, 2.8666382)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=760102932]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.007525444, 0.049621105, -21.793211)
+material_override = ExtResource("13_t8tdt")
+size = Vector3(0.1, 0.1, 14.037323)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1485832200]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.74733, 0.049621105, -21.793211)
+material_override = ExtResource("13_t8tdt")
+size = Vector3(0.1, 0.1, 3.4356003)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=240811675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4904194, 1.8799438, -3.2737293)
+visible = false
+size = Vector3(1.8930054, 4.7598877, 16.688187)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=628849260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3315935, 1.8799438, -3.2737293)
+visible = false
+use_collision = true
+size = Vector3(1.8930054, 4.7598877, 16.688187)
