@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://jivf8clqreik"]
+
+[ext_resource type="PackedScene" uid="uid://b8oc4fp4m8md2" path="res://Assets/3D/import/Gear/Weapons/brokensword.glb" id="1_7blgx"]
+
+[node name="dagger" type="Node3D" unique_id=90495129]
+
+[node name="brokensword" parent="." unique_id=585627790 instance=ExtResource("1_7blgx")]
