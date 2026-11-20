@@ -143,6 +143,11 @@ The innate weapons of every character:
 
 `Weapon.set_weapon(data)` swaps the weapon (for the hub, chunk W2).
 
+`Weapon.get_reach()` is how far from the wielder the attack can hit: where it
+spawns, plus the front half of its length, plus how far it travels in its
+lifetime. Enemies use it to pick where to stand, see
+[Enemies](enemies.md#reach).
+
 ### Cooldown
 
 The component times its own cooldown in `_physics_process`, so it stops while the

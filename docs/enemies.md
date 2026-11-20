@@ -111,8 +111,12 @@ not their health. The resource is never written to.
 | `@export var counts_toward_room_clear: bool` | Whether `BaseRoom` waits for this enemy's `killed` signal; defaults to `true` |
 | `@export var despawn_when_room_cleared: bool` | If not counted, whether `BaseRoom` removes it on clear; defaults to `false` |
 | `@onready var nav_agent` | `$NavigationAgent3D` |
-| `_physics_process()` | `move_and_slide()` and the debug kill key |
+| `_physics_process()` | `move_and_slide()`, the debug kill key and the debug path drawing |
 | `attack(direction)` | Forwards to `weapon.attack(direction)` |
+| `get_attack_reach()` | How far the attack reaches: `weapon.get_reach()`, the gargoyle returns its `attack_range` |
+| `target_in_reach(target)` | Whether `target` is within `get_attack_reach()` (3D distance) |
+| `choose_point_in_range(target, reach, flank_angle)` | A random point on the navmesh to attack `target` from, see [Choosing a point](#choosing-a-point) |
+| `face_point(point)` | `look_at` at the enemy's own height, skipped when the point is where it stands |
 
 The root is in the `enemy` group, but room clear detection uses the `Enemy`
 **class**, not the group. `BaseRoom` counts only enemies whose
@@ -127,6 +131,13 @@ When `DebugUI.visible` is true, pressing `interact` (`E`) inside
 This does **not** go through the death state, award cash, or play an animation.
 It exists so a developer can clear a room, and it ships in normal builds. See
 [NP-023](known-problems.md#np-023-debug-console-cheats-ship-enabled).
+
+### Debug path
+
+While `DebugUI.visible` is true, `Enemy._physics_process()` sets
+`nav_agent.debug_enabled`, so Godot draws each enemy's navigation path to its
+target. In `EnemyCombatPursue` the path ends at the chosen point. Godot only draws
+it in debug builds (run from the editor or a debug export).
 
 ---
 
@@ -149,7 +160,7 @@ every enemy. Its states extend `State` (`Scripts/Utility/state.gd`).
 7. Every change emits `state_changed(state)`, which `EnemyAnimation` listens to.
 
 Enemy scenes set `hurt_state = EnemyHurt` and `death_state = EnemyDeath`. Bat and
-ghost start in `EnemyCombat`; the stationary gargoyle starts in its custom
+ghost start in `EnemyIdle` (fall, then fight); the stationary gargoyle starts in its custom
 `EnemyIdle` state. Its custom idle/combat/windup states do not navigate or add
 gravity, while recovery, hurt, and death use the shared enemy scripts.
 
@@ -157,33 +168,37 @@ gravity, while recovery, hurt, and death use the shared enemy scripts.
 
 | State | Script | Behaviour |
 | --- | --- | --- |
-| `EnemyCombat` | `enemy_combat.gd` | Chase the player with `NavigationAgent3D` |
+| `EnemyCombatIdle` | `enemy_combat_idle.gd` | Stand facing the player; attack if in reach, else pursue when a random timer runs out |
+| `EnemyCombatPursue` | `enemy_combat_pursue.gd` | Pick a point in reach of the player and walk to it; attack if the player comes in reach |
+| `EnemyCombat` | `enemy_combat.gd` | **Unused, kept for now.** The old chase straight at the player |
 | `EnemyWindup` | `enemy_windup.gd` | Stop, face the player, wait `windup_time` |
-| `EnemyRecovery` | `enemy_recovery.gd` | Strike once, stand still for `recovery_time` |
+| `EnemyRecovery` | `enemy_recovery.gd` | Strike once, stand still for `recovery_time`, then `EnemyIdle` |
 | `EnemyHurt` | `enemy_hurt.gd` | Stop, wait `stun_time` |
 | `EnemyDeath` | `enemy_death.gd` | Emit `killed`, award cash, remove collision, despawn |
-| `EnemyIdle` | `enemy_idle.gd` | Fall to the floor, then enter combat |
+| `EnemyIdle` | `enemy_idle.gd` | Fall to the floor, then enter `EnemyCombatIdle` |
 | `EnemyIdle` (gargoyle) | `gargoyle_enemy_idle.gd` | Stay still briefly, then enter stationary ranged combat |
 | `EnemyCombat` (gargoyle) | `gargoyle_enemy_combat.gd` | Track/check a player, or start static firing without a target |
 | `EnemyWindup` (gargoyle) | `gargoyle_enemy_windup.gd` | Telegraph; tracking rechecks line of sight, static mode needs no player |
 
+The bat and ghost loop (being tuned in playtesting, will change):
+
 ```text
-            target_reached
-EnemyCombat ───────────────► EnemyWindup
-    ▲                            │ windup_time
-    │                            ▼
-    └──── recovery_time ─── EnemyRecovery
-                                 │ enter
-                                 └── strike once
+EnemyIdle ── landed ──► EnemyCombatIdle ── timer ──► EnemyCombatPursue
+    ▲                     │      ▲                     │        │
+    │          in reach   │      └──── arrived ────────┘        │ in reach
+    │                     ▼                                     │
+    │                 EnemyWindup ◄─────────────────────────────┘
+    │                     │ windup_time
+    │                     ▼
+    └── recovery_time ─ EnemyRecovery
+                          │ enter
+                          └── strike once
 
 Any state but Hurt and Death
     staggered ──────────────► EnemyHurt
                                   │ stun_time
                                   ▼
                               EnemyIdle
-                                  │ landed
-                                  ▼
-                              EnemyCombat
 
 Any state
     died ───────────────────► EnemyDeath ──► killed + despawn
@@ -193,9 +208,80 @@ Any state
 lands. `EnemyDeath` is not connected to damage; the health check in
 `EnemyHurt` is the death trigger.
 
-### Combat
+Every state that is not on the floor goes back to `EnemyIdle`, which falls first.
 
-`EnemyCombat.enter()` caches the body and looks up the first node in the
+### Combat idle
+
+`EnemyCombatIdle` is the enemy standing between moves. On enter it starts a
+random timer between `min_wait_time` and `max_wait_time` (exports, 0.5–1.5 s).
+Each physics frame it stops, looks for the player if it has none yet, and then:
+
+- if `enemy.target_in_reach(player)`, goes to `EnemyWindup`;
+- otherwise faces the player and counts the timer down;
+- when the timer runs out, goes to `EnemyCombatPursue`.
+
+### Combat pursue
+
+`EnemyCombatPursue.enter()` picks a point with
+`enemy.choose_point_in_range(player, enemy.get_attack_reach(), flank_angle)`
+(`flank_angle` export, 60°) and sets it as the navigation target. Each physics
+frame:
+
+- with no player, goes back to `EnemyCombatIdle`;
+- if the player is within reach, stops and goes to `EnemyWindup`;
+- when `nav_agent.is_navigation_finished()`, goes back to `EnemyCombatIdle`;
+- otherwise faces the next path point and moves toward it at
+  `stats.total.move_speed`.
+
+The point is picked once, on enter. A player who walks away is caught up with by
+the next idle → pursue round.
+
+The agent's `target_desired_distance` must be small (0.5 m on the bat and ghost).
+"Finished" means within that distance of the point; at the old 3.0 m an enemy
+could stop up to 3 m short of a point that is already near the edge of reach,
+then loop between idle and pursue without ever attacking.
+
+`EnemyAnimation` has no case for the two new states, so both play the idle
+animation, pursue included.
+
+### Choosing a point
+
+`Enemy.choose_point_in_range(target, reach, flank_angle)` returns a global
+position on the navmesh from which an attack of `reach` can hit `target`:
+
+1. Takes the enemy's current side of the target (the flat direction from the
+   target to the enemy).
+2. Up to `POINT_TRIES` (8) times, picks a random angle within ±`flank_angle`
+   degrees of that side and a random distance between 0.5 and 0.9 of `reach`.
+   0 keeps the enemy on the straight line, 90 lets it go out to either side, 180
+   anywhere round the target.
+3. Snaps the point to the navmesh with `NavigationServer3D.map_get_closest_point`.
+   It is kept if the snap moved it at most `MAX_SNAP_DISTANCE` (0.5 m, otherwise
+   the point was off the ground) and it is still within `reach` of the target,
+   both measured flat.
+4. If no try is kept, returns the navmesh point closest to the target.
+
+The 0.9 top of the band leaves room for the agent stopping
+`target_desired_distance` short of the point. Line of sight is not checked.
+
+### Reach
+
+`Weapon.get_reach()` (`weapon_component.gd`) is how far from the wielder an attack
+can hit:
+
+```text
+attack_distance + attack_size.y × stats.attack_size / 2 + (attack_velocity + stats.attack_velocity) × attack_lifetime
+```
+
+where the hitbox spawns, plus the front half of its length, plus how far it
+travels. The wielder's own velocity is left out, enemies stand still when they
+strike. Bat 1.5 + 1.5 + 0.5 = **3.5 m**, ghost 3 + 1.5 + 0.375 = **4.9 m**. The
+hitbox's width is not counted, so a wide attack can still hit slightly outside
+reach on the diagonal.
+
+### Old combat (unused)
+
+`EnemyCombat` is kept but no scene enters it. `EnemyCombat.enter()` caches the body and looks up the first node in the
 `player` group.
 
 Each physics frame:
@@ -211,8 +297,9 @@ Each physics frame:
 - Move toward it at `stats.total.move_speed`.
 
 When the `NavigationAgent3D` emits `target_reached`, the scene connection sends
-the enemy to `EnemyWindup`. The agent's `target_desired_distance` is 3.0 m, so
-"reached" means within 3 m, not touching.
+the enemy to `EnemyWindup`. It was built for a `target_desired_distance` of
+3.0 m ("reached" meant within 3 m of the player); the scenes now use 0.5 m for
+the pursue state, so re-enabling this state needs that changed back.
 
 ### Windup
 
@@ -238,7 +325,7 @@ swung at.
 - computes a direction to the player, or zero if there is no player;
 - calls `enemy.attack(direction)` immediately on entry;
 - keeps the body still while the timer runs;
-- returns to `EnemyCombat` at `enemy.get_recovery_time()`: the weapon's cooldown,
+- returns to `EnemyIdle` at `enemy.get_recovery_time()`: the weapon's cooldown,
   `recovery_time` shortened by attack speed (the gargoyle reads its stat).
 
 Because the strike happens on entry, an enemy staggered during windup never
@@ -316,10 +403,11 @@ Consequences:
   still (or logs `look_at` errors).
 - The agent must be able to reach the room's playable floor. Walls and props
   affect the bake.
-- The agent target distance is 3.0 m. The attack reach is the weapon's
-  `attack_distance` (1.5 m for the bat, 3.0 m for the ghost), so the current
-  bats strike from the edge of their approach.
-- `EnemyCombat` and `EnemyWindup` call `look_at` with the next path point or the
+- The agent target distance is 0.5 m on the bat and ghost, so they walk onto the
+  point `EnemyCombatPursue` picked. Attacks start from `target_in_reach`, not
+  from the agent; see [Combat pursue](#combat-pursue).
+- The new combat states turn with `Enemy.face_point`, which skips the turn when
+  the point is where the enemy stands. The old `EnemyCombat` and `EnemyWindup` call `look_at` with the next path point or the
   player's position. If either point has the same horizontal position as the
   enemy, Godot logs
   `ERROR: Node origin and target are in the same position, look_at() failed.`
@@ -352,6 +440,7 @@ machine's `state_changed` signal picks the animation:
 | `EnemyWindup` | attack, cut to start | scaled so the strike frame lands at the end of windup |
 | `EnemyRecovery` | attack, continuing | scaled so the last frame lands at the end of recovery |
 | `EnemyCombat` | move | 1.0 |
+| `EnemyCombatIdle`, `EnemyCombatPursue` | idle (no case yet, pursue should move) | 1.0 |
 | `EnemyHurt` | hurt | 1.0 |
 | `EnemyDeath` | death start, then optional death end | 1.0 |
 | Everything else | idle | 1.0 |
@@ -392,8 +481,11 @@ settings can be changed per scene instance.
    enemy needs `HealthComponent` and `NavigationAgent3D` because of the shared
    base script. The state machine expects all state nodes to remain children of
    `StateMachine`, and needs `hurt_state` and `death_state` set.
-4. Keep `initial_state` set. Changing it to `EnemyIdle` makes the enemy fall
-   first and then chase; the current scenes start in combat.
+4. Keep `initial_state` set; the bat and ghost start in `EnemyIdle`. A chaser
+   needs `EnemyCombatIdle` and `EnemyCombatPursue` nodes under `StateMachine`
+   (with those names: `EnemyIdle` and the pursue/idle states transition by
+   name, and a missing name is silently ignored), and a small
+   `target_desired_distance` on its agent.
 5. Set `stance` in the enemy's stats `.tres`; set `cash_reward` and the hurt
    state's `stun_time` on the scene.
 6. Place chasers under a room with a baked `NavigationRegion3D`. A stationary

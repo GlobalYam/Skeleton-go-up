@@ -17,10 +17,9 @@ func enter():
 		direction = player.global_position - enemy.global_position
 	enemy.attack(direction)
 
-
 func physics_update(_delta: float):
 	if enemy.is_on_floor():
 		enemy.velocity = Vector3.ZERO
 	recovery_timer += _delta
 	if recovery_timer >= enemy.get_recovery_time():
-		state_transitioned.emit(self, "enemycombat")
+		state_transitioned.emit(self, "EnemyIdle")

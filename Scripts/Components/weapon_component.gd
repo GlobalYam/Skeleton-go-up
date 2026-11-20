@@ -46,6 +46,16 @@ func get_cooldown() -> float:
 		attack_speed = source.stats.total.attack_speed
 	return maxf(min_cooldown, data.recovery_time / (1.0 + attack_speed / 100.0))
 
+## How far from the wielder an attack can hit, in metres: where the hitbox spawns, plus the front
+## half of its length, plus how far it travels in its lifetime. The wielder's own velocity is left
+## out, enemies stand still when they strike
+func get_reach() -> float:
+	if data == null:
+		return 0.0
+	var length := data.attack_size.y * source.stats.total.attack_size
+	var travel_speed := data.attack_velocity + source.stats.total.attack_velocity
+	return data.attack_distance + length / 2.0 + travel_speed * data.attack_lifetime
+
 ## direction is the world-space direction the wielder wants to attack in, only the horizontal part is used.
 ## Falls back to the wielder's forward (-Z) if no direction is given
 func attack(direction := Vector3.ZERO) -> void:
