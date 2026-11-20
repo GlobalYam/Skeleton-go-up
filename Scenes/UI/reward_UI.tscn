@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://bqdsjib8hynqd"]
 
-[ext_resource type="Texture2D" uid="uid://2ste7lapiwia" path="res://Assets/2D/UI/modular_pieces/border_v01.png" id="1_1nvo8"]
 [ext_resource type="Texture2D" uid="uid://dig0tdpj0u358" path="res://Assets/2D/UI/modular_pieces/combined.png" id="1_gtkbi"]
+[ext_resource type="Texture2D" uid="uid://1b2bu2rs7qia" path="res://Assets/2D/UI/chest_ui/reward_border.png" id="2_skafm"]
 [ext_resource type="PackedScene" uid="uid://d34mu0f5rslip" path="res://Assets/3D/import/Gear/Hats/crown.glb" id="3_mxgqg"]
 [ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="4_6piqp"]
 [ext_resource type="PackedScene" uid="uid://dvoshyslpcnin" path="res://Assets/3D/import/Gear/Hats/hat_cap2.glb" id="4_skafm"]
 [ext_resource type="PackedScene" uid="uid://crfrofqbme7lf" path="res://Assets/3D/import/Gear/Hats/wizardhat2.glb" id="6_skafm"]
 [ext_resource type="PackedScene" uid="uid://brg8e0tev2fro" path="res://Assets/3D/import/Gear/Shoes/pirateshoes.glb" id="6_tdncj"]
+[ext_resource type="Theme" uid="uid://bg6l6ggxcfvri" path="res://inventory_buttons.tres" id="8_tdncj"]
+[ext_resource type="Texture2D" uid="uid://c5mys67yvc822" path="res://Assets/2D/UI/chest_ui/rarity_starts_02.png" id="9_w010j"]
 
 [node name="reward_ui" type="Control" unique_id=732503208]
 layout_mode = 3
@@ -54,6 +56,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward1" unique_id=1222325190]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,15 +71,18 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.7999954
+offset_top = 2.199997
+offset_bottom = -2.7999878
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_1nvo8")
-patch_margin_left = 4
-patch_margin_top = 4
-patch_margin_right = 4
-patch_margin_bottom = 4
-axis_stretch_horizontal = 2
-axis_stretch_vertical = 2
+texture = ExtResource("2_skafm")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward1" unique_id=594166363]
 layout_mode = 1
@@ -184,7 +190,7 @@ offset_right = -10.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.39740056, 0.30976447, 0.23668092, 1)
+color = Color(0.6156863, 0.6156863, 0.6156863, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect" unique_id=653302887]
@@ -235,7 +241,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
-color = Color(0.25667748, 0.19499537, 0.14346313, 1)
+color = Color(0.15686275, 0.15686275, 0.15686275, 1)
 
 [node name="Control2" type="Control" parent="HBoxContainer/Reward1/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=1193555944]
 layout_mode = 2
@@ -264,6 +270,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward2" unique_id=2023512070]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -278,15 +285,17 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 2.199997
+offset_bottom = -2.7999878
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_1nvo8")
-patch_margin_left = 4
-patch_margin_top = 4
-patch_margin_right = 4
-patch_margin_bottom = 4
-axis_stretch_horizontal = 2
-axis_stretch_vertical = 2
+texture = ExtResource("2_skafm")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward2" unique_id=1566131462]
 layout_mode = 1
@@ -394,7 +403,7 @@ offset_right = -10.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.39740056, 0.30976447, 0.23668092, 1)
+color = Color(0.6156863, 0.6156863, 0.6156863, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward2/VBoxContainer/Item Description/ColorRect" unique_id=1759368926]
@@ -445,7 +454,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
-color = Color(0.25667748, 0.19499537, 0.14346313, 1)
+color = Color(0.15686275, 0.15686275, 0.15686275, 1)
 
 [node name="Control2" type="Control" parent="HBoxContainer/Reward2/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=661853304]
 layout_mode = 2
@@ -474,6 +483,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward3" unique_id=95997483]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -488,15 +498,17 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 2.199997
+offset_bottom = -2.7999878
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_1nvo8")
-patch_margin_left = 4
-patch_margin_top = 4
-patch_margin_right = 4
-patch_margin_bottom = 4
-axis_stretch_horizontal = 2
-axis_stretch_vertical = 2
+texture = ExtResource("2_skafm")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward3" unique_id=1112024117]
 layout_mode = 1
@@ -604,7 +616,7 @@ offset_right = -10.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.39740056, 0.30976447, 0.23668092, 1)
+color = Color(0.6156863, 0.6156863, 0.6156863, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward3/VBoxContainer/Item Description/ColorRect" unique_id=1523586011]
@@ -655,7 +667,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
-color = Color(0.25667748, 0.19499537, 0.14346313, 1)
+color = Color(0.15686275, 0.15686275, 0.15686275, 1)
 
 [node name="Control2" type="Control" parent="HBoxContainer/Reward3/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=306539384]
 layout_mode = 2
@@ -684,6 +696,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ColorRect" type="ColorRect" parent="HBoxContainer/Reward4" unique_id=223105752]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -698,15 +711,18 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 2.199997
+offset_right = -2.2000122
+offset_bottom = -2.7999878
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_1nvo8")
-patch_margin_left = 4
-patch_margin_top = 4
-patch_margin_right = 4
-patch_margin_bottom = 4
-axis_stretch_horizontal = 2
-axis_stretch_vertical = 2
+texture = ExtResource("2_skafm")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward4" unique_id=602068595]
 layout_mode = 1
@@ -814,7 +830,7 @@ offset_right = -10.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.39740056, 0.30976447, 0.23668092, 1)
+color = Color(0.6156863, 0.6156863, 0.6156863, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Reward4/VBoxContainer/Item Description/ColorRect" unique_id=1293879274]
@@ -865,7 +881,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
-color = Color(0.25667748, 0.19499537, 0.14346313, 1)
+color = Color(0.15686275, 0.15686275, 0.15686275, 1)
 
 [node name="Control2" type="Control" parent="HBoxContainer/Reward4/VBoxContainer/Item Description/ColorRect/VBoxContainer" unique_id=843710696]
 layout_mode = 2
@@ -903,10 +919,34 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.35099337
-anchor_top = 0.2115387
-anchor_right = 0.64900666
-anchor_bottom = 0.68846136
+anchor_top = 0.23076947
+anchor_right = 0.64900005
+anchor_bottom = 0.896
+offset_right = 0.0019989014
+offset_bottom = 3.7599754
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1, 0.9)
+theme = ExtResource("8_tdncj")
 text = "SKIP"
 metadata/_edit_use_anchors_ = true
+
+[node name="RarityStarts02" type="Sprite2D" parent="." unique_id=960647283]
+position = Vector2(229, 457)
+scale = Vector2(2, 2)
+texture = ExtResource("9_w010j")
+
+[node name="RarityStarts04" type="Sprite2D" parent="." unique_id=1430374460]
+position = Vector2(688, 457)
+scale = Vector2(2, 2)
+texture = ExtResource("9_w010j")
+
+[node name="RarityStarts05" type="Sprite2D" parent="." unique_id=762788872]
+position = Vector2(921, 457)
+scale = Vector2(2, 2)
+texture = ExtResource("9_w010j")
+
+[node name="RarityStarts03" type="Sprite2D" parent="." unique_id=1524731738]
+position = Vector2(460, 457)
+scale = Vector2(2, 2)
+texture = ExtResource("9_w010j")
