@@ -26,6 +26,13 @@ var _is_skipping: bool = false
 ]
 ## Spawned enemies are kept at least this far apart, when a free spot is found within 10 tries
 @export var spawn_spacing: float = 1.5
+
+@export_group("Boss room")
+## Share of the usual depth x floor regular enemies a boss room spawns: 0.5 is half
+@export_range(0.0, 2.0, 0.05) var boss_regular_share: float = 0.5
+## Elite enemies a boss room spawns per floor, picked from elite_extra_enemies
+@export var boss_elites_per_floor: int = 4
+@export_group("")
 ## How many enemies in this room may hold a combat token at a time. Holders chase the player straight
 ## on (EnemyCombat) instead of circling (EnemyCombatIdle/Pursue). When a holder dies, its token goes
 ## to another enemy. 0 turns tokens off
@@ -102,14 +109,21 @@ func _spawn_enemies() -> void:
 	var areas: Array[Node] = find_children("*", "EnemySpawnArea", true, false)
 	if areas.is_empty():
 		return
-	var scenes: Array[PackedScene] = []
-	for i in RunManager.current_depth * RunManager.current_floor:
-		scenes.append(spawn_enemy)
-	if room_data and room_data.room_type == RoomData.RoomType.ELITE and not elite_extra_enemies.is_empty():
+	var regular_count := RunManager.current_depth * RunManager.current_floor
+	var elite_count := 0
+	if room_data and room_data.room_type == RoomData.RoomType.ELITE:
 		# At least one elite enemy, even in an early elite room
-		for i in maxi(1, floori(RunManager.current_depth / 5.0)) * RunManager.current_floor:
-			var elite_enemy = elite_extra_enemies.pick_random()
-			scenes.append(elite_enemy)
+		elite_count = maxi(1, floori(RunManager.current_depth / 5.0)) * RunManager.current_floor
+	elif room_data and room_data.room_type == RoomData.RoomType.BOSS:
+		# Fewer regular enemies, many more elites
+		regular_count = roundi(regular_count * boss_regular_share)
+		elite_count = boss_elites_per_floor * RunManager.current_floor
+	var scenes: Array[PackedScene] = []
+	for i in regular_count:
+		scenes.append(spawn_enemy)
+	if not elite_extra_enemies.is_empty():
+		for i in elite_count:
+			scenes.append(elite_extra_enemies.pick_random())
 	var taken: Array[Vector3] = []
 	for scene in scenes:
 		var spot: Vector3 = areas.pick_random().random_point()

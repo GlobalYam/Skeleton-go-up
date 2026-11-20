@@ -55,7 +55,10 @@ Combat, elite, and boss scenes have `EnemySpawnArea` nodes. `BaseRoom` creates
 areas. Elite rooms add `max(1, depth / 5) * floor` elite enemies, each picked
 from `elite_extra_enemies` (ghost, walking gargoyle), so every elite room has at
 least one. An elite door's skip raises depth, so the elite room itself and every
-room after it on that floor spawn more. Some scenes also
+room after it on that floor spawn more. Boss rooms spawn fewer regular enemies
+and many more elites: `boss_regular_share` (0.5) of the usual `depth * floor`
+bats and `boss_elites_per_floor` (4) × floor elites, both exports on
+`BaseRoom` (Boss room group), so floor 1's boss has 5 bats and 4 elites. Some scenes also
 contain authored gargoyles; the treasure room is enemy-free. The boss room has
 combat encounters, but no unique boss character.
 

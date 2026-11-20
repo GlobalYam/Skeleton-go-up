@@ -588,7 +588,8 @@ For the complete room workflow, see [Adding a room](guides/adding-rooms.md).
 ## Known enemy limitations
 
 - No dedicated boss character or terminal victory state exists; the boss room
-  uses gargoyles and normal spawned enemies.
+  uses authored gargoyles, half the usual bats and many elites (see
+  [Run generation](run-generation.md#encounters-and-room-clear)).
 - The ghost and walking gargoyle are elite-room extras rather than default enemies.
 - Enemies do not avoid each other; the navmesh ignores them, so crowds jam (see
   [Combat pursue](#combat-pursue)).
