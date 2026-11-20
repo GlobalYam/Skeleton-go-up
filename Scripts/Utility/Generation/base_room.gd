@@ -97,7 +97,7 @@ func on_room_cleared() -> void:
 			enemy.queue_free()
 	
 	var choices = RunManager.get_next_choices(2)
-	if choices.has(room_data):
+	if choices.has(room_data) and room_data.room_type != RoomData.RoomType.TREASURE:
 		choices.clear()
 		print("Duplicate room, recalling function")
 		on_room_cleared()

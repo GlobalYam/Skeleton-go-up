@@ -2,7 +2,6 @@ class_name GameManager
 extends Node3D
 
 @onready var level_container: Node3D = $LevelContainer
-@onready var directional_light_3d: DirectionalLight3D = $DirectionalLight3D
 #TODO: Fix the level loading. this is a ducttape solution for now to get the new hub working first -K
 @onready var hub: Node3D = $LevelContainer/Hub
 @export var game_data: GameData
@@ -64,10 +63,6 @@ func _on_room_change_requested(data: RoomData) -> void:
 		if item != null:
 			item.queue_free()
 	# 2. Instantiate and add the new level room scene
-	if data.room_name == "hub":
-		directional_light_3d.visible = false
-	else:
-		directional_light_3d.visible = true
 	var new_level = data.room_scene.instantiate() as BaseRoom
 	new_level.room_data = data
 	level_container.add_child(new_level)

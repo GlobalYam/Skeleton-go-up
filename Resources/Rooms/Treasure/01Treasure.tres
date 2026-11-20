@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://bm3pkelqyb88a" path="res://Scripts/Resources/item_data.gd" id="1_3pjld"]
 [ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Resources/room_data.gd" id="1_srv4j"]
 [ext_resource type="PackedScene" uid="uid://dggptdheeekkr" path="res://Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn" id="2_7jg71"]
+[ext_resource type="Resource" uid="uid://b6lsxxgo5vr2h" path="res://Resources/Items/Weapons/mace_item.tres" id="12_5on30"]
+[ext_resource type="Resource" uid="uid://ciu006gv1da0a" path="res://Resources/Items/Weapons/sword_item.tres" id="13_ngkv0"]
 [ext_resource type="Resource" uid="uid://b04gpdm0x0hm5" path="res://Resources/Items/Armor/Legs/01Belt.tres" id="item_01Belt"]
 [ext_resource type="Resource" uid="uid://bk0t4u2t2tof5" path="res://Resources/Items/Held/01Bottle.tres" id="item_01Bottle"]
 [ext_resource type="Resource" uid="uid://ouavnsvw023u" path="res://Resources/Items/Armor/Chest/01Chestplate.tres" id="item_01Chestplate"]
@@ -22,5 +24,5 @@ room_type = 1
 room_scene = ExtResource("2_7jg71")
 reward_icon = ExtResource("1_2hch7")
 loot_mode = 1
-loot_table = Array[ExtResource("1_3pjld")]([ExtResource("item_02Helmet"), ExtResource("item_03Glasses"), ExtResource("item_01Chestplate"), ExtResource("item_01Belt"), ExtResource("item_02Skirt"), ExtResource("item_01Shoes"), ExtResource("item_02Boots"), ExtResource("item_01Bottle"), ExtResource("item_02Can"), ExtResource("item_01Hat")])
+loot_table = Array[ExtResource("1_3pjld")]([ExtResource("item_02Helmet"), ExtResource("item_03Glasses"), ExtResource("item_01Chestplate"), ExtResource("item_01Belt"), ExtResource("item_02Skirt"), ExtResource("item_01Shoes"), ExtResource("item_02Boots"), ExtResource("item_01Bottle"), ExtResource("item_02Can"), ExtResource("item_01Hat"), ExtResource("12_5on30"), ExtResource("13_ngkv0")])
 metadata/_custom_type_script = "uid://16wi2ingbg2f"
