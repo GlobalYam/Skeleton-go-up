@@ -26,7 +26,7 @@ func setup(items: Array[ItemData], count: int = 3) -> void:
 	pool.shuffle()
 	for i in mini(maxi(count, 1), pool.size()):
 		offers.append(ItemFactory.create(pool[i]))
-	AudioManager.play_audio_at_location(global_position, SoundEffect.SOUND_EFFECT_TYPE.CHEST_SHINE)
+	AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.CHEST_SHINE)
 
 func get_interaction_prompt() -> String:
 	if _claimed or offers.is_empty():
