@@ -1,0 +1,277 @@
+[gd_scene format=3 uid="uid://c0pidgojs7yvm"]
+
+[ext_resource type="Script" uid="uid://cfra6su3j7vwp" path="res://Scripts/UI/reward_card.gd" id="1_o5p3a"]
+[ext_resource type="Texture2D" uid="uid://1b2bu2rs7qia" path="res://Assets/2D/UI/chest_ui/reward_border.png" id="2_pct0a"]
+[ext_resource type="PackedScene" uid="uid://d34mu0f5rslip" path="res://Assets/3D/import/Gear/Hats/crown.glb" id="3_l2061"]
+[ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="4_s8bxo"]
+[ext_resource type="Texture2D" uid="uid://c5mys67yvc822" path="res://Assets/2D/UI/chest_ui/rarity_starts_02.png" id="5_pct0a"]
+
+[node name="RewardCard" type="Control" unique_id=2041627174]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+script = ExtResource("1_o5p3a")
+
+[node name="HoverHighlight" type="ColorRect" parent="." unique_id=1144825592]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.43426725, 0.34308887, 0.26307738, 1)
+
+[node name="Border" type="NinePatchRect" parent="." unique_id=249551793]
+texture_filter = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.7999954
+offset_top = 2.199997
+offset_bottom = -2.7999878
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pct0a")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=689207344]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04933926
+anchor_top = 0.019691113
+anchor_right = 0.95066077
+anchor_bottom = 0.98030883
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemViewport" type="SubViewportContainer" parent="VBoxContainer" unique_id=834377399]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/ItemViewport" unique_id=1207357360]
+unique_name_in_owner = true
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(2, 2)
+size_2d_override = Vector2i(204, 196)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="VBoxContainer/ItemViewport/SubViewport" unique_id=396761671]
+fov = 21.932741
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="VBoxContainer/ItemViewport/SubViewport" unique_id=1975681277]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="Pivot" type="Node3D" parent="VBoxContainer/ItemViewport/SubViewport" unique_id=464266502]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+
+[node name="crown2" parent="VBoxContainer/ItemViewport/SubViewport/Pivot" unique_id=1124532460 instance=ExtResource("3_l2061")]
+
+[node name="ReplaceRow" type="Control" parent="VBoxContainer" unique_id=1140068291]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="ReplaceLabel" type="Label" parent="VBoxContainer/ReplaceRow" unique_id=1310237394]
+unique_name_in_owner = true
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.27272728
+anchor_right = 1.0
+anchor_bottom = 1.2727273
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(3.756699, 0.00012350222, 1.4673532e-05, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_s8bxo")
+theme_override_font_sizes/font_size = 22
+text = "Replace Item"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/ReplaceRow" unique_id=1622680123]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.14019585
+anchor_top = 0.72727275
+anchor_right = 0.8656862
+anchor_bottom = 0.72727275
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45882353, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="NameRow" type="Control" parent="VBoxContainer" unique_id=1921538042]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.33
+
+[node name="ItemName" type="Label" parent="VBoxContainer/NameRow" unique_id=646352765]
+unique_name_in_owner = true
+modulate = Color(0.12225223, 0.12225223, 0.12225223, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_s8bxo")
+theme_override_font_sizes/font_size = 22
+text = "Item name"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="DescriptionBox" type="Control" parent="VBoxContainer" unique_id=385411334]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.74
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/DescriptionBox" unique_id=2040673386]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/DescriptionBox/ColorRect" unique_id=231185884]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Effects" type="Control" parent="VBoxContainer/DescriptionBox/ColorRect/VBoxContainer" unique_id=1617810574]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ItemEffect" type="RichTextLabel" parent="VBoxContainer/DescriptionBox/ColorRect/VBoxContainer/Effects" unique_id=1612440640]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.4000244
+offset_top = 5.0
+offset_right = -5.4000244
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_constants/line_separation = -1
+theme_override_fonts/normal_font = ExtResource("4_s8bxo")
+text = "item effects item effects item effects item effectsitem effects item effects item effects item "
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="VBoxContainer/DescriptionBox/ColorRect/VBoxContainer" unique_id=1675165713]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+
+[node name="RarityStarts02" type="Sprite2D" parent="VBoxContainer/DescriptionBox/ColorRect/VBoxContainer/Spacer" unique_id=898470386]
+visible = false
+position = Vector2(229, 456)
+scale = Vector2(2, 2)
+texture = ExtResource("5_pct0a")
+
+[node name="RarityStars" type="TextureRect" parent="VBoxContainer/DescriptionBox/ColorRect/VBoxContainer/Spacer" unique_id=592474170]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.65
+offset_top = -33.0
+offset_right = 67.65
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("5_pct0a")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="spacer" type="ColorRect" parent="VBoxContainer/DescriptionBox/ColorRect/VBoxContainer/Spacer" unique_id=987585585]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+
+[node name="Flavor" type="Control" parent="VBoxContainer/DescriptionBox/ColorRect/VBoxContainer" unique_id=1119701295]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FlavorText" type="RichTextLabel" parent="VBoxContainer/DescriptionBox/ColorRect/VBoxContainer/Flavor" unique_id=1367837141]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.5999756
+offset_right = -4.5999756
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
+theme_override_fonts/normal_font = ExtResource("4_s8bxo")
+text = "flavor text flavor text flavor text flavor text flavor text flavor text "
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=771872888]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[connection signal="focus_entered" from="Button" to="." method="_on_focused"]
+[connection signal="focus_exited" from="Button" to="." method="_on_unfocused"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_focused"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_unfocused"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

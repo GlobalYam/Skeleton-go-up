@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://bqdsjib8hynqd"]
+
+[ext_resource type="Script" uid="uid://c5mkrj5ueb4i3" path="res://Scripts/UI/reward_ui.gd" id="1_c7uyu"]
+[ext_resource type="Texture2D" uid="uid://dig0tdpj0u358" path="res://Assets/2D/UI/modular_pieces/combined.png" id="2_gapuv"]
+[ext_resource type="PackedScene" uid="uid://cvhxv0pi0ee7g" path="res://Scenes/UI/item_tooltip.tscn" id="5_5ymsd"]
+[ext_resource type="Theme" uid="uid://bg6l6ggxcfvri" path="res://inventory_buttons.tres" id="9_2il25"]
+[ext_resource type="Texture2D" uid="uid://c5mys67yvc822" path="res://Assets/2D/UI/chest_ui/rarity_starts_02.png" id="10_wkhwl"]
+
+[node name="RewardPanel" type="Control" unique_id=732503208]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c7uyu")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1313741244]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.10329861
+anchor_top = 0.108024694
+anchor_right = 0.8949653
+anchor_bottom = 0.8919753
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_gapuv")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="RewardRow" type="HBoxContainer" parent="." unique_id=682843738]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=1118580868]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="SkipButton" type="Button" parent="Control" unique_id=1006618232]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -47.0
+offset_right = 32.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1, 0.9)
+theme = ExtResource("9_2il25")
+text = "SKIP"
+
+[node name="RarityStarts02" type="Sprite2D" parent="." unique_id=960647283]
+visible = false
+position = Vector2(229, 457)
+scale = Vector2(2, 2)
+texture = ExtResource("10_wkhwl")
+
+[node name="RarityStarts04" type="Sprite2D" parent="." unique_id=1430374460]
+visible = false
+position = Vector2(688, 457)
+scale = Vector2(2, 2)
+texture = ExtResource("10_wkhwl")
+
+[node name="RarityStarts05" type="Sprite2D" parent="." unique_id=762788872]
+visible = false
+position = Vector2(921, 457)
+scale = Vector2(2, 2)
+texture = ExtResource("10_wkhwl")
+
+[node name="RarityStarts03" type="Sprite2D" parent="." unique_id=1524731738]
+visible = false
+position = Vector2(460, 457)
+scale = Vector2(2, 2)
+texture = ExtResource("10_wkhwl")
+
+[node name="EquippedTooltip" parent="." unique_id=1183816238 instance=ExtResource("5_5ymsd")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 531.0
+offset_top = 598.0
+offset_right = 659.0
+offset_bottom = 815.0
+
+[connection signal="pressed" from="Control/SkipButton" to="." method="_on_close_pressed"]

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cn8fn5io25m18" path="res://Scenes/UI/chest_panel.tscn" id="6_tig4k"]
 [ext_resource type="PackedScene" uid="uid://g7kxkbk8hf37" path="res://Scenes/UI/shop_panel.tscn" id="7_shop"]
 [ext_resource type="PackedScene" uid="uid://difxkqs7fw6oa" path="res://Scenes/UI/ring_shop_panel.tscn" id="8_rings"]
+[ext_resource type="PackedScene" uid="uid://bqdsjib8hynqd" path="res://Scenes/UI/reward_ui.tscn" id="9_mnd0w"]
 
 [node name="GameUI" type="Control" unique_id=1779677791 groups=["game_ui"]]
 process_mode = 3
@@ -86,6 +87,10 @@ visible = false
 layout_mode = 1
 
 [node name="RingShopPanel" parent="." unique_id=1844276950 instance=ExtResource("8_rings")]
+layout_mode = 1
+
+[node name="RewardPanel" parent="." unique_id=732503208 instance=ExtResource("9_mnd0w")]
+visible = false
 layout_mode = 1
 
 [connection signal="timeout" from="DialogueBox/DialogueTimer" to="." method="_on_dialogue_timer_timeout"]
