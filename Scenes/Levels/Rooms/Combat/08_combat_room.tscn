@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="20_ee0pr"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="21_77nqk"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="22_hwaxx"]
-[ext_resource type="PackedScene" uid="uid://b16oq3x54pss2" path="res://Assets/3D/asset_scenes/weapons/halberd.tscn" id="23_ee0pr"]
+[ext_resource type="PackedScene" uid="uid://b16oq3x54pss2" path="res://Assets/3D/asset_scenes/halberd.tscn" id="23_ee0pr"]
 [ext_resource type="PackedScene" uid="uid://yghxnxaykbq4" path="res://Assets/3D/import/coin_pile/coin_pile_partial_01.glb" id="24_77nqk"]
 [ext_resource type="PackedScene" uid="uid://dr6e4qhqhysll" path="res://Assets/3D/import/Gear/Hats/newsboyhat.glb" id="25_hwaxx"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
@@ -482,7 +482,7 @@ transform = Transform3D(-1.4847213e-07, 0, 3.3966463, 0, 3.3966463, 0, -3.396646
 transform = Transform3D(2.1331367, -0.0034439452, 0.07942369, -0.02733218, 1.9708377, 0.81953824, -0.0746521, -0.81998664, 1.9694265, 14.023824, 1.3457702, 2.726295)
 
 [node name="haldberg2" parent="NavigationRegion3D/Model" unique_id=205446224 instance=ExtResource("23_ee0pr")]
-transform = Transform3D(-0.0124321645, -0.21944341, 2.1232715, 0.12009654, 2.119872, 0.21979533, -2.1312, 0.120738305, -9.3307094e-08, -6.0286865, 1.4600449, -9.8003845)
+transform = Transform3D(-0.0124321645, -0.21944341, 2.1232715, 0.12009654, 2.119872, 0.21979533, -2.1312, 0.120738305, -9.3307094e-08, -6.0286865, 0.5242386, -9.8003845)
 
 [node name="haldberg3" parent="NavigationRegion3D/Model" unique_id=1819783899 instance=ExtResource("23_ee0pr")]
 transform = Transform3D(2.1269457, -0.18081436, -7.903646e-09, 0, -9.330709e-08, 2.1346176, -0.18081436, -2.1269457, -9.2971746e-08, -5.5803223, 0.1273166, -9.8003845)
@@ -512,6 +512,15 @@ transform = Transform3D(2.5907645, 0, 0, 0, 2.5428627, -0.49589515, 0, 0.4958951
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1709065150]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 8.871864, 13.291288, 2.2848644)
 light_color = Color(4.5724212e-07, 0.280847, 0.36326328, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=344928871]
+transform = Transform3D(0.95137155, -1.3465104e-08, 0.30804566, -0.30804566, -4.158577e-08, 0.95137155, 0, -1, -4.371139e-08, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.28884682, 0.23959902, 0.2417905, 1)
 light_energy = 0.9
 shadow_enabled = true
 shadow_opacity = 0.79

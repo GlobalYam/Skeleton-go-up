@@ -421,10 +421,10 @@ shadow_opacity = 0.79
 shadow_blur = 2.0
 directional_shadow_mode = 0
 
-[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=2041600774]
-transform = Transform3D(0.07370373, -0.9577372, 0.27804178, -0.043317467, 0.27546248, 0.9603354, -0.99633896, -0.08282437, -0.021184087, 8.356468, 13.594199, 9.252071)
-light_color = Color(0.38066792, 0.80558115, 0.6483501, 1)
-light_energy = 0.4
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=882885711]
+transform = Transform3D(0.1890665, -0.9618888, 0.19754398, 0.38585025, 0.25776348, 0.88582027, -0.9029803, -0.091256574, 0.41987953, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.39545983, 0.47194678, 0.39087987, 1)
+light_energy = 0.9
 shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
