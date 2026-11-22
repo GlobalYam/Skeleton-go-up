@@ -77,13 +77,13 @@ directional_shadow_mode = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.286624, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_ld404")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0.5, 0)
+transform = Transform3D(0.56299406, 0, 0, 0, 1, 0, 0, 0, 2.0976152, -22.94327, 0.5, 0)
 
 [node name="EnemySpawnArea2" parent="." unique_id=367165104 instance=ExtResource("3_ld404")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.32045412, -15.54039, 0.72514176, -14.423354)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 6.4962587)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21.965033, 0, 1.2940641e-06)
@@ -454,6 +454,15 @@ size = Vector3(0.045776367, 0.04156494, 0.37475586)
 transform = Transform3D(0.61972743, 0, 0.05700749, 0, 0.8291225, 0, -0.053850885, 0, 0.82699007, -0.39970183, 1.0033844, 0.12572718)
 size = Vector3(0.6020508, 0.01171875, 0.82470703)
 
+[node name="coin2" parent="_meshes/_setdressing/table" unique_id=360911878 instance=ExtResource("25_k4tks")]
+transform = Transform3D(0.6696313, 0.33777755, 1.4764726e-08, 0, -4.3711385e-08, 0.99999994, 0.4503702, -0.8928419, -3.902736e-08, -0.0049660206, 0.992772, 0.27146387)
+
+[node name="coin3" parent="_meshes/_setdressing/table/coin2" unique_id=173033733 instance=ExtResource("25_k4tks")]
+transform = Transform3D(0.5861355, -0.8102131, 1.7763568e-15, 0.8102131, 0.5861355, 0, -3.5527137e-15, 0, 1, -2.3841858e-07, 0.19569588, 0)
+
+[node name="coin4" parent="_meshes/_setdressing/table/coin2/coin3" unique_id=647297306 instance=ExtResource("25_k4tks")]
+transform = Transform3D(-0.5861355, 0.81021297, -5.124159e-08, 0.81021297, 0.5861354, 7.0831064e-08, 8.742278e-08, 0, -0.99999994, 0.25993252, -0.012859464, 0)
+
 [node name="Pier_1" parent="_meshes/_setdressing" unique_id=434487202 instance=ExtResource("12_lssch")]
 transform = Transform3D(-4.3255363, 1.721459e-07, -8.30175e-08, -1.8907524e-07, 0, 1.8992194, 3.7815042e-07, 1.9691195, -3.118572e-15, 14.854013, -0.7814414, -1.7401665)
 
@@ -650,27 +659,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3841858e-07, 0, -2.3953927)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3841858e-07, 0, -2.3953927)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
+visible = false
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_collisions" unique_id=1825626206]
 navigation_mesh = SubResource("NavigationMesh_bfpdl")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_collisions" unique_id=1169168231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.296265, 2.3222656, 8.029037)
-visible = false
 use_collision = true
 size = Vector3(49.355225, 5.6445313, 1)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="_collisions" unique_id=31806220]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.800896, 2.3222656, 0.08949375)
-visible = false
 use_collision = true
 size = Vector3(15.46405, 5.6445313, 1)
-
-[node name="coin2" parent="." unique_id=360911878 instance=ExtResource("25_k4tks")]
-transform = Transform3D(1.3179499, 0.7162458, 3.1308097e-08, 0, -6.556708e-08, 1.5, 0.7162458, -1.3179499, -5.760942e-08, 6.65238, 1.4891601, -5.1202097)
-
-[node name="coin3" parent="." unique_id=173033733 instance=ExtResource("25_k4tks")]
-transform = Transform3D(1.352809, -0.6480031, 3.13081e-08, -5.312331e-08, -3.8431196e-08, 1.5, -0.6480031, -1.352809, -5.760942e-08, 6.792546, 1.4891601, -5.378126)
-
-[node name="coin4" parent="." unique_id=647297306 instance=ExtResource("25_k4tks")]
-transform = Transform3D(-1.3179499, 0.7162458, -1.4652694e-07, 1.3113416e-07, -6.556708e-08, -1.5, -0.71624583, -1.3179498, -5.0067737e-09, 7.1525183, 1.4891601, -5.529167)
