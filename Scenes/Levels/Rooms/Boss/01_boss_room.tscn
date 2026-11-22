@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="5_de8hr"]
 [ext_resource type="PackedScene" uid="uid://0sxs234fs22q" path="res://Scenes/Characters/Props/gargoyle_statue.tscn" id="6_k4ukw"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/static_gargoyle_enemy.tscn" id="12_0cp3m"]
+[ext_resource type="PackedScene" uid="uid://cbmgjf1ldh8pa" path="res://Scenes/Dynamics/fireball_3d.tscn" id="14_hq61m"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_0cp3m"]
@@ -207,8 +208,8 @@ transform = Transform3D(-8.742278e-07, 0, 20, 0, 20, 0, -20, 0, -8.742278e-07, -
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -23.521, -49.049)
 
 [node name="FogVolume" type="FogVolume" parent="_Meshes/_background" unique_id=1903859230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.783871, -9.824375)
-size = Vector3(100, 26.6156, 126.35181)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.4324, -9.824375)
+size = Vector3(100, 29.318542, 126.35181)
 material = SubResource("FogMaterial_7rp6n")
 
 [node name="_Collission" type="Node3D" parent="." unique_id=2118691187]
@@ -242,3 +243,13 @@ size = Vector3(3.5525055, 3.6883545, 1)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_Collission" unique_id=1624147061]
 navigation_mesh = SubResource("NavigationMesh_to8yd")
+
+[node name="Fireball3D" parent="." unique_id=359246043 instance=ExtResource("14_hq61m")]
+transform = Transform3D(0.49642825, 0.4086877, 2.0925992, 1.6155572, 1.3300174, -0.6430137, -1.3913921, 1.6901083, -6.081969e-08, -4.9146576, 9.756662, -30.959148)
+speed = 0.0
+lifetime = 1000.0
+
+[node name="Fireball3D2" parent="." unique_id=59657244 instance=ExtResource("14_hq61m")]
+transform = Transform3D(-0.28693148, -0.23621808, 2.1573846, 1.6655738, 1.371194, 0.37165663, -1.3913921, 1.6901083, -6.081969e-08, 4.915, 9.757, -30.959)
+speed = 0.0
+lifetime = 1000.0
