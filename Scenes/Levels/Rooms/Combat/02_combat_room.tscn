@@ -16,9 +16,16 @@
 [ext_resource type="PackedScene" uid="uid://5dtfjrd0r5cp" path="res://Assets/3D/asset_scenes/rampart_wall.tscn" id="12_45nvm"]
 [ext_resource type="PackedScene" uid="uid://bd6au7v3ltn1c" path="res://Assets/3D/asset_scenes/rampart_window.tscn" id="12_acd7l"]
 [ext_resource type="PackedScene" uid="uid://dv68b8splw1yp" path="res://Assets/3D/asset_scenes/hatch.tscn" id="13_yoqai"]
+[ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="15_jjupy"]
 [ext_resource type="PackedScene" uid="uid://dnsmudxge5vnq" path="res://Assets/3D/asset_scenes/log.tscn" id="18_ws1el"]
 [ext_resource type="PackedScene" uid="uid://d2nltjg20fjik" path="res://Assets/3D/asset_scenes/skeleton_pose_1.tscn" id="19_u7xxx"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_to8yd"]
+size = Vector3(15.60284, 0.1015625, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ejol1"]
+size = Vector3(126.81616, 0.03125, 0.21594238)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_to8yd"]
 
@@ -46,7 +53,6 @@ directional_shadow_mode = 0
 transform = Transform3D(0.1832682, -0.88084215, 0.4364973, -0.5129924, 0.29307818, 0.80681103, -0.838601, -0.37178257, -0.3981534, -14.056623, 14.621737, 1.1879451)
 light_color = Color(0.5787086, 0.7460192, 0.9913395, 1)
 light_energy = 0.5
-shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
 directional_shadow_mode = 0
@@ -189,48 +195,60 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.3905716)
 
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=484744916]
 
-[node name="skeleton_pose1" parent="_Meshes/_background" unique_id=1839384993 instance=ExtResource("19_u7xxx")]
-transform = Transform3D(-20.820904, -46.855865, -4.761461, -46.855366, 20.081018, 7.278784, -4.766334, 7.275593, -50.7543, -1.5807317, -61.74402, -19.386007)
-
 [node name="bridge" type="CSGBox3D" parent="_Meshes/_background" unique_id=740492282]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.185788, 8.715478)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -17.019058, 8.715478)
 material_override = ExtResource("6_1yicp")
 use_collision = true
-size = Vector3(17, 18.87786, 90.47487)
+size = Vector3(17, 32.5444, 90.47487)
 material = ExtResource("2_3nfrk")
 
-[node name="Node3D4" parent="_Meshes/_background/bridge" unique_id=295461567 instance=ExtResource("18_ws1el")]
-transform = Transform3D(1.8218694e-08, 1.2577334e-08, 0.4, 0.43160385, -0.27786338, -1.6596823e-15, 0.4167951, 0.2877359, -1.7484556e-08, 8.34743, 7.6690755, 14.792003)
+[node name="Arch2" parent="_Meshes/_background/bridge" unique_id=1690111666 instance=ExtResource("9_acd7l")]
+transform = Transform3D(-3.496911e-07, 0, -7, 0, 8, 0, 8, 0, -3.059797e-07, 6.757825, -5.274681, -36.05896)
 
-[node name="Node3D5" parent="_Meshes/_background/bridge/Node3D4" unique_id=1033782878 instance=ExtResource("18_ws1el")]
+[node name="Arch3" parent="_Meshes/_background/bridge/Arch2" unique_id=2081697067 instance=ExtResource("9_acd7l")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.9, 0, 0)
+
+[node name="Arch3" parent="_Meshes/_background/bridge/Arch2/Arch3" unique_id=1621685866 instance=ExtResource("9_acd7l")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.9, 0, 0)
+
+[node name="Arch3" parent="_Meshes/_background/bridge/Arch2/Arch3/Arch3" unique_id=564810646 instance=ExtResource("9_acd7l")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.9, 0, 0)
+
+[node name="Arch3" parent="_Meshes/_background/bridge/Arch2/Arch3/Arch3/Arch3" unique_id=952645528 instance=ExtResource("9_acd7l")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.9, 0, 0)
+
+[node name="greeble" parent="_Meshes/_background/bridge" unique_id=295461567 instance=ExtResource("18_ws1el")]
+transform = Transform3D(1.8218694e-08, 1.2577334e-08, 0.4, 0.43160385, -0.27786338, -1.6596823e-15, 0.4167951, 0.2877359, -1.7484556e-08, 8.34743, 14.502346, 14.792003)
+
+[node name="Node3D5" parent="_Meshes/_background/bridge/greeble" unique_id=1033782878 instance=ExtResource("18_ws1el")]
 transform = Transform3D(1, 0, -3.5527137e-15, -5.9604645e-08, 1.0000004, -3.5527137e-15, 7.1054274e-15, 7.1054274e-15, 1, -17.537003, -27.240145, -1.9073486e-06)
 
-[node name="Node3D3" parent="_Meshes/_background/bridge/Node3D4/Node3D5" unique_id=1990126004 instance=ExtResource("18_ws1el")]
+[node name="Node3D3" parent="_Meshes/_background/bridge/greeble/Node3D5" unique_id=1990126004 instance=ExtResource("18_ws1el")]
 transform = Transform3D(0.034899205, -0.6662606, -4.048598e-08, -1.4990864, -0.034899265, -6.2886684e-08, 9.109346e-08, 6.288668e-08, -1, 5.570234, 6.604354, -1.797476e-06)
 
-[node name="Node3D5" parent="_Meshes/_background/bridge/Node3D4/Node3D5" unique_id=1239985447 instance=ExtResource("18_ws1el")]
+[node name="Node3D5" parent="_Meshes/_background/bridge/greeble/Node3D5" unique_id=1239985447 instance=ExtResource("18_ws1el")]
 transform = Transform3D(1, 0, -3.5527137e-15, -5.9604645e-08, 1.0000004, -3.5527137e-15, 7.1054274e-15, 7.1054274e-15, 1, -17.537003, -27.240145, -1.9073486e-06)
 
-[node name="Node3D3" parent="_Meshes/_background/bridge/Node3D4/Node3D5/Node3D5" unique_id=1725634673 instance=ExtResource("18_ws1el")]
+[node name="Node3D3" parent="_Meshes/_background/bridge/greeble/Node3D5/Node3D5" unique_id=1725634673 instance=ExtResource("18_ws1el")]
 transform = Transform3D(0.034899205, -0.6662606, -4.048598e-08, -1.4990864, -0.034899265, -6.2886684e-08, 9.109346e-08, 6.288668e-08, -1, 5.565465, 6.809191, -1.8099231e-06)
 
-[node name="Node3D5" parent="_Meshes/_background/bridge/Node3D4/Node3D5/Node3D5" unique_id=965819612 instance=ExtResource("18_ws1el")]
+[node name="Node3D5" parent="_Meshes/_background/bridge/greeble/Node3D5/Node3D5" unique_id=965819612 instance=ExtResource("18_ws1el")]
 transform = Transform3D(1, 0, -3.5527137e-15, -5.9604645e-08, 1.0000004, -3.5527137e-15, 7.1054274e-15, 7.1054274e-15, 1, -17.537003, -27.240145, -1.9073486e-06)
 
-[node name="Node3D3" parent="_Meshes/_background/bridge/Node3D4/Node3D5/Node3D5/Node3D5" unique_id=2142465505 instance=ExtResource("18_ws1el")]
+[node name="Node3D3" parent="_Meshes/_background/bridge/greeble/Node3D5/Node3D5/Node3D5" unique_id=2142465505 instance=ExtResource("18_ws1el")]
 transform = Transform3D(0.034899205, -0.6662606, -4.048598e-08, -1.4990864, -0.034899265, -6.2886684e-08, 9.109346e-08, 6.288668e-08, -1, 5.5678697, 6.7059097, -1.8036471e-06)
 
-[node name="Node3D5" parent="_Meshes/_background/bridge/Node3D4/Node3D5/Node3D5/Node3D5" unique_id=1441245491 instance=ExtResource("18_ws1el")]
+[node name="Node3D5" parent="_Meshes/_background/bridge/greeble/Node3D5/Node3D5/Node3D5" unique_id=1441245491 instance=ExtResource("18_ws1el")]
 transform = Transform3D(1, 0, -3.5527137e-15, -5.9604645e-08, 1.0000004, -3.5527137e-15, 7.1054274e-15, 7.1054274e-15, 1, -17.537003, -27.240145, -1.9073486e-06)
 
-[node name="Node3D3" parent="_Meshes/_background/bridge/Node3D4/Node3D5/Node3D5/Node3D5/Node3D5" unique_id=916883424 instance=ExtResource("18_ws1el")]
+[node name="Node3D3" parent="_Meshes/_background/bridge/greeble/Node3D5/Node3D5/Node3D5/Node3D5" unique_id=916883424 instance=ExtResource("18_ws1el")]
 transform = Transform3D(0.034899205, -0.6662606, -4.048598e-08, -1.4990864, -0.034899265, -6.2886684e-08, 9.109346e-08, 6.288668e-08, -1, 5.52814, 8.412481, -1.9073486e-06)
 
-[node name="Node3D3" parent="_Meshes/_background/bridge/Node3D4" unique_id=465661204 instance=ExtResource("18_ws1el")]
+[node name="Node3D3" parent="_Meshes/_background/bridge/greeble" unique_id=465661204 instance=ExtResource("18_ws1el")]
 transform = Transform3D(0.034899205, -0.6662606, -4.048598e-08, -1.4990864, -0.034899265, -6.2886684e-08, 9.109346e-08, 6.288668e-08, -1, 5.52814, 8.412481, -1.9073486e-06)
 
 [node name="log_r" parent="_Meshes/_background/bridge" unique_id=1749572819 instance=ExtResource("18_ws1el")]
-transform = Transform3D(-4.371139e-08, 0, -0.3, 0, 0.3, 0, 1, 0, -1.3113417e-08, 8.285342, 9.682351, -39.387596)
+transform = Transform3D(-4.371139e-08, 0, -0.3, 0, 0.3, 0, 1, 0, -1.3113417e-08, 8.285342, 16.515621, -39.387596)
 
 [node name="Node3D2" parent="_Meshes/_background/bridge/log_r" unique_id=1363524114 instance=ExtResource("18_ws1el")]
 transform = Transform3D(-1, 4.8082526e-08, -1.7763568e-15, -1.589505e-07, -1, 0, -7.1054274e-15, 4.2351647e-22, 1, 8.575232, 2.0434692, -9.536743e-07)
@@ -257,7 +275,7 @@ transform = Transform3D(1, -9.6164996e-08, -2.6645353e-15, 3.1790103e-07, 1, 3.3
 transform = Transform3D(-1, 4.8082512e-08, -3.5527137e-15, -1.5895046e-07, -1, 0, -2.842171e-14, 3.3881318e-21, 1, -8.409693, 2.0213394, -1.9073486e-06)
 
 [node name="log_l" parent="_Meshes/_background/bridge" unique_id=648958991 instance=ExtResource("18_ws1el")]
-transform = Transform3D(-4.371139e-08, 0, -0.3, 0, 0.3, 0, 1, 0, -1.3113417e-08, -8.285, 9.683, -39.7)
+transform = Transform3D(-4.371139e-08, 0, -0.3, 0, 0.3, 0, 1, 0, -1.3113417e-08, -8.285, 16.51627, -39.7)
 
 [node name="Node3D2" parent="_Meshes/_background/bridge/log_l" unique_id=1658288742 instance=ExtResource("18_ws1el")]
 transform = Transform3D(-1, 4.8082526e-08, -1.7763568e-15, -1.589505e-07, -1, 0, -7.1054274e-15, 4.2351647e-22, 1, 8.575232, 2.0434692, -9.536743e-07)
@@ -266,7 +284,7 @@ transform = Transform3D(-1, 4.8082526e-08, -1.7763568e-15, -1.589505e-07, -1, 0,
 transform = Transform3D(-0.71629196, 4.8082523e-08, -3.5527137e-15, -1.13854995e-07, -1, 6.352747e-22, -1.0179121e-14, -8.4703295e-22, 1, -7.467862, 2.0213397, -1.9073486e-06)
 
 [node name="log_2_l" parent="_Meshes/_background/bridge" unique_id=1795306696 instance=ExtResource("18_ws1el")]
-transform = Transform3D(-4.371138e-08, 8.407014e-15, -0.3, 1.9074062e-07, 0.3, -4.6585157e-22, 1, -1.9233008e-07, -1.3113412e-08, -8.285, 9.696069, -0.4899149)
+transform = Transform3D(-4.371138e-08, 8.407014e-15, -0.3, 1.9074062e-07, 0.3, -4.6585157e-22, 1, -1.9233008e-07, -1.3113412e-08, -8.285, 16.529339, -0.4899149)
 
 [node name="Node3D2" parent="_Meshes/_background/bridge/log_2_l" unique_id=1622228851 instance=ExtResource("18_ws1el")]
 transform = Transform3D(-1, -4.8082512e-08, -2.6645353e-15, 1.5895051e-07, -1, 2.5410988e-21, -1.4210855e-14, 0, 1, 8.575234, 2.043468, 1.9073486e-06)
@@ -277,91 +295,70 @@ transform = Transform3D(1, -9.6164996e-08, -2.6645353e-15, 3.1790103e-07, 1, 3.3
 [node name="Node3D3" parent="_Meshes/_background/bridge/log_2_l/Node3D2/Node3D2" unique_id=212685346 instance=ExtResource("18_ws1el")]
 transform = Transform3D(-1, 4.8082512e-08, -3.5527137e-15, -1.5895046e-07, -1, 0, -2.842171e-14, 3.3881318e-21, 1, -8.409693, 2.0213394, -1.9073486e-06)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge" unique_id=350628237]
-transform = Transform3D(0.70710677, 0.43247223, -0.5594352, 0.7071067, -0.43247235, 0.5594351, -3.0661496e-08, -0.791161, -0.61160815, -10.10194, -3.6230373, -14.784232)
-operation = 2
-size = Vector3(14.531128, 4.07605, 4.135254)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="_Meshes/_background/bridge" unique_id=1253875677]
-transform = Transform3D(0.70710677, -0.351116, -0.61377317, 0.70710665, 0.35111603, 0.6137732, 1.2045604e-08, -0.8680063, 0.49655297, -10.741953, -2.1927643, -13.40766)
-operation = 2
-size = Vector3(14.531128, 7.8796997, 6.0757446)
-
-[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="_Meshes/_background/bridge" unique_id=535011642]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -8.234152, 11.67064, -13.246208)
+[node name="bool_bridge_collapse" type="CSGPolygon3D" parent="_Meshes/_background/bridge" unique_id=535011642]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -8.234152, 18.50391, -13.246208)
 operation = 2
 polygon = PackedVector2Array(-5.622528, -15.575924, -7.049778, 12.691631, 6.2316136, 3.1766062, 3.6546254, -4.078602)
 depth = 12.0
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_Meshes/_background/bridge" unique_id=1121558405]
-transform = Transform3D(-5.245367e-08, 1.2000002, 3.5527137e-15, -1.2, -5.2453668e-08, 0, -2.1175824e-22, 3.5527137e-15, 1.2, -0.001625061, 0.47604847, -36.05896)
+[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/bool_bridge_collapse" unique_id=350628237]
+transform = Transform3D(0.70710677, 0.43247223, -0.5594352, -2.4711966e-10, 0.791161, 0.61160815, 0.7071067, -0.43247232, 0.5594351, -1.8677883, 1.5380244, -15.293677)
+size = Vector3(14.531128, 4.07605, 4.135254)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Meshes/_background/bridge/bool_bridge_collapse" unique_id=1253875677]
+transform = Transform3D(0.70710677, -0.351116, -0.61377317, -4.2954216e-08, 0.8680063, -0.496553, 0.70710665, 0.35111606, 0.6137732, -2.507801, 0.16145182, -13.863404)
+size = Vector3(14.531128, 7.8796997, 6.0757446)
+
+[node name="bool_bridge_tunnel" type="CSGCylinder3D" parent="_Meshes/_background/bridge" unique_id=1121558405]
+transform = Transform3D(-5.245367e-08, 1.2000002, 3.5527137e-15, -1.2, -5.2453668e-08, 0, -2.1175824e-22, 3.5527137e-15, 1.2, -0.001625061, 7.3093185, -36.05896)
 operation = 2
 radius = 5.0
 height = 20.0
 sides = 12
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/CSGCylinder3D" unique_id=1175691276]
-transform = Transform3D(1, 3.872458e-13, 0, -3.872458e-13, 1, 0, 0, 0, 1, 5.172573, -9.094947e-13, 0)
-size = Vector3(10.359863, 20, 10)
-
-[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="_Meshes/_background/bridge" unique_id=293321761]
-transform = Transform3D(-5.245367e-08, 1.2000002, 7.1054274e-15, -1.1999999, -5.2453665e-08, 0, -4.2351647e-22, 7.1054274e-15, 1.1999999, -0.0016255379, 0.47604752, -20.858961)
-operation = 2
+[node name="bool_bridge_tunnel1" type="CSGCylinder3D" parent="_Meshes/_background/bridge/bool_bridge_tunnel" unique_id=293321761]
+transform = Transform3D(0.99999994, -3.5527137e-15, -1.294117e-22, -3.5527137e-15, 1, 2.9605944e-15, -1.764652e-22, 2.9605949e-15, 0.99999994, 9.536743e-07, -3.973255e-07, 12.666667)
 radius = 5.0
 height = 20.0
 sides = 12
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/CSGCylinder3D5" unique_id=1221232939]
+[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/bool_bridge_tunnel/bool_bridge_tunnel1" unique_id=1221232939]
 transform = Transform3D(1, 3.872458e-13, 0, -3.872458e-13, 1, 0, 0, 0, 1, 5.172573, -9.094947e-13, 0)
-size = Vector3(10.359863, 20, 10)
+size = Vector3(11, 20, 10)
 
-[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="_Meshes/_background/bridge" unique_id=1411502161]
-transform = Transform3D(-5.245367e-08, 1.2000002, 1.0658141e-14, -1.1999999, -5.245366e-08, 0, -4.2351647e-22, 1.0658141e-14, 1.1999999, -0.0016260147, 0.47604656, -5.6589622)
-operation = 2
+[node name="bool_bridge_tunnel2" type="CSGCylinder3D" parent="_Meshes/_background/bridge/bool_bridge_tunnel" unique_id=1411502161]
+transform = Transform3D(0.99999994, -3.5527137e-15, -2.5882337e-22, -3.5527137e-15, 1, 5.9211885e-15, -1.764652e-22, 5.9211897e-15, 0.99999994, 9.536743e-07, -7.947674e-07, 25.333332)
 radius = 5.0
 height = 20.0
 sides = 12
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/CSGCylinder3D4" unique_id=713013038]
+[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/bool_bridge_tunnel/bool_bridge_tunnel2" unique_id=713013038]
 transform = Transform3D(1, 3.872458e-13, 0, -3.872458e-13, 1, 0, 0, 0, 1, 5.172573, -9.094947e-13, 0)
-size = Vector3(10.359863, 20, 10)
+size = Vector3(11, 20, 10)
 
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_background/bridge" unique_id=1422708857]
-transform = Transform3D(-5.245367e-08, 1.2000002, 1.7763568e-14, -1.1999998, -5.2453657e-08, 0, -6.352747e-22, 1.4210855e-14, 1.1999998, -0.0016264915, 0.47604656, 9.541036)
-operation = 2
+[node name="bool_bridge_tunnel3" type="CSGCylinder3D" parent="_Meshes/_background/bridge/bool_bridge_tunnel" unique_id=1422708857]
+transform = Transform3D(0.9999998, -7.1054274e-15, -5.1764674e-22, -7.1054274e-15, 1, 1.1842378e-14, -3.529304e-22, 8.881784e-15, 0.9999998, 9.536743e-07, -1.1920929e-06, 37.999996)
 radius = 5.0
 height = 20.0
 sides = 12
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/CSGCylinder3D3" unique_id=553768521]
+[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/bool_bridge_tunnel/bool_bridge_tunnel3" unique_id=553768521]
 transform = Transform3D(1, 3.872458e-13, 0, -3.872458e-13, 1, 0, 0, 0, 1, 5.172573, -9.094947e-13, 0)
-size = Vector3(10.359863, 20, 10)
+size = Vector3(11, 20, 10)
 
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Meshes/_background/bridge" unique_id=439433932]
-transform = Transform3D(-5.245367e-08, 1.2000002, 2.1316282e-14, -1.1999998, -5.2453654e-08, 0, -8.4703295e-22, 1.7763568e-14, 1.1999998, -0.0016269684, 0.4760456, 24.741035)
-operation = 2
+[node name="bool_bridge_tunnel4" type="CSGCylinder3D" parent="_Meshes/_background/bridge/bool_bridge_tunnel" unique_id=439433932]
+transform = Transform3D(0.9999998, -1.0658141e-14, -6.4705845e-22, -7.1054274e-15, 1, 1.4802971e-14, -5.293956e-22, 1.1842379e-14, 0.9999998, 1.9073486e-06, -1.5894184e-06, 50.666664)
 radius = 5.0
 height = 20.0
 sides = 12
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/CSGCylinder3D2" unique_id=381331875]
+[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/bool_bridge_tunnel/bool_bridge_tunnel4" unique_id=381331875]
 transform = Transform3D(1, 3.872458e-13, 0, -3.872458e-13, 1, 0, 0, 0, 1, 5.172573, -9.094947e-13, 0)
-size = Vector3(10.359863, 20, 10)
+size = Vector3(11, 20, 10)
 
-[node name="Arch2" parent="_Meshes/_background" unique_id=1690111666 instance=ExtResource("9_acd7l")]
-transform = Transform3D(-3.496911e-07, 0, -7, 0, 8, 0, 8, 0, -3.059797e-07, 6.757825, -22.29374, -27.343483)
-
-[node name="Arch3" parent="_Meshes/_background/Arch2" unique_id=2081697067 instance=ExtResource("9_acd7l")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.9, 0, 0)
-
-[node name="Arch3" parent="_Meshes/_background/Arch2/Arch3" unique_id=1621685866 instance=ExtResource("9_acd7l")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.9, 0, 0)
-
-[node name="Arch3" parent="_Meshes/_background/Arch2/Arch3/Arch3" unique_id=564810646 instance=ExtResource("9_acd7l")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.9, 0, 0)
-
-[node name="Arch3" parent="_Meshes/_background/Arch2/Arch3/Arch3/Arch3" unique_id=952645528 instance=ExtResource("9_acd7l")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 1.9, 0, 0)
+[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/bridge/bool_bridge_tunnel" unique_id=1175691276]
+transform = Transform3D(1, 3.872458e-13, 0, -3.872458e-13, 1, 0, 0, 0, 1, 5.172573, -9.094947e-13, 0)
+size = Vector3(11, 20, 10)
 
 [node name="castle" type="CSGBox3D" parent="_Meshes/_background" unique_id=258146424]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.812324, -56.376312)
@@ -415,7 +412,7 @@ use_collision = true
 size = Vector3(150, 30, 5)
 
 [node name="Arch2" parent="_Meshes/_background/wall" unique_id=1883234401 instance=ExtResource("9_acd7l")]
-transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 6, 0, -5.2048416, 3.0021095)
+transform = Transform3D(14, 0, 0, 0, 16, 0, 0, 0, 6, 0, -7.83749, 3.0021095)
 
 [node name="rampart_wall" parent="_Meshes/_background/wall" unique_id=950236552 instance=ExtResource("12_45nvm")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -17, 15.2, 3)
@@ -480,19 +477,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 [node name="rampart_window3" parent="_Meshes/_background/wall/rampart_window3/rampart_window3/rampart_window3" unique_id=714396643 instance=ExtResource("12_acd7l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_background/wall" unique_id=776179011]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.739555, -2.3182373)
-operation = 2
-size = Vector3(13, 1.2804844, 11.471)
-
 [node name="rampart_tower" parent="_Meshes/_background/wall" unique_id=1762843504 instance=ExtResource("8_7watl")]
 transform = Transform3D(0.3399971, 0, -0.94042647, 0, 1, 0, 0.94042647, 0, 0.3399971, -32.998646, 4.5656853, 3.664009)
+
+[node name="trim" type="MeshInstance3D" parent="_Meshes/_background/wall/rampart_tower" unique_id=1875653143]
+transform = Transform3D(0.3399983, 0, 0.94043094, 0, 1, 0, -0.94043094, 0, 0.3399983, -1.4486618, 1.8991394, -0.5237427)
+material_override = ExtResource("15_jjupy")
+mesh = SubResource("BoxMesh_to8yd")
 
 [node name="hatch" parent="_Meshes/_background/wall/rampart_tower" unique_id=175440081 instance=ExtResource("13_yoqai")]
 transform = Transform3D(0.33999714, 0, 0.9404266, 0, 1, 0, -0.9404266, 0, 0.33999714, 0.6780176, 1.8404326, 0.24512711)
 
 [node name="rampart_tower2" parent="_Meshes/_background/wall" unique_id=74507784 instance=ExtResource("8_7watl")]
 transform = Transform3D(0.064731956, 0, 0.9979027, 0, 1, 0, -0.9979027, 0, 0.064731956, 32.999, 4.56616, 1.3653831)
+
+[node name="trim" type="MeshInstance3D" parent="_Meshes/_background/wall/rampart_tower2" unique_id=1898310671]
+transform = Transform3D(0.064732715, 0, -0.99790853, 0, 1, 0, 0.99790853, 0, 0.064732715, -0.76003265, 1.8986645, -0.0038814545)
+material_override = ExtResource("15_jjupy")
+mesh = SubResource("BoxMesh_to8yd")
+
+[node name="bool_ground" type="CSGBox3D" parent="_Meshes/_background/wall" unique_id=776179011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.739555, -2.3182373)
+operation = 2
+size = Vector3(13, 1.2804844, 11.471)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="_Meshes/_background/wall" unique_id=219626657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.021934, -2.456234)
+material_override = ExtResource("15_jjupy")
+mesh = SubResource("BoxMesh_ejol1")
 
 [node name="wall_interior" type="CSGBox3D" parent="_Meshes/_background" unique_id=611874610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.3541775, -42.34131)
@@ -555,7 +567,7 @@ size = Vector3(17, 1, 60)
 material = ExtResource("2_3nfrk")
 
 [node name="Arch" parent="_Meshes/_background" unique_id=1635085547 instance=ExtResource("9_acd7l")]
-transform = Transform3D(-13.370268, 0, 6.119594e-07, 0, 15, 0, -1.168866e-06, 0, -7, 0, -19.469002, 26.039549)
+transform = Transform3D(-14, 0, 1.0569706e-06, 0, 16, 0, -2.1139413e-06, 0, -7, 0, -22.142315, 26.039549)
 
 [node name="water" type="MeshInstance3D" parent="_Meshes/_background" unique_id=927628831]
 transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, -18.613192, -14.689228, 13.488144)
@@ -563,10 +575,13 @@ mesh = SubResource("PlaneMesh_to8yd")
 surface_material_override/0 = SubResource("ShaderMaterial_fjls5")
 
 [node name="ground" type="CSGBox3D" parent="_Meshes/_background" unique_id=1900288105]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.90625, -19.729355, 3.6973267)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.90625, -22.851933, 3.6973267)
 material_override = ExtResource("3_cdy1y")
 use_collision = true
 size = Vector3(96.21484, 1, 83.13684)
+
+[node name="skeleton_pose1" parent="_Meshes/_background" unique_id=1839384993 instance=ExtResource("19_u7xxx")]
+transform = Transform3D(-22.903538, -45.90706, -4.429869, -45.87334, 22.164423, 7.485217, -4.7663345, 7.2755938, -50.754307, -12.510452, -64.67937, -15.840093)
 
 [node name="_Collission" type="Node3D" parent="." unique_id=1234193399]
 
