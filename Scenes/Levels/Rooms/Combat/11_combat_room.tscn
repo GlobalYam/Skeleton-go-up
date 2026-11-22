@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://ccsn50ud2bwam" path="res://Assets/3D/asset_scenes/weapons/morningstar.tscn" id="19_x0bvk"]
 [ext_resource type="PackedScene" uid="uid://c5js0st8fvuc6" path="res://Assets/3D/asset_scenes/skeleton_pose_2.tscn" id="22_8gxx1"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="23_ffwr5"]
+[ext_resource type="PackedScene" uid="uid://fgcdnwrdbmex" path="res://Scenes/Items/coin.tscn" id="25_k4tks"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_to8yd"]
 shading_mode = 0
@@ -664,3 +665,12 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.8
 visible = false
 use_collision = true
 size = Vector3(15.46405, 5.6445313, 1)
+
+[node name="coin2" parent="." unique_id=360911878 instance=ExtResource("25_k4tks")]
+transform = Transform3D(1.3179499, 0.7162458, 3.1308097e-08, 0, -6.556708e-08, 1.5, 0.7162458, -1.3179499, -5.760942e-08, 6.65238, 1.4891601, -5.1202097)
+
+[node name="coin3" parent="." unique_id=173033733 instance=ExtResource("25_k4tks")]
+transform = Transform3D(1.352809, -0.6480031, 3.13081e-08, -5.312331e-08, -3.8431196e-08, 1.5, -0.6480031, -1.352809, -5.760942e-08, 6.792546, 1.4891601, -5.378126)
+
+[node name="coin4" parent="." unique_id=647297306 instance=ExtResource("25_k4tks")]
+transform = Transform3D(-1.3179499, 0.7162458, -1.4652694e-07, 1.3113416e-07, -6.556708e-08, -1.5, -0.71624583, -1.3179498, -5.0067737e-09, 7.1525183, 1.4891601, -5.529167)
