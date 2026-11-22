@@ -433,14 +433,14 @@ transform = Transform3D(-0.26923943, 0, -0.83302915, 0, 0.87545824, 0, 0.8330291
 [node name="table" parent="_meshes/_setdressing" unique_id=1666878321 instance=ExtResource("8_ddsb7")]
 transform = Transform3D(1.9990625, 0, -0.045928888, 0, 1.5, 0, 0.061238505, 0, 1.4992967, 6.6747756, 1.9669533e-06, -5.526911)
 
+[node name="stool" parent="_meshes/_setdressing/table" unique_id=1657654627 instance=ExtResource("9_0arng")]
+transform = Transform3D(0.34221113, 0, -0.6106482, 0, 0.9333331, 0, 0.8141978, 0, 0.45628145, -1.6077224, -1.9470847e-06, 0.59142995)
+
 [node name="log_straight" parent="_meshes/_setdressing/table" unique_id=32965363 instance=ExtResource("10_atvvw")]
 transform = Transform3D(0.69250834, 0, 0.021214038, 0, 0.84566236, 0, -0.028285382, 0, 0.9233447, -1.3393958, -1.947085e-06, -0.47306988)
 
 [node name="torch4" parent="_meshes/_setdressing/table/log_straight" unique_id=423591546 instance=ExtResource("13_tbjbt")]
 transform = Transform3D(1.0205884, 0.071633525, 1.380929, 2.2351742e-08, 1.6063977, -0.017893411, -0.779923, -0.0071395636, 1.0588077, 0.36405393, 1.8158071, 0.19910747)
-
-[node name="stool" parent="_meshes/_setdressing/table" unique_id=1657654627 instance=ExtResource("9_0arng")]
-transform = Transform3D(-0.34421054, 0, -0.6095234, 0, 0.93333316, 0, 0.8126982, 0, -0.45894748, -0.7167618, -1.9470847e-06, 1.262289)
 
 [node name="morningstar" parent="_meshes/_setdressing/table" unique_id=939930748 instance=ExtResource("19_x0bvk")]
 transform = Transform3D(-0.76592857, 0.38441232, 0.088568546, -0.48266944, -1.0157094, 0.2344034, 0.2090047, 0.15876898, 1.1183425, 1.2422762, 1.0524445, -0.16556144)
