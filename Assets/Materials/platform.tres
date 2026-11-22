@@ -4,7 +4,7 @@
 
 [resource]
 diffuse_mode = 3
-specular_mode = 2
+specular_mode = 1
 albedo_texture = ExtResource("1_ocus4")
 ao_enabled = true
 ao_light_affect = 0.25
