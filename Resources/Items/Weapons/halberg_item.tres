@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d0ljkixp6qehv" path="res://Assets/Easter eggs/MindBogglingEffects.png" id="1_oylqb"]
 [ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="2_0txra"]
-[ext_resource type="PackedScene" uid="uid://b16oq3x54pss2" path="res://Assets/3D/asset_scenes/weapons/halberd.tscn" id="2_34g4q"]
+[ext_resource type="PackedScene" uid="uid://b16oq3x54pss2" path="res://Assets/3D/asset_scenes/halberd.tscn" id="2_34g4q"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="3_34g4q"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_8q80a"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="5_7b77k"]

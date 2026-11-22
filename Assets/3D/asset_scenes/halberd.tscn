@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://cu0sfchd0drbl"]
+[gd_scene format=4 uid="uid://b16oq3x54pss2"]
 
 [ext_resource type="Material" uid="uid://bri0q0ny674v2" path="res://Assets/Materials/spear.tres" id="1_8sgdo"]
 [ext_resource type="Texture2D" uid="uid://d00tv3jku2h73" path="res://Assets/3D/import/Gear/Weapons/halberd_Spear_BaseColor.png" id="2_bmgig"]
@@ -47,8 +47,10 @@ shadow_mesh = SubResource("ArrayMesh_lclm7")
 
 [node name="halberd" type="Node3D" unique_id=583306944]
 
-[node name="halberd2" type="Node3D" parent="." unique_id=454261241]
-
-[node name="halberd" type="MeshInstance3D" parent="halberd2" unique_id=1761595887]
+[node name="halberd" type="MeshInstance3D" parent="." unique_id=1761595887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17540348, 0)
 material_override = ExtResource("1_8sgdo")
 mesh = SubResource("ArrayMesh_aobtg")
+
+[node name="halberd2" type="Node3D" parent="." unique_id=454261241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22303748, 0)

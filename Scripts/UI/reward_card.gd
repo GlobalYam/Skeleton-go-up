@@ -14,6 +14,7 @@ var item: InventoryItem
 @onready var hover_highlight: ColorRect = %HoverHighlight
 @onready var sub_viewport: SubViewport = %SubViewport
 @onready var pivot: Node3D = %Pivot
+@onready var large_pivot: Node3D = %LargePivot
 @onready var item_name: Label = %ItemName
 @onready var item_effect: RichTextLabel = %ItemEffect
 @onready var flavor_text: RichTextLabel = %FlavorText
@@ -150,9 +151,12 @@ func _set_model(source: InventoryItem) -> void:
 	var model := _make_model(source)
 	if model == null:
 		return
-	pivot.add_child(model)
-	model.position = Vector3.ZERO
-	_fit_model(model)
+	if source.get_slot_type() == EquipmentSlot.Type.HAND:
+		large_pivot.add_child(model)
+		model.global_position = large_pivot.global_position
+	else:
+		pivot.add_child(model)
+		model.global_position = pivot.global_position
 
 func _make_model(source: InventoryItem) -> Node3D:
 	if source.data.model != null:
@@ -172,29 +176,10 @@ func _make_model(source: InventoryItem) -> Node3D:
 	
 	return null
 
-func _fit_model(model: Node3D) -> void:
-	var bounds := _model_aabb(model)
-	if bounds.size.length_squared() <= 0.0:
-		return
-	model.position -= bounds.get_center()
-	var largest := maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z))
-	if largest > 0.0:
-		model.scale *= TARGET_MODEL_SIZE / largest
-
-func _model_aabb(model: Node3D) -> AABB:
-	var bounds := AABB()
-	var first := true
-	var to_model := model.global_transform.affine_inverse()
-	for node in model.find_children("*", "MeshInstance3D", true, false):
-		var mesh := node as MeshInstance3D
-		if mesh == null or mesh.mesh == null:
-			continue
-		var box: AABB = to_model * (mesh.global_transform * mesh.get_aabb())
-		bounds = box if first else bounds.merge(box)
-		first = false
-	return bounds
-
 func _clear_pivot() -> void:
 	for child in pivot.get_children():
 		pivot.remove_child(child)
+		child.queue_free()
+	for child in large_pivot.get_children():
+		large_pivot.remove_child(child)
 		child.queue_free()

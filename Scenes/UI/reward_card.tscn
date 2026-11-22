@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cfra6su3j7vwp" path="res://Scripts/UI/reward_card.gd" id="1_o5p3a"]
 [ext_resource type="Texture2D" uid="uid://1b2bu2rs7qia" path="res://Assets/2D/UI/chest_ui/reward_border.png" id="2_pct0a"]
-[ext_resource type="PackedScene" uid="uid://d34mu0f5rslip" path="res://Assets/3D/import/Gear/Hats/crown.glb" id="3_l2061"]
 [ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="4_s8bxo"]
 [ext_resource type="Theme" uid="uid://bg6l6ggxcfvri" path="res://inventory_buttons.tres" id="5_l2061"]
 [ext_resource type="Texture2D" uid="uid://c5mys67yvc822" path="res://Assets/2D/UI/chest_ui/rarity_starts_02.png" id="5_pct0a"]
@@ -78,9 +77,11 @@ transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.707
 
 [node name="Pivot" type="Node3D" parent="VBoxContainer/ItemViewport/SubViewport" unique_id=464266502]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
 
-[node name="crown2" parent="VBoxContainer/ItemViewport/SubViewport/Pivot" unique_id=1124532460 instance=ExtResource("3_l2061")]
+[node name="LargePivot" type="Node3D" parent="VBoxContainer/ItemViewport/SubViewport" unique_id=1230111970]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5344124, -4.9750953)
 
 [node name="NameRow" type="Control" parent="VBoxContainer" unique_id=1921538042]
 layout_mode = 2

@@ -41,5 +41,5 @@ shadow_mesh = SubResource("ArrayMesh_4u1v4")
 [node name="Skirt" type="Node3D" unique_id=2013531003]
 
 [node name="Skirt" type="MeshInstance3D" parent="." unique_id=293821441]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10439718, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1286248, -0.99376386)
 mesh = SubResource("ArrayMesh_2eb76")

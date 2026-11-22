@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://cmnefkhqhmcl"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="PackedScene" uid="uid://bfpkn5jgfshvq" path="res://Scenes/Items/Armor/Legs/skirt.tscn" id="2_axyhk"]
 [ext_resource type="Texture2D" uid="uid://yl8e0bt3jya7" path="res://Assets/2D/UI/ItemIcons/skirt.PNG" id="2_icon"]
-[ext_resource type="PackedScene" uid="uid://du8sb58bkgixe" path="res://Assets/3D/pickups/skirt.glb" id="3_model"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_axyhk"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_3bv1w"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_axyhk"]
@@ -53,7 +53,7 @@ visual_profile = SubResource("Resource_wqf6v")
 id = "10"
 item_name = "Skirt"
 description = "Light and easy to run in."
-model = ExtResource("3_model")
+model = ExtResource("2_axyhk")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
