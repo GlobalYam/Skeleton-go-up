@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://diuxmdjao6bry"]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_mxyu5"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_2er57"]
+
+[resource]
+script = ExtResource("1_mxyu5")
+id = "halberg_weapon"
+weapon_name = "Halberg"
+damage = 4.0
+attack_size = Vector2(3, 6)
+attack_distance = 2.0
+attack_velocity = 1.5
+recovery_time = 1.2

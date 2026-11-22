@@ -448,8 +448,8 @@ shape = SubResource("BoxShape3D_to8yd")
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=963856507]
 transform = Transform3D(0.46304235, -0.87149954, -0.16149431, -0.28694972, -0.31979096, 0.9029913, -0.83860105, -0.3717824, -0.39815328, -22.425623, 17.406311, -2.344411)
-light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
-light_energy = 0.9
+light_color = Color(0.023470094, 0.37254995, 0.8330538, 1)
+light_energy = 1.166
 shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
@@ -457,7 +457,7 @@ directional_shadow_mode = 0
 
 [node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=867162728]
 transform = Transform3D(0.18326822, -0.8808421, 0.43649703, -0.51299244, 0.29307815, 0.80681115, -0.8386011, -0.37178254, -0.39815336, -22.425623, 17.406311, -2.344411)
-light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_color = Color(0.050983958, 0.38358477, 0.6938835, 1)
 light_energy = 0.5
 shadow_enabled = true
 shadow_opacity = 0.79

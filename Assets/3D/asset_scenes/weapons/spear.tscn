@@ -50,5 +50,6 @@ shadow_mesh = SubResource("ArrayMesh_cssqp")
 [node name="spear2" type="Node3D" parent="." unique_id=790254644]
 
 [node name="spear" type="MeshInstance3D" parent="spear2" unique_id=1810670210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71116686, 0)
 material_override = ExtResource("1_b1xnt")
 mesh = SubResource("ArrayMesh_jxrfl")

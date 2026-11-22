@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://b16oq3x54pss2"]
+[gd_scene format=4 uid="uid://cu0sfchd0drbl"]
 
 [ext_resource type="Material" uid="uid://bri0q0ny674v2" path="res://Assets/Materials/spear.tres" id="1_8sgdo"]
 [ext_resource type="Texture2D" uid="uid://d00tv3jku2h73" path="res://Assets/3D/import/Gear/Weapons/halberd_Spear_BaseColor.png" id="2_bmgig"]

@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://bkltv0lovf63b" path="res://Scenes/Items/coin_drop.tscn" id="28_07mdp"]
 [ext_resource type="PackedScene" uid="uid://cmot48qn1dguq" path="res://Scenes/Characters/NPC/ring_shop.tscn" id="30_rings"]
 [ext_resource type="Script" uid="uid://eu64jvd1hqw" path="res://Scripts/Utility/debug_only.gd" id="31_debug"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/NPC/weapon_rack.tscn" id="40_weapon_rack"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3hdg6"]
 
@@ -315,6 +316,9 @@ script = ExtResource("31_debug")
 
 [node name="RingShop" parent="." unique_id=1172309464 instance=ExtResource("30_rings")]
 transform = Transform3D(1.2451901, 0, -1.201, 0, 1.73, 0, 1.201, 0, 1.2451901, 5.345659, 0, -17.66784)
+
+[node name="WeaponRack" parent="." unique_id=1402771930 instance=ExtResource("40_weapon_rack")]
+transform = Transform3D(0.7771253, 0, 0.6293701, 0, 1, 0, -0.6293701, 0, 0.7771253, -8.6, 0, -16.6)
 
 [node name="DoorPortal" parent="." unique_id=848256822 instance=ExtResource("7_vxfih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0448637, 0.110824585, -22.154358)

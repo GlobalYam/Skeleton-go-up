@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Characters/NPC/weapon_rack.gd" id="1_rack"]
+[ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="2_interact"]
+[ext_resource type="Resource" path="res://Resources/Shop/hub_weapon_rack.tres" id="3_stock"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.5
+
+[node name="WeaponRack" type="Node3D"]
+script = ExtResource("1_rack")
+stock = ExtResource("3_stock")
+
+[node name="InteractComponent" parent="." instance=ExtResource("2_interact")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" parent="InteractComponent" index="0"]
+shape = SubResource("SphereShape3D_interact")

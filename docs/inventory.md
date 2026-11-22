@@ -76,6 +76,31 @@ which extends `EquipmentData` and adds `weapon: WeaponData`. The Sword and Mace
 use it. Other held items, such as the Bottle and Can, are plain `EquipmentData`
 in `OFF_HAND`.
 
+### Weapon rack (hub)
+
+Weapons are got at the hub's **weapon rack**, behind the training dummy next to
+the weapons on the wall (`Scenes/Characters/NPC/weapon_rack.tscn`,
+`WeaponRack`, an invisible interact area; the wall weapons are its look).
+Interacting opens `WeaponRackPanel` (`Scenes/UI/weapon_rack_panel.tscn`, the shop
+panel's layout with its own script) through `GameUI.show_weapon_rack()`.
+
+- The weapons and their unlock prices are a `ShopStock`,
+  `Resources/Shop/hub_weapon_rack.tres`: Sword, Mace, Dagger and Halberd, 25 cash
+  each. Stock counts are not used. A new weapon is one more entry.
+- A locked weapon shows **Unlock: N cash**. Pressing it spends the cash, unlocks it
+  for good and holds it. An unlocked weapon shows **Equip** (free) or **Equipped**.
+- **Put away** empties the main hand, back to the bare-handed attack.
+- Taking a weapon holds a fresh copy **with no stat roll**
+  (`Player.take_weapon()`). The weapon held before is not moved to the backpack:
+  unlocked weapons stay on the rack.
+- Unlocks are saved in `PlayerStats.unlocked_weapon_ids` (item ids), like ring
+  levels. Older saves load with none; a weapon already held then counts as
+  unlocked. Player functions: `is_weapon_unlocked`, `unlock_weapon`,
+  `get_held_weapon_id`, `take_weapon`, `put_away_weapon`.
+- The debug-only wares shop still sells the Sword and Mace (with rolls). Buying
+  there does not unlock them on the rack straight away, but a bought weapon still
+  held at the next load counts as unlocked.
+
 ### `StatRollRange`
 
 `Scripts/Resources/stat_roll_range.gd`, extends `Resource`.

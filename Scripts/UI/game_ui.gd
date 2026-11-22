@@ -12,6 +12,7 @@ signal modal_closed
 @onready var shop_panel: ShopPanel = $ShopPanel
 @onready var ring_shop_panel: RingShopPanel = $RingShopPanel
 @onready var reward_panel: RewardUI = $RewardPanel
+@onready var weapon_rack_panel: WeaponRackPanel = $WeaponRackPanel
 
 var _active_modal: Control
 
@@ -26,6 +27,8 @@ func _ready() -> void:
 		shop_panel.close_requested.connect(_on_shop_close_requested)
 	if not ring_shop_panel.close_requested.is_connected(close_ring_shop):
 		ring_shop_panel.close_requested.connect(close_ring_shop)
+	if not weapon_rack_panel.close_requested.is_connected(close_weapon_rack):
+		weapon_rack_panel.close_requested.connect(close_weapon_rack)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_inventory"):
@@ -54,6 +57,10 @@ func _input(event: InputEvent) -> void:
 			return
 		if _active_modal == ring_shop_panel:
 			close_ring_shop()
+			get_viewport().set_input_as_handled()
+			return
+		if _active_modal == weapon_rack_panel:
+			close_weapon_rack()
 			get_viewport().set_input_as_handled()
 			return
 		if pause_menu != null:
@@ -96,6 +103,7 @@ func hide_all() -> void:
 	reward_panel.hide()
 	shop_panel.hide()
 	ring_shop_panel.hide()
+	weapon_rack_panel.hide()
 
 func show_interact_icon() -> void:
 	hud.show_interact_icon()
@@ -159,6 +167,15 @@ func show_ring_shop() -> void:
 
 func close_ring_shop() -> void:
 	close_modal(ring_shop_panel)
+
+func show_weapon_rack(rack: WeaponRack) -> void:
+	if is_modal_open() or (pause_menu != null and pause_menu.visible):
+		return
+	if weapon_rack_panel.open(rack):
+		open_modal(weapon_rack_panel)
+
+func close_weapon_rack() -> void:
+	close_modal(weapon_rack_panel)
 
 func inventory_full():
 	DebugUI.print("Backpack full")

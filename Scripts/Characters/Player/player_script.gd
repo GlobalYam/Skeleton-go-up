@@ -141,6 +141,33 @@ func earn_cash(amount: int) -> void:
 	add_cash(amount + roundi(stats.total.cash_gain))
 
 
+## Whether a weapon (by item id) is unlocked at the hub's weapon rack
+func is_weapon_unlocked(id: String) -> bool:
+	var save_stats := _save_stats()
+	return save_stats != null and save_stats.unlocked_weapon_ids.has(id)
+
+## Marks a weapon as unlocked for good. The rack spends the cash first
+func unlock_weapon(id: String) -> void:
+	var save_stats := _save_stats()
+	if save_stats != null and not save_stats.unlocked_weapon_ids.has(id):
+		save_stats.unlocked_weapon_ids.append(id)
+
+## The item id of the weapon in the main hand, "" when unarmed
+func get_held_weapon_id() -> String:
+	var held := inventory_manager.get_equipped_item(EquipmentSlot.Type.HAND)
+	return held.data.id if held != null and held.data is WeaponItemData else ""
+
+## Holds a weapon from the rack: a fresh copy with no stat roll. The weapon held before is not
+## moved to the backpack: unlocked weapons stay on the rack
+func take_weapon(data: WeaponItemData) -> bool:
+	inventory_manager.remove_equipped(EquipmentSlot.Type.HAND)
+	return inventory_manager.equip_item(InventoryItem.new(data), EquipmentSlot.Type.HAND)
+
+## Empties the main hand, back to the bare-handed attack. The weapon stays on the rack
+func put_away_weapon() -> void:
+	inventory_manager.remove_equipped(EquipmentSlot.Type.HAND)
+
+
 func spend_cash(amount: int) -> bool:
 	if amount < 0 or get_cash() < amount:
 		return false
@@ -230,6 +257,7 @@ func populate_save_data(target: PlayerStats) -> void:
 	target.item_rolls = inventory_manager.export_equipped_rolls()
 	target.ring_levels = rings.levels.duplicate()
 	target.equipped_rings = rings.slots.duplicate()
+	target.unlocked_weapon_ids = _save_stats().unlocked_weapon_ids.duplicate()
 
 func load_from_save_data(source: PlayerStats) -> void:
 	if source == null:
@@ -241,6 +269,10 @@ func load_from_save_data(source: PlayerStats) -> void:
 	rings.restore(source.ring_levels, source.equipped_rings)
 	rings.apply()
 	_on_inventory_changed()
+	# A save from before the weapon rack: the weapon already held counts as unlocked
+	var held_id := get_held_weapon_id()
+	if held_id != "":
+		unlock_weapon(held_id)
 	for id in source.recovery_pickup_ids:
 		var data := ItemRegistery.get_item(id)
 		if data != null:

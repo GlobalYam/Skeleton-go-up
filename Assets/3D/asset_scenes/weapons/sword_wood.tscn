@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://r25lrh50828h"]
+
+[ext_resource type="PackedScene" uid="uid://dqbea7r2th382" path="res://Assets/3D/import/Gear/Weapons/sword_wood.glb" id="1_2v5hu"]
+
+[node name="sword_wood" type="Node3D" unique_id=1477491690]
+
+[node name="sword_wood2" parent="." unique_id=1029979641 instance=ExtResource("1_2v5hu")]
