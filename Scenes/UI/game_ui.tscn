@@ -5,7 +5,6 @@
 [ext_resource type="StyleBox" uid="uid://bg6b4gfyu2vqn" path="res://Assets/2D/UI/dialogue_box_style.tres" id="3_5b8pf"]
 [ext_resource type="PackedScene" uid="uid://bl8iks3p2qw8e" path="res://Scenes/UI/inventory_UI.tscn" id="3_plf53"]
 [ext_resource type="PackedScene" uid="uid://dneihy6fgtklx" path="res://Scenes/UI/pause_menu.tscn" id="4_6w80a"]
-[ext_resource type="PackedScene" uid="uid://cn8fn5io25m18" path="res://Scenes/UI/chest_panel.tscn" id="6_tig4k"]
 [ext_resource type="PackedScene" uid="uid://g7kxkbk8hf37" path="res://Scenes/UI/shop_panel.tscn" id="7_shop"]
 [ext_resource type="PackedScene" uid="uid://difxkqs7fw6oa" path="res://Scenes/UI/ring_shop_panel.tscn" id="8_rings"]
 [ext_resource type="PackedScene" uid="uid://bqdsjib8hynqd" path="res://Scenes/UI/reward_ui.tscn" id="9_mnd0w"]
@@ -75,10 +74,6 @@ wait_time = 5.0
 one_shot = true
 
 [node name="PauseMenu" parent="." unique_id=1896897455 instance=ExtResource("4_6w80a")]
-visible = false
-layout_mode = 1
-
-[node name="ChestPanel" parent="." unique_id=332092632 instance=ExtResource("6_tig4k")]
 visible = false
 layout_mode = 1
 

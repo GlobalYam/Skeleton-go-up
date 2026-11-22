@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c5mkrj5ueb4i3" path="res://Scripts/UI/reward_ui.gd" id="1_c7uyu"]
 [ext_resource type="Texture2D" uid="uid://dig0tdpj0u358" path="res://Assets/2D/UI/modular_pieces/combined.png" id="2_gapuv"]
-[ext_resource type="PackedScene" uid="uid://cvhxv0pi0ee7g" path="res://Scenes/UI/item_tooltip.tscn" id="5_5ymsd"]
+[ext_resource type="PackedScene" uid="uid://c0pidgojs7yvm" path="res://Scenes/UI/reward_card.tscn" id="3_5ymsd"]
 [ext_resource type="Theme" uid="uid://bg6l6ggxcfvri" path="res://inventory_buttons.tres" id="9_2il25"]
 [ext_resource type="Texture2D" uid="uid://c5mys67yvc822" path="res://Assets/2D/UI/chest_ui/rarity_starts_02.png" id="10_wkhwl"]
 
@@ -48,6 +48,21 @@ anchor_bottom = 0.9
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
+
+[node name="RewardCard" parent="RewardRow" unique_id=2041627174 instance=ExtResource("3_5ymsd")]
+layout_mode = 2
+
+[node name="SubViewport" parent="RewardRow/RewardCard/VBoxContainer/ItemViewport" parent_id_path=PackedInt32Array(2041627174, 834377399) index="0" unique_id=1207357360]
+size = Vector2i(204, 207)
+
+[node name="RewardCard2" parent="RewardRow" unique_id=1943430723 instance=ExtResource("3_5ymsd")]
+layout_mode = 2
+
+[node name="RewardCard3" parent="RewardRow" unique_id=53106111 instance=ExtResource("3_5ymsd")]
+layout_mode = 2
+
+[node name="RewardCard4" parent="RewardRow" unique_id=723921958 instance=ExtResource("3_5ymsd")]
+layout_mode = 2
 
 [node name="Control" type="Control" parent="." unique_id=1118580868]
 layout_mode = 1
@@ -99,12 +114,6 @@ position = Vector2(460, 457)
 scale = Vector2(2, 2)
 texture = ExtResource("10_wkhwl")
 
-[node name="EquippedTooltip" parent="." unique_id=1183816238 instance=ExtResource("5_5ymsd")]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 531.0
-offset_top = 598.0
-offset_right = 659.0
-offset_bottom = 815.0
-
 [connection signal="pressed" from="Control/SkipButton" to="." method="_on_close_pressed"]
+
+[editable path="RewardRow/RewardCard"]

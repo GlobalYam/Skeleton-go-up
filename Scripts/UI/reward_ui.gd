@@ -8,7 +8,6 @@ const MAX_CARDS := 5
 
 @onready var reward_row: HBoxContainer = %RewardRow
 @onready var skip_button: Button = %SkipButton
-@onready var equipped_tooltip: ItemTooltip = %EquippedTooltip
 
 
 var chest: LootChest
@@ -62,66 +61,32 @@ func _on_offer_focused(index: int) -> void:
 	_focused_index = index
 	for i in _cards.size():
 		_cards[i].set_focused(i == index)
-	_show_equipped_tooltip(index)
+
 
 func _on_offer_unfocused(index: int) -> void:
-	if index == _focused_index:
-		_hide_equipped_tooltip()
-
-func _show_equipped_tooltip(index: int) -> void:
-	_hide_equipped_tooltip()
-	if chest == null or index < 0 or index >= chest.offers.size():
-		return
-	
-	var player := get_tree().get_first_node_in_group("player") as Player
-	if player == null or player.inventory_manager == null:
-		return
-	
-	var candidate := chest.offers[index]
-	var slot := player.inventory_manager.resolve_target_slot(candidate)
-	if slot == EquipmentSlot.Type.NONE:
-		return
-	
-	var equipped := player.inventory_manager.get_equipped_item(slot)
-	if equipped == null:
-		return
-	
-	equipped_tooltip.show_for(equipped, {
-		"compact": false,
-		"follow_cursor": true,
-		"show_hints": false,
-		"from_equipment": true,
-		"show_rolls": true,
-	})
-	equipped_tooltip.title.text = "Equipped: %s" % equipped.data.item_name
-
-func _hide_equipped_tooltip():
-	equipped_tooltip.hide()
+	if index == _focused_index and index >= 0 and index < _cards.size():
+		_cards[index].set_focused(false)
 
 func _on_offer_pressed(index: int) -> void:
 	if chest == null or index < 0 or index >= chest.offers.size():
 		return
-	_hide_equipped_tooltip()
 	if not chest.choose(index):
 		return
 	close_requested.emit()
 
 func _on_close_pressed() -> void:
-	_hide_equipped_tooltip()
 	close_requested.emit()
 
 func _clear_offers() -> void:
 	for card in _cards:
 		card.clear()
 	_focused_index = -1
-	_hide_equipped_tooltip()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
 
 	if event.is_action_pressed("pause"):
-		_hide_equipped_tooltip()
 		close_requested.emit()
 		get_viewport().set_input_as_handled()
 		return

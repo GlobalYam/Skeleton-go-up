@@ -5,6 +5,8 @@ signal focused(index: int)
 signal unfocused(index: int)
 signal selected(index: int)
 
+const TARGET_MODEL_SIZE := 0.9
+
 var card_index: int = -1
 var item: InventoryItem
 
@@ -12,13 +14,13 @@ var item: InventoryItem
 @onready var hover_highlight: ColorRect = %HoverHighlight
 @onready var sub_viewport: SubViewport = %SubViewport
 @onready var pivot: Node3D = %Pivot
-@onready var replace_label: Label = %ReplaceLabel
 @onready var item_name: Label = %ItemName
 @onready var item_effect: RichTextLabel = %ItemEffect
 @onready var flavor_text: RichTextLabel = %FlavorText
+@onready var equipped_name: Label = %EquippedName
+@onready var equipped_effect: RichTextLabel = %EquippedEffect
 @onready var rarity_stars: TextureRect = %RarityStars
 
-const TARGET_MODEL_SIZE := 0.9
 
 func _ready() -> void:
 	set_focused(false)
@@ -38,7 +40,7 @@ func setup(new_item: InventoryItem, index: int) -> void:
 	item_name.text = item.data.item_name
 	item_effect.text = _stats_text(item)
 	flavor_text.text = item.data.description
-	replace_label.text = _replacement_text(item)
+	_set_equipped_box(item)
 	if rarity_stars != null:
 		rarity_stars.visible = false
 	_set_model(item)
@@ -51,7 +53,8 @@ func clear():
 	item_name.text = ""
 	item_effect.text = ""
 	flavor_text.text = ""
-	replace_label.text = ""
+	equipped_name.text = ""
+	equipped_effect.text = ""
 	_clear_pivot()
 
 func set_focused(value: bool) -> void:
@@ -80,18 +83,67 @@ func _stats_text(source: InventoryItem) -> String:
 	
 	return "\n".join(lines) if not lines.is_empty() else "No Stat Bonuses."
 
-func _replacement_text(source: InventoryItem) -> String:
+func _set_equipped_box(candidate: InventoryItem) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Player
-	if player == null:
-		return "New"
+	if player == null or player.inventory_manager == null:
+		equipped_name.text = "Equipped: -"
+		equipped_effect.text = "No player inventory"
+		return
+	
 	var inventory := player.inventory_manager
-	var slot := inventory.resolve_target_slot(source)
+	var slot := inventory.resolve_target_slot(candidate)
 	if slot == EquipmentSlot.Type.NONE:
-		return "Cannot Equip"
-	var worn := inventory.get_equipped_item(slot)
-	if worn == null:
-		return "New"
-	return "Replaces %s" % worn.data.item_name
+		equipped_name.text = "Equipped: -"
+		equipped_effect.text = "This item cannot be equipped"
+		return
+	
+	var equipped := inventory.get_equipped_item(slot)
+	if equipped == null:
+		equipped_name.text = "Equipped: Empty %s slot" % EquipmentSlot.SLOT_NAMES[int(slot)]
+	else:
+		equipped_name.text = "Equipped: %s" % equipped.data.item_name
+	
+	equipped_effect.text = _equipped_diff_text(candidate, equipped, slot, player)
+
+func _equipped_diff_text(candidate: InventoryItem, equipped: InventoryItem, slot: EquipmentSlot.Type, player: Player) -> String:
+	var candidate_stats := candidate.get_effective_stats()
+	var equipped_stats := equipped.get_effective_stats() if equipped != null else {}
+	var delta := player.inventory_manager.preview_delta(candidate, slot, player.stats)
+	var lines: PackedStringArray = []
+	for key: StringName in CharacterStats.stat_names():
+		var candidate_value := float(candidate_stats.get(key, 0.0))
+		var equipped_value := float(equipped_stats.get(key, 0.0))
+		
+		var change := candidate_value - equipped_value
+		if not delta.is_empty():
+			change = float(delta.get(key, 0.0))
+		
+		if is_zero_approx(candidate_value) and is_zero_approx(equipped_value) and is_zero_approx(change):
+			continue
+		
+		lines.append("%s %s -> %s (%s)" % [
+			CharacterStats.get_stat_label(key),
+			_number(key, equipped_value),
+			_number(key, candidate_value),
+			_delta_text(key, change),
+		])
+	
+	
+	return "\n".join(lines) if not lines.is_empty() else "No stat changes."
+
+func _number(key: StringName, value: float) -> String:
+	if is_zero_approx(value):
+		return "0"
+	return CharacterStats.format_key_value(key, value)
+
+func _delta_text(key: StringName, value: float) -> String:
+	if is_zero_approx(value):
+		return "0"
+	var text := CharacterStats.format_key_value(key, value)
+	if value > 0.0:
+		return "[color=#00ff00]%s[/color]" % text
+	return "[color=#ff0000]%s[/color]" % text
+
 
 func _set_model(source: InventoryItem) -> void:
 	_clear_pivot()
@@ -146,6 +198,3 @@ func _clear_pivot() -> void:
 	for child in pivot.get_children():
 		pivot.remove_child(child)
 		child.queue_free()
-
-func _format_number(value: float) -> String:
-	return str(int(value)) if is_equal_approx(value, roundf(value)) else "%.1f" % value

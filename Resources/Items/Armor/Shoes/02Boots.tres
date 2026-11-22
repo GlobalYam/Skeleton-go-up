@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://1a4is1fi8wl6"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="PackedScene" uid="uid://dxg8on7odkt0n" path="res://Scenes/Items/Armor/Shoes/boots.tscn" id="2_07wy6"]
 [ext_resource type="Texture2D" uid="uid://dtojyjl7enxpo" path="res://Assets/2D/UI/ItemIcons/shoes2.PNG" id="2_icon"]
-[ext_resource type="PackedScene" uid="uid://btp18ekcotet0" path="res://Assets/3D/pickups/shoes2.glb" id="3_model"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_07wy6"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_xmem8"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_07wy6"]
@@ -61,7 +61,7 @@ visual_profile = SubResource("Resource_xja2p")
 id = "12"
 item_name = "Boots"
 description = "Sturdy boots. A little slower, a lot tougher."
-model = ExtResource("3_model")
+model = ExtResource("2_07wy6")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
