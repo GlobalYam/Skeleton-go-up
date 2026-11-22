@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://b04gpdm0x0hm5"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="PackedScene" uid="uid://djbsxw7kd6ors" path="res://Scenes/Items/Armor/Legs/belt.tscn" id="2_1qk7u"]
 [ext_resource type="Texture2D" uid="uid://c05isuhchi60t" path="res://Assets/2D/UI/ItemIcons/belt.PNG" id="2_icon"]
-[ext_resource type="PackedScene" uid="uid://b81odurvwudwg" path="res://Assets/3D/pickups/belt.glb" id="3_model"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_1qk7u"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_cgume"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_1qk7u"]
@@ -51,7 +51,7 @@ visual_profile = SubResource("Resource_tjyaw")
 id = "9"
 item_name = "Belt"
 description = "Keeps everything together."
-model = ExtResource("3_model")
+model = ExtResource("2_1qk7u")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])

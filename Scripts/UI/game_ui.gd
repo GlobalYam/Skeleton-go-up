@@ -9,9 +9,9 @@ signal modal_closed
 @onready var hud: HUD = $HUD
 @onready var dialogue_timer: Timer = %DialogueTimer
 @onready var inventory: InventoryPanel = $Inventory
-@onready var chest_panel: ChestPanel = $ChestPanel
 @onready var shop_panel: ShopPanel = $ShopPanel
 @onready var ring_shop_panel: RingShopPanel = $RingShopPanel
+@onready var reward_panel: RewardUI = $RewardPanel
 @onready var weapon_rack_panel: WeaponRackPanel = $WeaponRackPanel
 
 var _active_modal: Control
@@ -21,8 +21,8 @@ var _active_modal: Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide_all()
-	if not chest_panel.close_requested.is_connected(_on_chest_close_requested):
-		chest_panel.close_requested.connect(_on_chest_close_requested)
+	if not reward_panel.close_requested.is_connected(_on_reward_close_requested):
+		reward_panel.close_requested.connect(_on_reward_close_requested)
 	if not shop_panel.close_requested.is_connected(_on_shop_close_requested):
 		shop_panel.close_requested.connect(_on_shop_close_requested)
 	if not ring_shop_panel.close_requested.is_connected(close_ring_shop):
@@ -43,7 +43,7 @@ func _input(event: InputEvent) -> void:
 		return
 		
 	if event.is_action_pressed("pause"):
-		if _active_modal == chest_panel:
+		if _active_modal == reward_panel:
 			close_chest()
 			get_viewport().set_input_as_handled()
 			return
@@ -100,7 +100,7 @@ func hide_all() -> void:
 	if _active_modal != null:
 		close_modal(_active_modal)
 	inventory.hide()
-	chest_panel.hide()
+	reward_panel.hide()
 	shop_panel.hide()
 	ring_shop_panel.hide()
 	weapon_rack_panel.hide()
@@ -138,13 +138,13 @@ func hide_inventory() -> void:
 func show_chest(chest: LootChest) -> void:
 	if is_modal_open() or (pause_menu != null and pause_menu.visible):
 		return
-	if chest_panel.open(chest):
-		open_modal(chest_panel)
+	if reward_panel.open(chest):
+		open_modal(reward_panel)
 
 func close_chest() -> void:
-	close_modal(chest_panel)
+	close_modal(reward_panel)
 
-func _on_chest_close_requested() -> void:
+func _on_reward_close_requested() -> void:
 	close_chest()
 
 func show_shop(shopkeeper: Shopkeeper) -> void:

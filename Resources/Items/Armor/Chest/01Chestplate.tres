@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://ouavnsvw023u"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="PackedScene" uid="uid://ci2lhbjxc05sw" path="res://Scenes/Items/Armor/Chest/chestplate.tscn" id="2_cgw2u"]
 [ext_resource type="Texture2D" uid="uid://cq0q4f8eg7l6o" path="res://Assets/2D/UI/ItemIcons/chestplate.PNG" id="2_icon"]
-[ext_resource type="PackedScene" uid="uid://cer3faamnu8o" path="res://Assets/3D/pickups/chestplate.glb" id="3_model"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_cgw2u"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_cedor"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_cgw2u"]
@@ -55,7 +55,7 @@ visual_profile = SubResource("Resource_45gkn")
 id = "8"
 item_name = "Chestplate"
 description = "Heavy plate for the ribcage."
-model = ExtResource("3_model")
+model = ExtResource("2_cgw2u")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])

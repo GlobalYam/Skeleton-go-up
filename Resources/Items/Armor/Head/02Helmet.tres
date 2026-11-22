@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://c2riqahqlic12"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="PackedScene" uid="uid://c5lmlvrsr8ocf" path="res://Scenes/Items/Armor/Head/helmet.tscn" id="2_4snvb"]
 [ext_resource type="Texture2D" uid="uid://f4pr0ssy78ja" path="res://Assets/2D/UI/ItemIcons/helmet.PNG" id="2_icon"]
-[ext_resource type="PackedScene" uid="uid://yreaxakm4cr" path="res://Assets/3D/pickups/scifihelmet.glb" id="3_model"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_4snvb"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_foxma"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_4snvb"]
@@ -57,7 +57,7 @@ visual_profile = SubResource("Resource_e50ts")
 id = "6"
 item_name = "Helmet"
 description = "A hard helmet. Takes the edge off a hit."
-model = ExtResource("3_model")
+model = ExtResource("2_4snvb")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
