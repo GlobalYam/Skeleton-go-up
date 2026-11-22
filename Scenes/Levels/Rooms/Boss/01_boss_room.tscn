@@ -23,23 +23,37 @@ depth = 32
 noise = SubResource("FastNoiseLite_0cp3m")
 
 [sub_resource type="FogMaterial" id="FogMaterial_7rp6n"]
+albedo = Color(0.34906504, 0.34906504, 0.34906498, 1)
 emission = Color(0.041757256, 0.005448642, 0.002793745, 1)
 height_falloff = 0.25
 edge_fade = 1e-05
 density_texture = SubResource("NoiseTexture3D_mf6cm")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
-vertices = PackedVector3Array(-9, 1.5, -17, -8, 1.5, -11.5, -5.75, 1.5, -11.5, -2.5, 1.5, -19.25, -7.5, 1.5, -18.25, 5.75, 1.5, -11.5, 8, 1.5, -11.5, 9, 1.5, -17, 7.5, 1.5, -18.25, 2.5, 1.5, -19.25, 2.5, 1.5, -24.5, -2.5, 1.5, -24.5, -5.25, 1.5, -10, 5.25, 1.5, -10, -8.75, 1.5, -10.75, -14.25, 1.5, -13.5, -8.25, 1.5, -8.5, -8.75, 1.5, -9.25, -7, 1.5, -1.75, -7, 1.5, -8.25, -8.5, 1.5, -1.25, -8.75, 1.5, 0, -18.25, 1.5, -7.5, -19.5, 1.5, 0, 8.75, 1.5, -10.75, 14.25, 1.5, -13.5, 8.75, 1.5, -9.25, 8.25, 1.5, -1.5, 8.75, 1.5, 0, 19.5, 1.5, 0, 18.25, 1.5, -7.5, 8.25, 1.5, -8.5, 7, 1.5, -8.25, 7, 1.5, -1.75, -5.75, 1.5, -1.5, -5.75, 1.5, -8.5, 5.25, 1.5, 0, 5.5, 1.5, -1.25, 5.5, 1.5, -8.75, -5.25, 1.5, 0, -9, 1.5, 17, -8, 1.5, 11.5, -8.75, 1.5, 10.75, -14.25, 1.5, 13.5, -8.75, 1.5, 9.25, -8.25, 1.5, 8.5, -7, 1.5, 8.25, -7, 1.5, 1.75, -8.5, 1.5, 1.25, -18.25, 1.5, 7.5, -5.75, 1.5, 8.5, -5.75, 1.5, 1.5, 5.25, 1.5, 10, 5.5, 1.5, 8.75, 5.5, 1.5, 1.25, 7, 1.5, 8.25, 7, 1.5, 1.75, -5.25, 1.5, 10, 8.75, 1.5, 10.75, 8, 1.5, 11.5, 9, 1.5, 17, 14.25, 1.5, 13.5, 8.25, 1.5, 1.5, 8.75, 1.5, 9.25, 18.25, 1.5, 7.5, 8.25, 1.5, 8.5, 5.75, 1.5, 11.5, 2.5, 1.5, 19.25, 7.5, 1.5, 18.25, -5.75, 1.5, 11.5, -7.5, 1.5, 18.25, -2.5, 1.5, 19.25, -2.5, 1.5, 24.5, 2.5, 1.5, 24.5)
-polygons = [PackedInt32Array(4, 3, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(0, 2, 1), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 5), PackedInt32Array(5, 7, 6), PackedInt32Array(3, 11, 9), PackedInt32Array(9, 11, 10), PackedInt32Array(2, 3, 12), PackedInt32Array(12, 3, 9), PackedInt32Array(12, 9, 5), PackedInt32Array(12, 5, 13), PackedInt32Array(1, 14, 0), PackedInt32Array(0, 14, 15), PackedInt32Array(15, 17, 16), PackedInt32Array(19, 18, 16), PackedInt32Array(16, 18, 20), PackedInt32Array(15, 14, 17), PackedInt32Array(20, 21, 16), PackedInt32Array(16, 21, 15), PackedInt32Array(15, 21, 22), PackedInt32Array(22, 21, 23), PackedInt32Array(6, 7, 24), PackedInt32Array(24, 7, 25), PackedInt32Array(27, 26, 28), PackedInt32Array(28, 26, 25), PackedInt32Array(28, 25, 30), PackedInt32Array(28, 30, 29), PackedInt32Array(33, 32, 31), PackedInt32Array(26, 24, 25), PackedInt32Array(33, 31, 27), PackedInt32Array(27, 31, 26), PackedInt32Array(19, 35, 18), PackedInt32Array(18, 35, 34), PackedInt32Array(36, 38, 37), PackedInt32Array(33, 37, 32), PackedInt32Array(32, 37, 38), PackedInt32Array(38, 36, 13), PackedInt32Array(13, 36, 39), PackedInt32Array(13, 39, 34), PackedInt32Array(13, 34, 12), PackedInt32Array(34, 35, 12), PackedInt32Array(41, 40, 42), PackedInt32Array(42, 40, 43), PackedInt32Array(45, 44, 43), PackedInt32Array(46, 45, 47), PackedInt32Array(47, 45, 48), PackedInt32Array(44, 42, 43), PackedInt32Array(48, 45, 21), PackedInt32Array(21, 45, 43), PackedInt32Array(21, 43, 49), PackedInt32Array(21, 49, 23), PackedInt32Array(47, 51, 46), PackedInt32Array(46, 51, 50), PackedInt32Array(52, 54, 53), PackedInt32Array(55, 53, 56), PackedInt32Array(56, 53, 54), PackedInt32Array(54, 52, 36), PackedInt32Array(36, 52, 57), PackedInt32Array(36, 57, 50), PackedInt32Array(36, 50, 39), PackedInt32Array(50, 51, 39), PackedInt32Array(59, 58, 60), PackedInt32Array(60, 58, 61), PackedInt32Array(62, 28, 63), PackedInt32Array(63, 28, 61), PackedInt32Array(61, 28, 64), PackedInt32Array(64, 28, 29), PackedInt32Array(65, 55, 56), PackedInt32Array(61, 58, 63), PackedInt32Array(56, 62, 65), PackedInt32Array(65, 62, 63), PackedInt32Array(68, 67, 60), PackedInt32Array(60, 67, 66), PackedInt32Array(60, 66, 59), PackedInt32Array(70, 40, 71), PackedInt32Array(71, 40, 69), PackedInt32Array(69, 40, 41), PackedInt32Array(67, 73, 71), PackedInt32Array(71, 73, 72), PackedInt32Array(69, 57, 71), PackedInt32Array(71, 57, 67), PackedInt32Array(67, 57, 66), PackedInt32Array(66, 57, 52)]
+vertices = PackedVector3Array(-9.75, 1.5, -14.75, -9.25, 1.5, -12.75, -8.5, 1.5, -13.25, 8.5, 1.5, -13.25, 9.25, 1.5, -12.75, 10, 1.5, -14.75, 7.25, 1.5, -16.75, 5.5, 1.5, -13.25, -7.25, 1.5, -16.75, -5.5, 1.5, -13.25, 3.75, 1.5, -11.5, 4.5, 1.5, -12.75, 1.75, 1.5, -18, -4.25, 1.5, -12.5, -1.75, 1.5, -18, 1, 1.5, -19.25, 1, 1.5, -23, -1, 1.5, -23, -1, 1.5, -19.25, -3.75, 1.5, -10, 3.75, 1.5, -10, -9, 1.5, -5.5, -7, 1.5, -5.75, -7, 1.5, -6.75, -9.5, 1.5, -7.25, -17.75, 1.5, 2, -12.25, 1.5, 1.75, -12.5, 1.5, -1, -18, 1.5, -1.25, -12, 1.5, -2, -11, 1.5, -2.5, -10.5, 1.5, -4.5, -10.25, 1.5, -8.5, -10.25, 1.5, -11.5, -13.25, 1.5, -12.5, -16.75, 1.5, -7.25, 10.25, 1.5, -11.5, 13.25, 1.5, -12.5, 10.25, 1.5, -8.5, 9.5, 1.5, -7.25, 10.25, 1.5, -1.5, 18, 1.5, -1.25, 16.75, 1.5, -7.25, 7, 1.5, -6.75, 7, 1.5, -3.25, 8.5, 1.5, -3.25, 9.75, 1.5, -2.5, 10.25, 1.5, 1.25, 17.75, 1.5, 1.5, -3.75, 1.5, -1.5, -3.75, 1.5, 0.25, -2.5, 1.5, 0.75, -5, 1.5, -5, -4.5, 1.5, -7.25, -1.75, 1.5, 2, 3.75, 1.5, 1.25, 3.75, 1.5, -1.5, -3.75, 1.5, -8.5, 5.5, 1.5, -3.25, 5.5, 1.5, -6.75, 4.25, 1.5, -7.5, 4.25, 1.5, -2.5, -6, 1.5, 5.75, -6.25, 1.5, 6.75, -4.25, 1.5, 7.5, -3.5, 1.5, 6, -1.5, 1.5, 3.25, -2.5, 1.5, 5.5, -3.75, 1.5, 8.5, -3.75, 1.5, 11.25, 3.75, 1.5, 11.25, 3.75, 1.5, 8.5, 4.25, 1.5, 7.5, 4.5, 1.5, 2.75, 5.5, 1.5, 6.75, 7, 1.5, 6.75, 7, 1.5, 3.25, 10.25, 1.5, 11.5, 9.25, 1.5, 12.75, 10, 1.5, 14.75, 13.25, 1.5, 12.5, 9.5, 1.5, 2.75, 9.5, 1.5, 7.25, 10.25, 1.5, 8.5, 16.75, 1.5, 7.25, -8.5, 1.5, 6.75, -9, 1.5, 5, -11.5, 1.5, 2.75, -16.75, 1.5, 7.25, -13.25, 1.5, 12.5, -10.25, 1.5, 8.5, -9.75, 1.5, 7.5, -10, 1.5, 14.75, -9.25, 1.5, 12.75, -10.25, 1.5, 11.5, -10, 1.5, 3.25, 8.5, 1.5, 13.25, -8.5, 1.5, 13.25, 7.25, 1.5, 16.75, 5.5, 1.5, 13.25, -7.25, 1.5, 16.75, -5.5, 1.5, 13.25, -4.25, 1.5, 12.5, -1.75, 1.5, 18, 4.25, 1.5, 12.5, 1.75, 1.5, 18, -1, 1.5, 19.25, -1, 1.5, 23, 1, 1.5, 23, 1, 1.5, 19.25)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(3, 5, 4), PackedInt32Array(5, 3, 6), PackedInt32Array(6, 3, 7), PackedInt32Array(0, 8, 2), PackedInt32Array(2, 8, 9), PackedInt32Array(12, 11, 10), PackedInt32Array(9, 8, 13), PackedInt32Array(13, 8, 14), PackedInt32Array(18, 17, 15), PackedInt32Array(15, 17, 16), PackedInt32Array(10, 20, 12), PackedInt32Array(12, 20, 14), PackedInt32Array(14, 20, 13), PackedInt32Array(13, 20, 19), PackedInt32Array(15, 12, 18), PackedInt32Array(18, 12, 14), PackedInt32Array(7, 11, 6), PackedInt32Array(6, 11, 12), PackedInt32Array(22, 21, 23), PackedInt32Array(23, 21, 24), PackedInt32Array(26, 25, 27), PackedInt32Array(27, 25, 28), PackedInt32Array(29, 31, 30), PackedInt32Array(24, 21, 32), PackedInt32Array(32, 21, 31), PackedInt32Array(1, 33, 0), PackedInt32Array(0, 33, 34), PackedInt32Array(29, 27, 28), PackedInt32Array(31, 29, 32), PackedInt32Array(32, 29, 34), PackedInt32Array(34, 29, 35), PackedInt32Array(35, 29, 28), PackedInt32Array(34, 33, 32), PackedInt32Array(4, 5, 36), PackedInt32Array(36, 5, 37), PackedInt32Array(38, 37, 39), PackedInt32Array(39, 37, 42), PackedInt32Array(39, 42, 40), PackedInt32Array(40, 42, 41), PackedInt32Array(45, 44, 43), PackedInt32Array(45, 43, 46), PackedInt32Array(46, 43, 39), PackedInt32Array(47, 40, 48), PackedInt32Array(48, 40, 41), PackedInt32Array(38, 36, 37), PackedInt32Array(40, 46, 39), PackedInt32Array(50, 49, 51), PackedInt32Array(22, 23, 52), PackedInt32Array(52, 23, 53), PackedInt32Array(56, 55, 54), PackedInt32Array(53, 57, 52), PackedInt32Array(52, 57, 49), PackedInt32Array(59, 43, 58), PackedInt32Array(58, 43, 44), PackedInt32Array(60, 56, 20), PackedInt32Array(20, 56, 57), PackedInt32Array(57, 56, 49), PackedInt32Array(49, 56, 54), PackedInt32Array(54, 51, 49), PackedInt32Array(59, 58, 61), PackedInt32Array(59, 61, 60), PackedInt32Array(60, 61, 56), PackedInt32Array(57, 19, 20), PackedInt32Array(63, 62, 64), PackedInt32Array(64, 62, 65), PackedInt32Array(67, 66, 68), PackedInt32Array(68, 66, 69), PackedInt32Array(69, 66, 71), PackedInt32Array(69, 71, 70), PackedInt32Array(64, 65, 68), PackedInt32Array(68, 65, 67), PackedInt32Array(72, 71, 73), PackedInt32Array(73, 71, 55), PackedInt32Array(55, 71, 66), PackedInt32Array(55, 66, 54), PackedInt32Array(76, 75, 74), PackedInt32Array(74, 72, 76), PackedInt32Array(76, 72, 73), PackedInt32Array(78, 77, 79), PackedInt32Array(79, 77, 80), PackedInt32Array(81, 83, 82), PackedInt32Array(76, 81, 75), PackedInt32Array(75, 81, 82), PackedInt32Array(81, 47, 83), PackedInt32Array(83, 47, 80), PackedInt32Array(80, 47, 84), PackedInt32Array(84, 47, 48), PackedInt32Array(80, 77, 83), PackedInt32Array(63, 85, 62), PackedInt32Array(62, 85, 86), PackedInt32Array(26, 87, 25), PackedInt32Array(25, 87, 88), PackedInt32Array(88, 87, 90), PackedInt32Array(88, 90, 89), PackedInt32Array(86, 85, 91), PackedInt32Array(93, 92, 94), PackedInt32Array(94, 92, 89), PackedInt32Array(90, 94, 89), PackedInt32Array(95, 86, 87), PackedInt32Array(87, 86, 91), PackedInt32Array(87, 91, 90), PackedInt32Array(96, 78, 79), PackedInt32Array(97, 92, 93), PackedInt32Array(79, 98, 96), PackedInt32Array(96, 98, 99), PackedInt32Array(92, 97, 100), PackedInt32Array(100, 97, 101), PackedInt32Array(101, 102, 100), PackedInt32Array(100, 102, 103), PackedInt32Array(99, 98, 104), PackedInt32Array(104, 98, 105), PackedInt32Array(109, 108, 106), PackedInt32Array(106, 108, 107), PackedInt32Array(102, 69, 103), PackedInt32Array(103, 69, 105), PackedInt32Array(105, 69, 104), PackedInt32Array(104, 69, 70), PackedInt32Array(106, 103, 109), PackedInt32Array(109, 103, 105)]
+agent_radius = 2.0
 
 [node name="BossRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_bjdc4")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1627197911]
+transform = Transform3D(0.1011883, -0.9710072, -0.21657762, 0.723532, -0.077590704, 0.6859163, -0.68283415, -0.22610752, 0.6947036, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
 
 [node name="KillPlane" parent="." unique_id=1009205393 instance=ExtResource("2_0cp3m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.36212, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_gbvvc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.740191, 0, 2.4126596, -3.0689065)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3.1711984, -14, 2.413, 0)
+
+[node name="EnemySpawnArea2" parent="." unique_id=203880370 instance=ExtResource("2_gbvvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3.1711984, 14, 2.413, 0)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.8952)
@@ -54,17 +68,80 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 23.093271)
 
 [node name="_setdressing" type="Node3D" parent="_Meshes" unique_id=993845038]
 
+[node name="pillar_06_damaged" parent="_Meshes/_setdressing" unique_id=122302565 instance=ExtResource("5_0cp3m")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 7, 1, -10)
+
+[node name="torch" parent="_Meshes/_setdressing/pillar_06_damaged" unique_id=394064487 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(1.3113419e-07, -0.25881913, -0.9659259, -1.4210855e-15, 0.9659259, -0.25881913, 1.0000002, 3.394003e-08, 1.2666588e-07, -0.41274953, 1.1999999, -1.4305115e-06)
+
+[node name="GargoyleEnemy2" parent="_Meshes/_setdressing/pillar_06_damaged" unique_id=1217642007 instance=ExtResource("12_0cp3m")]
+transform = Transform3D(-1.7484556e-08, 0, -0.4, 0, 0.4, 0, 0.4, 0, -1.7484556e-08, 0, 5.192758, 0)
+fireball_speed = 12.0
+aim_height = 1.0
+attack_interval = 4.0
+turn_speed = 100.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
+
+[node name="pillar_05" parent="_Meshes/_setdressing" unique_id=1888998666 instance=ExtResource("3_wipix")]
+transform = Transform3D(-1.09278496e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, -1.09278496e-07, 7, 1, 0)
+
+[node name="torch" parent="_Meshes/_setdressing/pillar_05" unique_id=1112516123 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(1.0000002, 4.5253376e-08, 1.6888785e-07, -1.4210855e-15, 0.9659259, -0.25881913, -1.748456e-07, 0.25881913, 0.9659259, -7.448941e-07, 1.2, 0.4128282)
+
+[node name="pillar_04" parent="_Meshes/_setdressing" unique_id=1400935393 instance=ExtResource("3_wipix")]
+transform = Transform3D(-2.5, 0, 2.1855695e-07, 0, 2.5, 0, -2.1855695e-07, 0, -2.5, 7, 1, 10)
+
+[node name="GargoyleEnemy" parent="_Meshes/_setdressing/pillar_04" unique_id=996385292 instance=ExtResource("12_0cp3m")]
+transform = Transform3D(-1.7484552e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484552e-08, 0, 5.192758, 0)
+fireball_speed = 12.0
+aim_height = 1.0
+attack_interval = 2.0
+turn_speed = 100.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
+
+[node name="torch" parent="_Meshes/_setdressing/pillar_04" unique_id=2138142190 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(-2.1855698e-07, 0.25881913, 0.9659259, -1.4210855e-15, 0.9659259, -0.25881913, -1.0000002, -5.656672e-08, -2.111098e-07, 0.41274834, 1.2, 2.3841858e-07)
+
+[node name="pillar_03" parent="_Meshes/_setdressing" unique_id=1372777416 instance=ExtResource("3_wipix")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, -10)
+
+[node name="GargoyleEnemy3" parent="_Meshes/_setdressing/pillar_03" unique_id=431681178 instance=ExtResource("12_0cp3m")]
+transform = Transform3D(5.2453665e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, 5.2453665e-08, 0, 5.192758, 0)
+fireball_speed = 12.0
+aim_height = 1.0
+attack_interval = 1.0
+turn_speed = 100.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
+
+[node name="torch" parent="_Meshes/_setdressing/pillar_03" unique_id=423591546 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(-4.3711392e-08, 0.25881907, 0.9659258, 0, 0.9659258, -0.25881907, -1, -1.131334e-08, -4.222196e-08, 0.40719676, 1.2, 0)
+
+[node name="pillar_02_destroyed" parent="_Meshes/_setdressing" unique_id=1191019354 instance=ExtResource("4_gbvvc")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, -0.29244268)
+
+[node name="torch" parent="_Meshes/_setdressing/pillar_02_destroyed" unique_id=1819539689 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(-4.3711392e-08, 0.25881907, 0.9659258, 0, 0.9659258, -0.25881907, -1, -1.131334e-08, -4.222196e-08, 0.40727568, 1.2, 0.11697707)
+
+[node name="pillar_01" parent="_Meshes/_setdressing" unique_id=613522275 instance=ExtResource("3_wipix")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, 10)
+
+[node name="torch" parent="_Meshes/_setdressing/pillar_01" unique_id=333357153 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(-4.3711392e-08, 0.25881907, 0.9659258, 0, 0.9659258, -0.25881907, -1, -1.131334e-08, -4.222196e-08, 0.40719676, 1.2, 0)
+
+[node name="GargoyleEnemy4" parent="_Meshes/_setdressing/pillar_01" unique_id=1015781293 instance=ExtResource("12_0cp3m")]
+transform = Transform3D(5.2453665e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, 5.2453665e-08, 0, 5.192758, 0)
+fireball_speed = 12.0
+aim_height = 1.0
+attack_interval = 4.0
+turn_speed = 100.0
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
+
 [node name="stair" parent="_Meshes/_setdressing" unique_id=2101410682 instance=ExtResource("5_7rp6n")]
 transform = Transform3D(-0.39081886, 0, 1.4743493e-07, 0, 1.5546217, 0, -3.4166472e-08, 0, -1.6864591, 0, 2.4237227, -28.89027)
-
-[node name="chains" parent="_Meshes/_setdressing" unique_id=628088917 instance=ExtResource("5_de8hr")]
-transform = Transform3D(-7.2115564, 0.74834585, 13.131392, 10.6687355, -8.425656, 6.3392744, 7.692305, 12.3874235, 3.518546, -18.680374, 1.5212109, 18.539768)
-
-[node name="chains2" parent="_Meshes/_setdressing/chains" unique_id=2123520964 instance=ExtResource("5_de8hr")]
-transform = Transform3D(0.49294835, -0.8611242, 0.124365635, -0.835765, -0.42892107, 0.3428175, -0.2418653, -0.27293172, -0.93113345, -1.1508341, -2.2524006, -0.6290012)
-
-[node name="chains3" parent="_Meshes/_setdressing/chains" unique_id=1051867325 instance=ExtResource("5_de8hr")]
-transform = Transform3D(0.022354215, 0.055368453, -0.99821573, -0.78854334, 0.61475956, 0.016440332, 0.6145727, 0.7867689, 0.05740284, -2.389649, -2.1916218, 1.8206038)
 
 [node name="Floor" type="CSGCylinder3D" parent="_Meshes/_setdressing" unique_id=32301995]
 material_override = ExtResource("2_ekbj4")
@@ -106,177 +183,62 @@ radius = 20.0
 height = 1.0
 sides = 16
 
-[node name="torch1" parent="_Meshes/_setdressing" unique_id=423591546 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(-1.09278474e-07, 0.64704764, 2.4148145, 0, 2.4148145, -0.64704764, -2.5, -2.8283349e-08, -1.05554896e-07, -5.982008, 4, -10)
-
-[node name="torch2" parent="_Meshes/_setdressing" unique_id=1819539689 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(-1.09278474e-07, 0.64704764, 2.4148145, 0, 2.4148145, -0.64704764, -2.5, -2.8283349e-08, -1.05554896e-07, -5.9818106, 4, 0)
-
-[node name="torch3" parent="_Meshes/_setdressing" unique_id=333357153 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(-1.09278474e-07, 0.64704764, 2.4148145, 0, 2.4148145, -0.64704764, -2.5, -2.8283349e-08, -1.05554896e-07, -5.982008, 4, 10)
-
-[node name="torch4" parent="_Meshes/_setdressing" unique_id=2138142190 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(3.2783547e-07, -0.6470478, -2.4148147, -3.5527137e-15, 2.4148147, -0.6470478, 2.5000005, 8.485007e-08, 3.1666468e-07, 5.9681287, 4, 9.999999)
-
-[node name="torch5" parent="_Meshes/_setdressing" unique_id=1112516123 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(3.2783547e-07, -0.6470478, -2.4148147, -3.5527137e-15, 2.4148147, -0.6470478, 2.5000005, 8.485007e-08, 3.1666468e-07, 5.9679294, 4, -1.9073486e-06)
-
-[node name="torch6" parent="_Meshes/_setdressing" unique_id=394064487 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(3.2783547e-07, -0.6470478, -2.4148147, -3.5527137e-15, 2.4148147, -0.6470478, 2.5000005, 8.485007e-08, 3.1666468e-07, 5.968126, 3.9999998, -10.000004)
-
-[node name="pillar_01" parent="_Meshes/_setdressing" unique_id=613522275 instance=ExtResource("3_wipix")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, 10)
-
-[node name="GargoyleEnemy4" parent="_Meshes/_setdressing/pillar_01" unique_id=1015781293 instance=ExtResource("12_0cp3m")]
-transform = Transform3D(5.2453665e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, 5.2453665e-08, 0, 5.192758, 0)
-fireball_speed = 15.0
-aim_height = 1.0
-attack_interval = 0.3
-turn_speed = 100.0
-counts_toward_room_clear = false
-despawn_when_room_cleared = true
-
-[node name="pillar_03" parent="_Meshes/_setdressing" unique_id=1372777416 instance=ExtResource("3_wipix")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, -10)
-
-[node name="GargoyleEnemy3" parent="_Meshes/_setdressing/pillar_03" unique_id=431681178 instance=ExtResource("12_0cp3m")]
-transform = Transform3D(5.2453665e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, 5.2453665e-08, 0, 5.192758, 0)
-fireball_speed = 15.0
-aim_height = 1.0
-attack_interval = 0.0
-turn_speed = 100.0
-counts_toward_room_clear = false
-despawn_when_room_cleared = true
-
-[node name="pillar_04" parent="_Meshes/_setdressing" unique_id=1400935393 instance=ExtResource("3_wipix")]
-transform = Transform3D(-2.5, 0, 2.1855695e-07, 0, 2.5, 0, -2.1855695e-07, 0, -2.5, 7, 1, 10)
-
-[node name="GargoyleEnemy" parent="_Meshes/_setdressing/pillar_04" unique_id=996385292 instance=ExtResource("12_0cp3m")]
-transform = Transform3D(-1.7484552e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484552e-08, 0, 5.192758, 0)
-fireball_speed = 15.0
-aim_height = 1.0
-attack_interval = 0.5
-turn_speed = 100.0
-counts_toward_room_clear = false
-despawn_when_room_cleared = true
-
-[node name="pillar_05" parent="_Meshes/_setdressing" unique_id=1888998666 instance=ExtResource("3_wipix")]
-transform = Transform3D(-1.09278496e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, -1.09278496e-07, 7, 1, 0)
-
-[node name="pillar_destroyed" parent="_Meshes/_setdressing" unique_id=1191019354 instance=ExtResource("4_gbvvc")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, -0.29244268)
-
-[node name="pillar_damaged" parent="_Meshes/_setdressing" unique_id=122302565 instance=ExtResource("5_0cp3m")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 7, 1, -10)
-
-[node name="GargoyleEnemy2" parent="_Meshes/_setdressing/pillar_damaged" unique_id=1217642007 instance=ExtResource("12_0cp3m")]
-transform = Transform3D(-1.7484556e-08, 0, -0.4, 0, 0.4, 0, 0.4, 0, -1.7484556e-08, 0, 5.192758, 0)
-fireball_speed = 15.0
-aim_height = 1.0
-attack_interval = 0.1
-turn_speed = 100.0
-counts_toward_room_clear = false
-despawn_when_room_cleared = true
-
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=1096090168]
 
-[node name="foreboding_statue" parent="_Meshes/_background" unique_id=1893705120 instance=ExtResource("6_k4ukw")]
+[node name="chains" parent="_Meshes/_background" unique_id=628088917 instance=ExtResource("5_de8hr")]
+transform = Transform3D(-7.2115564, 0.74834585, 13.131392, 10.6687355, -8.425656, 6.3392744, 7.692305, 12.3874235, 3.518546, -18.680374, 1.5212109, 18.539768)
+
+[node name="chains2" parent="_Meshes/_background/chains" unique_id=2123520964 instance=ExtResource("5_de8hr")]
+transform = Transform3D(0.49294835, -0.8611242, 0.124365635, -0.835765, -0.42892107, 0.3428175, -0.2418653, -0.27293172, -0.93113345, -1.1508341, -2.2524006, -0.6290012)
+
+[node name="chains3" parent="_Meshes/_background/chains" unique_id=1051867325 instance=ExtResource("5_de8hr")]
+transform = Transform3D(0.022354215, 0.055368453, -0.99821573, -0.78854334, 0.61475956, 0.016440332, 0.6145727, 0.7867689, 0.05740284, -2.389649, -2.1916218, 1.8206038)
+
+[node name="chains4" parent="_Meshes/_background/chains" unique_id=1744254646 instance=ExtResource("5_de8hr")]
+transform = Transform3D(0.5058751, -0.8221341, -0.26112366, 0.023102283, 0.31551853, -0.94863814, 0.86229724, 0.47385982, 0.17860614, -1.1974527, 0.12428063, 2.180414)
+
+[node name="foreboding_statue3" parent="_Meshes/_background" unique_id=1893705120 instance=ExtResource("6_k4ukw")]
+transform = Transform3D(-8.742278e-07, 0, -20, 0, 20, 0, 20, 0, -8.742278e-07, 50, -23.521, 0)
+
+[node name="foreboding_statue2" parent="_Meshes/_background" unique_id=1686700218 instance=ExtResource("6_k4ukw")]
+transform = Transform3D(-8.742278e-07, 0, 20, 0, 20, 0, -20, 0, -8.742278e-07, -50, -23.521, 0)
+
+[node name="foreboding_statue" parent="_Meshes/_background" unique_id=871737445 instance=ExtResource("6_k4ukw")]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -23.521, -49.049)
 
 [node name="FogVolume" type="FogVolume" parent="_Meshes/_background" unique_id=1903859230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -15.091671, -9.824375)
-size = Vector3(100, 20, 126.35181)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.783871, -9.824375)
+size = Vector3(100, 26.6156, 126.35181)
 material = SubResource("FogMaterial_7rp6n")
 
 [node name="_Collission" type="Node3D" parent="." unique_id=2118691187]
 visible = false
 
+[node name="CSGBox3D" type="CSGBox3D" parent="_Collission" unique_id=1804845828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04458618, 1.3441772, 25.511307)
+use_collision = true
+size = Vector3(6.6226196, 3.6883545, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Collission/CSGBox3D" unique_id=110635073]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.4789484, 0, -1.2853203)
+size = Vector3(3.5525055, 3.6883545, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="_Collission/CSGBox3D" unique_id=1812019796]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5500715, 0, -1.2853203)
+size = Vector3(3.5525055, 3.6883545, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Collission" unique_id=1208415213]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.04458618, 1.3441772, -25.442284)
+use_collision = true
+size = Vector3(6.6226196, 3.6883545, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_Collission/CSGBox3D2" unique_id=1609438707]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.4789484, 0, -1.2853203)
+size = Vector3(3.5525055, 3.6883545, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="_Collission/CSGBox3D2" unique_id=1239649722]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5500715, 0, -1.2853203)
+size = Vector3(3.5525055, 3.6883545, 1)
+
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_Collission" unique_id=1624147061]
 navigation_mesh = SubResource("NavigationMesh_to8yd")
-
-[node name="Floor_collision" type="CSGCylinder3D" parent="_Collission/NavigationRegion3D" unique_id=1417404747]
-use_collision = true
-radius = 20.0
-sides = 16
-
-[node name="CSGBox3D" type="CSGBox3D" parent="_Collission/NavigationRegion3D/Floor_collision" unique_id=1926622422]
-size = Vector3(6, 2, 50)
-
-[node name="Pillars_R" type="CSGCylinder3D" parent="_Collission/NavigationRegion3D/Floor_collision" unique_id=1584159793]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 0, 10)
-operation = 2
-use_collision = true
-radius = 1.5
-height = 20.0
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Collission/NavigationRegion3D/Floor_collision/Pillars_R" unique_id=156678312]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
-use_collision = true
-radius = 1.5
-height = 20.0
-
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Collission/NavigationRegion3D/Floor_collision/Pillars_R" unique_id=1543894201]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
-use_collision = true
-radius = 1.5
-height = 20.0
-
-[node name="Pillars_L" type="CSGCylinder3D" parent="_Collission/NavigationRegion3D/Floor_collision" unique_id=737174598]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -10)
-operation = 2
-use_collision = true
-radius = 1.5
-height = 20.0
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Collission/NavigationRegion3D/Floor_collision/Pillars_L" unique_id=964551892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
-use_collision = true
-radius = 1.5
-height = 20.0
-
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Collission/NavigationRegion3D/Floor_collision/Pillars_L" unique_id=108094986]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
-use_collision = true
-radius = 1.5
-height = 20.0
-
-[node name="StaticBody3D" type="StaticBody3D" parent="_Collission" unique_id=105951012]
-
-[node name="CSGBox3D" type="CSGBox3D" parent="_Collission/StaticBody3D" unique_id=1804845828]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04458618, 1.3441772, 25.511307)
-visible = false
-use_collision = true
-size = Vector3(6.6226196, 3.6883545, 1)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="_Collission/StaticBody3D/CSGBox3D" unique_id=110635073]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.4789484, 0, -1.2853203)
-size = Vector3(3.5525055, 3.6883545, 1)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="_Collission/StaticBody3D/CSGBox3D" unique_id=1812019796]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5500715, 0, -1.2853203)
-size = Vector3(3.5525055, 3.6883545, 1)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="_Collission/StaticBody3D" unique_id=1208415213]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.04458618, 1.3441772, -25.442284)
-visible = false
-use_collision = true
-size = Vector3(6.6226196, 3.6883545, 1)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="_Collission/StaticBody3D/CSGBox3D2" unique_id=1609438707]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.4789484, 0, -1.2853203)
-size = Vector3(3.5525055, 3.6883545, 1)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="_Collission/StaticBody3D/CSGBox3D2" unique_id=1239649722]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.5500715, 0, -1.2853203)
-size = Vector3(3.5525055, 3.6883545, 1)
-
-[node name="_Enemies" type="Node3D" parent="." unique_id=374530737]
-
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1627197911]
-transform = Transform3D(0.101188295, -0.9710072, -0.21657759, 0.72353196, -0.0775907, 0.6859163, -0.6828341, -0.22610754, 0.69470346, 8.871864, 13.291288, 2.2848644)
-light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
-light_energy = 0.9
-shadow_enabled = true
-shadow_opacity = 0.79
-shadow_blur = 2.0
-directional_shadow_mode = 0
