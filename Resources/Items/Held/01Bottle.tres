@@ -8,19 +8,12 @@
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_pmn4d"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Script" path="res://Scripts/Strategies/velocity_damage_strategy.gd" id="velocity_damage"]
 
 [sub_resource type="Resource" id="Resource_dam1g"]
 script = ExtResource("4_pmn4d")
 min_value = 2.0
 max_value = 5.0
-metadata/_custom_type_script = "uid://wv63wty38srp"
-
-[sub_resource type="Resource" id="Resource_3lfxg"]
-script = ExtResource("4_pmn4d")
-stat = &"life_steal"
-min_value = 0.1
-max_value = 0.5
-step = 0.1
 metadata/_custom_type_script = "uid://wv63wty38srp"
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
@@ -35,7 +28,7 @@ defence = 0.0
 crit_chance = 0.0
 crit_multi = 0.0
 iframes = 0.0
-life_steal = 0.1
+life_steal = 0.0
 cash_gain = 0.0
 stance = 0.0
 windup_time = 0.0
@@ -54,16 +47,22 @@ script = ExtResource("7_pmn4d")
 placements = Array[ExtResource("6_th8pv")]([SubResource("Resource_q0pye")])
 metadata/_custom_type_script = "uid://blb81wxac0i2g"
 
+[sub_resource type="Resource" id="VelocityDamage_hit"]
+script = ExtResource("velocity_damage")
+speed_per_bonus = 12.0
+bonus_damage = 1.0
+
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 8
 visual_profile = SubResource("Resource_qj2ak")
 id = "13"
 item_name = "Bottle"
-description = "Something to keep you going."
+description = "On-hit: Deal bonus damage based on the travel-speed of the attack.
+\"Only for the fastest out there\""
 model = ExtResource("2_pmn4d")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("VelocityDamage_hit")])
 loot_tags = Array[StringName]([&"treasure", &"held"])
-stat_rolls = Array[ExtResource("4_pmn4d")]([SubResource("Resource_dam1g"), SubResource("Resource_3lfxg")])
+stat_rolls = Array[ExtResource("4_pmn4d")]([SubResource("Resource_dam1g")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

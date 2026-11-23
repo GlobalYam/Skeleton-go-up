@@ -34,7 +34,8 @@ func fill() -> void:
 	current_health = stats.total.max_health
 	health_changed.emit(current_health, stats.total.max_health)
 
-func take_damage(amount: float) -> void:
+## stance_multiplier scales how much the hit counts towards a stagger, such as 5 for a critical hit
+func take_damage(amount: float, stance_multiplier: float = 1.0) -> void:
 	if is_dead():
 		return
 	current_health = current_health - amount
@@ -55,7 +56,7 @@ func take_damage(amount: float) -> void:
 		return
 	
 	# Hits smaller than the stance add up until they are enough to stagger
-	_stance_damage += amount
+	_stance_damage += amount * stance_multiplier
 	if _stance_damage >= stats.total.stance:
 		_stance_damage = 0.0
 		staggered.emit()

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="2_icon"]
+[ext_resource type="PackedScene" path="res://Scenes/Items/Armor/Head/crown.tscn" id="3_model"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="4_placement"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="5_profile"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Script" path="res://Scripts/Strategies/cash_on_hit_strategy.gd" id="cash_on_hit"]
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("stat_bonus_strategy")
+attack = -1.0
+
+[sub_resource type="Resource" id="CashOnHit"]
+script = ExtResource("cash_on_hit")
+cash_per_hit = 1
+
+[sub_resource type="Resource" id="Placement_head"]
+script = ExtResource("4_placement")
+equipment_slot = 2
+socket_name = &"SocketHead"
+world_offset = Vector3(0, 0.08, 0)
+
+[sub_resource type="Resource" id="Profile_head"]
+script = ExtResource("5_profile")
+placements = Array[ExtResource("4_placement")]([SubResource("Placement_head")])
+
+[resource]
+script = ExtResource("1_equip")
+equipment_slot_type = 2
+visual_profile = SubResource("Profile_head")
+id = "19"
+item_name = "Crown"
+description = "On-hit: Gain 1 cash for every enemy hit.
+\"Heavy is the head that wears the crown\""
+model = ExtResource("3_model")
+icon = ExtResource("2_icon")
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("CashOnHit")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])

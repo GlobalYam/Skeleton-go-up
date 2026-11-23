@@ -21,6 +21,16 @@ extends CharacterBody3D
 @export var area_radius: float = 1.0
 @export_group("")
 
+## Gives this character a new stack of a temporary buff, see BuffData. The BuffComponent that runs
+## buffs is added the first time, so no character scene needs one
+func apply_buff(buff: BuffData) -> void:
+	var buffs := BuffComponent.find_on(self)
+	if buffs == null:
+		buffs = BuffComponent.new()
+		buffs.name = "BuffComponent"
+		add_child(buffs)
+	buffs.apply(buff)
+
 ## The death effect every character uses unless its scene picks another. Loaded when needed, not
 ## preloaded: preloading it here would make Character depend on itself through the effect's script
 const DEFAULT_DEATH_EFFECT := "res://Scenes/Dynamics/death_burst.tscn"
