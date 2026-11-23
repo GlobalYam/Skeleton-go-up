@@ -9,6 +9,7 @@
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="7_iokde"]
 [ext_resource type="PackedScene" uid="uid://cwqkt6n62onxr" path="res://Assets/3D/asset_scenes/pillar_destroyed.tscn" id="7_w8grq"]
 [ext_resource type="PackedScene" uid="uid://bblnm2x1ovfo2" path="res://Assets/3D/asset_scenes/chain_wall_holder.tscn" id="8_ad62n"]
+[ext_resource type="PackedScene" uid="uid://dwmyomtitm2yt" path="res://Assets/3D/asset_scenes/oublietteGrate_brokenBricks.tscn" id="8_hhtng"]
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="8_qoytf"]
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="9_hqb26"]
 [ext_resource type="PackedScene" uid="uid://clkqoynr058e6" path="res://Assets/3D/asset_scenes/judasCradle.tscn" id="12_mp6os"]
@@ -33,7 +34,7 @@ script = ExtResource("1_ntcvt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_pi100")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.3552761)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0343764, 0.5, -8.480015)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.254836)
@@ -81,23 +82,26 @@ mesh = SubResource("BoxMesh_5mp0i")
 
 [node name="tortureDevices" type="Node3D" parent="_meshes/_props" unique_id=1195246828]
 
-[node name="oublietteGrate" parent="_meshes/_props/tortureDevices" unique_id=1396955102 instance=ExtResource("15_s0xhf")]
-transform = Transform3D(0.98149717, 0, 0.19147667, 0, 1, 0, -0.19147667, 0, 0.98149717, 3.0215816, 0.0023306496, 3.1451573)
+[node name="oublietteGrate_brokenBricks" parent="_meshes/_props/tortureDevices" unique_id=773000204 instance=ExtResource("8_hhtng")]
+transform = Transform3D(0.9298243, 0, 0.36800373, 0, 1, 0, -0.36800373, 0, 0.9298243, 2.9710195, 0.010575287, 2.9275053)
 
-[node name="oublietteGrate2" parent="_meshes/_props/tortureDevices" unique_id=1209974995 instance=ExtResource("15_s0xhf")]
-transform = Transform3D(0.54242337, 0, 0.8401054, 0, 1, 0, -0.8401054, 0, 0.54242337, 4.626652, 0.0046612993, -2.9537349)
-
-[node name="oublietteGrate3" parent="_meshes/_props/tortureDevices" unique_id=1288086708 instance=ExtResource("15_s0xhf")]
-transform = Transform3D(-0.22942999, 0, 0.97332543, 0, 1, 0, -0.97332543, 0, -0.22942999, 1.1987853, 0.006991949, -1.8884147)
+[node name="oublietteGrate_brokenBricks2" parent="_meshes/_props/tortureDevices" unique_id=436257729 instance=ExtResource("8_hhtng")]
+transform = Transform3D(-0.9662173, 0, -0.25772756, 0, 1, 0, 0.25772756, 0, -0.9662173, 2.635244, 0.021150574, -3.2627513)
 
 [node name="judasCradle" parent="_meshes/_props/tortureDevices" unique_id=619312345 instance=ExtResource("12_mp6os")]
-transform = Transform3D(0.68520224, 0, 0.9851385, 0, 1.1999999, 0, -0.9851385, 0, 0.68520224, 1.124714, 0, 2.6904657)
+transform = Transform3D(0.885311, 0, 0.810077, 0, 1.2, 0, -0.810077, 0, 0.885311, 0.6316787, 0, 2.2003856)
 
 [node name="judasCradle2" parent="_meshes/_props/tortureDevices" unique_id=929361972 instance=ExtResource("12_mp6os")]
 transform = Transform3D(1.190663, 0, -0.1494041, 0, 1.1999999, 0, 0.1494041, 0, 1.190663, 7.0502543, 0, 5.9763117)
 
 [node name="judasCradle3" parent="_meshes/_props/tortureDevices" unique_id=1135933669 instance=ExtResource("12_mp6os")]
-transform = Transform3D(1.114989, 0, 0.44362098, 0, 1.2, 0, -0.44362098, 0, 1.114989, 4.9675584, -2.3841858e-07, -7.8339725)
+transform = Transform3D(1.114989, 0, 0.44362098, 0, 1.2, 0, -0.44362098, 0, 1.114989, -2.4165916, -2.3841858e-07, -6.986078)
+
+[node name="judasCradle4" parent="_meshes/_props/tortureDevices" unique_id=1534483493 instance=ExtResource("12_mp6os")]
+transform = Transform3D(1.0020597, 0, -1.0341551, 0, 1.4399998, 0, 1.0341551, 0, 1.0020597, 8.35566, -5.2452083e-07, -9.406717)
+
+[node name="oublietteGrate" parent="_meshes/_props/tortureDevices" unique_id=1396955102 instance=ExtResource("15_s0xhf")]
+transform = Transform3D(-0.18778986, 0, 0.9822094, 0, 1, 0, -0.9822094, 0, -0.18778986, 5.2761307, 0.028210033, -0.7546147)
 
 [node name="pillars" type="Node3D" parent="_meshes/_props" unique_id=497790516]
 
@@ -161,10 +165,10 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1
 transform = Transform3D(0.9888737, 0, -0.14875704, 0, 1, 0, 0.14875704, 0, 0.9888737, 1.4946821, -4.7683716e-07, -1.624382)
 
 [node name="stool2" parent="_meshes/_props/misc" unique_id=1657654627 instance=ExtResource("14_hhtng")]
-transform = Transform3D(0.6080227, 0, -0.79391974, 0, 1, 0, 0.79391974, 0, 0.6080227, 3.1296847, 0, 3.3217525)
+transform = Transform3D(0.6080227, 0, -0.79391986, 0, 1, 0, 0.79391986, 0, 0.6080227, 3.5978224, 0, 2.6558452)
 
 [node name="halberd" parent="_meshes/_props/misc" unique_id=583306944 instance=ExtResource("15_ees8v")]
-transform = Transform3D(0.5876123, 0.8091382, 0.002712796, -1.15710025e-10, -0.00335268, 0.99999434, 0.8091427, -0.5876088, -0.0019700748, 1.7766905, 0.041398853, 3.3673887)
+transform = Transform3D(0.5876123, 0.8091382, 0.0027127964, -1.15710025e-10, -0.00335268, 0.99999434, 0.8091427, -0.5876088, -0.0019700748, 2.2448277, 0.041398853, 2.701481)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 
