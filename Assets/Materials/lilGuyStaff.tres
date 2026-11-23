@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bw5o753r77qn3"]
+
+[ext_resource type="Texture2D" uid="uid://dg4u68sfxa0vw" path="res://Assets/3D/import/LilGuy/lilguy_Staff_BaseColor.png" id="1_bfsrq"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.178
+alpha_antialiasing_mode = 2
+alpha_antialiasing_edge = 0.45
+cull_mode = 2
+shading_mode = 0
+specular_mode = 2
+albedo_texture = ExtResource("1_bfsrq")
+texture_filter = 2
