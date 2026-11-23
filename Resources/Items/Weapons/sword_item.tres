@@ -68,4 +68,5 @@ model = ExtResource("2_76lde")
 icon = ExtResource("3_icon")
 strategies = Array[ExtResource("4_b8dhw")]([SubResource("Resource_ghpvq")])
 loot_tags = Array[StringName]([&"treasure", &"weapon"])
+loot_weight = 0.1
 stat_rolls = Array[ExtResource("4_76lde")]([SubResource("Resource_xdpe2"), SubResource("Resource_ou5wd")])

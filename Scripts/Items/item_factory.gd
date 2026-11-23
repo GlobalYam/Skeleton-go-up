@@ -68,7 +68,14 @@ static func pick_room_items(room: RoomData, count: int, rng: RandomNumberGenerat
 	
 	if not room.loot_tags.is_empty():
 		var pool = ItemRegistery.get_pool(room.loot_tags, room.loot_tags_match_all)
-		return ItemRegistery.pick_weighted(pool, count, roll_rng, room.loot_exclude_ids)
+		# Items for the player's empty slots first; the rest of the offers from the whole pool
+		var picks := ItemRegistery.pick_weighted(_for_empty_slots(pool), count, roll_rng, room.loot_exclude_ids)
+		if picks.size() < count:
+			var excluded: Array[String] = room.loot_exclude_ids.duplicate()
+			for item in picks:
+				excluded.append(item.id)
+			picks.append_array(ItemRegistery.pick_weighted(pool, count - picks.size(), roll_rng, excluded))
+		return picks
 	
 	var copy: Array[ItemData] = []
 	for item in room.loot_table:
@@ -86,4 +93,21 @@ static func pick_room_items(room: RoomData, count: int, rng: RandomNumberGenerat
 	var out: Array[ItemData] = []
 	for i in mini(count, copy.size()):
 		out.append(copy[i]) 
+	return out
+
+## The items in pool that go in a slot the player has nothing in. Empty if there is no player.
+## Weapons are left out even when the hand is empty (bare-handed players), so they stay rare: they
+## only come from the whole pool, at their low loot_weight
+static func _for_empty_slots(pool: Array[ItemData]) -> Array[ItemData]:
+	var out: Array[ItemData] = []
+	var tree := Engine.get_main_loop() as SceneTree
+	var player := tree.get_first_node_in_group("player") as Player if tree != null else null
+	if player == null or player.inventory_manager == null:
+		return out
+	for item in pool:
+		var equipment := item as EquipmentData
+		if equipment == null or item is WeaponItemData:
+			continue
+		if player.inventory_manager.get_equipped_item(equipment.equipment_slot_type) == null:
+			out.append(item)
 	return out
