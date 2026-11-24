@@ -20,46 +20,33 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y4npk"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qs8b8"]
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v1dxe"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tbpkd"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4tbso"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_erfay"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sgx3v"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_msvk5"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5n087"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_va4p5"]
+switch_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sernb"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_g1hsf"]
 switch_mode = 2
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sww1x"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_msvk5"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i3nyy"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kmh6d"]
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_va4p5"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qg6w6"]
 
 [resource]
-states/End/position = Vector2(898, 101)
+states/End/position = Vector2(810, 107)
 states/Start/position = Vector2(103, 107)
 states/attack/node = SubResource("AnimationNodeAnimation_qh4cg")
-states/attack/position = Vector2(743, -36)
+states/attack/position = Vector2(484, -30)
 states/die_start/node = SubResource("AnimationNodeAnimation_2rae2")
-states/die_start/position = Vector2(743, 101)
+states/die_start/position = Vector2(587, 107)
 states/hurt/node = SubResource("AnimationNodeAnimation_mcmh0")
-states/hurt/position = Vector2(488, 186)
+states/hurt/position = Vector2(343, 213)
 states/idle/node = SubResource("AnimationNodeAnimation_hs42t")
 states/idle/position = Vector2(349, 107)
 states/move/node = SubResource("AnimationNodeAnimation_7b2f5")
-states/move/position = Vector2(488, -36)
-transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_8354r"), "idle", "move", SubResource("AnimationNodeStateMachineTransition_y4npk"), "hurt", "die_start", SubResource("AnimationNodeStateMachineTransition_qs8b8"), "idle", "die_start", SubResource("AnimationNodeStateMachineTransition_v1dxe"), "attack", "die_start", SubResource("AnimationNodeStateMachineTransition_tbpkd"), "move", "hurt", SubResource("AnimationNodeStateMachineTransition_4tbso"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_erfay"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_sgx3v"), "move", "attack", SubResource("AnimationNodeStateMachineTransition_5n087"), "die_start", "End", SubResource("AnimationNodeStateMachineTransition_sernb"), "hurt", "move", SubResource("AnimationNodeStateMachineTransition_sww1x"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_msvk5"), "attack", "move", SubResource("AnimationNodeStateMachineTransition_i3nyy"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_kmh6d"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_va4p5")]
-graph_offset = Vector2(-227, -139)
+states/move/position = Vector2(266, -30)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_8354r"), "idle", "move", SubResource("AnimationNodeStateMachineTransition_y4npk"), "idle", "die_start", SubResource("AnimationNodeStateMachineTransition_v1dxe"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_erfay"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_msvk5"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_va4p5"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_g1hsf"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_qg6w6")]
+graph_offset = Vector2(-258, -76)
