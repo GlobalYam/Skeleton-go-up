@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://78k3kt57kibb"]
+
+[ext_resource type="PackedScene" uid="uid://ctyl4ogtf5evy" path="res://Assets/3D/import/Gear/Hats/scythianHat.glb" id="1_fjht4"]
+
+[node name="Node3D" type="Node3D" unique_id=593774679]
+
+[node name="scythianHat" parent="." unique_id=999040201 instance=ExtResource("1_fjht4")]

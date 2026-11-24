@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cn34pkv1quw2t"]
+
+[ext_resource type="PackedScene" uid="uid://kkwa7qxyqtqs" path="res://Assets/3D/import/Gear/Hats/conehat.glb" id="1_e7h7h"]
+
+[node name="Node3D" type="Node3D" unique_id=814265408]
+
+[node name="conehat" parent="." unique_id=346940443 instance=ExtResource("1_e7h7h")]
