@@ -6,9 +6,6 @@
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_6yuai"]
-size = Vector3(2, 0.001, 2)
-
 [sub_resource type="BoxMesh" id="BoxMesh_akqfp"]
 size = Vector3(2.3457031, 0.24316406, 1.668457)
 
@@ -22,13 +19,6 @@ material_override = ExtResource("2_24jfw")
 transparency = 1.0
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_ae80x")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="portal" unique_id=199918963]
-visible = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="portal/StaticBody3D" unique_id=20666540]
-visible = false
-shape = SubResource("BoxShape3D_6yuai")
 
 [node name="box_placeholder" type="MeshInstance3D" parent="." unique_id=1560713230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0, -0.11974013, -2.9440403)
