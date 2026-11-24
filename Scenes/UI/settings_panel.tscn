@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://dji6d3lf3usvk"]
+
+[ext_resource type="Texture2D" uid="uid://dig0tdpj0u358" path="res://Assets/2D/UI/modular_pieces/combined.png" id="1_ay4m8"]
+[ext_resource type="Theme" uid="uid://ct4uhkycad72s" path="res://settings_theme.tres" id="1_fov5j"]
+
+[node name="SettingsPanel" type="Control" unique_id=1379839250]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_fov5j")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=744122700]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3237847
+anchor_top = 0.108024694
+anchor_right = 0.6736111
+anchor_bottom = 0.8919753
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ay4m8")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect" unique_id=87766313]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect/MarginContainer" unique_id=702132744]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1908773915]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="AudioLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=188666583]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Audio"
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=668308195]
+layout_mode = 2
+text = "Master"
+horizontal_alignment = 1
+
+[node name="MasterScroll" type="HScrollBar" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1910056972]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="SFXLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1576672321]
+layout_mode = 2
+text = "SFX"
+horizontal_alignment = 1
+
+[node name="SFXScroll" type="HScrollBar" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=136545361]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="MusicLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1983636225]
+layout_mode = 2
+text = "Music"
+horizontal_alignment = 1
+
+[node name="MusicScroll" type="HScrollBar" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1244562083]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="GraphicsLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=2024103647]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Graphics"
+horizontal_alignment = 1
+
+[node name="FullscreenLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=838569520]
+layout_mode = 2
+text = "Fullscreen"
+horizontal_alignment = 1
+
+[node name="FullscreenCheck" type="CheckBox" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=122962876]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PixelLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1032943407]
+layout_mode = 2
+text = "Pixel Filter"
+horizontal_alignment = 1
+
+[node name="PixelCheck" type="CheckBox" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1667622438]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RenderLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1987643890]
+layout_mode = 2
+text = "Render Resolution"
+horizontal_alignment = 1
+
+[node name="RenderScroll" type="HScrollBar" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=853733756]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="ResetButton" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1979417139]
+layout_mode = 2
+text = "reset settings"
