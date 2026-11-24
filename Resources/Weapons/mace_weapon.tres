@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
 [ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_d1xfa"]
+[ext_resource type="Script" path="res://Scripts/Strategies/spikes_on_crit_strategy.gd" id="3_spikes"]
+
+[sub_resource type="Resource" id="Spikes_on_crit"]
+script = ExtResource("3_spikes")
 
 [resource]
 script = ExtResource("1_weapon")
@@ -11,4 +15,5 @@ damage = 4.0
 attack_size = Vector2(4.5, 4.5)
 attack_distance = 2.0
 attack_velocity = 1.5
-recovery_time = 1.85
+recovery_time = 1.5
+strategies = Array[ExtResource("2_d1xfa")]([SubResource("Spikes_on_crit")])

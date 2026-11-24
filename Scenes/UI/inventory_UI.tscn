@@ -266,6 +266,7 @@ text = "unequip"
 
 [node name="LiveModelsToggle" type="CheckButton" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=197456321]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme = ExtResource("10_xja2p")
 text = "Equipment models"

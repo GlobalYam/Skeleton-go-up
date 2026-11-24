@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://c7ik5le1dfuii" path="res://Scripts/Items/Weapons/base_weapon.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dq5okmmjnnugp" path="res://Assets/3D/import/Gear/Hats/strawhat.glb" id="2_model"]
+
+[node name="StrawHat" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="strawhat" parent="Model" instance=ExtResource("2_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005, -1.5755, 0.0110)
+
+[node name="Handle" type="Marker3D" parent="."]

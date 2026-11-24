@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d6de1skixqyj" path="res://Scripts/Effects/particle_emitter.gd" id="1_emitter"]
+[ext_resource type="Texture2D" uid="uid://ca4vj8r6s8r8h" path="res://Assets/2D/Effects/crackle-Sheet.png" id="2_crackle"]
+
+[sub_resource type="ParticleProcessMaterial" id="Process_burst"]
+emission_shape = 1
+emission_sphere_radius = 0.4
+direction = Vector3(0, 1, 0)
+spread = 140.0
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+gravity = Vector3(0, -0.5, 0)
+damping_min = 1.5
+damping_max = 2.5
+scale_min = 0.5
+scale_max = 0.9
+color = Color(1, 0.85, 0.1, 0.9)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Material_burst"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_crackle")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Quad_burst"]
+material = SubResource("Material_burst")
+size = Vector2(0.6, 0.6)
+
+[node name="CritCrackle" type="GPUParticles3D"]
+emitting = false
+amount = 8
+lifetime = 0.6
+one_shot = true
+speed_scale = 3.0
+explosiveness = 1.0
+randomness = 0.5
+process_material = SubResource("Process_burst")
+draw_pass_1 = SubResource("Quad_burst")
+script = ExtResource("1_emitter")
+mode = 1
+area_radius = 0.4

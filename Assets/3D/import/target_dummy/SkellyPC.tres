@@ -9,6 +9,6 @@ diffuse_mode = 3
 albedo_texture = ExtResource("1_nkpvi")
 metallic = 1.0
 emission_enabled = true
-emission_energy_multiplier = 0.2
+emission_energy_multiplier = 0.7
 emission_texture = ExtResource("1_nkpvi")
 texture_filter = 2

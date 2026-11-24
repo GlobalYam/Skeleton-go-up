@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://flhve1ly83v7"]
+
+[ext_resource type="PackedScene" uid="uid://dg5f1pnmm1xl" path="res://Assets/3D/import/Gear/Shoes/chucks.glb" id="1_0auch"]
+
+[node name="chucks" unique_id=29906714 instance=ExtResource("1_0auch")]

@@ -10,11 +10,24 @@ const WORLD_LAYER := 1
 ## Seconds before the attack removes itself. Can be changed after spawning
 @export var lifetime := 0.25
 @export var damage := 1.0
+## Percent chance (10 is 10%) that a hit is a critical hit: double damage and a yellow crackle on
+## the target. The weapon sets it from the wielder's crit_chance stat
+@export var crit_chance := 0.0
+
+## How many times more a critical hit counts towards staggering the target than a normal hit
+const CRIT_STANCE_MULTIPLIER := 5.0
+const CRIT_EFFECT: PackedScene = preload("res://Scenes/Dynamics/crit_crackle.tscn")
 
 # Set by the weapon on spawn: the character that made this attack, never damaged by it
 var source: Character
 # Set by the weapon on spawn: the wielder's velocity + the attack's own forward speed
 var velocity := Vector3.ZERO
+## Set by the weapon on spawn: seconds between the wielder's attacks (Weapon.get_cooldown()), for
+## strategies that care how fast the wielder attacks, such as SlowAttackDamageStrategy
+var cooldown := 0.0
+## Whether the hit being dealt right now is a critical hit. Set in on_hit before the strategies'
+## modify_hit_damage run, for on-crit effects such as the Mace's spikes
+var is_crit_hit := false
 ## Width and length in metres, hitbox and swing alike. Zero keeps the scene's own size.
 ## Can be changed after spawning, for example by an attack strategy
 var size := Vector2.ZERO:
@@ -61,10 +74,26 @@ func on_hit(target: Node3D) -> void:
 	var health := HealthComponent.find_on(target)
 	if health == null:
 		return
+	
 	var hit_damage := damage
+	var stance_multiplier := 1.0
+	is_crit_hit = false
+	
+	if crit_chance > 0.0 and randf() * 100.0 < crit_chance:
+		hit_damage *= 2
+		stance_multiplier = CRIT_STANCE_MULTIPLIER
+		is_crit_hit = true
+		# Anything with health is a Character (enemies, the player, props), but checked to be safe
+		var character := target as Character
+		if character != null:
+			var emitter := ParticleEmitter.spawn(CRIT_EFFECT, character)
+			if emitter != null:
+				emitter.global_position = character.get_visual_center()
+
 	for strategy in strategies:
 		hit_damage = strategy.modify_hit_damage(self, target, hit_damage)
-	health.take_damage(hit_damage)
+	# Never below 0: a negative attack bonus (the Crown's -1) must not heal the target
+	health.take_damage(maxf(hit_damage, 0.0), stance_multiplier)
 
 func _on_body_entered(body: Node3D) -> void:
 	if _is_world(body):

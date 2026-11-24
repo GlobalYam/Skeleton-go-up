@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://d2qkafu0aok8v"]
+
+[ext_resource type="PackedScene" uid="uid://crfrofqbme7lf" path="res://Assets/3D/import/Gear/Hats/wizardhat2.glb" id="1_uql2m"]
+
+[node name="wizardhat22" unique_id=757037915 instance=ExtResource("1_uql2m")]

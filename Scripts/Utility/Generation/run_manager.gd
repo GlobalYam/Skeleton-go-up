@@ -17,6 +17,12 @@ var previous_room: RoomData
 
 var is_run_active: bool = false
 
+## Whether the run going on has cleared a boss room. Set by BaseRoom.on_room_cleared()
+var boss_cleared_this_run: bool = false
+## Whether the last run that ended cleared a boss room. The hub's reward chest is only there then.
+## Kept in memory only, not saved: after a restart it is false until a run clears a boss
+var last_run_cleared_boss: bool = false
+
 # Post-boss treasure handling
 var is_in_post_boss_treasure: bool = false
 var post_boss_treasures_left: int = 0
@@ -40,6 +46,7 @@ func start_new_run() -> void:
 	current_room = null
 	previous_room = null
 	is_run_active = true
+	boss_cleared_this_run = false
 	_reset_transition_state()
 	var start_rooms = _get_rooms_by_type(RoomData.RoomType.COMBAT)
 	if start_rooms.is_empty():
@@ -49,6 +56,11 @@ func start_new_run() -> void:
 
 ## Ends the run and sends the player back to the hub, by reloading the scene the game started in
 func end_run() -> void:
+	# Only once per run: the death state calls end_run() every frame until the scene reloads, and a
+	# second call would overwrite the flag with false
+	if is_run_active:
+		last_run_cleared_boss = boss_cleared_this_run
+		boss_cleared_this_run = false
 	is_run_active = false
 	current_depth = 1
 	current_floor = 1

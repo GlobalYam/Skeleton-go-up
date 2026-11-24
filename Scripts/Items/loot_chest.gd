@@ -3,12 +3,30 @@ extends Node3D
 
 signal consumed
 
+## On for the hub's chest: it is only there when the last run cleared a boss room
+## (RunManager.last_run_cleared_boss), filled from hub_loot_room's loot settings. Otherwise hidden
+@export var hub_reward: bool = false
+## The room whose loot tags and choice count the hub chest uses (the treasure room)
+@export var hub_loot_room: RoomData
+
 var offers: Array[InventoryItem] = []
 var _claimed: bool = false
 
 @onready var interact_area: InteractComponent = $InteractComponent
 @onready var animation_tree: AnimationTree = \
 	$ChestVisual/AnimationPlayer/AnimationTree
+
+
+func _ready() -> void:
+	if not hub_reward:
+		return
+	if RunManager.last_run_cleared_boss and hub_loot_room != null:
+		var table := ItemFactory.pick_room_items(hub_loot_room, hub_loot_room.loot_choice_count)
+		if not table.is_empty():
+			setup(table, mini(table.size(), hub_loot_room.loot_choice_count))
+			return
+	hide()
+	interact_area.set_deferred("monitorable", false)
 
 
 func setup(items: Array[ItemData], count: int = 3) -> void:
@@ -42,6 +60,11 @@ func on_interact() -> void:
 	if _claimed or offers.is_empty():
 		return
 	AudioManager.play_audio_at_location(global_position, SoundEffect.SOUND_EFFECT_TYPE.CHEST_OPEN)
+
+	# Opening a chest heals the player to full
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player != null and player.health != null:
+		player.health.heal(player.stats.total.max_health)
 
 	var game_ui := get_tree().get_first_node_in_group("game_ui") as GameUI
 	if game_ui != null:

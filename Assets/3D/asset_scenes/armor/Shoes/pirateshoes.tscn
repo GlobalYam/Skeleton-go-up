@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://3mybtywp1eov"]
+
+[ext_resource type="PackedScene" uid="uid://brg8e0tev2fro" path="res://Assets/3D/import/Gear/Shoes/pirateshoes.glb" id="1_awtuf"]
+
+[node name="pirateshoes" unique_id=1313682749 instance=ExtResource("1_awtuf")]

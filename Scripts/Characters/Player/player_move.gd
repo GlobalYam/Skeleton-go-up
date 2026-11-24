@@ -13,7 +13,7 @@ func enter():
 func physics_update(_delta: float):
 	player.face_aim()
 	player.move()
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_pressed("attack"):
 		player.attack()
 	if player.velocity == Vector3.ZERO:
 		state_transitioned.emit(self, "playeridle")
