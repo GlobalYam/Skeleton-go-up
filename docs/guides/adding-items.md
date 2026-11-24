@@ -1,5 +1,8 @@
 # Adding an item
 
+> Not a programmer? Use [Adding items in the Godot editor](adding-items-in-the-editor.md)
+> instead: the same work as step-by-step clicks, with every strategy explained.
+
 This is the editor workflow for adding an item resource and making it
 obtainable. It covers the current per-instance random-stat system: an item can
 declare stat ranges, and chest/pickup instances roll their own values.
@@ -86,11 +89,11 @@ and [NP-048](../known-problems.md#np-048-room-and-item-registry-order-is-filesys
 
 1. In the FileSystem dock, duplicate the closest existing resource:
    - main-hand weapon: `Resources/Items/Weapons/sword_item.tres`;
-   - head armor: `Resources/Items/Armor/Head/02Helmet.tres`;
+   - head armor: `Resources/Items/Armor/Head/item_fedora.tres`;
    - chest/legs/shoes: the matching armor resource;
-   - held item: `Resources/Items/Held/01Bottle.tres`.
-2. Rename it with the folder's numbering pattern, for example
-   `Resources/Items/Armor/Head/04Crown.tres`.
+   - held item: `Resources/Items/Held/item_bottle.tres`.
+2. Name it `item_<name>.tres` (lowercase, `_` between words), for example
+   `Resources/Items/Armor/Head/item_crown.tres`. Weapons are `<name>_item.tres`.
 3. Open it and change every field in step 4, especially `id`.
 4. Save with **Ctrl+S**.
 
@@ -101,7 +104,7 @@ Duplicating keeps the correct script class and a known-good field layout.
 1. Right-click the target folder under `Resources/Items/`.
 2. Choose **Create New → Resource…**.
 3. Search for **EquipmentData**, **WeaponItemData**, or **ItemData**.
-4. Save as `<NN><Name>.tres`.
+4. Save as `item_<name>.tres`.
 5. Fill in the fields below.
 
 Do not save the resource outside `Resources/Items/`.
@@ -207,7 +210,7 @@ old saves while new instances roll 1–10.
 
 Worked example — Chestplate 1–10 max health:
 
-1. Open `Resources/Items/Armor/Chest/01Chestplate.tres`.
+1. Open `Resources/Items/Armor/Chest/item_chestplate.tres`.
 2. Under **Random Stats**, add a `StatRollRange` with:
    - `stat` = `max_health`
    - `min_value` = `1.0`
@@ -257,7 +260,7 @@ Nothing currently displays it. Adding quality labels is a separate UI change.
 ### Attack strategies: the Can as an example
 
 To change the attack itself, add an `AttackStrategy` to `strategies`. The Can
-(`Resources/Items/Held/02Can.tres`) has:
+(`Resources/Items/Held/item_can.tres`) has:
 
 | Entry | What it does |
 | --- | --- |
@@ -318,7 +321,10 @@ Keep using `loot_table` until the registry pool is implemented.
 
 ### C. Shop
 
-The hub shop is functional and spends saved `PlayerStats.cash`. To add an item:
+The hub's debug shopkeeper (`Shopkeeper` with `stock_every_item = true`, only visible while the
+debug menu is open) sells every item in `ItemRegistery` by itself, sorted by slot then name.
+`hub_stock.tres` now only sets prices: a listed item keeps its entry's price, any other costs
+`default_price` (5). To set a price:
 
 1. Open `Resources/Shop/hub_stock.tres`.
 2. Add a `ShopStockEntry` to `entries` and assign the item's `ItemData`.

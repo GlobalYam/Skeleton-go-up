@@ -1,0 +1,334 @@
+# Adding items in the Godot editor
+
+A step-by-step guide for adding a new item without writing code. Everything here is done in
+the Godot editor: the **FileSystem** dock (bottom left), the **Inspector** (right) and the
+**Scene** tabs at the top.
+
+You will:
+
+1. make the item's file by copying an existing item,
+2. fill in its name, slot, model and picture,
+3. give it **stat bonuses** (a `StatBonusStrategy`),
+4. optionally give it an **attack effect** such as a particle trail (an `AttackTrailStrategy`),
+5. put it somewhere the player can get it,
+6. test it.
+
+The programmer-facing details (save data, how the code reads items) are in
+[Adding an item](adding-items.md). You don't need them for this guide.
+
+> The screenshots show the Fedora and other existing items; your own item looks the same.
+
+---
+
+## Words used in this guide
+
+| Word | Meaning |
+| --- | --- |
+| **Item file** | A `.tres` file under `Resources/Items/`. One file is one item. The game finds every item file in that folder by itself; there is no list to add it to |
+| **Slot** | Where the item is worn: Head, Chest, Legs, Shoes, Main hand or Off-hand. One item per slot (hats will stack later) |
+| **Strategy** | One thing the item does while it is worn: "+2 max health", "attacks leave a trail", "attacks fly backwards". An item can have several. You pick them from a list in the Inspector; they are already written |
+| **Asset scene** | The 3D model of an item, a `.tscn` under `Assets/3D/asset_scenes/`. Made by the art side |
+
+---
+
+## 1. Make the item file
+
+The easiest and safest way is to copy an item that is close to the new one.
+
+1. In the **FileSystem** dock, open `Resources/Items/`. Items are sorted by slot:
+
+   | Folder | Items |
+   | --- | --- |
+   | `Armor/Head/` | Hats (Hat, Crown, Fedora, Straw hat, Wizard hat) |
+   | `Armor/Chest/` | Chestplate |
+   | `Armor/Legs/` | Belt, Skirt |
+   | `Armor/Shoes/` | Shoes, Boots |
+   | `Held/` | Off-hand items (Bottle, Can) |
+   | `Weapons/` | Main-hand weapons (see [Weapons](#weapons-are-different) first) |
+
+2. Right-click the item to copy, for example `Armor/Head/item_fedora.tres`, and choose
+   **Duplicate…**.
+3. Name the copy `item_` and the item's name in lowercase, with `_` between words, for
+   example `item_top_hat.tres`, and press **Duplicate**.
+4. Double-click the new file. Its settings open in the **Inspector**.
+
+![Duplicating an item in the FileSystem dock](images/adding-items/01-duplicate.png)
+
+> A copy has its own strategies: changing the copy never changes the original.
+> Always copy an item **file** (`.tres`). Don't create an item anywhere outside
+> `Resources/Items/`, or the game won't find it.
+
+---
+
+## 2. Fill in the basics
+
+With the new item open in the Inspector, change these fields. Everything else can stay as it
+was copied.
+
+![The item's fields in the Inspector](images/adding-items/02-inspector-basics.png)
+
+| Field | What to put |
+| --- | --- |
+| **ID** | A new number, written as text. **The next free one is `23`.** Never reuse an old number, even of a deleted item (1, 2, 4, 5, 6 and 7 are retired), because saved games remember items by this number. Tell the team which number you took |
+| **Item Name** | The name shown in the game, such as `Top hat` |
+| **Description** | The tooltip text. Say what the item does, then a funny line in quotes if you like |
+| **Model** | The item's asset scene. Drag it in from `Assets/3D/asset_scenes/armor/…` (or `Off-hand/`, `weapons/`). Scene names start with their slot: `hat_`, `chest_`, `legs_`, `shoes_`, `hand_` |
+| **Icon** | Only used if the item has no model. With a model, the game draws the item's picture from the model by itself |
+| **Equipment Slot Type** | Pick the slot from the dropdown: Head, Chest, Legs, Shoes, Off Hand. (Hand is for weapons) |
+| **Loot Pool → Loot Tags** | Where the item can drop. See [step 5](#5-let-the-player-get-the-item) |
+| **Loot Pool → Loot Weight** | How often it drops compared with other items. `1` is normal, `2` twice as often, `0` never |
+
+Press **Ctrl+S** to save.
+
+### About the model
+
+You don't place the model on the character by hand. The game puts it on the skeleton by
+itself:
+
+- **Chest, legs and shoes** follow the body when it moves, if the model has a rig (made in
+  Blender). Models without a rig yet sit still on the chest or hips.
+- **Hats** sit on top of the head using the `Bottom` point inside the hat scene. Every hat scene
+  needs a `Bottom` and a `Top` point (the art side adds these).
+- **Off-hand items** go in the left hand.
+
+If a model sits wrong on the character, the fix is in the asset scene, not in the item. Ask
+whoever made the model.
+
+---
+
+## 3. Give it stat bonuses (StatBonusStrategy)
+
+Most items change the player's stats. That is done with one **StatBonusStrategy**.
+
+1. In the Inspector, find **Strategies** and click it to open the list.
+
+   ![The Strategies list on an item](images/adding-items/03-strategies-list.png)
+
+2. If there is already a `StatBonusStrategy` in the list (copied items usually have one),
+   click it to open it and go to step 4.
+3. Otherwise click **Add Element**. A new empty row appears. Click **`<empty>`** on it: a list
+   of every strategy opens. Type `Stat` to shorten it and pick **StatBonusStrategy**. (Not
+   **StatStrategy**: that is the empty base the others are built on, and does nothing.)
+
+   ![Choosing New StatBonusStrategy](images/adding-items/04-new-stat-bonus.png)
+
+4. Click the new **StatBonusStrategy** to open it. It lists every stat at `0`.
+
+   ![The stats inside a StatBonusStrategy](images/adding-items/05-stat-bonus-fields.png)
+
+5. Type the amount for each stat the item changes. Leave the others at `0`. Negative numbers
+   work too, for a downside.
+6. **Ctrl+S**.
+
+### Which stats do something
+
+Only use these stats. The others are in the list but nothing in the game uses them yet.
+
+| Stat | What it does | Example |
+| --- | --- | --- |
+| **Max Health** | More bones (hit points) | `2` = 2 more health |
+| **Move Speed** | Walk faster. The player's base speed is 10 | `1` = 10% faster; `-1` = a bit slower |
+| **Attack** | Added to every hit's damage | `1` = +1 damage |
+| **Attack Speed** | Percent more attacks per second | `20` = 20% faster attacks |
+| **Attack Velocity** | How fast the swing flies forward (metres per second). Also makes it reach further | `10` = noticeably faster, longer reach |
+| **Attack Size** | Makes the swing bigger. The base is 1 | `0.2` = 20% bigger |
+| **Crit Chance** | Percent chance a hit is critical. A critical hit does double damage. The player starts at 10 | `10` = 10% more |
+| **Cash Gain** | Extra cash for every enemy killed | `1` = +1 cash per kill |
+| **Stance** | How much damage the player can take without flinching | `2` = small hits no longer stagger |
+
+**Not used yet:** Defence, Crit Multi, Iframes, Life Steal. **Windup Time** and **Recovery
+Time** only matter for enemies; a player's swing timing comes from the weapon.
+
+The inventory screen lists the stats that work. Equip the item and check that the number
+changed (see [Test it](#6-test-it)).
+
+### Random stats (optional)
+
+An item can roll a stat each time it drops, for example "1 to 10 max health". This is
+**Random Stats → Stat Rolls** in the Inspector:
+
+1. Click **Add Element**, then **`<empty>`** → pick **StatRollRange**.
+2. Open it and set:
+   - **Stat**: the stat's name in lowercase with underscores, such as `max_health` or
+     `attack_speed`;
+   - **Min Value** and **Max Value**: the range;
+   - **Step**: `1` for whole numbers, `0.5` for halves. Never `0`.
+3. **Ctrl+S**.
+
+The rolled number **replaces** the number in the StatBonusStrategy for that stat. It is not
+added on top. Items bought in the shop don't roll; items from chests do.
+
+---
+
+## 4. Give it an attack effect (strategies)
+
+Besides stats, an item can change the player's attacks. These are more strategies in the same
+**Strategies** list. You add them the same way: **Add Element** → **`<empty>`** → pick one.
+
+### Example: a particle trail (AttackTrailStrategy)
+
+The Can uses this: every swing leaves a crackle of particles behind it.
+
+1. In **Strategies**, click **Add Element**, then **`<empty>`** → pick **AttackTrailStrategy**.
+2. Click the new **AttackTrailStrategy** to open it.
+3. **Trail Scene**: drag in a trail scene from the FileSystem. The one that exists now is
+   `Scenes/Dynamics/crackle_trail.tscn`.
+4. **Offset**: where the trail sits compared with the attack. `(0, 1, 0)` is 1 metre up, the
+   height of the swing. Usually leave it.
+5. **Ctrl+S**.
+
+![An AttackTrailStrategy with the crackle trail](images/adding-items/06-trail-strategy.png)
+
+#### Making a different-looking trail
+
+A trail is a particle scene. To make a new one without code:
+
+1. Duplicate `Scenes/Dynamics/crackle_trail.tscn` (right-click → **Duplicate…**), for example
+   as `fire_trail.tscn`.
+2. Open it. Select the root node and change its look in the Inspector:
+   - **Process Material → Color**: the tint;
+   - **Draw Pass 1 → Material → Albedo → Texture**: the particle picture (a sprite sheet);
+   - **Amount** and **Lifetime**: how many particles and how long they stay.
+3. Keep these as they are, or the trail breaks:
+   - the **script** on the root node (`attack_trail.gd`), which makes it follow the attack;
+   - **Local Coords** turned **off**, so the particles stay behind as the attack moves.
+4. Save, and use the new scene as the item's **Trail Scene**.
+
+![The crackle trail's settings](images/adding-items/07-trail-scene.png)
+
+### The other attack effects
+
+These already exist and are used by current items. Add them the same way and set the
+numbers in the Inspector. Each one says which item uses it, so you can open that item to see
+an example.
+
+| Strategy | What it does | Settings | Used by |
+| --- | --- | --- | --- |
+| **AttackTrailStrategy** | Every attack leaves a particle trail | Trail Scene, Offset | Can |
+| **AttackShapeStrategy** | Changes how long attacks last and how big they are | Lifetime Multiplier (`5` = five times as long), Size (width and length in metres; `0, 0` keeps the weapon's) | Wizard hat |
+| **AttackGrowOnHitStrategy** | Each attack grows every time it hits something | Size Growth (`0.05` = 5% bigger per hit), Lifetime Bonus (seconds added per hit) | Belt |
+| **RandomTurnOnHitStrategy** | After a hit, the attack flies off in a random direction, so it can bounce between enemies | none | Wizard hat |
+| **ReverseAttackStrategy** | Attacks come out behind the player, flying the other way | none | Fedora |
+| **CashOnHitStrategy** | Cash for every enemy hit | Cash Per Hit | Crown |
+| **SlowAttackDamageStrategy** | Slow weapons hit harder, fast weapons softer | Reference Cooldown, Min Multiplier, Max Multiplier | Straw hat |
+| **VelocityDamageStrategy** | The faster the attack moves, the more damage (running into enemies counts) | Speed Per Bonus, Bonus Damage | Bottle |
+| **SpikesOnCritStrategy** | Critical hits burst spikes out of the enemy | Count, Spike Damage, Speed, … | Mace (built into the weapon) |
+| **OnHitBuffStrategy** | Each hit gives a short **buff**: to the player, or to the enemy hit | Buff (see below), Apply To Target | Skirt (player), Boots (enemy) |
+| **StatMultiplyStrategy** | Multiplies one stat instead of adding to it, such as `0.9` move speed for a 10% slow | Stat, Multiplier | inside the Boots' buff |
+
+### Buffs (OnHitBuffStrategy)
+
+A buff is a set of strategies that only lasts a few seconds. It is used for "on hit" effects:
+
+- **Skirt**: every hit makes the player attack faster for a short time.
+- **Boots**: every hit slows the enemy that was hit (**Apply To Target** is on).
+
+To set one up:
+
+1. Add an **OnHitBuffStrategy** to the item's Strategies and open it.
+2. **Buff**: click **`<empty>`** → pick **BuffData** and open it.
+3. **Duration**: seconds each buff lasts.
+4. The buff's own **Strategies**: add what the buff does, the same way as on an item. For
+   example a **StatBonusStrategy** with Attack Speed `30`, or a **StatMultiplyStrategy** with
+   Stat `move_speed` and Multiplier `0.9`.
+5. **Apply To Target**: on = the enemy that was hit gets the buff; off = the player gets it.
+
+Every hit adds one more copy of the buff, and copies stack with no limit. Keep the numbers
+small.
+
+![An OnHitBuffStrategy with its BuffData open](images/adding-items/08-buff.png)
+
+### Strategies you can't make yourself
+
+Every strategy above is a small script someone wrote. If you want an effect that is not in the
+list ("enemies explode", "heal on kill"), describe it to a programmer: once they add a
+strategy, it shows up in the **`<empty>`** list for everyone.
+
+---
+
+## 5. Let the player get the item
+
+A new item file does nothing until it is put somewhere. Pick one or more:
+
+### Treasure chests (by tags)
+
+The treasure room's chest offers random items that have the **`treasure`** tag.
+
+1. On the item, open **Loot Pool → Loot Tags**.
+2. Make sure it has `treasure` (copied items already do), plus the slot word (`head`,
+   `chest`, `legs`, `shoes`, `held`) and `armor` for armor. **Add Element** adds a tag; type it
+   in lowercase.
+3. **Loot Weight** sets how often it shows up compared with the others.
+4. **Ctrl+S**.
+
+That's all: the item can now drop from treasure chests.
+
+### The debug shop
+
+Every item is in the debug shop automatically: Mr. Bones in the hub sells everything in
+`Resources/Items/`. There is nothing to add. He only appears while the debug menu is open (see
+[Test it](#6-test-it)).
+
+A new item costs **5** cash there. To give it another price, open
+`Resources/Shop/hub_stock.tres`, click **Add Element** under **Entries** → **`<empty>`** → pick
+**ShopStockEntry**, open it, drag the item into **Item** and set **Price**.
+
+### Weapons are different
+
+Main-hand weapons are unlocked at the **weapon rack** in the hub. (A weapon with the
+`treasure` tag, like the Dagger, can also drop from chests.) A weapon needs two files: the item (`Resources/Items/Weapons/…_item.tres`) and its attack
+numbers (`Resources/Weapons/…_weapon.tres`: damage, size, speed). To add one, duplicate both
+files from an existing weapon (the Dagger is the simplest) and point the new item's **Weapon**
+field at the new weapon file. Then add it to `Resources/Shop/hub_weapon_rack.tres` the same way
+as a shop price (an entry with the weapon in **Item** and the unlock cost in **Price**). If you're unsure, ask a programmer to check the weapon file.
+
+---
+
+## 6. Test it
+
+### Quick test: buy it from the debug shop
+
+1. Save the item (**Ctrl+S**).
+2. Press **F5** to run the game, and start from the main menu. You begin in the hub.
+3. Press **0** to open the debug menu. Mr. Bones the shopkeeper appears in the hub.
+4. Walk to him, interact and choose **Browse wares**. Your item is in the list, sorted by slot.
+5. Buy it. It goes straight onto the character if its slot is free, otherwise into the bag.
+
+Run the game with **F5**, not **F6**: a level run on its own has no HUD, so the shop and the
+inventory don't open there.
+
+Need cash? Kill a few things in a run, or set a lower price for your item (see
+[The debug shop](#the-debug-shop)). Don't press **P** while the debug menu is open: it deletes
+your save.
+
+### What to check
+
+- The shop shows the item's picture (drawn from its model), name and stats.
+- Equipping it puts the model in the right place on the character.
+- **Inventory screen** (the stat list): the numbers changed by the right amounts.
+- Attack effects happen when you swing (trail, buff, …).
+- In a run, it can show up in a treasure chest (if it has the `treasure` tag).
+
+### If something is wrong
+
+| Problem | Check |
+| --- | --- |
+| The item is not in the debug shop | It is saved under `Resources/Items/` as `.tres`; **ID** is filled in and not used by another item |
+| Two items act as one, or one disappears | Two items have the same **ID** |
+| The pickup is invisible | **Model** is empty |
+| The model sits wrong on the character | The asset scene needs fixing (rig, or the hat's `Bottom` point). Ask the art side |
+| A stat does nothing | It is one of the stats that are not used yet (see the stat table) |
+| The trail doesn't appear | **Trail Scene** is empty, or the trail scene lost its script or has Local Coords on |
+| It never drops from chests | No `treasure` tag, or **Loot Weight** is `0` |
+
+---
+
+## Checklist
+
+- [ ] Item copied from a similar item and saved in the right `Resources/Items/` folder.
+- [ ] New **ID** (next free was `23`), told to the team.
+- [ ] **Item Name**, **Description**, **Model** and **Equipment Slot Type** set.
+- [ ] One **StatBonusStrategy** with only the stats that change.
+- [ ] Any attack effects added and their settings filled in.
+- [ ] `treasure` tag, so the player can find it in chests.
+- [ ] Bought from the debug shop and tested in a full run (F5).

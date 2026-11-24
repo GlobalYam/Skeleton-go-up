@@ -68,6 +68,8 @@ work, not a current-state checklist.
 - **[Adding an item](guides/adding-items.md)** — item/equipment/weapon resources,
   IDs, icons, models, random stat ranges, explicit loot tables, the scaffolded
   tag pools, and save compatibility.
+- **[Adding items in the Godot editor](guides/adding-items-in-the-editor.md)** — the same for
+  non-programmers: clicks in the editor, stat bonuses, trails and the other strategies.
 - **[Chest-first inventory and shop runbook](guides/shop-inventory-and-chest-loot.md)** —
   a historical design runbook; treasure chest and hub shop features are now
   implemented, while additional inventory changes remain proposed.
@@ -131,6 +133,7 @@ is no final win screen.
 | [Developer notes](kaspers-notes.md) | What did the original author observe? |
 | [Adding a room](guides/adding-rooms.md) | How do I add a complete new room? |
 | [Adding an item](guides/adding-items.md) | How do I add an item and make it obtainable? |
+| [Adding items in the Godot editor](guides/adding-items-in-the-editor.md) | I don't program: how do I add an item? |
 | [Chest and shop runbook](guides/shop-inventory-and-chest-loot.md) | How do I implement chests, pickups, equipment-only inventory, and the shop? |
 
 ---

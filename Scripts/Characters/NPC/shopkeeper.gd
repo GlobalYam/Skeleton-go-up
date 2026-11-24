@@ -6,6 +6,11 @@ extends CharacterBody3D
 var game_ui: GameUI
 
 @export var stock: ShopStock
+## Sells every item the game finds in Resources/Items/ (ItemRegistery), not only stock's entries,
+## so a new item can be bought here for testing without adding it anywhere. An item listed in
+## stock keeps that entry's price; every other item costs default_price
+@export var stock_every_item := false
+@export var default_price := 5
 
 var dialogue_options: Array = [
 	"Who are you?",
@@ -19,6 +24,36 @@ var dialogue_options: Array = [
 	"Idk what to say man,
 	i have been stuck here for 6000 years"
 ]
+
+func _ready() -> void:
+	if stock_every_item:
+		stock = _stock_with_every_item()
+
+
+## Every registered item, sorted by slot and then name, priced from stock where listed there
+func _stock_with_every_item() -> ShopStock:
+	var prices: Dictionary[String, int] = {}
+	if stock != null:
+		for entry in stock.entries:
+			if entry != null and entry.item != null:
+				prices[entry.item.id] = entry.price
+
+	var items := ItemRegistery.get_all()
+	items.sort_custom(func(a: ItemData, b: ItemData) -> bool:
+		var slot_a := int((a as EquipmentData).equipment_slot_type) if a is EquipmentData else 0
+		var slot_b := int((b as EquipmentData).equipment_slot_type) if b is EquipmentData else 0
+		if slot_a != slot_b:
+			return slot_a < slot_b
+		return a.item_name.naturalnocasecmp_to(b.item_name) < 0)
+
+	var result := ShopStock.new()
+	for item in items:
+		var entry := ShopStockEntry.new()
+		entry.item = item
+		entry.price = prices.get(item.id, default_price)
+		result.entries.append(entry)
+	return result
+
 
 func get_interaction_prompt() -> String:
 	if stock == null or stock.entries.is_empty():

@@ -1528,7 +1528,7 @@ Open it in the inspector and set:
 The current table has weapons, armor, and held items. Add the three resources that
 exercise the new slots:
 
-- `res://Resources/Items/Armor/Head/01Hat.tres`
+- `res://Resources/Items/Armor/Head/item_hat.tres`
 - `res://Resources/Items/Rings/01HealthRing.tres`
 - `res://Resources/Items/Rings/02AttackRing.tres`
 
@@ -2897,15 +2897,15 @@ A practical starting stock:
 |---|---:|---:|
 | `01Sword.tres` | 4 | unlimited |
 | `01Axe.tres` | 4 | unlimited |
-| `01Hat.tres` | 3 | unlimited |
+| `item_hat.tres` | 3 | unlimited |
 | `02Helmet.tres` | 6 | unlimited |
-| `01Chestplate.tres` | 7 | unlimited |
-| `01Belt.tres` | 3 | unlimited |
-| `02Skirt.tres` | 4 | unlimited |
-| `01Shoes.tres` | 3 | unlimited |
-| `02Boots.tres` | 4 | unlimited |
-| `01Bottle.tres` | 2 | unlimited |
-| `02Can.tres` | 2 | unlimited |
+| `item_chestplate.tres` | 7 | unlimited |
+| `item_belt.tres` | 3 | unlimited |
+| `item_skirt.tres` | 4 | unlimited |
+| `item_shoes.tres` | 3 | unlimited |
+| `item_boots.tres` | 4 | unlimited |
+| `item_bottle.tres` | 2 | unlimited |
+| `item_can.tres` | 2 | unlimited |
 | `01HealthRing.tres` | 6 | unlimited |
 | `02AttackRing.tres` | 7 | unlimited |
 
