@@ -1,11 +1,9 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://1a4is1fi8wl6"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
-[ext_resource type="PackedScene" uid="uid://dxg8on7odkt0n" path="res://Assets/3D/outgoing/Armor/Shoes/boots.tscn" id="2_07wy6"]
+[ext_resource type="PackedScene" uid="uid://dcj4mknrln7xj" path="res://Assets/3D/asset_scenes/armor/Shoes/shoes_boots.tscn" id="2_07wy6"]
 [ext_resource type="Texture2D" uid="uid://dtojyjl7enxpo" path="res://Assets/2D/UI/ItemIcons/shoes2.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_07wy6"]
-[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_xmem8"]
-[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_07wy6"]
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/buff_data.gd" id="buff_data"]
 [ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_buff_strategy.gd" id="on_hit_buff"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
@@ -44,29 +42,9 @@ script = ExtResource("on_hit_buff")
 buff = SubResource("Slow_buff")
 apply_to_target = true
 
-[sub_resource type="Resource" id="Resource_bh7jg"]
-script = ExtResource("6_xmem8")
-equipment_slot = 5
-socket_name = &"SocketLegLeft"
-world_offset = Vector3(0, -0.03, 0.03)
-metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
-
-[sub_resource type="Resource" id="Resource_xmem8"]
-script = ExtResource("6_xmem8")
-equipment_slot = 5
-socket_name = &"SocketLegRight"
-world_offset = Vector3(0, -0.03, 0.03)
-metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
-
-[sub_resource type="Resource" id="Resource_xja2p"]
-script = ExtResource("7_07wy6")
-placements = Array[ExtResource("6_xmem8")]([SubResource("Resource_bh7jg"), SubResource("Resource_xmem8")])
-metadata/_custom_type_script = "uid://blb81wxac0i2g"
-
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 5
-visual_profile = SubResource("Resource_xja2p")
 id = "12"
 item_name = "Boots"
 description = "On-hit: Slows the enemy hit by 10% for 3 seconds. Stacks with every hit. You move a little slower.

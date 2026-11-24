@@ -157,6 +157,7 @@ func _set_model(source: InventoryItem) -> void:
 	else:
 		pivot.add_child(model)
 		model.global_position = pivot.global_position
+		EquipmentVisuals.center_wearable(model, source.data)
 
 func _make_model(source: InventoryItem) -> Node3D:
 	if source.data.model != null:

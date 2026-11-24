@@ -1,11 +1,9 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://b04gpdm0x0hm5"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
-[ext_resource type="PackedScene" uid="uid://djbsxw7kd6ors" path="res://Assets/3D/outgoing/Armor/Legs/belt.tscn" id="2_1qk7u"]
+[ext_resource type="PackedScene" uid="uid://djbsxw7kd6ors" path="res://Assets/3D/asset_scenes/armor/Legs/legs_belt.tscn" id="2_1qk7u"]
 [ext_resource type="Texture2D" uid="uid://c05isuhchi60t" path="res://Assets/2D/UI/ItemIcons/belt.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_1qk7u"]
-[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_cgume"]
-[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_1qk7u"]
 [ext_resource type="Script" uid="uid://b6c06nqdeurfc" path="res://Scripts/Strategies/attack_grow_on_hit_strategy.gd" id="attack_grow"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
@@ -37,22 +35,9 @@ recovery_time = 0.0
 [sub_resource type="Resource" id="AttackGrow_hit"]
 script = ExtResource("attack_grow")
 
-[sub_resource type="Resource" id="Resource_4snvb"]
-script = ExtResource("6_cgume")
-equipment_slot = 4
-socket_name = &"SocketWaist"
-world_offset = Vector3(0, 0, 0.02)
-metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
-
-[sub_resource type="Resource" id="Resource_tjyaw"]
-script = ExtResource("7_1qk7u")
-placements = Array[ExtResource("6_cgume")]([SubResource("Resource_4snvb")])
-metadata/_custom_type_script = "uid://blb81wxac0i2g"
-
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 4
-visual_profile = SubResource("Resource_tjyaw")
 id = "9"
 item_name = "Belt"
 description = "On-hit: The attack grows 5% bigger and lasts 0.1 seconds longer for every enemy it hits.

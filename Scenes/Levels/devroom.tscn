@@ -10,9 +10,7 @@
 [ext_resource type="Resource" uid="uid://bk0t4u2t2tof5" path="res://Resources/Items/Held/01Bottle.tres" id="item_Bottle"]
 [ext_resource type="Resource" uid="uid://bo2xn2v6caocb" path="res://Resources/Items/Held/02Can.tres" id="item_Can"]
 [ext_resource type="Resource" uid="uid://ouavnsvw023u" path="res://Resources/Items/Armor/Chest/01Chestplate.tres" id="item_Chestplate"]
-[ext_resource type="Resource" uid="uid://l8lxw848tl2t" path="res://Resources/Items/Armor/Head/03Glasses.tres" id="item_Glasses"]
 [ext_resource type="Resource" uid="uid://clynd5fnnx01g" path="res://Resources/Items/Armor/Head/01Hat.tres" id="item_Hat"]
-[ext_resource type="Resource" uid="uid://c2riqahqlic12" path="res://Resources/Items/Armor/Head/02Helmet.tres" id="item_Helmet"]
 [ext_resource type="Resource" uid="uid://cpnuam78iqh8w" path="res://Resources/Items/Armor/Shoes/01Shoes.tres" id="item_Shoes"]
 [ext_resource type="Resource" uid="uid://cmnefkhqhmcl" path="res://Resources/Items/Armor/Legs/02Skirt.tres" id="item_Skirt"]
 [ext_resource type="Resource" path="res://Resources/Items/Weapons/sword_item.tres" id="item_Sword"]
@@ -83,17 +81,9 @@ item_data = ExtResource("item_Sword")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1, 11)
 item_data = ExtResource("item_Axe")
 
-[node name="HelmetPickup" parent="." unique_id=197893331 instance=ExtResource("4_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 1, 11)
-item_data = ExtResource("item_Helmet")
-
 [node name="HatPickup" parent="." unique_id=308957328 instance=ExtResource("4_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1, 11)
 item_data = ExtResource("item_Hat")
-
-[node name="GlassesPickup" parent="." unique_id=28949162 instance=ExtResource("4_pickup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 1, 11)
-item_data = ExtResource("item_Glasses")
 
 [node name="ChestplatePickup" parent="." unique_id=754299064 instance=ExtResource("4_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 1, 11)

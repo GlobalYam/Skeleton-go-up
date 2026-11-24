@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://2d42tsu3jka8" path="res://Assets/2D/UI/ItemIcons/bottle.PNG" id="2_icon"]
-[ext_resource type="PackedScene" uid="uid://bkch47d0gftaq" path="res://Assets/3D/outgoing/Offhand/bottle.tscn" id="2_pmn4d"]
+[ext_resource type="PackedScene" uid="uid://bkch47d0gftaq" path="res://Assets/3D/asset_scenes/Off-hand/hand_bottle.tscn" id="2_pmn4d"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_pmn4d"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_th8pv"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_pmn4d"]

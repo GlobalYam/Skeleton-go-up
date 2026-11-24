@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://bgw1cdicurklp"]
-
-[ext_resource type="PackedScene" uid="uid://ds75lxmypmier" path="res://Assets/3D/import/Gear/Chest/shirt_plain.glb" id="1_eh4f4"]
-
-[node name="shirt_plain" unique_id=1823007578 instance=ExtResource("1_eh4f4")]

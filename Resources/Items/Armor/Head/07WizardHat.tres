@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="2_icon"]
-[ext_resource type="PackedScene" path="res://Assets/3D/outgoing/Armor/Head/wizardhat.tscn" id="3_model"]
-[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="4_placement"]
-[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="5_profile"]
+[ext_resource type="PackedScene" uid="uid://by84iqir3264v" path="res://Assets/3D/asset_scenes/armor/Hats/hat_wizard1.tscn" id="3_model"]
 [ext_resource type="Script" uid="uid://duuu2b0kkcr2f" path="res://Scripts/Strategies/attack_shape_strategy.gd" id="attack_shape"]
 [ext_resource type="Script" uid="uid://bf0yvmqtdaamn" path="res://Scripts/Strategies/random_turn_on_hit_strategy.gd" id="random_turn"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
@@ -44,20 +42,9 @@ size = Vector2(2, 2)
 [sub_resource type="Resource" id="RandomTurn"]
 script = ExtResource("random_turn")
 
-[sub_resource type="Resource" id="Placement_head"]
-script = ExtResource("4_placement")
-equipment_slot = 2
-socket_name = &"SocketHead"
-world_offset = Vector3(0, 0.08, 0)
-
-[sub_resource type="Resource" id="Profile_head"]
-script = ExtResource("5_profile")
-placements = Array[ExtResource("4_placement")]([SubResource("Placement_head")])
-
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 2
-visual_profile = SubResource("Profile_head")
 id = "22"
 item_name = "Wizard hat"
 description = "On-attack: Your attacks become small bolts that last five times longer.

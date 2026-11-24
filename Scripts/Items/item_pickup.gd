@@ -26,7 +26,9 @@ func _instantiate_model() -> void:
 		model_scene = item_data.model
 
 	if model_scene != null:
-		model_holder.add_child(model_scene.instantiate())
+		var model := model_scene.instantiate()
+		model_holder.add_child(model)
+		EquipmentVisuals.center_wearable(model as Node3D, item_data)
 		return
 
 	if item_data == null or item_data.icon == null:

@@ -2,10 +2,8 @@
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_lqx3c"]
 [ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_uiim7"]
-[ext_resource type="PackedScene" uid="uid://c6366l0ggxnhq" path="res://Assets/3D/outgoing/Armor/Head/01hat.tscn" id="2_lmlbq"]
+[ext_resource type="PackedScene" uid="uid://m1rj2riqi330" path="res://Assets/3D/asset_scenes/armor/Hats/hat_fez.tscn" id="2_lmlbq"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_vcplh"]
-[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_da06y"]
-[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_vcplh"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
@@ -33,22 +31,9 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
-[sub_resource type="Resource" id="Resource_dm77d"]
-script = ExtResource("6_da06y")
-equipment_slot = 2
-socket_name = &"SocketHead"
-world_offset = Vector3(0, 0.08, 0)
-metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
-
-[sub_resource type="Resource" id="Resource_6uq1j"]
-script = ExtResource("7_vcplh")
-placements = Array[ExtResource("6_da06y")]([SubResource("Resource_dm77d")])
-metadata/_custom_type_script = "uid://blb81wxac0i2g"
-
 [resource]
 script = ExtResource("1_lqx3c")
 equipment_slot_type = 2
-visual_profile = SubResource("Resource_6uq1j")
 id = "3"
 item_name = "Hat"
 description = "A Green jesus hat"

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://liks36rmt4fp"]
+
+[ext_resource type="PackedScene" uid="uid://bd4vpn66gjt1i" path="res://Assets/3D/import/Gear/Chest/shirt_chainmail.glb" id="1_kgaxb"]
+[ext_resource type="Material" uid="uid://dg8bf61ja0nq4" path="res://Assets/Materials/shirt_chainmail.tres" id="2_mat"]
+
+[node name="shirt_chainmail" unique_id=1349792357 instance=ExtResource("1_kgaxb")]
+
+[node name="Shirt_chainmail" parent="Skelly_skelly/Skeleton3D" index="0"]
+material_override = ExtResource("2_mat")

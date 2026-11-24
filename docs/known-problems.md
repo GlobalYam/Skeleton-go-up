@@ -1160,16 +1160,15 @@ percentage, and five stats have no visible row.
 | Evidence | **Source** |
 | Status | **Partially resolved** |
 
-`ItemData.model` is used by `ItemPickup` for ground models. Equipped visuals go
-through `EquipmentVisuals` and an `EquipmentVisualProfile`; items with a profile
-are attached to the player's sockets. Items without a profile fall back to the
-static placeholders in `player_model.tscn` or have no visible equipped model.
-`ItemData.model` alone is not attached.
+`EquipmentVisuals` attaches `ItemData.model` by slot (see
+[How worn items are shown](guides/adding-items.md#how-worn-items-are-shown)). Rigged chest,
+legs and shoes bend with the skeleton; hats sit on `HatPoint`; held items use their visual
+profile. Still open: the chestplate, leather armor, belt and skirt have no rig yet, so they are
+fixed to one bone and do not bend; only one hat is shown (no stacking yet).
 
-**Impact:** Visual feedback depends on each item authoring a profile; some
-items still have no distinct equipped look.
+**Impact:** Unrigged worn items look stiff while the player moves.
 
-**Workaround:** Add an `EquipmentVisualProfile` with placements to the item.
+**Workaround:** None needed; they get rigs from the art side.
 
 **Related:** [NP-014](#np-014-weapondata-is-unused),
 [Inventory](inventory.md).

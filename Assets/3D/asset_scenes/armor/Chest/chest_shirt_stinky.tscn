@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d111oecrc623t"]
+
+[ext_resource type="PackedScene" uid="uid://du4bh18hakjid" path="res://Assets/3D/import/Gear/Chest/shirt_stinky.glb" id="1_v00fv"]
+[ext_resource type="Material" uid="uid://b84ihw6drad6g" path="res://Assets/Materials/shirt_stinky.tres" id="2_mat"]
+
+[node name="shirt_stinky" unique_id=1686790690 instance=ExtResource("1_v00fv")]
+
+[node name="Shirt_stinky" parent="Skelly_skelly/Skeleton3D" index="0"]
+material_override = ExtResource("2_mat")

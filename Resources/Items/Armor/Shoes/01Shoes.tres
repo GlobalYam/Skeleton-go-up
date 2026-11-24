@@ -1,11 +1,9 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://cpnuam78iqh8w"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
-[ext_resource type="PackedScene" uid="uid://dv2icut7sqpgv" path="res://Assets/3D/outgoing/Armor/Shoes/shoes.tscn" id="2_hpp2f"]
+[ext_resource type="PackedScene" uid="uid://flhve1ly83v7" path="res://Assets/3D/asset_scenes/armor/Shoes/shoes_chucks.tscn" id="2_hpp2f"]
 [ext_resource type="Texture2D" uid="uid://3ckhkcf8kjrg" path="res://Assets/2D/UI/ItemIcons/shoes.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_hpp2f"]
-[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_bh7jg"]
-[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_uclik"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
@@ -33,29 +31,9 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
-[sub_resource type="Resource" id="Resource_cgume"]
-script = ExtResource("6_bh7jg")
-equipment_slot = 5
-socket_name = &"SocketLegLeft"
-world_offset = Vector3(0, -0.03, 0.03)
-metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
-
-[sub_resource type="Resource" id="Resource_1qk7u"]
-script = ExtResource("6_bh7jg")
-equipment_slot = 5
-socket_name = &"SocketLegRight"
-world_offset = Vector3(0, -0.03, 0.03)
-metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
-
-[sub_resource type="Resource" id="Resource_r3jwx"]
-script = ExtResource("7_uclik")
-placements = Array[ExtResource("6_bh7jg")]([SubResource("Resource_cgume"), SubResource("Resource_1qk7u")])
-metadata/_custom_type_script = "uid://blb81wxac0i2g"
-
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 5
-visual_profile = SubResource("Resource_r3jwx")
 id = "11"
 item_name = "Shoes"
 description = "Good running shoes."

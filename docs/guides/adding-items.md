@@ -118,7 +118,7 @@ Do not save the resource outside `Resources/Items/`.
 | `item_name` | Yes | Shown in pickups, tooltips, and logs |
 | `description` | Yes | Multiline tooltip text |
 | `icon` | Recommended | `Texture2D` for the bag slot and tooltip |
-| `model` | Recommended | `PackedScene` shown on the ground |
+| `model` | Recommended | Scene from `Assets/3D/asset_scenes/`. Shown on the ground, on reward cards and on the player (see [How worn items are shown](#how-worn-items-are-shown)) |
 | `is_stackable` | No | Leave `false` for rolled items. Stacking is a placeholder |
 | `max_stack_size` | No | Leave `1` unless you intentionally use unrolled stacks |
 | `strategies` | No | What the item does while worn |
@@ -129,6 +129,21 @@ Do not save the resource outside `Resources/Items/`.
 
 A pickup with no `model` is still interactable; the `ItemPickup` scene has its
 own interaction area.
+
+### How worn items are shown
+
+`EquipmentVisuals` (on the player model's `Skeleton3D`) attaches the item's `model` by slot.
+Every wearable is modelled on a copy of Skelly at Blender scale, so nothing is tuned per item:
+
+| Slot | How it is attached |
+| --- | --- |
+| Chest, Legs, Shoes | Rigged: the skinned meshes move onto the player's skeleton and bend with it. A mesh with no rig yet (chestplate, leather armor, the temporary belt and skirt) is fixed to the chest or hip bone where it was modelled |
+| Head | The hat's `Bottom` node is placed on `HatPoint` under `SocketHead`. `Top` is for stacking hats later. A hat without `Bottom` uses the bottom of its mesh |
+| Main hand, Off-hand | The hand-tuned placement in the item's `visual_profile`, as before |
+
+Asset scene names start with the slot: `hat_`, `chest_`, `legs_`, `shoes_`, `hand_`.
+To move how an item sits, edit its asset scene, not the item. Pickups and reward cards centre
+worn items on their mesh, since they are modelled at body height.
 
 ### EquipmentData only
 
