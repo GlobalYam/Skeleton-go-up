@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="6_h0luv"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="10_bg8ao"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="10_h0luv"]
+[ext_resource type="PackedScene" uid="uid://dup1qqs175ehr" path="res://Scenes/Utility/healing_pool.tscn" id="12_h0luv"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [node name="TreasureRoom" type="Node3D" unique_id=469947491]
@@ -142,3 +143,6 @@ shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
 directional_shadow_mode = 0
+
+[node name="HealingPool" parent="." unique_id=1188774745 instance=ExtResource("12_h0luv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9188914, 0.50386316, 2.4605381)

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dup1qqs175ehr"]
+
+[ext_resource type="Script" uid="uid://csnjbiphmkytx" path="res://Scripts/Utility/healing_pool.gd" id="1_kbj3k"]
+[ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="1_w8yro"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nc73r"]
+albedo_color = Color(0.7058031, 0.27421293, 0.2496486, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wig4h"]
+albedo_color = Color(0, 1, 0, 1)
+
+[node name="HealingPool" type="Node3D" unique_id=1188774745]
+script = ExtResource("1_kbj3k")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=201324243]
+use_collision = true
+material = SubResource("StandardMaterial3D_nc73r")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=2043642853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2771169, 0)
+operation = 2
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2098090148]
+size = Vector3(0.8, 0.8, 0.8)
+material = SubResource("StandardMaterial3D_wig4h")
+
+[node name="InteractComponent" parent="." unique_id=868533986 instance=ExtResource("1_w8yro")]
+prompt_text = "Heal"
