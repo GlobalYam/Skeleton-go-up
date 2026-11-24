@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cjh7q00vkkpdq"
-path="res://.godot/imported/leather_armor.glb-6266f17275326d4060637fdb82b44c3f.scn"
+path="res://.godot/imported/leather_armor.glb-f7bf34131f1fa793b00ba7ef5ead9bbe.scn"
 
 [deps]
 
-source_file="res://Assets/3D/import/leather_armor/leather_armor.glb"
-dest_files=["res://.godot/imported/leather_armor.glb-6266f17275326d4060637fdb82b44c3f.scn"]
+source_file="res://Assets/3D/import/Gear/Chest/leather_armor.glb"
+dest_files=["res://.godot/imported/leather_armor.glb-f7bf34131f1fa793b00ba7ef5ead9bbe.scn"]
 
 [params]
 

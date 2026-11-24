@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bnuil7hyopxo8"
-path.s3tc="res://.godot/imported/leather_armor_leather_armor_leather_BaseColor.png-6df26175aa318a50fb083752c1f655b5.s3tc.ctex"
+path.s3tc="res://.godot/imported/leather_armor_leather_armor_leather_BaseColor.png-c5ccee7684ea10b0de23459937577502.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Assets/3D/import/leather_armor/leather_armor_leather_armor_leather_BaseColor.png"
-dest_files=["res://.godot/imported/leather_armor_leather_armor_leather_BaseColor.png-6df26175aa318a50fb083752c1f655b5.s3tc.ctex"]
+source_file="res://Assets/3D/import/Gear/Chest/leather_armor_leather_armor_leather_BaseColor.png"
+dest_files=["res://.godot/imported/leather_armor_leather_armor_leather_BaseColor.png-c5ccee7684ea10b0de23459937577502.s3tc.ctex"]
 
 [params]
 
