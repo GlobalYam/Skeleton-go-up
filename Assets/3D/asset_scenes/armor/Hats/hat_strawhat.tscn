@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://dq5okmmjnnugp" path="res://Assets/3D/import/Gear/Hats/strawhat.glb" id="1_7r7ga"]
 
 [node name="strawhat2" unique_id=1070852229 instance=ExtResource("1_7r7ga")]
-transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
 
 [node name="Top" type="Node3D" parent="strawhat" parent_id_path=PackedInt32Array(1534948436) index="0" unique_id=1528661992]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 0.06569564, 0.01584363)

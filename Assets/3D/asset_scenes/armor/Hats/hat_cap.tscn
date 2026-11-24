@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://dvoshyslpcnin" path="res://Assets/3D/import/Gear/Hats/hat_cap2.glb" id="1_ad5jn"]
 
 [node name="hat_cap2" unique_id=482065295 instance=ExtResource("1_ad5jn")]
-transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
 
 [node name="Top" type="Node3D" parent="Cap" parent_id_path=PackedInt32Array(2020876087) index="0" unique_id=961812368]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951506, -3.7252903e-09, 0, 3.7252903e-09, 0.20951506, 0, 0.13500178, 0.026890635)
