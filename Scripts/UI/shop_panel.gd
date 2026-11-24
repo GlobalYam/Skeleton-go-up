@@ -64,7 +64,7 @@ func _add_entry_button(entry: ShopStockEntry) -> void:
 		_price_text(entry.price),
 		_stock_text(entry.stock),
 	]
-	button.icon = entry.item.icon
+	button.icon = ItemRender.icon_for(entry.item)
 	button.expand_icon = true
 	button.add_theme_constant_override("icon_max_width", 40)
 	button.disabled = entry.stock == 0 or not can_carry

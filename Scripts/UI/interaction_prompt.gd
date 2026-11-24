@@ -21,6 +21,16 @@ func show_for(text: String, data: Dictionary = {}) -> void:
 		comparison.hide()
 
 	show()
+	_fit.call_deferred()
+
+
+## Shrinks the prompt back to its content once the layout has updated, keeping its bottom edge
+## and centre where they are; the HUD lets it grow upwards and to both sides from there
+func _fit() -> void:
+	offset_top = offset_bottom
+	var centre := (offset_left + offset_right) * 0.5
+	offset_left = centre
+	offset_right = centre
 
 
 func hide_prompt() -> void:

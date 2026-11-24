@@ -46,7 +46,7 @@ so the item registry, loot tables and inventory never see it.
 | `id` | Unique save key. Never rename it once rings are saved |
 | `ring_name`, `description` | Shown in the ring shop |
 | `strategies` | The effect of **one level**, for example one `StatBonusStrategy` with `attack` +1 |
-| `tier_icons: Array[Texture2D]` | The UI sprite per tier; the last one is used for every tier after it |
+| `tier_icons: Array[Texture2D]` | The UI sprite per tier; the last one is used for every tier after it. Once `tier_models` has a model for the tier, the UI shows a render of it instead |
 | `tier_models: Array[PackedScene]` | The same for 3D models, for a later ring display; may be empty |
 | `levels_per_tier` | 10 |
 | `base_price`, `price_growth` | Price of the next level: `round(base_price × price_growth ^ level)` |

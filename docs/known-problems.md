@@ -1163,7 +1163,7 @@ percentage, and five stats have no visible row.
 `EquipmentVisuals` attaches `ItemData.model` by slot (see
 [How worn items are shown](guides/adding-items.md#how-worn-items-are-shown)). Rigged chest,
 legs and shoes bend with the skeleton; hats sit on `HatPoint`; held items use their visual
-profile. Still open: the chestplate, leather armor, belt and skirt have no rig yet, so they are
+profile. Still open: the chestplate, leather armor and belt have no rig yet, so they are
 fixed to one bone and do not bend; only one hat is shown (no stacking yet).
 
 **Impact:** Unrigged worn items look stiff while the player moves.

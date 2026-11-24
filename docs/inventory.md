@@ -543,7 +543,7 @@ and testing rolls and the save round trip.
 - A restore can create bag slots with no UI.
 - Drag/drop only works between bag slots.
 - Inventory errors appear only in the hidden debug console.
-- Chestplate, leather armor, belt and skirt have no rig yet, so they do not bend on the player; only one hat is shown.
+- Chestplate, leather armor and belt have no rig yet, so they do not bend on the player; only one hat is shown.
 - Sort, loadout, and cooldown UI are dead.
 - The hub shop supports buying from configured stock and spends saved cash; there
   is no selling or item-upgrade path, and no generated `SHOP` room.

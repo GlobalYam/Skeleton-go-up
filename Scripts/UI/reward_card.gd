@@ -5,7 +5,8 @@ signal focused(index: int)
 signal unfocused(index: int)
 signal selected(index: int)
 
-const TARGET_MODEL_SIZE := 0.9
+## How fast the item model turns
+const SPIN_SPEED_DEGREES := 45.0
 
 var card_index: int = -1
 var item: InventoryItem
@@ -146,36 +147,27 @@ func _delta_text(key: StringName, value: float) -> String:
 	return "[color=#ff0000]%s[/color]" % text
 
 
+## The item's model, centred on the pivot and turning slowly, framed like the UI icons
+## (ItemRender's 3/4 camera). Items without a model show their icon as a sprite
 func _set_model(source: InventoryItem) -> void:
 	_clear_pivot()
-	var model := _make_model(source)
-	if model == null:
-		return
-	if source.get_slot_type() == EquipmentSlot.Type.HAND:
-		large_pivot.add_child(model)
-		model.global_position = large_pivot.global_position
-	else:
-		pivot.add_child(model)
-		model.global_position = pivot.global_position
-		EquipmentVisuals.center_wearable(model, source.data)
-
-func _make_model(source: InventoryItem) -> Node3D:
+	var camera := sub_viewport.get_camera_3d()
+	var radius := 0.0
 	if source.data.model != null:
-		var model := source.data.model.instantiate() as Node3D
-		if model != null:
-			for node in model.find_children("*", "CollisionObject3D", true, false):
-				if node.get_parent() != null:
-					node.get_parent().remove_child(node)
-				node.queue_free()
-			return model
-	if source.data.icon != null:
+		radius = ItemRender.add_display_model(source.data.model, pivot)
+	elif source.data.icon != null:
 		var sprite := Sprite3D.new()
 		sprite.texture = source.data.icon
 		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		sprite.pixel_size = 0.01
-		return sprite
-	
-	return null
+		pivot.add_child(sprite)
+		radius = sprite.get_aabb().size.length() * 0.5
+	if camera != null and radius > 0.0:
+		ItemRender.frame(camera, radius, pivot.position)
+
+func _process(delta: float) -> void:
+	if is_visible_in_tree():
+		pivot.rotate_y(deg_to_rad(SPIN_SPEED_DEGREES) * delta)
 
 func _clear_pivot() -> void:
 	for child in pivot.get_children():

@@ -30,11 +30,15 @@ extends Resource
 func get_tier(level: int) -> int:
 	return maxi(0, level - 1) / maxi(1, levels_per_tier)
 
-## The icon for a level, the last tier's icon once the tiers run out. Null if the ring has none
+## The picture for a level: a render of the tier's model when it has one, else the tier's sprite.
+## The last tier's look is kept once the tiers run out. Null if the ring has neither
 func get_icon(level: int) -> Texture2D:
-	if tier_icons.is_empty():
-		return null
-	return tier_icons[mini(get_tier(level), tier_icons.size() - 1)]
+	var sprite: Texture2D = null
+	if not tier_icons.is_empty():
+		sprite = tier_icons[mini(get_tier(level), tier_icons.size() - 1)]
+	if tier_models.is_empty():
+		return sprite
+	return ItemRender.icon_for_scene(tier_models[mini(get_tier(level), tier_models.size() - 1)], sprite)
 
 ## The price of going from level to level + 1
 func get_price(level: int) -> int:

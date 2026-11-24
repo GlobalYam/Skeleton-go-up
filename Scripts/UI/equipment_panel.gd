@@ -127,7 +127,7 @@ func _add_item_entry(item: InventoryItem, is_equipped: bool) -> void:
 	var text := item.data.item_name
 	if is_equipped:
 		text += " (Equipped)"
-	var index := item_list.add_item(text, item.data.icon)
+	var index := item_list.add_item(text, ItemRender.icon_for(item.data))
 	item_list.set_item_metadata(index, item)
 	_listed_items.append(item)
 	if is_equipped:

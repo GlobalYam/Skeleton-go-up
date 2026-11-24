@@ -21,7 +21,7 @@ func show_for(item: InventoryItem, context: Dictionary = {}) -> void:
 		return
 
 	var data: ItemData = item.data
-	icon.texture = data.icon
+	icon.texture = ItemRender.icon_for(data)
 	title.text = data.item_name
 
 	var meta: Array[String] = []

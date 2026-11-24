@@ -57,30 +57,38 @@ func _add_weapon_button(entry: ShopStockEntry) -> void:
 		state = "Equip"
 	else:
 		state = "Unlock: %d cash" % maxi(1, entry.price)
-	var button := _make_button("%s\n%s" % [weapon.item_name, state], weapon.icon)
+	var button := _make_button("%s\n%s" % [weapon.item_name, state])
 	button.disabled = held
 	button.pressed.connect(_on_weapon_pressed.bind(entry))
 	button.mouse_entered.connect(_on_weapon_focused.bind(weapon))
 	button.focus_entered.connect(_on_weapon_focused.bind(weapon))
-	offer_list.add_child(button)
+	_add_row(weapon, button)
 
 func _add_put_away_button() -> void:
 	var unarmed := player == null or player.get_held_weapon_id() == ""
-	var button := _make_button("Put away\n%s" % ("Bare hands" if unarmed else "Back to bare hands"), null)
+	var button := _make_button("Put away\n%s" % ("Bare hands" if unarmed else "Back to bare hands"))
 	button.disabled = unarmed
 	button.pressed.connect(_on_put_away_pressed)
 	button.mouse_entered.connect(comparison.clear)
-	offer_list.add_child(button)
+	_add_row(null, button)
 
-func _make_button(text: String, icon: Texture2D) -> Button:
+func _make_button(text: String) -> Button:
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(280, 64)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.text = text
-	button.icon = icon
-	button.expand_icon = true
-	button.add_theme_constant_override("icon_max_width", 40)
 	return button
+
+## A row of the weapon's turning model and its button. Put away has an empty view, so the
+## buttons line up
+func _add_row(weapon: WeaponItemData, button: Button) -> void:
+	var row := HBoxContainer.new()
+	var view := ItemSpinView.new()
+	view.custom_minimum_size = Vector2(64, 64)
+	view.show_item(weapon)
+	row.add_child(view)
+	row.add_child(button)
+	offer_list.add_child(row)
 
 func _on_weapon_focused(weapon: WeaponItemData) -> void:
 	comparison.show_preview(InventoryItem.new(weapon))

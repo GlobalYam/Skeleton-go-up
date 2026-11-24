@@ -117,7 +117,7 @@ Do not save the resource outside `Resources/Items/`.
 | `id` | Yes | Unique, permanent, non-empty. Next free is `17` |
 | `item_name` | Yes | Shown in pickups, tooltips, and logs |
 | `description` | Yes | Multiline tooltip text |
-| `icon` | Recommended | `Texture2D` for the bag slot and tooltip |
+| `icon` | Recommended | `Texture2D` used only when the item has no `model`. Otherwise the UI shows a render of the model (see [Item pictures](#item-pictures)) |
 | `model` | Recommended | Scene from `Assets/3D/asset_scenes/`. Shown on the ground, on reward cards and on the player (see [How worn items are shown](#how-worn-items-are-shown)) |
 | `is_stackable` | No | Leave `false` for rolled items. Stacking is a placeholder |
 | `max_stack_size` | No | Leave `1` unless you intentionally use unrolled stacks |
@@ -137,13 +137,21 @@ Every wearable is modelled on a copy of Skelly at Blender scale, so nothing is t
 
 | Slot | How it is attached |
 | --- | --- |
-| Chest, Legs, Shoes | Rigged: the skinned meshes move onto the player's skeleton and bend with it. A mesh with no rig yet (chestplate, leather armor, the temporary belt and skirt) is fixed to the chest or hip bone where it was modelled |
+| Chest, Legs, Shoes | Rigged: the skinned meshes move onto the player's skeleton and bend with it. A mesh with no rig yet (chestplate, leather armor, the temporary belt) is fixed to the chest or hip bone where it was modelled |
 | Head | The hat's `Bottom` node is placed on `HatPoint` under `SocketHead`. `Top` is for stacking hats later. A hat without `Bottom` uses the bottom of its mesh |
 | Main hand, Off-hand | The hand-tuned placement in the item's `visual_profile`, as before |
 
 Asset scene names start with the slot: `hat_`, `chest_`, `legs_`, `shoes_`, `hand_`.
 To move how an item sits, edit its asset scene, not the item. Pickups and reward cards centre
 worn items on their mesh, since they are modelled at body height.
+
+### Item pictures
+
+The UI never needs a hand-made icon for an item with a `model`. `ItemRender.icon_for(data)`
+renders the model once (3/4 view, see-through background, 128×128) and caches the picture; bag
+slots, the tooltip, the shop and the equipment list use it. The chest's reward cards and the
+weapon rack show the model turning slowly instead (`ItemSpinView`, and the card's own view).
+Headless runs do not render, so they show `icon`.
 
 ### EquipmentData only
 

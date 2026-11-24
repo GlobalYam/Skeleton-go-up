@@ -95,10 +95,7 @@ func refresh(item: InventoryItem) -> void:
 	_item = item
 	var has_item := item != null and item.is_valid()
 	
-	if has_item and item.data.icon != null:
-		_icon.texture = item.data.icon
-	else:
-		_icon.texture = null
+	_icon.texture = ItemRender.icon_for(item.data) if has_item else null
 	
 	_icon.visible = has_item
 	_quantity.visible = has_item and item.quantity > 1
@@ -181,7 +178,7 @@ func _build_preview(item: InventoryItem) -> Control:
 	box.modulate.a = 0.8
 	
 	var icon := TextureRect.new()
-	icon.texture = item.data.icon
+	icon.texture = ItemRender.icon_for(item.data)
 	icon.custom_minimum_size = Vector2(56, 56)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

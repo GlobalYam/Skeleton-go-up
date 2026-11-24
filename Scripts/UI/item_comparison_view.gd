@@ -7,11 +7,23 @@ extends Control
 @onready var equipped_tooltip: ItemTooltip = %EquippedTooltip
 @onready var equipped_empty: Label = %EquippedEmpty
 
+@onready var columns: Control = $HBox
+
 var player: Player
 var inventory: InventoryManager
 
 
+## The root is a plain Control with the columns anchored inside it, so a container holding this
+## view (the pickup prompt) only made room for custom_minimum_size and the tooltips ran out of
+## it. This reports the columns' real height instead
+func _get_minimum_size() -> Vector2:
+	if columns == null:
+		return Vector2.ZERO
+	return Vector2(0.0, columns.offset_top + columns.get_combined_minimum_size().y)
+
+
 func _ready() -> void:
+	columns.minimum_size_changed.connect(update_minimum_size)
 	player = get_tree().get_first_node_in_group("player") as Player
 	if player != null and not player.is_node_ready():
 		await player.ready

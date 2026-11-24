@@ -281,13 +281,14 @@ Rules:
 - The loader rejects a mismatched version without migration. If you need to keep
   old saves, implement a migration before bumping, or document that saves are
   discarded.
-- A new stat is one int or float export on `CharacterStats`. The stat sheet order,
-  tooltips, `StatBonusStrategy`'s fields and the save all read
-  `CharacterStats.stat_names()`. Also:
+- A new stat is one int or float export on `CharacterStats`. Tooltips,
+  `StatBonusStrategy`'s fields and the save all read `CharacterStats.stat_names()`.
+  Also:
   - give it a default that suits a rough default enemy, and write the player's
     value into `average_skeleton.tres`;
   - add it to `CharacterStats.PERCENT_KEYS` if it is shown as a percentage;
-  - add a row to the inventory stat sheet scene if it should be shown there;
+  - add it to `PlayerStatsPanel.SHOWN_STATS` once gameplay reads it for the player, so the
+    inventory stat sheet shows it (the sheet lists only stats that do something);
   - bump `SaveGame.CURRENT_VERSION`, since the save shape changes.
 - Add a new saved field to `SaveGame`/`GameData` and both populate/load paths.
 - Cash is a save-only field on `PlayerStats`, not a `CharacterStats` stat.
