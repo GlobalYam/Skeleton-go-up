@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dl3w0h6nuq6ac"]
+
+[ext_resource type="PackedScene" uid="uid://d34mu0f5rslip" path="res://Assets/3D/import/Gear/Hats/crown.glb" id="1_om0ft"]
+
+[node name="crown2" unique_id=837231945 instance=ExtResource("1_om0ft")]

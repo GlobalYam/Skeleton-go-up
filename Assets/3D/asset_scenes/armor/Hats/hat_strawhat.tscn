@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://l4iu54eid2hw"]
+
+[ext_resource type="PackedScene" uid="uid://dq5okmmjnnugp" path="res://Assets/3D/import/Gear/Hats/strawhat.glb" id="1_7r7ga"]
+
+[node name="strawhat2" unique_id=1070852229 instance=ExtResource("1_7r7ga")]

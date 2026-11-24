@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bomf12lydeav7"]
+
+[ext_resource type="PackedScene" uid="uid://cf4288564aw7n" path="res://Assets/3D/import/Gear/Shoes/jestershoes.glb" id="1_bjlpp"]
+
+[node name="jestershoes" unique_id=2054859841 instance=ExtResource("1_bjlpp")]

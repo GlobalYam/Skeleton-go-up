@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dnrv4psofudq7"]
+
+[ext_resource type="PackedScene" uid="uid://d3v6qihj1dcag" path="res://Assets/3D/import/Gear/Hats/hat_fedora.glb" id="1_y3iih"]
+
+[node name="hat_fedora2" unique_id=176417435 instance=ExtResource("1_y3iih")]

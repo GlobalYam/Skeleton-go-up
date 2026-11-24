@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://tn42tbon84f"]
+
+[ext_resource type="PackedScene" uid="uid://cjul2l8ecpu33" path="res://Assets/3D/import/Gear/Hats/hat_pirate.glb" id="1_53yfs"]
+
+[node name="hat_pirate2" unique_id=414970907 instance=ExtResource("1_53yfs")]
