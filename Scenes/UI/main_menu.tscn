@@ -130,6 +130,7 @@ flat = true
 
 [node name="SettingsPanel" parent="." unique_id=1379839250 instance=ExtResource("5_mrfpk")]
 unique_name_in_owner = true
+visible = false
 z_index = 10
 layout_mode = 1
 

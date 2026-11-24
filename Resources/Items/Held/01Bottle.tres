@@ -34,6 +34,9 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="VelocityDamage_hit"]
+script = ExtResource("velocity_damage")
+
 [sub_resource type="Resource" id="Resource_q0pye"]
 script = ExtResource("6_th8pv")
 equipment_slot = 8
@@ -46,11 +49,6 @@ metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
 script = ExtResource("7_pmn4d")
 placements = Array[ExtResource("6_th8pv")]([SubResource("Resource_q0pye")])
 metadata/_custom_type_script = "uid://blb81wxac0i2g"
-
-[sub_resource type="Resource" id="VelocityDamage_hit"]
-script = ExtResource("velocity_damage")
-speed_per_bonus = 12.0
-bonus_damage = 1.0
 
 [resource]
 script = ExtResource("1_equip")

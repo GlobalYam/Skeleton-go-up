@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_stats")
-crit_chance = 0.0
 max_health = 5.0
 move_speed = 7.0
+crit_chance = 0.0
 windup_time = 0.35
 recovery_time = 0.25

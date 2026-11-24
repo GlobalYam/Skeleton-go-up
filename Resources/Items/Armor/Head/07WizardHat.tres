@@ -1,15 +1,15 @@
-[gd_resource type="Resource" script_class="EquipmentData" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bp64s7jk8u5jo"]
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="2_icon"]
-[ext_resource type="PackedScene" path="res://Scenes/Items/Armor/Head/wizardhat.tscn" id="3_model"]
+[ext_resource type="PackedScene" path="res://Assets/3D/outgoing/Armor/Head/wizardhat.tscn" id="3_model"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="4_placement"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="5_profile"]
+[ext_resource type="Script" uid="uid://duuu2b0kkcr2f" path="res://Scripts/Strategies/attack_shape_strategy.gd" id="attack_shape"]
+[ext_resource type="Script" uid="uid://bf0yvmqtdaamn" path="res://Scripts/Strategies/random_turn_on_hit_strategy.gd" id="random_turn"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
-[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="stat_roll"]
-[ext_resource type="Script" path="res://Scripts/Strategies/attack_shape_strategy.gd" id="attack_shape"]
-[ext_resource type="Script" path="res://Scripts/Strategies/random_turn_on_hit_strategy.gd" id="random_turn"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
 [sub_resource type="Resource" id="Roll_attack_velocity"]
 script = ExtResource("stat_roll")
@@ -20,7 +20,21 @@ step = 0.5
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("stat_bonus_strategy")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
 attack_velocity = 4.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
 
 [sub_resource type="Resource" id="AttackShape"]
 script = ExtResource("attack_shape")
