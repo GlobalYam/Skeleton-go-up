@@ -7,13 +7,17 @@ extends Control
 ## Godot cannot resolve cyclic resource dependencies and fails with "Parse Error: Busy".
 const MAIN_MENU_SCENE := "res://Scenes/UI/main_menu.tscn"
 
+@onready var settings_panel: SettingsPanel = %SettingsPanel
+@onready var pause_menu_container: MarginContainer = %PauseMenuContainer
 @onready var quit_warning: Panel = %QuitWarning
 @onready var button_container: VBoxContainer = %ButtonContainer
 var hud: HUD
 
 func _ready() -> void:
 	hide()
+	settings_panel.connect("closed", _on_settings_closed)
 	quit_warning.hide()
+	settings_panel.hide()
 	button_container.show()
 	hud = get_parent().get_node_or_null("HUD")
 	get_tree().paused = false
@@ -27,8 +31,12 @@ func _on_resume_button_pressed() -> void:
 	hud.toggle_hud()
 
 func _on_settings_button_pressed() -> void:
-	DebugUI.print("No Settings Yet")
+	settings_panel.open()
+	pause_menu_container.hide()
 
+func _on_settings_closed() -> void:
+	settings_panel.close()
+	pause_menu_container.show()
 
 func _on_quit_button_pressed() -> void:
 	#if RunManager.is_run_active:

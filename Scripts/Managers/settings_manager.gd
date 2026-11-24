@@ -7,20 +7,29 @@ const AUDIO_SECTION := "audio"
 const GRAPHICS_SECTION := "graphics"
 
 const MASTER_VOLUME_KEY := "master_volume"
-const MUSIC_VOLUME_KEY := "music_volume"
 const SFX_VOLUME_KEY := "sfx_volume"
+const MUSIC_VOLUME_KEY := "music_volume"
 const FULLSCREEN_KEY := "fullscreen"
 const VSYNC_KEY := "vsync"
+const PIXEL_FILTER_KEY := "pixel_filter"
+const RENDER_SCALE_KEY := "render_scale"
 
 const DEFAULT_MASTER_VOLUME := 0.8
 const DEFAULT_MUSIC_VOLUME := 0.8
 const DEFAULT_SFX_VOLUME := 0.8
 const DEFAULT_FULLSCREEN := true
 const DEFAULT_VSYNC := true
+const DEFAULT_PIXEL_FILTER := true
+const DEFAULT_RENDER_SCALE := 1.0
+
+const MIN_RENDER_SCALE := 0.25
+const MAX_RENDER_SCALE := 1.0
 
 const BUS_MASTER := &"Master"
 const BUS_MUSIC := &"Music"
 const BUS_SFX := &"SFX"
+
+const SAVE_DELAY := 0.25
 
 var config := ConfigFile.new()
 
@@ -29,14 +38,29 @@ var music_volume: float = DEFAULT_MUSIC_VOLUME
 var sfx_volume: float = DEFAULT_SFX_VOLUME
 var fullscreen: bool = DEFAULT_FULLSCREEN
 var vsync: bool = DEFAULT_VSYNC
+var pixel_filter: bool = DEFAULT_PIXEL_FILTER
+var render_scale: float = DEFAULT_RENDER_SCALE
+
+var _save_timer: Timer
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	
+	_save_timer = Timer.new()
+	_save_timer.one_shot = true
+	_save_timer.wait_time = SAVE_DELAY
+	_save_timer.timeout.connect(_on_save_timer_timeout)
+	add_child(_save_timer)
+	
 	load_settings()
+
+func request_save() -> void:
+	if _save_timer != null:
+		_save_timer.start()
 
 func load_settings() -> void:
 	var err = config.load(SETTINGS_PATH)
 	if err != OK:
-		# Set defaults if file doesn't exist
 		_set_defaults()
 		save_settings()
 		apply_all()
@@ -47,14 +71,20 @@ func load_settings() -> void:
 	sfx_volume = _read_volume(AUDIO_SECTION, SFX_VOLUME_KEY, DEFAULT_SFX_VOLUME)
 	fullscreen = bool(config.get_value(GRAPHICS_SECTION, FULLSCREEN_KEY, DEFAULT_FULLSCREEN))
 	vsync = bool(config.get_value(GRAPHICS_SECTION, VSYNC_KEY, DEFAULT_VSYNC))
+	pixel_filter = bool(config.get_value(GRAPHICS_SECTION, PIXEL_FILTER_KEY, DEFAULT_PIXEL_FILTER))
+	render_scale = clampf(float(config.get_value(GRAPHICS_SECTION, RENDER_SCALE_KEY, DEFAULT_RENDER_SCALE)), MIN_RENDER_SCALE, MAX_RENDER_SCALE)
 	apply_all()
 
 func save_settings() -> Error:
+	if _save_timer != null:
+		_save_timer.stop()
 	config.set_value(AUDIO_SECTION, MASTER_VOLUME_KEY, master_volume)
 	config.set_value(AUDIO_SECTION, MUSIC_VOLUME_KEY, music_volume)
 	config.set_value(AUDIO_SECTION, SFX_VOLUME_KEY, sfx_volume)
 	config.set_value(GRAPHICS_SECTION, FULLSCREEN_KEY, fullscreen)
 	config.set_value(GRAPHICS_SECTION, VSYNC_KEY, vsync)
+	config.set_value(GRAPHICS_SECTION, PIXEL_FILTER_KEY, pixel_filter)
+	config.set_value(GRAPHICS_SECTION, RENDER_SCALE_KEY, render_scale)
 	var err := config.save(SETTINGS_PATH)
 	if err != OK:
 		push_warning("SettingsManager: could not save %s (error %d)" % [SETTINGS_PATH, err])
@@ -66,6 +96,8 @@ func apply_all() -> void:
 	_apply_bus_volume(BUS_SFX, sfx_volume)
 	_apply_fullscreen()
 	_apply_vsync()
+	_apply_pixel_filter()
+	_apply_render_scale()
 
 func set_master_volume(value: float) -> void:
 	master_volume = clampf(value, 0.0, 1.0)
@@ -87,28 +119,16 @@ func set_vsync(value: bool) -> void:
 	vsync = value
 	_apply_vsync()
 
+func set_pixel_filter(value: bool) -> void:
+	pixel_filter = value
+	_apply_pixel_filter()
+
+func set_render_scale(value: float) -> void:
+	render_scale = clampf(value, MIN_RENDER_SCALE, MAX_RENDER_SCALE)
+	_apply_render_scale()
+
 func reset_to_defaults() -> void:
 	_set_defaults()
-	apply_all()
-
-func get_snapshot() -> Dictionary:
-	return {
-		"master_volume": master_volume,
-		"music_volume": music_volume,
-		"sfx_volume": sfx_volume,
-		"fullscreen": fullscreen,
-		"vsync": vsync,
-	}
-
-func restore_snapshot(snapshot: Dictionary) -> void:
-	master_volume = clampf(float(snapshot.get(
-		"master_volume", DEFAULT_MASTER_VOLUME)), 0.0, 1.0)
-	music_volume = clampf(float(snapshot.get(
-		"music_volume", DEFAULT_MUSIC_VOLUME)), 0.0, 1.0)
-	sfx_volume = clampf(float(snapshot.get(
-		"sfx_volume", DEFAULT_SFX_VOLUME)), 0.0, 1.0)
-	fullscreen = bool(snapshot.get("fullscreen", DEFAULT_FULLSCREEN))
-	vsync = bool(snapshot.get("vsync", DEFAULT_VSYNC))
 	apply_all()
 
 func _set_defaults():
@@ -117,6 +137,8 @@ func _set_defaults():
 	sfx_volume = DEFAULT_SFX_VOLUME
 	fullscreen = DEFAULT_FULLSCREEN
 	vsync = DEFAULT_VSYNC
+	pixel_filter = DEFAULT_PIXEL_FILTER
+	render_scale = DEFAULT_RENDER_SCALE
 
 func _read_volume(section: String, key: String, fallback: float) -> float:
 	return clampf(float(config.get_value(section, key, fallback)), 0.0, 1.0)
@@ -147,3 +169,22 @@ func _apply_vsync() -> void:
 		return
 	DisplayServer.window_set_vsync_mode(
 		DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+
+func _apply_pixel_filter() -> void:
+	var viewport := get_viewport()
+	if viewport == null:
+		return
+	# Leaved stump for later implementation if there is a proper pixelation filter made
+
+func _apply_render_scale() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var viewport := get_viewport()
+	if viewport == null:
+		return
+	viewport.scaling_3d_scale = clampf(
+		render_scale, MIN_RENDER_SCALE, MAX_RENDER_SCALE)
+
+
+func _on_save_timer_timeout() -> void:
+	save_settings()
