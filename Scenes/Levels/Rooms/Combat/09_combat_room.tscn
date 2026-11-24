@@ -14,8 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/chains.tscn" id="9_hqb26"]
 [ext_resource type="PackedScene" uid="uid://clkqoynr058e6" path="res://Assets/3D/asset_scenes/judasCradle.tscn" id="12_mp6os"]
 [ext_resource type="PackedScene" uid="uid://brscavlkk65rk" path="res://Assets/3D/asset_scenes/stool1.tscn" id="14_hhtng"]
-[ext_resource type="PackedScene" uid="uid://b16oq3x54pss2" path="res://Assets/3D/asset_scenes/halberd.tscn" id="15_ees8v"]
 [ext_resource type="PackedScene" uid="uid://b8bta3isrmpbf" path="res://Assets/3D/asset_scenes/oublietteGrate.tscn" id="15_s0xhf"]
+[ext_resource type="PackedScene" uid="uid://bp3qldu54thul" path="res://Assets/3D/asset_scenes/weapons/ghettoBludgeon.tscn" id="16_hhtng"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_5mp0i"]
 size = Vector3(1, 5.5, 32)
@@ -165,10 +165,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.1
 transform = Transform3D(0.9888737, 0, -0.14875704, 0, 1, 0, 0.14875704, 0, 0.9888737, 1.4946821, -4.7683716e-07, -1.624382)
 
 [node name="stool2" parent="_meshes/_props/misc" unique_id=1657654627 instance=ExtResource("14_hhtng")]
-transform = Transform3D(0.6080227, 0, -0.79391986, 0, 1, 0, 0.79391986, 0, 0.6080227, 3.5978224, 0, 2.6558452)
-
-[node name="halberd" parent="_meshes/_props/misc" unique_id=583306944 instance=ExtResource("15_ees8v")]
-transform = Transform3D(0.5876123, 0.8091382, 0.0027127964, -1.15710025e-10, -0.00335268, 0.99999434, 0.8091427, -0.5876088, -0.0019700748, 2.2448277, 0.041398853, 2.701481)
+transform = Transform3D(0.6080227, 0, -0.79392, 0, 1, 0, 0.79392, 0, 0.6080227, 3.386524, 0, 2.2101648)
 
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 
@@ -218,3 +215,6 @@ shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
 directional_shadow_mode = 0
+
+[node name="ghettoBludgeon" parent="." unique_id=1691093561 instance=ExtResource("16_hhtng")]
+transform = Transform3D(0.86636174, -0.46488446, -0.18248343, 0.4728237, 0.8811571, -1.5828913e-08, 0.16079658, -0.08628246, 0.9832089, 2.6533782, 0, 1.3536736)

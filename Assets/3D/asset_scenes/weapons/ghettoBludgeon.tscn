@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bp3qldu54thul"]
+
+[ext_resource type="PackedScene" uid="uid://r0oicgvspr4p" path="res://Assets/3D/import/Gear/Weapons/ghettoBludgeon.fbx" id="1_3c16r"]
+
+[node name="ghettoBludgeon" type="Node3D" unique_id=1691093561]
+
+[node name="ghettoBludgeon" parent="." unique_id=842733067 instance=ExtResource("1_3c16r")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
