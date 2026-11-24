@@ -151,6 +151,18 @@ func remove_equipped(slot: EquipmentSlot.Type) -> InventoryItem:
 	stats_changed.emit()
 	return item
 
+## Drops every run item on death: the backpack and all equipped items, except a weapon from the hub
+## weapon rack held in the main hand. Rings are not here (RingComponent), so they stay
+func clear_run_items() -> void:
+	for i in storage.size():
+		storage[i] = null
+	for slot: EquipmentSlot.Type in equipment:
+		var item := equipment[slot]
+		if slot == EquipmentSlot.Type.HAND and item != null and item.data is WeaponItemData:
+			continue
+		equipment[slot] = null
+	stats_changed.emit()
+
 func find_free_slot(item: InventoryItem) -> EquipmentSlot.Type:
 	if item == null or not item.is_equippable():
 		return EquipmentSlot.Type.NONE

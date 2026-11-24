@@ -13,6 +13,13 @@
 [ext_resource type="Resource" uid="uid://cpnuam78iqh8w" path="res://Resources/Items/Armor/Shoes/01Shoes.tres" id="item_shoes"]
 [ext_resource type="Resource" uid="uid://cmnefkhqhmcl" path="res://Resources/Items/Armor/Legs/02Skirt.tres" id="item_skirt"]
 [ext_resource type="Resource" uid="uid://ciu006gv1da0a" path="res://Resources/Items/Weapons/sword_item.tres" id="item_sword"]
+[ext_resource type="Resource" uid="uid://l8lxw848tl2t" path="res://Resources/Items/Armor/Head/03Glasses.tres" id="item_glasses"]
+[ext_resource type="Resource" uid="uid://brxtedvs1tmq4" path="res://Resources/Items/Weapons/dagger_item.tres" id="item_dagger"]
+[ext_resource type="Resource" uid="uid://c7ssmcrs5y7od" path="res://Resources/Items/Weapons/halberg_item.tres" id="item_halberd"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/04Crown.tres" id="item_crown"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/05Fedora.tres" id="item_fedora"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/06StrawHat.tres" id="item_strawhat"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/07WizardHat.tres" id="item_wizardhat"]
 
 [sub_resource type="Resource" id="entry_sword"]
 script = ExtResource("2_entry")
@@ -69,6 +76,41 @@ script = ExtResource("2_entry")
 item = ExtResource("item_can")
 price = 2
 
+[sub_resource type="Resource" id="entry_glasses"]
+script = ExtResource("2_entry")
+item = ExtResource("item_glasses")
+price = 5
+
+[sub_resource type="Resource" id="entry_dagger"]
+script = ExtResource("2_entry")
+item = ExtResource("item_dagger")
+price = 4
+
+[sub_resource type="Resource" id="entry_halberd"]
+script = ExtResource("2_entry")
+item = ExtResource("item_halberd")
+price = 6
+
+[sub_resource type="Resource" id="entry_crown"]
+script = ExtResource("2_entry")
+item = ExtResource("item_crown")
+price = 6
+
+[sub_resource type="Resource" id="entry_fedora"]
+script = ExtResource("2_entry")
+item = ExtResource("item_fedora")
+price = 6
+
+[sub_resource type="Resource" id="entry_strawhat"]
+script = ExtResource("2_entry")
+item = ExtResource("item_strawhat")
+price = 6
+
+[sub_resource type="Resource" id="entry_wizardhat"]
+script = ExtResource("2_entry")
+item = ExtResource("item_wizardhat")
+price = 6
+
 [resource]
 script = ExtResource("1_stock")
-entries = Array[ExtResource("2_entry")]([SubResource("entry_sword"), SubResource("entry_mace"), SubResource("entry_hat"), SubResource("entry_helmet"), SubResource("entry_chestplate"), SubResource("entry_belt"), SubResource("entry_skirt"), SubResource("entry_shoes"), SubResource("entry_boots"), SubResource("entry_bottle"), SubResource("entry_can")])
+entries = Array[ExtResource("2_entry")]([SubResource("entry_sword"), SubResource("entry_mace"), SubResource("entry_hat"), SubResource("entry_helmet"), SubResource("entry_chestplate"), SubResource("entry_belt"), SubResource("entry_skirt"), SubResource("entry_shoes"), SubResource("entry_boots"), SubResource("entry_bottle"), SubResource("entry_can"), SubResource("entry_glasses"), SubResource("entry_dagger"), SubResource("entry_halberd"), SubResource("entry_crown"), SubResource("entry_fedora"), SubResource("entry_strawhat"), SubResource("entry_wizardhat")])

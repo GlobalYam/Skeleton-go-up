@@ -11,8 +11,10 @@ extends Node
 ## Emitted once per rebuild
 signal changed
 
-## How long a source lasts: RUN until the run ends (run items, enemy buffs), META across runs (rings, weapon)
-enum Group { RUN, META }
+## How long a source lasts: RUN until the run ends (run items, enemy floor scaling), META across
+## runs (rings, weapon), BUFF until its timer runs out (BuffComponent). Buffs have a group of their
+## own because the player's item sync removes every RUN source that is not a worn item
+enum Group { RUN, META, BUFF }
 
 ## The starting numbers. Shared between everything using the same .tres and never written to
 @export var base: CharacterStats

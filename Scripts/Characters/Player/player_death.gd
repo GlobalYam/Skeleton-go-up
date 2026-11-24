@@ -21,4 +21,6 @@ func physics_update(_delta: float):
 		player.velocity = Vector3.ZERO
 	respawn_timer -= _delta
 	if respawn_timer <= 0:
+		# Before end_run(), which saves, so the hub reloads without the run's items
+		player.inventory_manager.clear_run_items()
 		RunManager.end_run()

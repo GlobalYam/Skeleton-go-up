@@ -78,7 +78,8 @@ func _physics_process(delta):
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		%PlayerInteractComponent.interact()
-	if event.is_action_pressed("reset"):
+	# R to die is a debug key: only while the debug menu is open
+	if event.is_action_pressed("reset") and DebugUI.visible:
 		kill()
 
 ## Takes all of the player's remaining health, so they die the normal way

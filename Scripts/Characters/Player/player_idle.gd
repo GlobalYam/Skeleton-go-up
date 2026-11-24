@@ -12,7 +12,7 @@ func enter():
 
 func physics_update(_delta: float):
 	player.face_aim()
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_pressed("attack"):
 		player.attack()
 	if not player.get_input().is_zero_approx():
 		state_transitioned.emit(self, "playermove")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyScalingStrategy" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Strategies/enemy_scaling_strategy.gd" id="1_scaling"]
+
+[resource]
+script = ExtResource("1_scaling")
+max_health_per_floor = 3.0
+attack_per_floor = 1.0
+attack_speed_per_floor = 5.0
+attack_velocity_per_floor = 0.5
+move_speed_per_floor = 0.25

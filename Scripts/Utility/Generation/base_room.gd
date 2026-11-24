@@ -37,6 +37,9 @@ var _is_skipping: bool = false
 ## on (EnemyCombat) instead of circling (EnemyCombatIdle/Pursue). When a holder dies, its token goes
 ## to another enemy. 0 turns tokens off
 @export var combat_tokens: int = 2
+## Makes every enemy in the room stronger on later floors, spawned or placed by hand. Shared by
+## every room, so tuning Resources/Run/enemy_scaling.tres changes them all. Empty: no scaling
+@export var enemy_scaling: EnemyScalingStrategy = preload("res://Resources/Run/enemy_scaling.tres")
 
 # Living enemies in the room that can hold a token
 var _token_enemies: Array[Enemy] = []
@@ -58,6 +61,8 @@ func _ready() -> void:
 	enemies_remaining = 0
 	for enemy_node: Node in enemies:
 		var enemy := enemy_node as Enemy
+		if enemy != null:
+			_scale_enemy(enemy)
 		if enemy != null and enemy.can_take_token():
 			_token_enemies.append(enemy)
 			enemy.killed.connect(_on_token_enemy_killed.bind(enemy))
@@ -146,10 +151,25 @@ func on_enemy_killed() -> void:
 	if enemies_remaining <= 0: 
 		on_room_cleared()
 
+## Gives an enemy its copy of enemy_scaling for the floor. The enemy filled its health when it was
+## created, so it is filled again at the new max
+func _scale_enemy(enemy: Enemy) -> void:
+	var floors := RunManager.current_floor - 1
+	if enemy_scaling == null or floors <= 0 or enemy.stats == null:
+		return
+	var scaling := enemy_scaling.duplicate() as EnemyScalingStrategy
+	scaling.floors = floors
+	var strategies: Array[Strategy] = [scaling]
+	enemy.stats.add_source(self, strategies, StatsComponent.Group.RUN)
+	enemy.stats.rebuild()
+	enemy.health.fill()
+
 func on_room_cleared() -> void:
 	if room_data == null or is_cleared:
 		return
 	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.DOOR)
+	if room_data.room_type == RoomData.RoomType.BOSS:
+		RunManager.boss_cleared_this_run = true
 
 	_spawn_room_loot()
 	

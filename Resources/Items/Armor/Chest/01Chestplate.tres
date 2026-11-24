@@ -11,22 +11,19 @@
 
 [sub_resource type="Resource" id="Resource_4xxe7"]
 script = ExtResource("4_cgw2u")
-metadata/_custom_type_script = "uid://wv63wty38srp"
-
-[sub_resource type="Resource" id="Resource_entne"]
-script = ExtResource("4_cgw2u")
-stat = &"defence"
+min_value = 2.0
+max_value = 20.0
 metadata/_custom_type_script = "uid://wv63wty38srp"
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("stat_bonus_strategy")
-max_health = 2.0
+max_health = 5.0
 move_speed = 0.0
 attack = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
-defence = 3.0
+defence = 0.0
 crit_chance = 0.0
 crit_multi = 0.0
 iframes = 0.0
@@ -59,5 +56,5 @@ model = ExtResource("2_cgw2u")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
-stat_rolls = Array[ExtResource("4_cgw2u")]([SubResource("Resource_4xxe7"), SubResource("Resource_entne")])
+stat_rolls = Array[ExtResource("4_cgw2u")]([SubResource("Resource_4xxe7")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

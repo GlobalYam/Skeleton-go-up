@@ -8,21 +8,23 @@
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_1qk7u"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Script" path="res://Scripts/Strategies/attack_grow_on_hit_strategy.gd" id="attack_grow"]
 
 [sub_resource type="Resource" id="Resource_nqwex"]
 script = ExtResource("4_1qk7u")
-max_value = 3.0
+min_value = 2.0
+max_value = 4.0
 metadata/_custom_type_script = "uid://wv63wty38srp"
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("stat_bonus_strategy")
-max_health = 1.0
+max_health = 2.0
 move_speed = 0.0
 attack = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
-defence = 1.0
+defence = 0.0
 crit_chance = 0.0
 crit_multi = 0.0
 iframes = 0.0
@@ -44,16 +46,22 @@ script = ExtResource("7_1qk7u")
 placements = Array[ExtResource("6_cgume")]([SubResource("Resource_4snvb")])
 metadata/_custom_type_script = "uid://blb81wxac0i2g"
 
+[sub_resource type="Resource" id="AttackGrow_hit"]
+script = ExtResource("attack_grow")
+size_growth = 0.05
+lifetime_bonus = 0.1
+
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 4
 visual_profile = SubResource("Resource_tjyaw")
 id = "9"
 item_name = "Belt"
-description = "Keeps everything together."
+description = "On-hit: The attack grows 5% bigger and lasts 0.1 seconds longer for every enemy it hits.
+\"Get ready to loosen that belt\""
 model = ExtResource("2_1qk7u")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackGrow_hit")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
 stat_rolls = Array[ExtResource("4_1qk7u")]([SubResource("Resource_nqwex")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

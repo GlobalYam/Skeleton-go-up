@@ -76,7 +76,10 @@ func attack(direction := Vector3.ZERO) -> void:
 	spawned_attack.source = source
 	# The weapon's damage plus what items and rings add to the attack stat. The base attack on the
 	# stat sheet is not used: weapons own the base damage, and old saves still hold an attack of 1
-	spawned_attack.damage = data.damage + source.stats.get_bonus(&"attack")
+	# Never below 1, so a negative attack bonus (the Crown's -1) can't leave bare hands doing nothing
+	spawned_attack.damage = maxf(1.0, data.damage + source.stats.get_bonus(&"attack"))
+	spawned_attack.crit_chance = source.stats.total.crit_chance
+	spawned_attack.cooldown = get_cooldown()
 	spawned_attack.size = data.attack_size * source.stats.total.attack_size
 	spawned_attack.lifetime = data.attack_lifetime
 	spawned_attack.destroy_on_environment = data.destroy_on_environment
