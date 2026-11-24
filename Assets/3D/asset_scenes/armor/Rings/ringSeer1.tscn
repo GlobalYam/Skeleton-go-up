@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cl8rad4fn1lx1"]
+
+[ext_resource type="PackedScene" uid="uid://bfguhdactg6lx" path="res://Assets/3D/import/Gear/Rings/seersRing.glb" id="1_tfdsa"]
+
+[node name="Node3D" type="Node3D" unique_id=814466583]
+
+[node name="seersRing2" parent="." unique_id=1595586234 instance=ExtResource("1_tfdsa")]

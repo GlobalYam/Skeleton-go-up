@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d1u3osfedvlo1"]
+
+[ext_resource type="PackedScene" uid="uid://31207rp4dh2j" path="res://Assets/3D/import/Gear/Rings/HP_ring_03.glb" id="1_gwy37"]
+
+[node name="Node3D" type="Node3D" unique_id=402910217]
+
+[node name="HP_ring_032" parent="." unique_id=1377322930 instance=ExtResource("1_gwy37")]

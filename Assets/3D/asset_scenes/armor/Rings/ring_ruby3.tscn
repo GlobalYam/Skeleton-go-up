@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bwasdp48fl2g0"]
+
+[ext_resource type="PackedScene" uid="uid://c7380hcmnjlf3" path="res://Assets/3D/import/Gear/Rings/rubyring_shiny.glb" id="1_s52ui"]
+
+[node name="Node3D" type="Node3D" unique_id=1518887209]
+
+[node name="rubyring_shiny" parent="." unique_id=1433890260 instance=ExtResource("1_s52ui")]
