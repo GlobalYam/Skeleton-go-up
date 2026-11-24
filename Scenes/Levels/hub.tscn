@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dxkcbdj8ili5b" path="res://Scenes/Items/loot_chest.tscn" id="3_1dkmm"]
 [ext_resource type="PackedScene" uid="uid://bdxt80eqe67kq" path="res://Scenes/Characters/Props/training_dummy_prop.tscn" id="3_v04lm"]
 [ext_resource type="Material" uid="uid://dbliehv1lxrpr" path="res://Assets/3D/import/pots/pots_1_2.tres" id="4_1ft6y"]
+[ext_resource type="PackedScene" uid="uid://8k0u0dx75d0a" path="res://Assets/3D/import/chest/chest_chains.glb" id="4_mfl3c"]
 [ext_resource type="PackedScene" uid="uid://bbbw8lmeiwxxy" path="res://Scenes/Characters/NPC/Shopkeeper.tscn" id="5_nyuso"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="7_vxfih"]
 [ext_resource type="Texture2D" uid="uid://dh6csrrt6758i" path="res://Assets/3D/import/hub/hub_wall_rocks_stones_BaseColor.png" id="9_vxfih"]
@@ -300,6 +301,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027908325, 0.45622492, -11
 transform = Transform3D(0.8797076, 0, 0.47551513, 0, 1, 0, -0.47551513, 0, 0.8797076, -4.154394, 0, -19.601856)
 hub_reward = true
 hub_loot_room = ExtResource("41_treasure")
+
+[node name="chest_chains" parent="LootChest" unique_id=2048375520 instance=ExtResource("4_mfl3c")]
+transform = Transform3D(1.5882279, 0, 0, 0, 1.5882279, 0, 0, 0, 1.5882279, 0, 0, 0)
+visible = false
 
 [node name="TrainingDummy" parent="." unique_id=793531259 instance=ExtResource("3_v04lm")]
 transform = Transform3D(0.7771253, 0, 0.6293701, 0, 1, 0, -0.6293701, 0, 0.7771253, -8.139742, 0, -13.2137)
