@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="Texture2D" uid="uid://bvk7nthwk8x55" path="res://Assets/2D/UI/ItemIcons/glasses.PNG" id="2_icon"]
-[ext_resource type="PackedScene" uid="uid://dx68myelbjgsi" path="res://Scenes/Items/Armor/Head/glasses.tscn" id="2_nqwex"]
+[ext_resource type="PackedScene" uid="uid://dx68myelbjgsi" path="res://Assets/3D/outgoing/Armor/Head/glasses.tscn" id="2_nqwex"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_nqwex"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_p7y7g"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_nqwex"]

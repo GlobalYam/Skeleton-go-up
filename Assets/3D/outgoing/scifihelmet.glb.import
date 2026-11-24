@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://btp18ekcotet0"
-path="res://.godot/imported/shoes2.glb-36589295c1ff2a14fdb095f13c8f16ae.scn"
+uid="uid://yreaxakm4cr"
+path="res://.godot/imported/scifihelmet.glb-4809887f6b2eac2e57cb0e76012183d1.scn"
 
 [deps]
 
-source_file="res://Assets/3D/pickups/shoes2.glb"
-dest_files=["res://.godot/imported/shoes2.glb-36589295c1ff2a14fdb095f13c8f16ae.scn"]
+source_file="res://Assets/3D/outgoing/scifihelmet.glb"
+dest_files=["res://.godot/imported/scifihelmet.glb-4809887f6b2eac2e57cb0e76012183d1.scn"]
 
 [params]
 

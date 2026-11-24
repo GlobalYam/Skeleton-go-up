@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_lqx3c"]
 [ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_uiim7"]
-[ext_resource type="PackedScene" uid="uid://c6366l0ggxnhq" path="res://Scenes/Items/Armor/Head/01hat.tscn" id="2_lmlbq"]
+[ext_resource type="PackedScene" uid="uid://c6366l0ggxnhq" path="res://Assets/3D/outgoing/Armor/Head/01hat.tscn" id="2_lmlbq"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_vcplh"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_da06y"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_vcplh"]

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c5v32skhhiqev"
-path="res://.godot/imported/bottle.glb-09cb49b304aa726832b9c27e68d41cd6.scn"
+uid="uid://cer3faamnu8o"
+path="res://.godot/imported/chestplate.glb-52cb8caa5d5fbf556e587ebea6841b8a.scn"
 
 [deps]
 
-source_file="res://Assets/3D/pickups/bottle.glb"
-dest_files=["res://.godot/imported/bottle.glb-09cb49b304aa726832b9c27e68d41cd6.scn"]
+source_file="res://Assets/3D/outgoing/chestplate.glb"
+dest_files=["res://.godot/imported/chestplate.glb-52cb8caa5d5fbf556e587ebea6841b8a.scn"]
 
 [params]
 

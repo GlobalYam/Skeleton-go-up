@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://du8sb58bkgixe"
-path="res://.godot/imported/skirt.glb-8545d9da29164a26dbf4191b72481674.scn"
+uid="uid://btp18ekcotet0"
+path="res://.godot/imported/shoes2.glb-4ff208ee2ecd0aace2c34aba16e0ad9e.scn"
 
 [deps]
 
-source_file="res://Assets/3D/pickups/skirt.glb"
-dest_files=["res://.godot/imported/skirt.glb-8545d9da29164a26dbf4191b72481674.scn"]
+source_file="res://Assets/3D/outgoing/shoes2.glb"
+dest_files=["res://.godot/imported/shoes2.glb-4ff208ee2ecd0aace2c34aba16e0ad9e.scn"]
 
 [params]
 

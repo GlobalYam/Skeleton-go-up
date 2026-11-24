@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponItemData" format=3 uid="uid://ciu006gv1da0a"]
 
 [ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="1_equip"]
-[ext_resource type="PackedScene" uid="uid://puiu0tif4oba" path="res://Scenes/Items/Weapons/sword.tscn" id="2_76lde"]
+[ext_resource type="PackedScene" uid="uid://puiu0tif4oba" path="res://Assets/3D/outgoing/Weapons/sword.tscn" id="2_76lde"]
 [ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="3_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_76lde"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_b8dhw"]

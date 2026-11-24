@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6366l0ggxnhq"]
 
 [ext_resource type="Script" uid="uid://c7ik5le1dfuii" path="res://Scripts/Items/Weapons/base_weapon.gd" id="1_uv52v"]
-[ext_resource type="PackedScene" uid="uid://jh1i4j0qsaj0" path="res://Assets/3D/pickups/hat.glb" id="2_uv52v"]
+[ext_resource type="PackedScene" uid="uid://jh1i4j0qsaj0" path="res://Assets/3D/outgoing/hat.glb" id="2_uv52v"]
 
 [node name="01Hat" type="Node3D" unique_id=576592879]
 script = ExtResource("1_uv52v")

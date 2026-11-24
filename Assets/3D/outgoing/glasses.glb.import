@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cfhjfdmt7bbcc"
-path="res://.godot/imported/shoes.glb-bf143bfd677bc4c8415ee6b459207700.scn"
+uid="uid://bdx7n51tiqypf"
+path="res://.godot/imported/glasses.glb-08ed6fda9ad66de523d6c41b70598f3d.scn"
 
 [deps]
 
-source_file="res://Assets/3D/pickups/shoes.glb"
-dest_files=["res://.godot/imported/shoes.glb-bf143bfd677bc4c8415ee6b459207700.scn"]
+source_file="res://Assets/3D/outgoing/glasses.glb"
+dest_files=["res://.godot/imported/glasses.glb-08ed6fda9ad66de523d6c41b70598f3d.scn"]
 
 [params]
 

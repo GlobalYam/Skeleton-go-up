@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://yreaxakm4cr"
-path="res://.godot/imported/scifihelmet.glb-02c85989211c6a8b7a7f13d6633a013b.scn"
+uid="uid://jh1i4j0qsaj0"
+path="res://.godot/imported/hat.glb-be2ec0d22e543ca8bbff0abfb0a4734c.scn"
 
 [deps]
 
-source_file="res://Assets/3D/pickups/scifihelmet.glb"
-dest_files=["res://.godot/imported/scifihelmet.glb-02c85989211c6a8b7a7f13d6633a013b.scn"]
+source_file="res://Assets/3D/outgoing/hat.glb"
+dest_files=["res://.godot/imported/hat.glb-be2ec0d22e543ca8bbff0abfb0a4734c.scn"]
 
 [params]
 
