@@ -3,3 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://cjul2l8ecpu33" path="res://Assets/3D/import/Gear/Hats/hat_pirate.glb" id="1_53yfs"]
 
 [node name="hat_pirate2" unique_id=414970907 instance=ExtResource("1_53yfs")]
+transform = Transform3D(1.7, 0, 0, 0, 1.7, 0, 0, 0, 1.7, 0, 0, 0)
+
+[node name="Top" type="Node3D" parent="hat_pirate" parent_id_path=PackedInt32Array(1932670164) index="0" unique_id=286626046]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 1.7327862, 0.0019732416)
+
+[node name="Bottom" type="Node3D" parent="hat_pirate" parent_id_path=PackedInt32Array(1932670164) index="1" unique_id=668997688]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 1.6145934, 0.0019732416)
