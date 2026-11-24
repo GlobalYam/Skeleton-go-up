@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="20_ee0pr"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="21_77nqk"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="22_hwaxx"]
-[ext_resource type="PackedScene" uid="uid://b16oq3x54pss2" path="res://Assets/3D/asset_scenes/halberd.tscn" id="23_ee0pr"]
+[ext_resource type="PackedScene" uid="uid://ckpwqhx8xk8us" path="res://Assets/3D/asset_scenes/halberd.tscn" id="23_ee0pr"]
 [ext_resource type="PackedScene" uid="uid://yghxnxaykbq4" path="res://Assets/3D/import/coin_pile/coin_pile_partial_01.glb" id="24_77nqk"]
 [ext_resource type="PackedScene" uid="uid://dr6e4qhqhysll" path="res://Assets/3D/import/Gear/Hats/newsboyhat.glb" id="25_hwaxx"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
@@ -366,7 +366,7 @@ cast_shadow = 0
 mesh = SubResource("ArrayMesh_bwsjr")
 
 [node name="walls_top" type="MeshInstance3D" parent="NavigationRegion3D/Model/08_combat_room" unique_id=1363244933]
-transform = Transform3D(1, 0, 0, 0, 0.75082165, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.75082165, 0, 0, 0, 1, 0, -0.087646484, 0)
 material_override = ExtResource("11_8mfbp")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_jnro8")
@@ -512,7 +512,7 @@ transform = Transform3D(2.5907645, 0, 0, 0, 2.5428627, -0.49589515, 0, 0.4958951
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1709065150]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 8.871864, 13.291288, 2.2848644)
 light_color = Color(4.5724212e-07, 0.280847, 0.36326328, 1)
-light_energy = 0.9
+light_energy = 1.2
 shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
@@ -521,7 +521,7 @@ directional_shadow_mode = 0
 [node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=344928871]
 transform = Transform3D(0.95137155, -1.3465104e-08, 0.30804566, -0.30804566, -4.158577e-08, 0.95137155, 0, -1, -4.371139e-08, 8.871864, 13.291288, 2.2848644)
 light_color = Color(0.28884682, 0.23959902, 0.2417905, 1)
-light_energy = 0.9
+light_energy = 2.0
 shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
