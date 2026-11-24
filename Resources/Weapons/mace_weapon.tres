@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
 [ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_d1xfa"]
-[ext_resource type="Script" path="res://Scripts/Strategies/spikes_on_crit_strategy.gd" id="3_spikes"]
+[ext_resource type="Script" uid="uid://comwyelapjfui" path="res://Scripts/Strategies/spikes_on_crit_strategy.gd" id="3_spikes"]
 
 [sub_resource type="Resource" id="Spikes_on_crit"]
 script = ExtResource("3_spikes")

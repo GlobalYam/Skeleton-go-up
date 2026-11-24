@@ -6,10 +6,10 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_axyhk"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="6_3bv1w"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="7_axyhk"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/buff_data.gd" id="buff_data"]
+[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_buff_strategy.gd" id="on_hit_buff"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
-[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_buff_strategy.gd" id="on_hit_buff"]
-[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/buff_data.gd" id="buff_data"]
 
 [sub_resource type="Resource" id="Resource_yo0v0"]
 script = ExtResource("4_axyhk")
@@ -36,6 +36,32 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="Buff_attack_speed_bonus"]
+script = ExtResource("stat_bonus_strategy")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 3.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[sub_resource type="Resource" id="Buff_attack_speed"]
+script = ExtResource("buff_data")
+strategies = Array[ExtResource("strategy")]([SubResource("Buff_attack_speed_bonus")])
+
+[sub_resource type="Resource" id="OnHitBuff_attack_speed"]
+script = ExtResource("on_hit_buff")
+buff = SubResource("Buff_attack_speed")
+
 [sub_resource type="Resource" id="Resource_1dmyc"]
 script = ExtResource("6_3bv1w")
 equipment_slot = 4
@@ -47,19 +73,6 @@ metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
 script = ExtResource("7_axyhk")
 placements = Array[ExtResource("6_3bv1w")]([SubResource("Resource_1dmyc")])
 metadata/_custom_type_script = "uid://blb81wxac0i2g"
-
-[sub_resource type="Resource" id="Buff_attack_speed_bonus"]
-script = ExtResource("stat_bonus_strategy")
-attack_speed = 3.0
-
-[sub_resource type="Resource" id="Buff_attack_speed"]
-script = ExtResource("buff_data")
-duration = 5.0
-strategies = Array[ExtResource("strategy")]([SubResource("Buff_attack_speed_bonus")])
-
-[sub_resource type="Resource" id="OnHitBuff_attack_speed"]
-script = ExtResource("on_hit_buff")
-buff = SubResource("Buff_attack_speed")
 
 [resource]
 script = ExtResource("1_equip")

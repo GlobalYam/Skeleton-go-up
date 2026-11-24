@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cxpaqw1cwnigy" path="res://Scenes/Managers/game_manager.tscn" id="2_u7lva"]
 [ext_resource type="FontFile" uid="uid://dc7sqxlok3u2k" path="res://addons/phantom_camera/fonts/editundo.ttf" id="4_mrfpk"]
 [ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Scenes/Characters/Player/player_model.tscn" id="4_u7lva"]
+[ext_resource type="PackedScene" uid="uid://dji6d3lf3usvk" path="res://Scenes/UI/settings_panel.tscn" id="5_mrfpk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u7lva"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -60,7 +61,8 @@ environment = SubResource("Environment_4pqbp")
 [node name="skeleton" parent="Background" unique_id=948236862 instance=ExtResource("4_u7lva")]
 transform = Transform3D(2.0123281, 0, -0.1417599, 0, 2.0173151, 0, 0.1417599, 0, 2.0123281, 2.9531898, -3.7661061, 0)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=729367762]
+[node name="MainMenuContainer" type="HBoxContainer" parent="." unique_id=729367762]
+unique_name_in_owner = true
 z_index = 2
 layout_mode = 1
 anchors_preset = 15
@@ -71,15 +73,15 @@ grow_vertical = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1207424681]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuContainer" unique_id=1207424681]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1709055426]
+[node name="MarginContainer" type="MarginContainer" parent="MainMenuContainer/VBoxContainer" unique_id=1709055426]
 layout_mode = 2
 theme_override_constants/margin_bottom = 100
 
-[node name="Label" type="RichTextLabel" parent="HBoxContainer/VBoxContainer" unique_id=1158069574]
+[node name="Label" type="RichTextLabel" parent="MainMenuContainer/VBoxContainer" unique_id=1158069574]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("4_mrfpk")
 theme_override_font_sizes/normal_font_size = 76
@@ -90,11 +92,11 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=387581852]
+[node name="MarginContainer2" type="MarginContainer" parent="MainMenuContainer/VBoxContainer" unique_id=387581852]
 layout_mode = 2
 theme_override_constants/margin_bottom = 150
 
-[node name="PlayButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=310278696]
+[node name="PlayButton" type="Button" parent="MainMenuContainer/VBoxContainer" unique_id=310278696]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_colors/font_hover_color = Color(0.9831709, 0.46416122, 0.49345708, 1)
@@ -104,7 +106,7 @@ theme_override_font_sizes/font_size = 62
 text = "Play Game"
 flat = true
 
-[node name="SettingsButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1307330843]
+[node name="SettingsButton" type="Button" parent="MainMenuContainer/VBoxContainer" unique_id=1307330843]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_colors/font_hover_color = Color(0.9831709, 0.46416122, 0.49345708, 1)
@@ -115,7 +117,7 @@ theme_override_font_sizes/font_size = 36
 text = "Settings"
 flat = true
 
-[node name="QuitButton" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1752253770]
+[node name="QuitButton" type="Button" parent="MainMenuContainer/VBoxContainer" unique_id=1752253770]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_colors/font_hover_color = Color(0.9831709, 0.46416122, 0.49345708, 1)
@@ -126,6 +128,12 @@ theme_override_font_sizes/font_size = 36
 text = "Quit"
 flat = true
 
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[node name="SettingsPanel" parent="." unique_id=1379839250 instance=ExtResource("5_mrfpk")]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 1
+
+[connection signal="pressed" from="MainMenuContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MainMenuContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MainMenuContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
