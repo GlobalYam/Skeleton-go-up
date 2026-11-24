@@ -21,7 +21,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2771169, 0)
 operation = 2
 size = Vector3(0.8, 0.8, 0.8)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2098090148]
+[node name="Green" type="CSGBox3D" parent="." unique_id=2098090148]
 size = Vector3(0.8, 0.8, 0.8)
 material = SubResource("StandardMaterial3D_wig4h")
 
