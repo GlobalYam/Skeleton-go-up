@@ -2,6 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://cry2m7khm4n11" path="res://Assets/3D/import/Gear/Legs/legs_duck_floatie.glb" id="1_qcx7y"]
 
-[node name="Node3D" type="Node3D" unique_id=2116549289]
+[node name="duck" type="Node3D" unique_id=2116549289]
 
 [node name="legs_duck_floatie" parent="." unique_id=2114490775 instance=ExtResource("1_qcx7y")]
