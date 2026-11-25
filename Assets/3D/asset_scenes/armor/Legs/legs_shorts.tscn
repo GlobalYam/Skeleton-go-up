@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://de5wdrm463vwm"]
+
+[ext_resource type="PackedScene" uid="uid://b71s8wo1pchpn" path="res://Assets/3D/import/Gear/Legs/shorts.glb" id="1_ya6sq"]
+
+[node name="shorts" type="Node3D" unique_id=1200728830]
+
+[node name="shorts2" parent="." unique_id=1812588548 instance=ExtResource("1_ya6sq")]
