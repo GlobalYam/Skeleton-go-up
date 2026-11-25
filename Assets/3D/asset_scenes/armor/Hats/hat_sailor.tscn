@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dlurwj7gsnin8"]
+
+[ext_resource type="PackedScene" uid="uid://c6m7xtt65l6bj" path="res://Assets/3D/import/Gear/Hats/Sailorhat.glb" id="1_p8q0u"]
+
+[node name="Node3D" type="Node3D" unique_id=476400356]
+
+[node name="Sailorhat2" parent="." unique_id=668246490 instance=ExtResource("1_p8q0u")]

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b0tj4jt1buibt"]
+
+[ext_resource type="PackedScene" uid="uid://di51qm38fn8wm" path="res://Assets/3D/import/Gear/Hats/hardhat_blue.glb" id="1_eo4ku"]
+
+[node name="Node3D" type="Node3D" unique_id=1507298349]
+
+[node name="hardhat_blue2" parent="." unique_id=1543230506 instance=ExtResource("1_eo4ku")]
