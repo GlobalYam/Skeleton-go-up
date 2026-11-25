@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://brscavlkk65rk" path="res://Assets/3D/asset_scenes/stool1.tscn" id="14_hhtng"]
 [ext_resource type="PackedScene" uid="uid://b8bta3isrmpbf" path="res://Assets/3D/asset_scenes/oublietteGrate.tscn" id="15_s0xhf"]
 [ext_resource type="PackedScene" uid="uid://bp3qldu54thul" path="res://Assets/3D/asset_scenes/weapons/ghettoBludgeon.tscn" id="16_hhtng"]
+[ext_resource type="PackedScene" uid="uid://caks1fqi250oy" path="res://Assets/3D/asset_scenes/fireCesner_boneHook.tscn" id="17_ees8v"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_5mp0i"]
 size = Vector3(1, 5.5, 32)
@@ -170,9 +171,16 @@ transform = Transform3D(0.6080227, 0, -0.79392, 0, 1, 0, 0.79392, 0, 0.6080227, 
 [node name="ghettoBludgeon" parent="_meshes/_props/misc" unique_id=1691093561 instance=ExtResource("16_hhtng")]
 transform = Transform3D(0.8806421, -0.4725472, -0.03419383, 0.4728237, 0.8811571, -1.5828913e-08, 0.030130118, -0.016167626, 0.9994152, 1.5888112, 4.7683716e-07, 2.7725573)
 
+[node name="fireCesner_boneHook" parent="_meshes/_props/misc" unique_id=893163509 instance=ExtResource("17_ees8v")]
+transform = Transform3D(0.98887384, 0, 0.14875706, 0, 1, 0, -0.14875706, 0, 0.98887384, 4.7163973, 2.2910109, -6.1633725)
+
+[node name="fireCesner_boneHook2" parent="_meshes/_props/misc" unique_id=1920357319 instance=ExtResource("17_ees8v")]
+transform = Transform3D(-0.98887396, 0, -0.14875716, 0, 1, 0, 0.14875716, 0, -0.98887396, -1.1870351, 2.182578, 8.846686)
+
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_collisions" unique_id=1634238987]
+visible = false
 navigation_mesh = SubResource("NavigationMesh_hqb26")
 
 [node name="pillars2" type="Node3D" parent="_collisions/NavigationRegion3D" unique_id=1329066954]

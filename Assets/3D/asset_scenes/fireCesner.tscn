@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ctck0m12iwx04"]
+
+[ext_resource type="PackedScene" uid="uid://sitbxysck6cc" path="res://Assets/3D/import/Gear/Weapons/fireCesner/fireCesner.fbx" id="1_rsky5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rsky5"]
+size = Vector3(0.52612305, 1.681694, 0.57795906)
+
+[node name="fireCesner" type="Node3D" unique_id=2130047722]
+
+[node name="fireCesner" parent="." unique_id=2021243452 instance=ExtResource("1_rsky5")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="fireCesner" unique_id=1243225317]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="fireCesner/StaticBody3D" unique_id=38359817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008544922, 0.83501816, -0.010109901)
+shape = SubResource("BoxShape3D_rsky5")
