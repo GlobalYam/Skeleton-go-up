@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b52ul321vcrky"]
+
+[ext_resource type="PackedScene" uid="uid://dv0cpdtcv08sg" path="res://Assets/3D/import/Gear/Shoes/legwarmers.glb" id="1_le8k4"]
+
+[node name="legwarmers_2" type="Node3D" unique_id=1992250511]
+
+[node name="legwarmers2" parent="." unique_id=898772469 instance=ExtResource("1_le8k4")]
