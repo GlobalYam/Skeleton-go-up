@@ -2,6 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://kkwa7qxyqtqs" path="res://Assets/3D/import/Gear/Hats/conehat.glb" id="1_e7h7h"]
 
-[node name="Node3D" type="Node3D" unique_id=814265408]
+[node name="conehat" type="Node3D" unique_id=814265408]
 
 [node name="conehat" parent="." unique_id=346940443 instance=ExtResource("1_e7h7h")]
+
+[node name="Top" type="Node3D" parent="conehat" unique_id=1172683722]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.7165576, 0)
+
+[node name="Bottom" type="Node3D" parent="conehat" unique_id=163439977]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.5561173, 0)

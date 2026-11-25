@@ -2,6 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://ctyl4ogtf5evy" path="res://Assets/3D/import/Gear/Hats/scythianHat.glb" id="1_fjht4"]
 
-[node name="Node3D" type="Node3D" unique_id=593774679]
+[node name="Scythianhat" type="Node3D" unique_id=593774679]
 
 [node name="scythianHat" parent="." unique_id=999040201 instance=ExtResource("1_fjht4")]
+
+[node name="Top" type="Node3D" parent="scythianHat" unique_id=631670924]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.8616174, 0)
+
+[node name="Bottom" type="Node3D" parent="scythianHat" unique_id=134386894]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.5326686, 0)

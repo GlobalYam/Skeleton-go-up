@@ -2,6 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://c6m7xtt65l6bj" path="res://Assets/3D/import/Gear/Hats/Sailorhat.glb" id="1_p8q0u"]
 
-[node name="Node3D" type="Node3D" unique_id=476400356]
+[node name="sailorhat" type="Node3D" unique_id=476400356]
 
 [node name="Sailorhat2" parent="." unique_id=668246490 instance=ExtResource("1_p8q0u")]
+
+[node name="Top" type="Node3D" parent="Sailorhat2" unique_id=478164760]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.770484, 0)
+
+[node name="Bottom" type="Node3D" parent="Sailorhat2" unique_id=1320869020]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.6424942, 0)

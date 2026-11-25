@@ -49,3 +49,9 @@ texture_filter = 2
 [node name="helmet" type="MeshInstance3D" parent="hat_biking_helmet" unique_id=1452932442]
 mesh = SubResource("ArrayMesh_y4ijv")
 surface_material_override/0 = SubResource("StandardMaterial3D_c3nbi")
+
+[node name="Top" type="Node3D" parent="hat_biking_helmet" unique_id=264779787]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.7307439, 0)
+
+[node name="Bottom" type="Node3D" parent="hat_biking_helmet" unique_id=182345016]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.5193855, 0)

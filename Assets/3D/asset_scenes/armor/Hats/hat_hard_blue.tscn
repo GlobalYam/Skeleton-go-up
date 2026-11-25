@@ -2,6 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://di51qm38fn8wm" path="res://Assets/3D/import/Gear/Hats/hardhat_blue.glb" id="1_eo4ku"]
 
-[node name="Node3D" type="Node3D" unique_id=1507298349]
+[node name="hardhat_blue" type="Node3D" unique_id=1507298349]
 
 [node name="hardhat_blue2" parent="." unique_id=1543230506 instance=ExtResource("1_eo4ku")]
+
+[node name="Top" type="Node3D" parent="hardhat_blue2" unique_id=718605874]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.7510597, 0)
+
+[node name="Bottom" type="Node3D" parent="hardhat_blue2" unique_id=900520146]
+transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.5796558, 0)
