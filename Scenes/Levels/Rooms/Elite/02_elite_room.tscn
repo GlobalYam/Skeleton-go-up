@@ -50,6 +50,24 @@ size = Vector3(15.325806, 1.8175049, 1)
 [node name="02Elite" type="Node3D" unique_id=469947491]
 script = ExtResource("1_ndn5v")
 
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=963856507]
+transform = Transform3D(0.46304235, -0.87149954, -0.16149417, -0.28694972, -0.31979105, 0.9029915, -0.83860105, -0.37178257, -0.39815333, -22.425623, 17.406311, -2.344411)
+light_color = Color(0.023470094, 0.37254995, 0.8330538, 1)
+light_energy = 1.166
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=867162728]
+transform = Transform3D(0.1832682, -0.88084215, 0.43649727, -0.5129924, 0.29307818, 0.80681103, -0.838601, -0.37178257, -0.3981534, -22.425623, 17.406311, -2.344411)
+light_color = Color(0.050983958, 0.38358477, 0.6938835, 1)
+light_energy = 0.5
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_064u1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.634247, 8.120911)
 
@@ -103,6 +121,18 @@ size = Vector3(10, 36.204346, 50.82186)
 
 [node name="_set_dressing" type="Node3D" parent="_Meshes" unique_id=1950686481]
 
+[node name="torch5" parent="_Meshes/_set_dressing" unique_id=423591546 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(4.9999995, 0, 0, 0, 4.829629, -1.2940953, 0, 1.2940953, 4.829629, 3.3219388, 3.960459, -14.256791)
+
+[node name="torch" parent="_Meshes/_set_dressing" unique_id=67625990 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -4.6085095, 2.2733305, 15.320693)
+
+[node name="torch2" parent="_Meshes/_set_dressing/torch" unique_id=1467434712 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="torch3" parent="_Meshes/_set_dressing/torch" unique_id=54636257 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.284874, 0, 0)
+
 [node name="Coffin" parent="_Meshes/_set_dressing" unique_id=1482195399 instance=ExtResource("19_5134y")]
 transform = Transform3D(-2.0337245, 0.71189904, 0, -1.5861768, -0.9127649, 0, 0, 0, 0.639763, 5.3904386, -4.2431197, -16.436321)
 
@@ -115,7 +145,7 @@ transform = Transform3D(3.7866137, 0.841213, 0, 3.677059e-08, -1.6551816e-07, 3.
 [node name="Entrance_arch" parent="_Meshes/_set_dressing" unique_id=1838685819 instance=ExtResource("4_6ghrq")]
 transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.460389, 0, 28)
 
-[node name="torch2" parent="_Meshes/_set_dressing/Entrance_arch" unique_id=423591546 instance=ExtResource("2_6ghrq")]
+[node name="torch2" parent="_Meshes/_set_dressing/Entrance_arch" unique_id=2142159719 instance=ExtResource("2_6ghrq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7492819, 1.1366652, 0.4805014)
 
 [node name="torch3" parent="_Meshes/_set_dressing/Entrance_arch" unique_id=1277758113 instance=ExtResource("2_6ghrq")]
@@ -240,7 +270,7 @@ radius = 1.3071289
 height = 8.763672
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_set_dressing/Wall" unique_id=1309760608]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5047607, 16.343552)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.537096, 3.5047607, 16.343552)
 operation = 2
 size = Vector3(10.540039, 3.6750488, 2.6489258)
 
@@ -362,13 +392,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
 [node name="rampart_tower3" parent="_Meshes/_set_dressing" unique_id=1538213922 instance=ExtResource("8_f86ld")]
 transform = Transform3D(0.7, 0, 0, 0, 0.8, 0, 0, 0, 0.7, 18.949406, 5.2762184, 8.877979)
 
+[node name="torch4" parent="_Meshes/_set_dressing/rampart_tower3" unique_id=632908481 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(0.73948294, 0, 2.759788, 0, 2.4999974, 0, -2.759788, 0, 0.73948294, -6.8100667, 3.8730855, -2.0478)
+
 [node name="rampart_tower4" parent="_Meshes/_set_dressing/rampart_tower3" unique_id=104334767 instance=ExtResource("8_f86ld")]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, -50.321552, 4.3992495e-06)
 
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=1531621588]
 
 [node name="fog_plane" parent="_Meshes/_background" unique_id=837475757 instance=ExtResource("18_5134y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6, 0)
 
 [node name="FogVolume" type="FogVolume" parent="_Meshes/_background" unique_id=1214704881]
 transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, 25.92279, -24.190666, -31.298208)
@@ -421,6 +454,12 @@ transform = Transform3D(1.7320505, 0, 1.0000005, 0, 2, 0, -1.0000005, 0, 1.73205
 transform = Transform3D(0.99999946, 0, 1.7320513, 0, 2, 0, -1.7320513, 0, 0.99999946, -5.3582945, 2.861023e-06, 40.2982)
 
 [node name="_Collisions" type="Node3D" parent="." unique_id=213338667]
+visible = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="_Collisions" unique_id=1234710801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4609056, 2.361267, 27.967854)
+use_collision = true
+size = Vector3(1, 5.722534, 6.2856445)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_Collisions" unique_id=91524278]
 navigation_mesh = SubResource("NavigationMesh_to8yd")
@@ -446,20 +485,6 @@ shape = SubResource("BoxShape3D_4vpxw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.932312, -0.29840636, 12.849022)
 shape = SubResource("BoxShape3D_to8yd")
 
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=963856507]
-transform = Transform3D(0.46304235, -0.87149954, -0.16149431, -0.28694972, -0.31979096, 0.9029913, -0.83860105, -0.3717824, -0.39815328, -22.425623, 17.406311, -2.344411)
-light_color = Color(0.023470094, 0.37254995, 0.8330538, 1)
-light_energy = 1.166
-shadow_enabled = true
-shadow_opacity = 0.79
-shadow_blur = 2.0
-directional_shadow_mode = 0
-
-[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=867162728]
-transform = Transform3D(0.18326822, -0.8808421, 0.43649703, -0.51299244, 0.29307815, 0.80681115, -0.8386011, -0.37178254, -0.39815336, -22.425623, 17.406311, -2.344411)
-light_color = Color(0.050983958, 0.38358477, 0.6938835, 1)
-light_energy = 0.5
-shadow_enabled = true
-shadow_opacity = 0.79
-shadow_blur = 2.0
-directional_shadow_mode = 0
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="_Collisions/StaticBody3D3" unique_id=1943379836]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -17.655712, 1.3879743, -10.938903)
+shape = SubResource("BoxShape3D_4vpxw")

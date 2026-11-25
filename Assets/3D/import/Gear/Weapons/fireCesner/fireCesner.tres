@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c0j41ftqscdda"]
+
+[ext_resource type="Texture2D" uid="uid://c7sw16du5cabc" path="res://Assets/3D/import/Gear/Weapons/fireCesner/fireCesner_Base_color.png" id="1_56bty"]
+
+[resource]
+resource_name = "fireCesner"
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_56bty")
+texture_filter = 0

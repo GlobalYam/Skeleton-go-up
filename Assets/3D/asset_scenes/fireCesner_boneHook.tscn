@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://caks1fqi250oy"]
+
+[ext_resource type="PackedScene" uid="uid://c8s614cjv8poi" path="res://Assets/3D/import/fireCesner_boneHook/fireCesner_boneHook.fbx" id="1_pngiq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_te2ni"]
+size = Vector3(0.52612305, 1.681694, 0.8199806)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4j7rn"]
+emission_shape = 2
+emission_sphere_radius = 0.1
+gravity = Vector3(0, 5, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 0.04999776
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.009997765
+tangential_accel_min = -2.2351742e-06
+tangential_accel_max = 0.19999775
+damping_max = 0.1
+scale_max = 2.0
+collision_mode = 2
+
+[sub_resource type="Gradient" id="Gradient_3qwku"]
+offsets = PackedFloat32Array(0, 0.5542522, 0.8973607, 1)
+colors = PackedColorArray(0.99607843, 0.94509804, 0.078431375, 1, 0.9380445, 0.48775396, 0.2260467, 1, 0.9961568, 0.95582825, 0.9324416, 0.087976515, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_160ya"]
+gradient = SubResource("Gradient_3qwku")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_akqfp"]
+transparency = 2
+alpha_scissor_threshold = 0.897
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_160ya")
+heightmap_scale = 0.1
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_r4jtv"]
+material = SubResource("StandardMaterial3D_akqfp")
+size = Vector2(0.1, 0.1)
+
+[node name="fireCesner_boneHook" type="Node3D" unique_id=893163509]
+
+[node name="fireCesner_boneHook" parent="." unique_id=220326152 instance=ExtResource("1_pngiq")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="fireCesner_boneHook" unique_id=1280182708]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="fireCesner_boneHook/StaticBody3D" unique_id=1597023478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008544922, 0.83501816, -0.13112068)
+shape = SubResource("BoxShape3D_te2ni")
+
+[node name="floating_particles" type="GPUParticles3D" parent="fireCesner_boneHook/StaticBody3D" unique_id=1682236269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07734218, 0)
+cast_shadow = 0
+amount = 50
+amount_ratio = 0.65
+lifetime = 0.45
+preprocess = 15.0
+speed_scale = 0.5
+randomness = 1.0
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_4j7rn")
+draw_pass_1 = SubResource("QuadMesh_r4jtv")
