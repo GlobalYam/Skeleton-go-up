@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://ba17oelbdve8x"]
+
+[ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_xsten"]
+[ext_resource type="PackedScene" uid="uid://dojovp0e67pye" path="res://Assets/3D/asset_scenes/armor/Hats/hat_tophat.tscn" id="2_ny53b"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_crymg"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_fnebd"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_3v7or"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_8oaba"]
+[ext_resource type="Script" uid="uid://duuu2b0kkcr2f" path="res://Scripts/Strategies/attack_shape_strategy.gd" id="7_crymg"]
+
+[sub_resource type="Resource" id="Roll_attack_velocity"]
+script = ExtResource("4_fnebd")
+stat = &"attack_size"
+min_value = 0.5
+max_value = 4.0
+step = 0.5
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_8oaba")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 2.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_7d4oj"]
+script = ExtResource("7_crymg")
+lifetime_multiplier = 3.0
+metadata/_custom_type_script = "uid://duuu2b0kkcr2f"
+
+[resource]
+script = ExtResource("3_crymg")
+equipment_slot_type = 2
+id = "24"
+item_name = "Tophat"
+description = "Projectiles live 3x as long.
+\"Very classy mr.bones\""
+model = ExtResource("2_ny53b")
+icon = ExtResource("1_xsten")
+strategies = Array[ExtResource("5_3v7or")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_7d4oj")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+stat_rolls = Array[ExtResource("4_fnebd")]([SubResource("Roll_attack_velocity")])

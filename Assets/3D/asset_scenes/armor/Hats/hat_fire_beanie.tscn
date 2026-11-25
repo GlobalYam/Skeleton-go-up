@@ -4,8 +4,8 @@
 
 [node name="fire_beanie" unique_id=2101698975 instance=ExtResource("1_pw12u")]
 
-[node name="Top" type="Node3D" parent="beanie" parent_id_path=PackedInt32Array(502624178) index="0" unique_id=1502037204]
+[node name="Top" type="Node3D" parent="beanie" parent_id_path=PackedInt32Array(214055646) index="0" unique_id=1502037204]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 4.9918094, -0.025514748)
 
-[node name="Bottom" type="Node3D" parent="beanie" parent_id_path=PackedInt32Array(502624178) index="1" unique_id=736026831]
+[node name="Bottom" type="Node3D" parent="beanie" parent_id_path=PackedInt32Array(214055646) index="1" unique_id=736026831]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 4.41011, -0.025514748)

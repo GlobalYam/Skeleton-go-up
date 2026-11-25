@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://co4mek3nrr06v"]
+
+[ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_d712x"]
+[ext_resource type="PackedScene" uid="uid://bk6kr3f8uc3h8" path="res://Assets/3D/asset_scenes/armor/Hats/hat_fire_beanie.tscn" id="2_n2v1c"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_wsfae"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_fr57r"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_bc6jk"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_dk4o0"]
+
+[sub_resource type="Resource" id="Roll_attack_velocity"]
+script = ExtResource("4_fr57r")
+stat = &"move_speed"
+min_value = 0.5
+max_value = 4.0
+step = 0.5
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_dk4o0")
+max_health = 0.0
+move_speed = 2.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[resource]
+script = ExtResource("3_wsfae")
+equipment_slot_type = 2
+id = "23"
+item_name = "Fire Beanie"
+description = "\"Too fast for you\""
+model = ExtResource("2_n2v1c")
+icon = ExtResource("1_d712x")
+strategies = Array[ExtResource("5_bc6jk")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+stat_rolls = Array[ExtResource("4_fr57r")]([SubResource("Roll_attack_velocity")])
