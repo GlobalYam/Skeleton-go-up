@@ -67,7 +67,7 @@ input_name = "time"
 
 [sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_1u3bq"]
 output_port_for_preview = 0
-default_input_values = [0, Vector2(0.005, 1), 1, Vector2(0, 0)]
+default_input_values = [0, Vector2(0.007, 1), 1, Vector2(0, 0)]
 op_type = 0
 operator = 2
 
