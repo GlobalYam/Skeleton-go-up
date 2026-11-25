@@ -202,6 +202,16 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -71.
 size = Vector3(208.30782, 18.030334, 73.8374)
 material = SubResource("StandardMaterial3D_to8yd")
 
+[node name="CSGBox3D3" type="CSGBox3D" parent="_meshes/_background/void" unique_id=83476739]
+transform = Transform3D(-1, 8.742278e-08, -4.3711385e-08, -4.3711385e-08, 1.9106855e-15, 1, 8.742278e-08, 1, 0, -68.199585, 15.213073, -28.8701)
+size = Vector3(67.07876, 18.030334, 17.588257)
+material = SubResource("StandardMaterial3D_to8yd")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="_meshes/_background/void" unique_id=1218117977]
+transform = Transform3D(-1, 8.742278e-08, -4.3711385e-08, -4.3711385e-08, 1.9106855e-15, 1, 8.742278e-08, 1, 0, -68.199585, 22.12381, -42.043915)
+size = Vector3(67.07876, 44.37796, 3.7667847)
+material = SubResource("StandardMaterial3D_to8yd")
+
 [node name="sewer_water" type="CSGBox3D" parent="_meshes/_background" unique_id=366559749]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.945278, 6.815985, -13.582998)
 visible = false
