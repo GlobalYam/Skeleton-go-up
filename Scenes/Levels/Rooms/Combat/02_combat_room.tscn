@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://cx8cp7fq6044l" path="res://Assets/3D/asset_scenes/railing.tscn" id="8_vbdj1"]
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/pillar_02.tscn" id="9_7watl"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="9_acd7l"]
-[ext_resource type="Shader" uid="uid://bal0ct7pb4m15" path="res://Assets/Materials/dock_water.tres" id="9_gao66"]
 [ext_resource type="PackedScene" uid="uid://bkqq1wkvpf7xm" path="res://Assets/3D/asset_scenes/stair.tscn" id="12_2fg7g"]
 [ext_resource type="PackedScene" uid="uid://5dtfjrd0r5cp" path="res://Assets/3D/asset_scenes/rampart_wall.tscn" id="12_45nvm"]
 [ext_resource type="PackedScene" uid="uid://bd6au7v3ltn1c" path="res://Assets/3D/asset_scenes/rampart_window.tscn" id="12_acd7l"]
@@ -19,6 +18,7 @@
 [ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="15_jjupy"]
 [ext_resource type="PackedScene" uid="uid://dnsmudxge5vnq" path="res://Assets/3D/asset_scenes/log.tscn" id="18_ws1el"]
 [ext_resource type="PackedScene" uid="uid://d2nltjg20fjik" path="res://Assets/3D/asset_scenes/skeleton_pose_1.tscn" id="19_u7xxx"]
+[ext_resource type="Shader" uid="uid://ckfxwdw0brcwa" path="res://Assets/Materials/combat2_water.tres" id="19_yabpq"]
 [ext_resource type="PackedScene" uid="uid://big76n50e4udb" path="res://Assets/3D/asset_scenes/skeleton_pose_3.tscn" id="21_yabpq"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
@@ -32,7 +32,7 @@ size = Vector3(126.81616, 0.03125, 0.21594238)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fjls5"]
 render_priority = 0
-shader = ExtResource("9_gao66")
+shader = ExtResource("19_yabpq")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
 vertices = PackedVector3Array(-2, 0.5, -8.357361, -1.75, 0.5, -7.357361, 7, 0.5, -7.357361, -7, 0.5, -11.607361, 7, 0.5, -36.10736, -7, 0.5, -36.10736, -4.25, 0.5, -0.10736084, -7, 0.5, 2.8926392, -7, 0.5, 24.39264, 7, 0.5, 24.39264)
