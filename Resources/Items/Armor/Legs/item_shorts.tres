@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://kkjt8gtvhvd3"]
 
 [ext_resource type="Texture2D" uid="uid://yl8e0bt3jya7" path="res://Assets/2D/UI/ItemIcons/skirt.PNG" id="1_7c7al"]
-[ext_resource type="PackedScene" uid="uid://bfpkn5jgfshvq" path="res://Assets/3D/asset_scenes/armor/Legs/legs_skirt.tscn" id="2_u5ov5"]
+[ext_resource type="PackedScene" uid="uid://de5wdrm463vwm" path="res://Assets/3D/asset_scenes/armor/Legs/legs_shorts.tscn" id="2_7c7al"]
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_yok18"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_urluu"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_axaj6"]
@@ -37,9 +37,9 @@ recovery_time = 0.0
 [sub_resource type="Resource" id="Buff_attack_speed_bonus"]
 script = ExtResource("6_3wbjq")
 max_health = 0.0
-move_speed = 0.0
+move_speed = 1.5
 attack = 0.0
-attack_speed = 3.0
+attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
 defence = 0.0
@@ -63,11 +63,11 @@ buff = SubResource("Buff_attack_speed")
 [resource]
 script = ExtResource("3_yok18")
 equipment_slot_type = 4
-id = "10"
-item_name = "Skirt"
-description = "On-hit: Gain 3% attack speed for 5 seconds. Stacks with every hit.
-\"TWIRL!! TWIRL!! FASTER!! FASTER!!\""
-model = ExtResource("2_u5ov5")
+id = "35"
+item_name = "Shorts"
+description = "On-hit: Gain 1.5 move speed for 5 seconds. Stacks with every hit.
+\"Shorts are fast\""
+model = ExtResource("2_7c7al")
 icon = ExtResource("1_7c7al")
 strategies = Array[ExtResource("5_axaj6")]([SubResource("StatBonusStrategy_stats"), SubResource("OnHitBuff_attack_speed")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])

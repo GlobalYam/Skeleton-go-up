@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="1_62twt"]
 [ext_resource type="PackedScene" uid="uid://bip5f1y7kdfk2" path="res://Scenes/Items/item_pickup.tscn" id="4_pickup"]
-[ext_resource type="Resource" uid="uid://cx0pe7awa7sp7" path="res://Resources/Items/Armor/Chest/item_fancy_shirt.tres" id="10_t1awo"]
+[ext_resource type="Resource" uid="uid://cg401n77unoke" path="res://Resources/Items/Armor/Legs/item_duck_floatie.tres" id="10_t1awo"]
 [ext_resource type="Material" uid="uid://c1hqmvjwika1d" path="res://Assets/Materials/Blackfog.tres" id="16_oeemr"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="17_jqv0h"]
 [ext_resource type="Resource" uid="uid://b6lsxxgo5vr2h" path="res://Resources/Items/Weapons/mace_item.tres" id="item_Axe"]
