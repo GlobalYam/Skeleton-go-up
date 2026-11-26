@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://ccg5byx2qw5cq"]
+
+[ext_resource type="Texture2D" uid="uid://cq0q4f8eg7l6o" path="res://Assets/2D/UI/ItemIcons/chestplate.PNG" id="1_tj3a6"]
+[ext_resource type="PackedScene" uid="uid://liks36rmt4fp" path="res://Assets/3D/asset_scenes/armor/Chest/chest_shirt_chainmail.tscn" id="2_tj3a6"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_a7wgo"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_wdfes"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_ot1ip"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_e4oio"]
+
+[sub_resource type="Resource" id="Resource_4xxe7"]
+script = ExtResource("4_wdfes")
+stat = &"attack_speed"
+max_value = 5.0
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_8waf8"]
+script = ExtResource("4_wdfes")
+stat = &"move_speed"
+min_value = 0.0
+max_value = 2.5
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_e4oio")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[resource]
+script = ExtResource("3_a7wgo")
+equipment_slot_type = 3
+id = "32"
+item_name = "Chainmail"
+description = "Anti london armor"
+model = ExtResource("2_tj3a6")
+icon = ExtResource("1_tj3a6")
+strategies = Array[ExtResource("5_ot1ip")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
+stat_rolls = Array[ExtResource("4_wdfes")]([SubResource("Resource_4xxe7"), SubResource("Resource_8waf8")])
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

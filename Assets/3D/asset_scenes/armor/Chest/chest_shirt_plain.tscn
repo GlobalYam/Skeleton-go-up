@@ -5,5 +5,5 @@
 
 [node name="shirt_plain" unique_id=1823007578 instance=ExtResource("1_eh4f4")]
 
-[node name="Shirt_plain" parent="Skelly_skelly/Skeleton3D" index="0"]
+[node name="Shirt_plain" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(782783550) index="0" unique_id=284107540]
 material_override = ExtResource("2_mat")

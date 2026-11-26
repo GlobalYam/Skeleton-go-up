@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://cx0pe7awa7sp7"]
+
+[ext_resource type="Texture2D" uid="uid://cq0q4f8eg7l6o" path="res://Assets/2D/UI/ItemIcons/chestplate.PNG" id="1_730dw"]
+[ext_resource type="PackedScene" uid="uid://cx1jiwwvmajl5" path="res://Assets/3D/asset_scenes/armor/Chest/chest_shirt_fancy.tscn" id="2_730dw"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_cb45v"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_rdjai"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_ogmxs"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_81jps"]
+
+[sub_resource type="Resource" id="Resource_4xxe7"]
+script = ExtResource("4_rdjai")
+stat = &"attack_velocity"
+min_value = 1.5
+max_value = 3.0
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_81jps")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[resource]
+script = ExtResource("3_cb45v")
+equipment_slot_type = 3
+id = "34"
+item_name = "Fancy Shirt"
+description = "\"Better than nothing\""
+model = ExtResource("2_730dw")
+icon = ExtResource("1_730dw")
+strategies = Array[ExtResource("5_ogmxs")]([SubResource("StatBonusStrategy_stats"), null])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
+stat_rolls = Array[ExtResource("4_rdjai")]([SubResource("Resource_4xxe7")])
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bf1mb752lhil4"]
+
+[ext_resource type="Texture2D" uid="uid://cq0q4f8eg7l6o" path="res://Assets/2D/UI/ItemIcons/chestplate.PNG" id="1_xyj4g"]
+[ext_resource type="PackedScene" uid="uid://dq7mprp02p4pb" path="res://Assets/3D/asset_scenes/armor/Chest/chest_leather_armor.tscn" id="2_xyj4g"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_teh40"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_4shlr"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_ctfsw"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_lr8u3"]
+
+[sub_resource type="Resource" id="Resource_4xxe7"]
+script = ExtResource("4_4shlr")
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_lr8u3")
+max_health = 5.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[resource]
+script = ExtResource("3_teh40")
+equipment_slot_type = 3
+id = "31"
+item_name = "Leather Armor"
+description = "Leather armor
+\"Almost feels like skin!\""
+model = ExtResource("2_xyj4g")
+icon = ExtResource("1_xyj4g")
+strategies = Array[ExtResource("5_ctfsw")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
+stat_rolls = Array[ExtResource("4_4shlr")]([SubResource("Resource_4xxe7")])
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"
