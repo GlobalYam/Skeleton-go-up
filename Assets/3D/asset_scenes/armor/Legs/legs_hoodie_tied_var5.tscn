@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b34b1rcvf5d1e"]
+
+[ext_resource type="PackedScene" uid="uid://cmwlrf0p7a7ef" path="res://Assets/3D/import/Gear/Legs/hoodie_tied/legs_tied_hoodie.glb" id="1_587kg"]
+
+[node name="tied_hoodie" type="Node3D" unique_id=1512620291]
+
+[node name="legs_tied_hoodie" parent="." unique_id=1160694735 instance=ExtResource("1_587kg")]
