@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bg558wcndmqv2"]
+
+[ext_resource type="Script" uid="uid://d6de1skixqyj" path="res://Scripts/Effects/particle_emitter.gd" id="1_emitter"]
+
+[sub_resource type="ParticleProcessMaterial" id="Process_template"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 4.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 0, 0)
+damping_min = 0.5
+damping_max = 1.0
+scale_min = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oeemr"]
+transparency = 1
+albedo_color = Color(0.11372549, 0.4627451, 0, 0.27450982)
+
+[sub_resource type="SphereMesh" id="SphereMesh_t1awo"]
+material = SubResource("StandardMaterial3D_oeemr")
+radial_segments = 4
+rings = 1
+is_hemisphere = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wig4h"]
+albedo_color = Color(0.21687791, 0.486973, 9.62615e-08, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_nc73r"]
+material = SubResource("StandardMaterial3D_wig4h")
+inner_radius = 3.9
+outer_radius = 4.0
+
+[node name="DamageCircle" type="GPUParticles3D" unique_id=1302959733]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+amount = 32
+lifetime = 2.0
+speed_scale = 2.0
+process_material = SubResource("Process_template")
+draw_pass_1 = SubResource("SphereMesh_t1awo")
+script = ExtResource("1_emitter")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=489451678]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_nc73r")

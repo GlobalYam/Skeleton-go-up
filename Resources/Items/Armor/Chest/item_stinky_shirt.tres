@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_n8ap3"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_r551b"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_qubx8"]
+[ext_resource type="PackedScene" uid="uid://bg558wcndmqv2" path="res://Scenes/Dynamics/damage_circle.tscn" id="7_rukg1"]
+[ext_resource type="Script" uid="uid://yjgvokn5dtpy" path="res://Scripts/Strategies/damage_circle_strategy.gd" id="8_n8ap3"]
 
 [sub_resource type="Resource" id="Resource_4xxe7"]
 script = ExtResource("4_n8ap3")
@@ -31,6 +33,13 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="Resource_6ropw"]
+script = ExtResource("8_n8ap3")
+radius = 4.0
+tick_interval = 0.25
+effect_scene = ExtResource("7_rukg1")
+metadata/_custom_type_script = "uid://yjgvokn5dtpy"
+
 [resource]
 script = ExtResource("3_rukg1")
 equipment_slot_type = 3
@@ -39,7 +48,7 @@ item_name = "Stinky Shirt"
 description = "\"Go take a shower my guy\""
 model = ExtResource("2_imx3b")
 icon = ExtResource("1_imx3b")
-strategies = Array[ExtResource("5_r551b")]([SubResource("StatBonusStrategy_stats"), null])
+strategies = Array[ExtResource("5_r551b")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_6ropw")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
 stat_rolls = Array[ExtResource("4_n8ap3")]([SubResource("Resource_4xxe7")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"
