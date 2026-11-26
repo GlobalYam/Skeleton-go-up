@@ -70,7 +70,7 @@ func on_interact() -> void:
 	if game_ui == null:
 		return
 
-	animation_player.play("skeleton-skeleton|taunt")
+	
 
 	if stock != null and not stock.entries.is_empty():
 		game_ui.show_shop(self)

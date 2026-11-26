@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://fod7em2dkmek"]
+
+[ext_resource type="Texture2D" uid="uid://cabfyhnl4hflx" path="res://Assets/3D/import/Shopkeeper/shopkeeper_Shopkeeper_BaseColor.png" id="1_r3y4h"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.0
+alpha_antialiasing_mode = 2
+alpha_antialiasing_edge = 0.08
+cull_mode = 2
+shading_mode = 0
+specular_mode = 1
+albedo_texture = ExtResource("1_r3y4h")
+texture_filter = 2
