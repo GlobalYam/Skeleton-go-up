@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bvo1203de5kt8"]
+
+[ext_resource type="PackedScene" uid="uid://biwtatgq6sa62" path="res://Assets/3D/import/Gear/Legs/legs_cowboy_belt.glb" id="1_0jd5h"]
+
+[node name="cowboy_belt" type="Node3D" unique_id=225864659]
+
+[node name="legs_cowboy_belt" parent="." unique_id=358241271 instance=ExtResource("1_0jd5h")]
