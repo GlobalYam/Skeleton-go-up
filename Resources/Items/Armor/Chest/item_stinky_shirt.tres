@@ -17,7 +17,7 @@ metadata/_custom_type_script = "uid://wv63wty38srp"
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("6_qubx8")
-max_health = 5.0
+max_health = 0.0
 move_speed = 0.0
 attack = 0.0
 attack_speed = 0.0
@@ -45,7 +45,8 @@ script = ExtResource("3_rukg1")
 equipment_slot_type = 3
 id = "30"
 item_name = "Stinky Shirt"
-description = "\"Go take a shower my guy\""
+description = "Gives an area that damages enemies 
+\"Go take a shower my guy\""
 model = ExtResource("2_imx3b")
 icon = ExtResource("1_imx3b")
 strategies = Array[ExtResource("5_r551b")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_6ropw")])
