@@ -171,7 +171,9 @@ func _scale_enemy(enemy: Enemy) -> void:
 func on_room_cleared() -> void:
 	if room_data == null or is_cleared:
 		return
-	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.DOOR)
+	# A treasure room is cleared as soon as it is entered, so it has no door sound
+	if room_data.room_type != RoomData.RoomType.TREASURE:
+		AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.DOOR)
 	if room_data.room_type == RoomData.RoomType.BOSS:
 		RunManager.boss_cleared_this_run = true
 
