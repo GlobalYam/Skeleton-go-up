@@ -3,6 +3,9 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="1_fba06"]
 [ext_resource type="PackedScene" uid="uid://crwj8253iypdn" path="res://Assets/Skeleton/skeleton_broken/skeleton_broken.tscn" id="1_ii7uq"]
 [ext_resource type="Shader" uid="uid://ciqtqw45pm2ab" path="res://Assets/Materials/shaders/waterfall.gdshader" id="3_xv4md"]
+[ext_resource type="Shader" uid="uid://odergq46xb2f" path="res://Assets/3D/import/ghost/ghost_particles.tres" id="4_b08ic"]
+[ext_resource type="Texture2D" uid="uid://b0ubgpvanv1ay" path="res://addons/phantom_camera/examples/example_scenes/2D/effect_textures/noise_03.png" id="5_jkmes"]
+[ext_resource type="ArrayMesh" uid="uid://diae4etu1qkli" path="res://Assets/3D/import/ghost/ghost_trail.obj" id="6_vyofm"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
 
@@ -57,6 +60,62 @@ shader_parameter/use_terrain_foam_mask = false
 shader_parameter/use_3d_lighting = false
 shader_parameter/water_opacity = 0.69
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y55wm"]
+render_priority = 0
+shader = ExtResource("4_b08ic")
+shader_parameter/TextureScale = Vector2(0.1, 0.025)
+shader_parameter/NoiseTexture = ExtResource("5_jkmes")
+
+[sub_resource type="Curve" id="Curve_dq3fx"]
+_data = [Vector2(0, 0), 0.0, 2.8880317, 0, 0, Vector2(1, 1), -0.795218, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2u66r"]
+curve = SubResource("Curve_dq3fx")
+
+[sub_resource type="Gradient" id="Gradient_ndb4d"]
+offsets = PackedFloat32Array(0.15461347)
+colors = PackedColorArray(0.93799454, 0.9700225, 0.9985692, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kyedc"]
+gradient = SubResource("Gradient_ndb4d")
+
+[sub_resource type="Curve" id="Curve_ymbf6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.18243247), -1.8718691, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_75oda"]
+curve = SubResource("Curve_ymbf6")
+
+[sub_resource type="Curve" id="Curve_es0o4"]
+_limits = [0.0, 5.35, 0.0, 40.48]
+_data = [Vector2(0.009367682, 5.35), -12.77337, 0.0, 0, 0, Vector2(1.755, 1.237), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2ti0o"]
+curve = SubResource("Curve_es0o4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m5fkx"]
+lifetime_randomness = 1.0
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 0, 0)
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(-0.144, -0.144, -0.144)
+scale_3d_max = Vector3(0.229, 0.229, 0.229)
+scale_min = 0.0
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_75oda")
+scale_over_velocity_max = 1.0
+scale_over_velocity_curve = SubResource("CurveTexture_2ti0o")
+color_ramp = SubResource("GradientTexture1D_kyedc")
+alpha_curve = SubResource("CurveTexture_2u66r")
+
 [node name="sandbox" type="Node3D" unique_id=366949707]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1555678951]
@@ -76,6 +135,16 @@ shape = SubResource("BoxShape3D_ae80x")
 transform = Transform3D(1, 0, 0, 0, 0.45276892, 0, 0, 0, 2.9902394, 0, 2.6727295, 0)
 mesh = SubResource("PlaneMesh_akqfp")
 surface_material_override/0 = SubResource("ShaderMaterial_d86bf")
+
+[node name="waterfall_splashes2" type="GPUParticles3D" parent="MeshInstance3D2" unique_id=1691043220]
+transform = Transform3D(3.3807364, 0, 0, 0, 0.37650895, 0.7071067, 0, -0.3765089, 0.7071068, 11.370203, 1.0651442, -36.660526)
+material_override = SubResource("ShaderMaterial_y55wm")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_m5fkx")
+draw_pass_1 = ExtResource("6_vyofm")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=671469711]
 transform = Transform3D(1, 0, 0, 0, 0.120037325, -2.8832362, 0, 0.43656698, 0.7927671, 0, 2.6727295, 0.32336426)
