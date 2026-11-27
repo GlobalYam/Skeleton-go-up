@@ -4,8 +4,8 @@
 
 [node name="crown2" unique_id=837231945 instance=ExtResource("1_om0ft")]
 
-[node name="Top" type="Node3D" parent="crown" parent_id_path=PackedInt32Array(138224309) index="0" unique_id=1937503261]
+[node name="Top" type="Node3D" parent="crown" parent_id_path=PackedInt32Array(1448098704) index="0" unique_id=1937503261]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 0.8298235, 0.05064094)
 
-[node name="Bottom" type="Node3D" parent="crown" parent_id_path=PackedInt32Array(138224309) index="1" unique_id=1763913044]
+[node name="Bottom" type="Node3D" parent="crown" parent_id_path=PackedInt32Array(1448098704) index="1" unique_id=1763913044]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, -0.018688202, -0.018979311)

@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://brxtedvs1tmq4" path="res://Resources/Items/Weapons/dagger_item.tres" id="item_dagger"]
 [ext_resource type="Resource" uid="uid://tj52gc1hdujd" path="res://Resources/Items/Armor/Head/item_fedora.tres" id="item_fedora"]
 [ext_resource type="Resource" uid="uid://c7ssmcrs5y7od" path="res://Resources/Items/Weapons/halberg_item.tres" id="item_halberd"]
-[ext_resource type="Resource" uid="uid://clynd5fnnx01g" path="res://Resources/Items/Armor/Head/item_hat.tres" id="item_hat"]
+[ext_resource type="Resource" uid="uid://clynd5fnnx01g" path="res://Resources/Items/Armor/Head/item_fez.tres" id="item_hat"]
 [ext_resource type="Resource" uid="uid://b6lsxxgo5vr2h" path="res://Resources/Items/Weapons/mace_item.tres" id="item_mace"]
 [ext_resource type="Resource" uid="uid://cpnuam78iqh8w" path="res://Resources/Items/Armor/Shoes/item_shoes.tres" id="item_shoes"]
 [ext_resource type="Resource" uid="uid://cmnefkhqhmcl" path="res://Resources/Items/Armor/Legs/item_skirt.tres" id="item_skirt"]

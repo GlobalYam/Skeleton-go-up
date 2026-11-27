@@ -4,8 +4,8 @@
 
 [node name="newsboyhat" unique_id=310854561 instance=ExtResource("1_5uxr0")]
 
-[node name="Top" type="Node3D" parent="newshat" parent_id_path=PackedInt32Array(1620869948) index="0" unique_id=1305465531]
+[node name="Top" type="Node3D" parent="newshat" parent_id_path=PackedInt32Array(1515288705) index="0" unique_id=1305465531]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951505, -3.7252903e-09, 0, 3.7252903e-09, 0.20951505, 0, 0.13420677, 0.0055140257)
 
-[node name="Bottom" type="Node3D" parent="newshat" parent_id_path=PackedInt32Array(1620869948) index="1" unique_id=1459293823]
+[node name="Bottom" type="Node3D" parent="newshat" parent_id_path=PackedInt32Array(1515288705) index="1" unique_id=1459293823]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951505, 0, 0, 0, 0.20951505, 0, -0.015591502, -0.028152883)

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://clynd5fnnx01g"]
+
+[ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_lt2n7"]
+[ext_resource type="PackedScene" uid="uid://m1rj2riqi330" path="res://Assets/3D/asset_scenes/armor/Hats/hat_fez.tscn" id="2_gdg7j"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_f4shy"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_eu15y"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_0f26r"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_u4roo"]
+
+[sub_resource type="Resource" id="Resource_i74hi"]
+script = ExtResource("4_eu15y")
+max_value = 3.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_u4roo")
+max_health = 2.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[resource]
+script = ExtResource("3_f4shy")
+equipment_slot_type = 2
+id = "3"
+item_name = "Fez"
+description = "\"Provides zero protection from the sun, the rain, or questionable life choices.\""
+model = ExtResource("2_gdg7j")
+icon = ExtResource("1_lt2n7")
+strategies = Array[ExtResource("5_0f26r")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+stat_rolls = Array[ExtResource("4_eu15y")]([SubResource("Resource_i74hi")])
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://ca8ex4owpyto5"]
+
+[ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_dhjpi"]
+[ext_resource type="PackedScene" uid="uid://tn42tbon84f" path="res://Assets/3D/asset_scenes/armor/Hats/hat_pirate.tscn" id="2_dhjpi"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_ie7y7"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_8d0p8"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_aq1h6"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_xfqwp"]
+
+[sub_resource type="Resource" id="Roll_attack_velocity"]
+script = ExtResource("4_8d0p8")
+stat = &"attack"
+min_value = 0.5
+max_value = 4.0
+step = 0.5
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_xfqwp")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[resource]
+script = ExtResource("3_ie7y7")
+equipment_slot_type = 2
+id = "39"
+item_name = "Pirate hat"
+description = "\"swashbuckler\""
+model = ExtResource("2_dhjpi")
+icon = ExtResource("1_dhjpi")
+strategies = Array[ExtResource("5_aq1h6")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+stat_rolls = Array[ExtResource("4_8d0p8")]([SubResource("Roll_attack_velocity")])

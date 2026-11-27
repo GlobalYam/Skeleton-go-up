@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://y2u7mcf0jvrh"]
+
+[ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_3h6hx"]
+[ext_resource type="PackedScene" uid="uid://cn34pkv1quw2t" path="res://Assets/3D/asset_scenes/armor/Hats/hat_cone.tscn" id="2_4k0xe"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_u3hwy"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_mbyh1"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_ro7v4"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_xncsx"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/buff_data.gd" id="7_u3hwy"]
+[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_buff_strategy.gd" id="8_mbyh1"]
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_xncsx")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.5
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_u3hwy"]
+script = ExtResource("6_xncsx")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 5.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+metadata/_custom_type_script = "uid://bruqhrkur6mm5"
+
+[sub_resource type="Resource" id="Resource_4k0xe"]
+script = ExtResource("7_u3hwy")
+duration = 3.0
+strategies = Array[ExtResource("5_ro7v4")]([SubResource("Resource_u3hwy")])
+metadata/_custom_type_script = "uid://bogpnt0phjxg7"
+
+[sub_resource type="Resource" id="Resource_3h6hx"]
+script = ExtResource("8_mbyh1")
+buff = SubResource("Resource_4k0xe")
+metadata/_custom_type_script = "uid://bxcysoj2alf76"
+
+[resource]
+script = ExtResource("3_u3hwy")
+equipment_slot_type = 2
+id = "36"
+item_name = "Farmers hat"
+description = "On-hit: grants 5% crit chance for 3 seconds
+\"Get those rice gains\""
+model = ExtResource("2_4k0xe")
+icon = ExtResource("1_3h6hx")
+strategies = Array[ExtResource("5_ro7v4")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_3h6hx")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
