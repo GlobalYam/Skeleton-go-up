@@ -21,7 +21,6 @@
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="13_tbjbt"]
 [ext_resource type="PackedScene" uid="uid://bo75euynb2mxf" path="res://Assets/3D/asset_scenes/dungeon_door_hingeless.tscn" id="14_atvvw"]
 [ext_resource type="PackedScene" uid="uid://bl4dc1kyq0l26" path="res://Assets/3D/asset_scenes/combat_11_water.tscn" id="15_gamcy"]
-[ext_resource type="PackedScene" uid="uid://ccsn50ud2bwam" path="res://Assets/3D/asset_scenes/weapons/morningstar.tscn" id="19_x0bvk"]
 [ext_resource type="PackedScene" uid="uid://c5js0st8fvuc6" path="res://Assets/3D/asset_scenes/skeleton_pose_2.tscn" id="22_8gxx1"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="23_ffwr5"]
 [ext_resource type="PackedScene" uid="uid://fgcdnwrdbmex" path="res://Scenes/Items/coin.tscn" id="25_k4tks"]
@@ -311,7 +310,28 @@ material = SubResource("FogMaterial_vv42t")
 
 [node name="crates" type="Node3D" parent="_meshes/_setdressing" unique_id=1499880219]
 
-[node name="crate" parent="_meshes/_setdressing/crates" unique_id=1808162266 instance=ExtResource("11_w1w1e")]
+[node name="crate7" parent="_meshes/_setdressing/crates" unique_id=1808162266 instance=ExtResource("11_w1w1e")]
+transform = Transform3D(-3.4362667, 0, 0.4776594, 0, 3.4693062, 0, -0.4776594, 0, -3.4362667, -15.749831, 0, -16.653227)
+
+[node name="crate7" parent="_meshes/_setdressing/crates/crate7" unique_id=2100846569 instance=ExtResource("11_w1w1e")]
+transform = Transform3D(-1.0505944, 0, -0.48335582, 0, 1.1564521, 0, 0.48335582, 0, -1.0505944, -0.617102, 0, 0.7230112)
+
+[node name="crate8" parent="_meshes/_setdressing/crates/crate7" unique_id=899061692 instance=ExtResource("11_w1w1e")]
+transform = Transform3D(-0.828692, 0, -0.1495652, 0, 0.84208083, 0, 0.1495652, 0, -0.828692, 0.6675708, 0, -0.042419344)
+
+[node name="crate9" parent="_meshes/_setdressing/crates/crate7" unique_id=258302524 instance=ExtResource("11_w1w1e")]
+transform = Transform3D(-0.828692, 0, -0.1495652, 0, 0.84208083, 0, 0.1495652, 0, -0.828692, 0.767335, 0, 0.5103414)
+
+[node name="crate10" parent="_meshes/_setdressing/crates/crate7" unique_id=92716127 instance=ExtResource("11_w1w1e")]
+transform = Transform3D(-0.70601016, 0, 0.04572075, 0, 0.7074891, 0, -0.04572075, 0, -0.70601016, 0.7809825, 0.4854759, 0.585958)
+
+[node name="crate11" parent="_meshes/_setdressing/crates/crate7" unique_id=1403945161 instance=ExtResource("11_w1w1e")]
+transform = Transform3D(-0.90033203, 0, -0.503997, 0, 1.0317999, 0, 0.503997, 0, -0.90033203, 0.019761026, 0.70162404, 0.634331)
+
+[node name="crate12" parent="_meshes/_setdressing/crates/crate7" unique_id=1793228380 instance=ExtResource("11_w1w1e")]
+transform = Transform3D(-1.2509068, 0, -0.10295725, 0, 1.255137, 0, 0.10295725, 0, -1.2509068, 0.072544545, -0.065859556, 0.7049433)
+
+[node name="crate" parent="_meshes/_setdressing/crates" unique_id=432876303 instance=ExtResource("11_w1w1e")]
 transform = Transform3D(0.9220278, 0, 2.7459633, 0, 2.8966274, 0, -2.7459633, 0, 0.9220278, -18.4717, 0, -9.119078)
 
 [node name="crate2" parent="_meshes/_setdressing/crates/crate" unique_id=164576096 instance=ExtResource("11_w1w1e")]
@@ -334,27 +354,6 @@ transform = Transform3D(0.0984555, 0, -0.7101031, 0, 0.7168959, 0, 0.7101031, 0,
 
 [node name="cratelong2" parent="_meshes/_setdressing/crates/crate" unique_id=1545489866 instance=ExtResource("12_gamcy")]
 transform = Transform3D(-0.026095167, 0, -0.7164209, 0, 0.56250894, 0, 0.7164209, 0, -0.026095167, 0.3202951, 0.2562451, 0.5481539)
-
-[node name="crate2" parent="_meshes/_setdressing/crates" unique_id=2051004435 instance=ExtResource("11_w1w1e")]
-transform = Transform3D(-3.9468193, 0, 0.53748244, 0, 3.9832487, 0, 0.53748244, 0, 3.9468193, -13.437304, 0, -18.91706)
-
-[node name="crate2" parent="_meshes/_setdressing/crates/crate2" unique_id=767736825 instance=ExtResource("11_w1w1e")]
-transform = Transform3D(-0.18475918, 0, 0.9827838, 0, 0.99999994, 0, -0.9827838, 0, -0.18475918, 0.62952524, 0, -0.089473106)
-
-[node name="crate3" parent="_meshes/_setdressing/crates/crate2" unique_id=1128926712 instance=ExtResource("11_w1w1e")]
-transform = Transform3D(-0.26923943, 0, -0.83302915, 0, 0.87545824, 0, 0.83302915, 0, -0.26923943, 0.51583165, 0.607095, -0.024504945)
-
-[node name="crate4" parent="_meshes/_setdressing/crates/crate2" unique_id=1688730330 instance=ExtResource("11_w1w1e")]
-transform = Transform3D(-0.6745413, 0, 0.07410225, 0, 0.6785993, 0, -0.07410225, 0, -0.6745413, 1.1913064, 0, -0.15043032)
-
-[node name="crate5" parent="_meshes/_setdressing/crates/crate2" unique_id=1698351927 instance=ExtResource("11_w1w1e")]
-transform = Transform3D(0.6588126, 4.47488e-08, 0.16267459, -5.5697825e-08, 0.6785993, 3.889929e-08, -0.16267458, -5.1117002e-08, 0.65881264, 1.1805825, 0.41259378, -0.15160836)
-
-[node name="crate6" parent="_meshes/_setdressing/crates/crate2" unique_id=1744548223 instance=ExtResource("11_w1w1e")]
-transform = Transform3D(-0.14367217, 1.18225636e-07, -0.66321594, 2.150819e-08, 0.6785993, 1.1630859e-07, 0.663216, 3.604078e-09, -0.14367217, 1.2187897, 0.027913561, 0.36189067)
-
-[node name="crate7" parent="_meshes/_setdressing/crates/crate2" unique_id=1075336735 instance=ExtResource("11_w1w1e")]
-transform = Transform3D(0.79080445, 1.446822e-07, 0.25354803, -1.3642743e-07, 0.83045655, -4.837317e-08, -0.2535481, 4.4105875e-09, 0.79080445, 0.6510273, 0.02791366, 0.47945732)
 
 [node name="crate3" parent="_meshes/_setdressing/crates" unique_id=1240328126 instance=ExtResource("11_w1w1e")]
 transform = Transform3D(3.740515, 0, 0.06977394, 0, 3.7411659, 0, -0.06977394, 0, 3.740515, -2.924491, 0, -5.1596193)
@@ -451,9 +450,6 @@ transform = Transform3D(0.69250834, 0, 0.021214038, 0, 0.84566236, 0, -0.0282853
 
 [node name="torch4" parent="_meshes/_setdressing/table/log_straight" unique_id=423591546 instance=ExtResource("13_tbjbt")]
 transform = Transform3D(1.0205884, 0.071633525, 1.380929, 2.2351742e-08, 1.6063977, -0.017893411, -0.779923, -0.0071395636, 1.0588077, 0.36405393, 1.8158071, 0.19910747)
-
-[node name="morningstar" parent="_meshes/_setdressing/table" unique_id=939930748 instance=ExtResource("19_x0bvk")]
-transform = Transform3D(-0.76592857, 0.38441232, 0.088568546, -0.48266944, -1.0157094, 0.2344034, 0.2090047, 0.15876898, 1.1183425, 1.2422762, 1.0524445, -0.16556144)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/_setdressing/table" unique_id=446217291]
 transform = Transform3D(0.46328434, 0, -0.5641134, 0, 0.8291226, 0, 0.41511923, 0, 0.6073911, -0.16763067, 1.0314252, 0.24455404)
