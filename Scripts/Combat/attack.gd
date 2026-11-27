@@ -194,9 +194,7 @@ func apply_style(style: AttackStyle) -> void:
 			push_warning("AttackStyle: model_scene root must be Node3D")
 			return
 		style_root.add_child(model)
-		model.global_position = style.model_offset
-		print("Model position: ", model.position)
-		print("Model global position: ", model.global_position)
+		model.position = style.model_offset
 		model.rotation_degrees = style.model_rotation_degrees
 		model.scale *= style.model_scale
 

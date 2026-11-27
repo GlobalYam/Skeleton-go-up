@@ -61,6 +61,7 @@ style_name = "Duck floatie"
 priority = 2
 model_scene = ExtResource("11_fo56s")
 hide_sprite = true
+model_scale = 3.0
 fit_to_hitbox = true
 metadata/_custom_type_script = "uid://bmyd1g7g6q7j5"
 
