@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="WeaponData" format=3]
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://7fdjdjj3s58y"]
 
 [ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
-[ext_resource type="SpriteFrames" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="2_swirl"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_dw8n3"]
+[ext_resource type="SpriteFrames" uid="uid://db5q1slypift5" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="2_swirl"]
 
 [resource]
 script = ExtResource("1_weapon")
@@ -10,9 +11,7 @@ weapon_name = "Wizard Unarmed"
 damage = 2.0
 attack_size = Vector2(1.5, 1.5)
 attack_lifetime = 3.0
-attack_distance = 1.5
 attack_velocity = 18.0
-expire_on_walls = false
 windup_time = 0.8
 recovery_time = 1.5
 swing_frames = ExtResource("2_swirl")
