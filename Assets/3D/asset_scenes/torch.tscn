@@ -47,7 +47,7 @@ size = Vector2(0.1, 0.1)
 
 [node name="torch2" unique_id=423591546 instance=ExtResource("1_3qwku")]
 
-[node name="torch" parent="." index="1" unique_id=2027014006]
+[node name="torch" parent="." index="1" unique_id=1197025889]
 cast_shadow = 0
 surface_material_override/0 = SubResource("StandardMaterial3D_3qwku")
 
