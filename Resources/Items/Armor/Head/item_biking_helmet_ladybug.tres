@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://dj3fceen3k7sr"]
+
+[ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="1_q5lsw"]
+[ext_resource type="PackedScene" uid="uid://dtqo4x5pofaev" path="res://Assets/3D/asset_scenes/armor/Hats/hat_biking_helmet_var4.tscn" id="2_q5lsw"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_cipti"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_w2m3i"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_c7cex"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_k5ijn"]
+
+[sub_resource type="Resource" id="Roll_attack_velocity"]
+script = ExtResource("4_w2m3i")
+stat = &"move_speed"
+max_value = 4.0
+step = 0.5
+
+[sub_resource type="Resource" id="Resource_e80bg"]
+script = ExtResource("4_w2m3i")
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_k5ijn")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[resource]
+script = ExtResource("3_cipti")
+equipment_slot_type = 2
+id = "28"
+item_name = "Ladybug Bicycle helmet"
+description = "\"A bugs world\""
+model = ExtResource("2_q5lsw")
+icon = ExtResource("1_q5lsw")
+strategies = Array[ExtResource("5_c7cex")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+stat_rolls = Array[ExtResource("4_w2m3i")]([SubResource("Roll_attack_velocity"), SubResource("Resource_e80bg")])
