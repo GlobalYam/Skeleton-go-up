@@ -11,9 +11,15 @@
 [ext_resource type="PackedScene" uid="uid://d22fphrr00jg6" path="res://Assets/3D/asset_scenes/railing_partial.tscn" id="10_he7lu"]
 [ext_resource type="PackedScene" uid="uid://dup1qqs175ehr" path="res://Scenes/Items/healing_pool.tscn" id="12_h0luv"]
 [ext_resource type="Shader" uid="uid://cw56vyo2owqrk" path="res://Assets/Materials/treasure_water.tres" id="13_32423"]
+[ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="13_f7hjc"]
 [ext_resource type="PackedScene" uid="uid://c5js0st8fvuc6" path="res://Assets/3D/asset_scenes/skeleton_pose_2.tscn" id="14_32423"]
 [ext_resource type="PackedScene" uid="uid://45ew17o42l0y" path="res://Assets/3D/asset_scenes/pillar_damaged.tscn" id="14_he7lu"]
 [ext_resource type="PackedScene" uid="uid://gjjcivv14o5q" path="res://Assets/3D/asset_scenes/rampart_tower.tscn" id="14_kfvvc"]
+[ext_resource type="Shader" uid="uid://ciqtqw45pm2ab" path="res://Assets/Materials/shaders/waterfall.gdshader" id="17_bxbnq"]
+[ext_resource type="Shader" uid="uid://odergq46xb2f" path="res://Assets/3D/import/ghost/ghost_particles.tres" id="18_evumt"]
+[ext_resource type="Texture2D" uid="uid://b0ubgpvanv1ay" path="res://addons/phantom_camera/examples/example_scenes/2D/effect_textures/noise_03.png" id="19_iq7y0"]
+[ext_resource type="ArrayMesh" uid="uid://diae4etu1qkli" path="res://Assets/3D/import/ghost/ghost_trail.obj" id="20_8p67e"]
+[ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="21_bxbnq"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kfvvc"]
@@ -28,6 +34,179 @@ shading_mode = 0
 specular_mode = 2
 albedo_color = Color(0, 0, 0, 1)
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_7im2o"]
+
+[sub_resource type="Gradient" id="Gradient_6jpo1"]
+offsets = PackedFloat32Array(0, 0.7004219)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vdnhb"]
+noise_type = 0
+frequency = 0.1092
+fractal_octaves = 10
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a1lbs"]
+noise = SubResource("FastNoiseLite_vdnhb")
+color_ramp = SubResource("Gradient_6jpo1")
+seamless = true
+in_3d_space = true
+as_normal_map = true
+normalize = false
+bump_strength = 30.8
+
+[sub_resource type="Gradient" id="Gradient_6kk53"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.26150122, 1)
+colors = PackedColorArray(0.69299996, 0.7545999, 0.77, 1, 0.51, 0.51, 0.51, 1)
+metadata/_snap_count = 2
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_itedm"]
+gradient = SubResource("Gradient_6kk53")
+fill_from = Vector2(-0.415, 0)
+fill_to = Vector2(0.84, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ngoj"]
+render_priority = 0
+shader = ExtResource("17_bxbnq")
+shader_parameter/sprite_or_color_rect_resolution = Vector2(65, 400)
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_a1lbs")
+shader_parameter/noise_zoom = 2.19
+shader_parameter/noise_stretch = Vector2(0.48, 0.02)
+shader_parameter/water_gradient = SubResource("GradientTexture2D_itedm")
+shader_parameter/foam_color = Color(0.99055916, 0.9912799, 0.99200374, 1)
+shader_parameter/lighter_water_color_threshold_1 = 0.47
+shader_parameter/lighter_water_color_threshold_2 = 0.76
+shader_parameter/foam_color_threshold = 0.875
+shader_parameter/waterfall_speed = 299.74
+shader_parameter/waterfall_noise_blend_speed = 2.64
+shader_parameter/opacity_strength = 0.99
+shader_parameter/opacity_edge_up = 2.055
+shader_parameter/opacity_edge_down = 50.0
+shader_parameter/opacity_edge_left = 6.0
+shader_parameter/opacity_edge_right = 3.21
+shader_parameter/edge_foam_up = 7.0
+shader_parameter/edge_foam_down = 70.0
+shader_parameter/edge_foam_left = 8.36
+shader_parameter/edge_foam_right = 5.0
+shader_parameter/use_terrain_foam_mask = false
+shader_parameter/use_3d_lighting = true
+shader_parameter/water_opacity = 0.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vqw7r"]
+render_priority = 0
+shader = ExtResource("18_evumt")
+shader_parameter/TextureScale = Vector2(0.1, 0.025)
+shader_parameter/NoiseTexture = ExtResource("19_iq7y0")
+
+[sub_resource type="Curve" id="Curve_307o4"]
+_data = [Vector2(0, 0), 0.0, 2.8880317, 0, 0, Vector2(1, 1), -0.795218, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_khw1n"]
+curve = SubResource("Curve_307o4")
+
+[sub_resource type="Gradient" id="Gradient_5y3aa"]
+offsets = PackedFloat32Array(0.15461347)
+colors = PackedColorArray(0.5785, 0.610675, 0.65, 0.24705882)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uatvc"]
+gradient = SubResource("Gradient_5y3aa")
+
+[sub_resource type="Curve" id="Curve_qgbtt"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.18243247), -1.8718691, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ab7cr"]
+curve = SubResource("Curve_qgbtt")
+
+[sub_resource type="Curve" id="Curve_nvj6i"]
+_limits = [0.0, 5.35, 0.0, 40.48]
+_data = [Vector2(0.009367682, 5.35), -12.77337, 0.0, 0, 0, Vector2(1.755, 1.237), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ob08s"]
+curve = SubResource("Curve_nvj6i")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jq8v7"]
+lifetime_randomness = 1.0
+particle_flag_rotate_y = true
+emission_shape_scale = Vector3(1, 1, 0.01)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 0, 0)
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(0.069, 0.069, 0.069)
+scale_3d_max = Vector3(0.079, 0.079, 0.079)
+scale_min = 0.0
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_ab7cr")
+scale_over_velocity_max = 1.0
+scale_over_velocity_curve = SubResource("CurveTexture_ob08s")
+color = Color(0.69, 0.69, 0.69, 1)
+color_ramp = SubResource("GradientTexture1D_uatvc")
+alpha_curve = SubResource("CurveTexture_khw1n")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_48xna"]
+render_priority = 0
+shader = ExtResource("18_evumt")
+shader_parameter/TextureScale = Vector2(0.1, 0.025)
+shader_parameter/NoiseTexture = ExtResource("19_iq7y0")
+
+[sub_resource type="Curve" id="Curve_4opfp"]
+_data = [Vector2(0, 0), 0.0, 2.8880317, 0, 0, Vector2(1, 1), -0.795218, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_su7p4"]
+curve = SubResource("Curve_4opfp")
+
+[sub_resource type="Gradient" id="Gradient_k1d1k"]
+offsets = PackedFloat32Array(0.15461347)
+colors = PackedColorArray(0.50600004, 0.52580005, 0.55, 0.3764706)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5xlo0"]
+gradient = SubResource("Gradient_k1d1k")
+
+[sub_resource type="Curve" id="Curve_e7qcm"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.18243247), -1.8718691, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ufk4d"]
+curve = SubResource("Curve_e7qcm")
+
+[sub_resource type="Curve" id="Curve_ttiiy"]
+_limits = [0.0, 5.35, 0.0, 40.48]
+_data = [Vector2(0, 1.6080928), -12.77337, -0.18756983, 0, 0, Vector2(11.091709, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_uwkh1"]
+curve = SubResource("Curve_ttiiy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8b2wg"]
+lifetime_randomness = 1.0
+particle_flag_rotate_y = true
+emission_shape_scale = Vector3(0.53, 0.115, 0.33)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 0, 0)
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(-0.021, -0.021, -0.021)
+scale_3d_max = Vector3(0.074, 0.074, 0.074)
+scale_min = 0.0
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_ufk4d")
+scale_over_velocity_max = 1.0
+scale_over_velocity_curve = SubResource("CurveTexture_uwkh1")
+color = Color(0.8089983, 0.8089983, 0.80899817, 1)
+color_ramp = SubResource("GradientTexture1D_5xlo0")
+alpha_curve = SubResource("CurveTexture_su7p4")
+
 [node name="TreasureRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_myer3")
 
@@ -36,6 +215,14 @@ transform = Transform3D(-0.30717278, -0.89399266, -0.32622385, 0.42930546, -0.43
 light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
 light_energy = 0.9
 shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=1696118485]
+transform = Transform3D(0.19148104, -0.8539714, 0.48380557, 0.25333926, 0.51922584, 0.8162254, -0.9482375, -0.033724748, 0.31576642, 3.2226372, 9.412321, 6.143751)
+light_color = Color(0.581, 0.83, 0.8134, 1)
+light_energy = 0.4
 shadow_opacity = 0.79
 shadow_blur = 2.0
 directional_shadow_mode = 0
@@ -230,7 +417,7 @@ material = ExtResource("2_idh63")
 
 [node name="wall" type="CSGBox3D" parent="_meshes" unique_id=1275730606]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.490828, 2.9784665, 2.9592905)
-material_override = ExtResource("3_5drni")
+material_override = ExtResource("13_f7hjc")
 use_collision = true
 size = Vector3(1, 5.9844437, 20.070974)
 material = ExtResource("3_5drni")
@@ -408,3 +595,82 @@ transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -12.
 cast_shadow = 0
 size = Vector3(11.100866, 3.8899689, 19.5242)
 material = SubResource("StandardMaterial3D_he7lu")
+
+[node name="waterfall" type="MeshInstance3D" parent="." unique_id=1237193913]
+transform = Transform3D(-7.224129e-08, -0.4510477, 1.5700775e-07, 0, -1.9715923e-08, -3.591918, 1.6526881, -1.971592e-08, 4.514619e-14, -8.709564, 2.3899267, 7.0629883)
+mesh = SubResource("PlaneMesh_7im2o")
+surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
+
+[node name="waterfall_splashes" type="GPUParticles3D" parent="waterfall" unique_id=1623476819]
+transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450999, -0.062469482, -0.14559364, 0.72248256)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes2" type="GPUParticles3D" parent="waterfall" unique_id=2108866559]
+transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450998, -0.062469482, -0.14559364, 0.6618538)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes_small" type="GPUParticles3D" parent="waterfall" unique_id=450818286]
+transform = Transform3D(1.5011964, -4.440892e-16, -1.3322676e-15, -1.1368684e-13, 0.20858851, 0.45728207, 3.1763736e-22, -0.0060335393, -0.14210752, 0.09283447, -0.19168091, 0.5315048)
+material_override = SubResource("ShaderMaterial_48xna")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 1.72
+process_material = SubResource("ParticleProcessMaterial_8b2wg")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall2" type="MeshInstance3D" parent="." unique_id=1990631650]
+transform = Transform3D(-7.2241285e-08, 0.45104766, -1.4617314e-07, 0, -1.9715921e-08, -3.3440506, -1.6526881, -1.9715923e-08, -2.9251934e-14, -8.709564, 2.5774267, -0.016845703)
+mesh = SubResource("PlaneMesh_7im2o")
+surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
+
+[node name="waterfall_splashes3" type="GPUParticles3D" parent="waterfall2" unique_id=252844745]
+transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596259, 0.062469482, 0.14559174, 0.8321044)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes4" type="GPUParticles3D" parent="waterfall2" unique_id=1234016904]
+transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596258, 0.062469482, 0.14559364, 0.76698166)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes_small2" type="GPUParticles3D" parent="waterfall2" unique_id=406813059]
+transform = Transform3D(-1.5011965, 4.9767603e-09, 1.0910403e-08, -4.8087315e-07, -0.20858854, -0.45728236, 2.8351408e-15, -0.0064807567, -0.15264085, -0.09283447, 0.19168091, 0.6269709)
+material_override = SubResource("ShaderMaterial_48xna")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 1.72
+process_material = SubResource("ParticleProcessMaterial_8b2wg")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="." unique_id=646717020]
+transform = Transform3D(-3.7252903e-09, 0, 0.13311017, 0, 0.13311015, 0, -0.13311017, 0, -3.7252903e-09, -3.830803, 0.2006592, 4.342064)
+material_override = ExtResource("21_bxbnq")
+size = Vector3(130.0033, 1, 1)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGBox3D12" unique_id=1373196511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 57.262024)
+size = Vector3(130.0033, 1, 1)

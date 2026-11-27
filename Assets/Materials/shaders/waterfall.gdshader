@@ -191,7 +191,7 @@ void fragment() {
 
     // Optional 3D lighting
     if (use_3d_lighting) {
-        ROUGHNESS = 0.25;
+        ROUGHNESS = 1.0;
         METALLIC = 0.0;
     } else {
         EMISSION = waterfall_color;
