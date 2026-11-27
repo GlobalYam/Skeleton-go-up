@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="1_62twt"]
 [ext_resource type="PackedScene" uid="uid://bip5f1y7kdfk2" path="res://Scenes/Items/item_pickup.tscn" id="4_pickup"]
 [ext_resource type="Resource" uid="uid://dmfvono6p8i4h" path="res://Resources/Items/Armor/Chest/item_stinky_shirt.tres" id="8_t1awo"]
-[ext_resource type="Resource" uid="uid://3dep7p3eijmb" path="res://Resources/Items/Armor/Head/item_wizard_hat_blue.tres" id="10_215ul"]
+[ext_resource type="Resource" uid="uid://clmgk4uecnmmt" path="res://Resources/Items/Armor/Shoes/item_slippers.tres" id="10_215ul"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="14_215ul"]
 [ext_resource type="PackedScene" uid="uid://c5wohpo6566ib" path="res://Scenes/Characters/Enemies/ghost_enemy.tscn" id="15_m8ndv"]
 [ext_resource type="PackedScene" uid="uid://dksefdjlsm5ix" path="res://Scenes/Characters/Enemies/lilGuy_enemy.tscn" id="16_jjmow"]

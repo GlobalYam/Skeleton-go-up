@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://clmgk4uecnmmt"]
+
+[ext_resource type="Texture2D" uid="uid://3ckhkcf8kjrg" path="res://Assets/2D/UI/ItemIcons/shoes.PNG" id="1_gkoub"]
+[ext_resource type="PackedScene" uid="uid://c0nthsqe1lqxc" path="res://Assets/3D/asset_scenes/armor/Shoes/shoes_slippers.tscn" id="2_gkoub"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_8hhm3"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_vdhcx"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_f6401"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_abs3b"]
+
+[sub_resource type="Resource" id="Resource_rsvpn"]
+script = ExtResource("4_vdhcx")
+stat = &"attack_velocity"
+min_value = 2.0
+max_value = 4.0
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_8aeru"]
+script = ExtResource("4_vdhcx")
+stat = &"attack_speed"
+min_value = 2.0
+max_value = 4.0
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_abs3b")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = -1.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[resource]
+script = ExtResource("3_8hhm3")
+equipment_slot_type = 5
+id = "424"
+item_name = "slippers"
+description = "Deal more damage the faster the projectile
+\"arr\""
+model = ExtResource("2_gkoub")
+icon = ExtResource("1_gkoub")
+strategies = Array[ExtResource("5_f6401")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
+stat_rolls = Array[ExtResource("4_vdhcx")]([SubResource("Resource_rsvpn"), SubResource("Resource_8aeru")])
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

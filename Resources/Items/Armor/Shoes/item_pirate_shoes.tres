@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://dxvh4ndp71fmk"]
+
+[ext_resource type="Texture2D" uid="uid://3ckhkcf8kjrg" path="res://Assets/2D/UI/ItemIcons/shoes.PNG" id="1_roufy"]
+[ext_resource type="PackedScene" uid="uid://3mybtywp1eov" path="res://Assets/3D/asset_scenes/armor/Shoes/shoes_pirateshoes.tscn" id="2_ksi68"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_q15hf"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_0foh8"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_n3cm3"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_33kbt"]
+[ext_resource type="Script" uid="uid://cdf3ri6oa5vix" path="res://Scripts/Strategies/velocity_damage_strategy.gd" id="7_q15hf"]
+
+[sub_resource type="Resource" id="Resource_rsvpn"]
+script = ExtResource("4_0foh8")
+max_value = 3.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_8aeru"]
+script = ExtResource("4_0foh8")
+stat = &"attack"
+max_value = 3.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_33kbt")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_0piau"]
+script = ExtResource("7_q15hf")
+bonus_damage = 2.0
+metadata/_custom_type_script = "uid://cdf3ri6oa5vix"
+
+[resource]
+script = ExtResource("3_q15hf")
+equipment_slot_type = 5
+id = "322"
+item_name = "Pirate shoes"
+description = "Deal more damage the faster the projectile
+\"arr\""
+model = ExtResource("2_ksi68")
+icon = ExtResource("1_roufy")
+strategies = Array[ExtResource("5_n3cm3")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_0piau")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
+stat_rolls = Array[ExtResource("4_0foh8")]([SubResource("Resource_rsvpn"), SubResource("Resource_8aeru")])
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

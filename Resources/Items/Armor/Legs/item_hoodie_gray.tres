@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://dkfhp2yux8hl5"]
+
+[ext_resource type="Texture2D" uid="uid://c05isuhchi60t" path="res://Assets/2D/UI/ItemIcons/belt.PNG" id="1_lklqm"]
+[ext_resource type="PackedScene" uid="uid://bu23vc8overa3" path="res://Assets/3D/asset_scenes/armor/Legs/legs_hoodie_tied_var1.tscn" id="2_lklqm"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="3_6tpjc"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_x2fs4"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_psvy6"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_s5dro"]
+
+[sub_resource type="Resource" id="Resource_nqwex"]
+script = ExtResource("4_x2fs4")
+stat = &"crit_chance"
+min_value = 10.0
+max_value = 20.0
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("6_s5dro")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[resource]
+script = ExtResource("3_6tpjc")
+equipment_slot_type = 4
+id = "66"
+item_name = "Hoodie"
+description = "\"Too hot for me\""
+model = ExtResource("2_lklqm")
+icon = ExtResource("1_lklqm")
+strategies = Array[ExtResource("5_psvy6")]([SubResource("StatBonusStrategy_stats")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
+stat_rolls = Array[ExtResource("4_x2fs4")]([SubResource("Resource_nqwex")])
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"
