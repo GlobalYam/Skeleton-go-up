@@ -38,12 +38,18 @@ const DEFAULT_DEATH_EFFECT := "res://Scenes/Dynamics/death_burst.tscn"
 ## What every character's death does, called once by its death state: pays the player this
 ## character's cash_reward and spawns its death_effect round it. The death state keeps what
 ## differs per kind, such as an enemy telling the room it is gone or a prop breaking apart
-func die() -> void:
+func die(death_position: Vector3, cadaver: Node3D) -> void:
 	if cash_reward > 0:
-		var player := get_tree().get_first_node_in_group("player")
-		if player and player.has_method("earn_cash"):
-			player.earn_cash(cash_reward)
-			AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.COIN)
+		#var player := get_tree().get_first_node_in_group("player")
+		#if player and player.has_method("earn_cash"):
+			#player.earn_cash(cash_reward)
+		var coin_scene = preload("uid://bkltv0lovf63b")
+		var world = cadaver.get_parent()
+		AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.COIN)
+		for i in range(cash_reward):
+			var coin = coin_scene.instantiate()
+			coin.position = Vector3(death_position.x, death_position.y+2, death_position.z)
+			world.add_child(coin)
 	if has_death_effect:
 		var effect := death_effect if death_effect else load(DEFAULT_DEATH_EFFECT) as PackedScene
 		var emitter := ParticleEmitter.spawn(effect, self, area_radius)

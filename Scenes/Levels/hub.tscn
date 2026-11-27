@@ -743,7 +743,6 @@ shadow_blur = 2.0
 
 [node name="CoinDrop" parent="." unique_id=1374459364 instance=ExtResource("28_07mdp")]
 transform = Transform3D(10.94, 0, 0, 0, 10.94, 0, 0, 0, 10.94, -1.3766594, 1.2942219, -9.51905)
-visible = false
 
 [node name="Pot04Prop" parent="." unique_id=1123640729 instance=ExtResource("34_qmn55")]
 transform = Transform3D(0.8665996, 0, 0, 0, 0.8665996, 0, 0, 0, 0.8665996, -11.037092, 0.00481081, -15.489605)

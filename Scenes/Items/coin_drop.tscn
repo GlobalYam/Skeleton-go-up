@@ -37,15 +37,55 @@ shadow_mesh = SubResource("ArrayMesh_bipto")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ajwad"]
 
-[node name="CoinDrop" type="CharacterBody3D" unique_id=1374459364]
+[sub_resource type="Animation" id="Animation_cpldq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_112em"]
+resource_name = "rotate_coin"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -3.1415925, 0), Vector3(0, 3.1415927, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m1ghw"]
+_data = {
+&"RESET": SubResource("Animation_cpldq"),
+&"rotate_coin": SubResource("Animation_112em")
+}
+
+[node name="CoinDrop" type="Area3D" unique_id=10927494]
 collision_layer = 0
 collision_mask = 3
 script = ExtResource("1_cpldq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1555143667]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+transform = Transform3D(-2.46, 0, -3.714497e-07, 0, 2.46, 0, 3.714497e-07, 0, -2.46, 0, 0, 0)
 mesh = SubResource("ArrayMesh_q6qev")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=370484869]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
 shape = SubResource("SphereShape3D_ajwad")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1772840188]
+libraries/ = SubResource("AnimationLibrary_m1ghw")
