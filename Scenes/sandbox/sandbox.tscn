@@ -2,22 +2,60 @@
 
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="1_fba06"]
 [ext_resource type="PackedScene" uid="uid://crwj8253iypdn" path="res://Assets/Skeleton/skeleton_broken/skeleton_broken.tscn" id="1_ii7uq"]
-[ext_resource type="Shader" uid="uid://dti13mkg6e8rf" path="res://Scenes/sandbox/overlay.gdshader" id="2_xv4md"]
+[ext_resource type="Shader" uid="uid://ciqtqw45pm2ab" path="res://Assets/Materials/shaders/waterfall.gdshader" id="3_xv4md"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ae80x"]
 size = Vector3(15.6936035, 0.5, 16.314697)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_saldv"]
-render_priority = 0
-shader = ExtResource("2_xv4md")
-shader_parameter/pixel_size = 3.0
+[sub_resource type="PlaneMesh" id="PlaneMesh_akqfp"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_ae80x"]
-material = SubResource("ShaderMaterial_saldv")
-flip_faces = true
-size = Vector2(2, 2)
+[sub_resource type="Gradient" id="Gradient_aqyke"]
+offsets = PackedFloat32Array(0.021791767, 0.6029056)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jy5nf"]
+frequency = 0.0092
+fractal_octaves = 10
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xv4md"]
+noise = SubResource("FastNoiseLite_jy5nf")
+color_ramp = SubResource("Gradient_aqyke")
+seamless = true
+in_3d_space = true
+
+[sub_resource type="Gradient" id="Gradient_0pwmw"]
+colors = PackedColorArray(0.8448, 0.85125333, 0.88, 1, 0.3344, 0.6435733, 0.88, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0pwmw"]
+gradient = SubResource("Gradient_0pwmw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d86bf"]
+render_priority = 0
+shader = ExtResource("3_xv4md")
+shader_parameter/sprite_or_color_rect_resolution = Vector2(65, 400)
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_xv4md")
+shader_parameter/noise_zoom = 2.0
+shader_parameter/noise_stretch = Vector2(5.155, 0.12)
+shader_parameter/water_gradient = SubResource("GradientTexture2D_0pwmw")
+shader_parameter/foam_color = Color(0.915, 0.965, 0.938, 1)
+shader_parameter/lighter_water_color_threshold_1 = 0.47
+shader_parameter/lighter_water_color_threshold_2 = 0.57
+shader_parameter/foam_color_threshold = 0.815
+shader_parameter/waterfall_speed = 140.0
+shader_parameter/waterfall_noise_blend_speed = 8.0
+shader_parameter/opacity_strength = 0.9
+shader_parameter/opacity_edge_up = 2.0
+shader_parameter/opacity_edge_down = 50.0
+shader_parameter/opacity_edge_left = 6.0
+shader_parameter/opacity_edge_right = 6.0
+shader_parameter/edge_foam_up = 7.0
+shader_parameter/edge_foam_down = 70.0
+shader_parameter/edge_foam_left = 5.0
+shader_parameter/edge_foam_right = 5.0
+shader_parameter/use_terrain_foam_mask = false
+shader_parameter/use_3d_lighting = false
+shader_parameter/water_opacity = 0.69
 
 [node name="sandbox" type="Node3D" unique_id=366949707]
 
@@ -32,11 +70,15 @@ mesh = SubResource("PlaneMesh_ae80x")
 transform = Transform3D(1.0000017, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_ae80x")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=490551216]
-transform = Transform3D(0.9987709, 0.0051420704, -0.049297642, -1.11022296e-16, 0.99460405, 0.10374379, 0.04956509, -0.103616275, 0.9933816, -0.27462387, 1.436219, 5.026384)
-fov = 24.382566
-
-[node name="Overlay" type="MeshInstance3D" parent="Camera3D" unique_id=212856118]
-mesh = SubResource("QuadMesh_ae80x")
-
 [node name="skeleton_broken" parent="." unique_id=572600463 instance=ExtResource("1_ii7uq")]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2042392720]
+transform = Transform3D(1, 0, 0, 0, 0.45276892, 0, 0, 0, 2.9902394, 0, 2.6727295, 0)
+mesh = SubResource("PlaneMesh_akqfp")
+surface_material_override/0 = SubResource("ShaderMaterial_d86bf")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=671469711]
+transform = Transform3D(1, 0, 0, 0, 0.120037325, -2.8832362, 0, 0.43656698, 0.7927671, 0, 2.6727295, 0.32336426)
+visible = false
+mesh = SubResource("PlaneMesh_akqfp")
+surface_material_override/0 = SubResource("ShaderMaterial_d86bf")

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/static_gargoyle_enemy.tscn" id="17_grjbx"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="17_jqv0h"]
 [ext_resource type="PackedScene" uid="uid://cfxxeppspy0vr" path="res://Scenes/Characters/Enemies/walking_gargoyle_enemy.tscn" id="20_r6m0s"]
+[ext_resource type="Shader" uid="uid://ciqtqw45pm2ab" path="res://Assets/Materials/shaders/waterfall.gdshader" id="21_m8ndv"]
 [ext_resource type="Resource" uid="uid://b6lsxxgo5vr2h" path="res://Resources/Items/Weapons/mace_item.tres" id="item_Axe"]
 [ext_resource type="Resource" uid="uid://b04gpdm0x0hm5" path="res://Resources/Items/Armor/Legs/item_belt.tres" id="item_Belt"]
 [ext_resource type="Resource" uid="uid://1a4is1fi8wl6" path="res://Resources/Items/Armor/Shoes/item_boots.tres" id="item_Boots"]
@@ -66,6 +67,59 @@ size = Vector3(20, 5, 20)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ajwad"]
 size = Vector3(20, 5, 20)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jjmow"]
+
+[sub_resource type="Gradient" id="Gradient_grjbx"]
+offsets = PackedFloat32Array(0.021791767, 0.6029056)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_r6m0s"]
+frequency = 0.0092
+fractal_octaves = 10
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pli1u"]
+noise = SubResource("FastNoiseLite_r6m0s")
+color_ramp = SubResource("Gradient_grjbx")
+seamless = true
+in_3d_space = true
+as_normal_map = true
+bump_strength = 30.8
+
+[sub_resource type="Gradient" id="Gradient_6q4l3"]
+interpolation_mode = 1
+colors = PackedColorArray(0.30980393, 0.40392157, 0.52156866, 1, 0.44313726, 0.49411765, 0.5372549, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 2
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_03y8h"]
+gradient = SubResource("Gradient_6q4l3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xk3q"]
+render_priority = 0
+shader = ExtResource("21_m8ndv")
+shader_parameter/sprite_or_color_rect_resolution = Vector2(65, 400)
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_pli1u")
+shader_parameter/noise_zoom = 2.19
+shader_parameter/noise_stretch = Vector2(1.415, 0.025)
+shader_parameter/water_gradient = SubResource("GradientTexture2D_03y8h")
+shader_parameter/foam_color = Color(0.7058824, 0.7254902, 0.74509805, 1)
+shader_parameter/lighter_water_color_threshold_1 = 0.47
+shader_parameter/lighter_water_color_threshold_2 = 0.76
+shader_parameter/foam_color_threshold = 0.875
+shader_parameter/waterfall_speed = 300.0
+shader_parameter/waterfall_noise_blend_speed = 2.64
+shader_parameter/opacity_strength = 0.99
+shader_parameter/opacity_edge_up = 2.0
+shader_parameter/opacity_edge_down = 50.0
+shader_parameter/opacity_edge_left = 6.0
+shader_parameter/opacity_edge_right = 6.0
+shader_parameter/edge_foam_up = 7.0
+shader_parameter/edge_foam_down = 70.0
+shader_parameter/edge_foam_left = 5.0
+shader_parameter/edge_foam_right = 5.0
+shader_parameter/use_terrain_foam_mask = false
+shader_parameter/use_3d_lighting = false
+shader_parameter/water_opacity = 0.69
 
 [node name="Devroom" type="Node3D" unique_id=1468574436]
 
@@ -218,3 +272,8 @@ material = ExtResource("16_oeemr")
 
 [node name="WalkingGargoyle" parent="." unique_id=961811950 instance=ExtResource("20_r6m0s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.760246, 0.5, -17.813305)
+
+[node name="waterfall" type="MeshInstance3D" parent="." unique_id=355093993]
+transform = Transform3D(4.483188, 0, 0, 0, -1.9791159e-08, -5.807859, 0, 0.45276892, -2.538696e-07, 11.6492, 3.3036535, -16.994614)
+mesh = SubResource("PlaneMesh_jjmow")
+surface_material_override/0 = SubResource("ShaderMaterial_0xk3q")
