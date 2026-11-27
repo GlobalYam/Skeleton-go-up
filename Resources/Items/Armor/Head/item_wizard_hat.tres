@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://by84iqir3264v" path="res://Assets/3D/asset_scenes/armor/Hats/hat_wizard1.tscn" id="3_model"]
 [ext_resource type="Script" uid="uid://duuu2b0kkcr2f" path="res://Scripts/Strategies/attack_shape_strategy.gd" id="attack_shape"]
+[ext_resource type="Script" uid="uid://jtcrk1lm4nuh" path="res://Scripts/Strategies/attack_sprite_strategy.gd" id="attack_sprite"]
 [ext_resource type="Script" uid="uid://bf0yvmqtdaamn" path="res://Scripts/Strategies/random_turn_on_hit_strategy.gd" id="random_turn"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="stat_roll"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
-[ext_resource type="Script" path="res://Scripts/Strategies/attack_sprite_strategy.gd" id="attack_sprite"]
-[ext_resource type="SpriteFrames" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="swirl_frames"]
+[ext_resource type="SpriteFrames" uid="uid://db5q1slypift5" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="swirl_frames"]
 
 [sub_resource type="Resource" id="Roll_attack_velocity"]
 script = ExtResource("stat_roll")

@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cu3v1c0bca8dk"]
 
 [ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
 [ext_resource type="Resource" path="res://Resources/Characters/Enemy/wizard_stats.tres" id="2_stats"]
@@ -23,10 +23,22 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_wizard"]
 size = Vector3(1, 2, 1)
 
-[node name="Wizard" type="CharacterBody3D" unique_id=30159407 node_paths=PackedStringArray("weapon") groups=["enemy"]]
+[sub_resource type="GDScript" id="GDScript_nc73r"]
+resource_name = "wizard_audio"
+script/source = "extends Node3D
+
+
+@export var i_am_wizard: bool = false
+
+func play_laugh() -> void:
+	AudioManager.play_audio_at_location(global_position, SoundEffect.SOUND_EFFECT_TYPE.LILGUY_LAUGH)
+"
+
+[node name="Wizard" type="CharacterBody3D" unique_id=30159407 node_paths=PackedStringArray("wizard_audio", "weapon") groups=["enemy"]]
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_base")
+wizard_audio = NodePath("WizardAudio")
 weapon = NodePath("WeaponComponent")
 
 [node name="Model" parent="." unique_id=910223074 instance=ExtResource("3_model")]
@@ -96,5 +108,8 @@ strike_frame = 60
 
 [node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("15_4ppji")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="WizardAudio" type="Node3D" parent="." unique_id=1239381482]
+script = SubResource("GDScript_nc73r")
 
 [connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]
