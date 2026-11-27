@@ -126,7 +126,7 @@ Only use these stats. The others are in the list but nothing in the game uses th
 
 | Stat | What it does | Example |
 | --- | --- | --- |
-| **Max Health** | More bones (hit points) | `2` = 2 more health |
+| **Max Health** | More segments (hit points) | `2` = 2 more health |
 | **Move Speed** | Walk faster. The player's base speed is 10 | `1` = 10% faster; `-1` = a bit slower |
 | **Attack** | Added to every hit's damage | `1` = +1 damage |
 | **Attack Speed** | Percent more attacks per second | `20` = 20% faster attacks |

@@ -96,7 +96,7 @@ not the player's numbers.
 
 | Stat | Player base | Read by gameplay? | Inventory row? |
 | --- | --- | --- | --- |
-| Max health | 6 | Yes: initial health and HUD bones | Yes |
+| Max health | 6 | Yes: initial health and HUD segments | Yes |
 | Move speed | 10 | Yes: walking and dash | Yes |
 | Attack | 1 | Yes: weapon damage | Yes |
 | Attack speed | 10 | No | Yes |

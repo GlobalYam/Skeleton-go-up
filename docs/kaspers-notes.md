@@ -84,7 +84,7 @@ damage, health, or count as the run goes deeper. See
 and [NP-039](known-problems.md#np-039-boss-elite-and-shop-rooms-have-no-encounters).
 
 The "1 bone = 2 health" idea is also not the current HUD rule. The HUD uses one
-bone per point of `total.max_health`, and the player starts at 6. See
+segment per point of `total.max_health`, and the player starts at 6. See
 [UI](ui.md#hud).
 
 ### Rings

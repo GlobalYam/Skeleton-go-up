@@ -1,15 +1,13 @@
 class_name HUD
 extends Control
 
-const FULL_BONE = preload("res://Assets/2D/UI/Healt_points_full_bone.png")
-const BROKEN_BONE = preload("res://Assets/2D/UI/Healt_points_half_bone.png")
-# How see-through a lost bone is, so lost health reads at a glance
-const LOST_BONE_ALPHA := 0.35
-# The bones only fill the middle of their 64x64 images, the empty sides are cut off so the icons sit close together
-const HEALTH_BONE_REGION := Rect2(16, 3, 30, 57)
+# The health bar's authored height. Its rounded end cap is one height wide.
+const BAR_HEIGHT := 52.0
+# The bar grows one cell per HP until this value, then keeps its half-screen length.
+const HP_AT_HALF_SCREEN := 15.0
 
 @onready var player: Player = get_tree().get_first_node_in_group("player")
-@onready var health_hbox: HBoxContainer = $HealthContainer/HealthHbox
+@onready var health_bar: SegmentedHealthBar = $HealthContainer/HealthHbox/HealthBar
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var interaction_prompt: InteractionPrompt = $InteractionPrompt
 @onready var cash_label: Label = $VBoxContainer/CashLabel
@@ -18,12 +16,13 @@ const HEALTH_BONE_REGION := Rect2(16, 3, 30, 57)
 
 var player_stats: StatsComponent
 var player_health: HealthComponent
-@onready var full_bone := _bone_texture(FULL_BONE)
-@onready var broken_bone := _bone_texture(BROKEN_BONE)
 var inventory_manager: InventoryManager
+# Last max health the bar was built for. Max HP changes are rare.
+var _bar_max_health := -1.0
 
 
 func _ready() -> void:
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
 	if player:
 		if not player.is_node_ready():
 			await player.ready
@@ -34,7 +33,11 @@ func _ready() -> void:
 		inventory_manager = player.inventory_manager
 		# Fires when the player's health or max health changes
 		player_health.health_changed.connect(update_health)
+		# Snap the first value instead of animating from the scene placeholder.
+		var drain_time := health_bar.drain_time
+		health_bar.drain_time = 0.0
 		update_health(player_health.current_health, player_stats.total.max_health)
+		health_bar.drain_time = drain_time
 		RunManager.floor_changed.connect(update_floor)
 		update_floor()
 		RunManager.room_change_requested.connect(update_room)
@@ -73,30 +76,31 @@ func update_room(_data = null) -> void:
 	else:
 		room_label.text = "Room: %d/%d" % [RunManager.current_depth, RunManager.generation.rooms_per_floor]
 
-## One bone per point of max health: whole while the player has it, broken and faded once it is lost
+## One segment per HP. The bar grows with max health until 15 HP, then keeps its
+## half-screen length and divides that length into more segments.
 func update_health(current: float, maximum: float) -> void:
-	var max_health := ceili(maximum)
-	while health_hbox.get_child_count() < max_health:
-		var new_health_icon = TextureRect.new()
-		# Pixel art: shown at its own size and unfiltered so it stays sharp
-		new_health_icon.stretch_mode = TextureRect.STRETCH_KEEP
-		new_health_icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		new_health_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		health_hbox.add_child(new_health_icon)
-	while health_hbox.get_child_count() > max_health:
-		var extra_icon := health_hbox.get_child(-1)
-		health_hbox.remove_child(extra_icon)
-		extra_icon.queue_free()
-	
-	for i in health_hbox.get_child_count():
-		var icon := health_hbox.get_child(i) as TextureRect
-		var health_left := current - i
-		var is_lost := health_left < 0.5
-		icon.texture = broken_bone if is_lost else full_bone
-		icon.modulate.a = LOST_BONE_ALPHA if is_lost else 1.0
+	if not is_equal_approx(maximum, _bar_max_health):
+		_bar_max_health = maximum
+		health_bar.max_hp = maximum
+		health_bar.hp_per_segment = 1.0
+		_refresh_bar_geometry(maximum)
+	health_bar.hp = current
 
-func _bone_texture(image: Texture2D) -> AtlasTexture:
-	var bone := AtlasTexture.new()
-	bone.atlas = image
-	bone.region = HEALTH_BONE_REGION
-	return bone
+## Keeps the bar's length and cell margins in sync with max health and the viewport.
+func _refresh_bar_geometry(maximum: float) -> void:
+	var width := _bar_width(maximum)
+	health_bar.custom_minimum_size = Vector2(width, BAR_HEIGHT)
+	# A NinePatch cell cannot be narrower than its patch margins. Keep the left
+	# bracket at its authored 20 px while there is room, then shrink it.
+	var cell_width := (width - BAR_HEIGHT) / maxf(ceilf(maximum), 1.0)
+	health_bar.cap_left = clampi(int(cell_width) - 6, 4, 20)
+
+## Grows one cell width per HP until 15 HP, then stops at half the screen.
+func _bar_width(maximum: float) -> float:
+	var half_width := get_viewport_rect().size.x * 0.5
+	var growth := clampf(maximum / HP_AT_HALF_SCREEN, 0.0, 1.0)
+	return BAR_HEIGHT + growth * (half_width - BAR_HEIGHT)
+
+func _on_viewport_size_changed() -> void:
+	if _bar_max_health > 0.0:
+		_refresh_bar_geometry(_bar_max_health)

@@ -169,7 +169,7 @@ game manager, not under `LevelContainer`. Room changes do not free the player.
 `Scenes/UI/game_ui.tscn` is a `Control` with `process_mode = ALWAYS`. Its
 children are:
 
-- `HUD` — health bones, cash, and contextual interaction prompt.
+- `HUD` — segmented health bar, cash, and contextual interaction prompt.
 - `InventoryPanel` — equipment, bag, stats sheet, tooltip.
 - `ChestPanel` and `ShopPanel` — treasure chest choices and hub purchases.
 - `DialogueBox` — shopkeeper text and a five-second timer.
