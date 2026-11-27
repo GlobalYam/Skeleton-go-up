@@ -45,7 +45,6 @@ func die(death_position: Vector3, cadaver: Node3D) -> void:
 			#player.earn_cash(cash_reward)
 		var coin_scene = preload("uid://bkltv0lovf63b")
 		var world = cadaver.get_parent()
-		AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.COIN)
 		for i in range(cash_reward):
 			var coin = coin_scene.instantiate()
 			coin.position = Vector3(death_position.x, death_position.y+2, death_position.z)

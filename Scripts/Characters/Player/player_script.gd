@@ -126,6 +126,7 @@ func get_cash() -> int:
 
 
 func add_cash(amount: int) -> void:
+	AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.COIN)
 	var save_stats := _save_stats()
 	if save_stats == null:
 		return
