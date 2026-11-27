@@ -9,6 +9,9 @@
 [ext_resource type="Script" uid="uid://brf42dcnev6bb" path="res://Scripts/Strategies/attack_trail_strategy.gd" id="7_mx2g1"]
 [ext_resource type="Script" uid="uid://duuu2b0kkcr2f" path="res://Scripts/Strategies/attack_shape_strategy.gd" id="7_xqjth"]
 [ext_resource type="PackedScene" uid="uid://bgj0tomafhtqq" path="res://Scenes/Dynamics/duck_trail.tscn" id="8_xqjth"]
+[ext_resource type="Script" uid="uid://ba7ik5x2ofv17" path="res://Scripts/Strategies/attack_style_strategy.gd" id="10_43fmj"]
+[ext_resource type="PackedScene" uid="uid://cu6rjpk8l3qgg" path="res://Scenes/Dynamics/duck_attack_model.tscn" id="11_fo56s"]
+[ext_resource type="Script" uid="uid://bmyd1g7g6q7j5" path="res://Scripts/Strategies/attack_style.gd" id="11_i7jya"]
 
 [sub_resource type="Resource" id="Resource_yo0v0"]
 script = ExtResource("4_43fmj")
@@ -52,6 +55,20 @@ script = ExtResource("7_xqjth")
 lifetime_multiplier = 10.0
 metadata/_custom_type_script = "uid://duuu2b0kkcr2f"
 
+[sub_resource type="Resource" id="Resource_cwteg"]
+script = ExtResource("11_i7jya")
+style_name = "Duck floatie"
+priority = 2
+model_scene = ExtResource("11_fo56s")
+hide_sprite = true
+fit_to_hitbox = true
+metadata/_custom_type_script = "uid://bmyd1g7g6q7j5"
+
+[sub_resource type="Resource" id="Resource_5jsul"]
+script = ExtResource("10_43fmj")
+style = SubResource("Resource_cwteg")
+metadata/_custom_type_script = "uid://ba7ik5x2ofv17"
+
 [resource]
 script = ExtResource("3_h7axm")
 equipment_slot_type = 4
@@ -60,7 +77,7 @@ item_name = "Duck floatie"
 description = "\"Ducks go far and fast\""
 model = ExtResource("2_mx2g1")
 icon = ExtResource("1_xqjth")
-strategies = Array[ExtResource("5_i7jya")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_xqjth"), SubResource("Resource_i7jya")])
+strategies = Array[ExtResource("5_i7jya")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_xqjth"), SubResource("Resource_i7jya"), SubResource("Resource_5jsul")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
 stat_rolls = Array[ExtResource("4_43fmj")]([SubResource("Resource_yo0v0"), SubResource("Resource_d5sfb")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -188,11 +188,18 @@ func apply_style(style: AttackStyle) -> void:
 		set_swing_frames(style.sprite_frames, style.animation)
 	else:
 		swing.visible = style.model_scene == null
-	
 	if style.model_scene != null:
 		var model := style.model_scene.instantiate() as Node3D
 		if model == null:
 			push_warning("AttackStyle: model_scene root must be Node3D")
-		
+			return
+		style_root.add_child(model)
+		model.global_position = style.model_offset
+		print("Model position: ", model.position)
+		print("Model global position: ", model.global_position)
+		model.rotation_degrees = style.model_rotation_degrees
+		model.scale *= style.model_scale
+
 func _clear_style_visual() -> void:
-	pass
+	for child in style_root.get_children():
+		child.queue_free()

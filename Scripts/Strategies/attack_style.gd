@@ -29,9 +29,3 @@ extends Resource
 @export var bob_height: float ## Metres of vertical bob
 
 @export var bob_speed: float ## Bob cycles per second
-
-@export var tint: Color ## Applied to sprite and/or model overlay
-
-@export var trail_scene: PackedScene ## Optional trail added at spawn
-
-@export var trail_offset: Vector3 ## Trail offset from the attack center
