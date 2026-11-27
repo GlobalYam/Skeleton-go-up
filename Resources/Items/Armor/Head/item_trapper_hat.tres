@@ -33,9 +33,9 @@ recovery_time = 0.0
 [resource]
 script = ExtResource("3_mfvyq")
 equipment_slot_type = 2
-id = "41"
-item_name = "Scythian hat"
-description = "\"Peasent\""
+id = "345"
+item_name = "Trapper hat"
+description = "\"Staying warm in the freezing winter\""
 model = ExtResource("2_18axl")
 icon = ExtResource("1_18axl")
 strategies = Array[ExtResource("5_3d6pf")]([SubResource("StatBonusStrategy_stats")])
