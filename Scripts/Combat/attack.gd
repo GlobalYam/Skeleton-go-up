@@ -58,6 +58,10 @@ var age := 0.0
 # The scene's own size, which the swing sprite is drawn for
 @onready var _scene_size := Vector2(collision_shape.shape.size.x, collision_shape.shape.size.z)
 
+## Style root node, visual only
+@export var style_root: Node3D
+var _style: AttackStyle
+
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	# Every attack gets a shape of its own, so resizing one never resizes the others
@@ -170,3 +174,30 @@ func _apply_size() -> void:
 	var box := collision_shape.shape as BoxShape3D
 	box.size = Vector3(size.x, box.size.y, size.y)
 	swing.scale = Vector3(size.y / _scene_size.y, 1.0, size.x / _scene_size.x)
+
+func apply_style(style: AttackStyle) -> void:
+	if style == null:
+		return
+	if _style != null and style.priority < _style.priority:
+		return # Big man won
+	_style = style
+	_clear_style_visual()
+	
+	if style.sprite_frames != null:
+		swing.visible = not style.hide_sprite or style.model_scene == null
+		set_swing_frames(style.sprite_frames, style.animation)
+	else:
+		swing.visible = style.model_scene == null
+	if style.model_scene != null:
+		var model := style.model_scene.instantiate() as Node3D
+		if model == null:
+			push_warning("AttackStyle: model_scene root must be Node3D")
+			return
+		style_root.add_child(model)
+		model.position = style.model_offset
+		model.rotation_degrees = style.model_rotation_degrees
+		model.scale *= style.model_scale
+
+func _clear_style_visual() -> void:
+	for child in style_root.get_children():
+		child.queue_free()
