@@ -16,8 +16,7 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[node name="RingShopPanel" type="Control"]
-visible = false
+[node name="RingShopPanel" type="Control" unique_id=338442908]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +26,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_panel")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=1433209979]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,7 +36,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.05882353, 0.07058824, 0.09411765, 0.6)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1679595759]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,71 +44,71 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+[node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=1928125193]
 custom_minimum_size = Vector2(820, 600)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Margin" type="MarginContainer" parent="CenterContainer/Panel"]
+[node name="Margin" type="MarginContainer" parent="CenterContainer/Panel" unique_id=591055626]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel/Margin"]
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel/Margin" unique_id=292242500]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="HBoxContainer" parent="CenterContainer/Panel/Margin/VBox"]
+[node name="Header" type="HBoxContainer" parent="CenterContainer/Panel/Margin/VBox" unique_id=1137559534]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="CenterContainer/Panel/Margin/VBox/Header"]
+[node name="Title" type="Label" parent="CenterContainer/Panel/Margin/VBox/Header" unique_id=250725891]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Rings"
 
-[node name="Spacer" type="Control" parent="CenterContainer/Panel/Margin/VBox/Header"]
+[node name="Spacer" type="Control" parent="CenterContainer/Panel/Margin/VBox/Header" unique_id=1106678812]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CashLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox/Header"]
+[node name="CashLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox/Header" unique_id=1985954992]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Cash: 0"
 vertical_alignment = 1
 
-[node name="CloseButton" type="Button" parent="CenterContainer/Panel/Margin/VBox/Header"]
+[node name="CloseButton" type="Button" parent="CenterContainer/Panel/Margin/VBox/Header" unique_id=797083222]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 text = "X"
 
-[node name="WornLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox"]
+[node name="WornLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox" unique_id=409987555]
 layout_mode = 2
 text = "Worn (click to take off)"
 
-[node name="RingSlotsRow" parent="CenterContainer/Panel/Margin/VBox" instance=ExtResource("3_row")]
+[node name="RingSlotsRow" parent="CenterContainer/Panel/Margin/VBox" unique_id=2067756303 instance=ExtResource("3_row")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Separator" type="HSeparator" parent="CenterContainer/Panel/Margin/VBox"]
+[node name="Separator" type="HSeparator" parent="CenterContainer/Panel/Margin/VBox" unique_id=128922680]
 layout_mode = 2
 
-[node name="RingScroll" type="ScrollContainer" parent="CenterContainer/Panel/Margin/VBox"]
+[node name="RingScroll" type="ScrollContainer" parent="CenterContainer/Panel/Margin/VBox" unique_id=367336078]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="RingList" type="VBoxContainer" parent="CenterContainer/Panel/Margin/VBox/RingScroll"]
+[node name="RingList" type="VBoxContainer" parent="CenterContainer/Panel/Margin/VBox/RingScroll" unique_id=374272979]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="StatusLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox"]
+[node name="StatusLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox" unique_id=1151807721]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
