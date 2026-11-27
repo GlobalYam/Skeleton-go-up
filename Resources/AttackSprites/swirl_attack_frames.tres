@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://db5q1slypift5"]
 
 [ext_resource type="Texture2D" uid="uid://brrdpnf0u41r0" path="res://Assets/2D/Effects/swirl-attack.png" id="1_sheet"]
 
@@ -117,7 +117,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_15")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 32.0
 }]

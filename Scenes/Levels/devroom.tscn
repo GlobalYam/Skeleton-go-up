@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://c1hqmvjwika1d" path="res://Assets/Materials/Blackfog.tres" id="16_oeemr"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/static_gargoyle_enemy.tscn" id="17_grjbx"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="17_jqv0h"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/wizard_enemy.tscn" id="18_m8ndv"]
 [ext_resource type="PackedScene" uid="uid://cfxxeppspy0vr" path="res://Scenes/Characters/Enemies/walking_gargoyle_enemy.tscn" id="20_r6m0s"]
 [ext_resource type="Resource" uid="uid://b6lsxxgo5vr2h" path="res://Resources/Items/Weapons/mace_item.tres" id="item_Axe"]
 [ext_resource type="Resource" uid="uid://b04gpdm0x0hm5" path="res://Resources/Items/Armor/Legs/item_belt.tres" id="item_Belt"]
@@ -199,6 +200,9 @@ shape = SubResource("BoxShape3D_bb56b")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Box" unique_id=1859289067]
 layers = 3
 mesh = SubResource("BoxMesh_ajwad")
+
+[node name="Wizard" parent="NavigationRegion3D" unique_id=910968990 instance=ExtResource("18_m8ndv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.492373, 1.0394628, -7.147311)
 
 [node name="PotProp" parent="." unique_id=1033779110 instance=ExtResource("17_jqv0h")]
 transform = Transform3D(0.4846086, 0, 0, 0, 0.4846086, 0, 0, 0, 0.4846086, 2.9381409, 0.5, 17.385664)

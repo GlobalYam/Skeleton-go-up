@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dre5ust63bf4w"]
 
 [ext_resource type="Texture2D" uid="uid://ip4fhmfcgxco" path="res://Assets/2D/Effects/attack_swing.png" id="1_sheet"]
 
@@ -131,7 +131,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_17")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 72.0
 }]
