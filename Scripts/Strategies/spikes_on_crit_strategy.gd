@@ -42,11 +42,10 @@ func _burst(source: Character, target: Node3D, at: Vector3, parent: Node) -> voi
 		spike.damage = spike_damage
 		spike.size = size
 		spike.lifetime = lifetime
-		spike.destroy_on_environment = true
 		if is_instance_valid(target):
 			spike.hit_bodies.append(target)
 		parent.add_child(spike)
-		spike.global_position = at + direction * 0.5
+		spike.global_position = at + direction * 0.5 + Vector3.UP * Attack.DEFAULT_HEIGHT
 		spike.look_at(spike.global_position + direction, Vector3.UP)
 		spike.velocity = direction * speed
 		spike.swing.modulate = tint

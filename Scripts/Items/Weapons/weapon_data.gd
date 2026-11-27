@@ -23,8 +23,9 @@ extends Resource
 ## Not attack speed: attack speed is how often the weapon attacks. The character's attack_velocity
 ## stat is added to it (flat m/s)
 @export var attack_velocity := 1.0
-## The attack is freed when it touches world geometry, for ranged attacks such as projectiles
-@export var destroy_on_environment := false
+## The attack expires when its centre point meets a wall (Attack.expire_on_walls). On for every
+## weapon; turn it off for one that should pass through walls
+@export var expire_on_walls := true
 
 @export_group("Timing")
 ## Seconds the wielder winds up before it strikes, the player's chance to get out of the way.
@@ -35,8 +36,8 @@ extends Resource
 @export var recovery_time := 0.4
 
 @export_group("Look")
-## Sprite sheet of the swing. Empty keeps the attack scene's own
-@export var swing_texture: Texture2D
+## Animation of the swing, see Resources/AttackSprites/. Empty keeps the attack scene's own
+@export var swing_frames: SpriteFrames
 ## Colour the swing is tinted with, white leaves it as drawn
 @export var attack_tint := Color.WHITE
 

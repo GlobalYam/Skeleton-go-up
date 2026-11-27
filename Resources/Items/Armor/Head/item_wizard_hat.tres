@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="stat_roll"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Script" path="res://Scripts/Strategies/attack_sprite_strategy.gd" id="attack_sprite"]
+[ext_resource type="SpriteFrames" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="swirl_frames"]
 
 [sub_resource type="Resource" id="Roll_attack_velocity"]
 script = ExtResource("stat_roll")
@@ -39,6 +41,10 @@ script = ExtResource("attack_shape")
 lifetime_multiplier = 5.0
 size = Vector2(2, 2)
 
+[sub_resource type="Resource" id="AttackSprite"]
+script = ExtResource("attack_sprite")
+sprite_frames = ExtResource("swirl_frames")
+
 [sub_resource type="Resource" id="RandomTurn"]
 script = ExtResource("random_turn")
 
@@ -52,6 +58,6 @@ On-hit: The bolt flies off in a random direction.
 \"The one who drew a line between madness and genious was a mad-man\""
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackShape"), SubResource("RandomTurn")])
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackShape"), SubResource("AttackSprite"), SubResource("RandomTurn")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
 stat_rolls = Array[ExtResource("stat_roll")]([SubResource("Roll_attack_velocity")])

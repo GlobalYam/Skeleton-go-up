@@ -82,7 +82,7 @@ func attack(direction := Vector3.ZERO) -> void:
 	spawned_attack.cooldown = get_cooldown()
 	spawned_attack.size = data.attack_size * source.stats.total.attack_size
 	spawned_attack.lifetime = data.attack_lifetime
-	spawned_attack.destroy_on_environment = data.destroy_on_environment
+	spawned_attack.expire_on_walls = data.expire_on_walls
 	# Copies, so an item swapped mid-swing never changes an attack already in the air
 	spawned_attack.strategies = source.stats.get_attack_strategies()
 	spawned_attack.strategies.append_array(data.strategies)
@@ -90,10 +90,11 @@ func attack(direction := Vector3.ZERO) -> void:
 	# Added to the level, not the wielder, so it stays where it spawned and is freed with the level.
 	# Must be in the tree before setting global_position
 	GameManager.spawn_parent(self).add_child(spawned_attack)
-	spawned_attack.global_position = source.global_position + forward * data.attack_distance
+	spawned_attack.global_position = source.global_position + forward * data.attack_distance \
+			+ Vector3.UP * Attack.DEFAULT_HEIGHT
 	spawned_attack.look_at(spawned_attack.global_position + forward, Vector3.UP)
-	if data.swing_texture:
-		spawned_attack.swing.texture = data.swing_texture
+	if data.swing_frames:
+		spawned_attack.set_swing_frames(data.swing_frames)
 	spawned_attack.swing.modulate = data.attack_tint
 
 	# Only inherit horizontal velocity, no gravity

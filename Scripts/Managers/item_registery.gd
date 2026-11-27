@@ -69,6 +69,9 @@ func _load_items(path: String) -> void:
 	var item := res as ItemData
 
 	if item.id.is_empty():
+		push_warning("ItemRegistery: item at %s has no id, skipped" % path)
+		return
+	if _items.has(item.id):
 		push_warning(
 			"ItemRegistery: duplicate id '%s' at %s (kept %s)"
 			% [item.id, path, _paths_by_id[item.id]]

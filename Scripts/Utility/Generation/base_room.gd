@@ -17,8 +17,11 @@ var room_data: RoomData
 var is_cleared: bool = false
 var _is_skipping: bool = false
 
-## Spawned in the room's EnemySpawnAreas: depth x floor of them
-@export var spawn_enemy: PackedScene = preload("uid://do33to7n4ofmj") # bat_enemy.tscn
+## Spawned in the room's EnemySpawnAreas: depth x floor of them, each picked at random from this list
+@export var spawn_enemies: Array[PackedScene] = [
+		preload("uid://do33to7n4ofmj"),  # bat_enemy.tscn
+		preload("res://Scenes/Characters/Enemies/wizard_enemy.tscn"),
+]
 ## Spawned on top of those in elite rooms: max(1, depth / 5) x floor of them
 @export var elite_extra_enemies: Array[PackedScene] = [
 		preload("uid://c5wohpo6566ib"),  # ghost_enemy.tscn
@@ -124,8 +127,9 @@ func _spawn_enemies() -> void:
 		regular_count = roundi(regular_count * boss_regular_share)
 		elite_count = boss_elites_per_floor * RunManager.current_floor
 	var scenes: Array[PackedScene] = []
-	for i in regular_count:
-		scenes.append(spawn_enemy)
+	if not spawn_enemies.is_empty():
+		for i in regular_count:
+			scenes.append(spawn_enemies.pick_random())
 	if not elite_extra_enemies.is_empty():
 		for i in elite_count:
 			scenes.append(elite_extra_enemies.pick_random())
@@ -141,7 +145,7 @@ func _spawn_enemies() -> void:
 		var enemy := scene.instantiate() as Node3D
 		add_child(enemy)
 		enemy.global_position = spot
-	if room_data.room_type == RoomData.RoomType.BOSS:
+	if room_data and room_data.room_type == RoomData.RoomType.BOSS:
 		AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.BOSS_SPAWN)
 		return
 	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.ENEMY_SPAWN)

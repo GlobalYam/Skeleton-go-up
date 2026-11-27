@@ -4,8 +4,11 @@ extends Area3D
 ## One attack in the level, spawned by a Weapon from its WeaponData. The weapon fills in the values
 ## below before adding it to the tree, then runs the attack strategies' on_spawn. See docs/combat.md
 
-## The World collision layer, which an attack only watches when destroy_on_environment is set
+## The World collision layer, which expire_on_walls checks against
 const WORLD_LAYER := 1
+## Metres above the wielder's feet that attacks are spawned at. The attack's position is its
+## centre: the middle of the hitbox and the sprite
+const DEFAULT_HEIGHT := 1.0
 
 ## Seconds before the attack removes itself. Can be changed after spawning
 @export var lifetime := 0.25
@@ -35,8 +38,9 @@ var size := Vector2.ZERO:
 		size = value
 		if is_node_ready():
 			_apply_size()
-## Freed on touching world geometry, for ranged attacks. Set before the attack enters the tree
-var destroy_on_environment := false
+## Expires when its centre point meets a wall. Only the centre is checked, so a large attack can
+## reach past edges and corners but never travels through a wall. On for every attack
+var expire_on_walls := true
 ## Copied from the character and the weapon on spawn, in that order. See AttackStrategy
 var strategies: Array[AttackStrategy] = []
 # Bodies already hit, so one attack can't damage the same target twice
@@ -44,7 +48,12 @@ var hit_bodies: Array[Node3D] = []
 # Seconds since the attack spawned
 var age := 0.0
 
-@onready var swing: Sprite3D = $Swing
+## Animations whose loop flag is on (set in the SpriteFrames resource) play at their own FPS when
+## the attack travels this fast, in m/s, and faster or slower with its speed. The wielder's own
+## movement counts. Animations that do not loop are spread over the lifetime instead
+@export var loop_reference_speed := 8.0
+
+@onready var swing: AnimatedSprite3D = $Swing
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 # The scene's own size, which the swing sprite is drawn for
 @onready var _scene_size := Vector2(collision_shape.shape.size.x, collision_shape.shape.size.z)
@@ -53,21 +62,57 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	# Every attack gets a shape of its own, so resizing one never resizes the others
 	collision_shape.shape = collision_shape.shape.duplicate()
-	if destroy_on_environment:
-		set_collision_mask_value(WORLD_LAYER, true)
+	_fit_swing()
 	_apply_size()
+	swing.play()
 
 func _physics_process(delta: float) -> void:
-	global_position += velocity * delta
+	var step := velocity * delta
+	if expire_on_walls and _hits_wall(step):
+		expire("wall")
+		return
+	global_position += step
 
-# The swing animation is spread over the attack's lifetime, however long that is
 func _process(delta: float) -> void:
 	age += delta
 	if age >= lifetime:
-		queue_free()
+		expire("time")
 		return
-	var frame_count := swing.hframes * swing.vframes
-	swing.frame = mini(int(age / lifetime * frame_count), frame_count - 1)
+	_update_swing_speed()
+
+## Swaps the swing's animation for another SpriteFrames resource, such as the Wizard hat's swirl.
+## Sized to fill the hitbox like the scene's own
+func set_swing_frames(frames: SpriteFrames, animation: StringName = &"default") -> void:
+	if frames == null or not frames.has_animation(animation):
+		push_warning("Attack: SpriteFrames without animation '%s'" % animation)
+		return
+	swing.sprite_frames = frames
+	swing.play(animation)
+	_fit_swing()
+
+# Speed the swing plays at, set every frame since a strategy can change the lifetime or the
+# velocity after spawning. A one-off animation ends when the attack does; a looping one follows
+# the attack's speed
+func _update_swing_speed() -> void:
+	var frames := swing.sprite_frames
+	if frames == null:
+		return
+	if frames.get_animation_loop(swing.animation):
+		swing.speed_scale = velocity.length() / maxf(loop_reference_speed, 0.01)
+		return
+	var fps := frames.get_animation_speed(swing.animation)
+	var duration := 0.0
+	for i in frames.get_frame_count(swing.animation):
+		duration += frames.get_frame_duration(swing.animation, i)
+	if fps > 0.0 and lifetime > 0.0:
+		swing.speed_scale = duration / fps / lifetime
+
+# A frame is drawn as long as the scene's hitbox (3 m), whatever its size in pixels.
+# The sprite is turned a quarter round, so its width runs along the attack's length
+func _fit_swing() -> void:
+	var texture := swing.sprite_frames.get_frame_texture(swing.animation, 0) if swing.sprite_frames else null
+	if texture != null and texture.get_width() > 0:
+		swing.pixel_size = _scene_size.y / texture.get_width()
 
 ## Runs every strategy's modify_hit_damage in order, then deals what is left to the target
 func on_hit(target: Node3D) -> void:
@@ -95,11 +140,20 @@ func on_hit(target: Node3D) -> void:
 	# Never below 0: a negative attack bonus (the Crown's -1) must not heal the target
 	health.take_damage(maxf(hit_damage, 0.0), stance_multiplier)
 
+## Removes the attack. Everything that ends an attack calls this, so effects for it (particles, a
+## sound) go here. type says why it ended: "time", "wall" or "pierce"
+func expire(_type: String) -> void:
+	queue_free()
+
+# Whether the centre point would meet a wall on its way along step
+func _hits_wall(step: Vector3) -> bool:
+	if step.is_zero_approx():
+		return false
+	var query := PhysicsRayQueryParameters3D.create(
+		global_position, global_position + step, 1 << (WORLD_LAYER - 1))
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
 func _on_body_entered(body: Node3D) -> void:
-	if _is_world(body):
-		if destroy_on_environment:
-			queue_free()
-		return
 	if body == source or body in hit_bodies:
 		return
 	if source.is_in_group("enemy") and body.is_in_group("enemy"):
@@ -107,9 +161,6 @@ func _on_body_entered(body: Node3D) -> void:
 	hit_bodies.append(body)
 	DebugUI.print("Hit " + body.name)
 	on_hit(body)
-
-func _is_world(body: Node3D) -> bool:
-	return int(body.get("collision_layer")) & (1 << (WORLD_LAYER - 1)) != 0
 
 # Width runs along the attack's x axis, length along its z axis (it faces -z).
 # The swing sprite is turned a quarter round in the scene, so its own axes are swapped

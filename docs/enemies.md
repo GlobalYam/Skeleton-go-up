@@ -21,6 +21,9 @@ but there is no unique scripted boss character or final win state.
 | Bat body | `Scenes/Characters/Enemies/bat_enemy.tscn` | Spawned by `BaseRoom` in rooms with enemy spawn areas |
 | Bat model | `Scenes/Characters/Enemies/Asset-Scenes/bat.tscn` | `bat_enemy.tscn` |
 | Bat stats | `Resources/Characters/Enemy/bat_stats.tres` | `bat_enemy.tscn` |
+| Wizard body | `Scenes/Characters/Enemies/wizard_enemy.tscn` (a copy of the bat with the lilGuy model) | Spawned by `BaseRoom`, picked at random with the bat from `spawn_enemies` |
+| Wizard model | `Scenes/Characters/Enemies/lilGuy_enemy.tscn` (model only, despite the name) | `wizard_enemy.tscn` |
+| Wizard stats and weapon | `Resources/Characters/Enemy/wizard_stats.tres` (4 health, speed 5), `Resources/Weapons/unarmed/wizard_unarmed.tres` (looping swirl, 18 m/s, lives 3 s, so it attacks from about 56 m; passes through walls) | `wizard_enemy.tscn` |
 | Ghost body | `Scenes/Characters/Enemies/ghost_enemy.tscn` | Additional enemy in elite rooms at qualifying depths |
 | Ghost model | `Scenes/Characters/Enemies/Asset-Scenes/ghost.tscn` | `ghost_enemy.tscn` |
 | Ghost stats | `Resources/Characters/Enemy/ghost_stats.tres` | `ghost_enemy.tscn` |

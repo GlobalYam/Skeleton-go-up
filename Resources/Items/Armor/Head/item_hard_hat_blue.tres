@@ -34,7 +34,7 @@ recovery_time = 0.0
 [resource]
 script = ExtResource("3_eyrey")
 equipment_slot_type = 2
-id = "38"
+id = "hard_hat_blue"
 item_name = "Hard hat but blue"
 description = "\"Anti bonk hat blue edition\""
 model = ExtResource("2_8dlie")

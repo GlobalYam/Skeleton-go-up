@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
+[ext_resource type="SpriteFrames" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="2_swirl"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = "wizard_unarmed"
+weapon_name = "Wizard Unarmed"
+damage = 2.0
+attack_size = Vector2(1.5, 1.5)
+attack_lifetime = 3.0
+attack_distance = 1.5
+attack_velocity = 18.0
+expire_on_walls = false
+windup_time = 0.8
+recovery_time = 1.5
+swing_frames = ExtResource("2_swirl")
+attack_tint = Color(1, 0.25, 0.25, 1)
