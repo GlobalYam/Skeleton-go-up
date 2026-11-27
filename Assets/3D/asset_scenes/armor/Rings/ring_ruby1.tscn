@@ -2,6 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://bflxq77tw4egw" path="res://Assets/3D/import/Gear/Rings/rubyring_dirty.glb" id="1_io5aq"]
 
-[node name="Node3D" type="Node3D" unique_id=1022911168]
+[node name="rubyring1" type="Node3D" unique_id=1022911168]
 
 [node name="rubyring_dirty" parent="." unique_id=1825696473 instance=ExtResource("1_io5aq")]

@@ -4,12 +4,16 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="1_vxfih"]
 [ext_resource type="PackedScene" uid="uid://dxkcbdj8ili5b" path="res://Scenes/Items/loot_chest.tscn" id="3_1dkmm"]
 [ext_resource type="PackedScene" uid="uid://bdxt80eqe67kq" path="res://Scenes/Characters/Props/training_dummy_prop.tscn" id="3_v04lm"]
-[ext_resource type="Material" uid="uid://dbliehv1lxrpr" path="res://Assets/3D/import/pots/pots_1_2.tres" id="4_1ft6y"]
 [ext_resource type="PackedScene" uid="uid://8k0u0dx75d0a" path="res://Assets/3D/import/chest/chest_chains.glb" id="4_mfl3c"]
 [ext_resource type="PackedScene" uid="uid://bbbw8lmeiwxxy" path="res://Scenes/Characters/NPC/Shopkeeper.tscn" id="5_nyuso"]
+[ext_resource type="PackedScene" uid="uid://b4k8vk0qh8o5e" path="res://Assets/3D/asset_scenes/shoptable.tscn" id="6_o1nxo"]
+[ext_resource type="PackedScene" uid="uid://blklbmhtknir2" path="res://Assets/3D/asset_scenes/cloth_3.tscn" id="7_001cl"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="7_vxfih"]
-[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="9_yumr2"]
+[ext_resource type="PackedScene" uid="uid://cl8rad4fn1lx1" path="res://Assets/3D/asset_scenes/armor/Rings/ringSeer1.tscn" id="8_6cddu"]
+[ext_resource type="PackedScene" uid="uid://chpcyqxw3vih4" path="res://Assets/3D/asset_scenes/armor/Rings/ring_spd3.tscn" id="9_xerrf"]
+[ext_resource type="PackedScene" uid="uid://bwasdp48fl2g0" path="res://Assets/3D/asset_scenes/armor/Rings/ring_ruby3.tscn" id="10_2w5x5"]
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="10_ulnfe"]
+[ext_resource type="PackedScene" uid="uid://d1u3osfedvlo1" path="res://Assets/3D/asset_scenes/armor/Rings/ring_hp3.tscn" id="12_lmipk"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="12_xaor2"]
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="13_1b43e"]
 [ext_resource type="Texture2D" uid="uid://bcpbbs5yc50ev" path="res://Assets/3D/import/coin/coin_DefaultMaterial_BaseColor.png" id="13_mfl3c"]
@@ -37,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/pillar_01.tscn" id="36_o1nxo"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/NPC/weapon_rack.tscn" id="40_weapon_rack"]
 [ext_resource type="Resource" uid="uid://bgaihbbhm5vkw" path="res://Resources/Rooms/Treasure/01Treasure.tres" id="41_treasure"]
+[ext_resource type="PackedScene" uid="uid://yghxnxaykbq4" path="res://Assets/3D/import/coin_pile/coin_pile_partial_01.glb" id="42_1pjpe"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oapbb"]
 albedo_texture = ExtResource("13_mfl3c")
@@ -374,12 +379,141 @@ visible = false
 [node name="TrainingDummy" parent="." unique_id=793531259 instance=ExtResource("3_v04lm")]
 transform = Transform3D(0.7016881, 0, 0.8805958, 0, 1.1259559, 0, -0.8805958, 0, 0.7016881, -7.4191008, 1.9073485e-06, -13.120692)
 
-[node name="shopkeeper_table" type="CSGBox3D" parent="." unique_id=507849008]
-transform = Transform3D(0.27795142, 0, 1.4112352, 0, 1.4383469, 0, -1.4112352, 0, 0.27795142, 4.923902, 1.0464295, -19.563797)
-material_override = ExtResource("4_1ft6y")
-use_collision = true
-size = Vector3(1, 1.3370361, 2.7893066)
-material = ExtResource("9_yumr2")
+[node name="shoptable" parent="." unique_id=888093173 instance=ExtResource("6_o1nxo")]
+transform = Transform3D(-1.207444, 0, 0.23781346, 0, 1.2306404, 0, -0.23781346, 0, -1.207444, 4.923902, -0.00334543, -19.563797)
+
+[node name="cloth 3" parent="shoptable" unique_id=590970228 instance=ExtResource("7_001cl")]
+transform = Transform3D(-2.3970377, 0, -2.6885793e-08, 0, 2.3532133, 0, 3.0357338e-08, 0, -2.122922, 0.8936256, 0, 0.1983137)
+
+[node name="seerring" parent="shoptable" unique_id=814466583 instance=ExtResource("8_6cddu")]
+transform = Transform3D(2.1934648e-07, -5.238734, 2.5054622, -5.8070364, -1.427645e-07, 2.0988044e-07, -1.2774446e-07, -2.5054622, -5.238734, 0.62581134, 1.6318291, 0.062015533)
+
+[node name="movspeed3" parent="shoptable" unique_id=1032895191 instance=ExtResource("9_xerrf")]
+transform = Transform3D(-7.024712, 5.847456, 2.510981, 6.272158e-08, 3.7400134, -8.70957, -6.3637867, -6.4547544, -2.7717638, 1.1413178, 1.630312, -0.31113815)
+
+[node name="rubyring3" parent="shoptable" unique_id=1518887209 instance=ExtResource("10_2w5x5")]
+transform = Transform3D(0.90482575, 4.702883, 6.0296183, -7.63663, 0.86862224, 0.46848512, -0.39404815, -6.034939, 4.7661676, 1.0662985, 1.6462286, 0.19048882)
+
+[node name="Coinstack" type="Node3D" parent="shoptable" unique_id=2117734761]
+transform = Transform3D(0.9999999, 5.6649326e-15, -7.4505806e-08, 0, 0.9999999, -4.330323e-15, 0, -1.115743e-15, 0.9999998, -1.12373, 1.6556177, 0.21690369)
+
+[node name="coin2" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=253468133]
+transform = Transform3D(1.3566804, -0.26720658, 4.8007877e-08, -6.1414795e-08, -6.044166e-08, 1.3827444, -0.2672065, -1.3566808, -7.406098e-08, 0.1583426, 0, 0.14978409)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin3" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1831812634]
+transform = Transform3D(-0.41434854, 1.3192033, 1.6067642e-07, 4.8160565e-08, 1.8059617e-07, -1.3827446, -1.319203, -0.41434854, -1.0094712e-07, 0.2101059, 0, -0.06259346)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin6" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1873463407]
+transform = Transform3D(-0.11684266, -1.3777987, -6.835064e-08, -6.14148e-08, -6.044165e-08, 1.3827444, -1.3777988, 0.11684255, -5.5838836e-08, 0.08111, 0.040005207, -0.041797638)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin7" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1620808057]
+transform = Transform3D(-0.11684266, -1.3777987, -6.835064e-08, -6.14148e-08, -6.044165e-08, 1.3827444, -1.3777988, 0.11684255, -5.5838836e-08, 0.085567236, 0.07578659, -0.019166946)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin8" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1071274456]
+transform = Transform3D(-0.11684266, -1.3777987, -6.835064e-08, -6.14148e-08, -6.044165e-08, 1.3827444, -1.3777988, 0.11684255, -5.5838836e-08, 0.09607434, 0.10867584, -0.07129288)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin9" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=773242768]
+transform = Transform3D(-0.11684266, -1.3777987, -6.835064e-08, -6.14148e-08, -6.044165e-08, 1.3827444, -1.3777988, 0.11684255, -5.5838836e-08, 0.024471045, 0.14232266, -0.05718994)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin4" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=481297788]
+transform = Transform3D(-0.7371176, -1.1698884, -8.636922e-08, -6.14148e-08, -6.044165e-08, 1.3827444, -1.1698881, 0.7371175, -1.8169821e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin5" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=2140586212]
+transform = Transform3D(-0.11647087, 1.37783, 5.7989425e-08, -6.141479e-08, -6.044165e-08, 1.3827444, 1.3778298, 0.11647093, 6.653579e-08, 0.043393135, 0, -0.21911812)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin24" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1052201427]
+transform = Transform3D(-0.11647084, 1.37783, 5.7989425e-08, -6.141479e-08, -6.044166e-08, 1.3827446, 1.3778299, 0.11647093, 6.65358e-08, 0.5401797, 0, 0.15613937)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin10" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1374132970]
+transform = Transform3D(-0.4303317, 1.3140762, 4.1126654e-08, -6.14148e-08, -6.044166e-08, 1.3827446, 1.3140762, 0.43033177, 7.809218e-08, 0.05990243, 0.18521893, -0.06417465)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin13" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1730851353]
+transform = Transform3D(-0.11684266, -1.3777987, -6.835064e-08, -6.14148e-08, -6.044165e-08, 1.3827444, -1.3777988, 0.11684255, -5.5838836e-08, 0.09607434, 0.22297513, -0.07129288)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin14" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1493237011]
+transform = Transform3D(-0.11684266, -1.3777987, -6.835064e-08, -6.14148e-08, -6.044165e-08, 1.3827444, -1.3777988, 0.11684255, -5.5838836e-08, 0.029402971, 0.25662196, -0.032152176)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin15" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1550715106]
+transform = Transform3D(-1.382509, 0.025521278, -6.023438e-08, -6.14148e-08, -6.044166e-08, 1.3827446, 0.025521174, 1.3825091, 6.4510544e-08, 0.051308155, 0.29951823, -0.045101166)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin16" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=353215664]
+transform = Transform3D(-0.11684266, -1.3777988, -6.8350644e-08, -6.14148e-08, -6.044166e-08, 1.3827446, -1.3777989, 0.11684257, -5.583884e-08, 0.1287899, 0.3317213, -0.0777359)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin17" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1382071640]
+transform = Transform3D(1.2628326, -0.56323683, 3.0269003e-08, -6.141481e-08, -6.0441664e-08, 1.3827446, -0.56323683, -1.2628328, -8.2907036e-08, 0.02573204, 0.36536813, -0.11350632)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin18" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=876980021]
+transform = Transform3D(-0.4303317, 1.3140762, 4.1126654e-08, -6.14148e-08, -6.044166e-08, 1.3827446, 1.3140762, 0.43033177, 7.809218e-08, 0.06545138, 0.4082644, -0.036001205)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin19" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1471698679]
+transform = Transform3D(1.1724464, 0.7330423, 8.567852e-08, -6.14148e-08, -6.0441664e-08, 1.3827446, 0.7330424, -1.1724464, -2.1189106e-08, 0.04980707, 0.4440477, -0.0030612946)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin20" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=386084699]
+transform = Transform3D(1.1985586, 0.6895208, 8.4843194e-08, -6.14148e-08, -6.0441664e-08, 1.3827446, 0.6895209, -1.1985586, -2.4319155e-08, 0.076799154, 0.4776945, -0.09858894)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin21" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1173647683]
+transform = Transform3D(-0.594019, -1.2197231, -0.26720676, -1.2431555, 0.60543066, -8.790246e-08, 0.11699576, 0.24023189, -1.3566809, 0.07056975, 0.5729675, -0.11073685)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin11" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1283875500]
+transform = Transform3D(0.2384408, 1.3620305, -4.5576204e-08, 1.795257e-08, -5.2358235e-08, -1.3827446, -1.3620307, 0.23844068, -2.6204255e-08, -0.14577794, 0.04289627, -0.026968002)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin22" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1568774165]
+transform = Transform3D(1.3074236, -0.45013905, -1.4213299e-08, 4.816056e-08, 1.805962e-07, -1.3827446, 0.450139, 1.3074237, 1.8922266e-07, -0.16448045, 0, -0.4256363)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin23" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1055216569]
+transform = Transform3D(0.9541786, -1.0007622, 4.8150447e-08, 1.7952585e-08, -5.2358235e-08, -1.3827446, 1.0007625, 0.95417863, -2.1104237e-08, 0.018222332, 0.04289627, -0.73311424)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="coin12" type="MeshInstance3D" parent="shoptable/Coinstack" unique_id=1014661993]
+transform = Transform3D(-0.90410835, -0.8998364, -0.5337255, -0.50339764, -0.24422455, 1.2644869, -0.9171477, 1.0210922, -0.16790536, -0.04142928, 0.04289627, -0.20033455)
+material_override = SubResource("StandardMaterial3D_oapbb")
+mesh = SubResource("ArrayMesh_blf1u")
+
+[node name="HP_ring_03" parent="shoptable" unique_id=402910217 instance=ExtResource("12_lmipk")]
+transform = Transform3D(-10.639747, -5.2178125, -0.78316754, 0.8193729, 0.107431784, -11.847372, 5.2122507, -10.66799, 0.26374546, 0.61254406, 1.6576893, -0.32258797)
 
 [node name="Shopkeeper" parent="." unique_id=1288696147 instance=ExtResource("5_nyuso")]
 transform = Transform3D(-1.112904, 0, -1.3245162, 0, 1.7299999, 0, 1.3245162, 0, -1.112904, 6.2832623, 0, -13.151273)
@@ -619,3 +753,6 @@ transform = Transform3D(0.5302777, 0, 0.41553125, 0, 1.2095003, 0, -0.41553125, 
 
 [node name="pillar_02" parent="." unique_id=1954342766 instance=ExtResource("36_o1nxo")]
 transform = Transform3D(0.6720855, 0, 0.046494633, 0, 1.2095003, 0, -0.046494633, 0, 0.6720855, -2.3238504, 0.0048103333, -20.49726)
+
+[node name="coin_pile_partial_01" parent="." unique_id=2044566519 instance=ExtResource("42_1pjpe")]
+transform = Transform3D(0.98467433, 0, -0.17440318, 0, 1, 0, 0.17440318, 0, 0.98467433, 3.8075156, 1.9743311, -19.673502)

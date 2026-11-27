@@ -2,6 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://cqico1qxwwlh" path="res://Assets/3D/import/Gear/Rings/movement_speed_ring_03.glb" id="1_fn0ij"]
 
-[node name="Node3D" type="Node3D" unique_id=1032895191]
+[node name="movspeed3" type="Node3D" unique_id=1032895191]
 
 [node name="movement_speed_ring_03" parent="." unique_id=1361616679 instance=ExtResource("1_fn0ij")]
