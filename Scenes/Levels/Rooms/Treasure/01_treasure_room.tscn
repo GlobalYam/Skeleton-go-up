@@ -223,6 +223,39 @@ height_falloff = 0.2
 edge_fade = 1e-05
 density_texture = SubResource("NoiseTexture3D_mf6cm")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_evumt"]
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, 1.205, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 4.4099975
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.48999774
+scale_min = 0.0
+anim_speed_max = 0.66999996
+
+[sub_resource type="Gradient" id="Gradient_iq7y0"]
+offsets = PackedFloat32Array(0.4978166, 0.558952, 0.75545853)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8p67e"]
+gradient = SubResource("Gradient_iq7y0")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_saldv"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = SubResource("GradientTexture2D_8p67e")
+emission_enabled = true
+emission = Color(0.59657764, 0.6795375, 0.931756, 1)
+emission_energy_multiplier = 1.16
+
+[sub_resource type="QuadMesh" id="QuadMesh_7im2o"]
+material = SubResource("StandardMaterial3D_saldv")
+size = Vector2(0.3, 0.3)
+
 [node name="TreasureRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_myer3")
 
@@ -838,3 +871,27 @@ material = SubResource("FogMaterial_vv42t")
 
 [node name="duck" parent="." unique_id=2116549289 instance=ExtResource("22_evumt")]
 transform = Transform3D(0.993563, -0.4458207, 2.231029, 0.1813689, 2.442265, 0.40726086, -2.267896, 0, 1.0099812, -6.383545, -1.9597872, 0.58013916)
+
+[node name="bubbles" type="GPUParticles3D" parent="." unique_id=197309389]
+transform = Transform3D(-3.7437977e-07, 0, 1.8540251, 0, 0.5598627, 0, -8.564811, 0, -8.104201e-08, -6.4350986, 0.8135376, 4.088293)
+cast_shadow = 0
+amount = 75
+lifetime = 22.700000000000003
+preprocess = 27.15
+speed_scale = 0.3
+randomness = 1.0
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_evumt")
+draw_pass_1 = SubResource("QuadMesh_7im2o")
+
+[node name="bubbles2" type="GPUParticles3D" parent="." unique_id=349105395]
+transform = Transform3D(-3.7437977e-07, 0, 1.8540251, 0, 0.5598627, 0, -8.564811, 0, -8.104201e-08, 6.1321945, 0.8135376, 4.088293)
+cast_shadow = 0
+amount = 75
+lifetime = 22.700000000000003
+preprocess = 27.15
+speed_scale = 0.3
+randomness = 1.0
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_evumt")
+draw_pass_1 = SubResource("QuadMesh_7im2o")

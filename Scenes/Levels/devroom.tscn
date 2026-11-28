@@ -281,6 +281,38 @@ scale_over_velocity_curve = SubResource("CurveTexture_bcikd")
 color_ramp = SubResource("GradientTexture1D_7j6jx")
 alpha_curve = SubResource("CurveTexture_k8aqo")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d86bf"]
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, 1.205, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 4.4099975
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.48999774
+scale_min = 0.0
+scale_max = 3.4499998
+anim_speed_max = 0.66999996
+
+[sub_resource type="Gradient" id="Gradient_0xk3q"]
+offsets = PackedFloat32Array(0.15517241, 0.54310346, 0.6436782)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_akqfp"]
+gradient = SubResource("Gradient_0xk3q")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orc67"]
+transparency = 1
+albedo_texture = SubResource("GradientTexture2D_akqfp")
+emission_enabled = true
+emission = Color(0.59657764, 0.6795375, 0.931756, 1)
+emission_energy_multiplier = 1.16
+
+[sub_resource type="QuadMesh" id="QuadMesh_ae80x"]
+material = SubResource("StandardMaterial3D_orc67")
+size = Vector2(0.3, 0.3)
+
 [node name="Devroom" type="Node3D" unique_id=1468574436]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=916329545]
@@ -496,3 +528,15 @@ preprocess = 2.2
 speed_scale = 0.4
 process_material = SubResource("ParticleProcessMaterial_ae80x")
 draw_pass_1 = SubResource("SphereMesh_m8mwu")
+
+[node name="bubbles" type="GPUParticles3D" parent="." unique_id=2056623337]
+transform = Transform3D(9.914238, 0, 0, 0, 0.5598626, 0, 0, 0, 6.0267262, 11.059853, 0, -34.42489)
+cast_shadow = 0
+amount = 74
+lifetime = 22.700000000000003
+preprocess = 3.05
+speed_scale = 0.3
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_d86bf")
+draw_pass_1 = SubResource("QuadMesh_ae80x")
