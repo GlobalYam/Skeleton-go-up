@@ -223,6 +223,13 @@ height_falloff = 0.2
 edge_fade = 1e-05
 density_texture = SubResource("NoiseTexture3D_mf6cm")
 
+[sub_resource type="Curve" id="Curve_evumt"]
+_data = [Vector2(0, 0.173913), 0.0, 10.306764, 0, 0, Vector2(0.13944224, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_evumt"]
+curve = SubResource("Curve_evumt")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_evumt"]
 emission_shape = 3
 emission_box_extents = Vector3(1, 1, 1)
@@ -231,7 +238,8 @@ linear_accel_min = -2.2351742e-06
 linear_accel_max = 4.4099975
 radial_accel_min = -2.2351742e-06
 radial_accel_max = 0.48999774
-scale_min = 0.0
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_evumt")
 anim_speed_max = 0.66999996
 
 [sub_resource type="Gradient" id="Gradient_iq7y0"]
@@ -269,9 +277,9 @@ shadow_blur = 2.0
 directional_shadow_mode = 0
 
 [node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=1696118485]
-transform = Transform3D(0.19148104, -0.8539714, 0.48380557, 0.25333926, 0.51922584, 0.8162254, -0.9482375, -0.033724748, 0.31576642, 3.2226372, 9.412321, 6.143751)
+transform = Transform3D(-0.6375252, -0.5449916, 0.5445603, 0.25333926, 0.51922584, 0.81622535, -0.72758573, 0.6583226, -0.19295181, 3.2226372, 9.412321, 6.143751)
 light_color = Color(0.581, 0.83, 0.8134, 1)
-light_energy = 0.4
+light_energy = 0.7
 shadow_opacity = 0.79
 shadow_blur = 2.0
 directional_shadow_mode = 0
@@ -885,7 +893,7 @@ process_material = SubResource("ParticleProcessMaterial_evumt")
 draw_pass_1 = SubResource("QuadMesh_7im2o")
 
 [node name="bubbles2" type="GPUParticles3D" parent="." unique_id=349105395]
-transform = Transform3D(-3.7437977e-07, 0, 1.8540251, 0, 0.5598627, 0, -8.564811, 0, -8.104201e-08, 6.1321945, 0.8135376, 4.088293)
+transform = Transform3D(-3.7437977e-07, 0, 1.8540251, 0, 0.5598627, 0, -8.564811, 0, -8.104201e-08, 6.1321945, -3.8735352, 4.088293)
 cast_shadow = 0
 amount = 75
 lifetime = 22.700000000000003
