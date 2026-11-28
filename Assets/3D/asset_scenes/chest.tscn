@@ -99,17 +99,18 @@ graph_offset = Vector2(-206, -42)
 
 [node name="chest" unique_id=475373438 instance=ExtResource("1_x2sv4")]
 
-[node name="chest_rig" parent="." index="0" unique_id=1044123769]
+[node name="chest_rig" parent="." index="0" unique_id=2025106422]
 transform = Transform3D(0.8327778, 0, 0, 0, 0.8327778, 0, 0, 0, 0.8327778, 0, 0, 0)
 
-[node name="Skeleton3D" parent="chest_rig" index="0" unique_id=763078188]
-bones/0/position = Vector3(0, -8.9489535e-05, -0.7675167)
+[node name="Skeleton3D" parent="chest_rig" index="0" unique_id=396481845]
+bones/0/position = Vector3(-0.027744778, 0.698236, -0.7675167)
+bones/0/rotation = Quaternion(0, 0, 0.034827888, 0.9993934)
 bones/0/scale = Vector3(1, 1, 1)
-bones/1/rotation = Quaternion(0.7071068, -1.15202326e-07, -1.1520234e-07, 0.7071068)
-bones/2/rotation = Quaternion(0.47427693, -0.47427705, -0.5244629, 0.52446294)
-bones/3/rotation = Quaternion(0.47427723, 0.4742773, 0.5244627, 0.5244627)
+bones/1/rotation = Quaternion(0.69851726, -1.1421706e-07, -1.16999104e-07, 0.7155933)
+bones/2/rotation = Quaternion(0.4402117, -0.4394663, -0.55385697, 0.55346686)
+bones/3/rotation = Quaternion(0.44405004, 0.44271234, 0.5510801, 0.55057806)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="chest_rig/Skeleton3D/chest_bottom" parent_id_path=PackedInt32Array(815816727) index="0" unique_id=1553440327]
+[node name="StaticBody3D" type="StaticBody3D" parent="chest_rig/Skeleton3D/chest_bottom" parent_id_path=PackedInt32Array(2068688241) index="0" unique_id=1553440327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30383945, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="chest_rig/Skeleton3D/chest_bottom/StaticBody3D" index="0" unique_id=141459706]
@@ -117,8 +118,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7650578, 0)
 shape = SubResource("BoxShape3D_x2sv4")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="chest_rig/Skeleton3D" index="3" unique_id=1092141973]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.9489535e-05, -0.7675167)
-visible = false
+transform = Transform3D(0.99757403, -0.06961352, 0, 0.06961352, 0.99757403, 0, 0, 0, 1, -0.027744778, 0.698236, -0.7675167)
 bone_name = "master"
 bone_idx = 0
 
@@ -145,7 +145,7 @@ lifetime = 7.35
 process_material = SubResource("ParticleProcessMaterial_ae80x")
 draw_pass_1 = SubResource("PlaneMesh_saldv")
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1459660932) index="0" unique_id=1525200275]
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(587225995) index="0" unique_id=1525200275]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")

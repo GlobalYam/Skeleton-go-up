@@ -894,6 +894,7 @@ draw_pass_1 = SubResource("QuadMesh_7im2o")
 
 [node name="bubbles2" type="GPUParticles3D" parent="." unique_id=349105395]
 transform = Transform3D(-3.7437977e-07, 0, 1.8540251, 0, 0.5598627, 0, -8.564811, 0, -8.104201e-08, 6.1321945, -3.8735352, 4.088293)
+visible = false
 cast_shadow = 0
 amount = 75
 lifetime = 22.700000000000003
