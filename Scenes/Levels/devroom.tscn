@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="1_62twt"]
 [ext_resource type="PackedScene" uid="uid://bip5f1y7kdfk2" path="res://Scenes/Items/item_pickup.tscn" id="4_pickup"]
 [ext_resource type="Resource" uid="uid://dmfvono6p8i4h" path="res://Resources/Items/Armor/Chest/item_stinky_shirt.tres" id="8_t1awo"]
-[ext_resource type="Resource" uid="uid://cg401n77unoke" path="res://Resources/Items/Armor/Legs/item_duck_floatie.tres" id="10_m8ndv"]
+[ext_resource type="Resource" uid="uid://hg2cy3fhcycj" path="res://Resources/Items/Weapons/broken_sword_item.tres" id="10_orc67"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="14_215ul"]
 [ext_resource type="PackedScene" uid="uid://c5wohpo6566ib" path="res://Scenes/Characters/Enemies/ghost_enemy.tscn" id="15_m8ndv"]
 [ext_resource type="PackedScene" uid="uid://dksefdjlsm5ix" path="res://Scenes/Characters/Enemies/Asset-Scenes/lilGuy_enemy.tscn" id="16_jjmow"]
@@ -399,7 +399,7 @@ item_data = ExtResource("item_Shoes")
 
 [node name="ShoesPickup2" parent="." unique_id=132588119 instance=ExtResource("4_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.972219, 1, 19.883034)
-item_data = ExtResource("10_m8ndv")
+item_data = ExtResource("10_orc67")
 
 [node name="BootsPickup" parent="." unique_id=576811491 instance=ExtResource("4_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 1, 14)

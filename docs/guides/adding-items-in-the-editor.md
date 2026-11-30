@@ -282,7 +282,7 @@ A new item costs **5** cash there. To give it another price, open
 
 Main-hand weapons are unlocked at the **weapon rack** in the hub. (A weapon with the
 `treasure` tag, like the Dagger, can also drop from chests.) A weapon needs two files: the item (`Resources/Items/Weapons/…_item.tres`) and its attack
-numbers (`Resources/Weapons/…_weapon.tres`: damage, size, speed). To add one, duplicate both
+numbers (`Resources/Weapons/…_weapon.tres`: damage, strength scaling, size, speed, timing). To add one, duplicate both
 files from an existing weapon (the Dagger is the simplest) and point the new item's **Weapon**
 field at the new weapon file. Then add it to `Resources/Shop/hub_weapon_rack.tres` the same way
 as a shop price (an entry with the weapon in **Item** and the unlock cost in **Price**). If you're unsure, ask a programmer to check the weapon file.

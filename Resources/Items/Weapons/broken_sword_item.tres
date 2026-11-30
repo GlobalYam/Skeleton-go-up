@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="WeaponItemData" format=3 uid="uid://hg2cy3fhcycj"]
+
+[ext_resource type="Texture2D" uid="uid://gowgteh6256w" path="res://Assets/Easter eggs/Berserk.jpg" id="1_s3ilx"]
+[ext_resource type="PackedScene" uid="uid://5ffjr2l2d22r" path="res://Assets/3D/asset_scenes/weapons/broken_sword_k.tscn" id="2_s3ilx"]
+[ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="3_y637m"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_t237j"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_pk877"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="7_bftt6"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="8_2772u"]
+[ext_resource type="Resource" uid="uid://u121ub5nrn4a" path="res://Resources/Weapons/broken_sword_weapon.tres" id="9_ykemo"]
+
+[sub_resource type="Resource" id="Placement_hand"]
+script = ExtResource("7_bftt6")
+equipment_slot = 1
+socket_name = &"SocketHandRight"
+local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
+visual_scale = 0.25
+auto_center = false
+
+[sub_resource type="Resource" id="Profile_hand"]
+script = ExtResource("8_2772u")
+placements = Array[ExtResource("7_bftt6")]([SubResource("Placement_hand")])
+
+[resource]
+script = ExtResource("3_y637m")
+weapon = ExtResource("9_ykemo")
+equipment_slot_type = 1
+visual_profile = SubResource("Profile_hand")
+id = "430589"
+item_name = "Broken Sword"
+description = "A broken sword. 
+Always deal 1 damage except crits."
+model = ExtResource("2_s3ilx")
+icon = ExtResource("1_s3ilx")
+loot_tags = Array[StringName]([&"treasure", &"weapon"])
+loot_weight = 0.1

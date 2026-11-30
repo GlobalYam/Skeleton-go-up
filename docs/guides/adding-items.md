@@ -29,8 +29,8 @@ For a **main-hand weapon**, create two files:
 
 - `Resources/Items/Weapons/<name>_item.tres` — a `WeaponItemData` in `HAND`,
   with its `weapon` pointing at the second file;
-- `Resources/Weapons/<name>_weapon.tres` — the `WeaponData` with damage, size,
-  timing, and look.
+- `Resources/Weapons/<name>_weapon.tres` — the `WeaponData` with damage, strength
+  scaling, size, timing, and look.
 
 For a held item that is not a weapon, use `EquipmentData` with
 `equipment_slot_type = OFF_HAND` (value `8`). The Bottle and Can are examples.

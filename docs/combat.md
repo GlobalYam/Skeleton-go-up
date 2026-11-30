@@ -113,8 +113,8 @@ the held weapon (`equipped`) if there is one, otherwise the character's own
 Held weapons (2026-11-18): every `Weapon` keeps the character's own attack in
 `innate` (`player_unarmed`, `bat_unarmed`, ...) and never forgets it. The **main
 hand** (`EquipmentSlot.Type.HAND`) only accepts `WeaponItemData`, an `EquipmentData`
-with a `weapon`: the Sword and the Mace. While one is held it replaces the innate
-attack: `Player._on_inventory_changed()` calls `Weapon.set_weapon()` with its
+with a `weapon`: the Sword, Mace, Dagger, Halberd, Ghetto Bludgeon and Broken
+Sword. While one is held it replaces the innate attack: `Player._on_inventory_changed()` calls `Weapon.set_weapon()` with its
 weapon, or `null` for an empty hand. Held items that are not weapons (Bottle, Can)
 are a separate kind of item for the **off-hand** (`OFF_HAND`) and never touch
 attacks. Weapons are not found in runs: for now they are bought in the hub's wares
@@ -126,6 +126,7 @@ shop, a weapon shop comes later. Off-hand items are treasure.
 | `dagger_weapon` | 1 | 1 | 0.25 | 2 × 2 | 2.0 | 3.0 | 0.2 | |
 | `sword_weapon` | 2 | 2 | 0.75 | 3 × 3 | 1.5 | 2.0 | 0.55 | |
 | `ghetto_bludgeon_weapon` | 2 | 3 | 1 | 3 × 3 | 1.5 | 2.0 | 0.8 | 25% to bleed, always crits bleeding enemies |
+| `broken_sword_weapon` | 1 (fixed) | - | 0 | 3 × 3 | 1.5 | 1.0 | 0.4 | Always 1 damage, 2 on a crit; ignores `attack` and `strength` |
 | `halberg_weapon` (Halberd) | 4 | 4 | 2 | 3 × 6 | 2.0 | 1.5 | 1.2 | |
 | `mace_weapon` | 4 | 4 | 2.5 | 4.5 × 4.5 | 2.0 | 1.5 | 1.5 | Spikes on crit |
 
@@ -193,6 +194,13 @@ The Ring of Dexterity raises only `attack_speed`.
   keep no state; per-attack state belongs on the `Attack`. The first one in use is
   `AttackTrailStrategy` on the Can: it adds a particle scene
   (`crackle_trail.tscn`) as a child of each attack, which disappears with it. See the [adding items guide](guides/adding-items.md#attack-strategies-the-can-as-a-worked-example).
+- **Fixed damage**: `FixedDamageStrategy` on the Broken Sword replaces the hit's
+  damage after every other strategy has run: 1 normally, 2 on a critical hit. The
+  `attack` stat, `strength` and its scaling, stat rolls and earlier damage
+  strategies such as `SlowAttackDamageStrategy` are ignored. The weapon's
+  `strength_scaling` is 0, so strength has no effect even before the strategy
+  runs. Keep it last in a weapon's strategies, since a strategy after it can
+  still add damage.
 
 The player's swing is instant: the player does not use `windup_time`. Melee
 enemies read windup and recovery through `Enemy.get_windup_time()` and

@@ -72,9 +72,13 @@ the equipment panel do not use it for worn items anymore**; they use
 read by the `Weapon` component. It is not an inventory item.
 
 Main-hand items are `WeaponItemData` (`Scripts/Resources/weapon_item_data.gd`),
-which extends `EquipmentData` and adds `weapon: WeaponData`. The Sword and Mace
-use it. Other held items, such as the Bottle and Can, are plain `EquipmentData`
-in `OFF_HAND`.
+which extends `EquipmentData` and adds `weapon: WeaponData`. The Sword, Mace,
+Dagger, Halberd, Ghetto Bludgeon and Broken Sword use it. Other held items, such
+as the Bottle and Can, are plain `EquipmentData` in `OFF_HAND`.
+
+The Broken Sword is the fixed-damage exception: its `strength_scaling` is 0 and
+its `FixedDamageStrategy` replaces every hit with 1 damage (2 on a crit), so
+neither `attack` nor `strength` changes it.
 
 ### Weapon rack (hub)
 
@@ -85,8 +89,9 @@ Interacting opens `WeaponRackPanel` (`Scenes/UI/weapon_rack_panel.tscn`, the sho
 panel's layout with its own script) through `GameUI.show_weapon_rack()`.
 
 - The weapons and their unlock prices are a `ShopStock`,
-  `Resources/Shop/hub_weapon_rack.tres`: Sword, Mace, Dagger and Halberd, 25 cash
-  each. Stock counts are not used. A new weapon is one more entry.
+  `Resources/Shop/hub_weapon_rack.tres`: Sword, Mace, Dagger, Halberd and Ghetto
+  Bludgeon (25 cash each), plus the Broken Sword (10 cash). Stock counts are not
+  used. A new weapon is one more entry.
 - A locked weapon shows **Unlock: N cash**. Pressing it spends the cash, unlocks it
   for good and holds it. An unlocked weapon shows **Equip** (free) or **Equipped**.
 - **Put away** empties the main hand, back to the bare-handed attack.

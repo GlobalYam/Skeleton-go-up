@@ -39,5 +39,5 @@ shadow_mesh = SubResource("ArrayMesh_1g46a")
 [node name="BrokenSword" type="Node3D" unique_id=1288124544]
 
 [node name="Plane" type="MeshInstance3D" parent="." unique_id=1445447354]
-transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0, 0.40144295, 0)
+transform = Transform3D(0.4, 0, 0, 0, -1.7484556e-08, -0.4, 0, 0.4, -1.7484556e-08, 0, 0.9152075, 0)
 mesh = SubResource("ArrayMesh_f737x")

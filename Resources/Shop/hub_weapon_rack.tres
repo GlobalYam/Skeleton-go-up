@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://b6lsxxgo5vr2h" path="res://Resources/Items/Weapons/mace_item.tres" id="item_mace"]
 [ext_resource type="Resource" uid="uid://ciu006gv1da0a" path="res://Resources/Items/Weapons/sword_item.tres" id="item_sword"]
 [ext_resource type="Resource" path="res://Resources/Items/Weapons/ghetto_bludgeon_item.tres" id="item_bludgeon"]
+[ext_resource type="Resource" uid="uid://hg2cy3fhcycj" path="res://Resources/Items/Weapons/broken_sword_item.tres" id="item_broken_sword"]
 
 [sub_resource type="Resource" id="entry_sword"]
 script = ExtResource("2_entry")
@@ -33,6 +34,11 @@ script = ExtResource("2_entry")
 item = ExtResource("item_bludgeon")
 price = 25
 
+[sub_resource type="Resource" id="entry_broken_sword"]
+script = ExtResource("2_entry")
+item = ExtResource("item_broken_sword")
+price = 10
+
 [resource]
 script = ExtResource("1_stock")
-entries = Array[ExtResource("2_entry")]([SubResource("entry_sword"), SubResource("entry_mace"), SubResource("entry_dagger"), SubResource("entry_halberd"), SubResource("entry_bludgeon")])
+entries = Array[ExtResource("2_entry")]([SubResource("entry_sword"), SubResource("entry_mace"), SubResource("entry_dagger"), SubResource("entry_halberd"), SubResource("entry_bludgeon"), SubResource("entry_broken_sword")])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://u121ub5nrn4a"]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_4s4ct"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_lucat"]
+[ext_resource type="Script" uid="uid://b6b25voxg255u" path="res://Scripts/Strategies/fixed_damage_strategy.gd" id="3_fixed"]
+
+[sub_resource type="Resource" id="Fixed_damage"]
+script = ExtResource("3_fixed")
+damage = 1.0
+crit_multiplier = 2.0
+
+[resource]
+script = ExtResource("1_4s4ct")
+id = "broken_sword_weapon"
+weapon_name = "Broken Sword"
+damage = 1.0
+strength_scaling = 0.0
+strategies = Array[ExtResource("2_lucat")]([SubResource("Fixed_damage")])
