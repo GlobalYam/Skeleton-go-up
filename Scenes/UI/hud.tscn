@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dmqbcbakha10r" path="res://Scripts/UI/hud.gd" id="1_ny26j"]
 [ext_resource type="FontFile" uid="uid://dc7sqxlok3u2k" path="res://addons/phantom_camera/fonts/editundo.ttf" id="2_fdl0h"]
+[ext_resource type="Texture2D" uid="uid://dge3i106uoje5" path="res://Assets/2D/UI/Healt_points_full_bone.png" id="2_mqf2c"]
 [ext_resource type="Texture2D" uid="uid://dfgr6pk13guv3" path="res://Assets/2D/UI/InteractButton.png" id="2_ny26j"]
-[ext_resource type="PackedScene" path="res://Scenes/UI/interaction_prompt.tscn" id="3_prompt"]
-[ext_resource type="PackedScene" uid="uid://cktec4irusfcg" path="res://Scenes/UI/Health_bar.tscn" id="4_healthbar"]
+[ext_resource type="PackedScene" uid="uid://b3pyssc0pe7qo" path="res://Scenes/UI/health_bar_segment.tscn" id="3_7wqu8"]
+[ext_resource type="PackedScene" uid="uid://c05ljphgfcykg" path="res://Scenes/UI/interaction_prompt.tscn" id="3_prompt"]
+[ext_resource type="Texture2D" uid="uid://b7vb842kiagqi" path="res://Assets/2D/UI/health_bar/segments_end.png" id="4_fqivn"]
 
 [node name="HUD" type="Control" unique_id=220481641]
 layout_mode = 3
@@ -14,6 +16,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ny26j")
+health_bar_segment = ExtResource("3_7wqu8")
 
 [node name="HealthContainer" type="MarginContainer" parent="." unique_id=1239611170]
 layout_mode = 1
@@ -21,23 +24,31 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 69.0
 grow_horizontal = 2
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
+theme_override_constants/margin_right = 20
+
+[node name="TextureRect" type="TextureRect" parent="HealthContainer" unique_id=1159202992]
+z_index = 500
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-27, 0)
+texture = ExtResource("2_mqf2c")
+stretch_mode = 2
 
 [node name="HealthHbox" type="HBoxContainer" parent="HealthContainer" unique_id=139534852]
 layout_mode = 2
+theme_override_constants/separation = 0
 
-[node name="HealthBar" parent="HealthContainer/HealthHbox" instance=ExtResource("4_healthbar")]
-custom_minimum_size = Vector2(480, 52)
+[node name="HealthBarSegments" type="HBoxContainer" parent="HealthContainer/HealthHbox" unique_id=921127941]
+unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-mouse_filter = 2
-texture_filter = 1
-max_hp = 6.0
-hp = 6.0
-hp_per_segment = 1.0
+theme_override_constants/separation = 0
+
+[node name="HealthBarEnd" type="TextureRect" parent="HealthContainer/HealthHbox" unique_id=816820624]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("4_fqivn")
 
 [node name="InteractIcon" type="MarginContainer" parent="." unique_id=1103332927]
 visible = false

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3pyssc0pe7qo"]
+
+[ext_resource type="Texture2D" uid="uid://b3ernrudg03ya" path="res://Assets/2D/UI/health_bar/segments.png" id="1_xints"]
+
+[node name="HealthBarSegment" type="NinePatchRect" unique_id=67144447]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 134.0
+offset_top = 151.0
+offset_right = -438.80005
+offset_bottom = 109.02402
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xints")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 15
+patch_margin_top = 33
+patch_margin_right = 17
+patch_margin_bottom = 30
