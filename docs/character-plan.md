@@ -275,8 +275,8 @@ Who calls it, all in `HealthComponent.take_damage()` except the shards:
 | Hit below the stance | White, 0.25 s |
 | A prop breaking (`PropDeath`, after `explode()`) | White, 0.25 s on the shards, replacing the red |
 
-Stance 0 means every hit staggers, so the player and the training dummy always
-flash red. Every enemy has at least 1 stance, so hits below it show white. The
+Stance 0 means every hit staggers, so the player always
+flashes red. Every enemy and the training dummy have at least 1 stance, so hits below it show white. The
 colours and durations live in `HealthComponent`, so every character flashes the same;
 they move to the character if one ever needs its own.
 
@@ -390,7 +390,7 @@ Implemented:
   hurt animation leave the node out.
 - Training dummy (`Scenes/Characters/Props/training_dummy_prop.tscn`), in the hub. It
   inherits `prop_base.tscn` and uses `Resources/Props/training_dummy_stats.tres`:
-  1,000,000 max health and stance 0, so every hit staggers it, giving the hit stop and
+  1,000,000 max health and stance 1, so every hit of 1 or more staggers it, giving the hit stop and
   the jerk. Its `PropHurt` has `stun_time = 0.45`, below the player's 0.65 s attack
   cooldown: a hit during the stun is ignored, as for enemies. It has a `PropAnimation`
   node. `cash_reward = 0`. No special death: it

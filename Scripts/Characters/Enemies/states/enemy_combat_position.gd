@@ -4,7 +4,7 @@ class_name EnemyCombatPosition
 ## Enemies try to get close enough to be visible.
 ## Enemy.position_outer_range. Walks toward a point within Enemy.position_inner_range on its own
 ## side of the player and goes back to EnemyCombatIdle once it is inside the inner range.
-## Never attacks: every enemy's reach is shorter than the inner range
+## Never attacks on the way, even with the player in reach
 
 ## How far round the player the point may be, in degrees. See Enemy.choose_point_in_range
 @export var flank_angle := 30.0

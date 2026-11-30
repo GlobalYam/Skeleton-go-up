@@ -1,6 +1,10 @@
 class_name Prop
 extends Character
 
+## Group of the props that auras and pulses hit like an enemy: the training dummy. The rest, such as
+## pots, are only broken by attacks that hit props
+const AURA_TARGET_GROUP := &"aura_target"
+
 signal killed
 
 #@onready var nav_agent = $NavigationAgent3D

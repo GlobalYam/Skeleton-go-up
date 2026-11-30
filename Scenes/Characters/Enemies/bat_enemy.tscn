@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_4ppji"]
 [ext_resource type="Script" uid="uid://w2ulr486obl6" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]
+[ext_resource type="Script" uid="uid://bdcjxnja5dk0o" path="res://Scripts/Characters/Enemies/states/enemy_combat_retreat.gd" id="21_retreat"]
 [ext_resource type="Resource" uid="uid://buxwq0ew2wjcq" path="res://Resources/Weapons/unarmed/bat_unarmed.tres" id="w1_weapon"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bat"]
@@ -28,6 +29,7 @@ collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_base")
 weapon = NodePath("WeaponComponent")
+bravery = 0.75
 
 [node name="Model" parent="." unique_id=910223074 instance=ExtResource("3_model")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.9, 0)
@@ -69,6 +71,9 @@ script = ExtResource("11_8nnu3")
 
 [node name="EnemyCombatPosition" type="Node" parent="StateMachine" unique_id=1303405162]
 script = ExtResource("20_combat_position")
+
+[node name="EnemyCombatRetreat" type="Node" parent="StateMachine" unique_id=223576788]
+script = ExtResource("21_retreat")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=738438874]
 target_desired_distance = 0.5

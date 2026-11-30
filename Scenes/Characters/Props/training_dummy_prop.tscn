@@ -9,7 +9,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_dummy"]
 size = Vector3(1.1, 2.7, 1.1)
 
-[node name="TrainingDummyProp" unique_id=1725475468 node_paths=PackedStringArray("prop_model") instance=ExtResource("1_base")]
+[node name="TrainingDummyProp" unique_id=1725475468 node_paths=PackedStringArray("prop_model") groups=["aura_target"] instance=ExtResource("1_base")]
 cash_reward = 0
 prop_model = NodePath("Model")
 

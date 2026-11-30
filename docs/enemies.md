@@ -352,6 +352,25 @@ strike. With the current weapons: bat 1.5 + 1 + 0.625 = **3.1 m**, ghost
 hitbox's width is not counted, so a wide attack can still hit slightly outside
 reach on the diagonal.
 
+Attacks are checked before distance, so an enemy whose reach is longer than its
+`position_outer_range` (18 m) attacks from beyond it and does not walk closer. The
+wizard's reach is 28.9 m.
+
+### Retreat
+
+`EnemyCombatRetreat` backs away from a player who came too close: within
+`Enemy.too_close_share` (0.5) of its reach, 14.5 m for the wizard. `Enemy.bravery` is
+how likely it is to stay: 1 never retreats (the default), 0 always does. The wizard
+has 0.25, the walking gargoyle 0.6, the bat 0.75 and the ghost 0.9.
+
+- Decided in `Enemy.combat_state_name()`, which only `EnemyIdle` calls, so it is rolled
+  once after each attack, stagger or landing, never every frame.
+- Picks a point 60% to 90% of its reach from the player on its own side, so it can
+  attack again on arrival. Does not attack on the way.
+- Cornered (no such point): it stays and fights.
+- Ends on arrival, when stuck or after `max_time` (2 s), in `EnemyCombatIdle`.
+- The static gargoyle has its own idle state and never retreats.
+
 ### Old combat (unused)
 
 `EnemyCombat` is kept but no scene enters it. `EnemyCombat.enter()` caches the body and looks up the first node in the

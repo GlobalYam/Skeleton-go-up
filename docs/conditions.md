@@ -60,9 +60,13 @@ to the hub makes a new player without any. A condition outlives whoever applied 
 | Effect | What it does |
 | --- | --- |
 | `DamageHolderEffect` | Damages the character that has it (a bleed). No stagger by default |
-| `SpawnAttackEffect` | Spawns an [attack](combat.md#the-attack-node) round it, moving with its velocity. No strategies, no crits, no stagger, no props by default |
+| `SpawnAttackEffect` | Spawns an [attack](combat.md#the-attack-node) round it, which stays there unless `inherit_velocity` is on. No strategies, no crits, no stagger, no props by default |
+| `DamageAreaEffect` | Damages every enemy in a radius directly, without an attack. Ignores height and walls |
 | `ApplyConditionEffect` | Applies another condition to it |
 | `CountDownConditionsEffect`, `ExtendConditionsEffect` | See [Time](#time) |
+
+Auras and pulses also hit props in the `aura_target` group: the training dummy, not
+pots.
 
 A new effect extends `ConditionEffect` and overrides `run(holder, condition)`. It keeps
 no state.
@@ -75,7 +79,8 @@ compiling.
 
 | Item | Condition |
 | --- | --- |
-| Stinky Shirt | **Stink aura**, 3 s, kept going. Expiring spawns an 8 m pulse for 1 damage |
+| Stinky Shirt | **Stink aura**, 0.5 s, kept going. Expiring spawns an 8 m pulse for 1 damage |
+| Stinky Shirt (cloud) | **Stink cloud**, 0.25 s, kept going. The old aura, for comparing: 1 damage to every enemy within 4 m |
 | Skirt | **Twirling**, 5 s, attack speed, stacks |
 | Shorts | **Shorts speed**, 5 s, move speed, stacks |
 | Boots | **Slowed** on the enemy hit, 3 s, stacks |

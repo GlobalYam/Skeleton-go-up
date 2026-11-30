@@ -83,6 +83,7 @@ func attack(direction := Vector3.ZERO) -> void:
 	spawned_attack.size = data.attack_size * source.stats.total.attack_size
 	spawned_attack.lifetime = data.attack_lifetime
 	spawned_attack.expire_on_walls = data.expire_on_walls
+	spawned_attack.inherit_velocity = data.inherit_velocity
 	# Copies, so an item swapped mid-swing never changes an attack already in the air
 	spawned_attack.strategies = source.stats.get_attack_strategies()
 	spawned_attack.strategies.append_array(data.strategies)
@@ -94,12 +95,9 @@ func attack(direction := Vector3.ZERO) -> void:
 		spawned_attack.set_swing_frames(data.swing_frames)
 	spawned_attack.swing.modulate = data.attack_tint
 
-	# Only inherit horizontal velocity, no gravity
-	# this is currently pre-collision velocity so hugging walls makes attacks weird, might not really matter
-	var inherited_velocity := Vector3(source.velocity.x, 0, source.velocity.z)
 	# Travel speed only: the attack_velocity stat is flat m/s added to the weapon's own, attack_speed is not involved
 	var travel_speed := data.attack_velocity + source.stats.total.attack_velocity
-	spawned_attack.velocity = inherited_velocity + forward * travel_speed
+	spawned_attack.travel(forward * travel_speed)
 
 	for strategy in spawned_attack.strategies:
 		strategy.on_spawn(spawned_attack)

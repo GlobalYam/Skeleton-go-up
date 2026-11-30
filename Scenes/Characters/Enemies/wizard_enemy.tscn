@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cu3v1c0bca8dk"]
 
 [ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
-[ext_resource type="Resource" path="res://Resources/Characters/Enemy/wizard_stats.tres" id="2_stats"]
-[ext_resource type="PackedScene" uid="uid://dksefdjlsm5ix" path="res://Scenes/Characters/Enemies/lilGuy_enemy.tscn" id="3_model"]
+[ext_resource type="Resource" uid="uid://dcwsypijagj7w" path="res://Resources/Characters/Enemy/wizard_stats.tres" id="2_stats"]
+[ext_resource type="PackedScene" uid="uid://dksefdjlsm5ix" path="res://Scenes/Characters/Enemies/Asset-Scenes/lilGuy_enemy.tscn" id="3_model"]
 [ext_resource type="Script" uid="uid://cvc67mo72g78j" path="res://Scripts/Utility/state_machine.gd" id="4_machine"]
 [ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/states/enemy_idle.gd" id="5_idle"]
 [ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/states/enemy_combat.gd" id="6_combat"]
@@ -18,7 +18,8 @@
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_4ppji"]
 [ext_resource type="Script" uid="uid://w2ulr486obl6" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]
-[ext_resource type="Resource" path="res://Resources/Weapons/unarmed/wizard_unarmed.tres" id="w1_weapon"]
+[ext_resource type="Script" uid="uid://bdcjxnja5dk0o" path="res://Scripts/Characters/Enemies/states/enemy_combat_retreat.gd" id="21_retreat"]
+[ext_resource type="Resource" uid="uid://7fdjdjj3s58y" path="res://Resources/Weapons/unarmed/wizard_unarmed.tres" id="w1_weapon"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wizard"]
 size = Vector3(1, 2, 1)
@@ -40,6 +41,7 @@ collision_mask = 5
 script = ExtResource("1_base")
 wizard_audio = NodePath("WizardAudio")
 weapon = NodePath("WeaponComponent")
+bravery = 0.25
 
 [node name="Model" parent="." unique_id=910223074 instance=ExtResource("3_model")]
 transform = Transform3D(-1.5, 0, -1.3113417e-07, 0, 1.5, 0, 1.3113417e-07, 0, -1.5, 0, -0.5, 0)
@@ -81,6 +83,9 @@ script = ExtResource("11_8nnu3")
 
 [node name="EnemyCombatPosition" type="Node" parent="StateMachine" unique_id=1303405162]
 script = ExtResource("20_combat_position")
+
+[node name="EnemyCombatRetreat" type="Node" parent="StateMachine" unique_id=1463739153]
+script = ExtResource("21_retreat")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=738438874]
 target_desired_distance = 0.5

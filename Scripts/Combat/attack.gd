@@ -28,11 +28,14 @@ const CRIT_EFFECT: PackedScene = preload("res://Scenes/Dynamics/crit_crackle.tsc
 ## The character that made this attack, never damaged by it. Set before launch(). Read it through
 ## get_source(): an attack can outlive whoever made it
 var source: Character
+## Whether the velocity of whoever made it is added to its own, see travel(). Set before launch()
+var inherit_velocity := true
 ## How much its hits count towards staggering the target, 0 never adds up to a stagger
 var stance_multiplier := 1.0
-## Whether it hits props, such as pots. They are on the same layer as enemies
+## Whether it hits props, such as pots. They are on the same layer as enemies. Props in
+## Prop.AURA_TARGET_GROUP are always hit
 var hits_props := true
-# Set by the weapon on spawn: the wielder's velocity + the attack's own forward speed
+# Set with travel(): the attack's own velocity, plus its maker's with inherit_velocity
 var velocity := Vector3.ZERO
 ## Set by the weapon on spawn: seconds between the wielder's attacks (Weapon.get_cooldown()), for
 ## strategies that care how fast the wielder attacks, such as SlowAttackDamageStrategy
@@ -96,6 +99,15 @@ func launch(parent: Node, at: Vector3, direction: Vector3) -> void:
 	parent.add_child(self)
 	global_position = at
 	look_at(at + direction, Vector3.UP)
+
+## Sets the attack moving at its own velocity, plus its maker's with inherit_velocity: only the
+## horizontal part, so gravity is left out. That is the maker's velocity before collisions, so
+## hugging a wall makes attacks weird
+func travel(own_velocity: Vector3) -> void:
+	velocity = own_velocity
+	var maker := get_source()
+	if inherit_velocity and maker != null:
+		velocity += Vector3(maker.velocity.x, 0, maker.velocity.z)
 
 ## The character that made this attack, null if it is gone
 func get_source() -> Character:
@@ -194,7 +206,7 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	if _from_enemy and body.is_in_group("enemy"):
 		return
-	if not hits_props and body is Prop:
+	if not hits_props and body is Prop and not body.is_in_group(Prop.AURA_TARGET_GROUP):
 		return
 	hit_bodies.append(body)
 	DebugUI.print("Hit " + body.name)

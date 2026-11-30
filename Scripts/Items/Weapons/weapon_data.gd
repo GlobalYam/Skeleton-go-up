@@ -26,6 +26,9 @@ extends Resource
 ## The attack expires when its centre point meets a wall (Attack.expire_on_walls). On for every
 ## weapon; turn it off for one that should pass through walls
 @export var expire_on_walls := true
+## The wielder's own movement is added to the attack's. Off, it only moves at its attack_velocity,
+## however the wielder moves
+@export var inherit_velocity := true
 
 @export_group("Timing")
 ## Seconds the wielder winds up before it strikes, the player's chance to get out of the way.

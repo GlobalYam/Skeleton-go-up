@@ -136,6 +136,7 @@ The innate weapons of every character:
 | `attack_distance` | Metres in front of the wielder | 1.5 | 1.5 | 3.0 |
 | `attack_velocity` | Travel speed in m/s, added to the wielder's velocity. Not attack speed | 2.0 | 2.0 | 1.5 |
 | `expire_on_walls` | Expires when its centre point meets a wall | yes | yes | yes |
+| `inherit_velocity` | The wielder's own movement is added to the attack's | yes | yes | yes |
 | `windup_time` | Enemy windup before the strike | 0 | 0.35 | 0.6 |
 | `recovery_time` | The cooldown; an enemy stands still this long after striking | 0.75 | 0.25 | 1.2 |
 | `swing_frames`, `attack_tint` | Look; empty `swing_frames` keeps the scene's swing | white | red | red |
