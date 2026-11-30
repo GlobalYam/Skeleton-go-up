@@ -4,9 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://bcpbbs5yc50ev" path="res://Assets/3D/import/coin/coin_DefaultMaterial_BaseColor.png" id="2_6ldys"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7ppx"]
+shading_mode = 0
 albedo_texture = ExtResource("2_6ldys")
 
 [node name="coin2" unique_id=360911878 instance=ExtResource("1_1qb6n")]
 
-[node name="coin" parent="." index="0" unique_id=1346433371]
+[node name="coin" parent="." index="0" unique_id=1646995170]
 material_override = SubResource("StandardMaterial3D_s7ppx")
