@@ -1,7 +1,7 @@
 [gd_resource type="SpriteFrames" script_class="AttackFrames" format=3 uid="uid://db5q1slypift5"]
 
-[ext_resource type="Script" path="res://Scripts/Combat/attack_frames.gd" id="2_frames"]
 [ext_resource type="Texture2D" uid="uid://brrdpnf0u41r0" path="res://Assets/2D/Effects/swirl-attack.png" id="1_sheet"]
+[ext_resource type="Script" uid="uid://cr47gxh86vg8k" path="res://Scripts/Combat/attack_frames.gd" id="2_frames"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("1_sheet")
@@ -68,8 +68,6 @@ atlas = ExtResource("1_sheet")
 region = Rect2(168, 168, 56, 56)
 
 [resource]
-script = ExtResource("2_frames")
-hitbox_scale = 0.57
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -124,3 +122,5 @@ animations = [{
 "name": &"default",
 "speed": 32.0
 }]
+script = ExtResource("2_frames")
+hitbox_scale = 0.57

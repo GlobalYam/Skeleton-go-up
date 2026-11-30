@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cgrlddxt6tjxe"]
 
 [ext_resource type="Texture2D" uid="uid://gwj34t5ixvxk" path="res://Assets/2D/Effects/damage_aura.png" id="1_sheet"]
 
@@ -75,7 +75,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_9")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 40.0
 }]

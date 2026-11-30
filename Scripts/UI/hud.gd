@@ -11,10 +11,15 @@ extends Control
 @onready var health_bar_end: TextureRect = %HealthBarEnd
 @onready var health_bar_segments: HBoxContainer = %HealthBarSegments
 @export var health_bar_segment: PackedScene
+## Seconds the fill takes to slide to a new health value. 0 snaps instantly.
+@export var fill_animation_time := 0.35
 
 var player_stats: StatsComponent
 var player_health: HealthComponent
 var inventory_manager: InventoryManager
+# What the bar currently draws. Tweened toward the real health after a change.
+var _shown_health := -1.0
+var _fill_tween: Tween
 
 
 func _ready() -> void:
@@ -72,7 +77,20 @@ func update_room(_data = null) -> void:
 ## starts 6 px into its segment, so a filled HP reaches 6 px into the next one.
 func update_health(current: float, maximum: float) -> void:
 	_sync_segment_count(maximum)
-	_update_health_fill(current)
+	var target := clampf(current, 0.0, maxf(maximum, 0.0))
+
+	# The first value snaps, so loading a save does not animate up from empty.
+	if _shown_health < 0.0 or fill_animation_time <= 0.0:
+		_set_shown_health(target)
+		return
+	if is_equal_approx(_shown_health, target):
+		_apply_health_fill()
+		return
+
+	if _fill_tween and _fill_tween.is_valid():
+		_fill_tween.kill()
+	_fill_tween = create_tween()
+	_fill_tween.tween_method(_set_shown_health, _shown_health, target, fill_animation_time)
 
 ## Rebuilds the frame row only when max health changes. The end piece is separate,
 ## so there is one normal segment for every HP except the last.
@@ -86,15 +104,23 @@ func _sync_segment_count(maximum: float) -> void:
 		health_bar_segments.remove_child(last)
 		last.queue_free()
 
-## The fill is one texture per HP, hidden while that HP is missing. A partial
-## HP still keeps its segment lit, so the bar only empties at 0.
-func _update_health_fill(current: float) -> void:
-	var filled := ceili(maxf(current, 0.0))
-	for i in health_bar_segments.get_child_count():
+func _set_shown_health(value: float) -> void:
+	_shown_health = value
+	_apply_health_fill()
+
+## Each fill covers one HP, so the shown health maps directly to its scale. A
+## fill starts at the segment's 6 px offset and drains toward that left edge.
+func _apply_health_fill() -> void:
+	var segment_count := health_bar_segments.get_child_count()
+	for i in segment_count:
 		var fill := health_bar_segments.get_child(i).get_node_or_null("Fill") as CanvasItem
 		if fill:
-			fill.visible = i < filled
+			_set_fill_amount(fill, clampf(_shown_health - float(i), 0.0, 1.0))
 
 	var end_fill := health_bar_end.get_node_or_null("Fill") as CanvasItem
 	if end_fill:
-		end_fill.visible = filled > health_bar_segments.get_child_count()
+		_set_fill_amount(end_fill, clampf(_shown_health - float(segment_count), 0.0, 1.0))
+
+func _set_fill_amount(fill: CanvasItem, amount: float) -> void:
+	fill.visible = amount > 0.0
+	fill.scale.x = amount
