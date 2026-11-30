@@ -1,7 +1,13 @@
 [gd_scene format=4 uid="uid://dyqrtbqa4kgfq"]
 
-[ext_resource type="Material" uid="uid://bri0q0ny674v2" path="res://Assets/Materials/spear.tres" id="1_b1xnt"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_e6ruj"]
 [ext_resource type="Texture2D" uid="uid://d01jytxnxfpk5" path="res://Assets/3D/import/Gear/Weapons/spear_Spear_BaseColor.png" id="2_10bx5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sy4jv"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_e6ruj")
+shader_parameter/albedo_texture = ExtResource("2_10bx5")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1eme8"]
 resource_name = "Spear"
@@ -51,5 +57,5 @@ shadow_mesh = SubResource("ArrayMesh_cssqp")
 
 [node name="spear" type="MeshInstance3D" parent="spear2" unique_id=1810670210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.71116686, 0)
-material_override = ExtResource("1_b1xnt")
+material_override = SubResource("ShaderMaterial_sy4jv")
 mesh = SubResource("ArrayMesh_jxrfl")

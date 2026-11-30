@@ -6,7 +6,6 @@ class_name Weapon
 ## The character's own attack (innate) is always kept. A held weapon (equipped) replaces it while
 ## held; taking the weapon away goes back to the innate attack
 
-@export var attack_scene : PackedScene = preload("res://Scenes/Dynamics/Attack.tscn")
 ## The character's own attack, used when nothing is held: player_unarmed, bat_unarmed. Never cleared
 @export var innate: WeaponData
 ## The cooldown never goes below this, however high attack speed gets
@@ -52,7 +51,8 @@ func get_cooldown() -> float:
 func get_reach() -> float:
 	if data == null:
 		return 0.0
-	var length := data.attack_size.y * source.stats.total.attack_size
+	var length := data.attack_size.y * source.stats.total.attack_size \
+			* AttackFrames.scale_of(data.swing_frames)
 	var travel_speed := data.attack_velocity + source.stats.total.attack_velocity
 	return data.attack_distance + length / 2.0 + travel_speed * data.attack_lifetime
 
@@ -72,7 +72,7 @@ func attack(direction := Vector3.ZERO) -> void:
 		forward.y = 0
 	forward = forward.normalized()
 
-	var spawned_attack : Attack = attack_scene.instantiate()
+	var spawned_attack := Attack.create()
 	spawned_attack.source = source
 	# The weapon's damage plus what items and rings add to the attack stat. The base attack on the
 	# stat sheet is not used: weapons own the base damage, and old saves still hold an attack of 1
@@ -87,12 +87,9 @@ func attack(direction := Vector3.ZERO) -> void:
 	spawned_attack.strategies = source.stats.get_attack_strategies()
 	spawned_attack.strategies.append_array(data.strategies)
 
-	# Added to the level, not the wielder, so it stays where it spawned and is freed with the level.
-	# Must be in the tree before setting global_position
-	GameManager.spawn_parent(self).add_child(spawned_attack)
-	spawned_attack.global_position = source.global_position + forward * data.attack_distance \
-			+ Vector3.UP * Attack.DEFAULT_HEIGHT
-	spawned_attack.look_at(spawned_attack.global_position + forward, Vector3.UP)
+	# Added to the level, not the wielder, so it stays where it spawned and is freed with the level
+	spawned_attack.launch(GameManager.spawn_parent(self), source.global_position \
+			+ forward * data.attack_distance + Vector3.UP * Attack.DEFAULT_HEIGHT, forward)
 	if data.swing_frames:
 		spawned_attack.set_swing_frames(data.swing_frames)
 	spawned_attack.swing.modulate = data.attack_tint

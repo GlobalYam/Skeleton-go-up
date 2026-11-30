@@ -1,6 +1,13 @@
 [gd_scene format=4 uid="uid://pry1t311sdxs"]
 
 [ext_resource type="Texture2D" uid="uid://ilfm06kbwaqt" path="res://Assets/3D/import/Gear/Weapons/sword_Sword_BaseColor.png" id="1_nu7jx"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_ymqgh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2rhm5"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_ymqgh")
+shader_parameter/albedo_texture = ExtResource("1_nu7jx")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkj5w"]
 resource_name = "Sword"
@@ -44,16 +51,10 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_l6nph")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lei63"]
-diffuse_mode = 3
-specular_mode = 1
-albedo_texture = ExtResource("1_nu7jx")
-texture_filter = 2
-
 [node name="sword_diamond" type="Node3D" unique_id=768397150]
 
 [node name="sword2" type="Node3D" parent="." unique_id=1127571559]
 
 [node name="sword" type="MeshInstance3D" parent="sword2" unique_id=313983922]
+material_override = SubResource("ShaderMaterial_2rhm5")
 mesh = SubResource("ArrayMesh_uypty")
-surface_material_override/0 = SubResource("StandardMaterial3D_lei63")

@@ -131,7 +131,7 @@ The innate weapons of every character:
 | `WeaponData` field | Meaning | Player | Bat | Ghost |
 | --- | --- | --- | --- | --- |
 | `damage` | Damage of one hit, before bonuses | 1 | 1 | 5 |
-| `attack_size` | Width and length in metres, hitbox and swing | 3 × 3 | 3 × 3 | 3 × 3 |
+| `attack_size` | Width and length in metres the swing is drawn at; the hitbox is the ellipse that fits it | 3 × 3 | 3 × 3 | 3 × 3 |
 | `attack_lifetime` | Seconds the attack stays | 0.25 | 0.25 | 0.25 |
 | `attack_distance` | Metres in front of the wielder | 1.5 | 1.5 | 3.0 |
 | `attack_velocity` | Travel speed in m/s, added to the wielder's velocity. Not attack speed | 2.0 | 2.0 | 1.5 |
@@ -215,13 +215,15 @@ source.
 | Property | Value |
 | --- | --- |
 | Root | `Area3D`, `collision_layer = 0`, `collision_mask = 6` (Player + Enemy) |
-| Collision shape | `BoxShape3D`, size `(3, 1, 3)`, centred on the attack's position |
+| Collision shape | The scene's `BoxShape3D` `(3, 1, 3)` only gives the size and height; each attack replaces it with an ellipse |
 | Visual | `AnimatedSprite3D` playing `Resources/AttackSprites/attack_swing_frames.tres` (`attack_swing.png`, 18 frames) |
 | Script defaults | `lifetime = 0.25`, `damage = 1.0` |
 
-`Attack._ready()` connects `body_entered`, gives the attack its own copy of the
-box shape and sizes the shape and swing from `size` (zero keeps the scene's
-3 × 3). `size` and `lifetime` can still be changed after spawning, for example
+`Attack._ready()` connects `body_entered`, gives the attack a hitbox of
+its own and sizes it and the swing from `size` (zero keeps the scene's 3 × 3). The
+hitbox is a 16-sided ellipse that fits what is drawn: for frames with empty space
+round the drawing, attach `AttackFrames` to the `SpriteFrames` and set
+`hitbox_scale` (0.57 for the swirl). `size` and `lifetime` can still be changed after spawning, for example
 by an attack strategy. `_physics_process()` moves the node by `velocity * delta`;
 `_process()` frees the attack when its lifetime ends.
 
@@ -260,8 +262,14 @@ Everything that ends an attack calls `expire(type)`, which frees it. `type` says
 why: `"time"`, `"wall"`, later `"pierce"`. It is the place for end effects such
 as particles; nothing reads `type` yet.
 
+Every attack is made with `Attack.create()` and put in the level with `launch()`.
+`get_source()` is whoever made it, null if it is gone (`Character.if_valid()`).
+`stance_multiplier` is how much its hits count towards a stagger. Only a weapon's
+attacks have strategies and crits: pulses and spikes set off no on-hit effects.
+
 A body is skipped when it is the attack's `source`, is already in `hit_bodies`,
-or when an enemy's attack touches another enemy. Each attack can hit several
+when an enemy's attack touches another enemy, or when it is a prop and `hits_props`
+is off. Each attack can hit several
 different bodies, but each body at most once. It is not destroyed on a hit.
 
 ## Health and death
@@ -273,11 +281,12 @@ and reads max health and stance from the `StatsComponent` next to it.
 | --- | --- |
 | `current_health` | Health left; starts at max, but overkill can make it negative |
 | `fill()` | Sets health to full. `Player._ready()` and `Enemy._ready()` call it once max health is known |
-| `take_damage(amount)` | See below. Ignored once dead |
+| `take_damage(amount, stance_multiplier, attacker)` | See below. Ignored once dead |
 | `heal(amount)` | Adds health, never above max. Ignored once dead. Nothing calls it yet |
 | `is_dead()` | `current_health <= 0` |
 | `health_changed(current, max_health)` | After every change to current or max health. The HUD listens |
 | `hit(amount)` | Every hit that got through; connected damage-number components display it |
+| `hurt(amount, attacker)` | The same, with who dealt it or null |
 | `staggered` | Enough damage to interrupt the owner, see [Stance](#stance). Not sent for a killing hit |
 | `died` | Once, when health reaches 0. The `StateMachine` switches to its death state |
 
@@ -310,7 +319,7 @@ damage points before it staggers. It is a stat, so strategies can change it:
 
 The player has the default `stance = 0.0`: every hit staggers, even one with a stance
 multiplier of 0. Every enemy has at least 1, so a hit that should not stagger, such as
-a `DamageCircle` tick, does not. The bat, wizard and walking gargoyle have 1.
+a bleed or the stink aura, does not. The bat, wizard and walking gargoyle have 1.
 `ghost_stats.tres` sets `stance = 5.0` (five damage before it staggers). A
 stance-absorbed hit does **not** trigger hit stop.
 

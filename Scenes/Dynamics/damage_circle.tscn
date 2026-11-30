@@ -34,6 +34,7 @@ inner_radius = 3.9
 outer_radius = 4.0
 
 [node name="DamageCircle" type="GPUParticles3D" unique_id=1302959733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 amount = 32
 lifetime = 2.0
 speed_scale = 2.0

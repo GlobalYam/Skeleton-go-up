@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_urluu"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_axaj6"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_3wbjq"]
-[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/buff_data.gd" id="7_lgb2u"]
-[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_buff_strategy.gd" id="8_7apoc"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="7_lgb2u"]
+[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="8_7apoc"]
 
 [sub_resource type="Resource" id="Resource_yo0v0"]
 script = ExtResource("4_urluu")
@@ -54,11 +54,12 @@ recovery_time = 0.0
 
 [sub_resource type="Resource" id="Buff_attack_speed"]
 script = ExtResource("7_lgb2u")
+condition_name = "Shorts speed"
 strategies = Array[ExtResource("5_axaj6")]([SubResource("Buff_attack_speed_bonus")])
 
 [sub_resource type="Resource" id="OnHitBuff_attack_speed"]
 script = ExtResource("8_7apoc")
-buff = SubResource("Buff_attack_speed")
+condition = SubResource("Buff_attack_speed")
 
 [resource]
 script = ExtResource("3_yok18")

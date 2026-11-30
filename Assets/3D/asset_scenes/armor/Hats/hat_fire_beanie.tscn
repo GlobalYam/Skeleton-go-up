@@ -1,11 +1,22 @@
 [gd_scene format=3 uid="uid://bk6kr3f8uc3h8"]
 
 [ext_resource type="PackedScene" uid="uid://bp4ltypn3eghr" path="res://Assets/3D/import/Gear/Hats/fire_beanie.glb" id="1_pw12u"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_5botw"]
+[ext_resource type="Texture2D" uid="uid://bjkfg3wbifk05" path="res://Assets/3D/import/Gear/Hats/fire_beanie_fire_beanie_beanie_BaseColor_fixed_bleed.png" id="3_20lj3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_05mjm"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_5botw")
+shader_parameter/albedo_texture = ExtResource("3_20lj3")
 
 [node name="fire_beanie" unique_id=2101698975 instance=ExtResource("1_pw12u")]
 
-[node name="Top" type="Node3D" parent="beanie" parent_id_path=PackedInt32Array(214055646) index="0" unique_id=1502037204]
+[node name="beanie" parent="." index="0" unique_id=502624178]
+material_override = SubResource("ShaderMaterial_05mjm")
+
+[node name="Top" type="Node3D" parent="beanie" index="0" unique_id=1502037204]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 4.9918094, -0.025514748)
 
-[node name="Bottom" type="Node3D" parent="beanie" parent_id_path=PackedInt32Array(214055646) index="1" unique_id=736026831]
+[node name="Bottom" type="Node3D" parent="beanie" index="1" unique_id=736026831]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 4.41011, -0.025514748)

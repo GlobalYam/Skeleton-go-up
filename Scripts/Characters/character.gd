@@ -21,15 +21,40 @@ extends CharacterBody3D
 @export var area_radius: float = 1.0
 @export_group("")
 
-## Gives this character a new stack of a temporary buff, see BuffData. The BuffComponent that runs
-## buffs is added the first time, so no character scene needs one
-func apply_buff(buff: BuffData) -> void:
-	var buffs := BuffComponent.find_on(self)
-	if buffs == null:
-		buffs = BuffComponent.new()
-		buffs.name = "BuffComponent"
-		add_child(buffs)
-	buffs.apply(buff)
+## Gives this character a condition, see ConditionData. applier is who it came from
+func apply_condition(condition: ConditionData, applier: Character = null) -> void:
+	_get_conditions().apply(condition, applier)
+
+## Starts a condition kept going by a strategy, see KeepConditionStrategy
+func start_kept_condition(condition: ConditionData) -> void:
+	_get_conditions().start_kept(condition)
+
+## Counts every condition on this character down, see ConditionComponent.count_down()
+func count_down_conditions(seconds: float) -> void:
+	var conditions := ConditionComponent.find_on(self)
+	if conditions != null:
+		conditions.count_down(seconds)
+
+## Makes every condition on this character last longer
+func extend_conditions(seconds: float) -> void:
+	var conditions := ConditionComponent.find_on(self)
+	if conditions != null:
+		conditions.extend(seconds)
+
+# Added the first time a character gets a condition, so no character scene needs one
+func _get_conditions() -> ConditionComponent:
+	var conditions := ConditionComponent.find_on(self)
+	if conditions == null:
+		conditions = ConditionComponent.new()
+		conditions.name = "ConditionComponent"
+		add_child(conditions)
+	return conditions
+
+## The character if it still exists, otherwise null. For anything that remembers a character that
+## may have been removed since, such as who made an attack. Untyped: a removed one can't be passed
+## as a Character
+static func if_valid(who: Variant) -> Character:
+	return who as Character if is_instance_valid(who) and not who.is_queued_for_deletion() else null
 
 ## The death effect every character uses unless its scene picks another. Loaded when needed, not
 ## preloaded: preloading it here would make Character depend on itself through the effect's script

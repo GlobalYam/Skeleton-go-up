@@ -1,13 +1,18 @@
 [gd_scene format=4 uid="uid://csxd738po6mf4"]
 
-[ext_resource type="Texture2D" uid="uid://0bt7tpra7jpm" path="res://Assets/3D/import/Gear/Legs/hoodie_tied/legs_tied_hoodie_legs_tied_hoodie_var5_BaseColor.png" id="1_v0xpb"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_bh6yn"]
 [ext_resource type="Texture2D" uid="uid://bn8112o0672q3" path="res://Assets/3D/import/Gear/Legs/hoodie_tied/legs_tied_hoodie_var3_BaseColor.png" id="2_v0xpb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mvrni"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_bh6yn")
+shader_parameter/albedo_texture = ExtResource("2_v0xpb")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vxiif"]
 resource_name = "Material"
 cull_mode = 2
 shading_mode = 0
-albedo_texture = ExtResource("1_v0xpb")
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
 
@@ -238,12 +243,6 @@ bind/66/pose = Transform3D(-13.023625, 0.7768114, 99.14537, -0.05542679, 99.9968
 bind/67/name = &"Skelly_toe_R_end"
 bind/67/bone = -1
 bind/67/pose = Transform3D(-13.023727, 0.77704144, 99.14535, -0.05223783, 99.996895, -0.7905038, -99.14829, -0.15472747, -13.022853, -17.186337, -0.98589325, -14.325605)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yco3d"]
-diffuse_mode = 3
-specular_mode = 1
-albedo_texture = ExtResource("2_v0xpb")
-texture_filter = 2
 
 [node name="tied_hoodie" type="Node3D" unique_id=1512620291]
 
@@ -731,7 +730,7 @@ bones/67/rotation = Quaternion(-1.5930622e-05, -5.15273e-07, 1.1504508e-06, 1)
 bones/67/scale = Vector3(0.99999994, 1, 0.99999994)
 
 [node name="hoodie" type="MeshInstance3D" parent="legs_tied_hoodie/Skelly_skelly/Skeleton3D" unique_id=1621877914]
+material_override = SubResource("ShaderMaterial_mvrni")
 mesh = SubResource("ArrayMesh_ocn8s")
 skin = SubResource("Skin_55m14")
 skeleton = NodePath("..")
-surface_material_override/0 = SubResource("StandardMaterial3D_yco3d")

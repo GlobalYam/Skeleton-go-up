@@ -1,5 +1,16 @@
 [gd_scene format=3 uid="uid://3mybtywp1eov"]
 
 [ext_resource type="PackedScene" uid="uid://brg8e0tev2fro" path="res://Assets/3D/import/Gear/Shoes/pirateshoes.glb" id="1_awtuf"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_o6jh2"]
+[ext_resource type="Texture2D" uid="uid://bpk4wbxvs0wc6" path="res://Assets/3D/import/Gear/Shoes/pirateshoes_PirateShoes_BaseColor.png" id="3_f0y5g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wf3sw"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_o6jh2")
+shader_parameter/albedo_texture = ExtResource("3_f0y5g")
 
 [node name="pirateshoes" unique_id=1313682749 instance=ExtResource("1_awtuf")]
+
+[node name="Shoes" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(2145177382) index="0" unique_id=1930817585]
+material_override = SubResource("ShaderMaterial_wf3sw")

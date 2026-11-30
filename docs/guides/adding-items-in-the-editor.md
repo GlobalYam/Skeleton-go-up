@@ -213,28 +213,31 @@ an example.
 | **SlowAttackDamageStrategy** | Slow weapons hit harder, fast weapons softer | Reference Cooldown, Min Multiplier, Max Multiplier | Straw hat |
 | **VelocityDamageStrategy** | The faster the attack moves, the more damage (running into enemies counts) | Speed Per Bonus, Bonus Damage | Bottle |
 | **SpikesOnCritStrategy** | Critical hits burst spikes out of the enemy | Count, Spike Damage, Speed, … | Mace (built into the weapon) |
-| **OnHitBuffStrategy** | Each hit gives a short **buff**: to the player, or to the enemy hit | Buff (see below), Apply To Target | Skirt (player), Boots (enemy) |
-| **StatMultiplyStrategy** | Multiplies one stat instead of adding to it, such as `0.9` move speed for a 10% slow | Stat, Multiplier | inside the Boots' buff |
+| **OnHitConditionStrategy** | Each hit gives a **condition** for a short time: to the player, or to the enemy hit | Condition (see below), Apply To Target | Skirt (player), Boots (enemy) |
+| **KeepConditionStrategy** | The player always has a **condition** while wearing the item: it starts over every time it runs out | Condition | Stinky Shirt |
+| **StatMultiplyStrategy** | Multiplies one stat instead of adding to it, such as `0.9` move speed for a 10% slow | Stat, Multiplier | inside the Boots' condition |
 
-### Buffs (OnHitBuffStrategy)
+### Conditions (OnHitConditionStrategy)
 
-A buff is a set of strategies that only lasts a few seconds. It is used for "on hit" effects:
+A condition only lasts a few seconds. It can hold strategies meanwhile, and do things when it
+ticks or runs out, see [Conditions](../conditions.md). Used for "on hit" effects:
 
 - **Skirt**: every hit makes the player attack faster for a short time.
 - **Boots**: every hit slows the enemy that was hit (**Apply To Target** is on).
 
 To set one up:
 
-1. Add an **OnHitBuffStrategy** to the item's Strategies and open it.
-2. **Buff**: click **`<empty>`** → pick **BuffData** and open it.
-3. **Duration**: seconds each buff lasts.
-4. The buff's own **Strategies**: add what the buff does, the same way as on an item. For
+1. Add an **OnHitConditionStrategy** to the item's Strategies and open it.
+2. **Condition**: click **`<empty>`** → pick **ConditionData** and open it. Give it a **Condition Name**.
+3. **Duration**: seconds it lasts.
+4. The condition's own **Strategies**: add what it does, the same way as on an item. For
    example a **StatBonusStrategy** with Attack Speed `30`, or a **StatMultiplyStrategy** with
    Stat `move_speed` and Multiplier `0.9`.
-5. **Apply To Target**: on = the enemy that was hit gets the buff; off = the player gets it.
+5. **Apply To Target**: on = the enemy that was hit gets it; off = the player gets it.
 
-Every hit adds one more copy of the buff, and copies stack with no limit. Keep the numbers
-small.
+With **Stacking** on Stack every hit adds one more copy, with no limit. Keep the numbers small.
+
+The picture is from before conditions replaced buffs: BuffData is now ConditionData.
 
 ![An OnHitBuffStrategy with its BuffData open](images/adding-items/08-buff.png)
 

@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8tiqxh3cgk1p"
-path.s3tc="res://.godot/imported/legs_duck_floatie_duck_floatie_02_duck_BaseColor.png-7e68ac2865a351768236d9bbcc79ffd6.s3tc.ctex"
+uid="uid://dbhu8bmiw8nl8"
+path.s3tc="res://.godot/imported/chest_big_jakt_var2_BaseColor.png-198aee153a92723c4b9f0189a30b4685.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "933bcb9ffd20f8f4b135e37c5dc9a6ba"
-}
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/Legs/legs_duck_floatie_duck_floatie_02_duck_BaseColor.png"
-dest_files=["res://.godot/imported/legs_duck_floatie_duck_floatie_02_duck_BaseColor.png-7e68ac2865a351768236d9bbcc79ffd6.s3tc.ctex"]
+source_file="res://Assets/3D/import/Gear/Chest/chest_big_jakt_var2_BaseColor.png"
+dest_files=["res://.godot/imported/chest_big_jakt_var2_BaseColor.png-198aee153a92723c4b9f0189a30b4685.s3tc.ctex"]
 
 [params]
 

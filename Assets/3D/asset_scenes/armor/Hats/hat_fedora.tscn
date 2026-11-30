@@ -1,11 +1,22 @@
 [gd_scene format=3 uid="uid://dnrv4psofudq7"]
 
 [ext_resource type="PackedScene" uid="uid://d3v6qihj1dcag" path="res://Assets/3D/import/Gear/Hats/hat_fedora.glb" id="1_y3iih"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_0p7hc"]
+[ext_resource type="Texture2D" uid="uid://cne16l84knrdc" path="res://Assets/3D/import/Gear/Hats/hat_fedora_hat_fedora_c.png" id="3_bpabx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ak7xx"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_0p7hc")
+shader_parameter/albedo_texture = ExtResource("3_bpabx")
 
 [node name="hat_fedora2" unique_id=176417435 instance=ExtResource("1_y3iih")]
 
-[node name="Top" type="Node3D" parent="hat_fedora" parent_id_path=PackedInt32Array(1637792860) index="0" unique_id=1730616789]
+[node name="hat_fedora" parent="." index="0" unique_id=1637792860]
+material_override = SubResource("ShaderMaterial_ak7xx")
+
+[node name="Top" type="Node3D" parent="hat_fedora" index="0" unique_id=1730616789]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 1.7454811, 0.014101919)
 
-[node name="Bottom" type="Node3D" parent="hat_fedora" parent_id_path=PackedInt32Array(1637792860) index="1" unique_id=34633709]
+[node name="Bottom" type="Node3D" parent="hat_fedora" index="1" unique_id=34633709]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 1.6118629, 0.014101919)

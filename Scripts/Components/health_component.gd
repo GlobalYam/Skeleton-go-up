@@ -9,6 +9,9 @@ class_name HealthComponent
 signal health_changed(current: float, max_health: float)
 ## Every hit that got through, for hit feedback
 signal hit(amount: float)
+## Every hit that got through, with who dealt it: null for a hit from nobody, or from someone since
+## removed. For on-hurt effects
+signal hurt(amount: float, attacker: Character)
 ## Enough damage since the last stagger to interrupt the owner. Not sent for a killing hit, which sends died
 signal staggered
 ## Once, when health reaches 0
@@ -34,8 +37,9 @@ func fill() -> void:
 	current_health = stats.total.max_health
 	health_changed.emit(current_health, stats.total.max_health)
 
-## stance_multiplier scales how much the hit counts towards a stagger, such as 5 for a critical hit
-func take_damage(amount: float, stance_multiplier: float = 1.0) -> void:
+## stance_multiplier scales how much the hit counts towards a stagger, such as 5 for a critical hit.
+## attacker is who dealt it, pass it through Character.if_valid() if it may be gone
+func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Character = null) -> void:
 	if is_dead():
 		return
 	current_health = current_health - amount
@@ -43,6 +47,7 @@ func take_damage(amount: float, stance_multiplier: float = 1.0) -> void:
 	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.HIT_1)
 	health_changed.emit(current_health, stats.total.max_health)
 	hit.emit(amount)
+	hurt.emit(amount, attacker)
 	
 	if is_dead():
 		# Flash the model RED for a moment when dead

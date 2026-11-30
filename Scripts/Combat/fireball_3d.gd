@@ -61,7 +61,7 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		var health := HealthComponent.find_on(body)
 		if health:
-			health.take_damage(damage)
+			health.take_damage(damage, 1.0, Character.if_valid(source))
 	_impact()
 
 func _impact() -> void:

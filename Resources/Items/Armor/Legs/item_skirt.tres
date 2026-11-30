@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bfpkn5jgfshvq" path="res://Assets/3D/asset_scenes/armor/Legs/legs_skirt.tscn" id="2_axyhk"]
 [ext_resource type="Texture2D" uid="uid://yl8e0bt3jya7" path="res://Assets/2D/UI/ItemIcons/skirt.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_axyhk"]
-[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/buff_data.gd" id="buff_data"]
-[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_buff_strategy.gd" id="on_hit_buff"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="buff_data"]
+[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="on_hit_buff"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
@@ -54,11 +54,12 @@ recovery_time = 0.0
 
 [sub_resource type="Resource" id="Buff_attack_speed"]
 script = ExtResource("buff_data")
+condition_name = "Twirling"
 strategies = Array[ExtResource("strategy")]([SubResource("Buff_attack_speed_bonus")])
 
 [sub_resource type="Resource" id="OnHitBuff_attack_speed"]
 script = ExtResource("on_hit_buff")
-buff = SubResource("Buff_attack_speed")
+condition = SubResource("Buff_attack_speed")
 
 [resource]
 script = ExtResource("1_equip")

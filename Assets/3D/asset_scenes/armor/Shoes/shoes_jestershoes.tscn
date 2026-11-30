@@ -1,5 +1,16 @@
 [gd_scene format=3 uid="uid://bomf12lydeav7"]
 
 [ext_resource type="PackedScene" uid="uid://cf4288564aw7n" path="res://Assets/3D/import/Gear/Shoes/jestershoes.glb" id="1_bjlpp"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_id55u"]
+[ext_resource type="Texture2D" uid="uid://b0ypn7bb1ln4x" path="res://Assets/3D/import/Gear/Shoes/jestershoes_jestershoes_BaseColor.png" id="3_xufr7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rbqub"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_id55u")
+shader_parameter/albedo_texture = ExtResource("3_xufr7")
 
 [node name="jestershoes" unique_id=2054859841 instance=ExtResource("1_bjlpp")]
+
+[node name="jestersshoes" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(1895023458) index="0" unique_id=1593362243]
+material_override = SubResource("ShaderMaterial_rbqub")

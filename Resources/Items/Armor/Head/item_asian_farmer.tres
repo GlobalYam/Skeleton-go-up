@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_mbyh1"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_ro7v4"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_xncsx"]
-[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/buff_data.gd" id="7_u3hwy"]
-[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_buff_strategy.gd" id="8_mbyh1"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="7_u3hwy"]
+[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="8_mbyh1"]
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("6_xncsx")
@@ -48,13 +48,14 @@ metadata/_custom_type_script = "uid://bruqhrkur6mm5"
 
 [sub_resource type="Resource" id="Resource_4k0xe"]
 script = ExtResource("7_u3hwy")
+condition_name = "Farmer crit"
 duration = 3.0
 strategies = Array[ExtResource("5_ro7v4")]([SubResource("Resource_u3hwy")])
 metadata/_custom_type_script = "uid://bogpnt0phjxg7"
 
 [sub_resource type="Resource" id="Resource_3h6hx"]
 script = ExtResource("8_mbyh1")
-buff = SubResource("Resource_4k0xe")
+condition = SubResource("Resource_4k0xe")
 metadata/_custom_type_script = "uid://bxcysoj2alf76"
 
 [resource]

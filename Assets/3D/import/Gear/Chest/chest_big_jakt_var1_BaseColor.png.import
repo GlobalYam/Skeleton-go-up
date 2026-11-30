@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0bt7tpra7jpm"
-path.s3tc="res://.godot/imported/legs_tied_hoodie_legs_tied_hoodie_var5_BaseColor.png-9e9a2e5382d6834c91a641b4e7756de8.s3tc.ctex"
+uid="uid://bn2i5g34y5hcg"
+path.s3tc="res://.godot/imported/chest_big_jakt_var1_BaseColor.png-ab41f8f154c03e3008c64f537ad12dc5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "8fc7109709588dc8579ef5d6c8e11c0f"
-}
 
 [deps]
 
-source_file="res://Assets/3D/import/Gear/Legs/hoodie_tied/legs_tied_hoodie_legs_tied_hoodie_var5_BaseColor.png"
-dest_files=["res://.godot/imported/legs_tied_hoodie_legs_tied_hoodie_var5_BaseColor.png-9e9a2e5382d6834c91a641b4e7756de8.s3tc.ctex"]
+source_file="res://Assets/3D/import/Gear/Chest/chest_big_jakt_var1_BaseColor.png"
+dest_files=["res://.godot/imported/chest_big_jakt_var1_BaseColor.png-ab41f8f154c03e3008c64f537ad12dc5.s3tc.ctex"]
 
 [params]
 

@@ -1,7 +1,13 @@
 [gd_scene format=4 uid="uid://dpqj5ob3i0c4h"]
 
-[ext_resource type="Material" uid="uid://c53oob515ffr4" path="res://Assets/Materials/trapperhat.tres" id="1_op1kq"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_op1kq"]
 [ext_resource type="Texture2D" uid="uid://dtvjdu07p452q" path="res://Assets/3D/import/Gear/Hats/trapperhat_trapperhat_BaseColor.png" id="2_t7iki"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t7iki"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_op1kq")
+shader_parameter/albedo_texture = ExtResource("2_t7iki")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oe8j4"]
 resource_name = "trapperhat"
@@ -51,7 +57,7 @@ shadow_mesh = SubResource("ArrayMesh_woat0")
 
 [node name="trapperhat" type="MeshInstance3D" parent="trapperhat2" unique_id=2090213165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6099672, 0.0035973461)
-material_override = ExtResource("1_op1kq")
+material_override = SubResource("ShaderMaterial_t7iki")
 mesh = SubResource("ArrayMesh_dj6ji")
 
 [node name="Top" type="Node3D" parent="trapperhat2" unique_id=1485603006]

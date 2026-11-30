@@ -1,8 +1,21 @@
 [gd_scene format=3 uid="uid://ccsn50ud2bwam"]
 
 [ext_resource type="PackedScene" uid="uid://cet5rwjm5jojl" path="res://Assets/3D/import/Gear/Weapons/morningstar.glb" id="1_v13kd"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_n3i5n"]
+[ext_resource type="Texture2D" uid="uid://b2g03s3yioxxm" path="res://Assets/3D/import/Gear/Weapons/morningstar_morningstar_Material.png" id="3_3xw22"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ipcv2"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_n3i5n")
+shader_parameter/albedo_texture = ExtResource("3_3xw22")
 
 [node name="morningstar" type="Node3D" unique_id=939930748]
 
 [node name="morningstar2" parent="." unique_id=1571723732 instance=ExtResource("1_v13kd")]
 transform = Transform3D(0.118249595, 0, 0, 0, 0.118249595, 0, 0, 0, 0.118249595, 0, 0.29285643, 0)
+
+[node name="morningstar" parent="morningstar2" index="0" unique_id=1659003899]
+material_override = SubResource("ShaderMaterial_ipcv2")
+
+[editable path="morningstar2"]

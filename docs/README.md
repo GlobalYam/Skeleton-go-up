@@ -121,6 +121,7 @@ is no final win screen.
 | [Run generation](run-generation.md) | Why did this room and these doors appear? |
 | [Player](player.md) | Why does the player move, dash, attack, or die like that? |
 | [Combat](combat.md) | Where does damage come from and what is ignored? |
+| [Conditions](conditions.md) | How do timed effects work: buffs, bleeds, auras? |
 | [Enemies](enemies.md) | How do bat/ghost/gargoyle AI and the room-clear toggles work? |
 | [UI](ui.md) | Which panel handles which input, and what is a placeholder? |
 | [Save and stats](save-and-stats.md) | What is in the save file and when is it written? |
