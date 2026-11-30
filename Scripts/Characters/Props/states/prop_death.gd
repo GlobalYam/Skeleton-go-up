@@ -15,7 +15,7 @@ func enter():
 	# Nothing listens yet: rooms only wait for enemies, see BaseRoom
 	prop.killed.emit()
 	# Cash and the death effect, shared by every character
-	prop.die()
+	prop.die(prop.global_position, prop)
 
 	if prop.prop_model.has_method("explode"):
 		# Get the current health of the prop (0 or less)

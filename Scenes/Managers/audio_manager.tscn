@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://x65u5ba3th4c" path="res://Assets/Audio/door.wav" id="7_kd5to"]
 [ext_resource type="AudioStream" uid="uid://bf5jgnxeh866h" path="res://Assets/Audio/finalbossenemyspawn.wav" id="8_uwgts"]
 [ext_resource type="AudioStream" uid="uid://dkxtebn826lx6" path="res://Assets/Audio/coins_1.wav" id="9_57ce3"]
+[ext_resource type="AudioStream" uid="uid://cqt1b1ywuqw5s" path="res://Assets/Audio/lilguy_laugh.wav" id="10_bf05v"]
 
 [sub_resource type="Resource" id="Resource_k08w0"]
 resource_name = "Chest Open"
@@ -22,8 +23,8 @@ metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 resource_name = "Chest Shine"
 script = ExtResource("2_dm4xc")
 type = 2
-volume = -18.0
 sound_effect = ExtResource("4_dm4xc")
+volume = -18.0
 bus_name = &"SFX"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
@@ -42,8 +43,8 @@ resource_name = "Enemy Spawn"
 script = ExtResource("2_dm4xc")
 limit = 1
 type = 4
-volume = -14.0
 sound_effect = ExtResource("6_brptx")
+volume = -14.0
 volume_randomness = 0.3
 pitch_randomness = 0.15
 bus_name = &"SFX"
@@ -53,8 +54,8 @@ metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 resource_name = "Boss Spawn"
 script = ExtResource("2_dm4xc")
 type = 5
-volume = -16.0
 sound_effect = ExtResource("8_uwgts")
+volume = -16.0
 volume_randomness = 0.3
 pitch_randomness = 0.2
 bus_name = &"SFX"
@@ -83,6 +84,17 @@ pitch_randomness = 0.2
 bus_name = &"SFX"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
+[sub_resource type="Resource" id="Resource_0hew0"]
+resource_name = "Lilguy Laugh"
+script = ExtResource("2_dm4xc")
+limit = 5
+type = 8
+sound_effect = ExtResource("10_bf05v")
+volume_randomness = 1.3
+pitch_randomness = 0.15
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
 [node name="AudioManager" type="Node3D" unique_id=2018543830]
 script = ExtResource("1_fjpqp")
-sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8"), SubResource("Resource_8q406"), SubResource("Resource_kd5to"), SubResource("Resource_brptx"), SubResource("Resource_uwgts")])
+sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8"), SubResource("Resource_8q406"), SubResource("Resource_kd5to"), SubResource("Resource_brptx"), SubResource("Resource_uwgts"), SubResource("Resource_0hew0")])

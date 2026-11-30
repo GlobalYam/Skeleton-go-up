@@ -134,7 +134,7 @@ Do **not** add:
   earlier one is re-picked, up to 10 tries. Enemies fall to the floor from there.
 - How many: bats = depth × floor; elite rooms add extras = max(1, depth / 5) × floor,
   each picked at random from `elite_extra_enemies` (ghost and walking gargoyle).
-  The scenes are `BaseRoom` exports (`spawn_enemy`, `elite_extra_enemies`).
+  The scenes are `BaseRoom` exports (`spawn_enemies`, `elite_extra_enemies`).
 - A room without spawn areas spawns nothing. Hand-placed enemies still count
   on top.
 

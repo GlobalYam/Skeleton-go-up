@@ -8,5 +8,6 @@ max_health = 20.0
 move_speed = 7.0
 attack = 3.0
 crit_chance = 0.0
+stance = 1.0
 windup_time = 0.65
 recovery_time = 0.85

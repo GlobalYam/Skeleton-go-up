@@ -3,6 +3,8 @@ extends Character
 
 signal killed
 
+@export var wizard_audio: Node3D
+
 @onready var nav_agent = $NavigationAgent3D
 ## Whether this enemy is part of the count that must reach zero to clear its room
 @export var counts_toward_room_clear: bool = true
@@ -155,6 +157,8 @@ func target_in_reach(target: Character) -> bool:
 	return global_position.distance_to(target.global_position) <= get_attack_reach()
 
 func attack(direction: Vector3):
+	if wizard_audio != null:
+		wizard_audio.play_laugh()
 	weapon.attack(direction)
 
 ## Seconds the windup lasts. From the weapon; an enemy without one, such as the gargoyle, overrides it

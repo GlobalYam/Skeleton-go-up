@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dfa1avrxj35x6"]
+
+[ext_resource type="Texture2D" uid="uid://cmhcrnxc7pkgx" path="res://Assets/3D/import/Gear/Rings/gold_gen_ring_01_gold_gen_rings___BaseColor.png" id="1_yndlm"]
+
+[resource]
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_yndlm")

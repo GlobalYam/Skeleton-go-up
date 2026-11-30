@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bls61q5rev2yk"]
+
+[ext_resource type="PackedScene" uid="uid://b6qxvrixgeq5a" path="res://Assets/3D/import/Gear/Rings/movement_speed_ring_01.glb" id="1_ejuak"]
+[ext_resource type="PackedScene" uid="uid://3ukr0183skw3" path="res://Assets/3D/import/Gear/Rings/movement_speed_ring_02.glb" id="2_c8bsf"]
+[ext_resource type="PackedScene" uid="uid://cqico1qxwwlh" path="res://Assets/3D/import/Gear/Rings/movement_speed_ring_03.glb" id="3_qs8cv"]
+
+[node name="movement_speed" type="Node3D" unique_id=656209590]
+
+[node name="movement_speed_ring_01" parent="." unique_id=241889213 instance=ExtResource("1_ejuak")]
+
+[node name="movement_speed_ring_02" parent="." unique_id=2004194031 instance=ExtResource("2_c8bsf")]
+visible = false
+
+[node name="movement_speed_ring_03" parent="." unique_id=1653218085 instance=ExtResource("3_qs8cv")]
+visible = false

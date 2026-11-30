@@ -62,7 +62,7 @@ build. See [Known problems](docs/known-problems.md).
 | Main menu, animated 3D backdrop, Play and Quit | Working |
 | Hub shop, shopkeeper, training dummy | Working; no free hub pickups or generated shop room |
 | Player movement, camera, model turning, gravity | Working, with movement aligned to the isometric camera |
-| Idle / Move / Dash / Hurt / Death state machine | Working, though hurt stun and dash duration are not what the constants suggest |
+| Idle / Move / Dash / Hurt / Death state machine | Working, though hurt stun is not what the constant suggests |
 | Mouse attack, weapon cooldown, attack hitbox, health damage | Working |
 | Bat/ghost chase and melee, gargoyle tracking/static fire, health and death | Implemented; gargoyles use `Fireball3D` |
 | Room generation, weighted choices, floor progression and doors | Implemented; the current pool has 16 room resources |

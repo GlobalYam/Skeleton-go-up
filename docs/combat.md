@@ -54,13 +54,13 @@ Weapon.attack(direction)
     │  size = data.attack_size × stats.total.attack_size
     │  strategies = character's attack strategies, then the weapon's
     │  instantiate Attack.tscn into the current level
-    │  position attack_distance forward, point along direction
+    │  position attack_distance forward and Attack.DEFAULT_HEIGHT (1 m) up, point along direction
     │  on_spawn(attack) for each strategy
     ▼
 Attack (Area3D)
-    │  moves every physics frame; lives attack_lifetime
+    │  moves every physics frame; expire("wall") if its centre would meet a wall,
+    │  expire("time") when attack_lifetime is up
     │  body_entered → skip source, already-hit bodies, enemy-on-enemy
-    │               world body: freed if destroy_on_environment
     ▼
 Attack.on_hit(body)
     │  HealthComponent.find_on(body)   (direct child only)
@@ -135,10 +135,10 @@ The innate weapons of every character:
 | `attack_lifetime` | Seconds the attack stays | 0.25 | 0.25 | 0.25 |
 | `attack_distance` | Metres in front of the wielder | 1.5 | 1.5 | 3.0 |
 | `attack_velocity` | Travel speed in m/s, added to the wielder's velocity. Not attack speed | 2.0 | 2.0 | 1.5 |
-| `destroy_on_environment` | Freed on touching world geometry, for ranged attacks | no | no | no |
+| `expire_on_walls` | Expires when its centre point meets a wall | yes | yes | yes |
 | `windup_time` | Enemy windup before the strike | 0 | 0.35 | 0.6 |
 | `recovery_time` | The cooldown; an enemy stands still this long after striking | 0.75 | 0.25 | 1.2 |
-| `swing_texture`, `attack_tint` | Look; an empty texture keeps the scene's | white | red | red |
+| `swing_frames`, `attack_tint` | Look; empty `swing_frames` keeps the scene's swing | white | red | red |
 | `strategies` | The weapon's own attack strategies | none | none | none |
 
 `Weapon.set_weapon(data)` swaps the weapon (for the hub, chunk W2).
@@ -215,17 +215,50 @@ source.
 | Property | Value |
 | --- | --- |
 | Root | `Area3D`, `collision_layer = 0`, `collision_mask = 6` (Player + Enemy) |
-| Collision shape | `BoxShape3D`, size `(3, 1, 3)`, centred 1 m above the attack origin |
-| Visual | `Sprite3D` with `attack_swing.png`, 6 × 3 frames (18 total) |
+| Collision shape | `BoxShape3D`, size `(3, 1, 3)`, centred on the attack's position |
+| Visual | `AnimatedSprite3D` playing `Resources/AttackSprites/attack_swing_frames.tres` (`attack_swing.png`, 18 frames) |
 | Script defaults | `lifetime = 0.25`, `damage = 1.0` |
 
 `Attack._ready()` connects `body_entered`, gives the attack its own copy of the
 box shape and sizes the shape and swing from `size` (zero keeps the scene's
 3 × 3). `size` and `lifetime` can still be changed after spawning, for example
 by an attack strategy. `_physics_process()` moves the node by `velocity * delta`;
-`_process()` advances the sprite frame across the lifetime and frees the attack
-when it ends. With `destroy_on_environment` the mask also includes World, and the
-first world body frees the attack.
+`_process()` frees the attack when its lifetime ends.
+
+The swing is an `AnimatedSprite3D` that plays a `SpriteFrames` resource from
+`Resources/AttackSprites/` (open one in the editor to preview it in the
+SpriteFrames panel). Each resource is a sheet cut into frames with the panel's
+"Add frames from sprite sheet" tool; empty cells are simply left out, as in
+`sparkle_frames.tres` (10 of the 4 × 3 cells). The animation's **Loop** flag picks
+how it plays:
+
+- Not looping (`attack_swing_frames.tres`): sped up or slowed down to play once
+  over the attack's lifetime.
+- Looping (`swirl_attack_frames.tres`): plays at its own FPS when the attack
+  travels at `loop_reference_speed` (8 m/s), and in proportion to its speed
+  otherwise. The speed includes the wielder's movement.
+
+The speed is reset every frame, so strategies can change the lifetime or
+velocity after spawning. `set_swing_frames(frames, animation)` swaps the
+animation; every frame is drawn as long as the 3 m hitbox, whatever its size in
+pixels. `WeaponData.swing_frames` and `AttackSpriteStrategy` (the Wizard hat's
+swirl) use it.
+
+To add an attack animation: right-click `Resources/AttackSprites/` → New Resource →
+SpriteFrames, add the frames from the sheet, set FPS and Loop, then assign it to
+a weapon's `swing_frames` or an `AttackSpriteStrategy`.
+
+The attack's position is its centre: the weapon spawns it
+`Attack.DEFAULT_HEIGHT` (1 m) above the wielder's feet, and the hitbox and
+sprite sit on it. With `expire_on_walls` (on for every attack, `WeaponData` can
+turn it off) each physics frame casts a ray along the step the centre is about
+to move, against the World layer only. A hit expires the attack. Only the centre
+is checked, so a large attack reaches past edges and corners but never travels
+through a wall. The hitbox itself only watches Player and Enemy.
+
+Everything that ends an attack calls `expire(type)`, which frees it. `type` says
+why: `"time"`, `"wall"`, later `"pierce"`. It is the place for end effects such
+as particles; nothing reads `type` yet.
 
 A body is skipped when it is the attack's `source`, is already in `hit_bodies`,
 or when an enemy's attack touches another enemy. Each attack can hit several
@@ -275,7 +308,9 @@ damage points before it staggers. It is a stat, so strategies can change it:
   accumulator resets.
 - A killing hit sends `died` instead.
 
-The player and the bat have the default `stance = 0.0` (every hit staggers).
+The player has the default `stance = 0.0`: every hit staggers, even one with a stance
+multiplier of 0. Every enemy has at least 1, so a hit that should not stagger, such as
+a `DamageCircle` tick, does not. The bat, wizard and walking gargoyle have 1.
 `ghost_stats.tres` sets `stance = 5.0` (five damage before it staggers). A
 stance-absorbed hit does **not** trigger hit stop.
 

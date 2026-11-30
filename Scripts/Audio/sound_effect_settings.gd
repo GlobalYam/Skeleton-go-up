@@ -27,7 +27,7 @@ enum SOUND_EFFECT_TYPE {
 	BOSS_SPAWN,
 	DOOR,
 	COIN,
-	
+	LILGUY_LAUGH,
 	
 	
 }

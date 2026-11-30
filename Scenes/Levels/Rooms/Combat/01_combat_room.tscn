@@ -24,7 +24,7 @@ shader = ExtResource("13_cd1sm")
 [sub_resource type="CylinderMesh" id="CylinderMesh_ejol1"]
 material = SubResource("ShaderMaterial_3iu0p")
 
-[node name="CombatRoom" type="Node3D" unique_id=469947491]
+[node name="CombatRoom" type="Node3D" unique_id=469947491 groups=["level"]]
 script = ExtResource("1_kbkea")
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=325502478]

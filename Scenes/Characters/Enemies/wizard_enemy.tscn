@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cu3v1c0bca8dk"]
+
+[ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
+[ext_resource type="Resource" path="res://Resources/Characters/Enemy/wizard_stats.tres" id="2_stats"]
+[ext_resource type="PackedScene" uid="uid://dksefdjlsm5ix" path="res://Scenes/Characters/Enemies/lilGuy_enemy.tscn" id="3_model"]
+[ext_resource type="Script" uid="uid://cvc67mo72g78j" path="res://Scripts/Utility/state_machine.gd" id="4_machine"]
+[ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/states/enemy_idle.gd" id="5_idle"]
+[ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/states/enemy_combat.gd" id="6_combat"]
+[ext_resource type="Script" uid="uid://dtsa00rmq1rmt" path="res://Scripts/Characters/Enemies/states/enemy_windup.gd" id="7_attack"]
+[ext_resource type="Script" uid="uid://277ws4ldox26" path="res://Scripts/Characters/Enemies/states/enemy_hurt.gd" id="8_hurt"]
+[ext_resource type="Script" uid="uid://i3w6wpvsl2tf" path="res://Scripts/Characters/Enemies/states/enemy_death.gd" id="9_death"]
+[ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="10_health"]
+[ext_resource type="Script" uid="uid://b3uwuyp01uob2" path="res://Scripts/Characters/Enemies/states/enemy_combat_idle.gd" id="10_yiiuy"]
+[ext_resource type="Script" uid="uid://boccdpcpw1n3o" path="res://Scripts/Characters/Enemies/states/enemy_combat_pursue.gd" id="11_8nnu3"]
+[ext_resource type="PackedScene" uid="uid://b5ug8f5w1c7r4" path="res://Scenes/Components/weapon_component.tscn" id="11_weapon"]
+[ext_resource type="Script" uid="uid://bdwflp3tt7kot" path="res://Scripts/Characters/Enemies/enemy_animation.gd" id="12_anim"]
+[ext_resource type="Script" uid="uid://bsifulg6h7ily" path="res://Scripts/Characters/Enemies/states/enemy_recovery.gd" id="13_recovery"]
+[ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
+[ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_4ppji"]
+[ext_resource type="Script" uid="uid://w2ulr486obl6" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]
+[ext_resource type="Resource" path="res://Resources/Weapons/unarmed/wizard_unarmed.tres" id="w1_weapon"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wizard"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="GDScript" id="GDScript_nc73r"]
+resource_name = "wizard_audio"
+script/source = "extends Node3D
+
+
+@export var i_am_wizard: bool = false
+
+func play_laugh() -> void:
+	AudioManager.play_audio_at_location(global_position, SoundEffect.SOUND_EFFECT_TYPE.LILGUY_LAUGH)
+"
+
+[node name="Wizard" type="CharacterBody3D" unique_id=30159407 node_paths=PackedStringArray("wizard_audio", "weapon") groups=["enemy"]]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_base")
+wizard_audio = NodePath("WizardAudio")
+weapon = NodePath("WeaponComponent")
+
+[node name="Model" parent="." unique_id=910223074 instance=ExtResource("3_model")]
+transform = Transform3D(-1.5, 0, -1.3113417e-07, 0, 1.5, 0, 1.3113417e-07, 0, -1.5, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=453749595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_wizard")
+
+[node name="StateMachine" type="Node" parent="." unique_id=2127653036 node_paths=PackedStringArray("initial_state", "hurt_state", "death_state")]
+script = ExtResource("4_machine")
+initial_state = NodePath("EnemyIdle")
+hurt_state = NodePath("EnemyHurt")
+death_state = NodePath("EnemyDeath")
+
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=44079545]
+script = ExtResource("5_idle")
+
+[node name="EnemyCombat" type="Node" parent="StateMachine" unique_id=74954837]
+script = ExtResource("6_combat")
+
+[node name="EnemyWindup" type="Node" parent="StateMachine" unique_id=1755105551]
+script = ExtResource("7_attack")
+
+[node name="EnemyRecovery" type="Node" parent="StateMachine" unique_id=462617349]
+script = ExtResource("13_recovery")
+
+[node name="EnemyHurt" type="Node" parent="StateMachine" unique_id=191890882]
+script = ExtResource("8_hurt")
+stun_time = 0.3
+
+[node name="EnemyDeath" type="Node" parent="StateMachine" unique_id=81107424]
+script = ExtResource("9_death")
+
+[node name="EnemyCombatIdle" type="Node" parent="StateMachine" unique_id=132739361]
+script = ExtResource("10_yiiuy")
+
+[node name="EnemyCombatPursue" type="Node" parent="StateMachine" unique_id=402631576]
+script = ExtResource("11_8nnu3")
+
+[node name="EnemyCombatPosition" type="Node" parent="StateMachine" unique_id=1303405162]
+script = ExtResource("20_combat_position")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=738438874]
+target_desired_distance = 0.5
+
+[node name="HealthComponent" type="Node" parent="." unique_id=690229019]
+script = ExtResource("10_health")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1408817243]
+script = ExtResource("13_stats")
+base = ExtResource("2_stats")
+
+[node name="WeaponComponent" parent="." unique_id=230195200 instance=ExtResource("11_weapon")]
+innate = ExtResource("w1_weapon")
+
+[node name="EnemyAnimation" type="Node" parent="." unique_id=1969377454 node_paths=PackedStringArray("state_machine")]
+script = ExtResource("12_anim")
+state_machine = NodePath("../StateMachine")
+idle_animation = "loop_Idle"
+chase_animation = "loop_Move"
+attack_animation = "Attack"
+hurt_animation = "Hurt"
+death_animation = "Die"
+death_end_animation = ""
+strike_frame = 60
+
+[node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("15_4ppji")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="WizardAudio" type="Node3D" parent="." unique_id=1239381482]
+script = SubResource("GDScript_nc73r")
+
+[connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

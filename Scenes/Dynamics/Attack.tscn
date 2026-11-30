@@ -1,26 +1,26 @@
 [gd_scene format=3 uid="uid://etkopnm4vari"]
 
 [ext_resource type="Script" uid="uid://meb5bqhmd686" path="res://Scripts/Combat/attack.gd" id="1_rsi1w"]
-[ext_resource type="Texture2D" uid="uid://ip4fhmfcgxco" path="res://Assets/2D/Effects/attack_swing.png" id="2_swing"]
+[ext_resource type="SpriteFrames" uid="uid://dre5ust63bf4w" path="res://Resources/AttackSprites/attack_swing_frames.tres" id="2_swing"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_prlg8"]
 size = Vector3(3, 1, 3)
 
-[node name="Attack" type="Area3D" unique_id=942480279]
+[node name="Attack" type="Area3D" unique_id=942480279 node_paths=PackedStringArray("style_root")]
 collision_layer = 0
 collision_mask = 6
 script = ExtResource("1_rsi1w")
+style_root = NodePath("StyleRoot")
 
-[node name="Swing" type="Sprite3D" parent="." unique_id=1335980658]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1, 0)
+[node name="Swing" type="AnimatedSprite3D" parent="." unique_id=1335980658]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 pixel_size = 0.0375
 axis = 1
 alpha_cut = 1
 texture_filter = 0
-texture = ExtResource("2_swing")
-hframes = 6
-vframes = 3
+sprite_frames = ExtResource("2_swing")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=324628140]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_prlg8")
+
+[node name="StyleRoot" type="Node3D" parent="." unique_id=706897670]

@@ -9,9 +9,8 @@ extends AttackStrategy
 ## A particle scene whose root has the AttackTrail script and Local Coords off, so its particles
 ## stay behind as the attack moves. For example Scenes/Dynamics/crackle_trail.tscn
 @export var trail_scene: PackedScene
-## Where the trail sits relative to the attack's origin, which is at the wielder's feet.
-## The swing sprite is 1 m up
-@export var offset := Vector3(0.0, 1.0, 0.0)
+## Where the trail sits relative to the attack's position, which is its centre
+@export var offset := Vector3.ZERO
 
 func on_spawn(attack: Attack) -> void:
 	if trail_scene == null:

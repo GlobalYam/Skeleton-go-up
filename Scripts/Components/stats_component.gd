@@ -79,10 +79,8 @@ func _notify_removed(source: Variant, strategies: Array[Strategy]):
 
 ## Removes every source in a group, such as every run item when a run ends
 func clear_group(group: Group) -> void:
-	_entries = _entries.filter(
-		func(entry: Dictionary) -> bool:
-			return entry.group != group,
-	)
+	for source: Variant in get_sources(group):
+		remove_source(source)
 
 
 func has_source(source: Variant) -> bool:

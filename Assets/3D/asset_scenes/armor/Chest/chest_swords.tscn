@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ba7gd1x2auwhi"]
+
+[ext_resource type="PackedScene" uid="uid://b80ug8okrqvct" path="res://Assets/3D/import/Gear/Chest/SwordChest.glb" id="1_w7kmh"]
+
+[node name="swordChest" type="Node3D" unique_id=648558514]
+
+[node name="SwordChest" parent="." unique_id=1897765407 instance=ExtResource("1_w7kmh")]

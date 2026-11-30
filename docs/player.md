@@ -102,7 +102,8 @@ Movement details:
   The model's front is `+Z`, so the code targets `skeleton.position - aim`.
   `PlayerIdle` and `PlayerMove` call it every physics frame, so the player always
   looks where it aims, whichever way it walks. Hurt, death and dash do not call
-  it: the dash keeps its spin, and facing resumes when it ends.
+  it: the dash faces its own direction (`face_direction()`), and facing the cursor
+  resumes when it ends.
 - Walk and swing animations are driven by `PlayerAnimation`, see
   [Animation](#animation). There is no hurt or death animation playback yet.
 
@@ -112,8 +113,9 @@ The model scene (`Assets/Skeleton/skeleton.tscn`) has one `AnimationTree`,
 `AnimationBlendTree`, under its `AnimationPlayer`:
 
 ```text
-output <- Attack (OneShot, right arm and spine) <- LocoMotion (BlendSpace2D)
-                                                <- AttackAnim (Attack clip)
+output <- DashBlend (Blend2) <- Attack (OneShot, right arm and spine) <- LocoMotion (BlendSpace2D)
+                                                                      <- AttackAnim (Attack clip)
+                             <- Dash (dash clip, one held pose)
 ```
 
 `LocoMotion` has `idle` at (0, 0), `run` at (0, 1), `RunBack` at (0, -1),
@@ -209,15 +211,19 @@ or dead) and to Death on `died`, from any state.
   - if no input, the skeleton's front (`+Z`) is used. Since the dash is only
     entered from `Move`, a direction is almost always held; the fallback only
     applies if the key is released in the same frame;
-  - speed is `total.move_speed + 20` (30 by default).
-- The timer is advanced by `10 * delta` and compared to `dash_time = 2`. This
-  makes the dash last **about 0.2 seconds**, not 2 seconds. This is tracked as
-  [NP-012](known-problems.md#np-012-dash-lasts-about-02-seconds).
-- During the dash the skeleton spins around its local Y axis at 20 rad/s.
+  - speed is `total.move_speed * dash_multiplier` (export, 3, so 30 by default).
+- Covers `dash_distance` (export, 6 m) at any move speed. Each physics frame adds
+  `delta * dash_speed` to `dash_traveled`, and the last step is shortened to end
+  exactly on the distance. The distance is counted, not measured, so dashing into
+  a wall still ends. A faster player spends less time in the dash (0.2 s at 10 m/s).
+- The cooldown counts from the start of the dash and is `dash_cooldown` (export,
+  0.5 s) `* base.move_speed / total.move_speed`: faster means sooner.
+- The model faces the dash direction. `PlayerAnimation.set_dashing()` shows the
+  streak (`dash_mesh_object` in `player_model.tscn`) and eases in the dash pose
+  over `dash_blend_time`. `exit()` turns both off, also when the dash is cut short.
 - At the end it calls `move()` and transitions to `Idle` or `Move`.
-- There are no i-frames and no pass-through of enemies. The code has a TODO for
-  both. Collision layer 2 is off during the dash, so attacks do not reach the
-  player.
+- Collision layer 2 and mask 3 are off during the dash, so attacks do not reach
+  the player and enemies do not block it.
 - `Engine.time_scale` hit stop still affects the dash because it uses physics
   delta.
 
@@ -390,9 +396,8 @@ For the exact save format and load timing, see
 | Problem | Effect |
 | --- | --- |
 | Player animation is state/clip dependent | The `PlayerAnimation` controller exists; animation coverage and tuning remain limited |
-| Dash timer multiplies by 10 | Dash is ~0.2 s instead of 2 s |
 | Hurt stun line commented out | Hurt state lasts one physics frame |
-| No i-frames | Damage during dash/hurt is immediate |
+| No i-frames after a hit | Hurt lasts one frame, so hits can chain |
 | Fixed weapon values | Equipped weapons only change damage |
 | Max-health changes clamp but do not heal | Equipping a health item raises the maximum without restoring health |
 | No generated `SHOP` room, selling, or item upgrades | Hub purchases from configured stock work and spend saved cash |

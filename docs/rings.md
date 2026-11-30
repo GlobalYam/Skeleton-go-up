@@ -195,13 +195,12 @@ into `WeaponData` (`attack_velocity`). **2026-11-20:** `cash_gain` and
 - `attack_speed` joins `PERCENT_KEYS`; `move_speed`, which is metres per second,
   leaves it.
 
-### Idea: dash cooldown from move speed
+### Dash cooldown from move speed
 
-Not part of the Ring of Haste and not planned yet: an idea for a later rework of
-dashing in general. The dash cooldown (today a hard-coded 0.5 s in `PlayerDash`)
-would become an export and scale with `stats.base.move_speed /
-stats.total.move_speed`, so anything that makes the player faster also brings the
-dash back sooner.
+Not part of the Ring of Haste itself, built with the dash rework (2026-11-30): the
+dash cooldown scales with `stats.base.move_speed / stats.total.move_speed`, so
+anything that makes the player faster also brings the dash back sooner. See
+[Player](player.md#dash).
 
 ---
 

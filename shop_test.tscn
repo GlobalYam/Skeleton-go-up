@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bvjuo6gn03ifc"]
+
+[ext_resource type="Texture2D" uid="uid://beomm4uplalf3" path="res://Assets/2D/UI/modular_pieces/Shop_ui.png" id="1_ibvro"]
+[ext_resource type="Texture2D" uid="uid://1p6t2wk6k4ta" path="res://Assets/2D/UI/modular_pieces/items_02.png" id="2_1weq8"]
+[ext_resource type="Script" uid="uid://bk0ahy473prra" path="res://Scripts/UI/inventory_model_preview.gd" id="2_loqrx"]
+[ext_resource type="Script" uid="uid://btxs1c38jicko" path="res://Scripts/UI/shop_slots.gd" id="3_loqrx"]
+[ext_resource type="Theme" uid="uid://bg6l6ggxcfvri" path="res://inventory_buttons.tres" id="5_q14hk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3wyvi"]
+texture = ExtResource("2_1weq8")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="Shop" type="Control" unique_id=2032211186]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="shop background" type="NinePatchRect" parent="." unique_id=1231209127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ibvro")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="ColorRect" type="ColorRect" parent="shop background" unique_id=1470215096]
+layout_mode = 0
+offset_left = 572.0
+offset_top = 15.0
+offset_right = 592.0
+offset_bottom = 633.0
+color = Color(0.41960785, 0.28627452, 0.043137256, 1)
+
+[node name="InventoryModelPreview" type="SubViewportContainer" parent="shop background" unique_id=840513217]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 28.0
+offset_right = 550.0
+offset_bottom = 622.0
+script = ExtResource("2_loqrx")
+metadata/_custom_type_script = "uid://bk0ahy473prra"
+
+[node name="PreviewViewport" type="SubViewport" parent="shop background/InventoryModelPreview" unique_id=1339679602]
+unique_name_in_owner = true
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(297, 500)
+render_target_update_mode = 4
+
+[node name="PreviewCamera" type="Camera3D" parent="shop background/InventoryModelPreview/PreviewViewport" unique_id=553784521]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 11)
+projection = 1
+size = 4.5
+
+[node name="PreviewPivot" type="Node3D" parent="shop background/InventoryModelPreview/PreviewViewport" unique_id=1098366295]
+unique_name_in_owner = true
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="shop background/InventoryModelPreview/PreviewViewport" unique_id=1707177071]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=807761419]
+layout_mode = 0
+offset_left = 630.0
+offset_top = 70.0
+offset_right = 1100.0
+offset_bottom = 619.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1174279104]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("3_loqrx")
+slot_count = 6
+
+[node name="ring" type="PanelContainer" parent="ScrollContainer/VBoxContainer" unique_id=1242383314]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_3wyvi")
+
+[node name="equip" type="Button" parent="ScrollContainer/VBoxContainer/ring" unique_id=2014787457]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("5_q14hk")
+text = "equip"
+
+[node name="upgrade" type="Button" parent="ScrollContainer/VBoxContainer/ring/equip" unique_id=1285682172]
+layout_mode = 0
+offset_left = -94.0
+offset_right = -6.0
+offset_bottom = 48.0
+size_flags_horizontal = 8
+theme = ExtResource("5_q14hk")
+text = "upgrade"

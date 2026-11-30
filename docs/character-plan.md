@@ -275,8 +275,8 @@ Who calls it, all in `HealthComponent.take_damage()` except the shards:
 | Hit below the stance | White, 0.25 s |
 | A prop breaking (`PropDeath`, after `explode()`) | White, 0.25 s on the shards, replacing the red |
 
-Stance 0 means every hit staggers, so the player, bats and the training dummy always
-flash red. Only characters with a stance, such as the ghost (5), show white hits. The
+Stance 0 means every hit staggers, so the player and the training dummy always
+flash red. Every enemy has at least 1 stance, so hits below it show white. The
 colours and durations live in `HealthComponent`, so every character flashes the same;
 they move to the character if one ever needs its own.
 
@@ -295,8 +295,8 @@ not inventory items.
 | `attack_lifetime`, `attack_distance`, `attack_velocity` | How the attack moves |
 | `windup_time` | Seconds of wind-up before the strike, 0 for an instant player swing. Moved from the stats |
 | `recovery_time` | Seconds after an attack before the weapon can attack again: **the weapon's cooldown** (there is no separate `cooldown` field). Moved from the stats; replaces `Weapon.cooldown` |
-| `swing_texture`, `attack_tint` | Look |
-| `destroy_on_environment` | The attack is freed when it touches a wall or the floor, for ranged attacks |
+| `swing_frames`, `attack_tint` | Look |
+| `expire_on_walls` | The attack expires when its centre point meets a wall; on by default |
 | `strategies` | Attack strategies that belong to this weapon only |
 
 ### `WeaponComponent`
