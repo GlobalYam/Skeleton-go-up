@@ -1,5 +1,16 @@
 [gd_scene format=3 uid="uid://flhve1ly83v7"]
 
 [ext_resource type="PackedScene" uid="uid://dg5f1pnmm1xl" path="res://Assets/3D/import/Gear/Shoes/chucks.glb" id="1_0auch"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_b26b0"]
+[ext_resource type="Texture2D" uid="uid://rrv6i5wftamq" path="res://Assets/3D/import/Gear/Shoes/chucks_chucks_BaseColor.png" id="3_lg2cm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tpxpr"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_b26b0")
+shader_parameter/albedo_texture = ExtResource("3_lg2cm")
 
 [node name="chucks" unique_id=29906714 instance=ExtResource("1_0auch")]
+
+[node name="Chucks" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(2110979163) index="0" unique_id=1131361579]
+material_override = SubResource("ShaderMaterial_tpxpr")

@@ -1,11 +1,22 @@
 [gd_scene format=3 uid="uid://l4iu54eid2hw"]
 
 [ext_resource type="PackedScene" uid="uid://dq5okmmjnnugp" path="res://Assets/3D/import/Gear/Hats/strawhat.glb" id="1_7r7ga"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_s7tnp"]
+[ext_resource type="Texture2D" uid="uid://ckniduyai5jyf" path="res://Assets/3D/import/Gear/Hats/strawhat_Strawhat_BaseColor.png" id="3_s4kwr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l8rxi"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_s7tnp")
+shader_parameter/albedo_texture = ExtResource("3_s4kwr")
 
 [node name="strawhat2" unique_id=1070852229 instance=ExtResource("1_7r7ga")]
 
-[node name="Top" type="Node3D" parent="strawhat" parent_id_path=PackedInt32Array(1534948436) index="0" unique_id=1528661992]
+[node name="strawhat" parent="." index="0" unique_id=1534948436]
+material_override = SubResource("ShaderMaterial_l8rxi")
+
+[node name="Top" type="Node3D" parent="strawhat" index="0" unique_id=1528661992]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 0.06569564, 0.01584363)
 
-[node name="Bottom" type="Node3D" parent="strawhat" parent_id_path=PackedInt32Array(1534948436) index="1" unique_id=1020301645]
+[node name="Bottom" type="Node3D" parent="strawhat" index="1" unique_id=1020301645]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, -0.05333805, -0.016403615)

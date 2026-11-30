@@ -1,11 +1,22 @@
 [gd_scene format=3 uid="uid://tn42tbon84f"]
 
 [ext_resource type="PackedScene" uid="uid://cjul2l8ecpu33" path="res://Assets/3D/import/Gear/Hats/hat_pirate.glb" id="1_53yfs"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_w2odk"]
+[ext_resource type="Texture2D" uid="uid://bl0r6ugsoq6j2" path="res://Assets/3D/import/Gear/Hats/hat_pirate_hat_pirate_c.png" id="3_us7gw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vorao"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_w2odk")
+shader_parameter/albedo_texture = ExtResource("3_us7gw")
 
 [node name="hat_pirate2" unique_id=414970907 instance=ExtResource("1_53yfs")]
 
-[node name="Top" type="Node3D" parent="hat_pirate" parent_id_path=PackedInt32Array(318015006) index="0" unique_id=286626046]
+[node name="hat_pirate" parent="." index="0" unique_id=1932670164]
+material_override = SubResource("ShaderMaterial_vorao")
+
+[node name="Top" type="Node3D" parent="hat_pirate" index="0" unique_id=286626046]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 1.7327862, 0.0019732416)
 
-[node name="Bottom" type="Node3D" parent="hat_pirate" parent_id_path=PackedInt32Array(318015006) index="1" unique_id=668997688]
+[node name="Bottom" type="Node3D" parent="hat_pirate" index="1" unique_id=668997688]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.20951508, -3.7252903e-09, 0, 3.7252903e-09, 0.20951508, 0, 1.6145934, 0.0019732416)

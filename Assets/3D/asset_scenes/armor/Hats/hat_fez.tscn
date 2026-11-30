@@ -1,6 +1,13 @@
 [gd_scene format=4 uid="uid://m1rj2riqi330"]
 
 [ext_resource type="Texture2D" uid="uid://baakqjh3ab006" path="res://Assets/3D/import/Gear/Hats/fez_Fez_BaseColor.png" id="1_aq3c0"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_cg415"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ntym4"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_cg415")
+shader_parameter/albedo_texture = ExtResource("1_aq3c0")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qpjwd"]
 resource_name = "Fez"
@@ -48,6 +55,7 @@ shadow_mesh = SubResource("ArrayMesh_qbf54")
 
 [node name="fez" type="MeshInstance3D" parent="." unique_id=640963899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62426, -0.019509)
+material_override = SubResource("ShaderMaterial_ntym4")
 mesh = SubResource("ArrayMesh_d1jl6")
 
 [node name="Top" type="Node3D" parent="fez" unique_id=354576387]

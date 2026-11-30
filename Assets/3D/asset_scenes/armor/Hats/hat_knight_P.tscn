@@ -1,7 +1,14 @@
 [gd_scene format=4 uid="uid://cygf0fdf82dnw"]
 
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_4xb64"]
 [ext_resource type="Texture2D" uid="uid://v0w7rn8laa8n" path="res://Assets/3D/import/Gear/Hats/knighthelm/knighthel_helmet_r_BaseColor.png" id="1_24v2b"]
 [ext_resource type="Texture2D" uid="uid://geokhv7wf3hy" path="res://Assets/3D/import/Gear/Hats/knighthelm/helmet_p_BaseColor.png" id="2_xefll"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_whu6y"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_4xb64")
+shader_parameter/albedo_texture = ExtResource("2_xefll")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kxpxb"]
 resource_name = "helmet"
@@ -45,23 +52,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_j2t16")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6yvk"]
-transparency = 2
-alpha_scissor_threshold = 0.3
-alpha_antialiasing_mode = 0
-cull_mode = 2
-shading_mode = 0
-specular_mode = 2
-albedo_texture = ExtResource("2_xefll")
-texture_filter = 2
-
 [node name="knighthelm" type="Node3D" unique_id=1327412599]
 
 [node name="knighthel" type="Node3D" parent="." unique_id=2049935040]
 
 [node name="knighthelm" type="MeshInstance3D" parent="knighthel" unique_id=1280654705]
+material_override = SubResource("ShaderMaterial_whu6y")
 mesh = SubResource("ArrayMesh_pb6ti")
-surface_material_override/0 = SubResource("StandardMaterial3D_o6yvk")
 
 [node name="Top" type="Node3D" parent="knighthel" unique_id=1912536971]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.8680215, 0)

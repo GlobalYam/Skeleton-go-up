@@ -1,6 +1,13 @@
 [gd_scene format=4 uid="uid://dtqo4x5pofaev"]
 
 [ext_resource type="Texture2D" uid="uid://bc0dipomto0fh" path="res://Assets/3D/import/Gear/Hats/riding_helmet_variations/biking_helmet_var4_BaseColor.png" id="1_e1flr"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_fnw77"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0btcd"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_fnw77")
+shader_parameter/albedo_texture = ExtResource("1_e1flr")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_88jaa"]
 
@@ -36,19 +43,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_mw85g")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fp2mx"]
-cull_mode = 2
-diffuse_mode = 3
-albedo_texture = ExtResource("1_e1flr")
-texture_filter = 2
-
 [node name="biking_helmet" type="Node3D" unique_id=354579660]
 
 [node name="hat_biking_helmet" type="Node3D" parent="." unique_id=1867652542]
 
 [node name="helmet" type="MeshInstance3D" parent="hat_biking_helmet" unique_id=1452932442]
+material_override = SubResource("ShaderMaterial_0btcd")
 mesh = SubResource("ArrayMesh_y4ijv")
-surface_material_override/0 = SubResource("StandardMaterial3D_fp2mx")
 
 [node name="Top" type="Node3D" parent="hat_biking_helmet" unique_id=1512805404]
 transform = Transform3D(0.2095151, 0, 0, 0, 0.2095151, 0, 0, 0, 0.2095151, 0, 1.7307439, 0)
