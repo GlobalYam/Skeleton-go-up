@@ -1,8 +1,10 @@
 class_name HUD
 extends Control
 
-# The health bar's authored height. Its rounded end cap is one height wide.
+# The health bar's authored height.
 const BAR_HEIGHT := 52.0
+# Width taken by the two bone ends at the scene's bone size and gaps.
+const END_RESERVE := 48.0
 # The bar grows one cell per HP until this value, then keeps its half-screen length.
 const HP_AT_HALF_SCREEN := 15.0
 
@@ -92,14 +94,16 @@ func _refresh_bar_geometry(maximum: float) -> void:
 	health_bar.custom_minimum_size = Vector2(width, BAR_HEIGHT)
 	# A NinePatch cell cannot be narrower than its patch margins. Keep the left
 	# bracket at its authored 20 px while there is room, then shrink it.
-	var cell_width := (width - BAR_HEIGHT) / maxf(ceilf(maximum), 1.0)
+	# The first and last HP are the bone caps; the middle cells carry the rest.
+	var middle_count := maxf(ceilf(maximum) - 2.0, 1.0)
+	var cell_width := (width - END_RESERVE) / middle_count
 	health_bar.cap_left = clampi(int(cell_width) - 6, 4, 20)
 
 ## Grows one cell width per HP until 15 HP, then stops at half the screen.
 func _bar_width(maximum: float) -> float:
 	var half_width := get_viewport_rect().size.x * 0.5
 	var growth := clampf(maximum / HP_AT_HALF_SCREEN, 0.0, 1.0)
-	return BAR_HEIGHT + growth * (half_width - BAR_HEIGHT)
+	return END_RESERVE + growth * (half_width - END_RESERVE)
 
 func _on_viewport_size_changed() -> void:
 	if _bar_max_health > 0.0:

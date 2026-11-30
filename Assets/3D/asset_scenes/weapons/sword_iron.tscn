@@ -5,3 +5,5 @@
 [node name="sword_iron" type="Node3D" unique_id=566647703]
 
 [node name="sword_iron" parent="." unique_id=2138316487 instance=ExtResource("1_ma52b")]
+
+[editable path="sword_iron"]
