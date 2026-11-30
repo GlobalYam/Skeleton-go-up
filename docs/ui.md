@@ -74,18 +74,33 @@ All button signals are connected in the scene file.
 
 `HUD` is a full-rect `Control` under `GameUI`.
 
-### Health bones
+### Health bar
+
+`Scenes/UI/Health_bar.tscn` is instanced as `HealthBar` under
+`HealthContainer/HealthHbox`. It is a `SegmentedHealthBar` (see
+`Scenes/UI/health_bar.gd`).
 
 - Redrawn on `HealthComponent.health_changed(current, max_health)`.
-- One bone icon per point of `ceil(max_health)`.
-- The icons are `TextureRect`s built at runtime from the full/broken bone
-  textures, cropped with an `AtlasTexture` to remove empty side padding.
-- For icon index `i`, `health_left = current - i`. If
-  `health_left < 0.5`, the broken bone is shown at 35% alpha; otherwise the full
-  bone is shown.
-- Fractional health therefore rounds visually to the nearest half bone.
-- The HBox grows and shrinks when max health changes. `HealthComponent` clamps
-  health to a lower max, but equipping a health item does not heal. See
+- One segment per HP (`hp_per_segment = 1`).
+- Bone icons from `Healt_points_full_bone.png` form the first and last health
+  caps; the middle cells are normal segments. The right bone switches to
+  `Healt_points_half_bone.png` whenever health is below max; at 0 HP both bones
+  are broken.
+- The bar grows one cell width per HP until 15 HP, reaching about half the
+  viewport width. Above 15 HP the length stays fixed and the extra HP becomes
+  more cells inside the same length.
+- The red fill runs halfway into each bone cap. At full HP it reaches the
+  centre of the right bone; below full HP it stops at the last filled cell, and
+  the broken right bone signals the missing health.
+- There is no separate rounded end cap, so one point of damage empties exactly
+  one cell (the last middle cell or the right bone cap).
+- `HUD._bar_width()` implements that growth. `HUD._refresh_bar_geometry()` also
+  lowers `cap_left` when the cells get narrow, so the NinePatch pieces do not
+  overlap.
+- Width is recalculated when the viewport resizes.
+- The fill slides to a new value over `drain_time` (0.5 s in the scene).
+- `HealthComponent` clamps health to a lower max, but equipping a health item
+  does not heal. See
   [NP-031](known-problems.md#np-031-changing-max-health-does-not-heal).
 
 ### Cash and interaction

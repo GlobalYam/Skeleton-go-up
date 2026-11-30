@@ -16,7 +16,6 @@ var enemies_killed_dict: Dictionary = {}
 
 func _ready() -> void:
 	#Spawn the player
-	print("monke: ", player_scene)
 	if player_scene != null:
 		player = player_scene.instantiate() as Player
 		add_child(player)

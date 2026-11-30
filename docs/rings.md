@@ -144,7 +144,7 @@ Ring of Greed: `base_price` 10, `price_growth` 1.5 (10, 15, 22, 34, 51, 76, ...)
 | # | Ring | Effect per level | Code it needs |
 | --- | --- | --- | --- |
 | 1 | Ring of Strength | `attack` +1 | None |
-| 2 | Ring of Vitality | `max_health` +1 | None (see [HUD bones](#7-known-limits)) |
+| 2 | Ring of Vitality | `max_health` +1 | None (see [HUD health bar](#7-known-limits)) |
 | 3 | Ring of Dexterity | `attack_speed` +5 (%) | The weapon cooldown reads it |
 | 4 | Ring of Haste | `move_speed` +0.5 | None |
 | 5 | Ring of Greed | `cash_gain` +1 (flat cash per kill) | `Player.earn_cash`, built |
@@ -273,8 +273,10 @@ It is built on `RingComponent` and `RingData` as they are; only the UI changes.
 
 ## 7. Known limits
 
-- **HUD bones.** The HUD draws one bone per point of max health, so high Vitality
-  levels overflow it. It needs a number past some count of bones.
+- **HUD health bar.** The bar draws one segment per point of max health. It
+  grows until 15 HP (about half the screen) and then adds cells inside that
+  length, so high Vitality no longer overflows it sideways, but the cells become
+  very thin past roughly 30 HP. It may need grouping or a number past that point.
 - **Uncapped move speed** eventually outruns physics and the camera. A cap or soft
   cap comes after playtesting.
 - **Uncapped attack speed** is held at `min_cooldown` (0.1 s).

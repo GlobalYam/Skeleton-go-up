@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dcj4mknrln7xj" path="res://Assets/3D/asset_scenes/armor/Shoes/shoes_boots.tscn" id="2_07wy6"]
 [ext_resource type="Texture2D" uid="uid://dtojyjl7enxpo" path="res://Assets/2D/UI/ItemIcons/shoes2.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_07wy6"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_pg6be"]
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="buff_data"]
 [ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="on_hit_buff"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]

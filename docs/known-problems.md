@@ -787,14 +787,14 @@ after every stat rebuild, so unequipping no longer leaves health above the
 maximum. Equipping still does not heal.
 
 - Equipping +2 max health while at full health leaves current health unchanged,
-  so the HUD immediately shows two lost bones.
-- The HUD rebuilds its bone count but does not adjust health.
+  so the HUD immediately shows two missing segments.
+- The HUD rebuilds its segment count but does not adjust health.
 
 **Impact:** Health items feel like they damage the player on equip. Health can be
 at a lower value than the new maximum.
 
 **Workaround:** Unequip health items only when already missing health, or accept
-the lost bones.
+the missing segments.
 
 **Related:** [NP-015](#np-015-only-four-player-stats-affect-gameplay),
 [Save and stats](save-and-stats.md).

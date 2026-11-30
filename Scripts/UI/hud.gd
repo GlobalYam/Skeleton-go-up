@@ -1,26 +1,25 @@
 class_name HUD
 extends Control
 
-const FULL_BONE = preload("res://Assets/2D/UI/Healt_points_full_bone.png")
-const BROKEN_BONE = preload("res://Assets/2D/UI/Healt_points_half_bone.png")
-# How see-through a lost bone is, so lost health reads at a glance
-const LOST_BONE_ALPHA := 0.35
-# The bones only fill the middle of their 64x64 images, the empty sides are cut off so the icons sit close together
-const HEALTH_BONE_REGION := Rect2(16, 3, 30, 57)
-
 @onready var player: Player = get_tree().get_first_node_in_group("player")
-@onready var health_hbox: HBoxContainer = $HealthContainer/HealthHbox
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var interaction_prompt: InteractionPrompt = $InteractionPrompt
 @onready var cash_label: Label = $VBoxContainer/CashLabel
 @onready var floor_label: Label = $VBoxContainer/FloorLabel
 @onready var room_label: Label = $VBoxContainer/RoomLabel
 
+@onready var health_bar_end: TextureRect = %HealthBarEnd
+@onready var health_bar_segments: HBoxContainer = %HealthBarSegments
+@export var health_bar_segment: PackedScene
+## Seconds the fill takes to slide to a new health value. 0 snaps instantly.
+@export var fill_animation_time := 0.35
+
 var player_stats: StatsComponent
 var player_health: HealthComponent
-@onready var full_bone := _bone_texture(FULL_BONE)
-@onready var broken_bone := _bone_texture(BROKEN_BONE)
 var inventory_manager: InventoryManager
+# What the bar currently draws. Tweened toward the real health after a change.
+var _shown_health := -1.0
+var _fill_tween: Tween
 
 
 func _ready() -> void:
@@ -34,6 +33,7 @@ func _ready() -> void:
 		inventory_manager = player.inventory_manager
 		# Fires when the player's health or max health changes
 		player_health.health_changed.connect(update_health)
+		# Snap the first value instead of animating from the scene placeholder.
 		update_health(player_health.current_health, player_stats.total.max_health)
 		RunManager.floor_changed.connect(update_floor)
 		update_floor()
@@ -73,30 +73,54 @@ func update_room(_data = null) -> void:
 	else:
 		room_label.text = "Room: %d/%d" % [RunManager.current_depth, RunManager.generation.rooms_per_floor]
 
-## One bone per point of max health: whole while the player has it, broken and faded once it is lost
+## One segment per HP. The last HP is the rounded end piece. Every normal fill
+## starts 6 px into its segment, so a filled HP reaches 6 px into the next one.
 func update_health(current: float, maximum: float) -> void:
-	var max_health := ceili(maximum)
-	while health_hbox.get_child_count() < max_health:
-		var new_health_icon = TextureRect.new()
-		# Pixel art: shown at its own size and unfiltered so it stays sharp
-		new_health_icon.stretch_mode = TextureRect.STRETCH_KEEP
-		new_health_icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		new_health_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		health_hbox.add_child(new_health_icon)
-	while health_hbox.get_child_count() > max_health:
-		var extra_icon := health_hbox.get_child(-1)
-		health_hbox.remove_child(extra_icon)
-		extra_icon.queue_free()
-	
-	for i in health_hbox.get_child_count():
-		var icon := health_hbox.get_child(i) as TextureRect
-		var health_left := current - i
-		var is_lost := health_left < 0.5
-		icon.texture = broken_bone if is_lost else full_bone
-		icon.modulate.a = LOST_BONE_ALPHA if is_lost else 1.0
+	_sync_segment_count(maximum)
+	var target := clampf(current, 0.0, maxf(maximum, 0.0))
 
-func _bone_texture(image: Texture2D) -> AtlasTexture:
-	var bone := AtlasTexture.new()
-	bone.atlas = image
-	bone.region = HEALTH_BONE_REGION
-	return bone
+	# The first value snaps, so loading a save does not animate up from empty.
+	if _shown_health < 0.0 or fill_animation_time <= 0.0:
+		_set_shown_health(target)
+		return
+	if is_equal_approx(_shown_health, target):
+		_apply_health_fill()
+		return
+
+	if _fill_tween and _fill_tween.is_valid():
+		_fill_tween.kill()
+	_fill_tween = create_tween()
+	_fill_tween.tween_method(_set_shown_health, _shown_health, target, fill_animation_time)
+
+## Rebuilds the frame row only when max health changes. The end piece is separate,
+## so there is one normal segment for every HP except the last.
+func _sync_segment_count(maximum: float) -> void:
+	var wanted := maxi(ceili(maximum) - 1, 0)
+	while health_bar_segments.get_child_count() < wanted:
+		var segment: NinePatchRect = health_bar_segment.instantiate() as NinePatchRect
+		health_bar_segments.add_child(segment)
+	while health_bar_segments.get_child_count() > wanted:
+		var last := health_bar_segments.get_child(health_bar_segments.get_child_count() - 1)
+		health_bar_segments.remove_child(last)
+		last.queue_free()
+
+func _set_shown_health(value: float) -> void:
+	_shown_health = value
+	_apply_health_fill()
+
+## Each fill covers one HP, so the shown health maps directly to its scale. A
+## fill starts at the segment's 6 px offset and drains toward that left edge.
+func _apply_health_fill() -> void:
+	var segment_count := health_bar_segments.get_child_count()
+	for i in segment_count:
+		var fill := health_bar_segments.get_child(i).get_node_or_null("Fill") as CanvasItem
+		if fill:
+			_set_fill_amount(fill, clampf(_shown_health - float(i), 0.0, 1.0))
+
+	var end_fill := health_bar_end.get_node_or_null("Fill") as CanvasItem
+	if end_fill:
+		_set_fill_amount(end_fill, clampf(_shown_health - float(segment_count), 0.0, 1.0))
+
+func _set_fill_amount(fill: CanvasItem, amount: float) -> void:
+	fill.visible = amount > 0.0
+	fill.scale.x = amount
