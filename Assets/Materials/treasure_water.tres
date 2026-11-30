@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b3dryjfatmojw" path="res://Assets/3D/import/water_shader/placeholder_water_c.png" id="1_108qo"]
 [ext_resource type="Texture2D" uid="uid://c1fuwcrrcjkrk" path="res://Assets/3D/import/water_shader/noise_clouds.png" id="2_076mj"]
-[ext_resource type="Texture2D" uid="uid://bro37owujrcjy" path="res://Assets/3D/import/water_shader/flowmap_combat2.png" id="3_ito85"]
+[ext_resource type="Texture2D" uid="uid://dplaub5pgtcow" path="res://Assets/3D/import/water_shader/flowmap_treasure.png" id="3_2x5aw"]
 
 [sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_0cjoe"]
 operator = 2
@@ -123,8 +123,8 @@ constant = 1.0
 [sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_g4l20"]
 constant = 2.0
 
-[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_bb6tv"]
-texture = ExtResource("3_ito85")
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_2x5aw"]
+texture = ExtResource("3_2x5aw")
 
 [sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_g4l20"]
 output_port_for_preview = 0
@@ -369,6 +369,6 @@ nodes/fragment/195/node = SubResource("VisualShaderNodeFloatConstant_mfa4l")
 nodes/fragment/195/position = Vector2(1346.6666, -66.666664)
 nodes/fragment/196/node = SubResource("VisualShaderNodeFloatConstant_g4l20")
 nodes/fragment/196/position = Vector2(1533.3334, -973.3333)
-nodes/fragment/198/node = SubResource("VisualShaderNodeTexture_bb6tv")
-nodes/fragment/198/position = Vector2(-2293.3333, -1573.3334)
-nodes/fragment/connections = PackedInt32Array(52, 0, 53, 0, 53, 0, 54, 0, 63, 0, 64, 0, 64, 0, 65, 0, 69, 0, 70, 0, 71, 0, 69, 1, 71, 0, 63, 1, 55, 0, 75, 0, 75, 0, 76, 0, 75, 1, 77, 0, 77, 0, 76, 1, 80, 0, 74, 1, 54, 0, 80, 0, 70, 0, 81, 0, 81, 0, 80, 1, 82, 0, 79, 1, 65, 0, 83, 0, 83, 0, 82, 1, 54, 0, 82, 0, 62, 0, 84, 0, 84, 0, 63, 0, 84, 0, 69, 0, 84, 0, 93, 0, 71, 0, 94, 0, 93, 0, 95, 0, 94, 0, 95, 1, 95, 0, 97, 0, 97, 0, 98, 0, 98, 0, 99, 0, 51, 0, 52, 0, 76, 0, 114, 0, 114, 0, 74, 0, 114, 0, 79, 0, 117, 0, 118, 0, 118, 2, 119, 0, 124, 0, 125, 0, 136, 0, 138, 1, 138, 0, 137, 0, 139, 0, 138, 0, 140, 0, 139, 0, 141, 0, 140, 0, 142, 0, 141, 0, 119, 0, 142, 1, 143, 0, 141, 1, 144, 0, 143, 0, 144, 0, 140, 1, 125, 1, 144, 0, 151, 0, 54, 1, 79, 0, 152, 0, 74, 0, 153, 0, 152, 0, 154, 1, 154, 0, 113, 1, 74, 0, 155, 0, 79, 0, 156, 0, 155, 0, 157, 0, 156, 0, 157, 1, 157, 0, 113, 0, 165, 0, 142, 0, 99, 0, 154, 2, 99, 0, 157, 2, 165, 0, 175, 0, 119, 0, 175, 1, 175, 0, 176, 2, 113, 0, 178, 0, 153, 0, 154, 0, 187, 0, 181, 2, 180, 0, 187, 1, 181, 0, 188, 0, 188, 0, 182, 2, 188, 0, 178, 2, 185, 0, 189, 0, 189, 0, 180, 0, 84, 0, 190, 0, 176, 0, 177, 0, 137, 0, 194, 0, 194, 0, 182, 0, 195, 0, 194, 2, 177, 0, 181, 0, 190, 0, 189, 2, 196, 0, 187, 2, 198, 0, 51, 1, 178, 0, 0, 0, 182, 0, 0, 1)
+nodes/fragment/197/node = SubResource("VisualShaderNodeTexture_2x5aw")
+nodes/fragment/197/position = Vector2(-2264.3025, -1529.1703)
+nodes/fragment/connections = PackedInt32Array(52, 0, 53, 0, 53, 0, 54, 0, 63, 0, 64, 0, 64, 0, 65, 0, 69, 0, 70, 0, 71, 0, 69, 1, 71, 0, 63, 1, 55, 0, 75, 0, 75, 0, 76, 0, 75, 1, 77, 0, 77, 0, 76, 1, 80, 0, 74, 1, 54, 0, 80, 0, 70, 0, 81, 0, 81, 0, 80, 1, 82, 0, 79, 1, 65, 0, 83, 0, 83, 0, 82, 1, 54, 0, 82, 0, 62, 0, 84, 0, 84, 0, 63, 0, 84, 0, 69, 0, 84, 0, 93, 0, 71, 0, 94, 0, 93, 0, 95, 0, 94, 0, 95, 1, 95, 0, 97, 0, 97, 0, 98, 0, 98, 0, 99, 0, 51, 0, 52, 0, 76, 0, 114, 0, 114, 0, 74, 0, 114, 0, 79, 0, 117, 0, 118, 0, 118, 2, 119, 0, 124, 0, 125, 0, 136, 0, 138, 1, 138, 0, 137, 0, 139, 0, 138, 0, 140, 0, 139, 0, 141, 0, 140, 0, 142, 0, 141, 0, 119, 0, 142, 1, 143, 0, 141, 1, 144, 0, 143, 0, 144, 0, 140, 1, 125, 1, 144, 0, 151, 0, 54, 1, 79, 0, 152, 0, 74, 0, 153, 0, 152, 0, 154, 1, 154, 0, 113, 1, 74, 0, 155, 0, 79, 0, 156, 0, 155, 0, 157, 0, 156, 0, 157, 1, 157, 0, 113, 0, 165, 0, 142, 0, 99, 0, 154, 2, 99, 0, 157, 2, 165, 0, 175, 0, 119, 0, 175, 1, 175, 0, 176, 2, 113, 0, 178, 0, 153, 0, 154, 0, 187, 0, 181, 2, 180, 0, 187, 1, 181, 0, 188, 0, 188, 0, 182, 2, 188, 0, 178, 2, 185, 0, 189, 0, 189, 0, 180, 0, 84, 0, 190, 0, 176, 0, 177, 0, 137, 0, 194, 0, 194, 0, 182, 0, 195, 0, 194, 2, 177, 0, 181, 0, 190, 0, 189, 2, 196, 0, 187, 2, 178, 0, 0, 0, 182, 0, 0, 1, 197, 0, 51, 1)
