@@ -1,6 +1,8 @@
 #This shit is Gemini, but unrelated to the actual game so its fine
 extends CanvasLayer
 
+const DEBUG_CASH := 9999
+
 @export var log_duration: float = 5.0 # How long a message stays on screen
 
 # Array to hold our log entries: [{ "text": "Hello", "expires_at": 12450 }, ...]
@@ -19,6 +21,16 @@ func _input(event: InputEvent) -> void:
 	elif visible and event is InputEventKey and event.pressed and not event.echo \
 			and event.physical_keycode == KEY_P:
 		reset_save()
+	# C while the debug menu is open: free cash
+	elif visible and event is InputEventKey and event.pressed and not event.echo \
+			and event.physical_keycode == KEY_C:
+		give_cash()
+
+## Gives the player DEBUG_CASH, as if it was picked up. It is the player's real cash, so it is saved
+func give_cash() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player != null and player.has_method("add_cash"):
+		player.call("add_cash", DEBUG_CASH)
 
 ## Deletes save slot 1 and restarts from the hub as a new player. Clears the run without saving it,
 ## unlike RunManager.end_run(), so the old progress still in memory is not written back

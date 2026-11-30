@@ -275,8 +275,8 @@ Who calls it, all in `HealthComponent.take_damage()` except the shards:
 | Hit below the stance | White, 0.25 s |
 | A prop breaking (`PropDeath`, after `explode()`) | White, 0.25 s on the shards, replacing the red |
 
-Stance 0 means every hit staggers, so the player, bats and the training dummy always
-flash red. Only characters with a stance, such as the ghost (5), show white hits. The
+Stance 0 means every hit staggers, so the player and the training dummy always
+flash red. Every enemy has at least 1 stance, so hits below it show white. The
 colours and durations live in `HealthComponent`, so every character flashes the same;
 they move to the character if one ever needs its own.
 

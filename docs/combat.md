@@ -308,7 +308,9 @@ damage points before it staggers. It is a stat, so strategies can change it:
   accumulator resets.
 - A killing hit sends `died` instead.
 
-The player and the bat have the default `stance = 0.0` (every hit staggers).
+The player has the default `stance = 0.0`: every hit staggers, even one with a stance
+multiplier of 0. Every enemy has at least 1, so a hit that should not stagger, such as
+a `DamageCircle` tick, does not. The bat, wizard and walking gargoyle have 1.
 `ghost_stats.tres` sets `stance = 5.0` (five damage before it staggers). A
 stance-absorbed hit does **not** trigger hit stop.
 

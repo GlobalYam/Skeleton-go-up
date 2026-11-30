@@ -76,7 +76,7 @@ counts as the ghost's unarmed attack for now), see [Combat](combat.md#weapons). 
 | `crit_multi` | 1.5 | No |
 | `iframes` | 10 | No |
 | `life_steal` | 0 | No |
-| `stance` | 0 (default) | Yes, every hit staggers |
+| `stance` | 1.0 | Yes, every hit of 1 damage or more staggers |
 
 ### Ghost
 
@@ -93,7 +93,7 @@ counts as the ghost's unarmed attack for now), see [Combat](combat.md#weapons). 
 | weapon `attack_distance` | 3.0 (`ghost_unarmed.tres`) | Yes |
 | weapon `attack_velocity` | 1.5 (`ghost_unarmed.tres`) | Yes |
 
-The bat uses the defaults `stance = 0.0`, `cash_reward = 1`, and
+The bat uses `stance = 1.0`, the default `cash_reward = 1`, and
 `despawn_time = 1.5`. Its scene overrides the hurt state's `stun_time` to 0.15;
 the ghost uses the default 1.0.
 

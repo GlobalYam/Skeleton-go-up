@@ -21,6 +21,11 @@ func _ready() -> void:
 	add_child(timer)
 	timer.start()
 
+	# A dead holder stops damaging, and its tipped-over body does not tip the visual
+	var holder_health := HealthComponent.find_on(get_parent())
+	if holder_health != null:
+		holder_health.died.connect(queue_free)
+
 	if effect_scene != null:
 		var effect := effect_scene.instantiate() as Node3D
 		if effect == null:
@@ -32,7 +37,16 @@ func _ready() -> void:
 				var emitter := effect as ParticleEmitter
 				emitter.area_radius = radius
 				emitter.apply_area()
+			_fit_meshes(effect)
 			add_child(effect)
+
+
+## Scales the effect's meshes, such as the ring outline, so they reach out to radius
+func _fit_meshes(effect: Node3D) -> void:
+	for mesh: MeshInstance3D in effect.find_children("*", "MeshInstance3D", true, false):
+		var mesh_radius := mesh.get_aabb().size.x / 2.0
+		if mesh_radius > 0.0:
+			mesh.scale = Vector3(radius / mesh_radius, 1.0, radius / mesh_radius)
 
 
 func _tick() -> void:
