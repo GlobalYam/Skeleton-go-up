@@ -1,15 +1,7 @@
 class_name HUD
 extends Control
 
-# The health bar's authored height.
-const BAR_HEIGHT := 52.0
-# Width taken by the two bone ends at the scene's bone size and gaps.
-const END_RESERVE := 48.0
-# The bar grows one cell per HP until this value, then keeps its half-screen length.
-const HP_AT_HALF_SCREEN := 15.0
-
 @onready var player: Player = get_tree().get_first_node_in_group("player")
-#@onready var health_bar: SegmentedHealthBar = $HealthContainer/HealthHbox/HealthBar
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var interaction_prompt: InteractionPrompt = $InteractionPrompt
 @onready var cash_label: Label = $VBoxContainer/CashLabel
@@ -23,8 +15,6 @@ const HP_AT_HALF_SCREEN := 15.0
 var player_stats: StatsComponent
 var player_health: HealthComponent
 var inventory_manager: InventoryManager
-# Last max health the bar was built for. Max HP changes are rare.
-var _bar_max_health := -1.0
 
 
 func _ready() -> void:
@@ -78,18 +68,33 @@ func update_room(_data = null) -> void:
 	else:
 		room_label.text = "Room: %d/%d" % [RunManager.current_depth, RunManager.generation.rooms_per_floor]
 
-## One segment per HP. The bar grows with max health until 15 HP, then keeps its
-## half-screen length and divides that length into more segments.
+## One segment per HP. The last HP is the rounded end piece. Every normal fill
+## starts 6 px into its segment, so a filled HP reaches 6 px into the next one.
 func update_health(current: float, maximum: float) -> void:
-	if maximum <= 1.0 or is_equal_approx(float(health_bar_segments.get_children().size()), maximum - 1.0):
-		return
-	
-	# Adding segments
-	for i: float in (maximum - 1.0) - float(health_bar_segments.get_children().size()) :
+	_sync_segment_count(maximum)
+	_update_health_fill(current)
+
+## Rebuilds the frame row only when max health changes. The end piece is separate,
+## so there is one normal segment for every HP except the last.
+func _sync_segment_count(maximum: float) -> void:
+	var wanted := maxi(ceili(maximum) - 1, 0)
+	while health_bar_segments.get_child_count() < wanted:
 		var segment: NinePatchRect = health_bar_segment.instantiate() as NinePatchRect
 		health_bar_segments.add_child(segment)
-	# Remove segments
-	for child in health_bar_segments.get_children():
-		if not is_equal_approx(float(health_bar_segments.get_children().size()), maximum - 1.0):
-			child.reparent(get_tree().root)
-			child.queue_free()
+	while health_bar_segments.get_child_count() > wanted:
+		var last := health_bar_segments.get_child(health_bar_segments.get_child_count() - 1)
+		health_bar_segments.remove_child(last)
+		last.queue_free()
+
+## The fill is one texture per HP, hidden while that HP is missing. A partial
+## HP still keeps its segment lit, so the bar only empties at 0.
+func _update_health_fill(current: float) -> void:
+	var filled := ceili(maxf(current, 0.0))
+	for i in health_bar_segments.get_child_count():
+		var fill := health_bar_segments.get_child(i).get_node_or_null("Fill") as CanvasItem
+		if fill:
+			fill.visible = i < filled
+
+	var end_fill := health_bar_end.get_node_or_null("Fill") as CanvasItem
+	if end_fill:
+		end_fill.visible = filled > health_bar_segments.get_child_count()

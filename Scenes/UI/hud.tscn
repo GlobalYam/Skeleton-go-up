@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b3pyssc0pe7qo" path="res://Scenes/UI/health_bar_segment.tscn" id="3_7wqu8"]
 [ext_resource type="PackedScene" uid="uid://c05ljphgfcykg" path="res://Scenes/UI/interaction_prompt.tscn" id="3_prompt"]
 [ext_resource type="Texture2D" uid="uid://b7vb842kiagqi" path="res://Assets/2D/UI/health_bar/segments_end.png" id="4_fqivn"]
+[ext_resource type="Texture2D" uid="uid://ph7gvapt46ww" path="res://Assets/2D/UI/health_bar/red_end.png" id="5_fill_end"]
 
 [node name="HUD" type="Control" unique_id=220481641]
 layout_mode = 3
@@ -49,6 +50,17 @@ theme_override_constants/separation = 0
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("4_fqivn")
+
+[node name="Fill" type="TextureRect" parent="HealthContainer/HealthHbox/HealthBarEnd" unique_id=1986312745]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_fill_end")
 
 [node name="InteractIcon" type="MarginContainer" parent="." unique_id=1103332927]
 visible = false
