@@ -27,7 +27,6 @@ var can_attack: bool = true
 
 #dash_cooldown temporarily here. Should be moved to stats
 var dash_cooldown: float = 0.0
-var dash_cooldown_base: float
 
 func _ready() -> void:
 	inventory_manager.stats_changed.connect(_on_inventory_changed)
@@ -44,10 +43,13 @@ func get_input() -> Vector3:
 ## Turns the model to face the cursor, or screen_pos. Called every frame by the idle and move states,
 ## so the player always looks where it aims, whichever way it walks
 func face_aim(screen_pos := get_viewport().get_mouse_position()) -> void:
-	var aim := get_aim_direction(screen_pos)
+	face_direction(get_aim_direction(screen_pos))
+
+## Turns the model to face a world-space direction. The dash state faces the way it dashes
+func face_direction(direction: Vector3) -> void:
 	# The model's front is +Z, and look_at points -Z at the target, so it looks away from it.
 	# Looking from the model's own height keeps it from tilting
-	skeleton.look_at(skeleton.global_position - aim, Vector3.UP)
+	skeleton.look_at(skeleton.global_position - direction, Vector3.UP)
 
 ## Walks the player in the input direction. Called by the move state, and by the dash state as it ends.
 ## Does not turn the model: that is face_aim()

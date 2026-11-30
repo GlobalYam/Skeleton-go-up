@@ -3,39 +3,64 @@ class_name PlayerDash
 
 @onready var skeleton: Node3D = %PlayerModel
 
-## Speed added on top of the player's move speed while dashing
-@export var dash_bonus: float = 20
-@export var dash_time: float = 2
+## The dash speed is the player's move speed times this
+@export var dash_multiplier: float = 3
+## Metres every dash covers, whatever the move speed
+@export var dash_distance: float = 6
+## Seconds from the start of a dash until the next one, at base move speed.
+## A higher move speed shortens it, a lower one lengthens it
+@export var dash_cooldown: float = 0.5
 
-var dash_timer: float
+## How far the dash has gone by its own count, not measured, so dashing into a wall still ends it
+var dash_traveled: float
 var dash_direction: Vector3
 var dash_speed: float
 var player: Player
 
-## TODO: i-frames and passing through enemies
+## Attacks and enemies do not touch the player while dashing: collision layer 2 and mask 3 are off
 func enter():
 	player = get_parent().character
-	dash_timer = 0
-	player.dash_cooldown_base = player.dash_cooldown
-	player.dash_cooldown = 0.5
+	dash_traveled = 0
+	# Never 0 or less, which would make the dash endless
+	var move_speed := maxf(player.stats.total.move_speed, 1.0)
+	dash_speed = move_speed * dash_multiplier
+	var speed_up_ratio := move_speed / player.stats.base.move_speed
+	player.dash_cooldown = dash_cooldown / speed_up_ratio
+	
 	# The direction and speed are locked for the whole dash
 	dash_direction = player.get_input()
 	if dash_direction.is_zero_approx():
 		# The skeleton model's front is +Z
 		dash_direction = Vector3(skeleton.global_basis.z.x, 0, skeleton.global_basis.z.z).normalized()
-	dash_speed = player.stats.total.move_speed + dash_bonus
-	player.dash(dash_direction, dash_speed)
+	player.face_direction(dash_direction)
+	player.animation.set_dashing(true)
+	_step(get_physics_process_delta_time())
 	player.set_collision_layer_value(2, false)
 	player.set_collision_mask_value(3, false)
 
+## Also runs when the dash is cut short, for example by dying
+func exit():
+	player.animation.set_dashing(false)
+
 func physics_update(_delta: float):
-	dash_timer += 10 * _delta
-	skeleton.rotate_object_local(Vector3.UP, 20*_delta)
-	if dash_timer >= dash_time:
+	if dash_traveled >= dash_distance:
 		player.move()
 		if player.velocity == Vector3.ZERO:
 			state_transitioned.emit(self, "playeridle")
 		else:
 			state_transitioned.emit(self, "playermove")
 	else:
-		player.dash(dash_direction, dash_speed)
+		_step(_delta)
+
+## Moves the player one frame's worth of the dash. The last step is shortened to end exactly at dash_distance
+func _step(delta: float) -> void:
+	# Hit stop: no time passes, so nothing moves
+	if delta <= 0:
+		return
+	var step_distance := delta * dash_speed
+	if dash_traveled + step_distance >= dash_distance:
+		step_distance = dash_distance - dash_traveled
+		dash_traveled = dash_distance
+	else:
+		dash_traveled += step_distance
+	player.dash(dash_direction, step_distance / delta)

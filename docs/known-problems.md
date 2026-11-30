@@ -561,7 +561,7 @@ Rapid enemy hits can chain hurt states or kill almost instantly.
 | Severity | **Medium** |
 | Area | Player movement |
 | Evidence | **Reproduced** |
-| Status | Open |
+| Status | **Fixed** (2026-11-30): the dash has a fixed distance (`dash_distance`) instead of a timer |
 
 `PlayerDash.dash_time` is 2, but the timer advances by `10 * delta`:
 
