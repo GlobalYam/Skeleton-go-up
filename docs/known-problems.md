@@ -59,11 +59,11 @@ stable when linking to it.
 | Area | IDs |
 | --- | --- |
 | Runs and progression | [NP-001](#np-001-no-run-save-or-resume), [NP-002](#np-002-boss-repeats-forever-and-there-is-no-win-state), [NP-003](#np-003-most-run-rooms-are-empty), [NP-004](#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), [NP-039](#np-039-boss-elite-and-shop-rooms-have-no-encounters), [NP-040](#np-040-there-is-no-safe-way-to-leave-a-run), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-saving-has-no-run-checkpoint) |
-| Rooms and doors | [NP-006](#np-006-combat-room-05-has-only-one-door-marker), [NP-007](#np-007-room-choice-can-return-fewer-than-two-options), [NP-008](#np-008-combat-room-07-is-unreachable), [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one), [NP-036](#np-036-doors-spawned-on-the-player-do-not-activate-until-re-entered), [NP-037](#np-037-hub-door-target-data-is-ignored), [NP-038](#np-038-room-pool-has-an-inspector-scan-mismatch-and-includes-the-hub), [NP-048](#np-048-room-and-item-registry-order-is-filesystem-dependent), [NP-049](#np-049-navigation-is-baked-only-in-the-three-bat-rooms), [NP-050](#np-050-runmanager-contains-dead-state-and-a-dead-hub-check), [NP-060](#np-060-explicit-room-loot-selection-is-biased), [NP-061](#np-061-rooms-without-loot-warn-on-every-clear) |
-| Combat and stats | [NP-010](#np-010-enemies-use-the-world-layer), [NP-011](#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames), [NP-012](#np-012-dash-lasts-about-02-seconds), [NP-013](#np-013-player-animation-playback-is-absent), [NP-014](#np-014-weapondata-is-unused), [NP-015](#np-015-only-four-player-stats-affect-gameplay), [NP-016](#np-016-attacks-can-damage-unintended-characters), [NP-020](#np-020-attack-and-despawn-timers-expire-while-paused), [NP-024](#np-024-enemy-chase-can-spam-look-at-errors), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-041](#np-041-healthcomponent-assumes-stats-and-a-direct-child-layout), [NP-051](#np-051-there-is-no-aim-indicator-or-interaction-text) |
-| Enemies and content | [NP-003](#np-003-most-run-rooms-are-empty), [NP-019](#np-019-rings-are-unobtainable), [NP-025](#np-025-there-is-no-shop), [NP-039](#np-039-boss-elite-and-shop-rooms-have-no-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-049](#np-049-navigation-is-baked-only-in-the-three-bat-rooms) |
+| Rooms and doors | [NP-006](#np-006-combat-room-05-has-only-one-door-marker), [NP-007](#np-007-room-choice-can-return-fewer-than-two-options), [NP-008](#np-008-combat-room-07-is-unreachable), [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one), [NP-036](#np-036-doors-spawned-on-the-player-do-not-activate-until-re-entered), [NP-037](#np-037-hub-door-target-data-is-ignored), [NP-038](#np-038-room-pool-has-an-inspector-scan-mismatch-and-includes-the-hub), [NP-048](#np-048-room-and-item-registry-order-is-filesystem-dependent), [NP-049](#np-049-navigation-is-baked-only-in-the-three-bat-rooms), [NP-050](#np-050-runmanager-contains-dead-state-and-a-dead-hub-check), [NP-060](#np-060-explicit-room-loot-selection-is-biased), [NP-061](#np-061-rooms-without-loot-warn-on-every-clear), [NP-065](#np-065-combat-08s-halberd-uses-a-deleted-material) |
+| Combat and stats | [NP-010](#np-010-enemies-use-the-world-layer), [NP-011](#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames), [NP-012](#np-012-dash-lasts-about-02-seconds), [NP-013](#np-013-player-animation-playback-is-absent), [NP-014](#np-014-weapondata-is-unused), [NP-015](#np-015-only-four-player-stats-affect-gameplay), [NP-016](#np-016-attacks-can-damage-unintended-characters), [NP-020](#np-020-attack-and-despawn-timers-expire-while-paused), [NP-024](#np-024-enemy-chase-can-spam-look-at-errors), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-041](#np-041-healthcomponent-assumes-stats-and-a-direct-child-layout), [NP-051](#np-051-there-is-no-aim-indicator-or-interaction-text), [NP-062](#np-062-a-character-with-stance-0-is-staggered-by-every-hit), [NP-063](#np-063-move-speed-0-breaks-the-player-model) |
+| Enemies and content | [NP-003](#np-003-most-run-rooms-are-empty), [NP-019](#np-019-rings-are-unobtainable), [NP-025](#np-025-there-is-no-shop), [NP-039](#np-039-boss-elite-and-shop-rooms-have-no-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-049](#np-049-navigation-is-baked-only-in-the-three-bat-rooms), [NP-066](#np-066-the-wizard-attacks-from-beyond-its-outer-range) |
 | Items and inventory | [NP-009](#np-009-treasure-table-has-eleven-items-but-the-room-spawns-one), [NP-017](#np-017-save-omits-volatile-state-and-stack-data), [NP-018](#np-018-hub-pickups-respawn-and-duplicate-items-can-be-farmed), [NP-019](#np-019-rings-are-unobtainable), [NP-021](#np-021-inventory-drag-and-drop-is-incomplete), [NP-022](#np-022-a-restore-can-create-invisible-bag-slots), [NP-032](#np-032-inventory-feedback-is-hidden-in-the-debug-console), [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id), [NP-034](#np-034-stat-sheet-and-tooltip-labels-are-misleading), [NP-035](#np-035-equipment-has-no-visible-model), [NP-043](#np-043-item-effects-are-declared-but-never-executed), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken), [NP-045](#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code), [NP-054](#np-054-saved-equipment-is-stored-by-slot-enum-number), [NP-056](#np-056-the-item-registry-holds-separate-copies-of-every-item), [NP-058](#np-058-tag-loot-pools-are-scaffolded-but-not-implemented), [NP-059](#np-059-the-shop-does-not-roll-item-stats) |
-| UI and input | [NP-005](#np-005-pause-and-inventory-overlays-can-desynchronise), [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-settings-are-inert), [NP-032](#np-032-inventory-feedback-is-hidden-in-the-debug-console), [NP-034](#np-034-stat-sheet-and-tooltip-labels-are-misleading), [NP-036](#np-036-doors-spawned-on-the-player-do-not-activate-until-re-entered), [NP-041](#np-041-healthcomponent-assumes-stats-and-a-direct-child-layout), [NP-045](#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code), [NP-051](#np-051-there-is-no-aim-indicator-or-interaction-text) |
+| UI and input | [NP-005](#np-005-pause-and-inventory-overlays-can-desynchronise), [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-settings-are-inert), [NP-032](#np-032-inventory-feedback-is-hidden-in-the-debug-console), [NP-034](#np-034-stat-sheet-and-tooltip-labels-are-misleading), [NP-036](#np-036-doors-spawned-on-the-player-do-not-activate-until-re-entered), [NP-041](#np-041-healthcomponent-assumes-stats-and-a-direct-child-layout), [NP-045](#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code), [NP-051](#np-051-there-is-no-aim-indicator-or-interaction-text), [NP-064](#np-064-the-players-visual-centre-is-at-the-feet), [NP-067](#np-067-the-health-bar-has-no-width-limit-and-its-documentation-is-out-of-date) |
 | Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-004](#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), [NP-017](#np-017-save-omits-volatile-state-and-stack-data), [NP-022](#np-022-a-restore-can-create-invisible-bag-slots), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-029](#np-029-cash-ownership-is-split-and-breaks-startup), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-033](#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-saving-has-no-run-checkpoint), [NP-054](#np-054-saved-equipment-is-stored-by-slot-enum-number), [NP-055](#np-055-loading-used-to-replace-the-players-stats-object), [NP-056](#np-056-the-item-registry-holds-separate-copies-of-every-item), [NP-057](#np-057-stats-names-four-different-things) |
 | Repository hygiene | [NP-046](#np-046-main-menu-prints-a-hardcoded-developer-save-path), [NP-047](#np-047-a-committed-editor-temp-file-remains), [NP-048](#np-048-room-and-item-registry-order-is-filesystem-dependent) |
 
@@ -1808,6 +1808,123 @@ when loot was configured but the selection returned nothing.
 
 **Related:** [Run generation](run-generation.md#loot-and-item-rolls),
 [Adding a room](guides/adding-rooms.md#7-loot-optional).
+
+---
+
+## NP-062: A character with stance 0 is staggered by every hit
+
+| | |
+| --- | --- |
+| Severity | **Medium** |
+| Area | Combat |
+| Evidence | **Reproduced** |
+| Status | Open |
+
+`HealthComponent` staggers when `_stance_damage >= stance`, and `0 >= 0` is true, so a
+hit with a stance multiplier of 0 (a bleed tick, a pulse) still staggers. Every enemy
+and the training dummy have at least 1 for this reason, but the `CharacterStats`
+default is 0 and the player has 0: a bleed on the player staggers on every tick
+(4 of 4 in a test). Nothing bleeds the player yet. A new enemy made without setting
+`stance` has the same problem.
+
+**Fix:** Only check for a stagger when `stance_multiplier > 0`, or give the player 1.
+
+**Related:** [Combat](combat.md#stance), [Conditions](conditions.md).
+
+---
+
+## NP-063: Move speed 0 breaks the player model
+
+| | |
+| --- | --- |
+| Severity | **Low** |
+| Area | Player animation |
+| Evidence | **Reproduced** |
+| Status | Open |
+
+`PlayerAnimation` divides the velocity by `total.move_speed`. At exactly 0 the walk blend
+becomes NaN, the pose breaks and the log floods. No item can do it alone.
+
+**Fix:** Divide by `maxf(total.move_speed, ...)`.
+
+**Related:** [Player](player.md#animation).
+
+---
+
+## NP-064: The player's visual centre is at the feet
+
+| | |
+| --- | --- |
+| Severity | **Low** |
+| Area | Effects |
+| Evidence | **Reproduced** |
+| Status | Open |
+
+`Character.get_visual_center()` returns the player's feet (0 m up), so anything placed with
+it, such as a bleed (`visual_fits_body`) or a crit crackle, would appear on the floor.
+Enemies and the dummy are right.
+
+**Fix:** Measure the collision shape, or override it for the player.
+
+**Related:** [Effects](effects.md).
+
+---
+
+## NP-065: Combat 08's halberd uses a deleted material
+
+| | |
+| --- | --- |
+| Severity | **Low** |
+| Area | Rooms |
+| Evidence | **Reproduced** |
+| Status | Open |
+
+`Assets/Materials/spear.tres` was deleted in `5dc627a`, but the old
+`Assets/3D/asset_scenes/halberd.tscn` still references it and combat room 08 has that scene
+placed. It loads with an error, without its material. The Halberd item uses another
+scene (`weapons/halberd.tscn`) and is fine.
+
+**Fix:** Point the room at `weapons/halberd.tscn`.
+
+**Related:** [Adding a room](guides/adding-rooms.md).
+
+---
+
+## NP-066: The wizard attacks from beyond its outer range
+
+| | |
+| --- | --- |
+| Severity | **Medium** |
+| Area | Enemies |
+| Evidence | **Reproduced** |
+| Status | Open |
+
+With `attack_lifetime` 1.5 the wizard reaches 28.9 m, more than its 18 m
+`position_outer_range`. Attacks are checked before distance, so beyond 18 m it stands and
+shoots instead of coming closer, and it retreats to 17-26 m, possibly off-screen.
+
+**Fix:** An `attack_lifetime` of at most 0.85 (17.2 m), if the long shots are not wanted.
+
+**Related:** [Enemies](enemies.md#retreat).
+
+---
+
+## NP-067: The health bar has no width limit and its documentation is out of date
+
+| | |
+| --- | --- |
+| Severity | **Low** |
+| Area | UI |
+| Evidence | **Reproduced** |
+| Status | Open |
+
+The HUD bar grows with max health without a limit: 30 health is 928 px of cells.
+[UI](ui.md) and [Rings](rings.md) describe an earlier version that stopped at half the
+screen, and name a scene, a script and functions that no longer exist.
+
+**Fix:** Shrink the cells past a width, and rewrite the two sections.
+
+**Related:** [UI](ui.md#health-bar).
 
 ---
 

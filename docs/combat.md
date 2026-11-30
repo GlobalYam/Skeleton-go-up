@@ -120,11 +120,16 @@ are a separate kind of item for the **off-hand** (`OFF_HAND`) and never touch
 attacks. Weapons are not found in runs: for now they are bought in the hub's wares
 shop, a weapon shop comes later. Off-hand items are treasure.
 
-| Weapon | Damage | Size | Distance | Travel | Recovery |
-| --- | --- | --- | --- | --- | --- |
-| `player_unarmed` | 1 | 3 × 3 | 1.5 | 2.0 | 0.75 |
-| `sword_weapon` (`sword_item`, `sword.glb`) | 2 | 3 × 3 | 1.5 | 2.0 | 0.55 |
-| `mace_weapon` (`mace_item`, `morningstar.tscn`) | 4 | 4.5 × 4.5 | 2.0 | 1.5 | 1.85 |
+| Weapon | Damage | Item's attack | Strength scaling | Size | Distance | Travel | Recovery | Own effect |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `player_unarmed` | 1 | - | 1 | 2 × 2 | 1.5 | 2.0 | 0.75 | |
+| `dagger_weapon` | 1 | 1 | 0.25 | 2 × 2 | 2.0 | 3.0 | 0.2 | |
+| `sword_weapon` | 2 | 2 | 0.75 | 3 × 3 | 1.5 | 2.0 | 0.55 | |
+| `ghetto_bludgeon_weapon` | 2 | 3 | 1 | 3 × 3 | 1.5 | 2.0 | 0.8 | 25% to bleed, always crits bleeding enemies |
+| `halberg_weapon` (Halberd) | 4 | 4 | 2 | 3 × 6 | 2.0 | 1.5 | 1.2 | |
+| `mace_weapon` | 4 | 4 | 2.5 | 4.5 × 4.5 | 2.0 | 1.5 | 1.5 | Spikes on crit |
+
+The sword's and dagger's items also give +10% attack speed, the mace's +10 crit chance.
 
 The innate weapons of every character:
 
