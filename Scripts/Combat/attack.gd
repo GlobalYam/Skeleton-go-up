@@ -1,8 +1,9 @@
 class_name Attack
 extends Area3D
 
-## One attack in the level, spawned by a Weapon from its WeaponData. The weapon fills in the values
-## below before adding it to the tree, then runs the attack strategies' on_spawn. See docs/combat.md
+## One attack in the level. Whoever makes it (a Weapon, SpikesOnCritStrategy, SpawnAttackEffect) fills
+## in the values below and calls launch(). Only a Weapon gives it strategies and a crit chance, and
+## runs their on_spawn: on-hit effects belong to the main weapon. See docs/combat.md
 
 ## The World collision layer, which expire_on_walls checks against
 const WORLD_LAYER := 1
@@ -19,10 +20,18 @@ const DEFAULT_HEIGHT := 1.0
 
 ## How many times more a critical hit counts towards staggering the target than a normal hit
 const CRIT_STANCE_MULTIPLIER := 5.0
+const SCENE_PATH := "res://Scenes/Dynamics/Attack.tscn"
+## Corners of the hitbox's ellipse
+const HITBOX_POINTS := 16
 const CRIT_EFFECT: PackedScene = preload("res://Scenes/Dynamics/crit_crackle.tscn")
 
-# Set by the weapon on spawn: the character that made this attack, never damaged by it
+## The character that made this attack, never damaged by it. Set before launch(). Read it through
+## get_source(): an attack can outlive whoever made it
 var source: Character
+## How much its hits count towards staggering the target, 0 never adds up to a stagger
+var stance_multiplier := 1.0
+## Whether it hits props, such as pots. They are on the same layer as enemies
+var hits_props := true
 # Set by the weapon on spawn: the wielder's velocity + the attack's own forward speed
 var velocity := Vector3.ZERO
 ## Set by the weapon on spawn: seconds between the wielder's attacks (Weapon.get_cooldown()), for
@@ -31,7 +40,8 @@ var cooldown := 0.0
 ## Whether the hit being dealt right now is a critical hit. Set in on_hit before the strategies'
 ## modify_hit_damage run, for on-crit effects such as the Mace's spikes
 var is_crit_hit := false
-## Width and length in metres, hitbox and swing alike. Zero keeps the scene's own size.
+## Width and length in metres the swing is drawn at. The hitbox is the ellipse that fits what is
+## drawn, see AttackFrames. Zero keeps the scene's own size.
 ## Can be changed after spawning, for example by an attack strategy
 var size := Vector2.ZERO:
 	set(value):
@@ -47,6 +57,8 @@ var strategies: Array[AttackStrategy] = []
 var hit_bodies: Array[Node3D] = []
 # Seconds since the attack spawned
 var age := 0.0
+# Whether an enemy made this attack. Kept, as the enemy may be gone when it hits
+var _from_enemy := false
 
 ## Animations whose loop flag is on (set in the SpriteFrames resource) play at their own FPS when
 ## the attack travels this fast, in m/s, and faster or slower with its speed. The wielder's own
@@ -55,8 +67,9 @@ var age := 0.0
 
 @onready var swing: AnimatedSprite3D = $Swing
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
-# The scene's own size, which the swing sprite is drawn for
+# The scene's own size, which the swing sprite is drawn for. Its box only gives the size and height
 @onready var _scene_size := Vector2(collision_shape.shape.size.x, collision_shape.shape.size.z)
+@onready var _height: float = collision_shape.shape.size.y
 
 ## Style root node, visual only
 @export var style_root: Node3D
@@ -65,10 +78,28 @@ var _style: AttackStyle
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	# Every attack gets a shape of its own, so resizing one never resizes the others
-	collision_shape.shape = collision_shape.shape.duplicate()
+	collision_shape.shape = ConvexPolygonShape3D.new()
 	_fit_swing()
 	_apply_size()
 	swing.play()
+
+## A new attack to fill in and launch. Loaded here, not preloaded: the scene refers back to this script
+static func create() -> Attack:
+	return (load(SCENE_PATH) as PackedScene).instantiate() as Attack
+
+## Puts the attack in the level at a position, facing a direction along the ground. Not from a
+## physics callback such as body_entered: defer it there
+func launch(parent: Node, at: Vector3, direction: Vector3) -> void:
+	var maker := get_source()
+	_from_enemy = maker != null and maker.is_in_group("enemy")
+	# Must be in the tree before setting global_position
+	parent.add_child(self)
+	global_position = at
+	look_at(at + direction, Vector3.UP)
+
+## The character that made this attack, null if it is gone
+func get_source() -> Character:
+	return Character.if_valid(source)
 
 func _physics_process(delta: float) -> void:
 	var step := velocity * delta
@@ -93,6 +124,7 @@ func set_swing_frames(frames: SpriteFrames, animation: StringName = &"default") 
 	swing.sprite_frames = frames
 	swing.play(animation)
 	_fit_swing()
+	_apply_size()
 
 # Speed the swing plays at, set every frame since a strategy can change the lifetime or the
 # velocity after spawning. A one-off animation ends when the attack does; a looping one follows
@@ -125,12 +157,12 @@ func on_hit(target: Node3D) -> void:
 		return
 	
 	var hit_damage := damage
-	var stance_multiplier := 1.0
+	var hit_stance := stance_multiplier
 	is_crit_hit = false
 	
 	if crit_chance > 0.0 and randf() * 100.0 < crit_chance:
 		hit_damage *= 2
-		stance_multiplier = CRIT_STANCE_MULTIPLIER
+		hit_stance *= CRIT_STANCE_MULTIPLIER
 		is_crit_hit = true
 		# Anything with health is a Character (enemies, the player, props), but checked to be safe
 		var character := target as Character
@@ -142,7 +174,7 @@ func on_hit(target: Node3D) -> void:
 	for strategy in strategies:
 		hit_damage = strategy.modify_hit_damage(self, target, hit_damage)
 	# Never below 0: a negative attack bonus (the Crown's -1) must not heal the target
-	health.take_damage(maxf(hit_damage, 0.0), stance_multiplier)
+	health.take_damage(maxf(hit_damage, 0.0), hit_stance, get_source())
 
 ## Removes the attack. Everything that ends an attack calls this, so effects for it (particles, a
 ## sound) go here. type says why it ended: "time", "wall" or "pierce"
@@ -158,9 +190,11 @@ func _hits_wall(step: Vector3) -> bool:
 	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 func _on_body_entered(body: Node3D) -> void:
-	if body == source or body in hit_bodies:
+	if body == get_source() or body in hit_bodies:
 		return
-	if source.is_in_group("enemy") and body.is_in_group("enemy"):
+	if _from_enemy and body.is_in_group("enemy"):
+		return
+	if not hits_props and body is Prop:
 		return
 	hit_bodies.append(body)
 	DebugUI.print("Hit " + body.name)
@@ -169,11 +203,17 @@ func _on_body_entered(body: Node3D) -> void:
 # Width runs along the attack's x axis, length along its z axis (it faces -z).
 # The swing sprite is turned a quarter round in the scene, so its own axes are swapped
 func _apply_size() -> void:
-	if size == Vector2.ZERO:
-		return
-	var box := collision_shape.shape as BoxShape3D
-	box.size = Vector3(size.x, box.size.y, size.y)
-	swing.scale = Vector3(size.y / _scene_size.y, 1.0, size.x / _scene_size.x)
+	var drawn := _scene_size if size == Vector2.ZERO else size
+	swing.scale = Vector3(drawn.y / _scene_size.y, 1.0, drawn.x / _scene_size.x)
+	var hitbox := drawn * AttackFrames.scale_of(swing.sprite_frames)
+	var points := PackedVector3Array()
+	for i in HITBOX_POINTS:
+		var angle := TAU * i / HITBOX_POINTS
+		var x := cos(angle) * hitbox.x / 2.0
+		var z := sin(angle) * hitbox.y / 2.0
+		points.append(Vector3(x, -_height / 2.0, z))
+		points.append(Vector3(x, _height / 2.0, z))
+	(collision_shape.shape as ConvexPolygonShape3D).points = points
 
 func apply_style(style: AttackStyle) -> void:
 	if style == null:

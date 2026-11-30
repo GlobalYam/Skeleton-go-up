@@ -8,6 +8,7 @@ extends AttackStrategy
 @export var cash_per_hit: int = 1
 
 func modify_hit_damage(attack: Attack, target: Node3D, damage: float) -> float:
-	if target is Enemy and attack.source is Player:
-		(attack.source as Player).add_cash(cash_per_hit)
+	var player := attack.get_source() as Player
+	if target is Enemy and player != null:
+		player.add_cash(cash_per_hit)
 	return damage

@@ -245,7 +245,7 @@ removes exactly its strategies from every array.
 - A ring needs no instance: rings are unique, so the id is enough. Raising a ring's
   level removes its source and adds it again with one more copy.
 - Any other system can be a source too, such as a challenge room's curse or a
-  timed buff.
+  [condition](conditions.md).
 
 ### Order
 

@@ -12,12 +12,12 @@ extends Node
 signal changed
 
 ## How long a source lasts: RUN until the run ends (run items, enemy floor scaling), META across
-## runs (rings, weapon), BUFF until its timer runs out (BuffComponent). Buffs have a group of their
+## runs (rings, weapon), CONDITION until its timer runs out (ConditionComponent). Conditions have a group of their
 ## own because the player's item sync removes every RUN source that is not a worn item
 enum Group {
 	RUN,
 	META,
-	BUFF,
+	CONDITION,
 }
 
 ## The starting numbers. Shared between everything using the same .tres and never written to
@@ -109,6 +109,16 @@ func get_stat_strategies(except_source: Variant = null) -> Array[StatStrategy]:
 		if except_source != null and is_same(entry.source, except_source):
 			continue
 		out.append_array(stat_strategies_in(entry.strategies))
+	return out
+
+
+## Every strategy held, in order
+func get_strategies() -> Array[Strategy]:
+	var out: Array[Strategy] = []
+	for entry in _entries:
+		for strategy in entry.strategies:
+			if strategy != null:
+				out.append(strategy)
 	return out
 
 

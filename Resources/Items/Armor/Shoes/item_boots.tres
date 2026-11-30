@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dcj4mknrln7xj" path="res://Assets/3D/asset_scenes/armor/Shoes/shoes_boots.tscn" id="2_07wy6"]
 [ext_resource type="Texture2D" uid="uid://dtojyjl7enxpo" path="res://Assets/2D/UI/ItemIcons/shoes2.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_07wy6"]
-[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/buff_data.gd" id="buff_data"]
-[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_buff_strategy.gd" id="on_hit_buff"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="buff_data"]
+[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="on_hit_buff"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://ddjcvm5v38o45" path="res://Scripts/Strategies/stat_multiply_strategy.gd" id="stat_multiply"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
@@ -34,12 +34,13 @@ multiplier = 0.9
 
 [sub_resource type="Resource" id="Slow_buff"]
 script = ExtResource("buff_data")
+condition_name = "Slowed"
 duration = 3.0
 strategies = Array[ExtResource("strategy")]([SubResource("Slow_move_speed")])
 
 [sub_resource type="Resource" id="OnHitSlow"]
 script = ExtResource("on_hit_buff")
-buff = SubResource("Slow_buff")
+condition = SubResource("Slow_buff")
 apply_to_target = true
 
 [resource]
