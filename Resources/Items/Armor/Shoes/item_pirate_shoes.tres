@@ -15,7 +15,7 @@ metadata/_custom_type_script = "uid://wv63wty38srp"
 
 [sub_resource type="Resource" id="Resource_8aeru"]
 script = ExtResource("4_0foh8")
-stat = &"attack"
+stat = &"strength"
 max_value = 3.0
 metadata/_custom_type_script = "uid://wv63wty38srp"
 

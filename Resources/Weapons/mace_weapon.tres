@@ -12,6 +12,7 @@ script = ExtResource("1_weapon")
 id = "mace_weapon"
 weapon_name = "Mace"
 damage = 4.0
+strength_scaling = 2.5
 attack_size = Vector2(4.5, 4.5)
 attack_distance = 2.0
 attack_velocity = 1.5

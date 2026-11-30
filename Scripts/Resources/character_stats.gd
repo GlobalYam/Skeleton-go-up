@@ -12,6 +12,9 @@ extends Resource
 @export var max_health: float = 1.0
 @export var move_speed: float = 5.0
 @export var attack: float = 1.0
+## Adds to weapon damage in proportion to the weapon's WeaponData.strength_scaling, so heavy weapons
+## gain more from it than fast ones. Raised by the Ring of Strength. attack is added flat to any weapon
+@export var strength: float = 0.0
 ## Percent more attacks, 0 for normal speed. Shortens the weapon's cooldown, see Weapon.get_cooldown().
 ## Does not change how fast an attack travels, that is attack_velocity
 @export var attack_speed: float = 0.0

@@ -333,7 +333,8 @@ Changed 2026-11-16 with the rings. The weapon holds the base numbers (damage,
 windup, recovery); two character stats stay as modifiers that apply to every weapon
 the character uses:
 
-- `attack` adds to the weapon's damage (the Ring of Strength raises it);
+- `attack` adds to the weapon's damage; `strength` does too, scaled by the weapon
+  (the Ring of Strength raises it, since 2026-11-30);
 - `attack_speed` is a percent that shortens the weapon's recovery, see
   [`WeaponComponent`](#weaponcomponent) (the Ring of Dexterity raises it).
 

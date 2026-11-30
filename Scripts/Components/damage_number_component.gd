@@ -30,4 +30,4 @@ func _on_health_component_hit(amount: float) -> void:
 		amount += old_amount
 	old_amount = amount
 	timer = 1
-	label.text = str(int(amount))
+	label.text = str(roundi(amount))

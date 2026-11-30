@@ -9,7 +9,7 @@ var player: Player
 ## iframes and life_steal (nothing reads them), stance (no item changes it) and
 ## windup/recovery time (the player's weapon sets those)
 const SHOWN_STATS: Array[StringName] = [
-	&"max_health", &"move_speed", &"attack", &"attack_speed", &"attack_velocity", &"attack_size",
+	&"max_health", &"move_speed", &"attack", &"strength", &"attack_speed", &"attack_velocity", &"attack_size",
 	&"crit_chance", &"cash_gain",
 ]
 ## Stats whose total is a base value plus items; the rest are shown as the bonus itself
@@ -64,7 +64,7 @@ func _format_stat(key: StringName) -> String:
 			return "%s%%" % _format_number(total)
 		&"attack_size":
 			return "x%s" % _format_number(total)
-		&"attack_velocity", &"cash_gain":
+		&"attack_velocity", &"cash_gain", &"strength":
 			return CharacterStats.format_signed(total)
 	return _format_number(total)
 

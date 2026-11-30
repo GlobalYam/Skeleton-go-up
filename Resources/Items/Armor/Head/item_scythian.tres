@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Roll_attack_velocity"]
 script = ExtResource("4_p8ntc")
-stat = &"attack"
+stat = &"strength"
 min_value = 0.5
 max_value = 4.0
 step = 0.5

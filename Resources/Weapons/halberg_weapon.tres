@@ -8,6 +8,7 @@ script = ExtResource("1_mxyu5")
 id = "halberg_weapon"
 weapon_name = "Halberg"
 damage = 4.0
+strength_scaling = 2.0
 attack_size = Vector2(3, 6)
 attack_distance = 2.0
 attack_velocity = 1.5

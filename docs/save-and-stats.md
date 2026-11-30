@@ -37,7 +37,7 @@ functionality is tracked in [Known problems](known-problems.md).
 ## Stats: two sheets of the same class
 
 `CharacterStats` is one stat sheet: an exported number for each stat
-(`max_health`, `move_speed`, `attack`, `attack_speed`, `attack_size`, `defence`,
+(`max_health`, `move_speed`, `attack`, `strength`, `attack_speed`, `attack_size`, `defence`,
 `crit_chance`, `crit_multi`, `iframes`, `life_steal`, `stance`, `windup_time`,
 and `recovery_time`). Every int or float export on `CharacterStats` is a stat.
 `CharacterStats.stat_names()` reads the list from the script, so adding an export

@@ -9,7 +9,8 @@
 script = ExtResource("2_bonus")
 max_health = 0.0
 move_speed = 0.0
-attack = 1.0
+attack = 0.0
+strength = 1.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -27,6 +28,6 @@ recovery_time = 0.0
 script = ExtResource("1_ring")
 id = "strength"
 ring_name = "Ring of Strength"
-description = "Every level hits a little harder."
+description = "Every level hits a little harder, most of all with heavy weapons."
 strategies = Array[ExtResource("3_strategy")]([SubResource("StatBonusStrategy_stats")])
 tier_icons = Array[Texture2D]([ExtResource("4_icon")])

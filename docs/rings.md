@@ -45,7 +45,7 @@ so the item registry, loot tables and inventory never see it.
 | --- | --- |
 | `id` | Unique save key. Never rename it once rings are saved |
 | `ring_name`, `description` | Shown in the ring shop |
-| `strategies` | The effect of **one level**, for example one `StatBonusStrategy` with `attack` +1 |
+| `strategies` | The effect of **one level**, for example one `StatBonusStrategy` with `strength` +1 |
 | `tier_icons: Array[Texture2D]` | The UI sprite per tier; the last one is used for every tier after it. Once `tier_models` has a model for the tier, the UI shows a render of it instead |
 | `tier_models: Array[PackedScene]` | The same for 3D models, for a later ring display; may be empty |
 | `levels_per_tier` | 10 |
@@ -143,7 +143,7 @@ Ring of Greed: `base_price` 10, `price_growth` 1.5 (10, 15, 22, 34, 51, 76, ...)
 
 | # | Ring | Effect per level | Code it needs |
 | --- | --- | --- | --- |
-| 1 | Ring of Strength | `attack` +1 | None |
+| 1 | Ring of Strength | `strength` +1 (weapons scale it) | None |
 | 2 | Ring of Vitality | `max_health` +1 | None (see [HUD health bar](#7-known-limits)) |
 | 3 | Ring of Dexterity | `attack_speed` +5 (%) | The weapon cooldown reads it |
 | 4 | Ring of Haste | `move_speed` +0.5 | None |

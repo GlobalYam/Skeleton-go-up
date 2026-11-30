@@ -172,7 +172,11 @@ The Ring of Dexterity raises only `attack_speed`.
 ### Damage, size and strategies
 
 - **Damage** is `data.damage + stats.get_bonus(&"attack")`: the weapon's damage
-  plus what items and rings add to `attack`. The base `attack` on the stat sheet
+  plus what items add to `attack`, plus `strength × data.strength_scaling`
+  (`Weapon.get_damage()`, never below 1). `attack` is flat, so fast weapons gain the
+  most from it; `strength` (the Ring of Strength, some items) is scaled per weapon:
+  dagger 0.25, sword 0.75, unarmed and Ghetto Bludgeon 1, halberd 2, mace 2.5. Enemies
+  grow by `attack` and have no strength. The base `attack` on the stat sheet
   is not used; old saves hold 1 there and the save is unchanged.
 - **Size** is `data.attack_size × stats.total.attack_size` (the stat defaults to 1;
   no item raises it now).
@@ -189,6 +193,35 @@ The player's swing is instant: the player does not use `windup_time`. Melee
 enemies read windup and recovery through `Enemy.get_windup_time()` and
 `get_recovery_time()`; the gargoyle, which has no `Weapon`, overrides them to read
 its stat sheet.
+
+### Idea, not built: a percent damage stat
+
+There is no clean way to say "+20% damage" or "-20% damage" today:
+
+- A multiplier on `attack` (`StatMultiplyStrategy`) misbehaves. `Weapon.get_damage()`
+  uses total minus base attack, and the base is 1: x2 gives a bonus of +1 with no
+  items, and +5 instead of +4 with a mace. The weapon's own damage is not multiplied.
+- A multiplier on `strength` does nothing for a character that has none.
+- Flat penalties (the Crown's -1, the blue Wizard hat's 0 to -5) hurt the dagger most
+  up to the minimum of 1, and past that cost it nothing.
+
+A `damage` stat on `CharacterStats`, in percent and 0 by default, would fix this:
+
+```text
+damage = max(1, (weapon damage + attack bonus + strength × strength_scaling) × (1 + damage / 100))
+```
+
+- Several sources add up before they multiply, so +20% and +30% are +50% and the
+  equip order does not matter.
+- Buffs and nerfs hit every weapon in the same proportion. The penalties above could
+  become percentages.
+- To build it: the stat, its name in `PERCENT_KEYS`, one line in `get_damage()` and a
+  row in `PlayerStatsPanel`. `StatBonusStrategy`, rolls and tooltips pick it up by
+  themselves. It is one more field in the save, so tell the save's owner.
+- Decide first: what the total may not go below (-100% would leave only the minimum of
+  1), and whether enemies' floor scaling should use it too.
+
+Crits and hit strategies still come after it, as they do now.
 
 ### Aim direction
 

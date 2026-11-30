@@ -183,7 +183,8 @@ changes; leave the rest at 0. The strategy is saved inside the item's `.tres`.
 | --- | --- |
 | `max_health` | Adds to the player's max health |
 | `move_speed` | Adds to move speed |
-| `attack` | Added to weapon damage |
+| `attack` | Added to weapon damage, the same for every weapon (so it is worth most to fast ones) |
+| `strength` | Added to weapon damage times the weapon's `strength_scaling`. Prefer it over `attack` for damage items |
 | `attack_speed` | Percent more attacks; shortens the weapon cooldown |
 | `attack_velocity` | Flat m/s added to attack travel speed |
 | `attack_size` | Multiplies the weapon's attack size |

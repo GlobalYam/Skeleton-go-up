@@ -128,7 +128,8 @@ Only use these stats. The others are in the list but nothing in the game uses th
 | --- | --- | --- |
 | **Max Health** | More segments (hit points) | `2` = 2 more health |
 | **Move Speed** | Walk faster. The player's base speed is 10 | `1` = 10% faster; `-1` = a bit slower |
-| **Attack** | Added to every hit's damage | `1` = +1 damage |
+| **Attack** | Added to every hit's damage, the same for every weapon | `1` = +1 damage |
+| **Strength** | Added to damage times the weapon's Strength Scaling: little for fast weapons, much for heavy ones. Use this for damage items | `1` = +0.25 (dagger) to +2.5 (mace) damage |
 | **Attack Speed** | Percent more attacks per second | `20` = 20% faster attacks |
 | **Attack Velocity** | How fast the swing flies forward (metres per second). Also makes it reach further | `10` = noticeably faster, longer reach |
 | **Attack Size** | Makes the swing bigger. The base is 1 | `0.2` = 20% bigger |

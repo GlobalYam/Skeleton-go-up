@@ -12,6 +12,9 @@ extends Resource
 @export_group("Attack")
 ## Damage of one hit. The character's attack bonus from items and rings is added on top
 @export var damage := 1.0
+## Damage added for each point of the character's strength. Fast weapons have little, heavy ones much:
+## every hit gains it, so a fast weapon would otherwise gain the most
+@export var strength_scaling := 1.0
 ## Width and length in metres the swing is drawn at. The hitbox is the ellipse that fits it. A spear is narrow and long.
 ## The character's attack_size stat multiplies it
 @export var attack_size := Vector2(3.0, 3.0)
