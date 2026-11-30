@@ -39,6 +39,9 @@ const MIN_DURATION := 0.05
 @export_group("Look")
 ## A scene shown on the character while it has the condition, at its feet. Its root is a Node3D
 @export var visual: PackedScene
+## Puts the visual in the middle of the character's model instead, and a ParticleEmitter emits from
+## the character's area_radius (its Death group) instead of the scene's own
+@export var visual_fits_body := false
 
 ## Whether the other counts as the same condition
 func is_same_condition(other: ConditionData) -> bool:

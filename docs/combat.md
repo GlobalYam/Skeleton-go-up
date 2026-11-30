@@ -179,7 +179,8 @@ The Ring of Dexterity raises only `attack_speed`.
 - **Attack strategies**: the character's (from its `StatsComponent`, in source
   order) followed by the weapon's are copied onto the attack, then each one's
   `on_spawn(attack)` runs. On every hit, the damage goes through each strategy's
-  `modify_hit_damage(attack, target, damage)` before `take_damage`. Strategies
+  `modify_hit_damage(attack, target, damage)` before `take_damage`. Before that, the
+  crit is rolled with each strategy's `modify_crit_chance(attack, target, chance)`. Strategies
   keep no state; per-attack state belongs on the `Attack`. The first one in use is
   `AttackTrailStrategy` on the Can: it adds a particle scene
   (`crackle_trail.tscn`) as a child of each attack, which disappears with it. See the [adding items guide](guides/adding-items.md#attack-strategies-the-can-as-a-worked-example).

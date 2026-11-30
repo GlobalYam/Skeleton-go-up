@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://choidaq6cwmwj"]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_attack"]
+[ext_resource type="Script" uid="uid://co4mmbrg6jcsa" path="res://Scripts/Strategies/condition_crit_strategy.gd" id="3_crit"]
+[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="4_on_hit"]
+[ext_resource type="Resource" uid="uid://dvliwd5wsqq0v" path="res://Resources/Conditions/bleed.tres" id="5_bleed"]
+
+[sub_resource type="Resource" id="Crit_on_bleeding"]
+script = ExtResource("3_crit")
+condition = ExtResource("5_bleed")
+
+[sub_resource type="Resource" id="Bleed_on_hit"]
+script = ExtResource("4_on_hit")
+condition = ExtResource("5_bleed")
+chance = 0.25
+apply_to_target = true
+
+[resource]
+script = ExtResource("1_weapon")
+id = "ghetto_bludgeon_weapon"
+weapon_name = "Ghetto Bludgeon"
+damage = 2.0
+attack_velocity = 2.0
+recovery_time = 0.8
+strategies = Array[ExtResource("2_attack")]([SubResource("Crit_on_bleeding"), SubResource("Bleed_on_hit")])

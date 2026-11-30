@@ -29,6 +29,11 @@ func apply_condition(condition: ConditionData, applier: Character = null) -> voi
 func start_kept_condition(condition: ConditionData) -> void:
 	_get_conditions().start_kept(condition)
 
+## Whether this character has the condition, or another of the same name
+func has_condition(condition: ConditionData) -> bool:
+	var conditions := ConditionComponent.find_on(self)
+	return conditions != null and conditions.find(condition) != null
+
 ## Counts every condition on this character down, see ConditionComponent.count_down()
 func count_down_conditions(seconds: float) -> void:
 	var conditions := ConditionComponent.find_on(self)
@@ -99,6 +104,9 @@ func flash(duration: float = 0.2, color: Color = Color.WHITE) -> void:
 	_flash_material.albedo_color = color
 	# Looked up on every hit, so meshes added or freed since the last one are included
 	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
+		# Particles of a condition, such as a bleed, would turn into solid squares
+		if mesh is GPUParticles3D:
+			continue
 		mesh.material_overlay = _flash_material
 	# A new hit restarts the fade. Tweens follow the time scale, so it waits out the hit stop
 	if _flash_tween:

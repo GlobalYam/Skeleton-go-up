@@ -213,7 +213,8 @@ an example.
 | **SlowAttackDamageStrategy** | Slow weapons hit harder, fast weapons softer | Reference Cooldown, Min Multiplier, Max Multiplier | Straw hat |
 | **VelocityDamageStrategy** | The faster the attack moves, the more damage (running into enemies counts) | Speed Per Bonus, Bonus Damage | Bottle |
 | **SpikesOnCritStrategy** | Critical hits burst spikes out of the enemy | Count, Spike Damage, Speed, … | Mace (built into the weapon) |
-| **OnHitConditionStrategy** | Each hit gives a **condition** for a short time: to the player, or to the enemy hit | Condition (see below), Apply To Target | Skirt (player), Boots (enemy) |
+| **OnHitConditionStrategy** | Each hit gives a **condition** for a short time: to the player, or to the enemy hit | Condition (see below), Chance (`0.25` = a quarter of the hits), Apply To Target | Skirt (player), Boots (enemy), Ghetto Bludgeon |
+| **ConditionCritStrategy** | Hits on enemies that have a condition are always critical hits | Condition | Ghetto Bludgeon |
 | **KeepConditionStrategy** | The player always has a **condition** while wearing the item: it starts over every time it runs out | Condition | Stinky Shirt |
 | **StatMultiplyStrategy** | Multiplies one stat instead of adding to it, such as `0.9` move speed for a 10% slow | Stat, Multiplier | inside the Boots' condition |
 

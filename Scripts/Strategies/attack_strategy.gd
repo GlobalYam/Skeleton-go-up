@@ -11,6 +11,11 @@ extends Strategy
 func on_spawn(_attack: Attack) -> void:
 	pass
 
+## Called for each body the attack hits, before the crit is rolled. Returns the percent chance that
+## this hit is a critical hit, 100 for always
+func modify_crit_chance(_attack: Attack, _target: Node3D, chance: float) -> float:
+	return chance
+
 ## Called for each body the attack hits, before damage is dealt. Returns the damage this target
 ## takes. Crits, bonus damage against a kind of enemy, execute
 func modify_hit_damage(_attack: Attack, _target: Node3D, damage: float) -> float:

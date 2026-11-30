@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="WeaponItemData" format=3 uid="uid://4gvxgtb52162"]
+
+[ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="1_equip"]
+[ext_resource type="PackedScene" uid="uid://bp3qldu54thul" path="res://Assets/3D/asset_scenes/weapons/ghettoBludgeon.tscn" id="2_model"]
+[ext_resource type="Texture2D" uid="uid://d0ljkixp6qehv" path="res://Assets/Easter eggs/MindBogglingEffects.png" id="3_icon"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_o10fr"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_re0kv"]
+[ext_resource type="Resource" uid="uid://choidaq6cwmwj" path="res://Resources/Weapons/ghetto_bludgeon_weapon.tres" id="4_weapon"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="5_placement"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="6_profile"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_uaqxn"]
+
+[sub_resource type="Resource" id="Resource_nd7l7"]
+script = ExtResource("4_o10fr")
+stat = &"attack"
+min_value = 3.0
+max_value = 6.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_qp357"]
+script = ExtResource("4_o10fr")
+stat = &"attack_speed"
+min_value = -2.0
+max_value = -0.5
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Resource_5lc4j"]
+script = ExtResource("6_uaqxn")
+max_health = 0.0
+move_speed = 0.0
+attack = 3.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+metadata/_custom_type_script = "uid://bruqhrkur6mm5"
+
+[sub_resource type="Resource" id="Placement_hand"]
+script = ExtResource("5_placement")
+equipment_slot = 1
+socket_name = &"SocketHandRight"
+local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 10.714191, -22.89042, -8.482761)
+visual_scale = 1.0
+auto_center = false
+
+[sub_resource type="Resource" id="Profile_hand"]
+script = ExtResource("6_profile")
+placements = Array[ExtResource("5_placement")]([SubResource("Placement_hand")])
+
+[resource]
+script = ExtResource("1_equip")
+weapon = ExtResource("4_weapon")
+equipment_slot_type = 1
+visual_profile = SubResource("Profile_hand")
+id = "ghetto_bludgeon"
+item_name = "Ghetto Bludgeon"
+description = "On-hit: 25% chance to make the enemy bleed. Always crits bleeding enemies.
+\"Homemade, with love and rusty nails\""
+model = ExtResource("2_model")
+icon = ExtResource("3_icon")
+strategies = Array[ExtResource("4_re0kv")]([SubResource("Resource_5lc4j")])
+loot_tags = Array[StringName]([&"treasure", &"weapon"])
+loot_weight = 0.1
+stat_rolls = Array[ExtResource("4_o10fr")]([SubResource("Resource_nd7l7"), SubResource("Resource_qp357")])

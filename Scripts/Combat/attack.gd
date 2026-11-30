@@ -162,7 +162,8 @@ func _fit_swing() -> void:
 	if texture != null and texture.get_width() > 0:
 		swing.pixel_size = _scene_size.y / texture.get_width()
 
-## Runs every strategy's modify_hit_damage in order, then deals what is left to the target
+## Rolls the crit with every strategy's modify_crit_chance, runs their modify_hit_damage in order,
+## then deals what is left to the target
 func on_hit(target: Node3D) -> void:
 	var health := HealthComponent.find_on(target)
 	if health == null:
@@ -172,7 +173,11 @@ func on_hit(target: Node3D) -> void:
 	var hit_stance := stance_multiplier
 	is_crit_hit = false
 	
-	if crit_chance > 0.0 and randf() * 100.0 < crit_chance:
+	var hit_crit_chance := crit_chance
+	for strategy in strategies:
+		hit_crit_chance = strategy.modify_crit_chance(self, target, hit_crit_chance)
+	# 100 checked on its own: randf() can be exactly 1
+	if hit_crit_chance >= 100.0 or randf() * 100.0 < hit_crit_chance:
 		hit_damage *= 2
 		hit_stance *= CRIT_STANCE_MULTIPLIER
 		is_crit_hit = true

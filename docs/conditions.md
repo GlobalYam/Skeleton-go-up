@@ -11,7 +11,7 @@ that make timers run faster or longer.
 | `Scripts/Conditions/condition.gd` | `Condition`: one running on one character |
 | `Scripts/Components/condition_component.gd` | `ConditionComponent`: a character's list. Added by `Character` the first time it is needed, so no scene has one |
 | `Scripts/Conditions/*_effect.gd` | `ConditionEffect`s: what a tick or an expiry does |
-| `Scripts/Strategies/on_hit_condition_strategy.gd` | Applies a condition on every hit, to the attacker or the target |
+| `Scripts/Strategies/on_hit_condition_strategy.gd` | Applies a condition on hit, by `chance`, to the attacker or the target |
 | `Scripts/Strategies/keep_condition_strategy.gd` | Gives the holder a condition and keeps it going |
 
 ## ConditionData
@@ -24,7 +24,8 @@ that make timers run faster or longer.
 | `strategies` | Held while it lasts, such as a stat bonus |
 | `tick_interval`, `on_tick` | Effects every so many seconds. 0 for no ticks |
 | `on_expire` | Effects when the time is up |
-| `visual` | A scene shown on the character while it lasts |
+| `visual` | A scene shown on the character while it lasts, at its feet |
+| `visual_fits_body` | Puts it in the middle of the model instead, emitting from the character's `area_radius` |
 
 ## Time
 
@@ -77,8 +78,11 @@ compiling.
 
 ## In use
 
+Conditions shared by several items are files in `Resources/Conditions/`.
+
 | Item | Condition |
 | --- | --- |
+| Ghetto Bludgeon | **Bleed** (`bleed.tres`) on 25% of hits, 5 s, 1 damage every second (4 in all), stacks. Always crits bleeding enemies (`ConditionCritStrategy`) |
 | Stinky Shirt | **Stink aura**, 0.5 s, kept going. Expiring spawns an 8 m pulse for 1 damage |
 | Stinky Shirt (cloud) | **Stink cloud**, 0.25 s, kept going. The old aura, for comparing: 1 damage to every enemy within 4 m |
 | Skirt | **Twirling**, 5 s, attack speed, stacks |

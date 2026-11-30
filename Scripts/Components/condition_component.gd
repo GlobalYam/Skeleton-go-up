@@ -142,7 +142,12 @@ func _show_visual(condition: Condition) -> void:
 		push_warning("ConditionData: the visual's root is not a Node3D")
 		node.free()
 		return
+	var emitter := node as ParticleEmitter
+	if condition.data.visual_fits_body and emitter != null:
+		emitter.area_radius = character.area_radius
 	character.add_child(condition.visual)
+	if condition.data.visual_fits_body:
+		condition.visual.global_position = character.get_visual_center()
 
 func _remove(condition: Condition) -> void:
 	condition.ended = true

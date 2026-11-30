@@ -40,6 +40,11 @@ Two ways to use it:
 
 For a trail that should stay behind as its node moves, turn **Local Coords** off.
 
+**Bleed:** `Scenes/Dynamics/bleed_drip.tscn`, the visual of `bleed.tres`: red crackles
+dripping straight down from the surface of a ball round the middle of the body, as big as
+the character's `area_radius` (`ConditionData.visual_fits_body`). A stand-in until there is a bleed
+particle. The hit flash skips particles under a character, so they keep their colour.
+
 ## Character deaths
 
 Every character (player, enemy, prop) has a **Death** group on its root,

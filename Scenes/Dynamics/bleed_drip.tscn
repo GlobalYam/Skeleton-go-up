@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d6de1skixqyj" path="res://Scripts/Effects/particle_emitter.gd" id="1_emitter"]
+[ext_resource type="Texture2D" uid="uid://ca4vj8r6s8r8h" path="res://Assets/2D/Effects/crackle-Sheet.png" id="2_crackle"]
+
+[sub_resource type="ParticleProcessMaterial" id="Process_drip"]
+emission_shape = 1
+emission_sphere_radius = 0.4
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, -2, 0)
+color = Color(0.85, 0.05, 0.05, 0.9)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Material_drip"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_crackle")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 8
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Quad_drip"]
+material = SubResource("Material_drip")
+size = Vector2(0.22, 0.22)
+
+[node name="BleedDrip" type="GPUParticles3D"]
+amount = 20
+lifetime = 0.6
+randomness = 0.5
+process_material = SubResource("Process_drip")
+draw_pass_1 = SubResource("Quad_drip")
+script = ExtResource("1_emitter")
+area_radius = 1.0
+area_randomness = 0.0
