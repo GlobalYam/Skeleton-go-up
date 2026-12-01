@@ -14,7 +14,7 @@ script = ExtResource("7_bftt6")
 equipment_slot = 1
 socket_name = &"SocketHandRight"
 local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
-visual_scale = 0.25
+visual_scale = 1.0
 auto_center = false
 
 [sub_resource type="Resource" id="Profile_hand"]
