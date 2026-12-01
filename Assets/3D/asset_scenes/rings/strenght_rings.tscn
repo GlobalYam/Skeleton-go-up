@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dntea7v7orvth"]
+
+[ext_resource type="PackedScene" uid="uid://bflxq77tw4egw" path="res://Assets/3D/import/Gear/Rings/rubyring_dirty.glb" id="1_2dv27"]
+[ext_resource type="PackedScene" uid="uid://b3i8mg5454sxl" path="res://Assets/3D/import/Gear/Rings/rubyring_clean.glb" id="2_n63y0"]
+[ext_resource type="PackedScene" uid="uid://c7380hcmnjlf3" path="res://Assets/3D/import/Gear/Rings/rubyring_shiny.glb" id="3_ds2f7"]
+
+[node name="strenght_rings" type="Node3D" unique_id=1716429508]
+
+[node name="strenght_ring_01" parent="." unique_id=1494553077 instance=ExtResource("1_2dv27")]
+
+[node name="strenght_ring_02" parent="." unique_id=2213998 instance=ExtResource("2_n63y0")]
+
+[node name="strenght_ring_03" parent="." unique_id=2142174825 instance=ExtResource("3_ds2f7")]
