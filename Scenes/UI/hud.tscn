@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c05ljphgfcykg" path="res://Scenes/UI/interaction_prompt.tscn" id="3_prompt"]
 [ext_resource type="Texture2D" uid="uid://b7vb842kiagqi" path="res://Assets/2D/UI/health_bar/segments_end.png" id="4_fqivn"]
 [ext_resource type="Texture2D" uid="uid://ph7gvapt46ww" path="res://Assets/2D/UI/health_bar/red_end.png" id="5_fill_end"]
-[ext_resource type="Texture2D" path="res://Assets/2D/UI/ControllerIcons/crosshair.png" id="6_crosshair"]
+[ext_resource type="Texture2D" uid="uid://chco67b8uf88x" path="res://Assets/2D/UI/ControllerIcons/crosshair.png" id="6_crosshair"]
 
 [node name="HUD" type="Control" unique_id=220481641]
 layout_mode = 3
