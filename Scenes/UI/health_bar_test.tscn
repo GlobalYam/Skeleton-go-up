@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bne0e5ij2katw"]
 
+[ext_resource type="Texture2D" uid="uid://hcpquikgtgo1" path="res://Assets/2D/UI/health_bar/under.png" id="1_kamj2"]
 [ext_resource type="Texture2D" uid="uid://b3ernrudg03ya" path="res://Assets/2D/UI/health_bar/segments.png" id="1_mbdah"]
 [ext_resource type="Texture2D" uid="uid://cqhrdx76x5k7e" path="res://Assets/2D/UI/health_bar/red.png" id="2_kamj2"]
 
 [node name="TextureProgressBar" type="TextureProgressBar" unique_id=778847229]
 offset_right = 64.0
 offset_bottom = 64.0
-value = 100.0
+value = 99.0
+texture_under = ExtResource("1_kamj2")
 texture_over = ExtResource("1_mbdah")
 texture_progress = ExtResource("2_kamj2")
