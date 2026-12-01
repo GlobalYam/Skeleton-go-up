@@ -49,12 +49,15 @@ quitting to the main menu.
 
 | Autoload | Owns | Persists across scene changes? |
 | --- | --- | --- |
+| `InputManager` | Last-used device, controller family, cursor visibility, action glyphs | Yes |
 | `RunManager` | Room pool, `current_depth`, `current_room`, `is_run_active` | Yes |
 | `SaveManager` | `current_save`, save/load functions | Yes |
 | `DebugUI` | On-screen log queue and visibility | Yes |
 | `HitStopManager` | `Engine.time_scale` freeze and camera shake | Yes |
 | `SettingsManager` | `user://settings.cfg` ConfigFile | Yes |
 | `ItemRegistery` | `id → ItemData` dictionary; tag pool is scaffolded | Yes |
+| `AudioManager` | Music and sound-effect playback | Yes |
+| `TransitionScreen` | Scene transition overlay | Yes |
 | `PhantomCameraManager` | Phantom Camera addon singleton | Yes |
 
 ### Why `RunManager` state matters

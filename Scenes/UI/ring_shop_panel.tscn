@@ -101,6 +101,7 @@ custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
+follow_focus = true
 
 [node name="RingList" type="VBoxContainer" parent="CenterContainer/Panel/Margin/VBox/RingScroll" unique_id=374272979]
 unique_name_in_owner = true

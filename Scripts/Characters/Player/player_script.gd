@@ -16,14 +16,22 @@ signal cash_changed(amount: int)
 #each class would have different base stats by giving the StatsComponent a different PlayerStats
 # The weapon/attack used by the player
 @export var player_weapon: Weapon
-## Height above the player's origin that the mouse is aimed from. Mid-body, so pointing at
+## Height above the player's origin that aiming is measured from. Mid-body, so pointing at
 ## an enemy's feet or head is off by the same small amount
 ## TODO: aim arrow
 @export var aim_height := 1.0
+## How far the right stick has to move before it counts as an aim input
+@export var aim_stick_deadzone := 0.25
 
 @onready var rings: RingComponent = RingComponent.find_on(self)
 
 var can_attack: bool = true
+# The controller's current aim/facing direction. The right stick changes it; while
+# neutral it follows movement and otherwise keeps the last facing.
+var _controller_aim := Vector3.ZERO
+# How hard the right stick is pushed, 0 when it is neutral. The HUD uses this to
+# pull the crosshair back onto the player.
+var _controller_aim_strength := 0.0
 
 #dash_cooldown temporarily here. Should be moved to stats
 var dash_cooldown: float = 0.0
@@ -38,15 +46,24 @@ func _ready() -> void:
 ## The movement input as a world-space direction, zero when nothing is pressed
 func get_input() -> Vector3:
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	return _screen_axes_to_world(input_dir)
+
+## Turns the screen-space input axes into the game's fixed isometric world axes.
+## x is screen-right and y is screen-down, matching Input.get_vector()
+func _screen_axes_to_world(input_dir: Vector2) -> Vector3:
 	return (transform.basis * Vector3(input_dir.x + input_dir.y, 0, input_dir.y - input_dir.x)).normalized()
 
-## Turns the model to face the cursor, or screen_pos. Called every frame by the idle and move states,
-## so the player always looks where it aims, whichever way it walks
-func face_aim(screen_pos := get_viewport().get_mouse_position()) -> void:
-	face_direction(get_aim_direction(screen_pos))
+## Turns the model to face the cursor, or the controller's right stick. Called every frame by the
+## idle and move states, so the player always looks where it aims, whichever way it walks
+func face_aim() -> void:
+	face_direction(get_aim_direction())
 
 ## Turns the model to face a world-space direction. The dash state faces the way it dashes
 func face_direction(direction: Vector3) -> void:
+	if direction.is_zero_approx():
+		return
+	# Keep the controller's last aim in step with the model, including after a dash
+	_controller_aim = direction
 	# The model's front is +Z, and look_at points -Z at the target, so it looks away from it.
 	# Looking from the model's own height keeps it from tilting
 	skeleton.look_at(skeleton.global_position - direction, Vector3.UP)
@@ -97,10 +114,40 @@ func attack():
 	player_weapon.attack(get_aim_direction())
 	animation.play_attack()
 
-## World-space direction from the player toward screen_pos, by default the mouse cursor.
-## Uses the screen offset from the player, corrected for the camera's tilt.
-## Only correct for an orthogonal camera that looks down at an angle (not straight down)
-func get_aim_direction(screen_pos := get_viewport().get_mouse_position()) -> Vector3:
+## The current aim direction: the mouse cursor for keyboard/mouse, or the right stick for a
+## controller. A neutral right stick follows movement, then keeps the current facing.
+func get_aim_direction() -> Vector3:
+	if InputManager.using_controller:
+		return _get_controller_aim_direction()
+	return _get_mouse_aim_direction(get_viewport().get_mouse_position())
+
+func _get_controller_aim_direction() -> Vector3:
+	var stick := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
+	_controller_aim_strength = clampf(stick.length(), 0.0, 1.0)
+	if _controller_aim_strength >= aim_stick_deadzone:
+		var direction := _screen_axes_to_world(stick)
+		if not direction.is_zero_approx():
+			_controller_aim = direction
+	else:
+		# Not aiming: default to the movement direction, and keep the last
+		# facing only while standing still.
+		var movement := get_input()
+		if not movement.is_zero_approx():
+			_controller_aim = movement
+	if _controller_aim.is_zero_approx():
+		var model_front := skeleton.global_basis.z
+		model_front.y = 0.0
+		_controller_aim = model_front.normalized()
+	return _controller_aim
+
+## 0 when the right stick is neutral, 1 at full tilt. Used by the HUD crosshair.
+func get_aim_strength() -> float:
+	return _controller_aim_strength if InputManager.using_controller else 0.0
+
+## World-space direction from the player toward the mouse. Uses the screen offset from
+## the player, corrected for the camera's tilt. Only correct for an orthogonal camera
+## that looks down at an angle (not straight down)
+func _get_mouse_aim_direction(screen_pos: Vector2) -> Vector3:
 	# The skeleton model's front is +Z, used when there is nothing to aim at
 	var model_front := skeleton.global_basis.z
 	var camera := get_viewport().get_camera_3d()
@@ -116,7 +163,9 @@ func get_aim_direction(screen_pos := get_viewport().get_mouse_position()) -> Vec
 	forward = forward.normalized()
 	# The camera's tilt squashes the vertical screen axis by this factor (sin of its pitch)
 	var tilt := camera.global_basis.z.y
-	return (right * offset.x - forward * offset.y / tilt).normalized()
+	var direction := (right * offset.x - forward * offset.y / tilt).normalized()
+	_controller_aim = direction
+	return direction
 
 func _save_stats() -> PlayerStats:
 	return stats.base as PlayerStats

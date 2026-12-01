@@ -31,6 +31,13 @@ func _ready() -> void:
 		weapon_rack_panel.close_requested.connect(close_weapon_rack)
 
 func _input(event: InputEvent) -> void:
+	# Record the device before any UI branch can mark the event handled.
+	InputManager.observe_event(event)
+	if event.is_action_pressed("ui_cancel"):
+		if _close_ui_on_cancel():
+			get_viewport().set_input_as_handled()
+			return
+
 	if event.is_action_pressed("toggle_inventory"):
 		if inventory.visible:
 			hide_inventory()
@@ -43,6 +50,11 @@ func _input(event: InputEvent) -> void:
 		return
 		
 	if event.is_action_pressed("pause"):
+		if pause_menu != null and pause_menu.settings_panel != null \
+				and pause_menu.settings_panel.is_open():
+			pause_menu.settings_panel.close()
+			get_viewport().set_input_as_handled()
+			return
 		if _active_modal == reward_panel:
 			close_chest()
 			get_viewport().set_input_as_handled()
@@ -71,6 +83,25 @@ func _input(event: InputEvent) -> void:
 func is_modal_open() -> bool:
 	return _active_modal != null
 
+## Closes whatever the controller's B / cancel button should close. Returns true
+## when something was closed, so gameplay input does not also act on the same press.
+func _close_ui_on_cancel() -> bool:
+	if inventory.visible:
+		hide_inventory()
+		return true
+	if _active_modal != null:
+		close_modal(_active_modal)
+		return true
+	if pause_menu != null and pause_menu.settings_panel != null \
+			and pause_menu.settings_panel.is_open():
+		pause_menu.settings_panel.close()
+		return true
+	if pause_menu != null and pause_menu.visible:
+		pause_menu.toggle_pause()
+		hud.toggle_hud()
+		return true
+	return false
+
 func open_modal(panel: Control) -> void:
 	if panel == null or _active_modal == panel:
 		return
@@ -84,6 +115,9 @@ func open_modal(panel: Control) -> void:
 	hide_interact_icon()
 	hide_interaction_prompt()
 	get_tree().paused = true
+	# Deferred so InputManager has processed the controller press that opened
+	# this panel before deciding whether the controller should own the focus.
+	_focus_panel.call_deferred(panel)
 
 func close_modal(panel: Control) -> void:
 	if panel == null or _active_modal != panel:
@@ -91,7 +125,20 @@ func close_modal(panel: Control) -> void:
 	panel.hide()
 	_active_modal = null
 	get_tree().paused = false
+	get_viewport().gui_release_focus()
 	modal_closed.emit()
+
+## Gives a controller the first useful control in a panel. Panels can expose
+## focus_first() when their first control is more specific than tree order.
+func _focus_panel(panel: Control) -> void:
+	if panel == null or not InputManager.using_controller:
+		return
+	if panel.has_method("focus_first"):
+		panel.call_deferred("focus_first")
+	else:
+		var first := panel.find_next_valid_focus()
+		if first != null:
+			first.grab_focus.call_deferred()
 
 func hide_all() -> void:
 	hide_dialogue_box()
@@ -134,6 +181,7 @@ func hide_inventory() -> void:
 		close_modal(inventory)
 	else:
 		inventory.hide()
+		get_viewport().gui_release_focus()
 
 func show_chest(chest: LootChest) -> void:
 	if is_modal_open() or (pause_menu != null and pause_menu.visible):

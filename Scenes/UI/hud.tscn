@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c05ljphgfcykg" path="res://Scenes/UI/interaction_prompt.tscn" id="3_prompt"]
 [ext_resource type="Texture2D" uid="uid://b7vb842kiagqi" path="res://Assets/2D/UI/health_bar/segments_end.png" id="4_fqivn"]
 [ext_resource type="Texture2D" uid="uid://ph7gvapt46ww" path="res://Assets/2D/UI/health_bar/red_end.png" id="5_fill_end"]
+[ext_resource type="Texture2D" path="res://Assets/2D/UI/ControllerIcons/crosshair.png" id="6_crosshair"]
 
 [node name="HUD" type="Control" unique_id=220481641]
 layout_mode = 3
@@ -81,6 +82,18 @@ layout_mode = 2
 custom_maximum_size = Vector2(192, 108)
 layout_mode = 2
 texture = ExtResource("2_ny26j")
+
+[node name="Crosshair" type="TextureRect" parent="." unique_id=880320117]
+visible = false
+z_index = 600
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("6_crosshair")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="InteractionPrompt" parent="." unique_id=2126454435 instance=ExtResource("3_prompt")]
 layout_mode = 1

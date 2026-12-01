@@ -17,6 +17,8 @@ const ICON_SIZE := Vector2(64, 64)
 
 var player: Player
 var catalog: RingCatalog
+var _buy_buttons: Dictionary[RingData, Button] = {}
+var _equip_buttons: Dictionary[RingData, Button] = {}
 
 func _ready() -> void:
 	hide()
@@ -39,6 +41,8 @@ func open() -> bool:
 
 func _refresh() -> void:
 	slots_row.refresh(player.rings)
+	_buy_buttons.clear()
+	_equip_buttons.clear()
 	for child in ring_list.get_children():
 		ring_list.remove_child(child)
 		child.queue_free()
@@ -78,6 +82,7 @@ func _make_row(ring: RingData) -> Control:
 	buy.text = "%s\n%d cash" % ["Upgrade" if owned else "Buy", price]
 	buy.disabled = player.get_cash() < price
 	buy.pressed.connect(_on_buy_pressed.bind(ring))
+	_buy_buttons[ring] = buy
 	row.add_child(buy)
 
 	var equip := Button.new()
@@ -85,6 +90,7 @@ func _make_row(ring: RingData) -> Control:
 	equip.text = "Unequip" if worn else "Equip"
 	equip.disabled = not owned or (not worn and not rings.slots.has(""))
 	equip.pressed.connect(_on_equip_pressed.bind(ring))
+	_equip_buttons[ring] = equip
 	row.add_child(equip)
 	return row
 
@@ -97,6 +103,7 @@ func _on_buy_pressed(ring: RingData) -> void:
 	SaveManager.save_game()
 	_refresh()
 	status_label.text = "%s is now level %d." % [ring.ring_name, player.rings.get_level(ring)]
+	_focus_ring_action.call_deferred(ring, true)
 
 func _on_equip_pressed(ring: RingData) -> void:
 	var slot := player.rings.get_slot(ring)
@@ -108,11 +115,38 @@ func _on_equip_pressed(ring: RingData) -> void:
 	SaveManager.save_game()
 	_refresh()
 	status_label.text = ""
+	_focus_ring_action.call_deferred(ring, false)
 
 func _on_slot_pressed(slot: int) -> void:
 	if player.rings.unequip(slot):
 		SaveManager.save_game()
 		_refresh()
+		# Slot buttons are not rebuilt, so the pressed slot keeps focus.
 
 func _update_cash(_amount: int = 0) -> void:
 	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)
+
+## Puts focus back on the same ring after its row is rebuilt. Falls back to the
+## first available control when the button is now disabled.
+func _focus_ring_action(ring: RingData, buy_action: bool) -> void:
+	var button: Button = _buy_buttons.get(ring) if buy_action else _equip_buttons.get(ring)
+	if button != null and not button.disabled and button.is_visible_in_tree():
+		button.grab_focus()
+		return
+	focus_first()
+
+## Called by GameUI after the panel is shown, so the controller has somewhere to start
+func focus_first() -> void:
+	for row in ring_list.get_children():
+		for node in row.find_children("*", "Button", true, false):
+			var button := node as Button
+			if button != null and not button.disabled and button.is_visible_in_tree():
+				button.grab_focus()
+				return
+	for node in slots_row.find_children("*", "Button", true, false):
+		var button := node as Button
+		if button != null and button.is_visible_in_tree():
+			button.grab_focus()
+			return
+	if close_button != null:
+		close_button.grab_focus()

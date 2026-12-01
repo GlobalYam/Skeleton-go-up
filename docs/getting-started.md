@@ -52,24 +52,28 @@ always loads `user://save_slot_1.tres` when the game scene starts.
 ## Controls
 
 All bindings live in `project.godot`. There is no in-game rebinding UI.
+`InputManager` switches between keyboard/mouse and controller from the last
+device used, hides the cursor for controller play, and picks Xbox or PlayStation
+glyphs from the controller name.
 
-| Action | Default input | Behaviour |
-| --- | --- | --- |
-| `move_forward` | `W` | Move along the camera's forward screen direction |
-| `move_backward` | `S` | Move along the camera's backward screen direction |
-| `move_left` | `A` | Move left on screen |
-| `move_right` | `D` | Move right on screen |
-| `dash` | `Space` | Short speed burst while moving |
-| `attack` | **Left mouse button** | Spawn a swing toward the cursor |
-| `interact` | `E` | Pick up loot, open treasure chests, browse the hub shop |
-| `pause` | `Esc` | Open/close the pause menu |
-| `toggle_inventory` | `Tab` or `I` | Open/close the inventory and pause the tree |
-| `toggle_console` | `§` (physical key 167, `KEY_SECTION`) | Show/hide the debug log; backtick is **not** bound |
-| `reset` | `R` | Kill the player, which reloads the game scene |
+| Action | Keyboard/mouse | Controller | Behaviour |
+| --- | --- | --- | --- |
+| Move | `WASD` | Left stick / D-pad | Move along the camera's screen directions |
+| Aim | Mouse cursor | Right stick | Aim from the player; the controller keeps its last direction at neutral |
+| `dash` | `Space` | `A` / Cross | Short speed burst while moving |
+| `attack` | Left mouse button | `B` / Circle | Spawn a swing toward the aim direction |
+| `interact` | `E` | `X` / Square | Pick up loot, open treasure chests, browse the hub shop |
+| `pause` | `Esc` | Start / Options | Open/close the pause menu; B closes most overlays |
+| `toggle_inventory` | `Tab` or `I` | `Y` / Triangle | Open/close the inventory and pause the tree |
+| Inventory part | `[` or `]` | LB / RB or L1 / R1 | Inspect the next body part in the inventory |
+| Inventory rotation | Right-drag | Right stick | Turn the character preview in the inventory |
+| Inventory drop | Drop button | `A` / Cross | Drop the inspected equipment |
+| `toggle_console` | `§` (physical key 167, `KEY_SECTION`) | Back | Show/hide the debug log; backtick is **not** bound |
+| `reset` | `R` | — | Kill the player, which reloads the game scene |
 
 `attack` is an `InputEventMouseButton` with `button_index = 1` and
-`device = -1`, so it works with any pointing device. It is not a keyboard
-binding and it is not broken in the current tree.
+`device = -1`, so it works with any pointing device. It also accepts the
+controller's `B` / Circle button.
 
 ### Debug behaviours that ship with the build
 
@@ -90,17 +94,20 @@ These behaviours are debug-only but are present in normal builds. See
 
 ### Autoloads
 
-The project has seven autoloads. Their order matters at startup.
+The project has ten autoloads. Their order matters at startup.
 
 | Autoload | Source | Purpose |
 | --- | --- | --- |
 | `PhantomCameraManager` | `addons/phantom_camera/scripts/managers/phantom_camera_manager.gd` | Camera addon singleton |
+| `InputManager` | `Scripts/Managers/input_manager.gd` | Tracks the active device, cursor, and controller glyphs |
 | `DebugUI` | `Scenes/Utility/debug_ui.tscn` / `Scripts/Utility/debug_ui.gd` | Hidden in-game log overlay; also provides `DebugUI.print` |
 | `RunManager` | `Scenes/Managers/run_manager.tscn` / `Scripts/Utility/Generation/run_manager.gd` | Room pool, depth, room choices, run start/end |
 | `SaveManager` | `Scripts/Managers/save_manager.gd` | Reads/writes the single save slot |
 | `SettingsManager` | `Scripts/Managers/settings_manager.gd` | Writes `user://settings.cfg`; applies nothing yet |
 | `HitStopManager` | `Scripts/Managers/hit_stop_manager.gd` | Freezes `Engine.time_scale` briefly and shakes the camera |
 | `ItemRegistery` | `Scripts/Managers/item_registery.gd` | Scans `res://Resources/Items/` for `ItemData` IDs |
+| `AudioManager` | `Scenes/Managers/audio_manager.tscn` | Music and sound-effect playback |
+| `TransitionScreen` | `Scenes/UI/transition_screen.tscn` | Scene transition overlay |
 
 `ItemRegistery` is misspelled in the project settings and in every call site.
 The misspelling is part of the current API; renaming it requires changing the

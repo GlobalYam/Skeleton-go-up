@@ -16,6 +16,7 @@ signal close_requested
 
 var player: Player
 var rack: WeaponRack
+var _buttons: Array[Button] = []
 
 func _ready() -> void:
 	hide()
@@ -37,6 +38,7 @@ func open(source: WeaponRack) -> bool:
 	return true
 
 func _refresh() -> void:
+	_buttons.clear()
 	for child in offer_list.get_children():
 		offer_list.remove_child(child)
 		child.queue_free()
@@ -77,6 +79,7 @@ func _make_button(text: String) -> Button:
 	button.custom_minimum_size = Vector2(280, 64)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.text = text
+	_buttons.append(button)
 	return button
 
 ## A row of the weapon's turning model and its button. Put away has an empty view, so the
@@ -107,10 +110,12 @@ func _on_weapon_pressed(entry: ShopStockEntry) -> void:
 	if not player.take_weapon(weapon):
 		status_label.text = "Could not take the %s." % weapon.item_name
 		_refresh()
+		focus_first.call_deferred()
 		return
 	SaveManager.save_game()
 	_refresh()
 	status_label.text = "Took the %s." % weapon.item_name
+	focus_first.call_deferred()
 
 func _on_put_away_pressed() -> void:
 	if player == null:
@@ -119,9 +124,19 @@ func _on_put_away_pressed() -> void:
 	SaveManager.save_game()
 	_refresh()
 	status_label.text = "Put the weapon away."
+	focus_first.call_deferred()
 
 func _on_cash_changed(_amount: int) -> void:
 	_update_cash()
 
 func _update_cash() -> void:
 	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)
+
+## Called by GameUI after the panel is shown, so the controller has somewhere to start
+func focus_first() -> void:
+	for button in _buttons:
+		if is_instance_valid(button) and not button.disabled and button.is_visible_in_tree():
+			button.grab_focus()
+			return
+	if close_button != null:
+		close_button.grab_focus()

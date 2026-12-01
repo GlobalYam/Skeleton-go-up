@@ -13,6 +13,7 @@ var player: Player
 var inventory: InventoryManager
 var stock: ShopStock
 var shopkeeper: Shopkeeper
+var _buttons: Array[Button] = []
 
 
 func _ready() -> void:
@@ -72,6 +73,7 @@ func _add_entry_button(entry: ShopStockEntry) -> void:
 	button.mouse_entered.connect(_on_entry_focused.bind(entry))
 	button.focus_entered.connect(_on_entry_focused.bind(entry))
 	offer_list.add_child(button)
+	_buttons.append(button)
 
 
 func _on_entry_focused(entry: ShopStockEntry) -> void:
@@ -109,6 +111,7 @@ func _on_buy_pressed(entry: ShopStockEntry) -> void:
 	SaveManager.save_game()
 	_refresh()
 	status_label.text = "Bought %s." % entry.item.item_name
+	focus_first.call_deferred()
 
 
 func _on_close_pressed() -> void:
@@ -124,9 +127,19 @@ func _update_cash() -> void:
 
 
 func _clear_offers() -> void:
+	_buttons.clear()
 	for child in offer_list.get_children():
 		offer_list.remove_child(child)
 		child.queue_free()
+
+## Called by GameUI after the panel is shown, so the controller has somewhere to start
+func focus_first() -> void:
+	for button in _buttons:
+		if is_instance_valid(button) and not button.disabled and button.is_visible_in_tree():
+			button.grab_focus()
+			return
+	if close_button != null:
+		close_button.grab_focus()
 
 
 func _price_text(price: int) -> String:

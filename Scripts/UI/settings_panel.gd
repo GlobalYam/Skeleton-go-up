@@ -11,6 +11,7 @@ signal closed
 @onready var pixel_check: CheckBox = %PixelCheck
 @onready var render_scroll: HScrollBar = %RenderScroll
 @onready var reset_button: Button = %ResetButton
+@onready var close_button: Button = %CloseButton
 
 var _syncing := false
 
@@ -26,6 +27,12 @@ func _ready() -> void:
 	render_scroll.max_value = SettingsManager.MAX_RENDER_SCALE * 100
 	_syncing = false
 
+	# Sliders in this scene default to no focus, which would leave the controller
+	# stuck on the first row. Make every interactive control reachable.
+	for control in [master_scroll, sfx_scroll, music_scroll, render_scroll,
+			fullscreen_check, vsync_check, pixel_check, reset_button, close_button]:
+		control.focus_mode = Control.FOCUS_ALL
+
 	_sync_from_manager()
 	hide()
 
@@ -34,7 +41,8 @@ func open() -> void:
 		return
 	_sync_from_manager()
 	show()
-	master_scroll.grab_focus()
+	if InputManager.using_controller:
+		master_scroll.grab_focus.call_deferred()
 
 func close() -> void:
 	if not visible:
@@ -46,6 +54,37 @@ func close() -> void:
 
 func is_open() -> bool:
 	return visible
+
+func _input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if _focused_slider() == null:
+		return
+	# HScrollBar does not consume horizontal actions itself, so focus would
+	# otherwise leave the slider before _process can adjust it.
+	if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
+		get_viewport().set_input_as_handled()
+
+func _process(delta: float) -> void:
+	if not visible:
+		return
+	var slider := _focused_slider()
+	if slider == null:
+		return
+	var direction := Input.get_axis("ui_left", "ui_right")
+	if absf(direction) <= 0.15:
+		return
+	var span := slider.max_value - slider.min_value
+	var speed := maxf(span * 0.75, slider.step if slider.step > 0.0 else 1.0)
+	slider.value = clampf(slider.value + direction * speed * delta,
+		slider.min_value, slider.max_value)
+
+func _focused_slider() -> HScrollBar:
+	var focus := get_viewport().gui_get_focus_owner()
+	for slider in [master_scroll, sfx_scroll, music_scroll, render_scroll]:
+		if focus == slider:
+			return slider
+	return null
 
 func _sync_from_manager() -> void:
 	_syncing = true
@@ -113,10 +152,3 @@ func _on_reset_button_pressed() -> void:
 
 func _on_close_button_pressed() -> void:
 	closed.emit()
-
-func _input(event: InputEvent) -> void:
-	if not visible:
-		return
-	if event.is_action_pressed("pause"):
-		close()
-		get_viewport().set_input_as_handled()
