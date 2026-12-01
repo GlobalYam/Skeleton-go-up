@@ -9,8 +9,8 @@ extends CharacterBody3D
 @onready var state_machine: StateMachine = StateMachine.find_on(self)
 
 @export_group("Death")
-## Cash the player gets when this character dies, paid through Player.earn_cash so the Ring of
-## Greed adds to it. 0 pays nothing
+## Coins this character drops when it dies. The Ring of Greed adds to them, see
+## Player.get_kill_coins(). 0 drops nothing
 @export var cash_reward: int = 1
 ## Spawn a particle effect where this character dies
 @export var has_death_effect := true
@@ -65,26 +65,25 @@ static func if_valid(who: Variant) -> Character:
 ## preloaded: preloading it here would make Character depend on itself through the effect's script
 const DEFAULT_DEATH_EFFECT := "res://Scenes/Dynamics/death_burst.tscn"
 
-## What every character's death does, called once by its death state: pays the player this
-## character's cash_reward and spawns its death_effect round it. The death state keeps what
+## What every character's death does, called once by its death state: drops this character's
+## cash_reward as coins and spawns its death_effect round it. The death state keeps what
 ## differs per kind, such as an enemy telling the room it is gone or a prop breaking apart
-func die(death_position: Vector3, cadaver: Node3D) -> void:
-	if cash_reward > 0:
-		#var player := get_tree().get_first_node_in_group("player")
-		#if player and player.has_method("earn_cash"):
-			#player.earn_cash(cash_reward)
-		var coin_scene = preload("uid://bkltv0lovf63b")
-		var world = cadaver.get_parent()
-		for i in range(cash_reward):
-			var coin = coin_scene.instantiate()
-			coin.position = Vector3(death_position.x, death_position.y+2, death_position.z)
-			world.add_child(coin)
+func die() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player != null:
+		drop_coins(player.get_kill_coins(cash_reward))
 	if has_death_effect:
 		var effect := death_effect if death_effect else load(DEFAULT_DEATH_EFFECT) as PackedScene
 		var emitter := ParticleEmitter.spawn(effect, self, area_radius)
 		if emitter:
 			# Round the middle of the model, not the feet: the bat hovers, the ghost is tall
 			emitter.global_position = get_visual_center() + emitter.offset
+
+## Drops coins from the middle of this character, worth 1 cash each. They pop out in random
+## directions, bounce at the height of its feet and then fly to the player, see Coin
+func drop_coins(count: int) -> void:
+	# The place is taken now: the character may be gone by the time the coins are added
+	Coin.drop(GameManager.spawn_parent(self), get_visual_center(), global_position.y, count)
 
 # One overlay per character, so hitting one bat never flashes the others
 var _flash_material: StandardMaterial3D

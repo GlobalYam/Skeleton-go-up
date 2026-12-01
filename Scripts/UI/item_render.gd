@@ -29,13 +29,18 @@ static func icon_for(data: ItemData) -> Texture2D:
 		return null
 	return icon_for_scene(data.model, data.icon)
 
-## The picture of a scene, cached per scene. fallback is returned when there is nothing to render
-static func icon_for_scene(scene: PackedScene, fallback: Texture2D = null) -> Texture2D:
+## The picture of a scene, cached per scene. fallback is returned when there is nothing to render.
+## child shows only that child of the scene, for scenes that hold several models such as a ring's
+## tiers: past the end it is the last one, -1 shows the whole scene
+static func icon_for_scene(scene: PackedScene, fallback: Texture2D = null, child := -1) -> Texture2D:
 	if scene == null or DisplayServer.get_name() == "headless":
 		return fallback
 	var key := scene.resource_path
 	if key.is_empty():
 		key = str(scene.get_instance_id())
+	if child >= 0:
+		child = mini(child, _child_count(scene) - 1)
+		key += "#%d" % child
 	if _cache.has(key):
 		return _cache[key]
 
@@ -43,9 +48,29 @@ static func icon_for_scene(scene: PackedScene, fallback: Texture2D = null) -> Te
 		Image.create_empty(SIZE, SIZE, false, Image.FORMAT_RGBA8))
 	_cache[key] = texture
 	var renderer := _get_renderer()
-	renderer._queue.append({"scene": scene, "texture": texture})
+	renderer._queue.append({"scene": scene, "texture": texture, "child": child})
 	renderer._start()
 	return texture
+
+# How many children a scene's root has, read without instantiating it
+static func _child_count(scene: PackedScene) -> int:
+	var state := scene.get_state()
+	var count := 0
+	for i in state.get_node_count():
+		# The root's path is ".", its children's are "./name"
+		if state.get_node_path(i).get_name_count() == 2:
+			count += 1
+	return count
+
+# Removes every child but one, which is shown even if the scene hides it
+static func _keep_child(model: Node3D, index: int) -> void:
+	var keep := model.get_child(index)
+	for node in model.get_children():
+		if node != keep:
+			model.remove_child(node)
+			node.free()
+	if keep is Node3D:
+		(keep as Node3D).show()
 
 static func _get_renderer() -> ItemRender:
 	if _renderer == null or not is_instance_valid(_renderer):
@@ -83,7 +108,7 @@ func _run() -> void:
 	_busy = true
 	while not _queue.is_empty():
 		var job: Dictionary = _queue.pop_front()
-		var radius := add_display_model(job["scene"], _pivot)
+		var radius := add_display_model(job["scene"], _pivot, job["child"])
 		frame(_camera, radius)
 		_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		# Keep drawing until two frames in a row match. In game, the first frame drawn after
@@ -141,13 +166,16 @@ static func build_stage(viewport: SubViewport) -> Array[Node3D]:
 	return [pivot, camera]
 
 ## Instantiates a scene under pivot with its mesh centre on the pivot, and without gameplay
-## areas. Returns the radius around the centre, for frame()
-static func add_display_model(scene: PackedScene, pivot: Node3D) -> float:
+## areas. child keeps only that child of the scene and shows it, -1 keeps everything.
+## Returns the radius around the centre, for frame()
+static func add_display_model(scene: PackedScene, pivot: Node3D, child := -1) -> float:
 	if scene == null:
 		return 0.0
 	var model := scene.instantiate() as Node3D
 	if model == null:
 		return 0.0
+	if child >= 0 and child < model.get_child_count():
+		_keep_child(model, child)
 	for node in model.find_children("*", "CollisionObject3D", true, false):
 		node.get_parent().remove_child(node)
 		node.free()

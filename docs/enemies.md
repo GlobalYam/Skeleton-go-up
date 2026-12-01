@@ -445,8 +445,7 @@ another hit can re-enter hurt immediately.
 1. Sets `collision_layer = 0` so the body cannot be hit or block movement.
 2. Emits `killed`, which decrements the room's enemy count.
 3. Calls `enemy.die()`, the death every character shares (`Character.die()`): it
-   pays the player `cash_reward` through `earn_cash` (so the Ring of Greed adds to
-   it) with the coin sound, and spawns the death effect round the body. See
+   drops `cash_reward` coins (plus the Ring of Greed's) and spawns the death effect round the body. See
    [Effects](effects.md).
 4. Starts a despawn timer and frees the body when it expires.
 

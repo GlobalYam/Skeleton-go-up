@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cewwmxhqjtbhh" path="res://Scripts/Items/loot_chest.gd" id="1_chest"]
 [ext_resource type="PackedScene" uid="uid://cqgs380k5cawo" path="res://Assets/3D/asset_scenes/chest.tscn" id="2_visual"]
 [ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="3_interact"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle.tscn" id="4_sparkle"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle_burst.tscn" id="5_burst"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle_ring.tscn" id="6_ring"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_nd34g"]
 radius = 2.0
@@ -18,5 +21,27 @@ priority = 10
 
 [node name="CollisionShape3D" parent="InteractComponent" index="0" unique_id=1745635803]
 shape = SubResource("SphereShape3D_nd34g")
+
+[node name="Shine" parent="." instance=ExtResource("4_sparkle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+amount = 18
+lifetime = 0.9
+area_radius = 1.8
+area_randomness = 0.0
+tint = Color(1, 1, 1, 1)
+
+[node name="OpenBurst" parent="." instance=ExtResource("5_burst")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+amount = 24
+lifetime = 1.0
+area_radius = 0.5
+speed = 2.0
+autostart = false
+free_when_done = false
+
+[node name="OpenRing" parent="." instance=ExtResource("6_ring")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+autostart = false
+free_when_done = false
 
 [editable path="InteractComponent"]

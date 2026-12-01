@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="2_bonus"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_strategy"]
 [ext_resource type="Texture2D" uid="uid://d2hgx517vlwd0" path="res://Assets/2D/UI/Rings/ring_of_strength.png" id="4_icon"]
+[ext_resource type="PackedScene" uid="uid://dntea7v7orvth" path="res://Assets/3D/asset_scenes/rings/strenght_rings.tscn" id="5_model"]
 
 [sub_resource type="Resource" id="StatBonusStrategy_stats"]
 script = ExtResource("2_bonus")
@@ -31,3 +32,4 @@ ring_name = "Ring of Strength"
 description = "Every level hits a little harder, most of all with heavy weapons."
 strategies = Array[ExtResource("3_strategy")]([SubResource("StatBonusStrategy_stats")])
 tier_icons = Array[Texture2D]([ExtResource("4_icon")])
+model = ExtResource("5_model")

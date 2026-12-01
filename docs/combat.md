@@ -194,6 +194,9 @@ The Ring of Dexterity raises only `attack_speed`.
   keep no state; per-attack state belongs on the `Attack`. The first one in use is
   `AttackTrailStrategy` on the Can: it adds a particle scene
   (`crackle_trail.tscn`) as a child of each attack, which disappears with it. See the [adding items guide](guides/adding-items.md#attack-strategies-the-can-as-a-worked-example).
+- **On-hit effects trigger on everything with health**: enemies, pots and the training
+  dummy alike. A strategy does not check what kind of target it hit, unless that is its
+  effect.
 - **Fixed damage**: `FixedDamageStrategy` on the Broken Sword replaces the hit's
   damage after every other strategy has run: 1 normally, 2 on a critical hit. The
   `attack` stat, `strength` and its scaling, stat rolls and earlier damage

@@ -56,6 +56,8 @@ func get_spawn_point() -> Marker3D:
 func _on_room_change_requested(data: RoomData) -> void:
 	if data == null:
 		return
+	# Coins still on their way are not lost with the room
+	Coin.collect_all(player)
 	# 1. Clear existing level nodes under Levels container
 	for child in level_container.get_children():
 		child.queue_free()

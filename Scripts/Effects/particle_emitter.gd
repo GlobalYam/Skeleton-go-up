@@ -37,21 +37,44 @@ enum AreaShape {
 @export_range(0.0, 1.0) var area_randomness := 1.0
 @export_group("")
 
+@export_group("Tuning")
+## Replaces the scene's own colour, so one preset can be used in several colours. Fully transparent
+## keeps the scene's own
+@export var tint := Color.TRANSPARENT
+## Multiplies how fast the particles fly, such as 2 for a wider burst
+@export var speed := 1.0
+## Starts by itself. Off, it waits for play(), such as a burst placed in a scene for later
+@export var autostart := true
+@export_group("")
+
 ## Frees the emitter once a burst has played out, or once a followed node is gone and the last
 ## particles have faded
 @export var free_when_done := true
 
 # Whether follow_target was ever set, so losing it later stops the emitter
 var _was_following := false
+# The scene's own process material, before apply_area()
+var _source_material: ParticleProcessMaterial
 
 func _ready() -> void:
 	apply_area()
 	if mode == Mode.BURST:
 		one_shot = true
 		finished.connect(_on_finished)
+	emitting = false
+	if autostart:
+		play()
+
+## Starts emitting, or fires a burst (again)
+func play() -> void:
+	if mode == Mode.BURST:
 		restart()
 	else:
 		emitting = true
+
+## No new particles; the ones already out play on
+func stop() -> void:
+	emitting = false
 
 func _physics_process(_delta: float) -> void:
 	if is_instance_valid(follow_target):
@@ -64,13 +87,24 @@ func _physics_process(_delta: float) -> void:
 		if free_when_done:
 			get_tree().create_timer(lifetime / speed_scale).timeout.connect(queue_free)
 
-## Puts the area settings on a copy of the process material, so emitters made from one scene never
-## change each other's area. Call it again after changing the area exports in code
+## Puts the area, tint and speed on a copy of the process material, so emitters made from one scene
+## never change each other. Call it again after changing those exports in code
 func apply_area() -> void:
-	var source := process_material as ParticleProcessMaterial
-	if source == null:
+	# Always from the scene's own, so applying it again does not multiply the speed twice
+	if _source_material == null:
+		_source_material = process_material as ParticleProcessMaterial
+	if _source_material == null:
 		return
-	var material := source.duplicate() as ParticleProcessMaterial
+	var material := _source_material.duplicate() as ParticleProcessMaterial
+	if tint.a > 0.0:
+		material.color = tint
+	for param in [ParticleProcessMaterial.PARAM_INITIAL_LINEAR_VELOCITY,
+			ParticleProcessMaterial.PARAM_RADIAL_VELOCITY]:
+		# Both read first: setting a min above the max raises the max
+		var slowest := material.get_param_min(param) * speed
+		var fastest := material.get_param_max(param) * speed
+		material.set_param_min(param, slowest)
+		material.set_param_max(param, fastest)
 	match area_shape:
 		AreaShape.POINT:
 			material.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_POINT
@@ -102,9 +136,18 @@ static func spawn(scene: PackedScene, at: Node3D, radius := -1.0, follow := fals
 		emitter.area_radius = radius
 	if follow:
 		emitter.follow_target = at
-	GameManager.spawn_parent(at).add_child(emitter)
+	_level_of(at).add_child(emitter)
 	emitter.global_position = at.global_position + emitter.offset
 	return emitter
+
+# GameManager.spawn_parent(), without naming GameManager: it preloads rooms, chests and enemies, so any
+# of those with an emitter in its scene would make this script depend on itself and not compile
+static func _level_of(node: Node) -> Node:
+	var tree := node.get_tree()
+	var game_manager := tree.get_first_node_in_group("game_manager")
+	if game_manager != null:
+		return game_manager.spawn_parent(node)
+	return tree.current_scene if tree.current_scene else tree.root
 
 func _on_finished() -> void:
 	if free_when_done:

@@ -16,11 +16,14 @@ separate and unchanged for now.
 | `area_shape` | **Point**, **Sphere** (a ball round the emitter) or **Ring** (a flat circle, such as round the feet) |
 | `area_radius` | Radius of the area in metres |
 | `area_randomness` | 0–1: how far inside the radius particles may start. 0 only on the edge, 1 anywhere. A sphere is its surface at 0, the whole ball above 0 |
+| `tint` | Replaces the scene's own colour. Fully transparent keeps it |
+| `speed` | Multiplies how fast the particles fly |
+| `autostart` | Off: it waits for `play()`, for a burst placed in a scene. `stop()` ends a Continuous one |
 | `free_when_done` | Frees the emitter after a burst has played out, or once a followed node is gone and the last particles have faded |
 
-The area is put on a copy of the process material in `_ready()` (`apply_area()`),
+The area, tint and speed are put on a copy of the process material in `_ready()` (`apply_area()`),
 so emitters made from one scene never change each other. Call `apply_area()`
-again after changing the area exports in code.
+again after changing those exports in code.
 
 **Template:** `Scenes/Dynamics/particle_emitter.tscn` is a neutral starting point:
 Continuous, 16 plain white squares (no texture, `0.3 m` billboard quads, unshaded,
@@ -28,6 +31,9 @@ vertex colour as albedo), a basic upward process material, a 1 m sphere area and
 Local Coords off. Make a new effect with **New Inherited Scene** on it (shared
 fixes reach the effect) or by duplicating it, then set the texture, colour and
 mode. `death_burst.tscn` was made before the template and is a standalone scene.
+
+`ParticleEmitter` must not name `GameManager` or any other class that preloads scenes: a scene
+preloaded there with an emitter in it would then be a class cycle, and nothing compiles.
 
 Two ways to use it:
 
@@ -45,6 +51,21 @@ dripping straight down from the surface of a ball round the middle of the body, 
 the character's `area_radius` (`ConditionData.visual_fits_body`). A stand-in until there is a bleed
 particle. The hit flash skips particles under a character, so they keep their colour.
 
+**Sparkle:** `Scenes/Dynamics/sparkle.tscn` (Continuous) and `sparkle_burst.tscn` (Burst), from
+`sparkle.png`. Its sheet is 4 x 3 cells with the last two empty, so a sparkle ends a little
+before its lifetime does. Attach `sparkle.tscn` to anything with
+`ParticleEmitter.spawn(scene, node, -1.0, true)`, place it in a scene, or give it to an
+`AttackTrailStrategy`, which takes the crackle's `AttackTrail` or a `ParticleEmitter` (and
+colours it like the attack). Coins use both: the `sparkle` and `drop_burst` exports on
+`coin_drop.tscn`. A burst is spawned once per drop, not per coin. Each coin that arrives also spawns `pickup_ring`
+round the player: `coin_pickup_ring.tscn`, a small `sparkle_ring.tscn` that moves with them.
+
+**Presets:** `sparkle.tscn` (shine), `sparkle_burst.tscn` (burst) and `sparkle_ring.tscn` (a flat halo
+that spreads outwards). Use one by instancing it and tuning the instance: `amount`, `lifetime`,
+`area_radius`, `tint` and `speed`. The preset and every other use of it stay as they are; editing the
+preset changes all of them. The loot chest has one of each: `Shine` (white, until it is opened),
+`OpenBurst` and `OpenRing` (yellow, played once the reward is taken).
+
 ## Character deaths
 
 Every character (player, enemy, prop) has a **Death** group on its root,
@@ -52,13 +73,13 @@ inherited from `Character`:
 
 | Export | Default | Meaning |
 | --- | --- | --- |
-| `cash_reward` | 1 | Cash paid on death through `Player.earn_cash` (the Ring of Greed adds to it). 0 pays nothing |
+| `cash_reward` | 1 | Coins dropped on death; the Ring of Greed adds to them (`Player.get_kill_coins`). 0 drops nothing |
 | `has_death_effect` | on | Whether a death effect spawns |
 | `death_effect` | empty | The `ParticleEmitter` scene for this character. Empty uses the shared `Character.DEFAULT_DEATH_EFFECT`, `Scenes/Dynamics/death_burst.tscn` |
 | `area_radius` | 1.0 | Radius of the area the character's effects emit from. Set it per scene to fit the model |
 
-`Character.die()` is what every death shares: it pays `cash_reward` (with the coin
-sound) and spawns the death effect with the character's `area_radius`, centred on
+`Character.die()` is what every death shares: it drops `cash_reward` as coins
+and spawns the death effect with the character's `area_radius`, centred on
 `Character.get_visual_center()`: the middle of the model's meshes, not the feet
 (the bat hovers, the ghost is tall). The effect's own `offset` is added on top. The death
 states call it once: `EnemyDeath` after telling the room the enemy is gone,
@@ -68,6 +89,19 @@ death state. The player's death does not call it.
 The shared effect is loaded when first needed, not preloaded: preloading it in
 `Character` makes the character scripts depend on themselves through the effect's
 script, and none of them compile.
+
+### Coins
+
+`Character.drop_coins(count)` drops coins from the middle of the model, worth 1 cash each
+(`Coin`, `Scripts/Items/coin_drop.gd`). Deaths and the Crown use it. Each coin pops up in a
+random direction, bounces at the height of the character's feet (nothing is measured, so the
+ground is approximate), waits a random moment and flies to the player in a slight arc
+that starts low and rises slowly. It is
+collected on arrival, not on touch, so the pop always shows. The numbers are exports on
+`coin_drop.tscn`. Coins are added to the level, deferred, since hits and deaths are
+physics callbacks. `Coin.collect_all(player)` collects every coin in the level at once, and
+`GameManager` calls it when leaving a room or the hub, before the level is freed, and
+`PlayerDeath` just before the run ends and is saved.
 
 `death_burst.tscn` is a placeholder: 14 white crackle sprites (`crackle-Sheet.png`)
 at 75% opacity, bursting out of a 1 m sphere, mostly upwards (140° spread, up to

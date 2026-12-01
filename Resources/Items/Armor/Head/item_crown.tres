@@ -35,7 +35,7 @@ script = ExtResource("1_equip")
 equipment_slot_type = 2
 id = "19"
 item_name = "Crown"
-description = "On-hit: Gain 1 cash for every enemy hit.
+description = "On-hit: Everything hit drops a coin.
 \"Heavy is the head that wears the crown\""
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")

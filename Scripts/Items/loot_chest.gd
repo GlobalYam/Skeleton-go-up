@@ -9,15 +9,23 @@ signal consumed
 ## The room whose loot tags and choice count the hub chest uses (the treasure room)
 @export var hub_loot_room: RoomData
 
+## Seconds into the open animation that the sparkles burst out, when the lid lifts
+@export var open_effect_delay: float = 0.45
+
 var offers: Array[InventoryItem] = []
 var _claimed: bool = false
 
 @onready var interact_area: InteractComponent = $InteractComponent
+## The shine of a chest that can still be opened, and what bursts out when it opens
+@onready var shine: ParticleEmitter = $Shine
+@onready var open_burst: ParticleEmitter = $OpenBurst
+@onready var open_ring: ParticleEmitter = $OpenRing
 @onready var animation_tree: AnimationTree = \
 	$ChestVisual/AnimationPlayer/AnimationTree
 
 
 func _ready() -> void:
+	animation_tree.animation_started.connect(_on_animation_started)
 	if not hub_reward:
 		return
 	
@@ -45,7 +53,9 @@ func setup(items: Array[ItemData], count: int = 3) -> void:
 	pool.shuffle()
 	for i in mini(maxi(count, 1), pool.size()):
 		offers.append(ItemFactory.create(pool[i]))
-	AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.CHEST_SHINE)
+		
+	# Disabled due to feedback. "too loud, does not fit"
+	#AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.CHEST_SHINE)
 
 func get_interaction_prompt() -> String:
 	if _claimed or offers.is_empty():
@@ -88,8 +98,19 @@ func choose(index: int) -> bool:
 		interact_area.set_deferred("monitorable", false)
 
 	_play_open()
+	shine.stop()
 	consumed.emit()
 	return true
+
+
+# The chest finishes its idle hop before it opens, so the wait counts from the animation's start
+func _on_animation_started(animation: StringName) -> void:
+	if animation != &"open_anim":
+		return
+	# false: waits while the game is paused, like the animation
+	await get_tree().create_timer(open_effect_delay, false).timeout
+	open_burst.play()
+	open_ring.play()
 
 
 func _play_open() -> void:

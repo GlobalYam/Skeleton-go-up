@@ -46,8 +46,8 @@ so the item registry, loot tables and inventory never see it.
 | `id` | Unique save key. Never rename it once rings are saved |
 | `ring_name`, `description` | Shown in the ring shop |
 | `strategies` | The effect of **one level**, for example one `StatBonusStrategy` with `strength` +1 |
-| `tier_icons: Array[Texture2D]` | The UI sprite per tier; the last one is used for every tier after it. Once `tier_models` has a model for the tier, the UI shows a render of it instead |
-| `tier_models: Array[PackedScene]` | The same for 3D models, for a later ring display; may be empty |
+| `tier_icons: Array[Texture2D]` | The UI sprite per tier; the last one is used for every tier after it. Only shown when the ring has no `model` |
+| `model: PackedScene` | One scene from `Assets/3D/asset_scenes/rings/` holding every tier's 3D model: its children are the tiers in order, whichever are hidden. The shop shows a still render of the tier's child (`ItemRender`) |
 | `levels_per_tier` | 10 |
 | `base_price`, `price_growth` | Price of the next level: `round(base_price × price_growth ^ level)` |
 
@@ -147,7 +147,7 @@ Ring of Greed: `base_price` 10, `price_growth` 1.5 (10, 15, 22, 34, 51, 76, ...)
 | 2 | Ring of Vitality | `max_health` +1 | None (see [HUD health bar](#7-known-limits)) |
 | 3 | Ring of Dexterity | `attack_speed` +5 (%) | The weapon cooldown reads it |
 | 4 | Ring of Haste | `move_speed` +0.5 | None |
-| 5 | Ring of Greed | `cash_gain` +1 (flat cash per kill) | `Player.earn_cash`, built |
+| 5 | Ring of Greed | `cash_gain` +1 (flat, extra coins per kill) | `Player.get_kill_coins`, built |
 
 ### Stat hooks (chunk R3)
 
@@ -155,7 +155,7 @@ Ring of Greed: `base_price` 10, `price_growth` 1.5 (10, 15, 22, 34, 51, 76, ...)
 the `PERCENT_KEYS` fix were built in chunk W1, on `WeaponData.recovery_time`
 directly. The `push_speed` rename is no longer needed: the `Weapon` exports moved
 into `WeaponData` (`attack_velocity`). **2026-11-20:** `cash_gain` and
-`earn_cash` are built too, as a flat bonus (below), which finishes R3.
+the kill reward are built too, as a flat bonus (below), which finishes R3.
 
 - **`attack_speed`** becomes a percent bonus where 0 is normal speed: the
   `CharacterStats` default changes from 10 to 0. It shortens the weapon's
@@ -187,10 +187,10 @@ into `WeaponData` (`attack_velocity`). **2026-11-20:** `cash_gain` and
   `weapon_component.gd`, `weapon_component.tscn` and `ghost_enemy.tscn`.
 - **`cash_gain`** is a **flat** stat on `CharacterStats`, default 0 (added in R2 so
   the Ring of Greed has something to raise; not in `PERCENT_KEYS`, so it shows as
-  "+1", not "+1%"). Enemy and prop deaths call `Player.earn_cash(amount)`, which
-  pays `amount + cash_gain`, rounded to whole cash: a bat worth 1 pays 6 with the
-  ring at level 5. A reward of 0 pays nothing, so props that give no cash still
-  give none. `add_cash` stays the plain call for refunds and the shop. (The first
+  "+1", not "+1%"). Enemy and prop deaths drop `Player.get_kill_coins(reward)` coins:
+  `reward + cash_gain`, rounded to whole coins. A bat worth 1 drops 6 with the
+  ring at level 5. A reward of 0 drops nothing, so props that give no cash still
+  give none. `add_cash` is what a collected coin and the shop call. (The first
   plan was a percent with random rounding; the user chose flat on 2026-11-20.)
 - `attack_speed` joins `PERCENT_KEYS`; `move_speed`, which is metres per second,
   leaves it.
@@ -289,7 +289,7 @@ It is built on `RingComponent` and `RingData` as they are; only the UI changes.
 | --- | --- | --- |
 | R1 | This document | Done |
 | R2 | `RingData`, `RingCatalog`, `RingComponent`, the save fields, the five ring `.tres` with placeholder sprites, old Health and Attack rings deleted (and removed from `hub_stock.tres` and the treasure loot table), the `cash_gain` stat, `DebugOnly`, ring shop scene, `RingShopPanel`, `RingSlotsRow`. Strength and Vitality work | Done |
-| R3 | [Stat hooks](#stat-hooks-chunk-r3): ~~attack speed shortens the weapon cooldown (with `min_cooldown`, `attack_speed` default 0), `Weapon.attack_speed` renamed `push_speed`, `PERCENT_KEYS` fix~~ (done in W1, Dexterity works); `cash_gain` read by `earn_cash` so Greed works | Half done |
+| R3 | [Stat hooks](#stat-hooks-chunk-r3): ~~attack speed shortens the weapon cooldown (with `min_cooldown`, `attack_speed` default 0), `Weapon.attack_speed` renamed `push_speed`, `PERCENT_KEYS` fix~~ (done in W1, Dexterity works); ~~`cash_gain` read by kill rewards so Greed works~~ (done, coins since 2026-12-01) | Done |
 
 After R2 the ring shop is placed and the Shopkeeper moved aside in the editor.
 

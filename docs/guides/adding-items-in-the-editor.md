@@ -210,7 +210,7 @@ an example.
 | **AttackGrowOnHitStrategy** | Each attack grows every time it hits something | Size Growth (`0.05` = 5% bigger per hit), Lifetime Bonus (seconds added per hit) | Belt |
 | **RandomTurnOnHitStrategy** | After a hit, the attack flies off in a random direction, so it can bounce between enemies | none | Wizard hat |
 | **ReverseAttackStrategy** | Attacks come out behind the player, flying the other way | none | Fedora |
-| **CashOnHitStrategy** | Cash for every enemy hit | Cash Per Hit | Crown |
+| **CashOnHitStrategy** | Coins dropped by everything hit: enemies, pots, the training dummy | Cash Per Hit | Crown |
 | **SlowAttackDamageStrategy** | Slow weapons hit harder, fast weapons softer | Reference Cooldown, Min Multiplier, Max Multiplier | Straw hat |
 | **VelocityDamageStrategy** | The faster the attack moves, the more damage (running into enemies counts) | Speed Per Bonus, Bonus Damage | Bottle |
 | **SpikesOnCritStrategy** | Critical hits burst spikes out of the enemy | Count, Spike Damage, Speed, … | Mace (built into the weapon) |
