@@ -5,12 +5,42 @@ extends Control
 @onready var skeleton: Node3D = $Background/skeleton
 @onready var settings_panel: SettingsPanel = %SettingsPanel
 @onready var main_menu_container: HBoxContainer = %MainMenuContainer
+@onready var play_button: Button = $MainMenuContainer/VBoxContainer/PlayButton
+@onready var settings_button: Button = $MainMenuContainer/VBoxContainer/SettingsButton
 
 func _ready() -> void:
 	var tween := create_tween().set_loops()
 	tween.tween_property(skeleton, "rotation:y", TAU, 4.0).as_relative()
 	settings_panel.connect("closed", _on_settings_closed)
+	InputManager.device_changed.connect(_on_device_changed)
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+	# Focus the first button when a pad is present, so the very first A press
+	# already activates Play instead of being swallowed before detection runs.
+	if InputManager.using_controller or not Input.get_connected_joypads().is_empty():
+		play_button.grab_focus.call_deferred()
 	print("Save file location for kasper: /home/kasper/.local/share/godot/app_userdata/NumbersGoUp/ ")
+
+func _input(event: InputEvent) -> void:
+	InputManager.observe_event(event)
+	if InputManager.using_controller and main_menu_container.visible \
+			and not settings_panel.is_open() \
+			and get_viewport().gui_get_focus_owner() == null:
+		play_button.grab_focus()
+	if settings_panel.is_open() and event.is_action_pressed("ui_cancel"):
+		settings_panel.close()
+		get_viewport().set_input_as_handled()
+
+func _on_device_changed(_device: int) -> void:
+	if not InputManager.using_controller:
+		return
+	if settings_panel.is_open():
+		return
+	if main_menu_container.visible and get_viewport().gui_get_focus_owner() == null:
+		play_button.grab_focus.call_deferred()
+
+func _on_joy_connection_changed(_device: int, connected: bool) -> void:
+	if connected and main_menu_container.visible and not settings_panel.is_open():
+		play_button.grab_focus.call_deferred()
 
 func _on_play_button_pressed() -> void:
 	get_tree().change_scene_to_packed(game)
@@ -23,6 +53,8 @@ func _on_settings_button_pressed() -> void:
 func _on_settings_closed() -> void:
 	settings_panel.close()
 	main_menu_container.show()
+	if InputManager.using_controller:
+		settings_button.grab_focus.call_deferred()
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()

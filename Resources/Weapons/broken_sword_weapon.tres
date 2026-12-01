@@ -6,13 +6,10 @@
 
 [sub_resource type="Resource" id="Fixed_damage"]
 script = ExtResource("3_fixed")
-damage = 1.0
-crit_multiplier = 2.0
 
 [resource]
 script = ExtResource("1_4s4ct")
 id = "broken_sword_weapon"
 weapon_name = "Broken Sword"
-damage = 1.0
 strength_scaling = 0.0
 strategies = Array[ExtResource("2_lucat")]([SubResource("Fixed_damage")])

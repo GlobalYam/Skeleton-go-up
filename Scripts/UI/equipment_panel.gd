@@ -2,6 +2,7 @@ class_name EquipmentPanel
 extends Control
 
 signal live_models_toggled(enabled: bool)
+signal item_dropped
 
 enum View { SINGLE_SLOT, HAND }
 
@@ -179,8 +180,15 @@ func _on_unequip_button_pressed() -> void:
 
 
 func _on_drop_button_pressed() -> void:
+	drop_selected()
+
+## Drops the item currently shown in the equipment panel. Used by the Drop
+## button and by the controller's A button in the inventory.
+func drop_selected() -> bool:
 	if player == null or _selected_item == null:
-		return
+		return false
 	player.drop_item(_selected_item)
 	_populate_items()
 	status.text = "Dropped item."
+	item_dropped.emit()
+	return true

@@ -58,6 +58,10 @@ func _add_offer_button(index: int, item: InventoryItem) -> void:
 	_buttons.append(button)
 
 
+func focus_first() -> void:
+	if not _buttons.is_empty():
+		_buttons[0].grab_focus()
+
 func _on_offer_focused(index: int) -> void:
 	if chest == null or index < 0 or index >= chest.offers.size():
 		return

@@ -2,11 +2,20 @@ class_name InteractionPrompt
 extends PanelContainer
 
 @onready var prompt_label: Label = %PromptLabel
+@onready var input_icon: TextureRect = %InputIcon
 @onready var comparison: ItemComparisonView = %Comparison
 
 
 func _ready() -> void:
 	hide()
+	InputManager.device_changed.connect(_update_input_icon)
+	_update_input_icon()
+
+
+func _update_input_icon(_device: int = -1) -> void:
+	var texture := InputManager.get_action_icon(&"interact")
+	input_icon.texture = texture
+	input_icon.visible = texture != null
 
 
 func show_for(text: String, data: Dictionary = {}) -> void:

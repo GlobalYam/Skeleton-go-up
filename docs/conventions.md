@@ -155,12 +155,15 @@ The autoload order in `project.godot` is:
 | Order | Autoload | Role |
 | --- | --- | --- |
 | 1 | `PhantomCameraManager` | Camera plugin singleton |
-| 2 | `DebugUI` | Hidden log overlay |
-| 3 | `RunManager` | Room pool, depth, choices, run state |
-| 4 | `SaveManager` | Save/load one slot |
-| 5 | `SettingsManager` | Inert settings file |
-| 6 | `HitStopManager` | Time freeze and camera shake |
-| 7 | `ItemRegistery` | Item ID registry |
+| 2 | `InputManager` | Last-used input device, cursor, and controller glyphs |
+| 3 | `DebugUI` | Hidden log overlay |
+| 4 | `RunManager` | Room pool, depth, choices, run state |
+| 5 | `SaveManager` | Save/load one slot |
+| 6 | `SettingsManager` | Inert settings file |
+| 7 | `HitStopManager` | Time freeze and camera shake |
+| 8 | `ItemRegistery` | Item ID registry |
+| 9 | `AudioManager` | Music and sound playback |
+| 10 | `TransitionScreen` | Scene transition overlay |
 
 Order matters at startup. The room and item scans run in `_ready`; the player
 loads the save when the game scene is created, after autoloads are ready.

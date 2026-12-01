@@ -12,6 +12,9 @@ const RAY_LENGTH := 100.0
 
 @export var model_scene: PackedScene = preload("res://Scenes/Characters/Player/player_model.tscn")
 @export var rotation_sensitivity := 0.01
+## Radians per second the preview turns while the controller's right stick is held
+@export var controller_rotation_speed := 2.5
+@export var controller_rotation_deadzone := 0.2
 
 @export_group("Selection highlight")
 @export var hover_color := Color(0.35, 0.85, 1.0, 1.0)
@@ -74,6 +77,16 @@ func _notification(what: int) -> void:
 		_set_hover_target(null)
 
 
+func _process(delta: float) -> void:
+	if not _active or not is_visible_in_tree() or not InputManager.using_controller:
+		return
+	var axis := Input.get_axis("aim_left", "aim_right")
+	if absf(axis) <= controller_rotation_deadzone:
+		return
+	preview_pivot.rotate_y(axis * controller_rotation_speed * delta)
+	queue_redraw()
+
+
 func set_inventory(inventory: InventoryManager) -> void:
 	_inventory = inventory
 	_refresh_visuals()
@@ -101,6 +114,16 @@ func set_active(value: bool) -> void:
 func clear_selection() -> void:
 	_set_selected_target(null)
 	_set_hover_target(null)
+
+
+## Highlights and selects a body part without a mouse click. Used by controller
+## shoulder-button part cycling in the inventory.
+func select_part(part: EquipmentHitTarget.Part) -> void:
+	_set_hover_target(null)
+	for target in _hit_targets:
+		if is_instance_valid(target) and target.part == part:
+			_set_selected_target(target)
+			return
 
 
 ## Mirrors the live player's equipment-model toggle on the preview model.

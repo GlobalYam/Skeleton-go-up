@@ -264,22 +264,28 @@ dashing, hurt, dead, paused, or in the inventory.
 
 ### Aim direction
 
-`get_aim_direction()` converts the mouse position into a horizontal world
-direction:
+`get_aim_direction()` picks the current input device:
 
-- It measures the mouse's screen offset from the player's body at
-  `global_position + Vector3.UP * 1.0`.
-- It uses the camera's right axis and the horizontal part of its forward axis.
-- It divides the vertical screen offset by `camera.global_basis.z.y` to correct
-  for the camera's tilt.
-- If the offset is zero, it falls back to the skeleton's front (`+Z`).
-- The comment says this is only correct for an orthographic camera looking down
-  at an angle, which is the current setup.
-- There is no aim arrow or cursor indicator. The TODO for one is still open.
+- With keyboard/mouse it converts the mouse position into a horizontal world
+  direction. It measures the mouse's screen offset from the player's body at
+  `global_position + Vector3.UP * 1.0`, uses the camera's right axis and the
+  horizontal part of its forward axis, and divides the vertical offset by
+  `camera.global_basis.z.y` to correct for the camera's tilt. If the offset is
+  zero, it falls back to the skeleton's front (`+Z`).
+- With a controller it reads `aim_left/right/up/down` from the right stick and
+  maps the stick vector through the same fixed isometric axes as movement. A
+  deadzone ignores resting-stick noise. While the stick is neutral the player
+  faces the movement direction, or keeps its current facing when standing still.
+  The direction is always measured from the player. `get_aim_strength()` reports
+  how far the stick is pushed, which the HUD uses to place and show the crosshair;
+  the crosshair is hidden while the stick is inside the aiming deadzone.
+- The dash also stores its direction as the controller's last aim, so the model
+  keeps facing the way it moved until the stick is used again.
 
-Because the camera is fixed and the player does not rotate, aiming at the cursor
-works as expected in the current view. A perspective or top-down camera would
-break the compensation.
+Because the camera is fixed and the player does not rotate, both paths work as
+expected in the current view. A perspective or top-down camera would break the
+mouse compensation. The controller reticle is drawn by the HUD from the player's
+aim direction and capped at `HUD.controller_crosshair_distance` metres.
 
 ### Weapon
 

@@ -1934,7 +1934,7 @@ Some gaps are not defects; they are simply not built yet. They are listed here
 so the register does not imply the code is broken:
 
 - no complete music/audio coverage (the audio manager and some sound effects exist);
-- no controller support;
+- no controller rebinding or glyph editor (device switching, aiming, and UI navigation work);
 - no localization;
 - no accessibility options;
 - no pause-time settings menu;

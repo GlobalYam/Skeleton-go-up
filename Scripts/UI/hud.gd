@@ -4,6 +4,7 @@ extends Control
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var interaction_prompt: InteractionPrompt = $InteractionPrompt
+@onready var crosshair: TextureRect = $Crosshair
 @onready var cash_label: Label = $VBoxContainer/CashLabel
 @onready var floor_label: Label = $VBoxContainer/FloorLabel
 @onready var room_label: Label = $VBoxContainer/RoomLabel
@@ -13,6 +14,9 @@ extends Control
 @export var health_bar_segment: PackedScene
 ## Seconds the fill takes to slide to a new health value. 0 snaps instantly.
 @export var fill_animation_time := 0.35
+## Metres in front of the player the controller crosshair sits. The right stick picks
+## the direction; this caps how far away the reticle is drawn.
+@export var controller_crosshair_distance := 4.0
 
 var player_stats: StatsComponent
 var player_health: HealthComponent
@@ -39,6 +43,45 @@ func _ready() -> void:
 		update_floor()
 		RunManager.room_change_requested.connect(update_room)
 		update_room(null)
+	InputManager.device_changed.connect(_on_device_changed)
+	_update_crosshair()
+
+func _process(_delta: float) -> void:
+	_update_crosshair()
+
+func _on_device_changed(_device: int) -> void:
+	_update_crosshair()
+
+## The controller has no pointer, so the reticle marks where the right stick aims.
+## It is capped at controller_crosshair_distance metres in front of the player.
+func _update_crosshair() -> void:
+	if crosshair == null:
+		return
+	if not InputManager.using_controller or player == null or not is_instance_valid(player) \
+			or not player.is_node_ready() or get_tree().paused or not is_visible_in_tree():
+		crosshair.hide()
+		return
+
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		crosshair.hide()
+		return
+
+	var aim_direction := player.get_aim_direction()
+	var aim_strength := player.get_aim_strength()
+	# The crosshair only belongs on screen while the right stick is actually aiming.
+	if aim_strength <= player.aim_stick_deadzone:
+		crosshair.hide()
+		return
+	var aim_distance := controller_crosshair_distance * aim_strength
+	var aim_point := player.global_position + Vector3.UP * player.aim_height \
+			+ aim_direction * aim_distance
+	var half := crosshair.size * 0.5
+	var screen_pos := camera.unproject_position(aim_point)
+	# Keep the reticle visible when an otherwise valid aim point sits past the edge
+	screen_pos = screen_pos.clamp(half, get_viewport_rect().size - half)
+	crosshair.position = screen_pos - half
+	crosshair.show()
 
 func toggle_hud() -> void:
 	visible = !visible

@@ -2,7 +2,17 @@
 
 [ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="1_0y61j"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fobv0"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.76, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tvoky"]
 bg_color = Color(0.23921569, 0.2784314, 0.34901962, 1)
@@ -66,7 +76,7 @@ corner_radius_bottom_left = 4
 Button/colors/font_color = Color(0.9098039, 0.91764706, 0.9411765, 1)
 Button/constants/outline_size = 4
 Button/fonts/font = ExtResource("1_0y61j")
-Button/styles/focus = SubResource("StyleBoxEmpty_fobv0")
+Button/styles/focus = SubResource("StyleBoxFlat_focus")
 Button/styles/hover = SubResource("StyleBoxFlat_tvoky")
 Button/styles/normal = SubResource("StyleBoxFlat_2ir5b")
 Button/styles/pressed = SubResource("StyleBoxFlat_iu4yy")

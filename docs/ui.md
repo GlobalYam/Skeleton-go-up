@@ -413,14 +413,33 @@ are compiled into normal builds. See
 
 ## Input summary
 
-| Action | Binding | Handler |
-| --- | --- | --- |
-| Attack | Left mouse button | Player idle/move states |
-| Interact | `E` | `Player._unhandled_input`, `PlayerInteractComponent` |
-| Pause | `Esc` | `GameUI._unhandled_input` |
-| Inventory | `Tab`, `I` | `GameUI._unhandled_input` |
-| Debug console | Section key (physical 167) | `DebugUI._input` |
-| Reset / kill | `R` | `Player._unhandled_input` |
+`InputManager` (autoload) tracks the last device used. It hides the mouse cursor
+while a controller is active, restores it on mouse movement, and supplies Xbox or
+PlayStation glyphs based on the controller name. Menus take focus automatically
+when the controller becomes active, and panels expose `focus_first()` for their
+first useful control.
+
+| Action | Keyboard/mouse | Controller | Handler |
+| --- | --- | --- | --- |
+| Move | `WASD` | Left stick / D-pad | Player states |
+| Aim | Mouse cursor | Right stick | `Player.get_aim_direction()` |
+| Attack | Left mouse button | `B` / Circle | Player idle/move states |
+| Dash | `Space` | `A` / Cross | Player move state |
+| Interact | `E` | `X` / Square | `Player._unhandled_input`, `PlayerInteractComponent` |
+| Pause | `Esc` | Start / Options | `GameUI._input` |
+| Close/cancel | `Esc` | `B` / Circle | `GameUI._input`, panels |
+| Inventory | `Tab`, `I` | `Y` / Triangle | `GameUI._input` |
+| Inventory body part | `[`, `]` | LB / RB or L1 / R1 | `InventoryPanel._unhandled_input` |
+| Inventory rotation | Right-drag | Right stick | `InventoryModelPreview._process` |
+| Inventory drop | Drop button | `A` / Cross | `InventoryPanel._unhandled_input` |
+| Debug console | Section key (physical 167) | Back | `DebugUI._input` |
+| Reset / kill | `R` | — | `Player._unhandled_input` |
+
+The interaction prompt shows `InteractButton.png` for the keyboard and the
+mapped face-button glyph for a controller. The controller crosshair uses
+`Assets/2D/UI/ControllerIcons/crosshair.png`, sits in the right-stick aim
+direction, and is capped at `HUD.controller_crosshair_distance` metres. It hides
+while the right stick is inside its aiming deadzone.
 
 There is no rebinding UI. The main menu Settings button and the pause menu
 Settings button are both stubs; `SettingsManager` writes a config file but
@@ -443,7 +462,9 @@ applies nothing. See
 - The interaction system remembers only one target and gives no text prompt.
 - The hub shop works, but there is no generated `SHOP` room.
 - The debug console ships with cheats and a non-obvious key.
-- There is no controller support, key rebinding, or accessibility menu.
+- There is no key rebinding or accessibility menu.
+- Controller glyphs cover face buttons, shoulders, and the two 2D stick movement
+  markers; controls without supplied art use text.
 
 The complete register is in [Known problems](known-problems.md).
 
