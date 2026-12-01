@@ -54,6 +54,7 @@ metadata/_custom_type_script = "uid://brf42dcnev6bb"
 script = ExtResource("6_0t2lw")
 equipment_slot = 8
 socket_name = &"SocketHandLeft"
+visual_scale = 100.0
 auto_center = false
 world_offset = Vector3(0, -0.02, 0.02)
 metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
