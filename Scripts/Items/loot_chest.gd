@@ -20,6 +20,7 @@ var _claimed: bool = false
 func _ready() -> void:
 	if not hub_reward:
 		return
+	
 	if RunManager.last_run_cleared_boss and hub_loot_room != null:
 		var table := ItemFactory.pick_room_items(hub_loot_room, hub_loot_room.loot_choice_count)
 		if not table.is_empty():

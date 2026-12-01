@@ -47,6 +47,7 @@ func start_new_run() -> void:
 	previous_room = null
 	is_run_active = true
 	boss_cleared_this_run = false
+	
 	_reset_transition_state()
 	var start_rooms = _get_rooms_by_type(RoomData.RoomType.COMBAT)
 	if start_rooms.is_empty():
