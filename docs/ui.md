@@ -416,6 +416,8 @@ between 1 (no pixelation at 1080p) and 32 (`DebugUI.change_pixel_size`). The eff
 frame, and the character outline follows. The new size is printed; it is not saved, so copy it into
 `Resources/Rendering/pixelate_compositor.tres` (2 by default).
 
+`O` turns the experimental screen outline (`EdgeOutlineEffect`) on and off.
+
 Because `E` is also `interact`, pressing it near a pickup, chest, or shopkeeper
 performs the normal interaction too. The console starts hidden, but the cheats
 are compiled into normal builds. See

@@ -42,6 +42,10 @@ func _input(event: InputEvent) -> void:
 				change_pixel_size(-1)
 			KEY_PERIOD:
 				change_pixel_size(1)
+			# O: the experimental screen-space outline on and off
+			KEY_O:
+				if not event.echo:
+					toggle_edge_outline()
 
 ## Changes the pixelation's block size (PixelateEffect.pixel_size, 1 is no pixelation at 1080p) by
 ## step. The effect reads it every frame, and the character outline follows it. Not saved: the
@@ -56,8 +60,20 @@ func change_pixel_size(step: int) -> void:
 	print("Pixel size %d (blocks of %d screen pixels)" % [effect.pixel_size,
 		maxi(1, roundi(effect.pixel_size * height / 1080.0))])
 
+func toggle_edge_outline() -> void:
+	var effect := _compositor_effect(EdgeOutlineEffect) as EdgeOutlineEffect
+	if effect == null:
+		print("No edge outline effect found")
+		return
+	effect.enabled = not effect.enabled
+	print("Screen outline %s" % ("on" if effect.enabled else "off"))
+
 ## The pixelation effect on the camera's or the WorldEnvironment's compositor
 func _pixelate_effect() -> PixelateEffect:
+	return _compositor_effect(PixelateEffect) as PixelateEffect
+
+## The first effect of a type on the camera's or the WorldEnvironment's compositor
+func _compositor_effect(type: Script) -> CompositorEffect:
 	var compositors: Array[Compositor] = []
 	var camera := get_viewport().get_camera_3d()
 	if camera != null and camera.compositor != null:
@@ -67,7 +83,7 @@ func _pixelate_effect() -> PixelateEffect:
 			compositors.append((node as WorldEnvironment).compositor)
 	for compositor in compositors:
 		for effect in compositor.compositor_effects:
-			if effect is PixelateEffect:
+			if is_instance_of(effect, type):
 				return effect
 	return null
 

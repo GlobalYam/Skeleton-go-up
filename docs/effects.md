@@ -85,6 +85,21 @@ It is the "Character Outlines" checkbox in the settings (Graphics), saved as `ou
 node on and off live. On the node: `color` and `width` (in game pixels). On sharp,
 low-poly edges the pushed-out copy can split, leaving small gaps in the outline.
 
+## Screen outline (experimental)
+
+`EdgeOutlineEffect` (`Scripts/Rendering/edge_outline_effect.gd` and `edge_outline.glsl`) outlines
+everything on screen from the depth buffer: characters, props and the environment, such as walls
+against the sky, the weapon rack and pillars. It sits on `pixelate_compositor.tres` before the
+`PixelateEffect` and works in its blocks: for each block's centre pixel (the one pixelate copies to
+the whole block) it compares the distance with the four neighbouring blocks, and if one is nearer by
+more than `threshold` (0.5 % by default) the block is painted `line_color`. So every line is one
+game pixel wide and lies just outside the nearer object, like the character outline. The depth
+buffer is reversed (1 near, 0 far), so distance is taken as 1 / depth; only ratios are compared.
+
+Where an object nearly touches what is behind it (a base on the floor) the step is small and no
+line is drawn. Debug key `O` (debug menu open) turns it on and off; it is separate from the
+"Character Outlines" setting, so the two can be compared.
+
 ## Character deaths
 
 Every character (player, enemy, prop) has a **Death** group on its root,

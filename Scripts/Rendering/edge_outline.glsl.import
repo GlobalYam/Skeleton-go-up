@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b8ut1cujxsiog"
+path="res://.godot/imported/edge_outline.glsl-679a65248e8a69287b5904f0ea5a5f19.res"
+
+[deps]
+
+source_file="res://Scripts/Rendering/edge_outline.glsl"
+dest_files=["res://.godot/imported/edge_outline.glsl-679a65248e8a69287b5904f0ea5a5f19.res"]
+
+[params]
+
