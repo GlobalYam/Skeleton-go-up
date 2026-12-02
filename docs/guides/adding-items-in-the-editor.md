@@ -87,8 +87,8 @@ itself:
 
 - **Chest, legs and shoes** follow the body when it moves, if the model has a rig (made in
   Blender). Models without a rig yet sit still on the chest or hips.
-- **Hats** sit on top of the head using the `Bottom` point inside the hat scene. Every hat scene
-  needs a `Bottom` and a `Top` point (the art side adds these).
+- **Hats** sit on the head where they were modelled on Skelly. Every hat scene still needs a
+  `Bottom` and a `Top` point (the art side adds these): stacked hats will use them.
 - **Off-hand items** go in the left hand.
 
 If a model sits wrong on the character, the fix is in the asset scene, not in the item. Ask
@@ -321,7 +321,7 @@ your save.
 | The item is not in the debug shop | It is saved under `Resources/Items/` as `.tres`; **ID** is filled in and not used by another item |
 | Two items act as one, or one disappears | Two items have the same **ID** |
 | The pickup is invisible | **Model** is empty |
-| The model sits wrong on the character | The asset scene needs fixing (rig, or the hat's `Bottom` point). Ask the art side |
+| The model sits wrong on the character | The asset scene needs fixing (rig, or where the hat was modelled). Ask the art side |
 | A stat does nothing | It is one of the stats that are not used yet (see the stat table) |
 | The trail doesn't appear | **Trail Scene** is empty, or the trail scene lost its script or has Local Coords on |
 | It never drops from chests | No `treasure` tag, or **Loot Weight** is `0` |

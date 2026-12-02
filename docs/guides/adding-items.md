@@ -141,7 +141,7 @@ Every wearable is modelled on a copy of Skelly at Blender scale, so nothing is t
 | Slot | How it is attached |
 | --- | --- |
 | Chest, Legs, Shoes | Rigged: the skinned meshes move onto the player's skeleton and bend with it. A mesh with no rig yet (chestplate, leather armor, the temporary belt) is fixed to the chest or hip bone where it was modelled |
-| Head | The hat's `Bottom` node is placed on `HatPoint` under `SocketHead`. `Top` is for stacking hats later. A hat without `Bottom` uses the bottom of its mesh |
+| Head | Fixed to `SocketHead` where it was modelled on Skelly, like an unrigged worn item. `Bottom` and `Top` are for stacking hats later. (`HatPoint` under `SocketHead` is no longer used, but kept) |
 | Main hand, Off-hand | The hand-tuned placement in the item's `visual_profile`, as before |
 
 Asset scene names start with the slot: `hat_`, `chest_`, `legs_`, `shoes_`, `hand_`.

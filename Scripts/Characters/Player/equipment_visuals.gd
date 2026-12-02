@@ -5,7 +5,7 @@ extends Node
 ## - Chest, legs, shoes: rigged items. Their skinned meshes move onto this Skeleton3D and bend
 ##   with it. A mesh without a rig is fixed to the slot's bone where it was modelled, until its
 ##   rig is added
-## - Head: the hat's Bottom point is placed on the HatPoint node under SocketHead
+## - Head: the first hat is fixed to SocketHead where it was modelled, like the other worn items
 ## - Main hand, off-hand: the placement in the item's visual profile
 ## Item scenes are modelled on a copy of Skelly, so they are brought into this skeleton the same
 ## way Skelly.glb brings in its own skeleton. The scale of the player model does not matter
@@ -25,6 +25,7 @@ const RIGID_FALLBACK_SOCKETS: Dictionary[EquipmentSlot.Type, StringName] = {
 
 var _skeleton: Skeleton3D
 var _sockets: Dictionary[StringName, BoneAttachment3D] = {}
+## Not used since 2026-12-02 (hats sit where they were modelled); the node is kept for later
 var _hat_point: Node3D
 ## Item scene space -> skeleton space
 var _skeleton_from_authoring := Transform3D.IDENTITY
@@ -132,21 +133,18 @@ func _add_worn(scene: PackedScene, data: EquipmentData, slot: EquipmentSlot.Type
 	socket.add_child(visual)
 	_live_visuals.append(visual)
 
-## The hat's Bottom point lands on HatPoint. Its Top point is for stacking hats, later
+## The hat sits where it was modelled on the head. Its Bottom and Top points are for stacking hats, later
 func _add_hat(scene: PackedScene, data: EquipmentData) -> void:
 	var head := _sockets.get(&"SocketHead") as BoneAttachment3D
-	if head == null or _hat_point == null:
-		push_warning("No SocketHead/HatPoint for %s" % data.item_name)
+	if head == null:
+		push_warning("No SocketHead for %s" % data.item_name)
 		return
 	var hat := _instantiate_cosmetic(scene)
 	if hat == null:
 		return
 
-	var placement := _authoring_to_socket(head)
-	var bottom := _hat_bottom(hat)
-	hat.transform = placement
+	hat.transform = _authoring_to_socket(head)
 	head.add_child(hat)
-	hat.position += _hat_point.position - placement * bottom
 	_live_visuals.append(hat)
 
 ## Held items keep their hand-tuned placements from the visual profile
