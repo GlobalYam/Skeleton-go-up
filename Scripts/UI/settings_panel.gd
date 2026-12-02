@@ -10,6 +10,7 @@ signal closed
 @onready var vsync_check: CheckBox = %VsyncCheck
 @onready var pixel_check: CheckBox = %PixelCheck
 @onready var render_scroll: HScrollBar = %RenderScroll
+@onready var outline_check: CheckBox = %OutlineCheck
 @onready var reset_button: Button = %ResetButton
 @onready var close_button: Button = %CloseButton
 
@@ -95,6 +96,7 @@ func _sync_from_manager() -> void:
 	vsync_check.button_pressed = SettingsManager.vsync
 	pixel_check.button_pressed = SettingsManager.pixel_filter
 	render_scroll.value = SettingsManager.render_scale * 100.0
+	outline_check.button_pressed = SettingsManager.outlines
 	_syncing = false
 
 func _on_master_scroll_value_changed(value: float) -> void:
@@ -135,6 +137,13 @@ func _on_pixel_check_toggled(toggled_on: bool) -> void:
 	if _syncing:
 		return
 	SettingsManager.set_pixel_filter(toggled_on)
+	SettingsManager.request_save()
+
+
+func _on_outline_check_toggled(toggled_on: bool) -> void:
+	if _syncing:
+		return
+	SettingsManager.set_outlines(toggled_on)
 	SettingsManager.request_save()
 
 

@@ -69,6 +69,22 @@ preset changes all of them. The loot chest has one of each: `Shine` (white, unti
 (over the ring shop's table) and `WeaponRackShine` (over the rack's weapons) are white instances
 placed in `hub.tscn`; move them there if the props move.
 
+## Character outline (experimental)
+
+`CharacterOutline` (a node in `game_manager.tscn`, `Scripts/Rendering/character_outline.gd`) draws
+a one-game-pixel outline round the player, the enemies, the shopkeepers and props. Every prop mesh,
+and every mesh of the others under their skeleton (so the camera's overlay quad is left out), gets
+`character_outline.gdshader` as its `material_overlay`:
+the mesh drawn again as its back faces, pushed outwards by one pixelate block on screen (the
+`PixelateEffect` block size), so the outline is as wide at any distance. Meshes added later, such as
+worn items or a new room's enemies, are found as they enter the tree. `Character.flash()` draws the
+outline after its flash and puts it back when the flash ends.
+
+It is the "Character Outlines" checkbox in the settings (Graphics), saved as `outlines` in
+`user://settings.cfg` and on by default: `SettingsManager.outlines_changed` turns `enabled` on the
+node on and off live. On the node: `color` and `width` (in game pixels). On sharp,
+low-poly edges the pushed-out copy can split, leaving small gaps in the outline.
+
 ## Character deaths
 
 Every character (player, enemy, prop) has a **Death** group on its root,

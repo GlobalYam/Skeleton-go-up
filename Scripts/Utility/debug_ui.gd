@@ -2,6 +2,10 @@
 extends CanvasLayer
 
 const DEBUG_CASH := 9999
+## Each + or - press moves the camera this much closer or further
+const ZOOM_STEP := 1.1
+## Closest and furthest the camera may be from the player, in metres
+const ZOOM_RANGE := Vector2(5.0, 120.0)
 
 @export var log_duration: float = 5.0 # How long a message stays on screen
 
@@ -25,6 +29,60 @@ func _input(event: InputEvent) -> void:
 	elif visible and event is InputEventKey and event.pressed and not event.echo \
 			and event.physical_keycode == KEY_C:
 		give_cash()
+	# + and - while the debug menu is open: zoom the camera in and out (holding repeats). The key's
+	# character counts, not its place, so it works on any keyboard layout and the number pad
+	elif visible and event is InputEventKey and event.pressed:
+		match (event as InputEventKey).keycode:
+			KEY_PLUS, KEY_EQUAL, KEY_KP_ADD:
+				zoom_camera(-1)
+			KEY_MINUS, KEY_KP_SUBTRACT:
+				zoom_camera(1)
+			# , and . : finer and coarser pixelation
+			KEY_COMMA:
+				change_pixel_size(-1)
+			KEY_PERIOD:
+				change_pixel_size(1)
+
+## Changes the pixelation's block size (PixelateEffect.pixel_size, 1 is no pixelation at 1080p) by
+## step. The effect reads it every frame, and the character outline follows it. Not saved: the
+## size it prints can be copied into Resources/Rendering/pixelate_compositor.tres
+func change_pixel_size(step: int) -> void:
+	var effect := _pixelate_effect()
+	if effect == null:
+		print("No pixelation effect found")
+		return
+	effect.pixel_size = clampi(effect.pixel_size + step, 1, 32)
+	var height := get_viewport().get_visible_rect().size.y
+	print("Pixel size %d (blocks of %d screen pixels)" % [effect.pixel_size,
+		maxi(1, roundi(effect.pixel_size * height / 1080.0))])
+
+## The pixelation effect on the camera's or the WorldEnvironment's compositor
+func _pixelate_effect() -> PixelateEffect:
+	var compositors: Array[Compositor] = []
+	var camera := get_viewport().get_camera_3d()
+	if camera != null and camera.compositor != null:
+		compositors.append(camera.compositor)
+	for node in get_tree().root.find_children("*", "WorldEnvironment", true, false):
+		if (node as WorldEnvironment).compositor != null:
+			compositors.append((node as WorldEnvironment).compositor)
+	for compositor in compositors:
+		for effect in compositor.compositor_effects:
+			if effect is PixelateEffect:
+				return effect
+	return null
+
+## Moves the player's camera closer (step -1) or further (step 1) along the line it looks along, so
+## the angle stays. Not saved: the distance it prints can be copied into the PhantomCamera3D's
+## follow_offset in skellington.tscn
+func zoom_camera(step: int) -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	var camera := player.find_child("PhantomCamera3D", true, false) as PhantomCamera3D if player else null
+	if camera == null:
+		return
+	var offset := camera.follow_offset
+	var distance := clampf(offset.length() * pow(ZOOM_STEP, step), ZOOM_RANGE.x, ZOOM_RANGE.y)
+	camera.follow_offset = offset.normalized() * distance
+	print("Camera %.1f m away, follow_offset %s" % [distance, camera.follow_offset.snapped(Vector3.ONE * 0.1)])
 
 ## Gives the player DEBUG_CASH, as if it was picked up. It is the player's real cash, so it is saved
 func give_cash() -> void:

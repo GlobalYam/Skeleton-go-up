@@ -405,6 +405,17 @@ When visible, `E` does two extra things:
 - Player: adds `+1` to `max_health` and prints the new total.
 - Every enemy: emits `killed` and frees itself (bypassing death state and cash).
 
+While it is visible, `+` and `-` (also on the number pad; matched by character, so any
+keyboard layout works) move the player's camera 10% closer or further along its view line,
+between 5 and 120 m (`DebugUI.zoom_camera`). Holding a key repeats. The new distance and
+`follow_offset` are printed; the change is not saved, so copy a value you like into the
+`PhantomCamera3D`'s `follow_offset` in `skellington.tscn` (36 m, `(16, 28, 16)`, by default).
+
+`,` and `.` make the pixelation finer and coarser: they change `PixelateEffect.pixel_size` by one,
+between 1 (no pixelation at 1080p) and 32 (`DebugUI.change_pixel_size`). The effect reads it every
+frame, and the character outline follows. The new size is printed; it is not saved, so copy it into
+`Resources/Rendering/pixelate_compositor.tres` (2 by default).
+
 Because `E` is also `interact`, pressing it near a pickup, chest, or shopkeeper
 performs the normal interaction too. The console starts hidden, but the cheats
 are compiled into normal builds. See

@@ -1,4 +1,7 @@
 extends Node
+
+## The outline round characters and props was switched on or off (CharacterOutline follows it)
+signal outlines_changed(enabled: bool)
 #TODO: Temporary formatting, settings have not been made
 
 const SETTINGS_PATH := "user://settings.cfg"
@@ -13,6 +16,7 @@ const FULLSCREEN_KEY := "fullscreen"
 const VSYNC_KEY := "vsync"
 const PIXEL_FILTER_KEY := "pixel_filter"
 const RENDER_SCALE_KEY := "render_scale"
+const OUTLINES_KEY := "outlines"
 
 const DEFAULT_MASTER_VOLUME := 0.8
 const DEFAULT_MUSIC_VOLUME := 0.8
@@ -21,6 +25,7 @@ const DEFAULT_FULLSCREEN := true
 const DEFAULT_VSYNC := true
 const DEFAULT_PIXEL_FILTER := true
 const DEFAULT_RENDER_SCALE := 1.0
+const DEFAULT_OUTLINES := true
 
 const MIN_RENDER_SCALE := 0.25
 const MAX_RENDER_SCALE := 1.0
@@ -40,6 +45,7 @@ var fullscreen: bool = DEFAULT_FULLSCREEN
 var vsync: bool = DEFAULT_VSYNC
 var pixel_filter: bool = DEFAULT_PIXEL_FILTER
 var render_scale: float = DEFAULT_RENDER_SCALE
+var outlines: bool = DEFAULT_OUTLINES
 
 var _save_timer: Timer
 
@@ -73,6 +79,7 @@ func load_settings() -> void:
 	vsync = bool(config.get_value(GRAPHICS_SECTION, VSYNC_KEY, DEFAULT_VSYNC))
 	pixel_filter = bool(config.get_value(GRAPHICS_SECTION, PIXEL_FILTER_KEY, DEFAULT_PIXEL_FILTER))
 	render_scale = clampf(float(config.get_value(GRAPHICS_SECTION, RENDER_SCALE_KEY, DEFAULT_RENDER_SCALE)), MIN_RENDER_SCALE, MAX_RENDER_SCALE)
+	outlines = bool(config.get_value(GRAPHICS_SECTION, OUTLINES_KEY, DEFAULT_OUTLINES))
 	apply_all()
 
 func save_settings() -> Error:
@@ -85,6 +92,7 @@ func save_settings() -> Error:
 	config.set_value(GRAPHICS_SECTION, VSYNC_KEY, vsync)
 	config.set_value(GRAPHICS_SECTION, PIXEL_FILTER_KEY, pixel_filter)
 	config.set_value(GRAPHICS_SECTION, RENDER_SCALE_KEY, render_scale)
+	config.set_value(GRAPHICS_SECTION, OUTLINES_KEY, outlines)
 	var err := config.save(SETTINGS_PATH)
 	if err != OK:
 		push_warning("SettingsManager: could not save %s (error %d)" % [SETTINGS_PATH, err])
@@ -98,6 +106,7 @@ func apply_all() -> void:
 	_apply_vsync()
 	_apply_pixel_filter()
 	_apply_render_scale()
+	outlines_changed.emit(outlines)
 
 func set_master_volume(value: float) -> void:
 	master_volume = clampf(value, 0.0, 1.0)
@@ -127,6 +136,10 @@ func set_render_scale(value: float) -> void:
 	render_scale = clampf(value, MIN_RENDER_SCALE, MAX_RENDER_SCALE)
 	_apply_render_scale()
 
+func set_outlines(value: bool) -> void:
+	outlines = value
+	outlines_changed.emit(outlines)
+
 func reset_to_defaults() -> void:
 	_set_defaults()
 	apply_all()
@@ -139,6 +152,7 @@ func _set_defaults():
 	vsync = DEFAULT_VSYNC
 	pixel_filter = DEFAULT_PIXEL_FILTER
 	render_scale = DEFAULT_RENDER_SCALE
+	outlines = DEFAULT_OUTLINES
 
 func _read_volume(section: String, key: String, fallback: float) -> float:
 	return clampf(float(config.get_value(section, key, fallback)), 0.0, 1.0)

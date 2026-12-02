@@ -127,6 +127,17 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
+[node name="OutlineLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Character Outlines"
+horizontal_alignment = 1
+
+[node name="OutlineCheck" type="CheckBox" parent="NinePatchRect/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
 [node name="PixelLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1032943407]
 visible = false
 layout_mode = 2
@@ -167,6 +178,7 @@ text = "Close"
 [connection signal="toggled" from="NinePatchRect/MarginContainer/VBoxContainer/FullscreenCheck" to="." method="_on_fullscreen_check_toggled"]
 [connection signal="toggled" from="NinePatchRect/MarginContainer/VBoxContainer/VsyncCheck" to="." method="_on_vsync_check_toggled"]
 [connection signal="toggled" from="NinePatchRect/MarginContainer/VBoxContainer/PixelCheck" to="." method="_on_pixel_check_toggled"]
+[connection signal="toggled" from="NinePatchRect/MarginContainer/VBoxContainer/OutlineCheck" to="." method="_on_outline_check_toggled"]
 [connection signal="value_changed" from="NinePatchRect/MarginContainer/VBoxContainer/RenderScroll" to="." method="_on_render_scroll_value_changed"]
 [connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]

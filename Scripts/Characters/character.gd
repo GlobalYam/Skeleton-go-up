@@ -101,6 +101,8 @@ func flash(duration: float = 0.2, color: Color = Color.WHITE) -> void:
 		# is sorted as transparent (the ghost's alpha antialiasing) is drawn over its flash
 		_flash_material.render_priority = Material.RENDER_PRIORITY_MAX
 	_flash_material.albedo_color = color
+	# The outline (CharacterOutline) is drawn after the flash, so it stays during a hit
+	_flash_material.next_pass = CharacterOutline.overlay_for(_any_outlined_mesh())
 	# Looked up on every hit, so meshes added or freed since the last one are included
 	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
 		# Particles of a condition, such as a bleed, would turn into solid squares
@@ -131,4 +133,10 @@ func get_visual_center() -> Vector3:
 func _clear_flash() -> void:
 	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
 		if mesh.material_overlay == _flash_material:
-			mesh.material_overlay = null
+			mesh.material_overlay = CharacterOutline.overlay_for(mesh)
+
+func _any_outlined_mesh() -> GeometryInstance3D:
+	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		if mesh.has_meta(CharacterOutline.OUTLINED):
+			return mesh
+	return null
