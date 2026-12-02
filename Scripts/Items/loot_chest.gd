@@ -3,8 +3,9 @@ extends Node3D
 
 signal consumed
 
-## On for the hub's chest: it is only there when the last run cleared a boss room
-## (RunManager.last_run_cleared_boss), filled from hub_loot_room's loot settings. Otherwise hidden
+## On for the hub's chest: it offers loot when the last run cleared a boss room
+## (RunManager.last_run_cleared_boss), filled from hub_loot_room's loot settings. Otherwise it
+## stays visible, chained and closed, but cannot be opened
 @export var hub_reward: bool = false
 ## The room whose loot tags and choice count the hub chest uses (the treasure room)
 @export var hub_loot_room: RoomData
@@ -22,6 +23,8 @@ var _claimed: bool = false
 @onready var open_ring: ParticleEmitter = $OpenRing
 @onready var animation_tree: AnimationTree = \
 	$ChestVisual/AnimationPlayer/AnimationTree
+## The hub scene adds chains as a child of the chest; other chests do not have them
+@onready var chains: Node3D = get_node_or_null("chest_chains") as Node3D
 
 
 func _ready() -> void:
@@ -34,8 +37,34 @@ func _ready() -> void:
 		if not table.is_empty():
 			setup(table, mini(table.size(), hub_loot_room.loot_choice_count))
 			return
-	hide()
+	_show_locked()
 	interact_area.set_deferred("monitorable", false)
+
+
+## Keeps the hub chest in place with its chains on and the lid closed while it has no reward
+func _show_locked() -> void:
+	if chains != null:
+		chains.visible = true
+	if shine != null:
+		shine.stop()
+	if animation_tree == null:
+		return
+
+	# The chest's state machine auto-advances closed -> idle. Use a copy without that transition,
+	# so the locked chest holds the closed pose instead of starting its idle loop
+	var machine := animation_tree.tree_root as AnimationNodeStateMachine
+	if machine != null:
+		machine = machine.duplicate(true) as AnimationNodeStateMachine
+		for i in machine.get_transition_count():
+			if machine.get_transition_from(i) == &"closed" and machine.get_transition_to(i) == &"idle":
+				machine.get_transition(i).advance_mode = \
+					AnimationNodeStateMachineTransition.ADVANCE_MODE_DISABLED
+		animation_tree.tree_root = machine
+
+	var playback := animation_tree.get("parameters/playback") \
+		as AnimationNodeStateMachinePlayback
+	if playback != null:
+		playback.start(&"closed")
 
 
 func setup(items: Array[ItemData], count: int = 3) -> void:
