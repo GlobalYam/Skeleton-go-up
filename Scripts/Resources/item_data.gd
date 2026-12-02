@@ -3,7 +3,7 @@ extends Resource
 
 @export var id: String = "" #Unique ID for saving
 @export var item_name: String = ""
-## Vanity/flavour text shown below the item's effects
+## Vanity/flavor text shown below the item's effects
 @export_multiline var description: String = ""
 ## What the item does, written separately from its vanity text
 @export_multiline var effects: String = ""

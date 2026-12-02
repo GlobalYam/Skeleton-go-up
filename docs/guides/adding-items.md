@@ -119,7 +119,7 @@ Do not save the resource outside `Resources/Items/`.
 | --- | --- | --- |
 | `id` | Yes | Unique, permanent, non-empty. Next free is `17` |
 | `item_name` | Yes | Shown in pickups, tooltips, and logs |
-| `description` | Yes | Vanity/flavour text shown below the item's effects |
+| `description` | Yes | Vanity/flavor text shown below the item's effects |
 | `effects` | No | What the item does, written separately from the vanity text |
 | `icon` | Recommended | `Texture2D` used only when the item has no `model`. Otherwise the UI shows a render of the model (see [Item pictures](#item-pictures)) |
 | `model` | Recommended | Scene from `Assets/3D/asset_scenes/`. Shown on the ground, on reward cards and on the player (see [How worn items are shown](#how-worn-items-are-shown)) |
