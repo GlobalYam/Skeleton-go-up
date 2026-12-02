@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_mbyh1"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_ro7v4"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_xncsx"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_mbyh1"]
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="7_u3hwy"]
 [ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="8_mbyh1"]
 
@@ -14,6 +15,7 @@ script = ExtResource("6_xncsx")
 max_health = 0.0
 move_speed = 0.0
 attack = 0.0
+strength = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.5
@@ -32,6 +34,7 @@ script = ExtResource("6_xncsx")
 max_health = 0.0
 move_speed = 0.0
 attack = 0.0
+strength = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0

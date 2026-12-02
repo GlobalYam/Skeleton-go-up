@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="1_62twt"]
 [ext_resource type="PackedScene" uid="uid://bip5f1y7kdfk2" path="res://Scenes/Items/item_pickup.tscn" id="4_pickup"]
-[ext_resource type="Resource" uid="uid://dakr7743pr8oq" path="res://Resources/Items/Armor/Shoes/item_jordans.tres" id="8_orc67"]
+[ext_resource type="Resource" uid="uid://divqhl321sofo" path="res://Resources/Items/Armor/Shoes/item_jester_shoes.tres" id="8_flq4v"]
 [ext_resource type="Resource" uid="uid://hg2cy3fhcycj" path="res://Resources/Items/Weapons/broken_sword_item.tres" id="10_orc67"]
 [ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="14_215ul"]
 [ext_resource type="PackedScene" uid="uid://c5wohpo6566ib" path="res://Scenes/Characters/Enemies/ghost_enemy.tscn" id="15_m8ndv"]
@@ -396,7 +396,7 @@ item_data = ExtResource("item_Belt")
 
 [node name="SkirtPickup" parent="." unique_id=1152675229 instance=ExtResource("4_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.145905, 1, 21.825403)
-item_data = ExtResource("8_orc67")
+item_data = ExtResource("8_flq4v")
 
 [node name="ShoesPickup" parent="." unique_id=797595751 instance=ExtResource("4_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1, 14)
@@ -430,10 +430,10 @@ shape = SubResource("BoxShape3D_nc73r")
 mesh = SubResource("BoxMesh_nc73r")
 
 [node name="Bat" parent="NavigationRegion3D/Floor" unique_id=30159407 instance=ExtResource("14_215ul")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.245364, 2.8905206, -43.098534)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.851719, 1.0049715, -16.998253)
 
 [node name="Ghost" parent="NavigationRegion3D/Floor" unique_id=1146705824 instance=ExtResource("15_m8ndv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5801046, 3.3905187, -45.973682)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.18646, 1.5049696, -19.873402)
 
 [node name="LilGuy" parent="NavigationRegion3D/Floor" unique_id=2008591182 instance=ExtResource("16_jjmow")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.02598, 0.5263085, -5.523734)
@@ -496,7 +496,7 @@ layers = 3
 mesh = SubResource("BoxMesh_ajwad")
 
 [node name="Wizard" parent="NavigationRegion3D" unique_id=910968990 instance=ExtResource("18_m8ndv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.492373, 3.4299834, -37.173622)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.098728, 1.5444343, -11.073341)
 
 [node name="PotProp" parent="." unique_id=1033779110 instance=ExtResource("17_jqv0h")]
 transform = Transform3D(0.4846086, 0, 0, 0, 0.4846086, 0, 0, 0, 0.4846086, 2.9381409, 0.5, 17.385664)
@@ -515,7 +515,7 @@ transform = Transform3D(5.3083754, 0, 0, 0, 5.3083754, 0, 0, 0, 5.3083754, -9.50
 material = ExtResource("16_oeemr")
 
 [node name="WalkingGargoyle" parent="." unique_id=961811950 instance=ExtResource("20_r6m0s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.760246, 2.8905206, -47.839615)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.366601, 1.0049715, -21.739334)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=507539616]
 transform = Transform3D(6.5522957, 0, 0, 0, 6.5522957, 0, 0, 0, 6.5522957, 11.547489, 0.8879647, -36)

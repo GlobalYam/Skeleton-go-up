@@ -53,6 +53,7 @@ equipment_slot_type = 5
 id = "555"
 item_name = "Jordans"
 description = "\"Swag\""
+effects = "Dash 1.5x longer."
 model = ExtResource("2_lbohq")
 icon = ExtResource("1_lbohq")
 strategies = Array[ExtResource("5_k6rwf")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_0dalf")])

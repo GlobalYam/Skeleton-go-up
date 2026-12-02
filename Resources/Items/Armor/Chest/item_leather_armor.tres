@@ -16,6 +16,7 @@ script = ExtResource("6_lr8u3")
 max_health = 5.0
 move_speed = 0.0
 attack = 0.0
+strength = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0

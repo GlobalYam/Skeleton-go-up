@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_3d18f"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_wvspr"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_l15bn"]
+[ext_resource type="Script" uid="uid://bp27uakuyngei" path="res://Scripts/Strategies/dash_damage_strategy.gd" id="7_0ps1w"]
 
 [sub_resource type="Resource" id="Resource_rsvpn"]
 script = ExtResource("4_3d18f")
@@ -27,6 +28,7 @@ script = ExtResource("6_l15bn")
 max_health = 0.0
 move_speed = 0.0
 attack = 0.0
+strength = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -40,15 +42,21 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="Resource_76lde"]
+script = ExtResource("7_0ps1w")
+damage_multiplier = 0.5
+metadata/_custom_type_script = "uid://bp27uakuyngei"
+
 [resource]
 script = ExtResource("3_oivlr")
 equipment_slot_type = 5
 id = "123"
 item_name = "Jester shoes"
 description = "\"Goofy ahh\""
+effects = "Deal half of your damage when dashing into enemies"
 model = ExtResource("2_qmpaa")
 icon = ExtResource("1_5bqrp")
-strategies = Array[ExtResource("5_wvspr")]([SubResource("StatBonusStrategy_stats"), null])
+strategies = Array[ExtResource("5_wvspr")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_76lde")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
 stat_rolls = Array[ExtResource("4_3d18f")]([SubResource("Resource_rsvpn"), SubResource("Resource_8aeru")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"
