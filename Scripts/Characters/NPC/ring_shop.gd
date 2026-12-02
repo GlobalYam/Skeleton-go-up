@@ -3,7 +3,7 @@ extends Node3D
 
 ## The hub's ring shop, kept by a skeleton like the wares shop. Interacting opens the RingShopPanel
 
-@onready var animation_player: AnimationPlayer = $skeleton/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $Shopkeep/shopkeeper2/AnimationPlayer
 
 func get_interaction_prompt() -> String:
 	return "Rings"

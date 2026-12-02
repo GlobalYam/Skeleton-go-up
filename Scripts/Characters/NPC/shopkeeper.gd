@@ -1,7 +1,7 @@
 class_name Shopkeeper
 extends CharacterBody3D
 
-@onready var animation_player: AnimationPlayer = $skeleton/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $Shopkeep/shopkeeper2/AnimationPlayer
 
 var game_ui: GameUI
 
