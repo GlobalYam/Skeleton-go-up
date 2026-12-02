@@ -89,7 +89,8 @@ itself:
 - **Chest, legs and shoes** follow the body when it moves, if the model has a rig (made in
   Blender). Models without a rig yet sit still on the chest or hips.
 - **Hats** sit on the head where they were modelled on Skelly. Every hat scene still needs a
-  `Bottom` and a `Top` point (the art side adds these): stacked hats will use them.
+  `Bottom` and a `Top` point (the art side adds these): a hat worn on top of another sits with
+  its `Bottom` on the lower hat's `Top`, standing straight up even when the head is tilted.
 - **Off-hand items** go in the left hand.
 
 If a model sits wrong on the character, the fix is in the asset scene, not in the item. Ask

@@ -132,7 +132,14 @@ Do not save the resource outside `Resources/Items/`.
 | `quality_names` | No | Optional labels, worst to best; not displayed yet |
 
 A pickup with no `model` is still interactable; the `ItemPickup` scene has its
-own interaction area.
+own interaction area. A pickup's model is drawn at the size it has on the player
+(`EquipmentVisuals.drawn_scale()`: 1.7 for worn items, the placement's scale for held
+ones), so it does not change size when picked up. It is lifted so its lowest point rests on the
+pickup's origin, so dropped items and room loot sit on the floor instead of sinking
+into it. Spawn markers should therefore be placed at floor height. On the floor the
+item turns slowly and floats up and down a little (`ItemPickup`'s Idle motion exports),
+with white sparkles round it (a `Shine` instance of the sparkle preset, fitted to the
+model's size).
 
 ### How worn items are shown
 
@@ -142,7 +149,7 @@ Every wearable is modelled on a copy of Skelly at Blender scale, so nothing is t
 | Slot | How it is attached |
 | --- | --- |
 | Chest, Legs, Shoes | Rigged: the skinned meshes move onto the player's skeleton and bend with it. A mesh with no rig yet (chestplate, leather armor, the temporary belt) is fixed to the chest or hip bone where it was modelled |
-| Head | Fixed to `SocketHead` where it was modelled on Skelly, like an unrigged worn item. `Bottom` and `Top` are for stacking hats later. (`HatPoint` under `SocketHead` is no longer used, but kept) |
+| Head | Fixed to `SocketHead` where it was modelled on Skelly, like an unrigged worn item. A hat above it stands upright with its `Bottom` on the lower hat's `Top`. (`HatPoint` under `SocketHead` is no longer used, but kept) |
 | Main hand, Off-hand | The hand-tuned placement in the item's `visual_profile`, as before |
 
 Asset scene names start with the slot: `hat_`, `chest_`, `legs_`, `shoes_`, `hand_`.

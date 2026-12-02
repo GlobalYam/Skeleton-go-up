@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Characters/NPC/weapon_rack.tscn" id="40_weapon_rack"]
 [ext_resource type="Resource" uid="uid://bgaihbbhm5vkw" path="res://Resources/Rooms/Treasure/01Treasure.tres" id="41_treasure"]
 [ext_resource type="PackedScene" uid="uid://yghxnxaykbq4" path="res://Assets/3D/import/coin_pile/coin_pile_partial_01.glb" id="42_1pjpe"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle.tscn" id="43_sparkle"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oapbb"]
 albedo_texture = ExtResource("13_mfl3c")
@@ -751,3 +752,21 @@ transform = Transform3D(0.6720855, 0, 0.046494633, 0, 1.2095003, 0, -0.046494633
 
 [node name="coin_pile_partial_01" parent="." unique_id=2044566519 instance=ExtResource("42_1pjpe")]
 transform = Transform3D(0.98467433, 0, -0.17440318, 0, 1, 0, 0.17440318, 0, 0.98467433, 3.8075156, 1.9743311, -19.673502)
+
+[node name="ShopTableShine" parent="." unique_id=1371348012 instance=ExtResource("43_sparkle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 2.2, -19.56)
+amount = 8
+lifetime = 0.9
+area_radius = 1.5
+area_randomness = 0.0
+tint = Color(1, 1, 1, 1)
+
+[node name="WeaponRackShine" parent="." unique_id=908954643 instance=ExtResource("43_sparkle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 2.4, -17.6)
+amount = 6
+lifetime = 1.95
+speed_scale = 0.9
+area_radius = 2.3
+area_randomness = 0.0
+tint = Color(1, 1, 1, 1)
+speed = 0.6

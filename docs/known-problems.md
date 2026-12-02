@@ -47,11 +47,11 @@ next step.
 | --- | --- |
 | Runs and progression | [NP-001](#np-001-no-run-save-or-resume), [NP-002](#np-002-no-terminal-win-state), [NP-040](#np-040-there-is-no-save-and-quit-or-direct-return-to-hub), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-runs-have-no-checkpoint) |
 | Rooms and doors | [NP-006](#np-006-combat-room-05-has-only-one-door), [NP-036](#np-036-doors-activated-on-the-player-do-not-trigger-until-re-entered), [NP-038](#np-038-room-pool-is-runtime-scanned-and-includes-the-hub), [NP-048](#np-048-room-pool-order-is-filesystem-dependent), [NP-050](#np-050-runmanager-keeps-unused-state), [NP-065](#np-065-combat-08s-halberd-uses-a-deleted-material) |
-| Combat and stats | [NP-011](#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames), [NP-015](#np-015-defense-i-frames-and-life-steal-are-still-unused), [NP-020](#np-020-death-and-effect-timers-expire-while-paused), [NP-024](#np-024-enemy-windup-can-spam-look-at-errors), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-041](#np-041-healthcomponent-assumes-a-direct-child-layout), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-062](#np-062-a-character-with-stance-0-is-staggered-by-every-hit), [NP-063](#np-063-move-speed-0-breaks-the-player-model), [NP-066](#np-066-the-wizard-attacks-from-beyond-its-outer-range), [NP-067](#np-067-the-health-bar-has-no-width-limit) |
+| Combat and stats | [NP-011](#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames), [NP-015](#np-015-defense-i-frames-and-life-steal-are-still-unused), [NP-020](#np-020-death-and-effect-timers-expire-while-paused), [NP-024](#np-024-enemy-windup-can-spam-look-at-errors), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-041](#np-041-healthcomponent-assumes-a-direct-child-layout), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-062](#np-062-a-character-with-stance-0-is-staggered-by-every-hit), [NP-063](#np-063-move-speed-0-breaks-the-player-model), [NP-066](#np-066-the-wizard-attacks-from-beyond-its-outer-range), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-068](#np-068-the-graphics-device-was-lost-during-combat) |
 | Enemies and content | [NP-039](#np-039-boss-and-elite-rooms-lack-unique-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken) |
 | Items and inventory | [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-025](#np-025-there-is-no-run-shop-room-or-selling), [NP-032](#np-032-inventory-failure-feedback-is-hidden), [NP-033](#np-033-item-registry-drops-duplicate-ids-and-external-items), [NP-034](#np-034-some-stats-are-missing-or-misformatted-in-the-ui), [NP-035](#np-035-chestplate-and-leather-armor-are-unrigged), [NP-059](#np-059-the-shop-does-not-roll-item-stats) |
-| UI and input | [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-pixel-filter-setting-is-a-no-op), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-067](#np-067-the-health-bar-has-no-width-limit) |
-| Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-runs-have-no-checkpoint), [NP-057](#np-057-stats-names-four-different-things) |
+| UI and input | [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-pixel-filter-setting-is-a-no-op), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-069](#np-069-drawing-a-rings-picture-logs-material-is-null) |
+| Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-runs-have-no-checkpoint), [NP-057](#np-057-stats-names-four-different-things), [NP-070](#np-070-the-hub-chests-saved-flag-is-never-read) |
 | Repository hygiene | [NP-046](#np-046-main-menu-prints-a-hardcoded-developer-save-path), [NP-047](#np-047-tracked-editor-temp-files-remain) |
 
 ---
@@ -1124,6 +1124,80 @@ changes are allowed.
 
 ---
 
+## NP-068: The graphics device was lost during combat
+
+| | |
+| --- | --- |
+| Severity | **High** |
+| Area | Rendering |
+| Evidence | **Reported once, not reproduced** |
+| Status | Open |
+
+On 2026-12-01 a teammate's game froze as they hit a wizard (Windows, D3D12, editor `4.7.stable`).
+The debugger filled with `error 0x887a0005`, `DXGI_ERROR_DEVICE_REMOVED`: the GPU device was lost.
+Every later rendering error follows from that. **The cause is not known.**
+
+- Suspected, not proven: the sparkles of `4cb6154`. The first buffers that failed (256, then 1280 and
+  800 bytes) fit new materials and 10-particle systems, such as `coin_pickup_ring.tscn`. Torches and
+  chests also have 10 particles and a hit flash makes a material too. The calls that fail are only
+  the first to notice a device already lost.
+- A one-coin kill makes 4 particle systems since `4cb6154` (1 before), more with crits and Greed. Each
+  `ParticleEmitter` copies its process material.
+- Not known: whether they had pulled `4cb6154`, their GPU and driver, whether it happened before.
+- 71 kills in 8 combat rooms on Linux (Vulkan, RTX 3060 Ti) gave no crash, rendering error or leak.
+  D3D12 was not tested, and no Vulkan validation layers appear to be installed there.
+
+To narrow it down, in order: commit, GPU and driver; Godot 4.7.2 (the project's version) and a new
+driver; run with `--rendering-driver vulkan`; on D3D12, clear `sparkle`, `drop_burst` and
+`pickup_ring` on `coin_drop.tscn`; Event Viewer, System, for `Display` 4101 or `nvlddmkm` /
+`amdkmdag` errors at that time.
+
+**Fix:** Unknown. Fewer GPU allocations in combat are worth having either way, but may not stop it: one
+pickup ring that stays on the player and is replayed, and tuned materials shared between emitters
+with the same settings.
+
+**Related:** [Effects](effects.md).
+
+---
+
+## NP-069: Drawing a ring's picture logs `material is null`
+
+| | |
+| --- | --- |
+| Severity | **Low** |
+| Area | UI |
+| Evidence | **Reproduced** |
+| Status | Open |
+
+`ItemRender._keep_child()` frees the ring tiers it does not show. The renderer then logs
+`Parameter "material" is null` when the ring shop draws its pictures. The pictures are right.
+
+**Fix:** Hide the other tiers instead of freeing them, and leave hidden meshes out of the bounds that frame
+the picture.
+
+**Related:** [Rings](rings.md).
+
+---
+
+## NP-070: The hub chest's saved flag is never read
+
+| | |
+| --- | --- |
+| Severity | **Medium** |
+| Area | Save |
+| Evidence | **Source** |
+| Status | Open |
+
+`GameData.is_hub_chest_unlocked` (`2d2efba`) is written from `RunManager.last_run_cleared_boss`, but
+loading never restores it, and `LootChest` reads the `RunManager` value. After a restart the chest is
+gone.
+
+**Fix:** For the save's owner: restore it on load, before the hub's chest is ready.
+
+**Related:** [Save and stats](save-and-stats.md).
+
+---
+
 ## Behaviors that are missing but intentional
 
 These gaps are not current defects. They are listed so the register does not
@@ -1171,8 +1245,8 @@ no longer live.
 1. Reproduce it in the full game, not only in an isolated scene.
 2. Note the branch and commit (`git rev-parse --short HEAD`).
 3. State whether it is source-only or reproduced.
-4. Give it the next free `NP-###` (currently the next is `NP-068`) and a heading
-   of the form `## NP-068: Short title`.
+4. Give it the next free `NP-###` (currently the next is `NP-071`) and a heading
+   of the form `## NP-071: Short title`.
 5. Add it to the appropriate group in the summary.
 6. Link the affected guide or system page.
 7. Do not reuse removed IDs or renumber existing entries.

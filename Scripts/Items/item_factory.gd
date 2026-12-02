@@ -75,6 +75,7 @@ static func pick_room_items(room: RoomData, count: int, rng: RandomNumberGenerat
 			for item in picks:
 				excluded.append(item.id)
 			picks.append_array(ItemRegistery.pick_weighted(pool, count - picks.size(), roll_rng, excluded))
+		_offer_a_hat_if_slots_full(picks, pool, count, roll_rng, room.loot_exclude_ids)
 		return picks
 	
 	var copy: Array[ItemData] = []
@@ -95,13 +96,38 @@ static func pick_room_items(room: RoomData, count: int, rng: RandomNumberGenerat
 		out.append(copy[i]) 
 	return out
 
+## When every slot the pool has items for is full (weapons aside, as in _for_empty_slots), one offer is
+## always a hat, since hats stack. The last offer makes way for it if no offer is a hat already
+static func _offer_a_hat_if_slots_full(picks: Array[ItemData], pool: Array[ItemData], count: int,
+		rng: RandomNumberGenerator, exclude_ids: Array[String]) -> void:
+	if count <= 0 or _player() == null or not _for_empty_slots(pool).is_empty():
+		return
+	var hats: Array[ItemData] = []
+	for item in pool:
+		var equipment := item as EquipmentData
+		if equipment == null or equipment.equipment_slot_type != EquipmentSlot.Type.HEAD:
+			continue
+		if item in picks:
+			return
+		hats.append(item)
+	var hat := ItemRegistery.pick_weighted(hats, 1, rng, exclude_ids)
+	if hat.is_empty():
+		return
+	if picks.size() < count:
+		picks.append(hat[0])
+	else:
+		picks[picks.size() - 1] = hat[0]
+
+static func _player() -> Player:
+	var tree := Engine.get_main_loop() as SceneTree
+	return tree.get_first_node_in_group("player") as Player if tree != null else null
+
 ## The items in pool that go in a slot the player has nothing in. Empty if there is no player.
 ## Weapons are left out even when the hand is empty (bare-handed players), so they stay rare: they
 ## only come from the whole pool, at their low loot_weight
 static func _for_empty_slots(pool: Array[ItemData]) -> Array[ItemData]:
 	var out: Array[ItemData] = []
-	var tree := Engine.get_main_loop() as SceneTree
-	var player := tree.get_first_node_in_group("player") as Player if tree != null else null
+	var player := _player()
 	if player == null or player.inventory_manager == null:
 		return out
 	for item in pool:

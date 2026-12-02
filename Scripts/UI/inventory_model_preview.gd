@@ -28,6 +28,11 @@ const RAY_LENGTH := 100.0
 @export var bracket_corner_length := 24.0
 @export var bracket_padding := 10.0
 
+## The preview reaches up past its box to the top of the screen, so a tall hat stack spills
+## over the UI instead of being cut off (wanted: it shows the player is breaking the game). The
+## camera follows, so the model keeps its size and place in the box
+@export var reach_screen_top := true
+
 @onready var preview_viewport: SubViewport = %PreviewViewport
 @onready var preview_pivot: Node3D = %PreviewPivot
 @onready var preview_camera: Camera3D = %PreviewCamera
@@ -40,11 +45,19 @@ var _selected_target: EquipmentHitTarget
 var _hover_target: EquipmentHitTarget
 var _dragging := false
 var _active := true
+## How far the preview reaches above its box, in this control's units
+var _overhang := 0.0
+var _box_top_on_screen := NAN
+var _camera_size := 0.0
+var _camera_height := 0.0
 
 
 func _ready() -> void:
 	stretch = true
 	preview_viewport.size_2d_override = Vector2i.ZERO
+	_camera_size = preview_camera.size
+	_camera_height = preview_camera.position.y
+	get_parent_control().resized.connect(_reach_screen_top)
 
 	if model_scene == null:
 		push_error("InventoryModelPreview: model_scene is not assigned")
@@ -78,6 +91,9 @@ func _notification(what: int) -> void:
 
 
 func _process(delta: float) -> void:
+	# The box can move without resizing (the panel's layout or opening animation)
+	if is_visible_in_tree() and _box_top_screen_y() != _box_top_on_screen:
+		_reach_screen_top()
 	if not _active or not is_visible_in_tree() or not InputManager.using_controller:
 		return
 	var axis := Input.get_axis("aim_left", "aim_right")
@@ -145,7 +161,7 @@ func _input(event: InputEvent) -> void:
 
 	if mouse_event is InputEventMouseButton:
 		var button := mouse_event as InputEventMouseButton
-		var inside := Rect2(Vector2.ZERO, size).has_point(button.position)
+		var inside := _box_rect().has_point(button.position)
 		if button.button_index == MOUSE_BUTTON_RIGHT:
 			# A release outside the column still has to stop the drag.
 			if button.pressed and not inside:
@@ -167,6 +183,35 @@ func _input(event: InputEvent) -> void:
 		else:
 			# Hover must update whenever the pointer moves without a right drag.
 			_update_hover(motion.position)
+
+
+## The box the preview was laid out in, in this control's coordinates. Clicks and hover above it
+## are ignored, so the part that reaches up the screen only shows the model
+func _box_rect() -> Rect2:
+	return Rect2(0.0, _overhang, size.x, size.y - _overhang)
+
+
+func _box_top_screen_y() -> float:
+	return get_parent_control().get_global_transform_with_canvas().origin.y
+
+
+## Stretches this control from its box up to the top of the screen and widens the camera's view
+## by the same amount, upwards, so the model stays where it was in the box
+func _reach_screen_top() -> void:
+	var box := get_parent_control()
+	_box_top_on_screen = _box_top_screen_y()
+	var screen_top := box.get_global_transform_with_canvas().affine_inverse() * Vector2.ZERO
+	var overhang := maxf(-screen_top.y, 0.0) if reach_screen_top else 0.0
+	_overhang = overhang
+	offset_top = -overhang
+	var box_height := box.size.y
+	if box_height <= 0.0:
+		return
+	# The camera is orthographic and keeps its height: size is the view's height in metres
+	var metres_per_unit := _camera_size / box_height
+	preview_camera.size = _camera_size + overhang * metres_per_unit
+	preview_camera.position.y = _camera_height + overhang * 0.5 * metres_per_unit
+	queue_redraw()
 
 
 ## A click arrives in SubViewportContainer-local coordinates. With stretch on,
@@ -208,7 +253,7 @@ func _pick_equipment_part(container_position: Vector2) -> void:
 
 
 func _update_hover(container_position: Vector2) -> void:
-	if not Rect2(Vector2.ZERO, size).has_point(container_position):
+	if not _box_rect().has_point(container_position):
 		_set_hover_target(null)
 		return
 	_set_hover_target(_raycast_target(container_position))

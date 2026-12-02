@@ -5,7 +5,9 @@ extends Node
 ## - Chest, legs, shoes: rigged items. Their skinned meshes move onto this Skeleton3D and bend
 ##   with it. A mesh without a rig is fixed to the slot's bone where it was modelled, until its
 ##   rig is added
-## - Head: the first hat is fixed to SocketHead where it was modelled, like the other worn items
+## - Head: the bottom hat is fixed to SocketHead where it was modelled, like the other worn items.
+##   Each hat above it stands upright on the hat below: its Bottom point on that hat's Top point,
+##   with its own Bottom and Top straight above each other, whatever angle the head is at
 ## - Main hand, off-hand: the placement in the item's visual profile
 ## Item scenes are modelled on a copy of Skelly, so they are brought into this skeleton the same
 ## way Skelly.glb brings in its own skeleton. The scale of the player model does not matter
@@ -30,6 +32,16 @@ var _hat_point: Node3D
 ## Item scene space -> skeleton space
 var _skeleton_from_authoring := Transform3D.IDENTITY
 var _live_visuals: Array[Node3D] = []
+## The drawn hat stack, bottom to top, and the items they show. Kept between refreshes so only
+## hats that changed are rebuilt
+var _hat_visuals: Array[Node3D] = []
+var _hat_items: Array[InventoryItem] = []
+## Each drawn hat's Bottom and Top points in its own space
+var _hat_bottoms: Array[Vector3] = []
+var _hat_tops: Array[Vector3] = []
+var _head_bone := -1
+## The player model's up, in skeleton space
+var _upright := Vector3.UP
 var _placeholder_nodes: Array[Node3D] = []
 var _last_inventory: InventoryManager
 
@@ -45,7 +57,12 @@ func _ready() -> void:
 	var head := _sockets.get(&"SocketHead") as BoneAttachment3D
 	if head != null:
 		_hat_point = head.get_node_or_null("HatPoint") as Node3D
+		_head_bone = _skeleton.find_bone(head.bone_name)
 	_skeleton_from_authoring = _read_skeleton_from_authoring()
+	var model_root := _find_model_root(_skeleton)
+	if model_root != null:
+		_upright = (transform_in(_skeleton, model_root).basis.inverse() * Vector3.UP).normalized()
+	_skeleton.skeleton_updated.connect(_stand_hats_upright)
 
 	for node in _skeleton.find_children("*", "Node3D", true, false):
 		if node.is_in_group("equipment_placeholder"):
@@ -70,6 +87,7 @@ func refresh_from_inventory(inventory: InventoryManager) -> void:
 	_clear_visuals()
 	_update_placeholder_visibility()
 	if not live_visuals_enabled or inventory == null or _skeleton == null:
+		_keep_hats(0)
 		return
 
 	for slot: EquipmentSlot.Type in inventory.equipment:
@@ -79,6 +97,7 @@ func refresh_from_inventory(inventory: InventoryManager) -> void:
 		if item == null or not item.is_valid():
 			continue
 		_spawn_item(item, slot)
+	_refresh_hats(inventory.hats)
 
 func _spawn_item(item: InventoryItem, slot: EquipmentSlot.Type) -> void:
 	var data := item.data as EquipmentData
@@ -92,8 +111,6 @@ func _spawn_item(item: InventoryItem, slot: EquipmentSlot.Type) -> void:
 		return
 
 	match slot:
-		EquipmentSlot.Type.HEAD:
-			_add_hat(scene, data)
 		EquipmentSlot.Type.HAND, EquipmentSlot.Type.OFF_HAND:
 			_add_held(scene, data, slot)
 		_:
@@ -133,19 +150,76 @@ func _add_worn(scene: PackedScene, data: EquipmentData, slot: EquipmentSlot.Type
 	socket.add_child(visual)
 	_live_visuals.append(visual)
 
-## The hat sits where it was modelled on the head. Its Bottom and Top points are for stacking hats, later
-func _add_hat(scene: PackedScene, data: EquipmentData) -> void:
+## Keeps the drawn hats that still match the bottom of the stack and builds the rest on top
+func _refresh_hats(hats: Array[InventoryItem]) -> void:
+	var kept := 0
+	while kept < hats.size() and kept < _hat_items.size() and hats[kept] == _hat_items[kept] \
+			and is_instance_valid(_hat_visuals[kept]):
+		kept += 1
+	_keep_hats(kept)
+	for i in range(kept, hats.size()):
+		if not hats[i].is_valid() or not _add_hat(hats[i]):
+			break
+	_stand_hats_upright()
+
+## Frees every drawn hat above the first `count`
+func _keep_hats(count: int) -> void:
+	while _hat_visuals.size() > count:
+		var hat: Node3D = _hat_visuals.pop_back()
+		_hat_items.pop_back()
+		_hat_bottoms.pop_back()
+		_hat_tops.pop_back()
+		if is_instance_valid(hat):
+			if hat.get_parent() != null:
+				hat.get_parent().remove_child(hat)
+			hat.queue_free()
+
+## The bottom hat sits where it was modelled on the head. The hats above it go on the skeleton
+## and are placed by _stand_hats_upright. False if the hat could not be drawn
+func _add_hat(item: InventoryItem) -> bool:
+	var data := item.data as EquipmentData
+	if data == null:
+		return false
+	var scene: PackedScene = data.model
+	if data.visual_profile != null and data.visual_profile.visual_scene != null:
+		scene = data.visual_profile.visual_scene
+	if scene == null:
+		push_warning("No wearable model for %s" % data.item_name)
+		return false
 	var head := _sockets.get(&"SocketHead") as BoneAttachment3D
 	if head == null:
 		push_warning("No SocketHead for %s" % data.item_name)
-		return
+		return false
 	var hat := _instantiate_cosmetic(scene)
 	if hat == null:
-		return
+		return false
 
-	hat.transform = _authoring_to_socket(head)
-	head.add_child(hat)
-	_live_visuals.append(hat)
+	if _hat_visuals.is_empty():
+		hat.transform = _authoring_to_socket(head)
+		head.add_child(hat)
+	else:
+		_skeleton.add_child(hat)
+	_hat_visuals.append(hat)
+	_hat_items.append(item)
+	_hat_bottoms.append(_hat_bottom(hat))
+	_hat_tops.append(_hat_top(hat))
+	return true
+
+## Runs whenever the skeleton's pose changes. Works in skeleton space from the head bone's pose,
+## so it does not wait for SocketHead to catch up. Every hat above the bottom one gets the bottom
+## hat's turn and size, tipped so its up is the player model's up, and its Bottom point is put on
+## the Top point of the hat below
+func _stand_hats_upright() -> void:
+	if _hat_visuals.size() < 2 or _head_bone < 0:
+		return
+	var below := _skeleton.get_bone_global_pose(_head_bone) * _hat_visuals[0].transform
+	var tip := Quaternion(below.basis.y.normalized(), _upright)
+	var upright := Basis(tip) * below.basis
+	for i in range(1, _hat_visuals.size()):
+		var top := below * _hat_tops[i - 1]
+		var placed := Transform3D(upright, top - upright * _hat_bottoms[i])
+		_hat_visuals[i].transform = placed
+		below = placed
 
 ## Held items keep their hand-tuned placements from the visual profile
 func _add_held(scene: PackedScene, data: EquipmentData, slot: EquipmentSlot.Type) -> void:
@@ -216,6 +290,15 @@ func _authoring_to_socket(socket: BoneAttachment3D) -> Transform3D:
 	var rest := _skeleton.get_bone_global_rest(_skeleton.find_bone(socket.bone_name))
 	return rest.affine_inverse() * _skeleton_from_authoring
 
+## Where the next hat sits on this one, in the hat's own space. Without a Top point: the middle
+## of its highest side
+func _hat_top(hat: Node3D) -> Vector3:
+	var marker := hat.find_child("Top", true, false) as Node3D
+	if marker != null:
+		return transform_in(marker, hat).origin
+	var bounds := authored_bounds(hat)
+	return Vector3(bounds.get_center().x, bounds.end.y, bounds.get_center().z)
+
 func _hat_bottom(hat: Node3D) -> Vector3:
 	var marker := hat.find_child("Bottom", true, false) as Node3D
 	if marker != null:
@@ -264,6 +347,30 @@ static func authored_bounds(root: Node3D) -> AABB:
 		bounds = box if first else bounds.merge(box)
 		first = false
 	return bounds
+
+## How much bigger than its own scene an item is drawn on this character, so a pickup can match.
+## Worn items grow with the skeleton (it is 0.017 here, 0.01 on the rig they were modelled on);
+## held items also take their placement's scale. 1.0 when the item is not drawn on the body
+func drawn_scale(data: ItemData) -> float:
+	var equipment := data as EquipmentData
+	if equipment == null or _skeleton == null:
+		return 1.0
+	match equipment.equipment_slot_type:
+		EquipmentSlot.Type.HEAD, EquipmentSlot.Type.CHEST, EquipmentSlot.Type.LEGS, \
+		EquipmentSlot.Type.SHOES:
+			return (_skeleton.global_basis * _skeleton_from_authoring.basis).get_scale().x
+		EquipmentSlot.Type.HAND, EquipmentSlot.Type.OFF_HAND:
+			if equipment.visual_profile == null:
+				return 1.0
+			for placement: EquipmentVisualPlacement in equipment.visual_profile.placements:
+				if placement.ring_index == -1 \
+						and placement.equipment_slot == equipment.equipment_slot_type:
+					var socket := _sockets.get(placement.socket_name) as Node3D
+					if socket == null:
+						return 1.0
+					return socket.global_basis.get_scale().x \
+						* placement.local_transform.basis.get_scale().x * placement.visual_scale
+	return 1.0
 
 ## Pickups and reward cards show a model on its own. Worn items are modelled where they sit on
 ## the body, so this moves their centre onto the model's origin. Held items keep their grip

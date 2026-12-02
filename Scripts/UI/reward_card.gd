@@ -109,8 +109,12 @@ func _set_equipped_box(candidate: InventoryItem) -> void:
 		equipped_effect.text = "This item cannot be equipped"
 		return
 	
-	var equipped := inventory.get_equipped_item(slot)
-	if equipped == null:
+	# A hat goes on top of the worn ones and replaces nothing
+	var adds_hat := slot == EquipmentSlot.Type.HEAD
+	var equipped := null if adds_hat else inventory.get_equipped_item(slot)
+	if adds_hat:
+		equipped_name.text = ItemComparisonView._added_hat_text(inventory)
+	elif equipped == null:
 		equipped_name.text = "Equipped: Empty %s slot" % EquipmentSlot.SLOT_NAMES[int(slot)]
 	else:
 		equipped_name.text = "Equipped: %s" % equipped.data.item_name

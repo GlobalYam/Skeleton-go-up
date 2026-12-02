@@ -252,6 +252,12 @@ branch calls the registry stub and is not usable yet.
 `create()` uses a per-item seed derived from the supplied RNG, so the same seed
 reproduces the same values and different items from one RNG still differ.
 
+For a tag pool, items for the player's empty slots are offered first. When no
+item in the pool fits an empty slot (weapons left out, as there), one offer is
+always a hat, since hats stack: `_offer_a_hat_if_slots_full()` swaps the last
+offer for a weighted hat when none was picked. Explicit `loot_table` rooms do not
+use this rule.
+
 ---
 
 ## Item catalogue
@@ -410,8 +416,9 @@ dropped as a pickup. In backpack mode it may go to the bag.
 - `max_storage_slots = 16`.
 - `storage` is an `Array[InventoryItem]` resized to 16 on ready.
 - Empty slots are `null`.
-- `equipment` is a dictionary keyed by `EquipmentSlot.Type` with six slots:
-  Hand, Head, Chest, Legs, Shoes, Off-hand.
+- `equipment` is a dictionary keyed by `EquipmentSlot.Type` with one item per
+  slot: Hand, Chest, Legs, Shoes, Off-hand (and the unused ring slots).
+- `hats` holds the worn hats, bottom to top. See [Hats](#hats).
 
 The bag is not resizable in normal play and is not saved.
 
@@ -456,6 +463,39 @@ Validation:
 
 `equip_to_free_slot(item)` equips into the first empty valid slot.
 
+### Hats
+
+The head is not a slot in `equipment`: `hats` is the only owner of worn hats,
+bottom to top, in pickup order (decided 2026-12-01).
+
+- Picking up or equipping a hat puts it on top. Nothing comes off, the same hat can
+  be worn several times, and there is no limit.
+- `get_equipped_item(HEAD)` and `remove_equipped(HEAD)` mean the top hat.
+  `remove_top_hat()` takes it off. Dropping any worn hat drops the top one
+  (`Player._slot_containing()` returns `HEAD` for every worn hat).
+- `get_equipped_items()` lists every hat, so each one's strategies apply, added in
+  pickup order. Duplicates multiply their effects; that is intended (endless runs).
+- Death (`clear_run_items()`) removes every hat.
+- Only the bottom hat is saved, through the same `HEAD` keys as before: a stack
+  can never be saved, and the save format did not change.
+- The comparison and reward cards show a hat as added on top ("Goes on top of
+  N hats"), and `preview_delta()` removes nothing for it.
+- Every worn hat is drawn. The bottom hat sits on the head where it was modelled and tilts with
+  it. Each hat above it stands upright: its `Bottom` point meets the `Top` point of the hat
+  below, and its own `Bottom` and `Top` are straight above each other along the player model's
+  up, whatever angle the head is at (the head is tipped 12-17° in the current animations).
+  These hats are children of the Skeleton3D and are placed again every time the skeleton's
+  pose updates (`Skeleton3D.skeleton_updated`), from the head bone's pose. A hat scene without these points uses the
+  middle of its lowest or highest side. `EquipmentVisuals` keeps the drawn hats between
+  refreshes and rebuilds only the ones above the first change, so a tall stack is not rebuilt
+  on every stat change. The inventory preview uses the same code, so it shows the stack too.
+  The preview is not zoomed out to fit a tall stack: hats going past the top of the box is
+  intended, a sign that the player is starting to break the game (artist's call, 2026-12-02).
+  `InventoryModelPreview` (`reach_screen_top`, on by default) stretches its viewport from the box
+  up to the top of the screen and widens the camera by the same amount, so the model keeps its
+  size and place and the stack is drawn over the UI above. Clicks and hover above the box are
+  ignored.
+
 ### Bonuses
 
 The player's `StatsComponent` holds every strategy applying to it, each tagged
@@ -485,10 +525,12 @@ values. It never mutates the player.
 ### Saving
 
 - `export_single_equipment_ids()` returns slot key → item ID for equipped items.
+  For `HEAD`, the bottom hat only.
 - `export_equipped_rolls()` returns slot key → `{"stats", "seed"}` for items
-  with rolls.
-- `restore_from_save(stats)` clears equipment, recreates items by ID, applies
-  `stats.item_rolls`, validates the slot, and restores legacy hats.
+  with rolls, the bottom hat's for `HEAD`.
+- `restore_from_save(stats)` clears equipment and hats, recreates items by ID,
+  applies `stats.item_rolls`, validates the slot, and restores legacy hats. The
+  saved hat becomes the only one in `hats`.
 - **The bag is not saved.** Storage IDs are legacy `PlayerStats` fields from v6
   and are not written by the current player. A rolled item in the bag loses its
   roll on reload.
@@ -549,7 +591,7 @@ and testing rolls and the save round trip.
 - A restore can create bag slots with no UI.
 - Drag/drop only works between bag slots.
 - Inventory errors appear only in the hidden debug console.
-- Chestplate, leather armor and belt have no rig yet, so they do not bend on the player; only one hat is shown.
+- Chestplate, leather armor and belt have no rig yet, so they do not bend on the player; a tall hat stack is rigid (a looser look is planned).
 - Sort, loadout, and cooldown UI are dead.
 - The hub shop supports buying from configured stock and spends saved cash; there
   is no selling or item-upgrade path, and no generated `SHOP` room.

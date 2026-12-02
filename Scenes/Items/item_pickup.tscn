@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b0gfsfd1hlw5" path="res://Scripts/Items/item_pickup.gd" id="1_g2j8n"]
 [ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="2_30l0s"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle.tscn" id="3_sparkle"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nc73r"]
 size = Vector3(0.5, 0.5, 0.5)
@@ -16,5 +17,13 @@ priority = 20
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1617666399]
 shape = SubResource("BoxShape3D_nc73r")
+
+[node name="Shine" parent="." instance=ExtResource("3_sparkle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+amount = 5
+lifetime = 0.8
+area_radius = 0.4
+area_randomness = 0.0
+tint = Color(1, 1, 1, 1)
 
 [editable path="InteractComponent"]

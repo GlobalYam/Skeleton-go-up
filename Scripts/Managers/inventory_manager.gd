@@ -10,14 +10,18 @@ signal inventory_rejected(reason: String)
 @export var backpack_enabled: bool = false
 
 var storage: Array[InventoryItem] = []
+## One item per slot. Hats are not here: see hats
 var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 	EquipmentSlot.Type.HAND: null,
-	EquipmentSlot.Type.HEAD: null,
 	EquipmentSlot.Type.CHEST: null,
 	EquipmentSlot.Type.LEGS: null,
 	EquipmentSlot.Type.SHOES: null,
 	EquipmentSlot.Type.OFF_HAND: null,
 }
+
+## The worn hats, bottom to top, in the order they were picked up. A new hat goes on top and
+## nothing comes off; dropping a hat drops the top one. No limit. Only the bottom hat is saved
+var hats: Array[InventoryItem] = []
 
 var _unknown_ids: PackedStringArray = []
 
@@ -29,10 +33,33 @@ func get_equipped_items() -> Array[InventoryItem]:
 	for item: InventoryItem in equipment.values():
 		if item != null:
 			result.append(item)
+	result.append_array(hats)
 	return result
 
+## The item in a slot. For the head, the top hat
 func get_equipped_item(slot: EquipmentSlot.Type) -> InventoryItem:
+	if slot == EquipmentSlot.Type.HEAD:
+		return get_top_hat()
 	return equipment.get(slot, null) as InventoryItem
+
+func get_top_hat() -> InventoryItem:
+	return hats.back() if not hats.is_empty() else null
+
+## Takes the top hat off and returns it, null when no hat is worn
+func remove_top_hat() -> InventoryItem:
+	if hats.is_empty():
+		return null
+	var hat: InventoryItem = hats.pop_back()
+	stats_changed.emit()
+	return hat
+
+## Puts a hat on top of the stack, taking it out of storage if it is there
+func _put_on_hat(item: InventoryItem) -> void:
+	for i in storage.size():
+		if storage[i] == item:
+			storage[i] = null
+	if not hats.has(item):
+		hats.append(item)
 
 func equip_item(item: InventoryItem, target_slot: EquipmentSlot.Type) -> bool:
 	if item == null:
@@ -43,6 +70,11 @@ func equip_item(item: InventoryItem, target_slot: EquipmentSlot.Type) -> bool:
 		inventory_rejected.emit("Incorrect slot for %s!" % [item.data.item_name])
 		DebugUI.print("Incorrect slot for item.")
 		return false
+	
+	if target_slot == EquipmentSlot.Type.HEAD:
+		_put_on_hat(item)
+		stats_changed.emit()
+		return true
 	
 	var previous := equipment[target_slot] as InventoryItem
 	
@@ -68,7 +100,7 @@ func equip_item(item: InventoryItem, target_slot: EquipmentSlot.Type) -> bool:
 	return true
 
 func unequip_slot(slot: EquipmentSlot.Type) -> bool:
-	if equipment.get(slot) == null:
+	if get_equipped_item(slot) == null:
 		return false
 	if _unequip_to_storage(slot):
 		stats_changed.emit()
@@ -88,13 +120,16 @@ func _is_valid_slot_for_item(item: EquipmentData, slot: EquipmentSlot.Type) -> b
 			return item.equipment_slot_type == slot
 
 func _unequip_to_storage(slot: EquipmentSlot.Type) -> bool:
-	var item = equipment[slot]
+	var item = get_equipped_item(slot)
 	if item == null:
 		return true
 	var empty_index = storage.find(null)
 	if empty_index != -1:
 		storage[empty_index] = item
-		equipment[slot] = null
+		if slot == EquipmentSlot.Type.HEAD:
+			hats.pop_back()
+		else:
+			equipment[slot] = null
 		return true
 	return false
 
@@ -119,7 +154,7 @@ func _add_to_existing_stack(item: InventoryItem) -> bool:
 		return false
 	if not item.rolled_stats.is_empty():
 		return false
-	for stack: InventoryItem in equipment.values() + storage:
+	for stack: InventoryItem in equipment.values() + storage + hats:
 		if stack != null and stack != item and stack.can_stack_with(item) \
 				and stack.quantity + item.quantity <= stack.data.max_stack_size:
 			stack.quantity += item.quantity
@@ -130,6 +165,8 @@ func _add_to_existing_stack(item: InventoryItem) -> bool:
 func equip_to_free_slot(item: InventoryItem) -> bool:
 	if item == null or not item.is_equippable():
 		return false
+	if item.get_slot_type() == EquipmentSlot.Type.HEAD:
+		return equip_item(item, EquipmentSlot.Type.HEAD)
 	for slot: EquipmentSlot.Type in equipment:
 		if equipment[slot] == null and _is_valid_slot_for_item(item.data, slot):
 			return equip_item(item, slot)
@@ -143,7 +180,10 @@ func remove_item(item: InventoryItem) -> bool:
 			return true
 	return false
 
+## Takes the item out of a slot. For the head, the top hat
 func remove_equipped(slot: EquipmentSlot.Type) -> InventoryItem:
+	if slot == EquipmentSlot.Type.HEAD:
+		return remove_top_hat()
 	var item := equipment.get(slot, null) as InventoryItem
 	if item == null:
 		return null
@@ -152,10 +192,11 @@ func remove_equipped(slot: EquipmentSlot.Type) -> InventoryItem:
 	return item
 
 ## Drops every run item on death: the backpack and all equipped items, except a weapon from the hub
-## weapon rack held in the main hand. Rings are not here (RingComponent), so they stay
+## weapon rack held in the main hand. Every hat goes. Rings are not here (RingComponent), so they stay
 func clear_run_items() -> void:
 	for i in storage.size():
 		storage[i] = null
+	hats.clear()
 	for slot: EquipmentSlot.Type in equipment:
 		var item := equipment[slot]
 		if slot == EquipmentSlot.Type.HAND and item != null and item.data is WeaponItemData:
@@ -249,6 +290,17 @@ func acquire_item(item: InventoryItem, preferred_slot: EquipmentSlot.Type = Equi
 		result["reason"] = "Rings are handled by the ring shop."
 		return result
 
+	# A hat goes on top of the ones worn, even the same hat again; nothing comes off
+	if target_slot == EquipmentSlot.Type.HEAD:
+		for slot in equipment:
+			if equipment[slot] == item:
+				equipment[slot] = null
+		_put_on_hat(item)
+		result["ok"] = true
+		result["target_slot"] = target_slot
+		stats_changed.emit()
+		return result
+
 	var previous := equipment.get(target_slot, null) as InventoryItem
 	if previous != null and previous != item and previous.can_stack_with(item) and previous.quantity + item.quantity <= previous.data.max_stack_size:
 		previous.quantity += item.quantity
@@ -281,8 +333,9 @@ func preview_delta(candidate: InventoryItem, target_slot: EquipmentSlot.Type, st
 			or target_slot == EquipmentSlot.Type.NONE:
 		return {}
 
+	# A hat is added on top, so nothing comes off for it
 	var current := equipment.get(target_slot, null) as InventoryItem
-	if current == candidate:
+	if current == candidate or hats.has(candidate):
 		return {}
 
 	# Everything the player holds now, minus the item that would come off.
@@ -380,10 +433,16 @@ func export_single_equipment_ids() -> Dictionary:
 		EquipmentSlot.Type.SHOES,
 		EquipmentSlot.Type.OFF_HAND,
 	] :
-		var item := equipment.get(slot) as InventoryItem
+		var item := _saved_item(slot)
 		if item != null and item.data != null:
 			out[_slot_key(slot)] = item.data.id
 	return out
+
+## The item saved for a slot. For the head only the bottom hat: a stack is never saved
+func _saved_item(slot: EquipmentSlot.Type) -> InventoryItem:
+	if slot == EquipmentSlot.Type.HEAD:
+		return hats.front() if not hats.is_empty() else null
+	return equipment.get(slot, null) as InventoryItem
 
 func export_ids(items: Array[InventoryItem]) -> Array[String]:
 	var out: Array[String] = []
@@ -393,8 +452,8 @@ func export_ids(items: Array[InventoryItem]) -> Array[String]:
 
 func export_equipped_rolls() -> Dictionary:
 	var out: Dictionary = {}
-	for slot: EquipmentSlot.Type in equipment:
-		var item := equipment.get(slot, null) as InventoryItem
+	for slot: EquipmentSlot.Type in equipment.keys() + [EquipmentSlot.Type.HEAD]:
+		var item := _saved_item(slot)
 		if item == null:
 			continue
 		var roll := item.get_roll_data()
@@ -407,6 +466,7 @@ func restore_from_save(stats: PlayerStats) -> void:
 		return
 	for slot: EquipmentSlot.Type in equipment:
 		equipment[slot] = null
+	hats.clear()
 
 	for key in stats.single_equipment_ids:
 		var slot := _slot_from_key(String(key))
@@ -420,16 +480,19 @@ func restore_from_save(stats: PlayerStats) -> void:
 		if not _is_valid_slot_for_item(item.data, slot):
 			push_warning("Save puts %s in the %s slot, where it does not belong; not restoring" % [item.data.item_name, key])
 			continue
-		equipment[slot] = item
+		if slot == EquipmentSlot.Type.HEAD:
+			hats = [item]
+		else:
+			equipment[slot] = item
 
 	# Legacy v7 saves used a hat collection. Load exactly one Head item from it;
 	# the rest of the collection is intentionally dropped now that Head is a
 	# normal single-item slot.
-	if equipment[EquipmentSlot.Type.HEAD] == null and not stats.hat_ids.is_empty():
+	if hats.is_empty() and not stats.hat_ids.is_empty():
 		var index := clampi(stats.equipped_hat_index, 0, stats.hat_ids.size() - 1)
 		var legacy_hat := _item_from_id(stats.hat_ids[index])
 		if legacy_hat != null:
-			equipment[EquipmentSlot.Type.HEAD] = legacy_hat
+			hats = [legacy_hat]
 
 func _item_from_id(id: String, roll_data: Dictionary = {}) -> InventoryItem:
 	if id.is_empty():

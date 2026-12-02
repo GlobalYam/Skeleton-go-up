@@ -101,7 +101,7 @@ func _populate_items() -> void:
 
 
 func _show_single_slot(slot: EquipmentSlot.Type) -> void:
-	var item := inventory.equipment.get(slot, null) as InventoryItem
+	var item := inventory.get_equipped_item(slot)
 	if item != null:
 		_add_item_entry(item, true)
 		drop_button.disabled = false
@@ -168,7 +168,7 @@ func _on_unequip_button_pressed() -> void:
 		View.HAND, View.SINGLE_SLOT:
 			var slot := EquipmentSlot.Type.HAND if _view == View.HAND \
 				else _slot_for_part(_part)
-			var item := inventory.equipment.get(slot, null) as InventoryItem
+			var item := inventory.get_equipped_item(slot)
 			if item != null:
 				player.drop_item(item)
 				success = item != null

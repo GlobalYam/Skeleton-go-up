@@ -47,7 +47,9 @@ func show_preview(
 		clear()
 		return
 
-	var equipped := inventory.get_equipped_item(target_slot)
+	# A hat is added on top of the worn ones, so there is nothing to compare it with
+	var adds_hat := target_slot == EquipmentSlot.Type.HEAD
+	var equipped := null if adds_hat else inventory.get_equipped_item(target_slot)
 	var is_merge := equipped != null \
 		and equipped.can_stack_with(candidate) \
 		and equipped.quantity + candidate.quantity \
@@ -74,7 +76,7 @@ func show_preview(
 		equipped_empty.hide()
 	else:
 		equipped_tooltip.hide()
-		equipped_empty.text = "Empty %s slot" \
+		equipped_empty.text = _added_hat_text(inventory) if adds_hat else "Empty %s slot" \
 			% EquipmentSlot.SLOT_NAMES[int(target_slot)]
 		equipped_empty.show()
 
@@ -93,3 +95,10 @@ func _ensure_refs() -> void:
 		player = get_tree().get_first_node_in_group("player") as Player
 	if player != null and inventory == null:
 		inventory = player.inventory_manager
+
+## What the right side says for a hat: it goes on top of the hats worn
+static func _added_hat_text(inventory: InventoryManager) -> String:
+	var worn := inventory.hats.size()
+	if worn == 0:
+		return "No hat worn"
+	return "Goes on top of %d hat%s" % [worn, "" if worn == 1 else "s"]

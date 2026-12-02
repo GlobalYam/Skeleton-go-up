@@ -64,7 +64,10 @@ round the player: `coin_pickup_ring.tscn`, a small `sparkle_ring.tscn` that move
 that spreads outwards). Use one by instancing it and tuning the instance: `amount`, `lifetime`,
 `area_radius`, `tint` and `speed`. The preset and every other use of it stay as they are; editing the
 preset changes all of them. The loot chest has one of each: `Shine` (white, until it is opened),
-`OpenBurst` and `OpenRing` (yellow, played once the reward is taken).
+`OpenBurst` and `OpenRing` (yellow, played once the reward is taken). Item pickups have a white
+`Shine` too, fitted to the item's size in `ItemPickup._fit_shine()`. In the hub, `ShopTableShine`
+(over the ring shop's table) and `WeaponRackShine` (over the rack's weapons) are white instances
+placed in `hub.tscn`; move them there if the props move.
 
 ## Character deaths
 
