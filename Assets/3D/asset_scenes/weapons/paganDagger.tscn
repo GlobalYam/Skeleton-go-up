@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bt5dg1ga566wf"]
+
+[ext_resource type="PackedScene" uid="uid://dqbaek1qdoh2b" path="res://Assets/3D/import/Gear/Weapons/paganDagger.fbx" id="1_jaccb"]
+
+[node name="paganDagger" type="Node3D" unique_id=169812808]
+
+[node name="paganDagger" parent="." unique_id=1970232563 instance=ExtResource("1_jaccb")]

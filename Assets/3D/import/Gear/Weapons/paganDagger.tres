@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b6wtpdokq3cxu"]
+
+[ext_resource type="Texture2D" uid="uid://b3rsg1enovpwa" path="res://Assets/3D/import/Gear/Weapons/paganDagger_Base_color.png" id="1_u3wn3"]
+
+[resource]
+resource_name = "paganDagger"
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_u3wn3")
+texture_filter = 0
