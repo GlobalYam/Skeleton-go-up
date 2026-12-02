@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://bsm4clujj2du3"]
+
+[ext_resource type="Script" uid="uid://l44yvgfmuxtm" path="res://Scenes/UI/hud_background.gd" id="1_q13ik"]
+[ext_resource type="FontFile" uid="uid://dc7sqxlok3u2k" path="res://addons/phantom_camera/fonts/editundo.ttf" id="2_3e7bi"]
+[ext_resource type="Texture2D" uid="uid://d083gw3tl1smg" path="res://Assets/2D/UI/hud/hud_1.png" id="3_ftkmj"]
+[ext_resource type="Texture2D" uid="uid://5271xw0xla1x" path="res://Assets/2D/UI/hud/hud_2.png" id="4_diamond"]
+[ext_resource type="Shader" uid="uid://j45n6hoyy20i" path="res://Scenes/UI/hud_background.gdshader" id="5_shader"]
+[ext_resource type="Texture2D" uid="uid://qyvrwi5e24rb" path="res://Assets/2D/UI/hud/banner.png" id="6_banner"]
+[ext_resource type="Texture2D" uid="uid://bp4s046qf8bew" path="res://Assets/2D/UI/hud/coinspicture.png" id="6_ftkmj"]
+[ext_resource type="Script" uid="uid://cageld2s6fthw" path="res://Scripts/UI/hud_collapsing_ui.gd" id="7_collapse"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mask"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("5_shader")
+shader_parameter/tile_texture = ExtResource("4_diamond")
+shader_parameter/tile_scale = 2.0
+shader_parameter/scroll_offset = Vector2(0, 0)
+shader_parameter/rotation_degrees = 0.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
+texture = ExtResource("6_banner")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_pressed"]
+texture = ExtResource("6_banner")
+modulate_color = Color(0.65, 0.65, 0.65, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_hover"]
+texture = ExtResource("6_banner")
+modulate_color = Color(0.82, 0.82, 0.82, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="Control" type="Control" unique_id=366029971]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_q13ik")
+
+[node name="mask" type="Panel" parent="." unique_id=595490996]
+clip_children = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.033
+anchor_top = 0.056
+anchor_right = 0.298
+anchor_bottom = 0.23794
+offset_left = 2.984001
+offset_top = 2.711998
+offset_right = -3.2960205
+offset_bottom = -3.1840057
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mask")
+
+[node name="Background" type="ColorRect" parent="mask" unique_id=1823457632]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="frame" type="NinePatchRect" parent="." unique_id=1797751361]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.033
+anchor_top = 0.056
+anchor_right = 0.298
+anchor_bottom = 0.23794
+offset_left = -0.01599884
+offset_top = -0.288002
+offset_right = -0.2960205
+offset_bottom = -0.18400574
+texture = ExtResource("3_ftkmj")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Container" type="Container" parent="." unique_id=909609379]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 49.0
+offset_right = 314.0
+offset_bottom = 142.0
+script = ExtResource("7_collapse")
+
+[node name="Header" type="VBoxContainer" parent="Container" unique_id=540122350]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CashLabel" type="Label" parent="Container/Header" unique_id=993428973]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_3e7bi")
+theme_override_font_sizes/font_size = 31
+text = "       0"
+
+[node name="ExtraRows" type="VBoxContainer" parent="Container/Header" unique_id=1859784622]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 12)
+layout_mode = 2
+
+[node name="FloorLabel" type="Label" parent="Container/Header/ExtraRows" unique_id=1886617771]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_3e7bi")
+theme_override_font_sizes/font_size = 31
+text = " Floor: 0"
+
+[node name="RoomLabel" type="Label" parent="Container/Header/ExtraRows" unique_id=886759380]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_3e7bi")
+theme_override_font_sizes/font_size = 31
+text = " Room: 0"
+
+[node name="Money" type="Sprite2D" parent="Container/Header" unique_id=559993420]
+position = Vector2(49.000004, -10.999997)
+scale = Vector2(2.3017244, 2.7500002)
+texture = ExtResource("6_ftkmj")
+
+[node name="Banner" type="Button" parent="." unique_id=1070660805]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 0
+offset_left = 54.0
+offset_top = 153.0
+offset_right = 86.0
+offset_bottom = 218.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_btn_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_btn_normal")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")

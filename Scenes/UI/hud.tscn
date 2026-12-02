@@ -6,9 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://dfgr6pk13guv3" path="res://Assets/2D/UI/InteractButton.png" id="2_ny26j"]
 [ext_resource type="PackedScene" uid="uid://b3pyssc0pe7qo" path="res://Scenes/UI/health_bar_segment.tscn" id="3_7wqu8"]
 [ext_resource type="PackedScene" uid="uid://c05ljphgfcykg" path="res://Scenes/UI/interaction_prompt.tscn" id="3_prompt"]
-[ext_resource type="Texture2D" uid="uid://b7vb842kiagqi" path="res://Assets/2D/UI/health_bar/segments_end.png" id="4_fqivn"]
-[ext_resource type="Texture2D" uid="uid://ph7gvapt46ww" path="res://Assets/2D/UI/health_bar/red_end.png" id="5_fill_end"]
+[ext_resource type="Texture2D" uid="uid://b7vb842kiagqi" path="res://Assets/2D/UI/hud/health_bar/segments_end.png" id="4_fqivn"]
+[ext_resource type="Texture2D" uid="uid://ph7gvapt46ww" path="res://Assets/2D/UI/hud/health_bar/red_end.png" id="5_fill_end"]
 [ext_resource type="Texture2D" uid="uid://chco67b8uf88x" path="res://Assets/2D/UI/ControllerIcons/crosshair.png" id="6_crosshair"]
+[ext_resource type="Texture2D" uid="uid://d3cyep52ewgrn" path="res://Assets/2D/UI/hud/dash cooldown.png" id="10_cna6x"]
+[ext_resource type="Texture2D" uid="uid://oqk0n8o5oh3w" path="res://Assets/2D/UI/hud/white.png" id="11_am52h"]
 
 [node name="HUD" type="Control" unique_id=220481641]
 layout_mode = 3
@@ -134,3 +136,22 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_fdl0h")
 theme_override_font_sizes/font_size = 31
 text = "Room: 0"
+
+[node name="Dash cooldown" type="TextureRect" parent="." unique_id=482989594]
+visible = false
+clip_children = 2
+layout_mode = 0
+offset_left = 6.0
+offset_top = 580.0
+offset_right = 70.0
+offset_bottom = 644.0
+texture = ExtResource("10_cna6x")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Dash cooldown" unique_id=1423542818]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+value = 87.0
+fill_mode = 4
+texture_progress = ExtResource("11_am52h")
+tint_progress = Color(1, 1, 1, 0.27058825)
