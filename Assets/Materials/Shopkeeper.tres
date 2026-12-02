@@ -4,9 +4,9 @@
 
 [resource]
 transparency = 2
-alpha_scissor_threshold = 0.0
+alpha_scissor_threshold = 0.3
 alpha_antialiasing_mode = 2
-alpha_antialiasing_edge = 0.08
+alpha_antialiasing_edge = 0.0
 cull_mode = 2
 shading_mode = 0
 specular_mode = 1
