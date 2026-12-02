@@ -19,21 +19,27 @@ animation = &"loop_Move"
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_y4npk"]
+xfade_time = 0.4
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_v1dxe"]
+xfade_time = 0.2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_erfay"]
+xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_msvk5"]
+xfade_time = 0.6
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_va4p5"]
-switch_mode = 2
+xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_g1hsf"]
+xfade_time = 0.2
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qg6w6"]
+xfade_time = 0.3
 
 [resource]
 states/End/position = Vector2(810, 107)
@@ -43,10 +49,10 @@ states/attack/position = Vector2(484, -30)
 states/die_start/node = SubResource("AnimationNodeAnimation_2rae2")
 states/die_start/position = Vector2(587, 107)
 states/hurt/node = SubResource("AnimationNodeAnimation_mcmh0")
-states/hurt/position = Vector2(343, 213)
+states/hurt/position = Vector2(349, 214)
 states/idle/node = SubResource("AnimationNodeAnimation_hs42t")
 states/idle/position = Vector2(349, 107)
 states/move/node = SubResource("AnimationNodeAnimation_7b2f5")
 states/move/position = Vector2(266, -30)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_8354r"), "idle", "move", SubResource("AnimationNodeStateMachineTransition_y4npk"), "idle", "die_start", SubResource("AnimationNodeStateMachineTransition_v1dxe"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_erfay"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_msvk5"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_va4p5"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_g1hsf"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_qg6w6")]
-graph_offset = Vector2(-258, -76)
+graph_offset = Vector2(-320, -149)

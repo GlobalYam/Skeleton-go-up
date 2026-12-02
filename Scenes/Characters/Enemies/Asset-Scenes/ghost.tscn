@@ -23,19 +23,25 @@ animation = &"move"
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0pmyo"]
+xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4o078"]
+xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bvhmf"]
+xfade_time = 0.3
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tbpak"]
+xfade_time = 0.3
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pedr7"]
+xfade_time = 0.2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ymoyh"]
-advance_condition = &"attack"
+xfade_time = 0.3
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c1tjm"]
+xfade_time = 0.3
 switch_mode = 2
 advance_mode = 2
 
@@ -43,62 +49,60 @@ advance_mode = 2
 states/End/position = Vector2(892, 94)
 states/Start/position = Vector2(115, 115)
 states/attack/node = SubResource("AnimationNodeAnimation_wnc17")
-states/attack/position = Vector2(533, 40)
+states/attack/position = Vector2(621, -22)
 states/death/node = SubResource("AnimationNodeAnimation_l1ikr")
 states/death/position = Vector2(703, 108)
 states/hurt/node = SubResource("AnimationNodeAnimation_7447c")
-states/hurt/position = Vector2(446, 17)
+states/hurt/position = Vector2(446, -66)
 states/idle/node = SubResource("AnimationNodeAnimation_wxc7q")
 states/idle/position = Vector2(446, 108)
 states/move/node = SubResource("AnimationNodeAnimation_ue35i")
-states/move/position = Vector2(446, 207)
+states/move/position = Vector2(446, 235)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_wnc17"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_0pmyo"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_4o078"), "idle", "move", SubResource("AnimationNodeStateMachineTransition_bvhmf"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_tbpak"), "idle", "death", SubResource("AnimationNodeStateMachineTransition_pedr7"), "idle", "attack", SubResource("AnimationNodeStateMachineTransition_ymoyh"), "attack", "idle", SubResource("AnimationNodeStateMachineTransition_c1tjm")]
 graph_offset = Vector2(-196, -159)
 
 [node name="ghost2" unique_id=401853126 instance=ExtResource("1_l1ikr")]
 
-[node name="Skeleton3D" parent="ghostrig" parent_id_path=PackedInt32Array(255685162) index="0" unique_id=1866099407]
-bones/0/position = Vector3(-0.019136008, 1.4957182, -0.03813781)
-bones/0/rotation = Quaternion(-0.0648786, 0.021884222, -0.026487984, 0.99730146)
-bones/1/rotation = Quaternion(-0.37410226, 0.008262457, 0.014195626, 0.92724204)
-bones/2/rotation = Quaternion(-0.22968696, 0.06323414, -0.066536374, 0.96892637)
-bones/3/rotation = Quaternion(-0.32347146, 0.06772175, -0.27094918, 0.9040833)
-bones/4/rotation = Quaternion(-0.35986412, -0.07256069, -0.016389944, 0.93003446)
-bones/5/rotation = Quaternion(-0.39584267, -0.09914693, 0.036361158, 0.912226)
-bones/6/rotation = Quaternion(0.0556559, -0.032532576, -0.0072459183, 0.9978936)
-bones/7/rotation = Quaternion(0.72851056, -2.4678056e-07, -2.6414168e-07, 0.6850346)
-bones/8/rotation = Quaternion(0.9056118, -0.12510377, -0.055789392, 0.4013777)
-bones/9/rotation = Quaternion(0.37168047, 0.11357504, -0.020320613, 0.92116314)
-bones/10/rotation = Quaternion(0.21727104, 0.046034086, 0.023646032, 0.9747385)
-bones/11/rotation = Quaternion(0.16052587, 0.18442357, 0.07236137, 0.9669453)
-bones/12/rotation = Quaternion(0.08396499, 0.31806344, -0.05031548, 0.9430026)
-bones/13/rotation = Quaternion(0.16650833, 0.34577778, 0.052982748, 0.9219032)
-bones/14/rotation = Quaternion(0.04619123, 0.18762909, -0.13968195, 0.97115946)
-bones/15/rotation = Quaternion(-0.07817641, -0.045054205, -0.14369394, 0.9855002)
-bones/16/rotation = Quaternion(0.01586233, 0.34869364, -0.78025836, 0.51899725)
-bones/17/rotation = Quaternion(0.28430822, 0.21073851, -0.26247704, 0.8976992)
-bones/18/rotation = Quaternion(0.12862165, 0.051895138, -0.21998565, 0.965593)
-bones/19/rotation = Quaternion(0.008163577, 0.1118816, 0.02384674, 0.9934019)
-bones/20/rotation = Quaternion(-0.22961754, -0.22641055, 0.82266164, 0.46823263)
-bones/21/rotation = Quaternion(0.085261315, -0.0023840955, 0.17719355, 0.98047304)
-bones/22/rotation = Quaternion(-0.0046517923, 0.16331217, 0.060273144, 0.98472065)
-bones/23/rotation = Quaternion(-0.010130349, 0.102620326, -0.06463884, 0.9925665)
-bones/24/position = Vector3(-0.7457434, 0.9451587, -0.22422406)
-bones/24/rotation = Quaternion(-0.48230714, 0.6661723, 0.56866455, 0.014656695)
+[node name="Skeleton3D" parent="ghostrig" parent_id_path=PackedInt32Array(2126075086) index="0" unique_id=1543577682]
+bones/0/position = Vector3(-0.00037125367, 0.8373919, -0.007940324)
+bones/1/rotation = Quaternion(0.24919821, 3.4634607e-07, 8.912033e-08, 0.9684525)
+bones/2/rotation = Quaternion(-0.3154063, 0.016929803, -0.037279528, 0.94807315)
+bones/3/rotation = Quaternion(0.0033887476, -0.07907406, -0.07984712, 0.99366003)
+bones/4/rotation = Quaternion(-0.3152796, -0.1321151, -0.027476141, 0.9393559)
+bones/5/rotation = Quaternion(-0.59769297, -0.108681455, -0.018149702, 0.79411715)
+bones/6/rotation = Quaternion(-0.32869563, -0.029502457, -0.045773763, 0.9428646)
+bones/7/rotation = Quaternion(0.7285105, -2.4707043e-07, -2.6275055e-07, 0.68503463)
+bones/8/rotation = Quaternion(0.8919147, -0.084312126, -0.055727214, 0.44076526)
+bones/9/rotation = Quaternion(0.20373885, 0.16978383, -0.10357846, 0.95861125)
+bones/10/rotation = Quaternion(0.42825675, 0.09098066, 0.02265455, 0.89878005)
+bones/11/rotation = Quaternion(0.52363515, 0.107162744, 0.10607179, 0.8384935)
+bones/12/rotation = Quaternion(0.3277926, 0.1593537, 0.0251774, 0.93087304)
+bones/13/rotation = Quaternion(0.34410793, 0.08623104, 0.054770146, 0.93335646)
+bones/14/rotation = Quaternion(0.06193382, 0.057962906, -0.30257177, 0.9493445)
+bones/15/rotation = Quaternion(-0.034117013, -0.13020533, -0.3341419, 0.93286216)
+bones/16/rotation = Quaternion(-0.09109259, 0.37197414, -0.62709695, 0.67829704)
+bones/17/rotation = Quaternion(0.33849594, 0.11434771, -0.32436424, 0.8758613)
+bones/18/rotation = Quaternion(0.44130108, -0.09429522, -0.35678485, 0.81796485)
+bones/19/rotation = Quaternion(0.06473269, 0.00938783, -0.03242658, 0.9973315)
+bones/20/rotation = Quaternion(-0.14063226, -0.4139822, 0.6527819, 0.6186413)
+bones/21/rotation = Quaternion(0.21447232, -0.11487944, 0.2885956, 0.9260221)
+bones/22/rotation = Quaternion(0.11767498, 0.05853205, 0.2612541, 0.9562808)
+bones/23/rotation = Quaternion(0.013987146, -0.00733866, 0.25202462, 0.9675919)
+bones/24/position = Vector3(0.0002798665, 0.021613922, 0.0020137357)
+bones/24/rotation = Quaternion(-0.44225243, 0.5701781, 0.52638644, -0.44969678)
 
-[node name="ghost" parent="ghostrig/Skeleton3D" index="0" unique_id=1897347441]
+[node name="ghost" parent="ghostrig/Skeleton3D" index="0" unique_id=398015377]
 material_override = ExtResource("2_l1ikr")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="ghostrig/Skeleton3D" index="1" unique_id=900682670]
-transform = Transform3D(-0.4419603, 0.40882644, 0.79845595, -0.6783418, -0.7347467, 0.00073131174, 0.5869615, -0.5413029, 0.6020528, -0.13764222, 0.64326257, -0.10506916)
+transform = Transform3D(0.9001658, 0.39402384, 0.18559884, -0.41624328, 0.9037114, 0.10023853, -0.12823156, -0.16748518, 0.9774997, 0.1651088, 0.4709866, -0.18197654)
 bone_name = "tail.006"
 bone_idx = 13
 
 [node name="ghost_particles" parent="ghostrig/Skeleton3D/BoneAttachment3D" index="0" unique_id=173783216 instance=ExtResource("3_7447c")]
 transform = Transform3D(0.06849272, -0.92194676, 0.38121265, 0.5931722, -0.26960003, -0.7585926, 0.8021568, 0.27808276, 0.52840745, 0, 0, 0)
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1028936861) index="0" unique_id=857683655]
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1803402366) index="0" unique_id=857683655]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")
-parameters/conditions/attack = false
