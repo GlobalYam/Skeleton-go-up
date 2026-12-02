@@ -92,8 +92,8 @@ bought, upgraded and equipped only in the hub's ring shop.
 
 ### Run items
 
-- The head slot holds a list of hats. A new hat goes on top. Dropping a hat drops
-  the top one (built 2026-12-02, `InventoryManager.hats`).
+- The head slot holds a list of hats. A new hat goes on top. Any hat can be
+  dropped on its own (built 2026-12-02, `InventoryManager.hats`).
 - Every other body slot holds one item. Equipping into a full slot destroys the
   old item. It does not go to the bag and cannot be equipped again.
 - Items are only unequipped by being replaced.

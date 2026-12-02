@@ -20,7 +20,7 @@ var equipment: Dictionary[EquipmentSlot.Type, InventoryItem] = {
 }
 
 ## The worn hats, bottom to top, in the order they were picked up. A new hat goes on top and
-## nothing comes off; dropping a hat drops the top one. No limit. Only the bottom hat is saved
+## nothing comes off. Any hat can be dropped (remove_hat). No limit. Only the bottom hat is saved
 var hats: Array[InventoryItem] = []
 
 var _unknown_ids: PackedStringArray = []
@@ -52,6 +52,16 @@ func remove_top_hat() -> InventoryItem:
 	var hat: InventoryItem = hats.pop_back()
 	stats_changed.emit()
 	return hat
+
+## Takes one worn hat off, wherever it is in the stack. The hats above it move down. False if it
+## is not worn
+func remove_hat(item: InventoryItem) -> bool:
+	var index := hats.find(item)
+	if index < 0:
+		return false
+	hats.remove_at(index)
+	stats_changed.emit()
+	return true
 
 ## Puts a hat on top of the stack, taking it out of storage if it is there
 func _put_on_hat(item: InventoryItem) -> void:

@@ -191,7 +191,7 @@ theme = ExtResource("4_f6o3a")
 
 [node name="SelectedPart" type="Label" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=2016441614]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 75)
+custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 theme = ExtResource("4_f6o3a")
 theme_override_font_sizes/font_size = 36
@@ -207,6 +207,13 @@ theme_override_font_sizes/font_size = 24
 text = "Select a Body Part"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ItemPicture" type="TextureRect" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=1992087134]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ItemList" type="ItemList" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=400864555]
 unique_name_in_owner = true
@@ -242,13 +249,30 @@ vertical_alignment = 1
 
 [node name="ButtonContainer" type="HBoxContainer" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer" unique_id=812294770]
 layout_mode = 2
+size_flags_vertical = 10
 alignment = 1
+
+[node name="HatUpButton" type="Button" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer/ButtonContainer" unique_id=2030927574]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Hat above"
+theme = ExtResource("10_xja2p")
+text = "<"
 
 [node name="DropButton" type="Button" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer/ButtonContainer" unique_id=1878832443]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("10_xja2p")
 text = "Drop"
+
+[node name="HatDownButton" type="Button" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer/ButtonContainer" unique_id=392533203]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+tooltip_text = "Hat below"
+theme = ExtResource("10_xja2p")
+text = ">"
 
 [node name="EquipButton" type="Button" parent="HBoxContainer/SelectedGearStats/ColorRect/VBoxContainer/ButtonContainer" unique_id=1960594580]
 unique_name_in_owner = true
@@ -306,7 +330,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Label" type="Label" parent="HBoxContainer/Stats/ColorRect/VBoxContainer" unique_id=1801293246]
-custom_minimum_size = Vector2(0, 75)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.25
@@ -370,7 +394,7 @@ offset_bottom = 17.484713
 scale = Vector2(2.3181818, 2.5)
 texture = ExtResource("11_t3l0t")
 
-[node name="ControllerHints" type="HBoxContainer" parent="."]
+[node name="ControllerHints" type="HBoxContainer" parent="." unique_id=493066075]
 unique_name_in_owner = true
 visible = false
 z_index = 20

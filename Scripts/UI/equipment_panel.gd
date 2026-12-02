@@ -15,6 +15,12 @@ enum View { SINGLE_SLOT, HAND }
 @onready var equip_button: Button = %EquipButton
 @onready var unequip_button: Button = %UnequipButton
 @onready var drop_button: Button = %DropButton
+## The box the item is shown in. An ItemSpinView fills it and turns the item's model
+@onready var item_picture: TextureRect = %ItemPicture
+## Either side of Drop, shown for the head when two or more hats are worn: they step through the
+## hats, and Drop drops the one shown
+@onready var hat_up_button: Button = %HatUpButton
+@onready var hat_down_button: Button = %HatDownButton
 @onready var live_models_toggle: CheckButton = %LiveModelsToggle
 
 var player: Player
@@ -23,10 +29,18 @@ var _part := EquipmentHitTarget.Part.HAND
 var _view := View.HAND
 var _selected_item: InventoryItem
 var _listed_items: Array[InventoryItem] = []
+## Which hat the head view shows, counted from the top of the stack (0 is the top hat)
+var _hat_index := 0
+var _spin_view: ItemSpinView
 
 
 func _ready() -> void:
 	live_models_toggle.toggled.connect(_on_live_models_toggled)
+	hat_up_button.pressed.connect(_step_hat.bind(-1))
+	hat_down_button.pressed.connect(_step_hat.bind(1))
+	_spin_view = ItemSpinView.new()
+	item_picture.add_child(_spin_view)
+	_spin_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 func bind_player(source: Player) -> void:
@@ -54,6 +68,7 @@ func open_for_part(
 		return
 	_part = part
 	_selected_item = null
+	_hat_index = 0
 	match part:
 		EquipmentHitTarget.Part.HEAD:
 			_view = View.SINGLE_SLOT
@@ -92,6 +107,9 @@ func _populate_items() -> void:
 	equip_button.disabled = true
 	unequip_button.disabled = true
 	drop_button.disabled = true
+	_spin_view.show_item(null)
+	hat_up_button.visible = false
+	hat_down_button.visible = false
 
 	match _view:
 		View.HAND:
@@ -101,11 +119,38 @@ func _populate_items() -> void:
 
 
 func _show_single_slot(slot: EquipmentSlot.Type) -> void:
+	if slot == EquipmentSlot.Type.HEAD:
+		_show_hat()
+		return
 	var item := inventory.get_equipped_item(slot)
 	if item != null:
 		_add_item_entry(item, true)
 		drop_button.disabled = false
 		unequip_button.disabled = true
+
+
+## The head shows one hat at a time, starting with the top one. The arrows step through the
+## stack and wrap round: down from the bottom hat gives the top one
+func _show_hat() -> void:
+	var hats := inventory.hats
+	selected_part.text = "Head"
+	if hats.is_empty():
+		return
+	_hat_index = clampi(_hat_index, 0, hats.size() - 1)
+	_add_item_entry(hats[hats.size() - 1 - _hat_index], true)
+	drop_button.disabled = false
+	if hats.size() > 1:
+		selected_part.text = "Head %d/%d" % [_hat_index + 1, hats.size()]
+		hat_up_button.visible = true
+		hat_down_button.visible = true
+
+
+## step -1 goes up the stack, 1 goes down
+func _step_hat(step: int) -> void:
+	if inventory == null or inventory.hats.is_empty():
+		return
+	_hat_index = wrapi(_hat_index + step, 0, inventory.hats.size())
+	_populate_items()
 
 
 func _slot_for_part(part: EquipmentHitTarget.Part) -> EquipmentSlot.Type:
@@ -146,6 +191,7 @@ func _select_item(item: InventoryItem) -> void:
 	_selected_item = item
 	var data := item.data as EquipmentData
 	item_name.text = data.item_name
+	_spin_view.show_item(data)
 	item_description.text = data.description
 	var bonuses := item.get_effective_stats()
 	var lines := PackedStringArray()

@@ -247,6 +247,11 @@ func drop_item(item: InventoryItem) -> void:
 	if item == null:
 		return
 	
+	# A worn hat comes off on its own, wherever it is in the stack
+	if inventory_manager.remove_hat(item):
+		drop_item_instance(item)
+		return
+
 	var slot := _slot_containing(item)
 	if slot != EquipmentSlot.Type.NONE:
 		var removed := inventory_manager.remove_equipped(slot)
@@ -270,10 +275,7 @@ func drop_item_instance(item: InventoryItem) -> void:
 	GameManager.spawn_parent(self).add_child(pickup)
 	pickup.global_position = global_position + Vector3.FORWARD * 1.5
 
-## A worn hat counts as the head slot, so dropping any hat drops the top one
 func _slot_containing(item: InventoryItem) -> EquipmentSlot.Type:
-	if inventory_manager.hats.has(item):
-		return EquipmentSlot.Type.HEAD
 	for slot in inventory_manager.equipment:
 		if inventory_manager.equipment[slot] == item:
 			return slot

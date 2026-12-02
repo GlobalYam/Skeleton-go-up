@@ -471,8 +471,16 @@ bottom to top, in pickup order (decided 2026-12-01).
 - Picking up or equipping a hat puts it on top. Nothing comes off, the same hat can
   be worn several times, and there is no limit.
 - `get_equipped_item(HEAD)` and `remove_equipped(HEAD)` mean the top hat.
-  `remove_top_hat()` takes it off. Dropping any worn hat drops the top one
-  (`Player._slot_containing()` returns `HEAD` for every worn hat).
+  `remove_top_hat()` takes it off. Any worn hat can be dropped on its own:
+  `Player.drop_item()` calls `remove_hat()`, and the hats above it move down
+  (decided 2026-12-02, replacing "drop the top one").
+- In the inventory, the head card shows one hat at a time, starting with the top one,
+  with its picture. With two or more hats, `<` and `>` appear either side of Drop and
+  step up and down the stack, wrapping round (down from the bottom hat gives the top
+  one); the title shows the position, such as `Head 2/5`. Drop drops the hat shown.
+  Every card shows the selected item turning slowly: an `ItemSpinView` (the weapon rack's
+  turning view) is added in code and fills the `ItemPicture` box, so the box's size and
+  place are set in the scene.
 - `get_equipped_items()` lists every hat, so each one's strategies apply, added in
   pickup order. Duplicates multiply their effects; that is intended (endless runs).
 - Death (`clear_run_items()`) removes every hat.
