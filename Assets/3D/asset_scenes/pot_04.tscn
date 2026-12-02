@@ -13,10 +13,11 @@ height = 0.024712956
 script = ExtResource("1_script")
 broken_model = ExtResource("1_broken")
 
-[node name="pot_04" parent="." index="0" unique_id=1131883931]
+[node name="pot_04" parent="." index="0" unique_id=70805504]
 material_override = ExtResource("2_yit2u")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=2004000001]
+visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=145481103]
 transform = Transform3D(100, 0, 0, 0, -99.99999, -1.6292068e-05, 0, 1.6292068e-05, -99.99999, 0, 1.23643, -1.4739396e-07)

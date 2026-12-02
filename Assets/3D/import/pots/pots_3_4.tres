@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://55jonht2tx57" path="res://Assets/3D/import/pots/pots_02_DefaultMaterial_BaseColor.png" id="1_wql87"]
 
 [resource]
-diffuse_mode = 3
+diffuse_mode = 1
 specular_mode = 1
 albedo_texture = ExtResource("1_wql87")
 texture_filter = 2
