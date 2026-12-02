@@ -36,7 +36,8 @@ and input details are in [UI](ui.md). The longer-term design is in the
 | --- | --- | --- |
 | `id` | `String` | Unique, permanent save key |
 | `item_name` | `String` | Display name |
-| `description` | `String` (multiline) | Tooltip text |
+| `description` | `String` (multiline) | Vanity/flavour text shown below the item's effects |
+| `effects` | `String` (multiline) | What the item does, shown separately from the vanity text |
 | `model` | `PackedScene` | 3D model used by `ItemPickup` |
 | `icon` | `Texture2D` | Inventory and tooltip icon |
 | `is_stackable` | `bool` | Allows merging identical items. Do not use on rolled items |

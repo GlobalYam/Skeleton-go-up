@@ -40,7 +40,7 @@ func setup(new_item: InventoryItem, index: int) -> void:
 		return
 	
 	item_name.text = item.data.item_name
-	item_effect.text = _stats_text(item)
+	item_effect.text = _effects_text(item)
 	flavor_text.text = item.data.description
 	_set_equipped_box(item)
 	if rarity_stars != null:
@@ -73,6 +73,16 @@ func _on_focused() -> void:
 
 func _on_unfocused() -> void:
 	unfocused.emit(card_index)
+
+## The item's written effects, followed by its stat bonuses
+func _effects_text(source: InventoryItem) -> String:
+	var parts: PackedStringArray = []
+	if not source.data.effects.is_empty():
+		parts.append(source.data.effects)
+	var stats := _stats_text(source)
+	if stats != "No Stat Bonuses.":
+		parts.append(stats)
+	return "\n".join(parts) if not parts.is_empty() else "No Stat Bonuses."
 
 func _stats_text(source: InventoryItem) -> String:
 	var lines: PackedStringArray = []

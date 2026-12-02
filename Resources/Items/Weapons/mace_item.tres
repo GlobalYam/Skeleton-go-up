@@ -64,8 +64,8 @@ equipment_slot_type = 1
 visual_profile = SubResource("Profile_hand")
 id = "16"
 item_name = "Mace"
-description = "On-crit: 3 spikes burst out of the enemy hit, damaging other enemies around it.
-\"A heavy morningstar with deadly spikes\""
+description = "\"A heavy morningstar with deadly spikes\""
+effects = "On-crit: 3 spikes burst out of the enemy hit, damaging other enemies around it."
 model = ExtResource("2_model")
 icon = ExtResource("3_icon")
 strategies = Array[ExtResource("4_re0kv")]([SubResource("Resource_5lc4j")])

@@ -109,6 +109,25 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="Writing" type="VBoxContainer" parent="CenterContainer/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="EffectsLabel" type="RichTextLabel" parent="CenterContainer/Panel/Margin/VBox/Writing"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true
+
+[node name="VanityLabel" type="RichTextLabel" parent="CenterContainer/Panel/Margin/VBox/Writing"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true
+
 [node name="StatusLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox"]
 unique_name_in_owner = true
 layout_mode = 2

@@ -71,7 +71,8 @@ was copied.
 | --- | --- |
 | **ID** | A new number, written as text. **The next free one is `23`.** Never reuse an old number, even of a deleted item (1, 2, 4, 5, 6 and 7 are retired), because saved games remember items by this number. Tell the team which number you took |
 | **Item Name** | The name shown in the game, such as `Top hat` |
-| **Description** | The tooltip text. Say what the item does, then a funny line in quotes if you like |
+| **Description** | The vanity/flavour text, such as a funny line in quotes |
+| **Effects** | What the item does, written separately from the vanity text |
 | **Model** | The item's asset scene. Drag it in from `Assets/3D/asset_scenes/armor/…` (or `Off-hand/`, `weapons/`). Scene names start with their slot: `hat_`, `chest_`, `legs_`, `shoes_`, `hand_` |
 | **Icon** | Only used if the item has no model. With a model, the game draws the item's picture from the model by itself |
 | **Equipment Slot Type** | Pick the slot from the dropdown: Head, Chest, Legs, Shoes, Off Hand. (Hand is for weapons) |

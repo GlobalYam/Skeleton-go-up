@@ -10,6 +10,8 @@ signal close_requested
 
 @onready var offer_list: VBoxContainer = %OfferList
 @onready var comparison: ItemComparisonView = %Comparison
+@onready var effects_label: RichTextLabel = %EffectsLabel
+@onready var vanity_label: RichTextLabel = %VanityLabel
 @onready var cash_label: Label = %CashLabel
 @onready var status_label: Label = %StatusLabel
 @onready var close_button: Button = %CloseButton
@@ -48,6 +50,7 @@ func _refresh() -> void:
 	_add_put_away_button()
 	_update_cash()
 	comparison.clear()
+	_clear_writing()
 
 func _add_weapon_button(entry: ShopStockEntry) -> void:
 	var weapon := entry.item as WeaponItemData
@@ -71,7 +74,8 @@ func _add_put_away_button() -> void:
 	var button := _make_button("Put away\n%s" % ("Bare hands" if unarmed else "Back to bare hands"))
 	button.disabled = unarmed
 	button.pressed.connect(_on_put_away_pressed)
-	button.mouse_entered.connect(comparison.clear)
+	button.mouse_entered.connect(_clear_writing)
+	button.focus_entered.connect(_clear_writing)
 	_add_row(null, button)
 
 func _make_button(text: String) -> Button:
@@ -95,6 +99,13 @@ func _add_row(weapon: WeaponItemData, button: Button) -> void:
 
 func _on_weapon_focused(weapon: WeaponItemData) -> void:
 	comparison.show_preview(InventoryItem.new(weapon))
+	effects_label.text = weapon.effects
+	vanity_label.text = weapon.description
+
+func _clear_writing() -> void:
+	comparison.clear()
+	effects_label.text = ""
+	vanity_label.text = ""
 
 ## Unlocks a locked weapon (spending the cash), then holds it
 func _on_weapon_pressed(entry: ShopStockEntry) -> void:

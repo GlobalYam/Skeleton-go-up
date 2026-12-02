@@ -3,7 +3,10 @@ extends Resource
 
 @export var id: String = "" #Unique ID for saving
 @export var item_name: String = ""
+## Vanity/flavour text shown below the item's effects
 @export_multiline var description: String = ""
+## What the item does, written separately from its vanity text
+@export_multiline var effects: String = ""
 @export var model: PackedScene
 @export var icon: Texture2D
 # Placeholder: stacking stands in until items carry effects, see docs/stats-plan.md
