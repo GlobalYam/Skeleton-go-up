@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
 [ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_kip5t"]
+[ext_resource type="SpriteFrames" path="res://Resources/AttackSprites/bat_attack_frames.tres" id="3_frames"]
 
 [resource]
 script = ExtResource("1_weapon")
@@ -11,4 +12,5 @@ attack_size = Vector2(2, 2)
 attack_velocity = 5.0
 windup_time = 0.35
 recovery_time = 0.25
+swing_frames = ExtResource("3_frames")
 attack_tint = Color(1, 0.25, 0.25, 1)

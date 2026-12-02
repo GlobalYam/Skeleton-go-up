@@ -297,6 +297,12 @@ animation; every frame is drawn as long as the 3 m hitbox, whatever its size in
 pixels. `WeaponData.swing_frames` and `AttackSpriteStrategy` (the Wizard hat's
 swirl) use it.
 
+The bat and the ghost have their own (`bat_attack_frames.tres`, `ghost_attack_frames.tres`, from
+sonneponne's `bat_attack.png` and `ghost_attack.png`: 8 frames of 32 × 32, the last empty, played
+once). Their `hitbox_scale` is 0.94 and 0.69, the widest drawing in their frames. Each is set as
+`swing_frames` on `bat_unarmed.tres` and `ghost_unarmed.tres`, and any weapon or
+`AttackSpriteStrategy` can use them too.
+
 To add an attack animation: right-click `Resources/AttackSprites/` → New Resource →
 SpriteFrames, add the frames from the sheet, set FPS and Loop, then assign it to
 a weapon's `swing_frames` or an `AttackSpriteStrategy`.

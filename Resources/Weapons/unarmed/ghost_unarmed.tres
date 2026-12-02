@@ -2,15 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
 [ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_dhkpt"]
+[ext_resource type="SpriteFrames" uid="uid://dfrpkabq4i5m7" path="res://Resources/AttackSprites/ghost_attack_frames.tres" id="3_frames"]
 
 [resource]
 script = ExtResource("1_weapon")
 id = "ghost_unarmed"
 weapon_name = "Ghost Unarmed"
 damage = 5.0
-attack_size = Vector2(2, 3)
+attack_size = Vector2(4, 6)
 attack_distance = 3.0
 attack_velocity = 3.0
 windup_time = 0.6
 recovery_time = 1.2
+swing_frames = ExtResource("3_frames")
 attack_tint = Color(1, 0.25, 0.25, 1)
