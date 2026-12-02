@@ -230,7 +230,7 @@ pickups.
 | `Scenes/Characters/Enemies/Asset-Scenes/ghost.tscn` | `ghost_enemy.tscn` | Animated model |
 | `Scenes/Characters/Enemies/Asset-Scenes/walking_gargoyle.tscn` | `walking_gargoyle_enemy.tscn` | Animated model (`gargoyle.glb` + `gargoyle_anim_tree.tres`) |
 | `Scenes/Characters/NPC/Shopkeeper.tscn` | Hub | The wares shop: opens stock-backed shop; dialogue is the empty-stock fallback. Hidden by a `DebugOnly` child unless the debug menu is open |
-| `Scenes/Characters/NPC/ring_shop.tscn` | Hub | Opens `RingShopPanel`; see [Rings](rings.md) |
+| `Scenes/Characters/NPC/ring_shop.tscn` | Hub | Opens `RingShopPanel`; its keeper invites and waves goodbye (`ShopkeeperAnimations`); see [Rings](rings.md) |
 | `Scenes/Components/health_component.tscn` | Player/enemy scenes | Node component |
 | `Scenes/Components/weapon_component.tscn` | Player/enemy scenes | Attack spawner |
 | `Scenes/Components/interact_component.tscn` | Pickups, loot chest, shopkeeper | Area3D |

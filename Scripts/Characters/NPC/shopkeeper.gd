@@ -2,6 +2,8 @@ class_name Shopkeeper
 extends CharacterBody3D
 
 @onready var animation_player: AnimationPlayer = $Shopkeep/shopkeeper2/AnimationPlayer
+## Invites and the goodbye wave
+@onready var animations: ShopkeeperAnimations = get_node_or_null("Animations") as ShopkeeperAnimations
 
 var game_ui: GameUI
 
@@ -74,6 +76,8 @@ func on_interact() -> void:
 
 	if stock != null and not stock.entries.is_empty():
 		game_ui.show_shop(self)
+		if animations != null and game_ui.shop_panel.visible:
+			animations.wave_when_closed(game_ui)
 		return
 
 	game_ui.dialogue_label_text(dialogue_options.pick_random())

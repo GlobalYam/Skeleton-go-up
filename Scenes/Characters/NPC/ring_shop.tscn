@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dirt3l1lbhusd" path="res://Scripts/Characters/NPC/ring_shop.gd" id="1_shop"]
 [ext_resource type="PackedScene" uid="uid://b0hi8lvn6lg1c" path="res://Assets/3D/import/Shopkeeper/shopkeep.tscn" id="2_g88m3"]
 [ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="3_interact"]
+[ext_resource type="Script" path="res://Scripts/Characters/NPC/shopkeeper_animations.gd" id="9_shopanim"]
+[ext_resource type="Script" path="res://Scripts/Characters/NPC/head_look_at.gd" id="10_headlook"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.27294922
@@ -23,3 +25,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 shape = SubResource("CapsuleShape3D_body")
 
 [node name="InteractComponent" parent="." unique_id=822499193 instance=ExtResource("3_interact")]
+
+[node name="Animations" type="Node" parent="."]
+script = ExtResource("9_shopanim")
+
+[node name="HeadLookAt" type="Node" parent="."]
+script = ExtResource("10_headlook")

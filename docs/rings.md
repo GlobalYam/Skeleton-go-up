@@ -219,7 +219,16 @@ The hub has two shops:
 - **Ring shop:** `Scenes/Characters/NPC/ring_shop.tscn`, a `Node3D` with an
   `InteractComponent` and a script with `get_interaction_prompt()` and
   `on_interact()`, the contract the Shopkeeper uses. It uses the Shopkeeper's
-  skeleton model and plays its taunt when opened.
+  skeleton model. Its `Animations` child (`ShopkeeperAnimations`) makes the keeper
+  wave the player over with `Taunt2` a second after the hub loads, then with `Taunt1`
+  and `Taunt2` in turn every 20-35 s while the player stays, and wave `Bye` when the
+  shop closes. The model's `AnimationTree` state machine blends between them; the
+  script only travels to a state, and invites only start from idle. The times and
+  animation names are exports on the `Animations` node; the wares Shopkeeper has one too.
+  A `HeadLookAt` child turns the keeper's head (`Shopkeeper_spine_006`) a little towards
+  the player while they are within 10 m: a `LookAtModifier3D` added in code, at most 35°
+  to the side and 15° up or down, 70% of the way, fading in and out over 0.6 s, on top of
+  the animations. It can be added to any character with a skeleton; set its bone there.
 - **`RingShopPanel`** (`Scenes/UI/ring_shop_panel.tscn`): a `RingSlotsRow` with the
   five worn rings at the top, then one row per catalog ring with its tier icon,
   name, `Lv 4 → 5`, price, a **Buy/Upgrade** button and an **Equip/Unequip**
