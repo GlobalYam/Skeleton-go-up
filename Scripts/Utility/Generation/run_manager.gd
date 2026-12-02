@@ -71,6 +71,17 @@ func end_run() -> void:
 	_reset_transition_state()
 	get_tree().reload_current_scene()
 
+## Ends the run without saving, for quitting to the main menu in the middle of a run. Unlike end_run() it
+## does not count a cleared boss (no hub reward chest) and does not reload the scene: the caller changes it
+func abandon_run() -> void:
+	boss_cleared_this_run = false
+	is_run_active = false
+	current_depth = 1
+	current_floor = 1
+	current_room = null
+	previous_room = null
+	_reset_transition_state()
+
 func request_room_change(data: RoomData) -> void:
 	TransitionScreen.transition()
 	await TransitionScreen.on_transition_finished

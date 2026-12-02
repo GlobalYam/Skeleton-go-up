@@ -322,9 +322,9 @@ Consequences:
   save exists.
 - A player who dies reloads the last save and loses the run.
 - A player who closes the window loses everything since the last save.
-- A player who quits during a run is warned, then loses the run without a save
-  through that path. See
-  [NP-004](known-problems.md#np-004-quit-to-menu-during-a-run-leaves-runmanager-active).
+- A player who quits during a run is warned, then loses the run without a save:
+  the warning's Quit calls `RunManager.abandon_run()`. Nothing can be saved during a
+  run (decided 2026-12-02).
 
 `SaveManager.save_game()` returns a boolean, but the pause menu ignores it. A
 failed write is silent except for engine output. See
@@ -447,7 +447,7 @@ Use this to verify the current save path:
 8. Equip a health item, take damage, then quit to the menu. Relaunch: health is
    full, because current health is not saved.
 9. Start a run, take damage, quit from the warning. Relaunch: the run is gone,
-   and (because of NP-004) the next Quit may warn again.
+   and the next Quit in the hub saves without a warning.
 
 ---
 

@@ -29,8 +29,7 @@ them; they are not built in the chunks below.
 - Rings are bought, upgraded, equipped and unequipped **only in the hub**, at the
   ring shop. The ring shop is the only caller of `upgrade`, `equip` and `unequip`,
   so its place in the hub is what enforces this. (`RunManager.is_run_active` is not
-  used: it stays true after quitting mid-run, see
-  [NP-004](known-problems.md#np-004-quit-to-menu-during-a-run-leaves-runmanager-active).)
+  used.)
 
 ---
 

@@ -171,7 +171,7 @@ dedicated boss and terminal win state remain separate issues.
 | Severity | **High** |
 | Area | Runs / pause menu |
 | Evidence | **Source** |
-| Status | Open |
+| Status | **Fixed** (2026-12-02): the warning's Quit calls `RunManager.abandon_run()`, which ends the run without saving. The warning had been commented out since `e62c26c`, so Quit saved mid-run; it is back, as a workaround next to the kept old code |
 
 The pause menu's warning path calls:
 

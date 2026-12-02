@@ -13,6 +13,7 @@ const MAIN_MENU_SCENE := "res://Scenes/UI/main_menu.tscn"
 @onready var button_container: VBoxContainer = %ButtonContainer
 @onready var resume_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/ResumeButton
 @onready var settings_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/SettingsButton
+@onready var quit_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton
 var hud: HUD
 
 func _ready() -> void:
@@ -34,6 +35,8 @@ func toggle_pause():
 		_focus_resume_if_controller.call_deferred()
 	elif is_inside_tree():
 		get_viewport().gui_release_focus()
+	if not visible:
+		_hide_quit_warning()
 
 func _focus_resume_if_controller() -> void:
 	if visible and InputManager.using_controller and not settings_panel.is_open() \
@@ -60,6 +63,11 @@ func _on_settings_closed() -> void:
 		settings_button.grab_focus.call_deferred()
 
 func _on_quit_button_pressed() -> void:
+	# Workaround (2026-12-02): the game is not saved during a run, so Quit warns first. The old check
+	# below is kept as it was
+	if RunManager.is_run_active:
+		_show_quit_warning()
+		return
 	#if RunManager.is_run_active:
 		#quit_warning.show()
 		#button_container.hide()
@@ -72,8 +80,31 @@ func _on_quit_button_pressed() -> void:
 func _on_warning_return_button_pressed() -> void:
 	button_container.show()
 	quit_warning.hide()
+	_hide_quit_warning()
 
 
 func _on_warning_quit_button_pressed() -> void:
+	# Ends the run without saving
+	RunManager.abandon_run()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+
+
+## The warning is a child of QuitButton inside ButtonContainer, so it cannot hide the buttons (that hid the
+## warning too). Instead their own drawing is hidden and they are disabled, and the warning goes where they were
+func _show_quit_warning() -> void:
+	for button: Button in [resume_button, settings_button, quit_button]:
+		button.self_modulate.a = 0.0
+		button.disabled = true
+	quit_warning.show()
+	quit_warning.global_position = button_container.global_position + (button_container.size - quit_warning.size) / 2.0
+	if InputManager.using_controller:
+		var go_back := quit_warning.find_child("WarningReturnButton") as Button
+		if go_back != null:
+			go_back.grab_focus.call_deferred()
+
+func _hide_quit_warning() -> void:
+	for button: Button in [resume_button, settings_button, quit_button]:
+		button.self_modulate.a = 1.0
+		button.disabled = false
+	quit_warning.hide()

@@ -271,13 +271,14 @@ hub shop described below.
 | Not in a run | `SaveManager.save_game(1)`, unpause, change to main menu |
 | In a run | Show the loss warning; hide the normal buttons; save nothing |
 | Warning → **Go Back** | Restore buttons |
-| Warning → **Quit** | Unpause, change to main menu, **no save** |
+| Warning → **Quit** | `RunManager.abandon_run()`, unpause, change to main menu, **no save** |
 
-The warning path does not call `RunManager.end_run()`, so
-`RunManager.is_run_active` stays `true` and `current_depth` keeps its value.
-The next game session starts in the hub, but the pause menu still thinks a run is
-active: it refuses to save on Quit and keeps showing the warning. This is
-[NP-004](known-problems.md#np-004-quit-to-menu-during-a-run-leaves-runmanager-active).
+`abandon_run()` resets the run like `end_run()` but does not save, does not count a
+cleared boss and does not reload the scene. The warning (`QuitWarning`) is a child of
+`QuitButton` inside `ButtonContainer`, so hiding the container would hide it too: the
+warning instead hides the three buttons' drawing (`self_modulate`), disables them, and
+is placed where they are. The old commented-out check in `_on_quit_button_pressed()` is
+kept as it was ([NP-004](known-problems.md#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), fixed 2026-12-02).
 
 The main menu is loaded by a path string rather than an exported
 `PackedScene`. A static reference would create

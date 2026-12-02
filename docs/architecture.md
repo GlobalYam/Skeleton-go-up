@@ -62,11 +62,11 @@ quitting to the main menu.
 
 ### Why `RunManager` state matters
 
-`RunManager.is_run_active` is not reset when the player chooses the pause menu's
-"Quit" path during a run. The main menu and the next game scene reuse the same
-autoload instance, so a later pause-menu Quit in the hub can incorrectly show
-the run-loss warning and skip saving. This is tracked as
-[NP-004](known-problems.md#np-004-quit-to-menu-during-a-run-leaves-runmanager-active).
+The main menu and the next game scene reuse the same autoload instance, so run state
+survives a quit to the menu unless something resets it. The pause menu's warning Quit
+calls `RunManager.abandon_run()`, which ends the run without saving; before 2026-12-02
+it did not, and a later Quit in the hub warned and skipped saving
+([NP-004](known-problems.md#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), fixed).
 
 ### Why `SaveManager` state matters
 
@@ -352,7 +352,7 @@ Editing the exported array in the inspector has no runtime effect.
 | Final post-boss treasure exit | `current_floor` increments, depth resets to 1, first combat room requested | Current room is freed |
 | Player death | After 1.5 s, `end_run()` saves, then reloads the game scene | Run depth, room, run loot; player reloads the last save (cash, equipped items and rolls, rings) |
 | Pause → Quit in hub | Saves, then changes to main menu | Scene state; save persists |
-| Pause → Quit during run → confirm | Changes to main menu **without saving** | Run progress; `is_run_active` stays true |
+| Pause → Quit during run → confirm | `abandon_run()`, then main menu, **without saving** | Run progress, run items and cash earned in the run |
 | Window close | Nothing explicit | Any unsaved progress |
 
 The default generator has 10 room slots per floor, periodic treasure at depth
