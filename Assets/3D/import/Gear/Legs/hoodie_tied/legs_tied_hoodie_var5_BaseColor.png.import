@@ -2,11 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drcxrxy7wfsqy"
+uid="uid://clng1d18gtwl8"
 path.s3tc="res://.godot/imported/legs_tied_hoodie_var5_BaseColor.png-04760060ce3ef38f63a7d7a656f9d552.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
+}
+generator_parameters={
+"md5": "8fc7109709588dc8579ef5d6c8e11c0f"
 }
 
 [deps]
