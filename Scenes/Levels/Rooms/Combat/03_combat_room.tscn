@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="18_gksmg"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="19_dq1yo"]
 [ext_resource type="PackedScene" uid="uid://dnkb853238dw6" path="res://Assets/3D/asset_scenes/dungeon_door.tscn" id="21_oorp0"]
+[ext_resource type="PackedScene" uid="uid://da6omnufxxlmc" path="res://Assets/3D/import/circle_stones/stones_circle.glb" id="23_g2w4v"]
+[ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="24_dg8vr"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_5w228"]
 
@@ -1015,6 +1017,13 @@ radius = 9.224
 height = 14.138184
 sides = 16
 
+[node name="stones_circle2" parent="." unique_id=1588367647 instance=ExtResource("23_g2w4v")]
+transform = Transform3D(-3.1690462, 2.7704687e-07, 1.7114785e-14, 2.7704687e-07, 3.1690462, 2.8713845e-07, 0, 1.8888987e-07, -4.817384, -0.16721153, 27.979729, -47.71453)
+
+[node name="on_wall_stones_001" parent="stones_circle2" index="0" unique_id=681209078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.323489e-23, 0, -0.057380605)
+material_override = ExtResource("24_dg8vr")
+
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 visible = false
 
@@ -1083,3 +1092,5 @@ shadow_enabled = true
 shadow_bias = 0.01
 shadow_opacity = 0.79
 shadow_blur = 2.0
+
+[editable path="stones_circle2"]
