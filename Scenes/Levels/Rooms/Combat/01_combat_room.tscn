@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://ckq0e1tn37omd" path="res://Assets/3D/import/Trees/tree_epic.glb" id="13_qndel"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="14_cd1sm"]
 [ext_resource type="PackedScene" uid="uid://vubhnp3cfotl" path="res://Assets/3D/asset_scenes/rocks/rock_01.tscn" id="14_nsxp6"]
+[ext_resource type="Shader" uid="uid://37fdxwt2m53b" path="res://Scenes/sandbox/iridescent.gdshader" id="14_q5xk4"]
 [ext_resource type="Texture2D" uid="uid://cy7x1esmad235" path="res://Assets/3D/import/Trees/tree_epic_var_2_BaseColor.png" id="15_cd1sm"]
 [ext_resource type="PackedScene" uid="uid://bmrwuhhh34ghc" path="res://Assets/3D/asset_scenes/rocks/rock_08.tscn" id="15_lhvtg"]
 [ext_resource type="PackedScene" uid="uid://cckeefff02qba" path="res://Assets/3D/asset_scenes/rocks/rock_04.tscn" id="20_qyral"]
@@ -39,11 +40,47 @@ shader = ExtResource("13_cd1sm")
 [sub_resource type="CylinderMesh" id="CylinderMesh_ejol1"]
 material = SubResource("ShaderMaterial_3iu0p")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_c15u5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q01mq"]
+render_priority = 0
+shader = ExtResource("14_q5xk4")
+shader_parameter/shimmer_speed = 0.35
+shader_parameter/shimmer_scale = 2.055
+shader_parameter/shimmer_strength = 0.805
+shader_parameter/rainbow_speed = 0.18
+shader_parameter/rainbow_scale = 2.5
+shader_parameter/noise_scale = 4.0
+shader_parameter/noise_speed = 0.15
+shader_parameter/noise_strength = 0.75
+shader_parameter/fresnel_strength = 1.045
+shader_parameter/fresnel_power = 2.5
+shader_parameter/alpha_strength = 0.11
+shader_parameter/glow_strength = 0.5
+shader_parameter/purple_tint = 0.2
+shader_parameter/triplanar_scale = 0.005
+shader_parameter/triplanar_blend = 0.125
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q5xk4"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("14_cd1sm")
 shader_parameter/albedo_texture = ExtResource("15_cd1sm")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_acyh3"]
+frequency = 0.0286
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_mf6cm"]
+width = 32
+height = 32
+depth = 32
+noise = SubResource("FastNoiseLite_acyh3")
+
+[sub_resource type="FogMaterial" id="FogMaterial_q5xk4"]
+density = 0.1
+albedo = Color(0.70309186, 0.5121528, 0.94312185, 1)
+emission = Color(0.3916554, 0.61667305, 0.91924316, 1)
+height_falloff = 0.49245697
+edge_fade = 1.6564231
+density_texture = SubResource("NoiseTexture3D_mf6cm")
 
 [node name="CombatRoom" type="Node3D" unique_id=469947491 groups=["level"]]
 script = ExtResource("1_kbkea")
@@ -52,6 +89,14 @@ script = ExtResource("1_kbkea")
 transform = Transform3D(0.18906653, -0.97319853, -0.13091408, 0.38585022, -0.048967052, 0.921261, -0.9029803, -0.22469284, 0.36625087, 8.871864, 13.291288, 2.2848644)
 light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
 light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=445871586]
+transform = Transform3D(-0.59469426, -0.6781442, 0.43180972, 0.2851499, 0.32426757, 0.9019647, -0.75168383, 0.65952355, 0.00053269416, 11.406868, 13.291288, 2.2848644)
+light_color = Color(0.387, 0.51524997, 0.9, 1)
+light_energy = 2.272
 shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
@@ -78,19 +123,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.068117)
 transform = Transform3D(1.4418676, -0.008623032, 0.4134535, 0.010471827, 1.4999545, -0.005235977, -0.41341087, 0.007919466, 1.4418837, -5.9019384, -0.33786812, -0.93971336)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=964405586 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.5380536, 7.3323026e-05, 0.11132336, -0.00036843505, 0.5494473, 0.0014188424, -0.11132285, -0.0014640673, 0.5380518, -1.7620845, 2.8310935, 0.54169273)
+transform = Transform3D(0.5380536, 7.332294e-05, 0.11132333, -0.00036843505, 0.5494473, 0.0014188426, -0.11132288, -0.0014640675, 0.53805184, -1.7754653, 2.831051, 0.5028181)
 
 [node name="RoomBanner2" parent="Doors/Door1" unique_id=70896145 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.54316074, 7.330769e-05, -0.0821189, 0.00014633065, 0.5493313, 0.001458266, 0.08211877, -0.0014637588, 0.54315895, 1.8145953, 2.8304172, 0.46694756)
+transform = Transform3D(0.54316074, 7.330772e-05, -0.08211891, 0.00014633019, 0.54933125, 0.0014582659, 0.08211877, -0.0014637586, 0.54315895, 1.8282961, 2.8301368, 0.4141922)
 
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
 transform = Transform3D(1.4305755, 0, -0.45105872, 0, 1.5, 0, 0.45105872, 0, 1.4305755, 5.913, -0.338, -0.935)
 
 [node name="RoomBanner3" parent="Doors/Door2" unique_id=288883969 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.5415144, -1.01775e-10, 0.09235447, -7.3452017e-10, 0.5493334, -2.1924026e-10, -0.09235448, 3.208953e-11, 0.54151434, -1.6635556, 2.8169036, 0.53240013)
+transform = Transform3D(0.5415144, -1.0177499e-10, 0.09235447, -7.3452017e-10, 0.54933345, -2.1924026e-10, -0.09235448, 3.2089525e-11, 0.54151434, -1.6763744, 2.8169036, 0.46934223)
 
 [node name="RoomBanner4" parent="Doors/Door2" unique_id=117868368 instance=ExtResource("2_n7s5f")]
-transform = Transform3D(0.5396097, 1.2408264e-17, -0.10290043, -1.2444103e-10, 0.54933333, -3.5468223e-10, 0.102900505, -3.9123104e-18, 0.5396098, 1.7500968, 2.8169036, 0.50475216)
+transform = Transform3D(0.5396097, 1.2408264e-17, -0.10290043, -1.2444104e-10, 0.54933333, -3.5468223e-10, 0.102900505, -3.9123104e-18, 0.5396098, 1.7564232, 2.8169036, 0.46163368)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2584214]
 visible = false
@@ -143,6 +188,16 @@ operation = 2
 radius = 20.0
 radial_segments = 32
 rings = 32
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="_Meshes/wall" unique_id=1007360777]
+transform = Transform3D(0.9273499, 0, 0.37419525, 0, 1, 0, -0.37419525, 0, 0.9273499, 17.056597, 1.1325302, -5.20181)
+operation = 2
+size = Vector3(7.694824, 3.8546295, 2.0073242)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="_Meshes/wall" unique_id=905873017]
+transform = Transform3D(0.9689803, 0, -0.24713804, 0, 1, 0, 0.24713804, 0, 0.9689803, 16.891285, 1.1325302, 5.3551207)
+operation = 2
+size = Vector3(7.694824, 3.8546295, 2.0073242)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/wall" unique_id=188406936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.901185, 8.123962, 6.557404)
@@ -202,7 +257,8 @@ transform = Transform3D(4.053415, 0, -2.9355168, 0, 5.004741, 0, 2.9355168, 0, 4
 
 [node name="tree_retopo" parent="tree_epic" index="0" unique_id=1501165188]
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0.26199365, -0.2867024, 0.1774714)
-surface_material_override/0 = SubResource("ShaderMaterial_c15u5")
+material_overlay = SubResource("ShaderMaterial_q01mq")
+surface_material_override/0 = SubResource("ShaderMaterial_q5xk4")
 
 [node name="rocks" type="Node3D" parent="." unique_id=543397354]
 transform = Transform3D(0.97651446, 0, 0, 0, 0.97651446, 0, 0, 0, 0.97651446, 0, 0.19299316, 0)
@@ -304,12 +360,18 @@ transform = Transform3D(0.77971387, 0, 0, 0, 0.77971387, 0, 0, 0, 0.77971387, 6.
 transform = Transform3D(0.84723175, 0, -0.57521975, 0, 1.2705362, 0, 0.57521975, 0, 0.84723175, 0.46005452, -0.30276614, -0.66815805)
 
 [node name="rock_33" parent="rocks" unique_id=1626769014 instance=ExtResource("11_q01mq")]
-transform = Transform3D(0.31398648, 0.12888248, 0.2165801, -0.106091805, 0.3814373, -0.073179506, -0.22860923, 0, 0.3314257, 2.0060992, -0.16901395, 1.1561195)
+transform = Transform3D(0.31398654, 0.12888251, 0.21658015, -0.10609182, 0.38143742, -0.07317952, -0.2286093, 0, 0.33142576, 1.628706, -0.32308412, 1.2003719)
 
 [node name="rock_34" parent="rocks" unique_id=2006884662 instance=ExtResource("11_q01mq")]
 transform = Transform3D(0.23273225, 0, 0.6518327, 0, 0.6921345, 0, -0.6518327, 0, 0.23273225, -0.93817127, -0.47796702, -0.5440893)
 
 [node name="rock_35" parent="rocks" unique_id=343204996 instance=ExtResource("27_whrkn")]
 transform = Transform3D(0.77611846, 0, 0.6680715, 0, 1.0240505, 0, -0.6680715, 0, 0.77611846, -0.49114922, -0.98913103, 0.71759784)
+
+[node name="FogVolume2" type="FogVolume" parent="." unique_id=555355748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3189934, 8.973562, 0.14486945)
+size = Vector3(15, 16.07779, 15)
+shape = 0
+material = SubResource("FogMaterial_q5xk4")
 
 [editable path="tree_epic"]

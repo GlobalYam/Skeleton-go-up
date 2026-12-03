@@ -31,10 +31,10 @@ depth = 32
 noise = SubResource("FastNoiseLite_84a1k")
 
 [sub_resource type="FogMaterial" id="FogMaterial_guj5u"]
-density = 4.0
+density = 0.8966
 emission = Color(0.041757256, 0.005448642, 0.002793745, 1)
 height_falloff = 1e-05
-edge_fade = 0.64980066
+edge_fade = 0.52780205
 density_texture = SubResource("NoiseTexture3D_mf6cm")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
@@ -52,7 +52,7 @@ script = ExtResource("1_ndn5v")
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=963856507]
 transform = Transform3D(0.46304235, -0.87149954, -0.16149417, -0.28694972, -0.31979105, 0.9029915, -0.83860105, -0.37178257, -0.39815333, -22.425623, 17.406311, -2.344411)
-light_color = Color(0.023470094, 0.37254995, 0.8330538, 1)
+light_color = Color(0.22319102, 0.1658037, 0.9005816, 1)
 light_energy = 1.166
 shadow_enabled = true
 shadow_opacity = 0.79
@@ -60,9 +60,9 @@ shadow_blur = 2.0
 directional_shadow_mode = 0
 
 [node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=867162728]
-transform = Transform3D(0.1832682, -0.88084215, 0.43649727, -0.5129924, 0.29307818, 0.80681103, -0.838601, -0.37178257, -0.3981534, -22.425623, 17.406311, -2.344411)
-light_color = Color(0.050983958, 0.38358477, 0.6938835, 1)
-light_energy = 0.5
+transform = Transform3D(0.2553994, -0.9139227, 0.31546223, -0.4811648, 0.16285883, 0.8613695, -0.838601, -0.37178257, -0.39815336, -22.425623, 17.406311, -2.344411)
+light_color = Color(0.2576235, 0.45627415, 0.8395903, 1)
+light_energy = 3.0
 shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
@@ -86,10 +86,10 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, -15.35)
 transform = Transform3D(0.3333333, 0, 0, 0, 0.3333333, 0, 0, 0, 0.3333333, 1.525318, 2.1930854, 0.32063913)
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.4772882, 0, -7.661)
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -5.16208, 0, -7.661)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=1340230670 instance=ExtResource("3_tw0f7")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.9017689, 2.3747795, 0.26401234)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.9017687, 2.5825243, 0.15272045)
 
 [node name="_Meshes" type="Node3D" parent="." unique_id=1417097339]
 
@@ -122,16 +122,16 @@ size = Vector3(10, 36.204346, 50.82186)
 [node name="_set_dressing" type="Node3D" parent="_Meshes" unique_id=1950686481]
 
 [node name="torch5" parent="_Meshes/_set_dressing" unique_id=423591546 instance=ExtResource("2_6ghrq")]
-transform = Transform3D(4.9999995, 0, 0, 0, 4.829629, -1.2940953, 0, 1.2940953, 4.829629, 3.3219388, 3.960459, -14.256791)
+transform = Transform3D(3.306725, 0, 0, 0, 3.1940513, -0.85584354, 0, 0.85584354, 3.1940513, 3.3219388, 3.960459, -14.256791)
 
 [node name="torch" parent="_Meshes/_set_dressing" unique_id=67625990 instance=ExtResource("2_6ghrq")]
-transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -4.6085095, 2.2733305, 15.320693)
+transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, -4.6085095, 3.0318782, 15.320693)
 
-[node name="torch2" parent="_Meshes/_set_dressing/torch" unique_id=1467434712 instance=ExtResource("2_6ghrq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+[node name="torch2" parent="_Meshes/_set_dressing" unique_id=1467434712 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, -4.60851, 3.0318782, 5.320693)
 
-[node name="torch3" parent="_Meshes/_set_dressing/torch" unique_id=54636257 instance=ExtResource("2_6ghrq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.284874, 0, 0)
+[node name="torch3" parent="_Meshes/_set_dressing" unique_id=32351703 instance=ExtResource("2_6ghrq")]
+transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, -4.60851, 3.4466174, -10.571307)
 
 [node name="Coffin" parent="_Meshes/_set_dressing" unique_id=1482195399 instance=ExtResource("19_5134y")]
 transform = Transform3D(-2.0337245, 0.71189904, 0, -1.5861768, -0.9127649, 0, 0, 0, 0.639763, 5.3904386, -4.2431197, -16.436321)
@@ -266,24 +266,24 @@ sides = 32
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_Meshes/_set_dressing/Wall" unique_id=1800984495]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 5.454624, 16.371971)
 operation = 2
-radius = 1.3071289
+radius = 1.5141602
 height = 8.763672
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_Meshes/_set_dressing/Wall" unique_id=1309760608]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.537096, 3.5047607, 16.343552)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.537096, 4.0733643, 16.343552)
 operation = 2
-size = Vector3(10.540039, 3.6750488, 2.6489258)
+size = Vector3(10.540039, 4.812256, 2.758789)
 
 [node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_set_dressing/Wall" unique_id=630866482]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 5.454624, -19.246628)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 5.2640147, -19.246628)
 operation = 2
-radius = 1.3071289
+radius = 1.6967773
 height = 8.763672
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="_Meshes/_set_dressing/Wall" unique_id=63520801]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5047607, -19.275047)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2369995, -19.306908)
 operation = 2
-size = Vector3(10.540039, 3.6750488, 2.6489258)
+size = Vector3(10.540039, 4.2105713, 2.7126465)
 
 [node name="greeble3" type="CSGBox3D" parent="_Meshes/_set_dressing" unique_id=2027296735]
 transform = Transform3D(-4.3711385e-08, 0, -1, 0, 0.99999994, 0, 0.99999994, 0, -4.371139e-08, -27.795904, 7.0740147, 36.840126)

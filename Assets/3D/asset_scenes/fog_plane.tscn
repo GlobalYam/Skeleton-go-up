@@ -10,6 +10,7 @@ shader_parameter/ColorParameter = Color(0.866111, 0.866111, 0.866111, 1)
 
 [node name="fog_plane" unique_id=837475757 instance=ExtResource("1_wojk5")]
 
-[node name="Plane_001" parent="." index="0" unique_id=358662564]
+[node name="Plane_001" parent="." index="0" unique_id=1704611816]
 material_override = SubResource("ShaderMaterial_wojk5")
+transparency = 0.44
 lod_bias = 10.0

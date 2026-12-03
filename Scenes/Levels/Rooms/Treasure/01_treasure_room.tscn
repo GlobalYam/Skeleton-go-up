@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/torch.tscn" id="6_h0luv"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="10_h0luv"]
 [ext_resource type="PackedScene" uid="uid://d22fphrr00jg6" path="res://Assets/3D/asset_scenes/railing_partial.tscn" id="10_he7lu"]
-[ext_resource type="PackedScene" uid="uid://dup1qqs175ehr" path="res://Scenes/Items/healing_pool.tscn" id="12_h0luv"]
 [ext_resource type="Shader" uid="uid://cw56vyo2owqrk" path="res://Assets/Materials/treasure_water.tres" id="13_32423"]
 [ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="13_f7hjc"]
 [ext_resource type="PackedScene" uid="uid://c5js0st8fvuc6" path="res://Assets/3D/asset_scenes/skeleton_pose_2.tscn" id="14_32423"]
@@ -21,6 +20,10 @@
 [ext_resource type="ArrayMesh" uid="uid://diae4etu1qkli" path="res://Assets/3D/import/ghost/ghost_trail.obj" id="20_8p67e"]
 [ext_resource type="Material" uid="uid://c0khrdhd3eluy" path="res://Assets/Materials/wall_trim.tres" id="21_bxbnq"]
 [ext_resource type="PackedScene" uid="uid://b2jvnnl3gdk7b" path="res://Assets/3D/asset_scenes/armor/Legs/legs_duck_floatie.tscn" id="22_evumt"]
+[ext_resource type="PackedScene" uid="uid://cckeefff02qba" path="res://Assets/3D/asset_scenes/rocks/rock_04.tscn" id="22_iq7y0"]
+[ext_resource type="PackedScene" uid="uid://d3spp5sn5rr01" path="res://Assets/3D/asset_scenes/rocks/rock_09.tscn" id="23_7im2o"]
+[ext_resource type="PackedScene" uid="uid://bl7ehn7ki4r7w" path="res://Assets/3D/asset_scenes/rocks/rock_05.tscn" id="23_8p67e"]
+[ext_resource type="PackedScene" uid="uid://baaccras4q53e" path="res://Assets/3D/asset_scenes/rocks/rock_07.tscn" id="24_6jpo1"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kfvvc"]
@@ -208,21 +211,6 @@ color = Color(0.8089983, 0.8089983, 0.80899817, 1)
 color_ramp = SubResource("GradientTexture1D_5xlo0")
 alpha_curve = SubResource("CurveTexture_su7p4")
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_5l5xe"]
-
-[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_mf6cm"]
-width = 32
-height = 32
-depth = 32
-noise = SubResource("FastNoiseLite_5l5xe")
-
-[sub_resource type="FogMaterial" id="FogMaterial_vv42t"]
-density = 0.1
-emission = Color(0.041757256, 0.005448642, 0.002793745, 1)
-height_falloff = 0.2
-edge_fade = 1e-05
-density_texture = SubResource("NoiseTexture3D_mf6cm")
-
 [sub_resource type="Curve" id="Curve_evumt"]
 _data = [Vector2(0, 0.173913), 0.0, 10.306764, 0, 0, Vector2(0.13944224, 1), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -322,6 +310,21 @@ emission_energy_multiplier = 1.16
 material = SubResource("StandardMaterial3D_itedm")
 size = Vector2(0.3, 0.3)
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5l5xe"]
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_evumt"]
+width = 32
+height = 32
+depth = 32
+noise = SubResource("FastNoiseLite_5l5xe")
+
+[sub_resource type="FogMaterial" id="FogMaterial_vv42t"]
+density = 0.1
+emission = Color(0.041757256, 0.005448642, 0.002793745, 1)
+height_falloff = 0.2
+edge_fade = 1e-05
+density_texture = SubResource("NoiseTexture3D_evumt")
+
 [node name="TreasureRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_myer3")
 
@@ -356,16 +359,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 11.256)
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
-transform = Transform3D(1.9487398, 0, 0.449902, 0, 2, 0, -0.449902, 0, 1.9487398, -2.2268162, 0.20993125, -15.628606)
+transform = Transform3D(1.7837582, 0, 0.9045473, 0, 2, 0, -0.9045473, 0, 1.7837582, -3.7558932, 0.20993125, -14.612713)
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=675327481 instance=ExtResource("3_jykbd")]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 2.3841858e-07, 2.555424, 0.38599968)
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 2.4009495e-07, 2.4005778, 0.33910817)
 
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
-transform = Transform3D(1.94874, 0, -0.44990206, 0, 2, 0, 0.44990206, 0, 1.94874, 2.227, 0.21, -15.628221)
+transform = Transform3D(1.8501151, 0, -0.7596538, 0, 2, 0, 0.7596538, 0, 1.8501151, 3.5885065, 0.21, -14.8113165)
 
 [node name="RoomBanner2" parent="Doors/Door2" unique_id=1005891203 instance=ExtResource("3_jykbd")]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 2.327, 0.386)
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 2.387852, 0.3408397)
 
 [node name="_meshes" type="Node3D" parent="." unique_id=1821894493]
 
@@ -375,10 +378,6 @@ transform = Transform3D(-0.056619544, 0, 0.21130702, 0, 0.21876115, 0, -0.211307
 [node name="rampart_tower2" parent="_meshes/rampart_tower" unique_id=1150915784 instance=ExtResource("14_kfvvc")]
 transform = Transform3D(1, 0, -4.4703484e-08, 0, 1, 0, 4.4703484e-08, 0, 1, 61.864616, 0, 16.576576)
 
-[node name="HealingPool" parent="_meshes" unique_id=1188774745 instance=ExtResource("12_h0luv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15855074, 0.50386316, 2.4605381)
-visible = false
-
 [node name="skeleton_pose2" parent="_meshes" unique_id=910724810 instance=ExtResource("14_32423")]
 transform = Transform3D(1.2529421, 0, 1.5588894, 0, 2, 0, -1.5588894, 0, 1.2529421, -8.634426, 1.6319227, 10.443432)
 
@@ -386,7 +385,13 @@ transform = Transform3D(1.2529421, 0, 1.5588894, 0, 2, 0, -1.5588894, 0, 1.25294
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.455043, 0, -4.3844376)
 
 [node name="pillar_damaged" parent="_meshes" unique_id=122302565 instance=ExtResource("14_he7lu")]
-transform = Transform3D(1.5610015, 0, 0, 0, 1.5610015, 0, 0, 0, 1.5610015, 0, 0.213, -16.086926)
+transform = Transform3D(1.931199, 0, 0, 0, 1.6758862, 0, 0, 0, 1.5610015, 0, -0.15968066, -15.650463)
+
+[node name="pillar_damaged2" parent="_meshes" unique_id=1151119940 instance=ExtResource("14_he7lu")]
+transform = Transform3D(0.758008, 0, 1.4357301, 0, 1.6758862, 0, -1.7762188, 0, 0.61270314, -8.156621, -0.15968066, -9.968577)
+
+[node name="pillar_damaged3" parent="_meshes" unique_id=1084917143 instance=ExtResource("14_he7lu")]
+transform = Transform3D(0.7199836, 0, -1.448461, 0, 1.6758862, 0, 1.7919691, 0, 0.58196783, 8.157, -0.16, -9.969)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="_meshes" unique_id=1668020299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.819444, -13.521631)
@@ -422,42 +427,42 @@ operation = 2
 size = Vector3(18.551758, 11.545837, 7.0039063)
 
 [node name="Arch2" parent="_meshes" unique_id=2059260046 instance=ExtResource("5_32423")]
-transform = Transform3D(-1.02721756e-07, 0, 2.35, 0, 2.7, 0, -2.35, 0, -1.02721756e-07, -9.4, -0.039, 10.378)
+transform = Transform3D(-1.05675774e-07, 0, 2.35, 0, 2.7, 0, -2.41758, 0, -1.02721756e-07, -9.4, -0.039, 10.378)
 
-[node name="railing" parent="_meshes/Arch2" unique_id=22384346 instance=ExtResource("10_he7lu")]
-transform = Transform3D(-5.2848534e-08, -1.9997799e-07, 0.595, -6.119594e-08, -1.9909564, -5.976371e-08, 0.7, -1.7405497e-07, 4.4921258e-08, 0, 2.4427342, 0.027994871)
+[node name="railing" parent="_meshes" unique_id=22384346 instance=ExtResource("10_he7lu")]
+transform = Transform3D(1.6449999, -4.0902916e-07, 4.44455e-08, -1.6522904e-07, -5.375582, -1.6136201e-07, 5.228882e-08, 4.6994828e-07, -1.39825, -9.334211, 6.5563827, 10.378)
 
-[node name="railing2" parent="_meshes/Arch2/railing" unique_id=895883858 instance=ExtResource("10_he7lu")]
+[node name="railing2" parent="_meshes/railing" unique_id=895883858 instance=ExtResource("10_he7lu")]
 transform = Transform3D(0.99999994, -1.9340842e-14, 7.1054274e-15, 1.1225349e-15, 1, 0, -7.1054274e-15, 2.842171e-14, 0.9999999, 0, -3.5762787e-07, 10.020371)
 
-[node name="Arch2" parent="_meshes/Arch2" unique_id=171503186 instance=ExtResource("5_32423")]
+[node name="Arch4" parent="_meshes" unique_id=171503186 instance=ExtResource("5_32423")]
+transform = Transform3D(-1.0272175e-07, 0, 2.35, 0, 2.7, 0, -2.35, 0, -1.0272175e-07, -9.4, -0.039, 3.372507)
+
+[node name="Arch2" parent="_meshes/Arch4" unique_id=1731688045 instance=ExtResource("5_32423")]
 transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, 2.981061, 0, 0)
 
-[node name="Arch2" parent="_meshes/Arch2/Arch2" unique_id=1731688045 instance=ExtResource("5_32423")]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, 2.981061, 0, 0)
-
-[node name="Arch2" parent="_meshes/Arch2/Arch2/Arch2" unique_id=1563631604 instance=ExtResource("5_32423")]
+[node name="Arch2" parent="_meshes/Arch4/Arch2" unique_id=1563631604 instance=ExtResource("5_32423")]
 transform = Transform3D(0.94120944, 0, -0.3378242, 0, 1, 0, 0.3378242, 0, 0.94120944, 2.7674417, 0, 0.41588947)
 visible = false
 
 [node name="Arch3" parent="_meshes" unique_id=951285251 instance=ExtResource("5_32423")]
-transform = Transform3D(-1.02765476e-07, -1.03177016e-14, -2.351, -2.0553095e-07, 2.7, 0, -2.351, -2.360415e-07, 1.02765476e-07, 9.4623995, -0.039, 10.378)
+transform = Transform3D(-1.0572075e-07, -1.03177016e-14, -2.351, -2.114415e-07, 2.7, 0, -2.418609, -2.360415e-07, 1.02765476e-07, 9.4623995, -0.039, 10.378)
 
-[node name="Arch2" parent="_meshes/Arch3" unique_id=214612135 instance=ExtResource("5_32423")]
+[node name="Arch5" parent="_meshes" unique_id=214612135 instance=ExtResource("5_32423")]
+transform = Transform3D(-1.0276548e-07, -1.03177016e-14, -2.351, -2.0553095e-07, 2.7, 7.3019263e-22, -2.351, -2.360415e-07, 1.0276548e-07, 9.4623995, -0.03900061, 3.369526)
+
+[node name="Arch2" parent="_meshes/Arch5" unique_id=1863444857 instance=ExtResource("5_32423")]
 transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, 2.981061, 0, 0)
 
-[node name="Arch2" parent="_meshes/Arch3/Arch2" unique_id=1863444857 instance=ExtResource("5_32423")]
-transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, 2.981061, 0, 0)
-
-[node name="Arch2" parent="_meshes/Arch3/Arch2/Arch2" unique_id=1150244463 instance=ExtResource("5_32423")]
+[node name="Arch2" parent="_meshes/Arch5/Arch2" unique_id=1150244463 instance=ExtResource("5_32423")]
 transform = Transform3D(0.94120944, 0, -0.3378242, 0, 1, 0, 0.3378242, 0, 0.94120944, 2.7674417, 0, 0.41588947)
 visible = false
 
 [node name="torch2" parent="_meshes" unique_id=423591546 instance=ExtResource("6_h0luv")]
-transform = Transform3D(2.1650634, 0, 1.25, 0, 2.5, 0, -1.25, 0, 2.1650634, -5.690821, 2.435428, -12.72222)
+transform = Transform3D(1.6466281, 0, 1.8811208, 0, 2.4999998, 0, -1.8811208, 0, 1.6466281, -6.471667, 3.274295, -12.382723)
 
 [node name="torch3" parent="_meshes" unique_id=1995454967 instance=ExtResource("6_h0luv")]
-transform = Transform3D(2.1650634, 0, -1.25, 0, 2.4999998, 0, 1.25, 0, 2.1650634, 5.7453294, 2.435428, -12.734245)
+transform = Transform3D(1.4113618, 0, -2.0635061, 0, 2.4999998, 0, 2.0635061, 0, 1.4113618, 6.293117, 2.435428, -12.582449)
 
 [node name="Arch" parent="_meshes" unique_id=1690111666 instance=ExtResource("5_32423")]
 transform = Transform3D(2.5331554, 0, 0, 0, 2.5331554, 0, 0, 0, 2.5331554, 0, 0, -15.956364)
@@ -513,10 +518,10 @@ operation = 2
 size = Vector3(6, 3.0151978, 2.322)
 
 [node name="floor2" type="CSGBox3D" parent="_meshes" unique_id=1147239990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23791504, -0.5, 3)
 material_override = ExtResource("2_idh63")
 use_collision = true
-size = Vector3(20, 1, 20)
+size = Vector3(20.47583, 1, 20)
 material = ExtResource("2_idh63")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="_meshes/floor2" unique_id=541874410]
@@ -568,15 +573,15 @@ transform = Transform3D(1, 3.872458e-13, 0, -3.872458e-13, 1, 0, 0, 0, 1, 5.1725
 size = Vector3(11, 20, 10)
 
 [node name="bool_bridge_tunnel3" type="CSGCylinder3D" parent="_meshes/wall/wall2" unique_id=734456201]
-transform = Transform3D(-1.7896275e-08, 0.13349253, -3.2959654e-22, -0.40941897, -5.8351435e-09, 4.608093e-15, 4.8484945e-15, 2.7665214e-15, 0.38911885, -0.6330967, 1.2163785, 7.4927087)
+transform = Transform3D(-1.7896275e-08, 0.13349253, -3.2959654e-22, -0.40941897, -5.8351435e-09, 4.608093e-15, 4.8484945e-15, 2.7665214e-15, 0.38911885, -0.3621359, 1.2163785, 7.4927087)
 operation = 2
 radius = 5.0
-height = 20.0
+height = 24.05957
 sides = 12
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall/wall2/bool_bridge_tunnel3" unique_id=1990993568]
-transform = Transform3D(1, 3.872458e-13, 0, -3.872458e-13, 1, 0, 0, 0, 1, 5.172573, -9.094947e-13, 0)
-size = Vector3(11, 20, 10)
+transform = Transform3D(1, 3.872458e-13, 8.4703295e-22, -3.5527137e-13, 1, -1.21169035e-27, 3.6422417e-20, 0, 1.0000005, 2.8864408, -4.1127964e-28, 2.5833454)
+size = Vector3(15.572266, 20, 13.821167)
 
 [node name="round" type="CSGCylinder3D" parent="_meshes/wall" unique_id=29966960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.490828, -0.002383709, -9.817986)
@@ -591,6 +596,16 @@ operation = 2
 radius = 9.0
 height = 6.0
 sides = 16
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/wall/round" unique_id=1652525886]
+transform = Transform3D(0.9481961, 0, -0.31768563, 0, 1, 0, 0.31768563, 0, 0.9481961, 3.510607, -0.6194916, -7.8932066)
+operation = 2
+size = Vector3(2.613037, 4.769684, 3.0019531)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="_meshes/wall/round" unique_id=1599937436]
+transform = Transform3D(0.87847847, 0, 0.47778198, 0, 1, 0, -0.47778198, 0, 0.87847847, -3.80901, -0.6194916, -7.8328943)
+operation = 2
+size = Vector3(2.7792969, 4.769684, 3.0019531)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall/round" unique_id=1636927533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62622833, -0.51859283, 5.558445)
@@ -655,15 +670,16 @@ radius = 5.0
 height = 20.0
 sides = 12
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall/bool_bridge_tunnel3" unique_id=706139825]
-transform = Transform3D(1, 3.872458e-13, 0, -3.872458e-13, 1, 0, 0, 0, 1, 5.172573, -9.094947e-13, 0)
-size = Vector3(11, 20, 10)
+[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall" unique_id=706139825]
+transform = Transform3D(-1.7896323e-08, 0.13349253, -3.2959687e-22, -0.40941897, -5.835302e-09, 4.6080947e-15, 4.8485085e-15, 2.7665214e-15, 0.38911903, 0.5387716, 0.20703912, 9.798544)
+operation = 2
+size = Vector3(16.41455, 29.415527, 3.9570313)
 
 [node name="platform" parent="_meshes" unique_id=1595994685 instance=ExtResource("10_h0luv")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.25682497, -8.989416)
 
 [node name="squid" type="MeshInstance3D" parent="_meshes" unique_id=1450270151]
-transform = Transform3D(-4.755178e-07, 0, -9.536321, 0, 0.03365586, 0, 10.878579, 0, -4.1684584e-07, -0.08430627, 0.19243473, 2.0921888)
+transform = Transform3D(-4.6965175e-07, 0, -9.536321, 0, 0.03365586, 0, 10.744379, 0, -4.1684584e-07, -0.08430627, 0.19243473, 2.0921888)
 mesh = SubResource("PlaneMesh_he7lu")
 
 [node name="railing2" parent="_meshes" unique_id=1438065945 instance=ExtResource("10_he7lu")]
@@ -712,181 +728,6 @@ cast_shadow = 0
 size = Vector3(11.100866, 3.8899689, 19.5242)
 material = SubResource("StandardMaterial3D_he7lu")
 
-[node name="waterfall" type="MeshInstance3D" parent="." unique_id=1237193913]
-transform = Transform3D(-7.224129e-08, -0.4510477, 1.5700775e-07, 0, -1.9715923e-08, -3.591918, 1.6526881, -1.971592e-08, 4.514619e-14, -8.709564, 2.3899267, 7.0629883)
-mesh = SubResource("PlaneMesh_7im2o")
-surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
-
-[node name="waterfall_splashes" type="GPUParticles3D" parent="waterfall" unique_id=1623476819]
-transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450999, -0.062469482, -0.14559364, 0.72248256)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes2" type="GPUParticles3D" parent="waterfall" unique_id=2108866559]
-transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450998, -0.062469482, -0.14559364, 0.6618538)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes_small" type="GPUParticles3D" parent="waterfall" unique_id=450818286]
-transform = Transform3D(1.5011964, -4.440892e-16, -1.3322676e-15, -1.1368684e-13, 0.20858851, 0.45728207, 3.1763736e-22, -0.0060335393, -0.14210752, 0.09283447, -0.19168091, 0.5315048)
-material_override = SubResource("ShaderMaterial_48xna")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 1.72
-process_material = SubResource("ParticleProcessMaterial_8b2wg")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall2" type="MeshInstance3D" parent="." unique_id=1990631650]
-transform = Transform3D(-7.2241285e-08, 0.45104766, -1.4617314e-07, 0, -1.9715921e-08, -3.3440506, -1.6526881, -1.9715923e-08, -2.9251934e-14, -8.709564, 2.5774267, -0.016845703)
-mesh = SubResource("PlaneMesh_7im2o")
-surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
-
-[node name="waterfall_splashes3" type="GPUParticles3D" parent="waterfall2" unique_id=252844745]
-transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596259, 0.062469482, 0.14559174, 0.8321044)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes4" type="GPUParticles3D" parent="waterfall2" unique_id=1234016904]
-transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596258, 0.062469482, 0.14559364, 0.76698166)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes_small2" type="GPUParticles3D" parent="waterfall2" unique_id=406813059]
-transform = Transform3D(-1.5011965, 4.9767603e-09, 1.0910403e-08, -4.8087315e-07, -0.20858854, -0.45728236, 2.8351408e-15, -0.0064807567, -0.15264085, -0.09283447, 0.19168091, 0.6269709)
-material_override = SubResource("ShaderMaterial_48xna")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 1.72
-process_material = SubResource("ParticleProcessMaterial_8b2wg")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall3" type="MeshInstance3D" parent="." unique_id=1008821801]
-transform = Transform3D(-7.224129e-08, -0.4510477, 1.5700775e-07, 0, -1.9715923e-08, -3.591918, 1.6526881, -1.971592e-08, 4.514619e-14, 9.459503, 2.3899267, 10.406389)
-mesh = SubResource("PlaneMesh_7im2o")
-surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
-
-[node name="waterfall_splashes" type="GPUParticles3D" parent="waterfall3" unique_id=677602765]
-transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450999, -0.062469482, -0.14559364, 0.72248256)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes2" type="GPUParticles3D" parent="waterfall3" unique_id=830457760]
-transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450998, -0.062469482, -0.14559364, 0.6618538)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes_small" type="GPUParticles3D" parent="waterfall3" unique_id=492931892]
-transform = Transform3D(1.5011964, -4.440892e-16, -1.3322676e-15, -1.1368684e-13, 0.20858851, 0.45728207, 3.1763736e-22, -0.0060335393, -0.14210752, 0.09283447, -0.19168091, 0.5315048)
-material_override = SubResource("ShaderMaterial_48xna")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 1.72
-process_material = SubResource("ParticleProcessMaterial_8b2wg")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall4" type="MeshInstance3D" parent="." unique_id=2139493575]
-transform = Transform3D(-7.2241285e-08, 0.45104766, -1.4617314e-07, 0, -1.9715921e-08, -3.3440506, -1.6526881, -1.9715923e-08, -2.9251934e-14, 9.459503, 2.5774267, 3.3265557)
-mesh = SubResource("PlaneMesh_7im2o")
-surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
-
-[node name="waterfall_splashes3" type="GPUParticles3D" parent="waterfall4" unique_id=201910449]
-transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596259, 0.062469482, 0.14559174, 0.8321044)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes4" type="GPUParticles3D" parent="waterfall4" unique_id=367230943]
-transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596258, 0.062469482, 0.14559364, 0.76698166)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes_small2" type="GPUParticles3D" parent="waterfall4" unique_id=1718505785]
-transform = Transform3D(-1.5011965, 4.9767603e-09, 1.0910403e-08, -4.8087315e-07, -0.20858854, -0.45728236, 2.8351408e-15, -0.0064807567, -0.15264085, -0.09283447, 0.19168091, 0.6269709)
-material_override = SubResource("ShaderMaterial_48xna")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 1.72
-process_material = SubResource("ParticleProcessMaterial_8b2wg")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall5" type="MeshInstance3D" parent="." unique_id=2140410805]
-transform = Transform3D(-7.2241285e-08, 0.45104766, -1.4617314e-07, 0, -1.9715921e-08, -3.3440506, -1.6526881, -1.9715923e-08, -2.9251934e-14, 9.459503, 2.5774267, -3.5213752)
-mesh = SubResource("PlaneMesh_7im2o")
-surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
-
-[node name="waterfall_splashes3" type="GPUParticles3D" parent="waterfall5" unique_id=917165839]
-transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596259, 0.062469482, 0.14559174, 0.8321044)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes4" type="GPUParticles3D" parent="waterfall5" unique_id=604958342]
-transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596258, 0.062469482, 0.14559364, 0.76698166)
-material_override = SubResource("ShaderMaterial_vqw7r")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 0.91
-process_material = SubResource("ParticleProcessMaterial_jq8v7")
-draw_pass_1 = ExtResource("20_8p67e")
-
-[node name="waterfall_splashes_small2" type="GPUParticles3D" parent="waterfall5" unique_id=1704601146]
-transform = Transform3D(-1.5011965, 4.9767603e-09, 1.0910403e-08, -4.8087315e-07, -0.20858854, -0.45728236, 2.8351408e-15, -0.0064807567, -0.15264085, -0.09283447, 0.19168091, 0.6269709)
-material_override = SubResource("ShaderMaterial_48xna")
-cast_shadow = 0
-amount = 300
-amount_ratio = 0.495
-lifetime = 1.72
-process_material = SubResource("ParticleProcessMaterial_8b2wg")
-draw_pass_1 = ExtResource("20_8p67e")
-
 [node name="edge" type="CSGBox3D" parent="." unique_id=646717020]
 transform = Transform3D(-3.7252903e-09, 0, 0.13311017, 0, 0.13311015, 0, -0.13311017, 0, -3.7252903e-09, -3.830803, 0.2006592, 4.342064)
 material_override = ExtResource("21_bxbnq")
@@ -921,25 +762,189 @@ size = Vector3(29.904076, 1, 1)
 transform = Transform3D(0.83324766, -8.735041e-08, -0.55140156, -7.2844834e-08, -0.9991723, 4.8205052e-08, -0.55140156, -2.4446339e-15, -0.83324766, 92.201706, 0.0025588274, -31.41083)
 size = Vector3(26.528814, 1, 1)
 
-[node name="FogVolume" type="FogVolume" parent="." unique_id=133637051]
-transform = Transform3D(2.7637517, 0, 0, 0, 2.4578266, 0, 0, 0, 5.337042, -0.1145792, 0.34234858, -1.0980691)
-size = Vector3(7.076518, 0.63263535, 5.2959557)
-material = SubResource("FogMaterial_vv42t")
-
-[node name="FogVolume2" type="FogVolume" parent="." unique_id=1224663627]
-transform = Transform3D(2.7637517, 0, 0, 0, 2.4578266, 0, 0, 0, 5.337042, -6.673107, 2.3222458, 4.1934633)
-size = Vector3(1.4689231, 1.2507102, 2.6870189)
-material = SubResource("FogMaterial_vv42t")
-
-[node name="FogVolume3" type="FogVolume" parent="." unique_id=1893499490]
-transform = Transform3D(2.7637517, 0, 0, 0, 2.4578266, 0, 0, 0, 5.337042, 8.515888, 2.9133754, 4.1934633)
-size = Vector3(1.4689231, 1.7317283, 2.6870189)
-material = SubResource("FogMaterial_vv42t")
-
 [node name="duck" parent="." unique_id=2116549289 instance=ExtResource("22_evumt")]
 transform = Transform3D(0.993563, -0.4458207, 2.231029, 0.1813689, 2.442265, 0.40726086, -2.267896, 0, 1.0099812, -6.383545, -1.9597872, 0.58013916)
 
-[node name="bubbles" type="GPUParticles3D" parent="." unique_id=197309389]
+[node name="waterfalls" type="Node3D" parent="." unique_id=2083886837]
+
+[node name="waterfall" type="MeshInstance3D" parent="waterfalls" unique_id=1237193913]
+transform = Transform3D(-7.224129e-08, -0.4510477, 1.5700775e-07, 0, -1.9715923e-08, -3.591918, 1.6526881, -1.971592e-08, 4.514619e-14, -8.709564, 2.3899267, 7.0629883)
+mesh = SubResource("PlaneMesh_7im2o")
+surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
+
+[node name="waterfall_splashes" type="GPUParticles3D" parent="waterfalls/waterfall" unique_id=1623476819]
+transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450999, -0.062469482, -0.14559364, 0.72248256)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes2" type="GPUParticles3D" parent="waterfalls/waterfall" unique_id=2108866559]
+transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450998, -0.062469482, -0.14559364, 0.6618538)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes_small" type="GPUParticles3D" parent="waterfalls/waterfall" unique_id=450818286]
+transform = Transform3D(1.5011964, -4.440892e-16, -1.3322676e-15, -1.1368684e-13, 0.20858851, 0.45728207, 3.1763736e-22, -0.0060335393, -0.14210752, 0.09283447, -0.19168091, 0.5315048)
+material_override = SubResource("ShaderMaterial_48xna")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 1.72
+process_material = SubResource("ParticleProcessMaterial_8b2wg")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall2" type="MeshInstance3D" parent="waterfalls" unique_id=1990631650]
+transform = Transform3D(-7.2241285e-08, 0.45104766, -1.4617314e-07, 0, -1.9715921e-08, -3.3440506, -1.6526881, -1.9715923e-08, -2.9251934e-14, -8.709564, 2.5774267, -0.016845703)
+mesh = SubResource("PlaneMesh_7im2o")
+surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
+
+[node name="waterfall_splashes3" type="GPUParticles3D" parent="waterfalls/waterfall2" unique_id=252844745]
+transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596259, 0.062469482, 0.14559174, 0.8321044)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes4" type="GPUParticles3D" parent="waterfalls/waterfall2" unique_id=1234016904]
+transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596258, 0.062469482, 0.14559364, 0.76698166)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes_small2" type="GPUParticles3D" parent="waterfalls/waterfall2" unique_id=406813059]
+transform = Transform3D(-1.5011965, 4.9767603e-09, 1.0910403e-08, -4.8087315e-07, -0.20858854, -0.45728236, 2.8351408e-15, -0.0064807567, -0.15264085, -0.09283447, 0.19168091, 0.6269709)
+material_override = SubResource("ShaderMaterial_48xna")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 1.72
+process_material = SubResource("ParticleProcessMaterial_8b2wg")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall3" type="MeshInstance3D" parent="waterfalls" unique_id=1008821801]
+transform = Transform3D(-7.224129e-08, -0.4510477, 1.5700775e-07, 0, -1.9715923e-08, -3.591918, 1.6526881, -1.971592e-08, 4.514619e-14, 9.459503, 2.3899267, 10.406389)
+mesh = SubResource("PlaneMesh_7im2o")
+surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
+
+[node name="waterfall_splashes" type="GPUParticles3D" parent="waterfalls/waterfall3" unique_id=677602765]
+transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450999, -0.062469482, -0.14559364, 0.72248256)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes2" type="GPUParticles3D" parent="waterfalls/waterfall3" unique_id=830457760]
+transform = Transform3D(0.7569697, -2.7755576e-17, -5.3290705e-15, 1.4210855e-14, 0.024752557, 1.6296692, 0, 0.0023468083, -0.15450998, -0.062469482, -0.14559364, 0.6618538)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes_small" type="GPUParticles3D" parent="waterfalls/waterfall3" unique_id=492931892]
+transform = Transform3D(1.5011964, -4.440892e-16, -1.3322676e-15, -1.1368684e-13, 0.20858851, 0.45728207, 3.1763736e-22, -0.0060335393, -0.14210752, 0.09283447, -0.19168091, 0.5315048)
+material_override = SubResource("ShaderMaterial_48xna")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 1.72
+process_material = SubResource("ParticleProcessMaterial_8b2wg")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall4" type="MeshInstance3D" parent="waterfalls" unique_id=2139493575]
+transform = Transform3D(-7.2241285e-08, 0.45104766, -1.4617314e-07, 0, -1.9715921e-08, -3.3440506, -1.6526881, -1.9715923e-08, -2.9251934e-14, 9.459503, 2.5774267, 3.3265557)
+mesh = SubResource("PlaneMesh_7im2o")
+surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
+
+[node name="waterfall_splashes3" type="GPUParticles3D" parent="waterfalls/waterfall4" unique_id=201910449]
+transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596259, 0.062469482, 0.14559174, 0.8321044)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes4" type="GPUParticles3D" parent="waterfalls/waterfall4" unique_id=367230943]
+transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596258, 0.062469482, 0.14559364, 0.76698166)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes_small2" type="GPUParticles3D" parent="waterfalls/waterfall4" unique_id=1718505785]
+transform = Transform3D(-1.5011965, 4.9767603e-09, 1.0910403e-08, -4.8087315e-07, -0.20858854, -0.45728236, 2.8351408e-15, -0.0064807567, -0.15264085, -0.09283447, 0.19168091, 0.6269709)
+material_override = SubResource("ShaderMaterial_48xna")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 1.72
+process_material = SubResource("ParticleProcessMaterial_8b2wg")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall5" type="MeshInstance3D" parent="waterfalls" unique_id=2140410805]
+transform = Transform3D(-7.2241285e-08, 0.45104766, -1.4617314e-07, 0, -1.9715921e-08, -3.3440506, -1.6526881, -1.9715923e-08, -2.9251934e-14, 9.459503, 2.5774267, -3.5213752)
+mesh = SubResource("PlaneMesh_7im2o")
+surface_material_override/0 = SubResource("ShaderMaterial_4ngoj")
+
+[node name="waterfall_splashes3" type="GPUParticles3D" parent="waterfalls/waterfall5" unique_id=917165839]
+transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596259, 0.062469482, 0.14559174, 0.8321044)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes4" type="GPUParticles3D" parent="waterfalls/waterfall5" unique_id=604958342]
+transform = Transform3D(-0.75696975, 5.9057664e-10, 3.8882646e-08, -2.424776e-07, -0.024752561, -1.6296694, 1.429604e-15, 0.0025207591, -0.16596258, 0.062469482, 0.14559364, 0.76698166)
+material_override = SubResource("ShaderMaterial_vqw7r")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 0.91
+process_material = SubResource("ParticleProcessMaterial_jq8v7")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="waterfall_splashes_small2" type="GPUParticles3D" parent="waterfalls/waterfall5" unique_id=1704601146]
+transform = Transform3D(-1.5011965, 4.9767603e-09, 1.0910403e-08, -4.8087315e-07, -0.20858854, -0.45728236, 2.8351408e-15, -0.0064807567, -0.15264085, -0.09283447, 0.19168091, 0.6269709)
+material_override = SubResource("ShaderMaterial_48xna")
+cast_shadow = 0
+amount = 300
+amount_ratio = 0.495
+lifetime = 1.72
+process_material = SubResource("ParticleProcessMaterial_8b2wg")
+draw_pass_1 = ExtResource("20_8p67e")
+
+[node name="particles and fogs" type="Node3D" parent="." unique_id=160610675]
+
+[node name="bubbles" type="GPUParticles3D" parent="particles and fogs" unique_id=197309389]
 transform = Transform3D(-3.7437977e-07, 0, 1.8540251, 0, 0.5598627, 0, -8.564811, 0, -8.104201e-08, -6.4350986, 0.8135376, 4.088293)
 cast_shadow = 0
 amount = 75
@@ -951,7 +956,7 @@ transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_evumt")
 draw_pass_1 = SubResource("QuadMesh_7im2o")
 
-[node name="bubbles2" type="GPUParticles3D" parent="." unique_id=349105395]
+[node name="bubbles2" type="GPUParticles3D" parent="particles and fogs" unique_id=349105395]
 transform = Transform3D(-3.7437977e-07, 0, 1.8540251, 0, 0.5598627, 0, -8.564811, 0, -8.104201e-08, 6.1321945, -3.8735352, 4.088293)
 cast_shadow = 0
 amount = 75
@@ -963,7 +968,7 @@ transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_8p67e")
 draw_pass_1 = SubResource("QuadMesh_6jpo1")
 
-[node name="healing particles" type="GPUParticles3D" parent="." unique_id=1451777409]
+[node name="healing particles" type="GPUParticles3D" parent="particles and fogs" unique_id=1451777409]
 transform = Transform3D(-3.7437977e-07, 0, 1.8540251, 0, 0.5598627, 0, -8.564811, 0, -8.104201e-08, -6.4350986, 0.8135376, 4.088293)
 cast_shadow = 0
 amount = 15
@@ -975,7 +980,7 @@ transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_vdnhb")
 draw_pass_1 = SubResource("QuadMesh_4ngoj")
 
-[node name="healing particles2" type="GPUParticles3D" parent="." unique_id=1387744591]
+[node name="healing particles2" type="GPUParticles3D" parent="particles and fogs" unique_id=1387744591]
 transform = Transform3D(-3.7437977e-07, 0, 1.8540251, 0, 0.5598627, 0, -8.564811, 0, -8.104201e-08, 5.999922, 0.8135376, 4.088293)
 cast_shadow = 0
 amount = 10
@@ -986,3 +991,59 @@ randomness = 1.0
 transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_vdnhb")
 draw_pass_1 = SubResource("QuadMesh_4ngoj")
+
+[node name="FogVolume" type="FogVolume" parent="particles and fogs" unique_id=133637051]
+transform = Transform3D(2.7637517, 0, 0, 0, 2.4578266, 0, 0, 0, 5.337042, -0.1145792, 0.34234858, -1.0980691)
+size = Vector3(7.076518, 0.63263535, 5.2959557)
+material = SubResource("FogMaterial_vv42t")
+
+[node name="FogVolume2" type="FogVolume" parent="particles and fogs" unique_id=1224663627]
+transform = Transform3D(2.7637517, 0, 0, 0, 2.4578266, 0, 0, 0, 5.337042, -6.673107, 2.3222458, 4.1934633)
+size = Vector3(1.4689231, 1.2507102, 2.6870189)
+material = SubResource("FogMaterial_vv42t")
+
+[node name="FogVolume3" type="FogVolume" parent="particles and fogs" unique_id=1893499490]
+transform = Transform3D(2.7637517, 0, 0, 0, 2.4578266, 0, 0, 0, 5.337042, 8.515888, 2.9133754, 4.1934633)
+size = Vector3(1.4689231, 1.7317283, 2.6870189)
+material = SubResource("FogMaterial_vv42t")
+
+[node name="rocks" type="Node3D" parent="." unique_id=1524316719]
+
+[node name="rock_04" parent="rocks" unique_id=492362972 instance=ExtResource("22_iq7y0")]
+transform = Transform3D(0.004111897, 0, 0.4232375, 0.20823659, 0.36848387, -0.00202309, -0.36846644, 0.20824642, 0.0035797777, -8.169394, 0.12536618, 12.766138)
+
+[node name="rock_09" parent="rocks" unique_id=1626769014 instance=ExtResource("23_7im2o")]
+transform = Transform3D(0.22934961, 0, 0.31504813, 0, 0.38968778, 0, -0.31504813, 0, 0.22934961, -7.509259, -0.11383057, 12.699142)
+
+[node name="rock_05" parent="rocks" unique_id=2114049432 instance=ExtResource("22_iq7y0")]
+transform = Transform3D(-0.004111866, -1.85263e-08, -0.4232375, 0.20823658, 0.36848387, -0.00202309, 0.3684665, -0.20824641, -0.0035797413, -4.089551, 0.03466794, 12.617233)
+
+[node name="rock_10" parent="rocks" unique_id=515115890 instance=ExtResource("23_7im2o")]
+transform = Transform3D(-0.2293496, 0, -0.31504813, 0, 0.38968778, 0, 0.31504813, 0, -0.2293496, -4.7496853, -0.11383057, 12.684229)
+
+[node name="rock_07" parent="rocks" unique_id=654457405 instance=ExtResource("24_6jpo1")]
+transform = Transform3D(0.29936615, 0, 0.56615716, 0, 0.6404327, 0, -0.56615716, 0, 0.29936615, -6.5150185, 0.07725048, 12.603788)
+
+[node name="rock_06" parent="rocks" unique_id=1720085804 instance=ExtResource("23_8p67e")]
+transform = Transform3D(0.5747426, 0, 0.053455666, 0, 0.5772232, 0, -0.053455666, 0, 0.5747426, -5.640457, 0.27234268, 12.7618685)
+
+[node name="rock_08" parent="rocks" unique_id=1083376511 instance=ExtResource("22_iq7y0")]
+transform = Transform3D(0.004111897, 0, 0.4232375, 0.20823659, 0.36848387, -0.00202309, -0.36846644, 0.20824642, 0.0035797777, 4.0599813, 0.23681638, 12.766138)
+
+[node name="rock_16" parent="rocks" unique_id=1442510465 instance=ExtResource("22_iq7y0")]
+transform = Transform3D(0.00266931, 0, 0.27475202, 0.13518043, 0.23920774, -0.0013133242, -0.23919643, 0.1351868, 0.0023238752, 8.4352865, 0.08618161, 12.821558)
+
+[node name="rock_11" parent="rocks" unique_id=1532272772 instance=ExtResource("23_7im2o")]
+transform = Transform3D(0.22934961, 0, 0.31504813, 0, 0.38968778, 0, -0.31504813, 0, 0.22934961, 4.644306, -0.11383057, 12.699142)
+
+[node name="rock_12" parent="rocks" unique_id=442451843 instance=ExtResource("22_iq7y0")]
+transform = Transform3D(-0.004111866, -1.85263e-08, -0.4232375, 0.20823658, 0.36848387, -0.00202309, 0.3684665, -0.20824641, -0.0035797413, 8.159264, 0.03466794, 12.617233)
+
+[node name="rock_13" parent="rocks" unique_id=1751921574 instance=ExtResource("23_7im2o")]
+transform = Transform3D(-0.2293496, 0, -0.31504813, 0, 0.38968778, 0, 0.31504813, 0, -0.2293496, 7.4991293, -0.11383057, 12.684229)
+
+[node name="rock_14" parent="rocks" unique_id=9653777 instance=ExtResource("24_6jpo1")]
+transform = Transform3D(-0.32555997, 0, -0.5515113, 0, 0.64043266, 0, 0.5515113, 0, -0.32555997, 5.733796, 0.07725048, 12.686258)
+
+[node name="rock_15" parent="rocks" unique_id=1076782144 instance=ExtResource("23_8p67e")]
+transform = Transform3D(0.4936735, 0, -0.29912037, 0, 0.5772231, 0, 0.29912037, 0, 0.4936735, 6.6083574, 0.27234268, 12.7618685)
