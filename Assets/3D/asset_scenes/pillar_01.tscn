@@ -14,5 +14,8 @@ texture_filter = 2
 [node name="pillar_v01" parent="." index="0" unique_id=497761976]
 surface_material_override/0 = SubResource("StandardMaterial3D_qhxdp")
 
-[node name="pillar_v01-col" parent="." index="1" unique_id=16682317]
-visible = false
+[node name="StaticBody3D" parent="pillar_v01-col" parent_id_path=PackedInt32Array(16682317) index="0" unique_id=1136251692]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, -7.1054274e-15, 0, 1.4210855e-14, 0.5255704, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="pillar_v01-col/StaticBody3D" index="0" unique_id=586432391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 1.4210855e-14, 0.72314787, 0, 0, 0)
