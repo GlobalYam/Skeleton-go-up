@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://o4c8kkdtdoea"]
+
+[ext_resource type="PackedScene" uid="uid://c6peu676y2ud4" path="res://Assets/3D/import/Gear/Chest/chest_bikini_top/chest_bikini_top.glb" id="1_owdlk"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_c0emd"]
+[ext_resource type="Texture2D" uid="uid://c8ss6gp8man84" path="res://Assets/3D/import/Gear/Chest/chest_bikini_top/bikini_top_var1__BaseColor.png" id="3_nt255"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1dplx"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_c0emd")
+shader_parameter/albedo_texture = ExtResource("3_nt255")
+
+[node name="chest_bikini_top" unique_id=1418229792 instance=ExtResource("1_owdlk")]
+
+[node name="Plane" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(1839406341) index="0" unique_id=1088381494]
+surface_material_override/0 = SubResource("ShaderMaterial_1dplx")
