@@ -45,13 +45,14 @@ func setup_door(data: RoomData, floor_exit: bool = false) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
-		enter()
+		enter(body)
 
 ## Goes to the room behind the door (from the hub: starts a run). Does nothing while inactive
-func enter() -> void:
+func enter(body: Player) -> void:
 	if not is_active:
 		return
 	if is_hub_door:
+		body.health.fill()
 		RunManager.start_new_run()
 		return
 	if target_room_data == null:
