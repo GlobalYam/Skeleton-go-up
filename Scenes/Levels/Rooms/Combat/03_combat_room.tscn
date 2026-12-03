@@ -47,12 +47,19 @@ region_min_size = 11.82
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491 groups=["level"]]
 script = ExtResource("1_nvcls")
+room_size = 2
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_o48u6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_ufy5q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.18321, -37.640514)
+transform = Transform3D(4.7495527, 0, 0, 0, 1, 0, 0, 0, 1, -0.84571695, 2.18321, -37.640514)
+
+[node name="EnemySpawnArea2" parent="." unique_id=960461653 instance=ExtResource("3_ufy5q")]
+transform = Transform3D(-2.0760955e-07, 0, 1, 0, 1, 0, -4.7495527, 0, -4.371139e-08, -17.624634, 2.18321, -19.262531)
+
+[node name="EnemySpawnArea3" parent="." unique_id=399158813 instance=ExtResource("3_ufy5q")]
+transform = Transform3D(-2.0760955e-07, 0, 1, 0, 1, 0, -4.7495527, 0, -4.371139e-08, 16.837921, 2.18321, -19.262533)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28208923, 27.557608)

@@ -225,6 +225,7 @@ shadow_mesh = SubResource("ArrayMesh_6x5p2")
 
 [node name="05CombatRoom" type="Node3D" unique_id=2089073097]
 script = ExtResource("1_lu774")
+room_size = 0
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_8sfmg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.251831, 0)

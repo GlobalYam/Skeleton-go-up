@@ -106,6 +106,7 @@ shadow_mesh = SubResource("ArrayMesh_tvpxb")
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_ntcvt")
+room_size = 0
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_21y6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)

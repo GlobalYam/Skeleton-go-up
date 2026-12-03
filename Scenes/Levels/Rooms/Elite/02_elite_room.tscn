@@ -49,6 +49,7 @@ size = Vector3(15.325806, 1.8175049, 1)
 
 [node name="02Elite" type="Node3D" unique_id=469947491]
 script = ExtResource("1_ndn5v")
+room_size = 0
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=963856507]
 transform = Transform3D(0.46304235, -0.87149954, -0.16149417, -0.28694972, -0.31979105, 0.9029915, -0.83860105, -0.37178257, -0.39815333, -22.425623, 17.406311, -2.344411)

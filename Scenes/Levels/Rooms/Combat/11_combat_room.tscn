@@ -53,6 +53,7 @@ region_min_size = 6.75
 
 [node name="BaseRoom2" type="Node3D" unique_id=469947491]
 script = ExtResource("1_afcva")
+room_size = 0
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=865937766]
 transform = Transform3D(0.8670382, -0.34858787, -0.3559935, 0.4874126, 0.44526973, 0.75110847, -0.103314176, -0.8247554, 0.5559719, -21.652254, 21.11012, 0.1928215)
