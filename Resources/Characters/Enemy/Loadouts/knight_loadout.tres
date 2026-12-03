@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyLoadout" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/enemy_loadout.gd" id="1_loadout"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="2_equip"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/item_knight_hat_purple.tres" id="3_purple"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/item_knight_hat_red.tres" id="4_red"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/item_knight_hat_teal.tres" id="5_teal"]
+[ext_resource type="Resource" path="res://Resources/Items/Armor/Head/item_knight_hat_yellow.tres" id="6_yellow"]
+[ext_resource type="Resource" uid="uid://ciu006gv1da0a" path="res://Resources/Items/Weapons/sword_item.tres" id="7_sword"]
+
+[resource]
+script = ExtResource("1_loadout")
+hats = Array[ExtResource("2_equip")]([ExtResource("3_purple"), ExtResource("4_red"), ExtResource("5_teal"), ExtResource("6_yellow")])
+weapon = ExtResource("7_sword")
+tint = Color(0.62, 0.68, 0.8, 1)
