@@ -209,6 +209,7 @@ size = Vector3(2, 0.001, 2)
 
 [node name="Room01" type="Node3D" unique_id=1732550183]
 script = ExtResource("1_avwi5")
+room_size = 0
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_03dh5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.4331055, 0)

@@ -10,6 +10,9 @@ class_name Weapon
 @export var innate: WeaponData
 ## The cooldown never goes below this, however high attack speed gets
 @export var min_cooldown := 0.1
+## Metres above the wielder's origin where its attacks appear. Lower for short wielders that
+## swing low, such as the lil guy's knight and rogue
+@export var attack_height := Attack.DEFAULT_HEIGHT
 
 @onready var source: Character = get_owner()
 
@@ -97,7 +100,7 @@ func attack(direction := Vector3.ZERO) -> void:
 
 	# Added to the level, not the wielder, so it stays where it spawned and is freed with the level
 	spawned_attack.launch(GameManager.spawn_parent(self), source.global_position \
-			+ forward * data.attack_distance + Vector3.UP * Attack.DEFAULT_HEIGHT, forward)
+			+ forward * data.attack_distance + Vector3.UP * attack_height, forward)
 	if data.swing_frames:
 		spawned_attack.set_swing_frames(data.swing_frames)
 	spawned_attack.swing.modulate = data.attack_tint

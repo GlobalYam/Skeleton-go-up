@@ -37,6 +37,7 @@ agent_radius = 2.0
 
 [node name="BossRoom" type="Node3D" unique_id=469947491 groups=["level"]]
 script = ExtResource("1_bjdc4")
+room_size = 2
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1627197911]
 transform = Transform3D(0.1011883, -0.9710072, -0.21657762, 0.723532, -0.077590704, 0.6859163, -0.68283415, -0.22610752, 0.6947036, 8.871864, 13.291288, 2.2848644)
@@ -55,6 +56,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3.1711984, -14, 2.413, 0)
 
 [node name="EnemySpawnArea2" parent="." unique_id=203880370 instance=ExtResource("2_gbvvc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3.1711984, 14, 2.413, 0)
+
+[node name="EnemySpawnArea3" parent="." unique_id=955636346 instance=ExtResource("2_gbvvc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.715064, 0.3245182, 2.413, -4.271311)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.8952)

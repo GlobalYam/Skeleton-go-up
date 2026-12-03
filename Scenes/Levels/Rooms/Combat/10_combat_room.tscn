@@ -238,6 +238,7 @@ shadow_mesh = SubResource("ArrayMesh_fi88l")
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_di2wf")
+room_size = 2
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_gfosx")]
 transform = Transform3D(3.7058997, 0, 0, 0, 3.7058997, 0, 0, 0, 3.7058997, 0.17224264, -31.761404, -0.37442136)

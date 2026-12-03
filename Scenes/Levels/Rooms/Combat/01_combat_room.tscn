@@ -85,6 +85,7 @@ density_texture = SubResource("NoiseTexture3D_mf6cm")
 
 [node name="CombatRoom" type="Node3D" unique_id=469947491 groups=["level"]]
 script = ExtResource("1_kbkea")
+room_size = 2
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=325502478]
 transform = Transform3D(0.18906653, -0.97319853, -0.13091408, 0.38585022, -0.048967052, 0.921261, -0.9029803, -0.22469284, 0.36625087, 8.871864, 13.291288, 2.2848644)
@@ -256,7 +257,7 @@ size = Vector3(59.40857, 19.365997, 63.766968)
 [node name="tree_epic" parent="." unique_id=1151430078 instance=ExtResource("13_qndel")]
 transform = Transform3D(4.053415, 0, -2.9355168, 0, 5.004741, 0, 2.9355168, 0, 4.053415, 0, 1.8760376, 0)
 
-[node name="tree_retopo" parent="tree_epic" index="0" unique_id=1501165188]
+[node name="tree_retopo" parent="tree_epic" index="0" unique_id=613912220]
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0.26199365, -0.2867024, 0.1774714)
 material_overlay = SubResource("ShaderMaterial_q01mq")
 surface_material_override/0 = SubResource("ShaderMaterial_21pbx")
@@ -377,6 +378,8 @@ material = SubResource("FogMaterial_q5xk4")
 
 [node name="Sparkle" parent="." unique_id=665930082 instance=ExtResource("29_q01mq")]
 transform = Transform3D(19.09978, 0, 0, 0, 19.09978, 0, 0, 0, 19.09978, 0.35092497, 8.21936, -0.24766923)
-area_radius = 18.685
+amount = 200
+area_shape = 2
+area_radius = 2.0
 
 [editable path="tree_epic"]

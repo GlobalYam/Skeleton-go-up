@@ -11,6 +11,7 @@ script = ExtResource("3_spikes")
 script = ExtResource("1_weapon")
 id = "mace_weapon"
 weapon_name = "Mace"
+windup_time = 0.9
 damage = 4.0
 strength_scaling = 2.5
 attack_size = Vector2(4.5, 4.5)

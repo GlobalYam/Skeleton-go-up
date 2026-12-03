@@ -89,6 +89,7 @@ agent_radius = 3.0
 
 [node name="EliteRoom" type="Node3D" unique_id=469947491 groups=["level"]]
 script = ExtResource("1_nn34c")
+room_size = 0
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_sfh5g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.176691, 0)

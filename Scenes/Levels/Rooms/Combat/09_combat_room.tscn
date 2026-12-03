@@ -21,6 +21,11 @@
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="19_jjuh8"]
 [ext_resource type="PackedScene" uid="uid://yj4ddpaymqhx" path="res://Assets/3D/asset_scenes/ball_and_chain.tscn" id="20_or03b"]
 [ext_resource type="PackedScene" uid="uid://bd6au7v3ltn1c" path="res://Assets/3D/asset_scenes/rampart_window.tscn" id="21_7svde"]
+[ext_resource type="PackedScene" uid="uid://bmrwuhhh34ghc" path="res://Assets/3D/asset_scenes/rocks/rock_08.tscn" id="22_pqda5"]
+[ext_resource type="PackedScene" uid="uid://dfvwp5sgja8vy" path="res://Assets/3D/asset_scenes/rocks/rock_10.tscn" id="23_gy6ov"]
+[ext_resource type="PackedScene" uid="uid://bf3y54c8uvt5a" path="res://Assets/3D/asset_scenes/rocks/rock_06.tscn" id="24_8gd62"]
+[ext_resource type="PackedScene" uid="uid://baaccras4q53e" path="res://Assets/3D/asset_scenes/rocks/rock_07.tscn" id="25_6f088"]
+[ext_resource type="PackedScene" uid="uid://hcosfp0i6gsb" path="res://Assets/3D/asset_scenes/rocks/rock_03.tscn" id="26_wem3m"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_5mp0i"]
 size = Vector3(1, 5.5, 32)
@@ -106,6 +111,7 @@ shadow_mesh = SubResource("ArrayMesh_tvpxb")
 
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_ntcvt")
+room_size = 0
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_21y6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
@@ -152,16 +158,16 @@ transform = Transform3D(0.9131364, 0, 0, 0, 1, 0, 0, 0, 3.1919458, 5.405801, -0.
 transform = Transform3D(1.3820888, -0.74162054, -0.29111204, 0.6887659, 1.2835883, -2.3058098e-08, 0.07338272, -0.03937671, 0.4487069, -0.5675225, 0.5117399, 0.30861712)
 
 [node name="oublietteGrate_brokenBricks" parent="_meshes/floor_stuff" unique_id=773000204 instance=ExtResource("8_hhtng")]
-transform = Transform3D(1.0182754, 0, 0.40301067, 0, 1, 0, -0.11529135, 0, 0.2913033, 1.1217661, 0.5120665, 1.0907098)
+transform = Transform3D(1.4998047, 0, 0.5935892, 0, 1.472887, 0, -0.16981113, 0, 0.42905688, 5.8489714, 0.50761974, 1.6268351)
 
 [node name="oublietteGrate_brokenBricks2" parent="_meshes/floor_stuff" unique_id=436257729 instance=ExtResource("8_hhtng")]
-transform = Transform3D(-1.0581303, 0, -0.28224432, 0, 1, 0, 0.08074309, 0, -0.3027048, 0.983315, 0.5226418, -1.7272049)
+transform = Transform3D(-1.5585064, 0, -0.415714, 0, 1.472887, 0, 0.11892545, 0, -0.44584998, 0.6753905, 0.523196, -1.8935679)
 
 [node name="judasCradle" parent="_meshes/floor_stuff" unique_id=619312345 instance=ExtResource("12_mp6os")]
 transform = Transform3D(0.96952766, 0, 0.887137, 0, 1.2, 0, -0.25378788, 0, 0.2773578, -2.610498, 0.5014912, 0.5463603)
 
 [node name="oublietteGrate" parent="_meshes/floor_stuff" unique_id=1396955102 instance=ExtResource("15_s0xhf")]
-transform = Transform3D(-0.20565367, 0, 1.0756437, 0, 1, 0, -0.30771494, 0, -0.058832414, 3.7071133, 0.52970123, -0.5839968)
+transform = Transform3D(-0.3029046, 0, 1.5843017, 0, 1.472887, 0, -0.45322937, 0, -0.0866535, 3.8442419, 0.5335938, -1.2495949)
 
 [node name="pillar_destroyed" parent="_meshes/floor_stuff" unique_id=1191019354 instance=ExtResource("7_w8grq")]
 transform = Transform3D(-1.045978e-07, 0, -1.5952793, 0, 1.8937199, 0, 0.6845548, 0, -1.9948557e-08, 0.5235801, 0.44636175, -0.37121493)
@@ -185,13 +191,13 @@ mesh = SubResource("BoxMesh_5mp0i")
 [node name="tortureDevices" type="Node3D" parent="_meshes/_props" unique_id=1195246828]
 
 [node name="judasCradle2" parent="_meshes/_props/tortureDevices" unique_id=929361972 instance=ExtResource("12_mp6os")]
-transform = Transform3D(1.555342, 0, -0.19516392, 0, 1.5675386, 0, 0.19516392, 0, 1.555342, 12.824652, 0, 8.878549)
+transform = Transform3D(1.555342, 0, -0.19516392, 0, 1.2246027, 0, 0.19516392, 0, 1.555342, 12.824652, 0, 8.878549)
 
 [node name="judasCradle3" parent="_meshes/_props/tortureDevices" unique_id=1135933669 instance=ExtResource("12_mp6os")]
 transform = Transform3D(1.4329015, 0, 0.5701089, 0, 1.5421513, 0, -0.5701089, 0, 1.4329015, -3.3282738, -2.3841858e-07, -6.314691)
 
 [node name="judasCradle4" parent="_meshes/_props/tortureDevices" unique_id=1534483493 instance=ExtResource("12_mp6os")]
-transform = Transform3D(1.199284, 0, -1.2376963, 0, 1.5115235, 0, 1.2376963, 0, 1.199284, 14.130057, -5.2452083e-07, -9.406717)
+transform = Transform3D(1.2359431, 0, -1.2755296, 0, 1.5577271, 0, 1.2755296, 0, 1.2359431, 15.131156, -5.2452083e-07, 14.470541)
 
 [node name="pillars" type="Node3D" parent="_meshes/_props" unique_id=497790516]
 
@@ -372,3 +378,27 @@ transform = Transform3D(1.2238075, 0, 0, 0, 0.96324086, 0, 0, 0, 0.97474897, -4.
 
 [node name="rampart_window6" parent="." unique_id=55871876 instance=ExtResource("21_7svde")]
 transform = Transform3D(1.2238075, 0, 0, 0, 0.96324086, 0, 0, 0, 0.97474897, -4.616034, 3.1430075, -11.682394)
+
+[node name="rock_08" parent="." unique_id=615737408 instance=ExtResource("22_pqda5")]
+transform = Transform3D(0.57890934, 0, 0, 0, 0.57890934, 0, 0, 0, 0.57890934, 7.3704224, 0.39421225, -3.0976563)
+
+[node name="rock_10" parent="." unique_id=611243668 instance=ExtResource("23_gy6ov")]
+transform = Transform3D(0.83843094, 0.5434349, 0.0413779, -0.5164664, 0.7679831, 0.37876716, 0.17405775, -0.33894038, 0.92456657, -3.649475, 0.45277, 13.89035)
+
+[node name="rock_09" parent="." unique_id=1176384582 instance=ExtResource("22_pqda5")]
+transform = Transform3D(0.88639414, 0, 0.46293133, 0, 1, 0, -0.46293133, 0, 0.88639414, -2.2120972, 0.35615683, 12.406082)
+
+[node name="rock_06" parent="." unique_id=1168072829 instance=ExtResource("24_8gd62")]
+transform = Transform3D(0.60901606, 0, -0.30867752, 0, 0.6827755, 0, 0.30867752, 0, 0.60901606, 8.181152, 0.19921717, -1.9498444)
+
+[node name="rock_11" parent="." unique_id=1024226973 instance=ExtResource("23_gy6ov")]
+transform = Transform3D(0.26108217, 0.11572999, 0, -0.11572999, 0.26108217, 0, 0, 0, 0.28558242, 7.9848022, 0.15494895, -2.8119812)
+
+[node name="rock_07" parent="." unique_id=654457405 instance=ExtResource("25_6f088")]
+transform = Transform3D(0.86244357, 0.14661929, 0.48445213, -0.09953195, 0.98756456, -0.12169486, -0.49627057, 0.056736484, 0.866312, 12.137207, 0.22946739, 12.617554)
+
+[node name="rock_03" parent="." unique_id=1611957262 instance=ExtResource("26_wem3m")]
+transform = Transform3D(0.846809, 0.4948191, -0.19511166, -0.5270161, 0.8301304, -0.18203741, 0.07189251, 0.25697792, 0.9637395, 13.943135, 0.16500854, 12.351936)
+
+[node name="rock_12" parent="." unique_id=1022444022 instance=ExtResource("22_pqda5")]
+transform = Transform3D(0.42872125, 0, 0, 0, 0.42872125, 0, 0, 0, 0.42872125, 13.73645, 0.15416098, 13.270325)
