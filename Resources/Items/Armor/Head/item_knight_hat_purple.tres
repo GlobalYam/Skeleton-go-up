@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://cygf0fdf82dnw" path="res://Assets/3D/asset_scenes/armor/Hats/hat_knight_P.tscn" id="3_model"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
+[ext_resource type="Script" uid="uid://duuu2b0kkcr2f" path="res://Scripts/Strategies/attack_shape_strategy.gd" id="attack_shape"]
+[ext_resource type="Script" path="res://Scripts/Strategies/attack_tint_strategy.gd" id="attack_tint"]
+
+[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+script = ExtResource("stat_bonus_strategy")
+max_health = 0.0
+move_speed = 0.0
+attack = 0.0
+strength = 0.0
+attack_speed = 0.0
+attack_velocity = 3.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[sub_resource type="Resource" id="AttackShape"]
+script = ExtResource("attack_shape")
+lifetime_multiplier = 1.5
+
+[sub_resource type="Resource" id="AttackTint"]
+script = ExtResource("attack_tint")
+tint = Color(0.7, 0.35, 1, 1)
+
+[resource]
+script = ExtResource("1_equip")
+equipment_slot_type = 2
+id = "knight_hat_purple"
+item_name = "Purple Knight Helmet"
+description = "\"For king and crypt\""
+effects = "On-attack: Your attacks last 50 % longer and turn purple."
+model = ExtResource("3_model")
+icon = ExtResource("2_icon")
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackShape"), SubResource("AttackTint")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+enemy_allowed = false
