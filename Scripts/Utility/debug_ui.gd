@@ -12,6 +12,7 @@ const ZOOM_RANGE := Vector2(5.0, 120.0)
 # Array to hold our log entries: [{ "text": "Hello", "expires_at": 12450 }, ...]
 var _log_queue: Array[Dictionary] = []
 var _timer_active: bool = false
+var _room_picker: DebugRoomPicker
 
 @onready var debug_print_label: RichTextLabel = $DebugPrintLabel
 
@@ -29,6 +30,10 @@ func _input(event: InputEvent) -> void:
 	elif visible and event is InputEventKey and event.pressed and not event.echo \
 			and event.physical_keycode == KEY_C:
 		give_cash()
+	# L while the debug menu is open: pick a room to load as the next room, depth staying as it is
+	elif visible and event is InputEventKey and event.pressed and not event.echo \
+			and event.physical_keycode == KEY_L:
+		open_room_picker()
 	# + and - while the debug menu is open: zoom the camera in and out (holding repeats). The key's
 	# character counts, not its place, so it works on any keyboard layout and the number pad
 	elif visible and event is InputEventKey and event.pressed:
@@ -42,6 +47,14 @@ func _input(event: InputEvent) -> void:
 				change_pixel_size(-1)
 			KEY_PERIOD:
 				change_pixel_size(1)
+
+## Opens the room picker (DebugRoomPicker), made the first time it is needed so it finds the game's
+## environment for its pictures
+func open_room_picker() -> void:
+	if _room_picker == null:
+		_room_picker = DebugRoomPicker.new()
+		add_child(_room_picker)
+	_room_picker.open()
 
 ## Changes the pixelation's block size (PixelateEffect.pixel_size, 1 is no pixelation at 1080p) by
 ## step. The effect reads it every frame, and the character outline follows it. Not saved: the
