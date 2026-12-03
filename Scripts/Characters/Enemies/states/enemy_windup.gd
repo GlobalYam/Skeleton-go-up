@@ -9,8 +9,7 @@ func enter():
 	enemy = get_parent().character
 	player = get_tree().get_first_node_in_group("player")
 	windup_timer = 0.0
-	AudioManager.play_audio_at_location(enemy.global_position, SoundEffect.SOUND_EFFECT_TYPE.LILGUY_LAUGH)
-	SoundEffect.SOUND_EFFECT_TYPE.keys()
+	enemy.play_windup_sound()
 	
 
 

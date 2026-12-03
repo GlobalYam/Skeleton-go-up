@@ -18,29 +18,17 @@
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_4ppji"]
 [ext_resource type="Script" uid="uid://w2ulr486obl6" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]
-[ext_resource type="Script" uid="uid://bry1s1010w41n" path="res://Scripts/Audio/enemy_audio_manager.gd" id="21_kf8lc"]
 [ext_resource type="Script" uid="uid://bdcjxnja5dk0o" path="res://Scripts/Characters/Enemies/states/enemy_combat_retreat.gd" id="21_retreat"]
-[ext_resource type="AudioStream" uid="uid://6nvn2khpf3fe" path="res://Assets/Audio/Enemy/Bat/batChirp_1.wav" id="21_wn1in"]
-[ext_resource type="AudioStream" uid="uid://b8ggtios84m17" path="res://Assets/Audio/Enemy/Bat/batChirp_2.wav" id="22_gv8ey"]
-[ext_resource type="Script" uid="uid://gfg5pqsfkdc7" path="res://Scripts/Audio/audio_manager_helper.gd" id="22_wn1in"]
-[ext_resource type="AudioStream" uid="uid://epupdc3j4unl" path="res://Assets/Audio/Enemy/Bat/batChirp_3.wav" id="23_gv8ey"]
 [ext_resource type="Resource" uid="uid://buxwq0ew2wjcq" path="res://Resources/Weapons/unarmed/bat_unarmed.tres" id="w1_weapon"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bat"]
 size = Vector3(1, 2, 1)
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kf8lc"]
-random_pitch = 1.0177149
-random_volume_offset_db = 1.01
-streams_count = 3
-stream_0/stream = ExtResource("21_wn1in")
-stream_1/stream = ExtResource("22_gv8ey")
-stream_2/stream = ExtResource("23_gv8ey")
-
 [node name="Bat" type="CharacterBody3D" unique_id=30159407 node_paths=PackedStringArray("weapon") groups=["enemy"]]
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_base")
+windup_sound = 9
 weapon = NodePath("WeaponComponent")
 bravery = 0.75
 
@@ -109,16 +97,5 @@ death_fall_time = 0.77
 
 [node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("15_4ppji")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="Audio" type="Node3D" parent="." unique_id=2033001936]
-script = ExtResource("21_kf8lc")
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Audio" unique_id=996370589]
-stream = SubResource("AudioStreamRandomizer_kf8lc")
-bus = &"SFX"
-script = ExtResource("22_wn1in")
-player_name = "bat_chirp"
-manager_type = 2
-manager_name_3d = &"AudioManager"
 
 [connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

@@ -18,35 +18,17 @@
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_4ppji"]
 [ext_resource type="Script" uid="uid://w2ulr486obl6" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]
-[ext_resource type="Script" uid="uid://gfg5pqsfkdc7" path="res://Scripts/Audio/audio_manager_helper.gd" id="21_3ybo1"]
-[ext_resource type="AudioStream" uid="uid://dqro8wx3b1esh" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_1.wav" id="21_a21jt"]
 [ext_resource type="Script" uid="uid://bdcjxnja5dk0o" path="res://Scripts/Characters/Enemies/states/enemy_combat_retreat.gd" id="21_retreat"]
-[ext_resource type="AudioStream" uid="uid://cow8o0yt8oi4h" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_2.wav" id="22_i28vd"]
-[ext_resource type="AudioStream" uid="uid://vnd6rb7c54kr" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_3.wav" id="23_xaflg"]
-[ext_resource type="AudioStream" uid="uid://b4fbnrk7ag36a" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_4.wav" id="24_stgns"]
-[ext_resource type="AudioStream" uid="uid://c0aawkv47hjwa" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_5.wav" id="25_t78hf"]
-[ext_resource type="AudioStream" uid="uid://cqt1b1ywuqw5s" path="res://Assets/Audio/lilguy_laugh.wav" id="26_ai5pd"]
 [ext_resource type="Resource" uid="uid://7fdjdjj3s58y" path="res://Resources/Weapons/unarmed/wizard_unarmed.tres" id="w1_weapon"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wizard"]
 size = Vector3(1, 2, 1)
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ew6a5"]
-random_pitch = 1.0594631
-random_volume_offset_db = 1.0
-streams_count = 6
-stream_0/stream = ExtResource("21_a21jt")
-stream_1/stream = ExtResource("22_i28vd")
-stream_2/stream = ExtResource("23_xaflg")
-stream_3/stream = ExtResource("24_stgns")
-stream_4/stream = ExtResource("25_t78hf")
-stream_5/stream = ExtResource("26_ai5pd")
-stream_5/weight = 5.0
-
 [node name="Wizard" type="CharacterBody3D" unique_id=30159407 node_paths=PackedStringArray("weapon") groups=["enemy"]]
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_base")
+windup_sound = 8
 weapon = NodePath("WeaponComponent")
 bravery = 0.25
 
@@ -120,14 +102,5 @@ strike_frame = 60
 
 [node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("15_4ppji")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="Audio" type="Node3D" parent="." unique_id=1239381482]
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Audio" unique_id=2017995200]
-stream = SubResource("AudioStreamRandomizer_ew6a5")
-script = ExtResource("21_3ybo1")
-player_name = "wizard_chirp"
-manager_type = 2
-manager_name_3d = &"AudioManager"
 
 [connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]
