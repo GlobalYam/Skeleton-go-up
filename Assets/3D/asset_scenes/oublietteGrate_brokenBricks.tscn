@@ -2,15 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://cyrrvekmrcnod" path="res://Assets/3D/import/oublietteGrate/oublietteGrate_brokenBricks/oublietteGrate_brokenBricks.fbx" id="1_m7jeu"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_m1eew"]
-size = Vector3(1.7432556, 0.23851013, 1.4447021)
-
 [node name="oublietteGrate_brokenBricks" type="Node3D" unique_id=773000204]
 
 [node name="oublietteGrate_brokenBricks" parent="." unique_id=497232817 instance=ExtResource("1_m7jeu")]
-
-[node name="StaticBody3D" type="StaticBody3D" parent="oublietteGrate_brokenBricks" unique_id=113062863]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="oublietteGrate_brokenBricks/StaticBody3D" unique_id=1079128685]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0544281, 0.11867523, -0.1716919)
-shape = SubResource("BoxShape3D_m1eew")
