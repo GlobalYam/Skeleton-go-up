@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_room"]
+[ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_floor"]
+[ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="3_kill"]
+[ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="4_door"]
+[ext_resource type="Script" path="res://Scripts/Utility/enemy_gallery_stand.gd" id="5_stand"]
+[ext_resource type="Script" path="res://Scripts/Utility/enemy_gallery_switch.gd" id="6_switch"]
+[ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="7_interact"]
+[ext_resource type="PackedScene" uid="uid://do33to7n4ofmj" path="res://Scenes/Characters/Enemies/bat_enemy.tscn" id="8_bat"]
+[ext_resource type="PackedScene" uid="uid://c5wohpo6566ib" path="res://Scenes/Characters/Enemies/ghost_enemy.tscn" id="9_ghost"]
+[ext_resource type="PackedScene" uid="uid://cfxxeppspy0vr" path="res://Scenes/Characters/Enemies/walking_gargoyle_enemy.tscn" id="10_gargoyle"]
+[ext_resource type="PackedScene" uid="uid://cu3v1c0bca8dk" path="res://Scenes/Characters/Enemies/wizard_enemy.tscn" id="11_wizard"]
+
+[node name="EnemyGalleryRoom" type="Node3D"]
+script = ExtResource("1_room")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.30717278, -0.89399266, -0.32622385, 0.42930546, -0.43610868, 0.7908894, -0.8493184, 0.10289001, 0.5177567, -8.600792, 9.412321, 6.143751)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.6375252, -0.5449916, 0.5445603, 0.25333926, 0.51922584, 0.81622535, -0.72758573, 0.6583226, -0.19295181, 3.2226372, 9.412321, 6.143751)
+light_color = Color(0.581, 0.83, 0.8134, 1)
+light_energy = 0.7
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33, 0)
+use_collision = true
+size = Vector3(28, 0.66, 22)
+material = ExtResource("2_floor")
+
+[node name="KillPlane" parent="." instance=ExtResource("3_kill")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 7)
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="Door1" parent="Doors" instance=ExtResource("4_door")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -10)
+
+[node name="Stands" type="Node3D" parent="."]
+
+[node name="Bat" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -7.5, 0, -3)
+script = ExtResource("5_stand")
+enemy_scene = ExtResource("8_bat")
+
+[node name="Ghost" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -2.5, 0, -3)
+script = ExtResource("5_stand")
+enemy_scene = ExtResource("9_ghost")
+
+[node name="WalkingGargoyle" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 2.5, 0, -3)
+script = ExtResource("5_stand")
+enemy_scene = ExtResource("10_gargoyle")
+
+[node name="Wizard" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 7.5, 0, -3)
+script = ExtResource("5_stand")
+enemy_scene = ExtResource("11_wizard")
+
+[node name="AnimationSwitch" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+script = ExtResource("6_switch")
+
+[node name="Pedestal" type="CSGCylinder3D" parent="AnimationSwitch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+use_collision = true
+radius = 0.4
+height = 1.0
+
+[node name="Label3D" type="Label3D" parent="AnimationSwitch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+billboard = 1
+no_depth_test = true
+pixel_size = 0.01
+font_size = 48
+outline_size = 12
+text = "Animation: Idle"
+
+[node name="InteractComponent" parent="AnimationSwitch" instance=ExtResource("7_interact")]
+prompt_text = "Next animation"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RoomData" format=3]
+
+[ext_resource type="Script" uid="uid://16wi2ingbg2f" path="res://Scripts/Resources/room_data.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Rooms/Debug/enemy_gallery_room.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_room")
+room_name = "EnemyGallery"
+room_type = 6
+room_scene = ExtResource("2_scene")

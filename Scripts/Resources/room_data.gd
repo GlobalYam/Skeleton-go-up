@@ -8,6 +8,9 @@ enum RoomType {
 	SHOP, 
 	BOSS, 
 	HUB,
+	## Test rooms, such as the enemy gallery. Never picked for a run: only the debug room loader
+	## (L in the debug menu) goes there
+	DEBUG,
 }
 
 enum LootMode {

@@ -19,6 +19,7 @@ const TYPE_ORDER: Array[RoomData.RoomType] = [
 	RoomData.RoomType.BOSS,
 	RoomData.RoomType.TREASURE,
 	RoomData.RoomType.SHOP,
+	RoomData.RoomType.DEBUG,
 ]
 
 ## Room scene path -> preview texture, kept between openings

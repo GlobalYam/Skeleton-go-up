@@ -92,6 +92,7 @@ innate = ExtResource("w1_weapon")
 script = ExtResource("12_anim")
 state_machine = NodePath("../StateMachine")
 strike_frame = 20
+death_fall_time = 0.77
 
 [node name="DamageNumberComponent" parent="." unique_id=403920509 instance=ExtResource("15_4ppji")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
