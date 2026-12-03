@@ -14,6 +14,7 @@ func enter():
 	# Tells the room this enemy is gone, see BaseRoom.on_enemy_killed
 	enemy.killed.emit()
 	# Cash and the death effect, shared by every character
+	enemy.play_death_sound()
 	enemy.die()
 	get_tree().create_timer(despawn_time).timeout.connect(enemy.queue_free)
 

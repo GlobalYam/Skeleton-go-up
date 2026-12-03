@@ -4,7 +4,7 @@ extends Character
 signal killed
 
 @onready var nav_agent = $NavigationAgent3D
-@export var windup_sound: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
+
 ## Whether this enemy is part of the count that must reach zero to clear its room
 @export var counts_toward_room_clear: bool = true
 ## If not counted, remove this enemy when the counted enemies clear the room
@@ -14,6 +14,12 @@ signal killed
 ## Elite enemies get a combat token first: while any elite is in the room and a token is free, at
 ## least one elite holds one (see BaseRoom._hand_out_tokens)
 @export var is_elite: bool = false
+
+@export_group("Audio")
+
+@export var windup_sound: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
+@export var death_sound: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
+@export var weapon_sound: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
 
 @export_group("Positioning")
 ## Beyond this flat distance from the player, the combat states send the enemy to EnemyCombatPosition,
@@ -173,6 +179,7 @@ func target_in_reach(target: Character) -> bool:
 	return global_position.distance_to(target.global_position) <= get_attack_reach()
 
 func attack(direction: Vector3):
+	play_weapon_sound()
 	weapon.attack(direction)
 
 ## Seconds the windup lasts. From the weapon; an enemy without one, such as the gargoyle, overrides it
@@ -182,6 +189,14 @@ func get_windup_time() -> float:
 func play_windup_sound() -> void:
 	if windup_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
 		AudioManager.play_audio_at_location(global_position, windup_sound)
+
+func play_death_sound() -> void:
+	if death_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
+		AudioManager.play_audio_at_location(global_position, death_sound)
+
+func play_weapon_sound() -> void:
+	if weapon_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
+		AudioManager.play_audio_at_location(global_position, weapon_sound)
 
 ## Seconds the enemy stands still after striking: the weapon's cooldown, so the next windup only
 ## starts once the weapon can attack again

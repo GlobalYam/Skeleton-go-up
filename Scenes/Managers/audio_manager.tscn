@@ -20,6 +20,11 @@
 [ext_resource type="AudioStream" uid="uid://cr4gfvi15rjg3" path="res://Assets/Audio/Enemy/Gargoyle/gargoyleChirp_3.wav" id="18_htiaa"]
 [ext_resource type="AudioStream" uid="uid://b5uncusalfv5x" path="res://Assets/Audio/Enemy/Ghost/ghostChirp.wav" id="19_htiaa"]
 [ext_resource type="AudioStream" uid="uid://qrxsmqe87loo" path="res://Assets/Audio/Enemy/Ghost/ghostChirp_retro.wav" id="20_x5jdb"]
+[ext_resource type="AudioStream" uid="uid://drllugwjm1gr3" path="res://Assets/Audio/Enemy/Ghost/ghostDeath.wav" id="21_x5jdb"]
+[ext_resource type="AudioStream" uid="uid://drqsuc0my455s" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_1.wav" id="22_55xxu"]
+[ext_resource type="AudioStream" uid="uid://csougu5f6nmdo" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_2.wav" id="23_tdcfn"]
+[ext_resource type="AudioStream" uid="uid://0ruwchx64gl0" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_3.wav" id="24_mbacm"]
+[ext_resource type="AudioStream" uid="uid://dgqwmkahyp7l7" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_4.wav" id="25_ah1e7"]
 
 [sub_resource type="Resource" id="Resource_k08w0"]
 resource_name = "Chest Open"
@@ -179,6 +184,33 @@ pitch_randomness = 0.15
 bus_name = &"SFX"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
+[sub_resource type="Resource" id="Resource_53c34"]
+resource_name = "Ghost Death"
+script = ExtResource("2_dm4xc")
+type = 12
+sound_effect = ExtResource("21_x5jdb")
+volume_randomness = 1.2
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_uhsfk"]
+streams_count = 4
+stream_0/stream = ExtResource("22_55xxu")
+stream_1/stream = ExtResource("23_tdcfn")
+stream_2/stream = ExtResource("24_mbacm")
+stream_3/stream = ExtResource("25_ah1e7")
+
+[sub_resource type="Resource" id="Resource_x5jdb"]
+resource_name = "Ghost Spear"
+script = ExtResource("2_dm4xc")
+type = 13
+sound_effect = SubResource("AudioStreamRandomizer_uhsfk")
+volume_randomness = 1.2
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
 [node name="AudioManager" type="Node3D" unique_id=2018543830]
 script = ExtResource("1_fjpqp")
-sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8"), SubResource("Resource_8q406"), SubResource("Resource_kd5to"), SubResource("Resource_brptx"), SubResource("Resource_uwgts"), SubResource("Resource_0hew0"), SubResource("Resource_xtky5"), SubResource("Resource_l0gs0"), SubResource("Resource_0aiap")])
+sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8"), SubResource("Resource_8q406"), SubResource("Resource_kd5to"), SubResource("Resource_brptx"), SubResource("Resource_uwgts"), SubResource("Resource_0hew0"), SubResource("Resource_xtky5"), SubResource("Resource_l0gs0"), SubResource("Resource_0aiap"), SubResource("Resource_53c34"), SubResource("Resource_x5jdb")])

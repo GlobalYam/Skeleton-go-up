@@ -28,9 +28,11 @@ size = Vector3(1, 2, 1)
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_base")
-windup_sound = 11
 weapon = NodePath("WeaponComponent")
 is_elite = true
+windup_sound = 11
+death_sound = 12
+weapon_sound = 13
 bravery = 0.9
 cash_reward = 2
 
