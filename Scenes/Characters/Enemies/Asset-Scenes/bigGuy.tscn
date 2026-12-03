@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://d2x7treacptcd"]
+
+[ext_resource type="PackedScene" uid="uid://cvye4ntti7r6l" path="res://Assets/3D/import/BigGuy/BigGuy.glb" id="1_nbl65"]
+[ext_resource type="Texture2D" uid="uid://cb2oslx3htsx8" path="res://Assets/3D/import/BigGuy/BigGuy_bossman_BaseColor.png" id="2_vtgtv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nbl65"]
+transparency = 2
+alpha_scissor_threshold = 0.3
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("2_vtgtv")
+texture_filter = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vtgtv"]
+animation = &"Attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_63br2"]
+animation = &"Die"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u5b08"]
+animation = &"Hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bblet"]
+animation = &"SlamAttack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0ca61"]
+animation = &"loop_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dbnu7"]
+animation = &"loop_Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_05gs8"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w0jx2"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l0b2s"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w0iqq"]
+xfade_time = 0.5
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gyeit"]
+xfade_time = 0.5
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ebrfw"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jkmum"]
+xfade_time = 0.5
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0vu63"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wr57v"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ilqwa"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_47kj0"]
+states/Attack/node = SubResource("AnimationNodeAnimation_vtgtv")
+states/Attack/position = Vector2(424, 15)
+states/Die/node = SubResource("AnimationNodeAnimation_63br2")
+states/Die/position = Vector2(420, 266)
+states/Hurt/node = SubResource("AnimationNodeAnimation_u5b08")
+states/Hurt/position = Vector2(600, 15)
+states/SlamAttack/node = SubResource("AnimationNodeAnimation_bblet")
+states/SlamAttack/position = Vector2(687, 131)
+states/Start/position = Vector2(235, 131)
+states/loop_Idle/node = SubResource("AnimationNodeAnimation_0ca61")
+states/loop_Idle/position = Vector2(424, 131)
+states/loop_Walk/node = SubResource("AnimationNodeAnimation_dbnu7")
+states/loop_Walk/position = Vector2(600, 266)
+transitions = ["Start", "loop_Idle", SubResource("AnimationNodeStateMachineTransition_05gs8"), "loop_Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_w0jx2"), "loop_Idle", "SlamAttack", SubResource("AnimationNodeStateMachineTransition_l0b2s"), "loop_Idle", "Die", SubResource("AnimationNodeStateMachineTransition_w0iqq"), "loop_Idle", "loop_Walk", SubResource("AnimationNodeStateMachineTransition_gyeit"), "loop_Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_ebrfw"), "loop_Walk", "loop_Idle", SubResource("AnimationNodeStateMachineTransition_jkmum"), "Hurt", "loop_Idle", SubResource("AnimationNodeStateMachineTransition_0vu63"), "SlamAttack", "loop_Idle", SubResource("AnimationNodeStateMachineTransition_wr57v"), "Attack", "loop_Idle", SubResource("AnimationNodeStateMachineTransition_ilqwa")]
+graph_offset = Vector2(-212, -58)
+
+[node name="BigGuy" unique_id=810218651 instance=ExtResource("1_nbl65")]
+
+[node name="Skeleton3D" parent="Bigguy" parent_id_path=PackedInt32Array(1652609980) index="0" unique_id=1555264064]
+bones/0/position = Vector3(-0.043829568, 1.1328253, -0.04370843)
+bones/0/rotation = Quaternion(0.100050986, 0.07331994, -0.06418931, 0.99019885)
+bones/1/rotation = Quaternion(-0.115759425, -0.0062021143, 0.021772122, 0.99301934)
+bones/2/rotation = Quaternion(0.2931464, -0.013818296, 0.04583692, 0.9548682)
+bones/3/rotation = Quaternion(0.4257359, 0.55782497, 0.5925055, -0.3956231)
+bones/4/rotation = Quaternion(-0.26159245, 0.6414778, -0.36866334, 0.6198089)
+bones/5/rotation = Quaternion(0.25309578, 0.03259183, 0.0055980547, 0.966876)
+bones/6/rotation = Quaternion(-0.045667034, -0.52940136, 0.1370441, 0.83598304)
+bones/7/rotation = Quaternion(0.063633256, -0.5368812, -0.061434783, 0.8390084)
+bones/8/rotation = Quaternion(-0.2303029, 0.056848932, 0.0008171575, 0.97145677)
+bones/9/rotation = Quaternion(-0.16148973, 0.058140505, -0.024077889, 0.98486596)
+bones/10/rotation = Quaternion(-0.046865873, -0.49970582, 0.044288397, 0.86379176)
+bones/11/rotation = Quaternion(-0.27003613, -0.008855146, -0.003855904, 0.9628018)
+bones/12/rotation = Quaternion(-0.08831328, 0.007956952, -0.0020098079, 0.99605894)
+bones/13/rotation = Quaternion(-0.23966928, -0.56273305, 0.1424245, 0.7782065)
+bones/14/rotation = Quaternion(-0.3134272, -0.049434006, 0.07936198, 0.94499815)
+bones/15/rotation = Quaternion(-0.13876383, -0.09417748, 0.06498816, 0.98369294)
+bones/16/rotation = Quaternion(-0.15444607, -0.48514327, 0.09302592, 0.85564524)
+bones/17/rotation = Quaternion(-0.30411398, -0.06846484, 0.017025528, 0.9500197)
+bones/18/rotation = Quaternion(-0.24138793, -0.03243979, 0.043923087, 0.96889126)
+bones/19/rotation = Quaternion(0.12344759, -0.010472152, -0.3019051, 0.9452536)
+bones/20/rotation = Quaternion(-0.21751508, 0.07150313, 0.12678508, 0.9651425)
+bones/21/rotation = Quaternion(-0.09690301, 0.06723685, 0.1774142, 0.9770431)
+bones/22/rotation = Quaternion(0.4799742, -0.49048948, -0.53123474, -0.49682438)
+bones/23/rotation = Quaternion(-0.23566824, -0.6057639, 0.45523196, 0.6085019)
+bones/24/rotation = Quaternion(0.18839248, -0.029060602, -0.0044363327, 0.98165375)
+bones/25/rotation = Quaternion(0.0006138152, 0.54573274, -0.053539883, 0.83624685)
+bones/26/rotation = Quaternion(-0.3002917, 0.5235195, 0.26439413, 0.75222874)
+bones/27/rotation = Quaternion(-0.61467844, -0.05122056, 0.03219706, 0.7864543)
+bones/28/rotation = Quaternion(-0.54740065, -0.05375974, 0.11929315, 0.8265783)
+bones/29/rotation = Quaternion(-0.3871005, 0.5046026, 0.18358009, 0.7495517)
+bones/30/rotation = Quaternion(-0.6452861, -0.0015937183, 0.054750603, 0.761975)
+bones/31/rotation = Quaternion(-0.49392104, -0.010144314, 0.05341944, 0.86780494)
+bones/32/rotation = Quaternion(-0.5926636, 0.53597647, 0.032158684, 0.60037076)
+bones/33/rotation = Quaternion(-0.67824423, 0.025371715, -0.11668278, 0.7250698)
+bones/34/rotation = Quaternion(-0.5188595, 0.07449532, -0.18695708, 0.8308324)
+bones/35/rotation = Quaternion(-0.50990784, 0.47539204, 0.10358433, 0.709413)
+bones/36/rotation = Quaternion(-0.67378724, 0.04112151, 0.012686925, 0.7376712)
+bones/37/rotation = Quaternion(-0.624089, 0.016520731, -0.06362955, 0.77858293)
+bones/38/rotation = Quaternion(-0.037124556, 0.008331862, 0.47226852, 0.88063323)
+bones/39/rotation = Quaternion(-0.18143691, -0.07170772, -0.10551517, 0.9750924)
+bones/40/rotation = Quaternion(-0.04568829, -0.07729635, -0.15074456, 0.9844867)
+bones/41/position = Vector3(-0.07773532, 0.12682658, -0.0251699)
+bones/41/rotation = Quaternion(-0.5496263, 0.65651655, 0.32845205, -0.39876857)
+bones/42/rotation = Quaternion(0.01367131, -0.0041562817, 0.0056863576, 0.9998818)
+bones/43/rotation = Quaternion(-0.021060683, -0.025964908, 0.059801076, 0.9976503)
+bones/44/rotation = Quaternion(0.93404347, 0.120161794, -0.15433885, 0.2988369)
+bones/45/rotation = Quaternion(0.3282095, 0.041702494, -0.0024302015, 0.94368094)
+bones/46/rotation = Quaternion(-0.6224873, -0.11898793, -0.09237641, 0.7679961)
+bones/47/rotation = Quaternion(-0.08697108, 0.9636178, -0.23971225, 0.080092974)
+bones/48/rotation = Quaternion(0.98468864, -0.027519235, 0.030279953, 0.16945232)
+bones/49/rotation = Quaternion(0.20441647, 0.069774754, -0.042330854, 0.9754761)
+bones/50/rotation = Quaternion(-0.59629464, 0.13337025, 0.11495892, 0.7832175)
+bones/51/rotation = Quaternion(0.086970784, 0.96361846, -0.2397104, -0.0800914)
+
+[node name="BigGuy" parent="Bigguy/Skeleton3D" index="0" unique_id=804795799]
+surface_material_override/0 = SubResource("StandardMaterial3D_nbl65")
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(907435766) index="0" unique_id=1328205573]
+root_node = NodePath("../..")
+tree_root = SubResource("AnimationNodeStateMachine_47kj0")
+anim_player = NodePath("..")
