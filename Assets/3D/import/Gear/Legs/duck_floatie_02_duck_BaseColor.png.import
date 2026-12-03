@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://baqycqmgxhqon"
-path.s3tc="res://.godot/imported/duck_floatie_02_duck_BaseColor.png-984f8083b81806b8a28ffe40a1dcda77.s3tc.ctex"
+path="res://.godot/imported/duck_floatie_02_duck_BaseColor.png-984f8083b81806b8a28ffe40a1dcda77.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://Assets/3D/import/Gear/Legs/duck_floatie_02_duck_BaseColor.png"
-dest_files=["res://.godot/imported/duck_floatie_02_duck_BaseColor.png-984f8083b81806b8a28ffe40a1dcda77.s3tc.ctex"]
+dest_files=["res://.godot/imported/duck_floatie_02_duck_BaseColor.png-984f8083b81806b8a28ffe40a1dcda77.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=3
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
