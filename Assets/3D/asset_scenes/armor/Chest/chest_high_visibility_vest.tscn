@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cmjjhm1ue0ei0"]
+
+[ext_resource type="PackedScene" uid="uid://da67t6tj3sesl" path="res://Assets/3D/import/Gear/Chest/chest_high_vis_vest/high_visibility_vest.glb" id="1_sy4kj"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_p771y"]
+[ext_resource type="Texture2D" uid="uid://je7q5rgcjgc3" path="res://Assets/3D/import/Gear/Chest/chest_high_vis_vest/high_visibility_vest_var_1_BaseColor.png" id="3_7ak16"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jco4n"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_p771y")
+shader_parameter/albedo_texture = ExtResource("3_7ak16")
+
+[node name="high_visibility_vest" unique_id=1574899262 instance=ExtResource("1_sy4kj")]
+
+[node name="Cylinder" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(2092803461) index="0" unique_id=1155122770]
+surface_material_override/0 = SubResource("ShaderMaterial_jco4n")

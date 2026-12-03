@@ -5,6 +5,8 @@
 [resource]
 transparency = 4
 cull_mode = 2
-diffuse_mode = 3
 albedo_texture = ExtResource("1_nx6n5")
+emission_enabled = true
+emission_energy_multiplier = 0.2
+emission_texture = ExtResource("1_nx6n5")
 texture_filter = 2
