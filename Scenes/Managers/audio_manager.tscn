@@ -10,6 +10,11 @@
 [ext_resource type="AudioStream" uid="uid://bf5jgnxeh866h" path="res://Assets/Audio/finalbossenemyspawn.wav" id="8_uwgts"]
 [ext_resource type="AudioStream" uid="uid://dkxtebn826lx6" path="res://Assets/Audio/coins_1.wav" id="9_57ce3"]
 [ext_resource type="AudioStream" uid="uid://cqt1b1ywuqw5s" path="res://Assets/Audio/lilguy_laugh.wav" id="10_bf05v"]
+[ext_resource type="AudioStream" uid="uid://dqro8wx3b1esh" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_1.wav" id="11_4savl"]
+[ext_resource type="AudioStream" uid="uid://cow8o0yt8oi4h" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_2.wav" id="12_pewo8"]
+[ext_resource type="AudioStream" uid="uid://vnd6rb7c54kr" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_3.wav" id="13_xf8w6"]
+[ext_resource type="AudioStream" uid="uid://b4fbnrk7ag36a" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_4.wav" id="14_hx124"]
+[ext_resource type="AudioStream" uid="uid://c0aawkv47hjwa" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_5.wav" id="15_m2il7"]
 
 [sub_resource type="Resource" id="Resource_k08w0"]
 resource_name = "Chest Open"
@@ -95,6 +100,57 @@ pitch_randomness = 0.15
 bus_name = &"SFX"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
+[sub_resource type="Resource" id="Resource_a21jt"]
+resource_name = "LilGuy Chirp 1"
+script = ExtResource("2_dm4xc")
+type = 9
+sound_effect = ExtResource("11_4savl")
+volume_randomness = 0.4
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="Resource" id="Resource_xf8w6"]
+resource_name = "LilGuy Chirp 2"
+script = ExtResource("2_dm4xc")
+type = 10
+sound_effect = ExtResource("12_pewo8")
+volume_randomness = 0.4
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="Resource" id="Resource_hx124"]
+resource_name = "LilGuy Chirp 3"
+script = ExtResource("2_dm4xc")
+type = 11
+sound_effect = ExtResource("13_xf8w6")
+volume_randomness = 0.4
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="Resource" id="Resource_m2il7"]
+resource_name = "LilGuy Chirp 4"
+script = ExtResource("2_dm4xc")
+type = 12
+sound_effect = ExtResource("14_hx124")
+volume = -5.5
+volume_randomness = 0.4
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="Resource" id="Resource_aunr5"]
+resource_name = "LilGuy Chirp 5"
+script = ExtResource("2_dm4xc")
+type = 13
+sound_effect = ExtResource("15_m2il7")
+volume_randomness = 0.4
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
 [node name="AudioManager" type="Node3D" unique_id=2018543830]
 script = ExtResource("1_fjpqp")
-sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8"), SubResource("Resource_8q406"), SubResource("Resource_kd5to"), SubResource("Resource_brptx"), SubResource("Resource_uwgts"), SubResource("Resource_0hew0")])
+sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8"), SubResource("Resource_8q406"), SubResource("Resource_kd5to"), SubResource("Resource_brptx"), SubResource("Resource_uwgts"), SubResource("Resource_0hew0"), SubResource("Resource_a21jt"), SubResource("Resource_xf8w6"), SubResource("Resource_hx124"), SubResource("Resource_m2il7"), SubResource("Resource_aunr5")])
