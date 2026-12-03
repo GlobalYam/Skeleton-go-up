@@ -78,6 +78,7 @@ texture = ExtResource("2_yyn8a")
 input_name = "time"
 
 [resource]
+flags/depth_prepass_alpha = true
 nodes/vertex/0/position = Vector2(586.6667, 160)
 nodes/fragment/0/position = Vector2(-706.6667, 306.66666)
 nodes/fragment/3/node = SubResource("VisualShaderNodeColorParameter_cft3r")

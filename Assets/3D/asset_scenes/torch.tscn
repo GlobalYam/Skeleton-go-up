@@ -69,3 +69,8 @@ transform_align = 1
 transform_align_channel_filter = 1
 process_material = SubResource("ParticleProcessMaterial_saldv")
 draw_pass_1 = SubResource("QuadMesh_ae80x")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." index="3" unique_id=2078670698]
+transform = Transform3D(0.100355506, 0, 0, 0, 0.100355506, 0, 0, 0, 0.100355506, 0, -0.11096438, 0)
+cast_shadow = 3
+height = 4.211426
