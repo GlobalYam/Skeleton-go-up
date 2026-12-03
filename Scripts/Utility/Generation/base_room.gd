@@ -17,10 +17,22 @@ var room_data: RoomData
 var is_cleared: bool = false
 var _is_skipping: bool = false
 
+## How big a room is, for how many enemies it can hold
+enum RoomSize {
+	SMALL,
+	MEDIUM,
+	LARGE,
+}
+
+## How big this room is. Nothing uses it yet: the challenge budget will, to decide how many
+## enemies the room gets
+@export var room_size: RoomSize = RoomSize.MEDIUM
 ## Spawned in the room's EnemySpawnAreas: depth x floor of them, each picked at random from this list
 @export var spawn_enemies: Array[PackedScene] = [
 		preload("uid://do33to7n4ofmj"),  # bat_enemy.tscn
 		preload("res://Scenes/Characters/Enemies/wizard_enemy.tscn"),
+		preload("res://Scenes/Characters/Enemies/knight_enemy.tscn"),
+		preload("res://Scenes/Characters/Enemies/rogue_enemy.tscn"),
 ]
 ## Spawned on top of those in elite rooms: max(1, depth / 5) x floor of them
 @export var elite_extra_enemies: Array[PackedScene] = [

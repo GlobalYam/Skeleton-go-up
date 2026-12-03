@@ -56,4 +56,5 @@ model = ExtResource("2_cax0e")
 icon = ExtResource("1_cax0e")
 strategies = Array[ExtResource("5_o8ce6")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackShape")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+enemy_allowed = false
 stat_rolls = Array[ExtResource("4_ujssl")]([SubResource("Roll_attack_velocity"), SubResource("Resource_lg4ds")])

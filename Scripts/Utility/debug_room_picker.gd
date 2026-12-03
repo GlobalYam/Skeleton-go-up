@@ -139,7 +139,7 @@ func _fill_list() -> void:
 		_list.add_child(grid)
 		for room: RoomData in rooms:
 			var button := Button.new()
-			button.text = room.room_name
+			button.text = "%s (%s)" % [room.room_name, _size_name(room.room_scene)]
 			button.custom_minimum_size = Vector2(PREVIEW_SIZE) + Vector2(16, 40)
 			button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
@@ -148,6 +148,26 @@ func _fill_list() -> void:
 			button.pressed.connect(_on_room_chosen.bind(room))
 			grid.add_child(button)
 			_buttons[room] = button
+
+## The room's size as set on its root node (BaseRoom.room_size), read from the scene without making it.
+## The names come from the room's own script: naming BaseRoom here would make a loop of script
+## references (BaseRoom -> RunManager -> this) that stops the scripts compiling
+func _size_name(scene: PackedScene) -> String:
+	var state := scene.get_state()
+	var script: Script = null
+	var size: Variant = null
+	for i in state.get_node_property_count(0):
+		match state.get_node_property_name(0, i):
+			&"script":
+				script = state.get_node_property_value(0, i)
+			&"room_size":
+				size = state.get_node_property_value(0, i)
+	if script == null:
+		return "?"
+	var sizes: Dictionary = script.get_script_constant_map().get("RoomSize", {})
+	if size == null:
+		size = sizes.get("MEDIUM", 1)
+	return String(sizes.find_key(size)).capitalize()
 
 func _on_room_chosen(room: RoomData) -> void:
 	visible = false

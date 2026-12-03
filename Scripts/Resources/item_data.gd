@@ -19,6 +19,11 @@ extends Resource
 @export var loot_tags: Array[StringName] = []
 @export_range(0.0, 100.0, 0.1) var loot_weight: float  = 1.0
 
+@export_group("Enemies")
+## Wild-card lil guys may wear or hold this. Off for items that break on an enemy (the Fedora turns
+## its attacks around) or that would make it look like another enemy (wizard hats, knight helmets)
+@export var enemy_allowed := true
+
 @export_group("Random Stats")
 @export var stat_rolls: Array[StatRollRange] = []
 @export var quality_names: Array[String] = []

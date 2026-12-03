@@ -41,3 +41,4 @@ model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("ReverseAttack")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
+enemy_allowed = false

@@ -5,7 +5,8 @@ extends Marker3D
 ## harmless, so its animations can be looked at in game. EnemyGallerySwitch picks the animation.
 ## The enemy is made from enemy_scene with all its gameplay switched off: no AI, no movement, no
 ## collision, so it can't be hit and doesn't count for clearing the room. Only its animations run,
-## through its own EnemyAnimation, so they play exactly as in a fight, attack timing included
+## through its own EnemyAnimation, so they play exactly as in a fight, attack timing included. On
+## the Attack step it also makes its real attack, which can hit the player
 
 const GROUP := &"enemy_gallery_stand"
 ## What the switch steps through, in order
@@ -31,6 +32,9 @@ func _ready() -> void:
 ## Replaces the shown enemy with a new one from enemy_scene
 func spawn() -> void:
 	if enemy != null:
+		# Out of the tree at once: freed later, it would still hold its name and the new enemy would
+		# get a generated one (@CharacterBody3D@123)
+		remove_child(enemy)
 		enemy.queue_free()
 		enemy = null
 	if enemy_scene == null:
@@ -70,6 +74,7 @@ func show_step(step: String) -> void:
 				await get_tree().create_timer(enemy.get_windup_time()).timeout
 				if generation != _generation:
 					return
+				_strike()
 				_enter("enemyrecovery")
 				await get_tree().create_timer(enemy.get_recovery_time() + REPEAT_PAUSE).timeout
 		"Hurt", "Death":
@@ -77,6 +82,14 @@ func show_step(step: String) -> void:
 			while generation == _generation:
 				_enter(state)
 				await get_tree().create_timer(_one_off_length(step) + REPEAT_PAUSE).timeout
+
+## The enemy's real attack, straight ahead, at the end of the windup as in a fight. It can hit the
+## player. The enemy is switched off, so its weapon's cooldown never counts down: it is cleared here
+func _strike() -> void:
+	if enemy.weapon == null:
+		return
+	enemy.weapon.cooldown_left = 0.0
+	enemy.attack(-enemy.global_basis.z)
 
 ## Shows the animation the enemy plays in one of its states, without entering the state: the
 ## EnemyAnimation is told the state changed, so speeds and names come from the enemy as in a fight

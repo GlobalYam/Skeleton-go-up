@@ -11,6 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://c5wohpo6566ib" path="res://Scenes/Characters/Enemies/ghost_enemy.tscn" id="9_ghost"]
 [ext_resource type="PackedScene" uid="uid://cfxxeppspy0vr" path="res://Scenes/Characters/Enemies/walking_gargoyle_enemy.tscn" id="10_gargoyle"]
 [ext_resource type="PackedScene" uid="uid://cu3v1c0bca8dk" path="res://Scenes/Characters/Enemies/wizard_enemy.tscn" id="11_wizard"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/knight_enemy.tscn" id="12_knight"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/rogue_enemy.tscn" id="13_rogue"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/wild_card_enemy.tscn" id="14_wild"]
+[ext_resource type="Script" path="res://Scripts/Utility/enemy_gallery_reroll.gd" id="15_reroll"]
 
 [node name="EnemyGalleryRoom" type="Node3D"]
 script = ExtResource("1_room")
@@ -52,24 +56,39 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -10)
 [node name="Stands" type="Node3D" parent="."]
 
 [node name="Bat" type="Marker3D" parent="Stands"]
-transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -7.5, 0, -3)
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -10.5, 0, -3)
 script = ExtResource("5_stand")
 enemy_scene = ExtResource("8_bat")
 
 [node name="Ghost" type="Marker3D" parent="Stands"]
-transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -2.5, 0, -3)
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -7, 0, -3)
 script = ExtResource("5_stand")
 enemy_scene = ExtResource("9_ghost")
 
 [node name="WalkingGargoyle" type="Marker3D" parent="Stands"]
-transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 2.5, 0, -3)
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -3.5, 0, -3)
 script = ExtResource("5_stand")
 enemy_scene = ExtResource("10_gargoyle")
 
 [node name="Wizard" type="Marker3D" parent="Stands"]
-transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 7.5, 0, -3)
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 0, 0, -3)
 script = ExtResource("5_stand")
 enemy_scene = ExtResource("11_wizard")
+
+[node name="Knight" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 3.5, 0, -3)
+script = ExtResource("5_stand")
+enemy_scene = ExtResource("12_knight")
+
+[node name="Rogue" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 7, 0, -3)
+script = ExtResource("5_stand")
+enemy_scene = ExtResource("13_rogue")
+
+[node name="WildCard" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 10.5, 0, -3)
+script = ExtResource("5_stand")
+enemy_scene = ExtResource("14_wild")
 
 [node name="AnimationSwitch" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
@@ -92,3 +111,26 @@ text = "Animation: Idle"
 
 [node name="InteractComponent" parent="AnimationSwitch" instance=ExtResource("7_interact")]
 prompt_text = "Next animation"
+
+[node name="RerollWildCard" type="Node3D" parent="." node_paths=PackedStringArray("stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 1)
+script = ExtResource("15_reroll")
+stand = NodePath("../Stands/WildCard")
+
+[node name="Pedestal" type="CSGCylinder3D" parent="RerollWildCard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+use_collision = true
+radius = 0.4
+height = 1.0
+
+[node name="Label3D" type="Label3D" parent="RerollWildCard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+billboard = 1
+no_depth_test = true
+pixel_size = 0.01
+font_size = 48
+outline_size = 12
+text = "Re-roll wild card"
+
+[node name="InteractComponent" parent="RerollWildCard" instance=ExtResource("7_interact")]
+prompt_text = "Re-roll wild card"

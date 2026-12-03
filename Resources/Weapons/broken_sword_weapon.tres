@@ -11,5 +11,6 @@ script = ExtResource("3_fixed")
 script = ExtResource("1_4s4ct")
 id = "broken_sword_weapon"
 weapon_name = "Broken Sword"
+windup_time = 0.6
 strength_scaling = 0.0
 strategies = Array[ExtResource("2_lucat")]([SubResource("Fixed_damage")])
