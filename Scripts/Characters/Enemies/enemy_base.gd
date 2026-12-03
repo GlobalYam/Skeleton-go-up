@@ -3,9 +3,8 @@ extends Character
 
 signal killed
 
-@export var wizard_audio: Node3D
-
 @onready var nav_agent = $NavigationAgent3D
+@export var windup_sound: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
 ## Whether this enemy is part of the count that must reach zero to clear its room
 @export var counts_toward_room_clear: bool = true
 ## If not counted, remove this enemy when the counted enemies clear the room
@@ -174,13 +173,15 @@ func target_in_reach(target: Character) -> bool:
 	return global_position.distance_to(target.global_position) <= get_attack_reach()
 
 func attack(direction: Vector3):
-	if wizard_audio != null:
-		wizard_audio.play_laugh()
 	weapon.attack(direction)
 
 ## Seconds the windup lasts. From the weapon; an enemy without one, such as the gargoyle, overrides it
 func get_windup_time() -> float:
 	return weapon.data.windup_time
+
+func play_windup_sound() -> void:
+	if windup_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
+		AudioManager.play_audio_at_location(global_position, windup_sound)
 
 ## Seconds the enemy stands still after striking: the weapon's cooldown, so the next windup only
 ## starts once the weapon can attack again

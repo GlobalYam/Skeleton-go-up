@@ -28,6 +28,7 @@ size = Vector3(1.1359863, 3.0258179, 1.7226563)
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_c317v")
+windup_sound = 10
 weapon = NodePath("WeaponComponent")
 is_elite = true
 bravery = 0.6
