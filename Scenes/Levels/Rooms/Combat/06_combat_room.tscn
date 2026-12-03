@@ -29,6 +29,8 @@
 [ext_resource type="PackedScene" uid="uid://chryc7dp0cbnm" path="res://Assets/3D/asset_scenes/crate.tscn" id="27_yuorg"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/platform.tscn" id="28_65pd7"]
 [ext_resource type="PackedScene" uid="uid://blklbmhtknir2" path="res://Assets/3D/asset_scenes/cloth_3.tscn" id="30_yuorg"]
+[ext_resource type="PackedScene" uid="uid://baaccras4q53e" path="res://Assets/3D/asset_scenes/rocks/rock_07.tscn" id="31_bcbvp"]
+[ext_resource type="PackedScene" uid="uid://d3spp5sn5rr01" path="res://Assets/3D/asset_scenes/rocks/rock_09.tscn" id="32_hftbp"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_saldv"]
@@ -426,3 +428,9 @@ size = Vector3(0.1, 0.1, 3.4356003)
 
 [node name="cloth 3" parent="." unique_id=590970228 instance=ExtResource("30_yuorg")]
 transform = Transform3D(4.198813, 0, 0, 0, 3.1372738, 0, 0, 0, 3.1372738, -3.011383, -0.13641357, -18.330462)
+
+[node name="rock_07" parent="." unique_id=654457405 instance=ExtResource("31_bcbvp")]
+transform = Transform3D(0.059139937, 0, -0.99824965, 0, 1, 0, 0.99824965, 0, 0.059139937, -15.034752, 6.4391894, -2.8433056)
+
+[node name="rock_09" parent="." unique_id=1626769014 instance=ExtResource("32_hftbp")]
+transform = Transform3D(0.12306674, -0.16314596, 0.39324382, -0.23512684, 0.31520954, 0.20435528, -0.3549263, -0.2653848, 0.00097441673, -14.69751, 6.422607, -1.8649807)
