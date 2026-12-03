@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://bf3y54c8uvt5a" path="res://Assets/3D/asset_scenes/rocks/rock_06.tscn" id="25_hyngt"]
 [ext_resource type="PackedScene" uid="uid://baaccras4q53e" path="res://Assets/3D/asset_scenes/rocks/rock_07.tscn" id="26_6l5dn"]
 [ext_resource type="PackedScene" uid="uid://dfvwp5sgja8vy" path="res://Assets/3D/asset_scenes/rocks/rock_10.tscn" id="27_whrkn"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle.tscn" id="29_q01mq"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ae80x"]
@@ -59,7 +60,7 @@ shader_parameter/purple_tint = 0.2
 shader_parameter/triplanar_scale = 0.005
 shader_parameter/triplanar_blend = 0.125
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_q5xk4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_21pbx"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("14_cd1sm")
@@ -258,7 +259,7 @@ transform = Transform3D(4.053415, 0, -2.9355168, 0, 5.004741, 0, 2.9355168, 0, 4
 [node name="tree_retopo" parent="tree_epic" index="0" unique_id=1501165188]
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0.26199365, -0.2867024, 0.1774714)
 material_overlay = SubResource("ShaderMaterial_q01mq")
-surface_material_override/0 = SubResource("ShaderMaterial_q5xk4")
+surface_material_override/0 = SubResource("ShaderMaterial_21pbx")
 
 [node name="rocks" type="Node3D" parent="." unique_id=543397354]
 transform = Transform3D(0.97651446, 0, 0, 0, 0.97651446, 0, 0, 0, 0.97651446, 0, 0.19299316, 0)
@@ -373,5 +374,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3189934, 8.973562, 0.144869
 size = Vector3(15, 16.07779, 15)
 shape = 0
 material = SubResource("FogMaterial_q5xk4")
+
+[node name="Sparkle" parent="." unique_id=665930082 instance=ExtResource("29_q01mq")]
+transform = Transform3D(19.09978, 0, 0, 0, 19.09978, 0, 0, 0, 19.09978, 0.35092497, 8.21936, -0.24766923)
+area_radius = 18.685
 
 [editable path="tree_epic"]
