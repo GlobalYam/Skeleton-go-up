@@ -56,11 +56,12 @@ func start_new_run() -> void:
 	request_room_change(start_rooms.pick_random())
 
 ## Debug (DebugRoomPicker): loads a room as the next room without moving depth or floor on. From the
-## hub it starts a run first, at depth 1. The room after it is chosen as usual from the depth it kept
+## hub it starts a run first, at depth 1 on the floor the picker shows (its Floor buttons change it).
+## The room after it is chosen as usual from the depth it kept
 func debug_load_room(data: RoomData) -> void:
 	if not is_run_active:
 		current_depth = 1
-		current_floor = 1
+		current_floor = maxi(current_floor, 1)
 		current_room = null
 		previous_room = null
 		is_run_active = true

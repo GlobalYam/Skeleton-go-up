@@ -88,6 +88,16 @@ bats and `boss_elites_per_floor` (4) × floor elites, both exports on
 contain authored gargoyles; the treasure room is enemy-free. The boss room has
 combat encounters, but no unique boss character.
 
+**Big boss placeholder (every 5th floor).** On floors 5, 10, 15… the boss room spawns one
+**big boss** instead of its usual enemies: a wild-card lil guy (random enemy-allowed hat and
+weapon) with 10 extra stacks of `enemy_scaling`, ×10 max health, ×2 body size, ×2 attack size,
++50 % attack speed and +2 attack velocity, marked elite. Every number is an export in the
+`BaseRoom` Boss room group (`big_boss_*`); `big_boss_keeps_other_enemies` keeps the usual
+spawns as well. Authored gargoyles in the scene still appear. In debug mode its health shows
+above its head (`Enemy.show_debug_health`). To test it, open the room picker (L in the debug
+menu), press **Floor +1** to floor 5 and load the boss room. It is a stand-in for real boss
+fights and plays badly so far, see [NP-071](known-problems.md#np-071-the-big-boss-is-too-easy-to-kite).
+
 `BaseRoom` counts only `Enemy` instances whose `counts_toward_room_clear` option
 is enabled. Non-counted enemies do not hold the doors closed. A non-counted
 gargoyle can either remain active after the counted enemies die, or be removed

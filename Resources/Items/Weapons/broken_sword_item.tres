@@ -33,4 +33,5 @@ effects = "Deal only 1 damage"
 model = ExtResource("2_s3ilx")
 icon = ExtResource("1_s3ilx")
 loot_tags = Array[StringName]([&"treasure", &"weapon"])
-loot_weight = 0.1
+loot_weight = 0.0
+enemy_allowed = false

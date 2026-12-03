@@ -15,6 +15,9 @@ extends Resource
 ## Adds to weapon damage in proportion to the weapon's WeaponData.strength_scaling, so heavy weapons
 ## gain more from it than fast ones. Raised by the Ring of Strength. attack is added flat to any weapon
 @export var strength: float = 0.0
+## Percent more damage on every hit, 0 for none. Multiplies the weapon's whole damage (weapon damage,
+## attack and strength together), see Weapon.get_damage(). Raised on enemies by EnemyScalingStrategy
+@export var damage_percent: float = 0.0
 ## Percent more attacks, 0 for normal speed. Shortens the weapon's cooldown, see Weapon.get_cooldown().
 ## Does not change how fast an attack travels, that is attack_velocity
 @export var attack_speed: float = 0.0
@@ -31,6 +34,11 @@ extends Resource
 ## Extra coins per kill, flat, added to every reward (Player.get_kill_coins). Raised by the Ring of Greed,
 ## see docs/rings.md
 @export var cash_gain: float = 0.0
+## Multiplies how big the character is, 1 for its own size. On enemies it scales the model and the
+## collision shape from the enemy's feet (Enemy._apply_body_size). Attacks stay at the same height,
+## so a big enemy still hits the player; how big they are is its own stat, attack_size. Meant for
+## bosses: a StatMultiplyStrategy with multiplier 2 makes an enemy twice as big
+@export var body_size: float = 1.0
 ## Damage shrugged off before a hit staggers. Smaller hits add up until they reach it.
 ## 0 means every hit staggers
 @export var stance: float = 0.0
@@ -47,7 +55,7 @@ extends Resource
 
 
 ## Shown as a percentage in the stat sheet and tooltips
-const PERCENT_KEYS: Array[StringName] = [&"attack_speed", &"crit_chance"]
+const PERCENT_KEYS: Array[StringName] = [&"attack_speed", &"crit_chance", &"damage_percent"]
 
 static var _stat_names: Array[StringName] = []
 

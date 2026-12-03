@@ -22,6 +22,9 @@ enum Group {
 
 ## The starting numbers. Shared between everything using the same .tres and never written to
 @export var base: CharacterStats
+## Stance grows in proportion to max health: an enemy with twice its base max health, from floor
+## scaling or items, needs twice the damage to stagger. Turned on by every Enemy (Enemy._ready)
+var stance_follows_max_health := false
 ## base after every held stat strategy ran: what gameplay reads. Rebuilt in place, so a reference
 ## to it stays valid
 var total := CharacterStats.new()
@@ -136,10 +139,14 @@ func get_attack_strategies() -> Array[AttackStrategy]:
 ## Rebuilds total from base and every held stat strategy, then emits changed once
 func rebuild() -> void:
 	apply_strategies(total, base, get_stat_strategies())
+	if stance_follows_max_health and base.max_health > 0.0:
+		total.stance *= total.max_health / base.max_health
 	changed.emit()
 
 
 ## Fills sheet with the stats of from, then runs the given stat strategies on it in order.
+## Max health is rounded to a whole number at the end: health only exists as whole numbers, and
+## percentage strategies such as EnemyScalingStrategy leave fractions.
 ## Static so the equip preview can work on a sheet of its own
 static func apply_strategies(
 	sheet: CharacterStats,
@@ -149,6 +156,7 @@ static func apply_strategies(
 	sheet.copy_from(from)
 	for strategy in strategies:
 		strategy.apply(sheet)
+	sheet.max_health = roundf(sheet.max_health)
 
 
 ## The stat strategies in a list of strategies, such as an item's

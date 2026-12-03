@@ -1198,6 +1198,29 @@ gone.
 
 ---
 
+## NP-071: The big boss is too easy to kite
+
+| | |
+| --- | --- |
+| Severity | **Medium** |
+| Area | Enemies |
+| Evidence | **Reproduced** (playtest, 2026-12-04) |
+| Status | Open |
+
+The big boss placeholder (every 5th floor's boss room, see [Run generation](run-generation.md))
+is far too easy to kite: the player can keep walking away from it and hit it safely. It is a
+normal lil guy with bigger numbers (health, size, attack size, speed), so it has none of the
+pressure a boss needs, and its damage swings with the weapon it rolls (a halberd roll hit for
+42 on floor 5). Committed as is so it can be playtested.
+
+**Next step:** Give it boss behaviour rather than more stats: for example gap closers (a dash
+or leap), ranged or area attacks that punish distance, or adds it summons. Tune the
+`big_boss_*` exports on `BaseRoom` meanwhile.
+
+**Related:** [Run generation](run-generation.md), [Enemies](enemies.md).
+
+---
+
 ## Behaviors that are missing but intentional
 
 These gaps are not current defects. They are listed so the register does not

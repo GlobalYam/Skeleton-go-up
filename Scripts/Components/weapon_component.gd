@@ -55,8 +55,10 @@ func get_cooldown() -> float:
 func get_damage() -> float:
 	if data == null:
 		return 0.0
-	return maxf(1.0, data.damage + source.stats.get_bonus(&"attack")
-			+ source.stats.total.strength * data.strength_scaling)
+	var damage := data.damage + source.stats.get_bonus(&"attack") \
+			+ source.stats.total.strength * data.strength_scaling
+	# Whole numbers only, rounded to the nearest
+	return maxf(1.0, roundf(damage * (1.0 + source.stats.total.damage_percent / 100.0)))
 
 ## How far from the wielder an attack can hit, in metres: where the hitbox spawns, plus the front
 ## half of its length, plus how far it travels in its lifetime. The wielder's own velocity is left

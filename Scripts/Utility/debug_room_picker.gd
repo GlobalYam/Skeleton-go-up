@@ -79,6 +79,11 @@ func _build_ui() -> void:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.name = "Title"
 	header.add_child(title)
+	for step in [-1, 1]:
+		var floor_button := Button.new()
+		floor_button.text = "Floor %+d" % step
+		floor_button.pressed.connect(_change_floor.bind(step))
+		header.add_child(floor_button)
 	var close_button := Button.new()
 	close_button.text = "Close"
 	close_button.pressed.connect(close)
@@ -168,6 +173,13 @@ func _size_name(scene: PackedScene) -> String:
 	if size == null:
 		size = sizes.get("MEDIUM", 1)
 	return String(sizes.find_key(size)).capitalize()
+
+## Moves the run to another floor (at least 1) for the room loaded next, such as a boss room on a
+## big boss floor (BaseRoom.big_boss_every_floors). Enemy scaling follows the floor too
+func _change_floor(step: int) -> void:
+	RunManager.current_floor = maxi(1, RunManager.current_floor + step)
+	_fill_list()
+	_make_missing_previews()
 
 func _on_room_chosen(room: RoomData) -> void:
 	visible = false

@@ -47,6 +47,25 @@ enum RoomSize {
 @export_range(0.0, 2.0, 0.05) var boss_regular_share: float = 0.5
 ## Elite enemies a boss room spawns per floor, picked from elite_extra_enemies
 @export var boss_elites_per_floor: int = 4
+## Every this many floors (5: floors 5, 10, 15...) the boss room spawns a big boss: one
+## big_boss_scene enemy with extra scaling, health and size. A placeholder for real boss fights.
+## 0: never
+@export var big_boss_every_floors: int = 5
+@export var big_boss_scene: PackedScene = preload("res://Scenes/Characters/Enemies/wild_card_enemy.tscn")
+## Extra floors of enemy_scaling stacked on the big boss, on top of the floor's own
+@export var big_boss_scaling_stacks: int = 10
+## Multiplies the big boss's max health after everything else
+@export var big_boss_health_multiplier: float = 10.0
+## The big boss's body_size
+@export var big_boss_size: float = 2.0
+## Multiplies the big boss's attack_size, how big its attacks are (and so its reach)
+@export var big_boss_attack_size: float = 2.0
+## Percent attack speed added to the big boss: shorter recovery between attacks
+@export var big_boss_attack_speed: float = 50.0
+## Metres per second added to how fast the big boss's attacks travel
+@export var big_boss_attack_velocity: float = 2.0
+## Whether the boss room's usual enemies spawn alongside the big boss. Off: the big boss is alone
+@export var big_boss_keeps_other_enemies: bool = false
 @export_group("")
 ## How many enemies in this room may hold a combat token at a time. Holders chase the player straight
 ## on (EnemyCombat) instead of circling (EnemyCombatIdle/Pursue). When a holder dies, its token goes
@@ -138,6 +157,10 @@ func _spawn_enemies() -> void:
 		# Fewer regular enemies, many more elites
 		regular_count = roundi(regular_count * boss_regular_share)
 		elite_count = boss_elites_per_floor * RunManager.current_floor
+	var big_boss := _is_big_boss_room()
+	if big_boss and not big_boss_keeps_other_enemies:
+		regular_count = 0
+		elite_count = 0
 	var scenes: Array[PackedScene] = []
 	if not spawn_enemies.is_empty():
 		for i in regular_count:
@@ -145,6 +168,8 @@ func _spawn_enemies() -> void:
 	if not elite_extra_enemies.is_empty():
 		for i in elite_count:
 			scenes.append(elite_extra_enemies.pick_random())
+	if big_boss and big_boss_scene != null:
+		scenes.push_front(big_boss_scene)
 	var taken: Array[Vector3] = []
 	for scene in scenes:
 		var spot: Vector3 = areas.pick_random().random_point()
@@ -157,10 +182,51 @@ func _spawn_enemies() -> void:
 		var enemy := scene.instantiate() as Node3D
 		add_child(enemy)
 		enemy.global_position = spot
+		if big_boss and taken.size() == 1 and enemy is Enemy:
+			_make_big_boss(enemy)
 	if room_data and room_data.room_type == RoomData.RoomType.BOSS:
 		AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.BOSS_SPAWN)
 		return
 	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.ENEMY_SPAWN)
+
+## Whether this is a boss room on a big boss floor (big_boss_every_floors)
+func _is_big_boss_room() -> bool:
+	return room_data != null and room_data.room_type == RoomData.RoomType.BOSS \
+			and big_boss_every_floors > 0 and RunManager.current_floor % big_boss_every_floors == 0
+
+## Turns a freshly spawned enemy into the big boss: big_boss_scaling_stacks extra floors of
+## enemy_scaling, max health times big_boss_health_multiplier, body size big_boss_size and its
+## big_boss_attack_* bonuses, as one
+## source of its own (the floor's scaling, added later by _scale_enemy, comes on top). Elite, so
+## it takes a combat token first, and its health shows above it in debug mode
+func _make_big_boss(enemy: Enemy) -> void:
+	enemy.name = "BigBoss"
+	enemy.is_elite = true
+	enemy.show_debug_health = true
+	var strategies: Array[Strategy] = []
+	if enemy_scaling != null and big_boss_scaling_stacks > 0:
+		var stacks := enemy_scaling.duplicate() as EnemyScalingStrategy
+		stacks.floors = big_boss_scaling_stacks
+		strategies.append(stacks)
+	var health := StatMultiplyStrategy.new()
+	health.stat = &"max_health"
+	health.multiplier = big_boss_health_multiplier
+	strategies.append(health)
+	var size := StatMultiplyStrategy.new()
+	size.stat = &"body_size"
+	size.multiplier = big_boss_size
+	strategies.append(size)
+	var attack_size := StatMultiplyStrategy.new()
+	attack_size.stat = &"attack_size"
+	attack_size.multiplier = big_boss_attack_size
+	strategies.append(attack_size)
+	var attack_bonus := StatBonusStrategy.new()
+	attack_bonus.set(&"attack_speed", big_boss_attack_speed)
+	attack_bonus.set(&"attack_velocity", big_boss_attack_velocity)
+	strategies.append(attack_bonus)
+	enemy.stats.add_source(&"big_boss", strategies, StatsComponent.Group.RUN)
+	enemy.stats.rebuild()
+	enemy.health.fill()
 
 func on_enemy_killed() -> void:
 	enemies_remaining -= 1

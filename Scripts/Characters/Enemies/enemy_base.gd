@@ -14,6 +14,9 @@ signal killed
 ## Elite enemies get a combat token first: while any elite is in the room and a token is free, at
 ## least one elite holds one (see BaseRoom._hand_out_tokens)
 @export var is_elite: bool = false
+## Shows current / max health as text above the enemy while the debug menu is open. On for the
+## big boss (BaseRoom._make_big_boss)
+@export var show_debug_health: bool = false
 
 @export_group("Audio")
 
@@ -44,17 +47,70 @@ const MAX_SNAP_DISTANCE := 0.5
 
 func _ready() -> void:
 	DebugUI.print("Enemy " + name + " initialized")
+	stats.stance_follows_max_health = true
+	stats.rebuild()
 	health.fill()
+	for part_name in BODY_PARTS:
+		var part := get_node_or_null(part_name) as Node3D
+		if part != null:
+			_body_parts[part] = part.transform
+	var shape := get_node_or_null(^"CollisionShape3D") as CollisionShape3D
+	if shape != null and shape.shape != null:
+		_feet_y = (shape.transform * shape.shape.get_debug_mesh().get_aabb()).position.y
+	stats.changed.connect(_apply_body_size)
+	_apply_body_size()
+
+## The parts that grow with the body_size stat: what the enemy looks like and what it collides with.
+## Every enemy scene has both at its top level
+const BODY_PARTS: Array[NodePath] = [^"Model", ^"CollisionShape3D"]
+## Each body part's transform as placed in the scene, at body size 1
+var _body_parts := {}
+## Height of the bottom of the collision shape above the origin (negative: below it). The body
+## grows from here, so a bigger enemy still stands on the floor
+var _feet_y := 0.0
+
+## Scales the body parts by the body_size stat from the feet, so a lifted model (the bat) stays
+## lifted in proportion. Runs again whenever the stats change
+func _apply_body_size() -> void:
+	var size := stats.total.body_size
+	var feet := Vector3(0.0, _feet_y, 0.0)
+	for part: Node3D in _body_parts:
+		var placed: Transform3D = _body_parts[part]
+		part.transform = Transform3D(placed.basis * size, feet + (placed.origin - feet) * size)
 
 func _physics_process(_delta: float) -> void:
 	# Draws the path to where the enemy is going while the debug menu is open
 	nav_agent.debug_enabled = DebugUI.visible
 	_update_range_rings()
+	_update_debug_health()
 	if DebugUI.visible:
 		if Input.is_action_just_pressed("interact"):
 			killed.emit()
 			queue_free()
 	move_and_slide()
+
+## Debug only: the text show_debug_health puts above the enemy. Made the first time it is shown
+var _health_label: Label3D
+
+func _update_debug_health() -> void:
+	if not show_debug_health or not DebugUI.visible:
+		if _health_label:
+			_health_label.visible = false
+		return
+	if _health_label == null:
+		_health_label = Label3D.new()
+		_health_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_health_label.no_depth_test = true
+		_health_label.pixel_size = 0.01
+		_health_label.font_size = 48
+		_health_label.outline_size = 12
+		add_child(_health_label)
+	_health_label.visible = true
+	_health_label.text = "%d / %d" % [health.current_health, stats.total.max_health]
+	# Just above the top of the collision shape, which grows with body_size
+	var shape := get_node_or_null(^"CollisionShape3D") as CollisionShape3D
+	if shape != null and shape.shape != null:
+		_health_label.position.y = (shape.transform * shape.shape.get_debug_mesh().get_aabb()).end.y + 0.5
 
 ## Debug only: rings around the player showing this enemy's inner (green) and outer (red)
 ## positioning ranges while the debug menu is open. Made the first time the menu opens

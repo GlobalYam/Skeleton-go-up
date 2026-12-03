@@ -42,6 +42,9 @@ func fill() -> void:
 func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Character = null) -> void:
 	if is_dead():
 		return
+	# Health only exists as whole numbers: every hit, crits and percentages included, is rounded to
+	# the nearest one here, where all damage arrives
+	amount = roundf(amount)
 	current_health = current_health - amount
 	DebugUI.print("Hit for: " + str(amount))
 	AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.HIT_1)
@@ -81,7 +84,7 @@ func kill() -> void:
 func heal(amount: float) -> void:
 	if is_dead():
 		return
-	current_health = minf(current_health + amount, stats.total.max_health)
+	current_health = minf(current_health + roundf(amount), stats.total.max_health)
 	health_changed.emit(current_health, stats.total.max_health)
 
 # The only clamp: losing max health never leaves more health than the new max
