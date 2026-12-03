@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d3spp5sn5rr01"]
+
+[ext_resource type="PackedScene" uid="uid://fvvqoqmqqh6q" path="res://Assets/3D/import/rocks/rock_09.glb" id="1_5afjo"]
+[ext_resource type="Material" uid="uid://bkcjyo7dgdrt6" path="res://Assets/Materials/Environment_Master.tres" id="2_5qiva"]
+
+[node name="rock_09" unique_id=1626769014 instance=ExtResource("1_5afjo")]
+
+[node name="rock_009" parent="." index="0" unique_id=36187093]
+surface_material_override/0 = ExtResource("2_5qiva")
