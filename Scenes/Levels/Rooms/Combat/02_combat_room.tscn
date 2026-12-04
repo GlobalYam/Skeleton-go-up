@@ -19,7 +19,21 @@
 [ext_resource type="PackedScene" uid="uid://dnsmudxge5vnq" path="res://Assets/3D/asset_scenes/Environment/log.tscn" id="18_ws1el"]
 [ext_resource type="PackedScene" uid="uid://d2nltjg20fjik" path="res://Assets/3D/asset_scenes/Environment/skeleton_pose_1.tscn" id="19_u7xxx"]
 [ext_resource type="Shader" uid="uid://ckfxwdw0brcwa" path="res://Assets/Materials/combat2_water.tres" id="19_yabpq"]
+<<<<<<< Updated upstream
 [ext_resource type="PackedScene" uid="uid://big76n50e4udb" path="res://Assets/3D/asset_scenes/Environment/skeleton_pose_3.tscn" id="21_yabpq"]
+=======
+[ext_resource type="PackedScene" uid="uid://big76n50e4udb" path="res://Assets/3D/asset_scenes/skeleton_pose_3.tscn" id="21_yabpq"]
+[ext_resource type="PackedScene" uid="uid://baaccras4q53e" path="res://Assets/3D/asset_scenes/rocks/rock_07.tscn" id="22_oh8ac"]
+[ext_resource type="PackedScene" uid="uid://bl7ehn7ki4r7w" path="res://Assets/3D/asset_scenes/rocks/rock_05.tscn" id="23_4qo7t"]
+[ext_resource type="PackedScene" uid="uid://bmrwuhhh34ghc" path="res://Assets/3D/asset_scenes/rocks/rock_08.tscn" id="24_vik0q"]
+[ext_resource type="PackedScene" uid="uid://dfvwp5sgja8vy" path="res://Assets/3D/asset_scenes/rocks/rock_10.tscn" id="25_msfcy"]
+[ext_resource type="PackedScene" uid="uid://drhed5mq7b0tr" path="res://Assets/3D/asset_scenes/rocks/rock_02.tscn" id="26_mgx2j"]
+[ext_resource type="PackedScene" uid="uid://dx2esa1xpbhr3" path="res://Assets/3D/asset_scenes/rocks/rock_12.tscn" id="27_4x8ej"]
+[ext_resource type="PackedScene" uid="uid://bf3y54c8uvt5a" path="res://Assets/3D/asset_scenes/rocks/rock_06.tscn" id="28_mgx2j"]
+[ext_resource type="PackedScene" uid="uid://deae03svv0ujv" path="res://Assets/3D/asset_scenes/rocks/rock_11.tscn" id="29_4x8ej"]
+[ext_resource type="PackedScene" uid="uid://hcosfp0i6gsb" path="res://Assets/3D/asset_scenes/rocks/rock_03.tscn" id="30_40b8x"]
+[ext_resource type="PackedScene" uid="uid://cckeefff02qba" path="res://Assets/3D/asset_scenes/rocks/rock_04.tscn" id="31_oc57i"]
+>>>>>>> Stashed changes
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_to8yd"]
@@ -626,3 +640,45 @@ size = Vector3(22.946228, 6.421753, 1)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.029001, 0, -49.1829)
 use_collision = true
 size = Vector3(24.35611, 6.421753, 1)
+
+[node name="rock_07" parent="." unique_id=654457405 instance=ExtResource("22_oh8ac")]
+transform = Transform3D(0.85511255, -0.3206243, 1.00889, 0.65485084, 1.1792139, -0.18028384, -0.8317629, 0.5987753, 0.8952738, -4.2220306, -1.0260563, -8.77478)
+
+[node name="rock_05" parent="." unique_id=1720085804 instance=ExtResource("23_4qo7t")]
+transform = Transform3D(0.41202244, 0, -0.9111737, 0, 1, 0, 0.9111737, 0, 0.41202244, -7.6563315, -0.4013672, -11.509435)
+
+[node name="rock_08" parent="." unique_id=615737408 instance=ExtResource("24_vik0q")]
+transform = Transform3D(1.302668, 0, 0, 0, 0.9164762, -0.9257512, 0, 0.9257512, 0.9164762, -7.191067, -1.0742188, -11.247774)
+
+[node name="rock_10" parent="." unique_id=611243668 instance=ExtResource("25_msfcy")]
+transform = Transform3D(0.9596367, 0, -0.28124267, 0, 1, 0, 0.28124267, 0, 0.9596367, -5.6593027, -1.0217204, -10.623224)
+
+[node name="rock_02" parent="." unique_id=1266397444 instance=ExtResource("26_mgx2j")]
+transform = Transform3D(0.48430476, 0, -0.8748994, 0, 1, 0, 0.8748994, 0, 0.48430476, -2.760032, -0.5584717, -7.7753105)
+
+[node name="rock_09" parent="." unique_id=1658259967 instance=ExtResource("24_vik0q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1405597, -0.49597168, -9.966464)
+
+[node name="rock_12" parent="." unique_id=1623913325 instance=ExtResource("27_4x8ej")]
+transform = Transform3D(0.14729077, -0.45138434, 0.8800895, 0.71989703, 0.6591017, 0.21756199, -0.67827255, 0.6015289, 0.4220298, -4.908762, -2.7943075, -10.347267)
+
+[node name="rock_06" parent="." unique_id=1168072829 instance=ExtResource("28_mgx2j")]
+transform = Transform3D(1, 0, 0, 0, 0.87741536, 0.47973147, 0, -0.47973147, 0.87741536, -5.4121704, 0.30859217, -9.767273)
+
+[node name="rock_11" parent="." unique_id=1348001341 instance=ExtResource("29_4x8ej")]
+transform = Transform3D(0.51873016, 0, 0, 0, 0.51873016, 0, 0, 0, 0.51873016, -2.7607422, 0.18597859, -8.795776)
+
+[node name="rock_03" parent="." unique_id=1611957262 instance=ExtResource("30_40b8x")]
+transform = Transform3D(1, 0, 0, 0, 0.5313355, 0.8471615, 0, -0.8471615, 0.5313355, -3.6121216, -0.5757698, -3.3031616)
+
+[node name="rock_13" parent="." unique_id=1207052186 instance=ExtResource("29_4x8ej")]
+transform = Transform3D(0.3373245, 0, -0.9413884, 0, 1, 0, 0.9413884, 0, 0.3373245, -2.8049717, -0.03185588, -5.289542)
+
+[node name="rock_14" parent="." unique_id=1768838069 instance=ExtResource("27_4x8ej")]
+transform = Transform3D(0.8291626, 0, -0.55900747, 0, 1, 0, 0.55900747, 0, 0.8291626, -6.4259796, -0.45268905, 1.6298523)
+
+[node name="rock_15" parent="." unique_id=1594619584 instance=ExtResource("24_vik0q")]
+transform = Transform3D(-0.5580216, -0.16940075, 0.8123518, -0.037490327, 0.98308855, 0.17925182, -0.82897913, 0.06957104, -0.5549354, -4.901642, 0.20146322, -0.5097656)
+
+[node name="rock_04" parent="." unique_id=492362972 instance=ExtResource("31_oc57i")]
+transform = Transform3D(0.63737494, 0, 0, 0, 0.63737494, 0, 0, 0, 0.63737494, -3.239029, 0.22913247, -3.9420776)
