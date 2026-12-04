@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_nn34c"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_4c2lx"]
-[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="2_5rynf"]
+[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/Environment/arch.tscn" id="2_5rynf"]
 [ext_resource type="PackedScene" uid="uid://cesp4wnar3asc" path="res://Scenes/Utility/Generation/enemy_spawn_area.tscn" id="2_8t51v"]
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_sfh5g"]
 [ext_resource type="PackedScene" uid="uid://b7rmbnrsc3n4e" path="res://Scenes/Utility/Generation/room_banner.tscn" id="3_ol7x8"]
-[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="6_sfh5g"]
-[ext_resource type="PackedScene" uid="uid://b7dksue5eyrtg" path="res://Assets/3D/asset_scenes/planks.tscn" id="8_4wytv"]
+[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/Environment/door.tscn" id="6_sfh5g"]
+[ext_resource type="PackedScene" uid="uid://b7dksue5eyrtg" path="res://Assets/3D/asset_scenes/Environment/planks.tscn" id="8_4wytv"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvm0g"]

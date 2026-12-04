@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bo75euynb2mxf"]
+
+[ext_resource type="PackedScene" uid="uid://bti0swtfi6ag6" path="res://Assets/3D/import/Environment/dungeon_door/dungeon_door_hingeless.glb" id="1_m43d8"]
+[ext_resource type="Texture2D" uid="uid://bdtjx075xuypk" path="res://Assets/3D/import/Environment/dungeon_door/dungeon_door_dungeon_door_dungeon_door_BaseColor.png" id="1_v7x7s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rgiwu"]
+size = Vector3(1.7961175, 2.8305993, 0.14000002)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2u2jy"]
+albedo_texture = ExtResource("1_v7x7s")
+
+[node name="dungeon_door_hingeless" unique_id=823163268 instance=ExtResource("1_m43d8")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="0" unique_id=1949252427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 1.4324857, -7.450581e-09)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=940498662]
+shape = SubResource("BoxShape3D_rgiwu")
+
+[node name="dungeon_door" parent="." index="1" unique_id=1976054188]
+material_override = SubResource("StandardMaterial3D_2u2jy")

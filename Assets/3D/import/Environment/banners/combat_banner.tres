@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ctnsvimp8dmkk"]
+
+[ext_resource type="Texture2D" uid="uid://keyr88vubquc" path="res://Assets/3D/import/Environment/banners/challenge_room_banners_BaseColor.png" id="1_q3ied"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_q3ied")
+emission_enabled = true
+emission_energy_multiplier = 0.2
+emission_texture = ExtResource("1_q3ied")
+texture_filter = 2

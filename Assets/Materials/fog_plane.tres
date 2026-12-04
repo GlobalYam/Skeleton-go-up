@@ -1,6 +1,6 @@
 [gd_resource type="VisualShader" format=3 uid="uid://non6kk8fco0u"]
 
-[ext_resource type="Texture2D" uid="uid://d4efxsxyuqa3p" path="res://Assets/3D/import/fog/edges_mask.png" id="2_yyn8a"]
+[ext_resource type="Texture2D" uid="uid://d4efxsxyuqa3p" path="res://Assets/3D/import/Environment/fog/edges_mask.png" id="2_yyn8a"]
 
 [sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_1u3bq"]
 default_input_values = [0, 0.0, 1, 2.95, 2, 0.0]

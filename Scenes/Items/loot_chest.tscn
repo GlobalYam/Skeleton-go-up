@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dxkcbdj8ili5b"]
 
 [ext_resource type="Script" uid="uid://cewwmxhqjtbhh" path="res://Scripts/Items/loot_chest.gd" id="1_chest"]
-[ext_resource type="PackedScene" uid="uid://cqgs380k5cawo" path="res://Assets/3D/asset_scenes/chest.tscn" id="2_visual"]
+[ext_resource type="PackedScene" uid="uid://cqgs380k5cawo" path="res://Assets/3D/asset_scenes/Environment/chest.tscn" id="2_visual"]
 [ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="3_interact"]
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle.tscn" id="4_sparkle"]
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle_burst.tscn" id="5_burst"]

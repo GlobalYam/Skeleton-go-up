@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ldex1eclmifr"]
+
+[ext_resource type="PackedScene" uid="uid://cjij0kv7hw2i7" path="res://Assets/3D/import/Environment/pots/broken_pots_scenes/pot_03_broken.tscn" id="1_broken"]
+[ext_resource type="Script" uid="uid://1gjiejtdm88" path="res://Scripts/Characters/Props/prop_asset.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cnt8h8h1646u0" path="res://Assets/3D/import/Environment/pots/pot_v03.fbx" id="1_yi7w1"]
+[ext_resource type="Material" uid="uid://cd8tp33xstykl" path="res://Assets/3D/import/Environment/pots/pots_3_4.tres" id="2_fa5ck"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yi7w1"]
+radius = 0.010561918
+height = 0.026028354
+
+[node name="pot_v03" unique_id=617979927 instance=ExtResource("1_yi7w1")]
+script = ExtResource("1_script")
+broken_model = ExtResource("1_broken")
+
+[node name="pot_03" parent="." index="0" unique_id=678711293]
+surface_material_override/0 = ExtResource("2_fa5ck")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=2003000001]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1284433831]
+transform = Transform3D(100, 0, 0, 0, -99.99999, -1.6292068e-05, 0, 1.6292068e-05, -99.99999, 0, 1.3022, -1.5810924e-07)
+shape = SubResource("CapsuleShape3D_yi7w1")
