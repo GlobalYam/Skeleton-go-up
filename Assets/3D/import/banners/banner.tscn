@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://djfx8p1wc3f13"]
-
-[ext_resource type="PackedScene" uid="uid://b2r0qgjjuho5y" path="res://Assets/3D/import/banners/banner.glb" id="1_mtjxr"]
-
-[node name="banner" unique_id=1898102527 instance=ExtResource("1_mtjxr")]
-
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(40705137) index="0" unique_id=224572011]
-bones/0/rotation = Quaternion(0.7071068, -6.43441e-07, -6.43441e-07, 0.7071068)

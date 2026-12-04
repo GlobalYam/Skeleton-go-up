@@ -9,18 +9,18 @@
 [ext_resource type="PackedScene" uid="uid://bdkta7mif5rch" path="res://Assets/2D/decals/floor_round_plane.tscn" id="8_v2a1q"]
 [ext_resource type="PackedScene" uid="uid://drhed5mq7b0tr" path="res://Assets/3D/asset_scenes/rocks/rock_02.tscn" id="9_acyh3"]
 [ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="9_qndel"]
-[ext_resource type="PackedScene" uid="uid://20v8a3x1fco1" path="res://Assets/3D/asset_scenes/tree.tscn" id="9_r1vb4"]
+[ext_resource type="PackedScene" uid="uid://20v8a3x1fco1" path="res://Assets/3D/asset_scenes/Environment/tree.tscn" id="9_r1vb4"]
 [ext_resource type="PackedScene" uid="uid://hcosfp0i6gsb" path="res://Assets/3D/asset_scenes/rocks/rock_03.tscn" id="10_q5xk4"]
 [ext_resource type="Material" uid="uid://02nofsm2auc2" path="res://Assets/Materials/wall_tiles_gradient.tres" id="11_63a2t"]
 [ext_resource type="PackedScene" uid="uid://d3spp5sn5rr01" path="res://Assets/3D/asset_scenes/rocks/rock_09.tscn" id="11_q01mq"]
 [ext_resource type="PackedScene" uid="uid://bl7ehn7ki4r7w" path="res://Assets/3D/asset_scenes/rocks/rock_05.tscn" id="12_21pbx"]
 [ext_resource type="PackedScene" uid="uid://dx2esa1xpbhr3" path="res://Assets/3D/asset_scenes/rocks/rock_12.tscn" id="13_0eqsi"]
 [ext_resource type="Shader" uid="uid://bal0ct7pb4m15" path="res://Assets/Materials/dock_water.tres" id="13_cd1sm"]
-[ext_resource type="PackedScene" uid="uid://ckq0e1tn37omd" path="res://Assets/3D/import/Trees/tree_epic.glb" id="13_qndel"]
+[ext_resource type="PackedScene" uid="uid://ckq0e1tn37omd" path="res://Assets/3D/import/Environment/Trees/tree_epic.glb" id="13_qndel"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="14_cd1sm"]
 [ext_resource type="PackedScene" uid="uid://vubhnp3cfotl" path="res://Assets/3D/asset_scenes/rocks/rock_01.tscn" id="14_nsxp6"]
 [ext_resource type="Shader" uid="uid://37fdxwt2m53b" path="res://Scenes/sandbox/iridescent.gdshader" id="14_q5xk4"]
-[ext_resource type="Texture2D" uid="uid://cy7x1esmad235" path="res://Assets/3D/import/Trees/tree_epic_var_2_BaseColor.png" id="15_cd1sm"]
+[ext_resource type="Texture2D" uid="uid://cy7x1esmad235" path="res://Assets/3D/import/Environment/Trees/tree_epic_var_2_BaseColor.png" id="15_cd1sm"]
 [ext_resource type="PackedScene" uid="uid://bmrwuhhh34ghc" path="res://Assets/3D/asset_scenes/rocks/rock_08.tscn" id="15_lhvtg"]
 [ext_resource type="PackedScene" uid="uid://cckeefff02qba" path="res://Assets/3D/asset_scenes/rocks/rock_04.tscn" id="20_qyral"]
 [ext_resource type="PackedScene" uid="uid://deae03svv0ujv" path="res://Assets/3D/asset_scenes/rocks/rock_11.tscn" id="24_nj8gc"]
@@ -257,7 +257,7 @@ size = Vector3(59.40857, 19.365997, 63.766968)
 [node name="tree_epic" parent="." unique_id=1151430078 instance=ExtResource("13_qndel")]
 transform = Transform3D(4.053415, 0, -2.9355168, 0, 5.004741, 0, 2.9355168, 0, 4.053415, 0, 1.8760376, 0)
 
-[node name="tree_retopo" parent="tree_epic" index="0" unique_id=1501165188]
+[node name="tree_retopo" parent="tree_epic" index="0" unique_id=2103317335]
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0.26199365, -0.2867024, 0.1774714)
 material_overlay = SubResource("ShaderMaterial_q01mq")
 surface_material_override/0 = SubResource("ShaderMaterial_21pbx")

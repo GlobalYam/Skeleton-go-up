@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dfvwp5sgja8vy"]
 
-[ext_resource type="PackedScene" uid="uid://5s8fha5w8ad" path="res://Assets/3D/import/rocks/rock_10.glb" id="1_qtllc"]
+[ext_resource type="PackedScene" uid="uid://5s8fha5w8ad" path="res://Assets/3D/import/Environment/rocks/rock_10.glb" id="1_qtllc"]
 [ext_resource type="Material" uid="uid://bkcjyo7dgdrt6" path="res://Assets/Materials/Environment_Master.tres" id="2_ptti8"]
 
 [node name="rock_10" unique_id=611243668 instance=ExtResource("1_qtllc")]

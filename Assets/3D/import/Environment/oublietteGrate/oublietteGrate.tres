@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bowc5u4bgpl3r"]
+
+[ext_resource type="Texture2D" uid="uid://dof3qrtnxipcp" path="res://Assets/3D/import/Environment/oublietteGrate/oublietteGrate_Base_color.png" id="1_pwla2"]
+
+[resource]
+shading_mode = 0
+albedo_texture = ExtResource("1_pwla2")
+texture_filter = 0

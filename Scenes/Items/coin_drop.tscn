@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle.tscn" id="3_sparkle"]
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle_burst.tscn" id="4_burst"]
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/coin_pickup_ring.tscn" id="5_pickup"]
-[ext_resource type="Material" uid="uid://c2eedrwkvxhrg" path="res://Assets/3D/import/coin/Material.material" id="2_112em"]
+[ext_resource type="Material" uid="uid://c2eedrwkvxhrg" path="res://Assets/3D/import/Environment/coin/Material.material" id="2_112em"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_bipto"]
 _surfaces = [{

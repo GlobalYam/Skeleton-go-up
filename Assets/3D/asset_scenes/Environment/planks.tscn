@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b7dksue5eyrtg"]
+
+[ext_resource type="PackedScene" uid="uid://kv6gwgqitt88" path="res://Assets/3D/import/Environment/planks/planks.glb" id="1_4puvs"]
+[ext_resource type="Texture2D" uid="uid://bf18sl14went0" path="res://Assets/3D/import/Environment/planks/planks_Material_BaseColor.png" id="2_h88pk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bpvb2"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_texture = ExtResource("2_h88pk")
+texture_filter = 2
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4puvs"]
+animation = &"plank_closed"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h88pk"]
+animation = &"plank_open_anim"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2o36w"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ysuio"]
+advance_mode = 2
+advance_condition = &"clear_room"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ae80x"]
+states/End/position = Vector2(894, 105)
+states/plank_closed/node = SubResource("AnimationNodeAnimation_4puvs")
+states/plank_closed/position = Vector2(351, 105)
+states/plank_open_anim/node = SubResource("AnimationNodeAnimation_h88pk")
+states/plank_open_anim/position = Vector2(572, 115)
+transitions = ["Start", "plank_closed", SubResource("AnimationNodeStateMachineTransition_2o36w"), "plank_closed", "plank_open_anim", SubResource("AnimationNodeStateMachineTransition_ysuio")]
+graph_offset = Vector2(-55, -14)
+
+[node name="PlanksAsset" unique_id=434487202 instance=ExtResource("1_4puvs")]
+
+[node name="Skeleton3D" parent="planks" parent_id_path=PackedInt32Array(981171094) index="0" unique_id=24650535]
+bones/0/position = Vector3(0.15023467, 0.0908983, 1.1987544e-08)
+bones/0/rotation = Quaternion(-0.06454509, 0.18344489, 0.18344487, 0.96360254)
+bones/1/position = Vector3(-0.025047412, -0.21756159, -0.073144294)
+bones/1/rotation = Quaternion(-0.00083392364, -0.02886479, -0.028864792, 0.99916613)
+bones/2/position = Vector3(0.09398736, -0.64615476, -0.07314435)
+bones/2/rotation = Quaternion(-0.00019817996, 0.014076458, 0.014076458, 0.9998018)
+bones/2/scale = Vector3(1.0000001, 1, 1)
+
+[node name="planks_geo" parent="planks/Skeleton3D" index="0" unique_id=1879427444]
+surface_material_override/0 = SubResource("StandardMaterial3D_bpvb2")
+
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(778063838) index="0" unique_id=1804906881]
+root_node = NodePath("../..")
+tree_root = SubResource("AnimationNodeStateMachine_ae80x")
+anim_player = NodePath("..")
+parameters/conditions/clear_room = false
