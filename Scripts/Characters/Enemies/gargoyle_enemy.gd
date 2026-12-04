@@ -74,6 +74,7 @@ func attack(direction: Vector3) -> void:
 	fireball.global_position = muzzle.global_position
 	fireball.speed = fireball_speed
 	fireball.launch(flight_direction, stats.total.attack * (1.0 + stats.total.damage_percent / 100.0), self)
+	AudioManager.play_audio_at_location(global_position, weapon_sound)
 
 ## The gargoyle has no Weapon, so its timing stays on its stat sheet
 func get_windup_time() -> float:

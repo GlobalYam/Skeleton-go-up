@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://c8etrkunsxoor"
-path="res://.godot/imported/hubsong.wav-e28d4c2420fe358fadb7c4e0ed192b70.sample"
+uid="uid://j1d4l61mphv3"
+path="res://.godot/imported/fire.wav-e825dc2be5a8868557ffc9ebe479c998.sample"
 
 [deps]
 
-source_file="res://Assets/Audio/hubsong.wav"
-dest_files=["res://.godot/imported/hubsong.wav-e28d4c2420fe358fadb7c4e0ed192b70.sample"]
+source_file="res://Assets/Audio/fire.wav"
+dest_files=["res://.godot/imported/fire.wav-e825dc2be5a8868557ffc9ebe479c998.sample"]
 
 [params]
 

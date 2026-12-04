@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cqt1b1ywuqw5s"
-path="res://.godot/imported/lilguy_laugh.wav-f10bd900ff3ac41af8607b137eacc294.sample"
+path="res://.godot/imported/lilguy_laugh.wav-0691b75afccedb68a91596a9837e668d.sample"
 
 [deps]
 
-source_file="res://Assets/Audio/lilguy_laugh.wav"
-dest_files=["res://.godot/imported/lilguy_laugh.wav-f10bd900ff3ac41af8607b137eacc294.sample"]
+source_file="res://Assets/Audio/Enemy/LilGuy/lilguy_laugh.wav"
+dest_files=["res://.godot/imported/lilguy_laugh.wav-0691b75afccedb68a91596a9837e668d.sample"]
 
 [params]
 

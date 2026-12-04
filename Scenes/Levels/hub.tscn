@@ -32,7 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://brepq8ykkbkfl" path="res://Assets/3D/asset_scenes/treasure_room_banner.tscn" id="23_1dkmm"]
 [ext_resource type="PackedScene" uid="uid://cet5rwjm5jojl" path="res://Assets/3D/import/Gear/Weapons/morningstar.glb" id="23_qden5"]
 [ext_resource type="Script" uid="uid://n7sxfmdjji4e" path="res://Scripts/Audio/hub_audio.gd" id="25_5hh7b"]
-[ext_resource type="AudioStream" uid="uid://c8etrkunsxoor" path="res://Assets/Audio/hubsong.wav" id="25_k1wqn"]
+[ext_resource type="AudioStream" uid="uid://c8etrkunsxoor" path="res://Assets/Audio/Music/hubsong.wav" id="25_k1wqn"]
 [ext_resource type="Script" uid="uid://gfg5pqsfkdc7" path="res://Scripts/Audio/audio_manager_helper.gd" id="26_5hh7b"]
 [ext_resource type="PackedScene" uid="uid://cmot48qn1dguq" path="res://Scenes/Characters/NPC/ring_shop.tscn" id="30_rings"]
 [ext_resource type="Script" uid="uid://eu64jvd1hqw" path="res://Scripts/Utility/debug_only.gd" id="31_debug"]
