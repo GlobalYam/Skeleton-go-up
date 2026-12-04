@@ -54,9 +54,9 @@ script = ExtResource("1_equip")
 equipment_slot_type = 2
 id = "22"
 item_name = "Wizard hat"
-description = "On-attack: Your attacks become small bolts that last five times longer.
-On-hit: The bolt flies off in a random direction.
-\"The one who drew a line between madness and genious was a mad-man\""
+description = "\"The one who drew a line between madness and genious was a mad-man\""
+effects = "[color=red]On-attack[/color]: Your attacks become small bolts that last five times longer.
+[color=red]On-hit[/color]: The bolt flies off in a random direction."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackShape"), SubResource("AttackSprite"), SubResource("RandomTurn")])

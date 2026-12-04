@@ -35,8 +35,8 @@ script = ExtResource("1_equip")
 equipment_slot_type = 2
 id = "21"
 item_name = "Straw hat"
-description = "On-hit: The slower your weapon attacks, the more damage it deals. Fast weapons deal less.
-\"Take it slow, enjoy the sun\""
+description = "\"Take it slow, enjoy the sun\""
+effects = "[color=red]On-hit[/color]: The slower your weapon attacks, the more damage it deals. Fast weapons deal less."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("SlowAttackDamage")])

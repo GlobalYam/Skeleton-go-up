@@ -4,7 +4,7 @@
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_311tu"]
 [ext_resource type="Texture2D" uid="uid://ci76txdqcjx8e" path="res://Assets/3D/import/Gear/Shoes/slippers_slippers_BaseColor.png" id="3_4wy3l"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ho673"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_311tu"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_311tu")
@@ -12,5 +12,5 @@ shader_parameter/albedo_texture = ExtResource("3_4wy3l")
 
 [node name="slippers" unique_id=905700205 instance=ExtResource("1_o7rjp")]
 
-[node name="Slippers" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(878542825) index="0" unique_id=1420188867]
-material_override = SubResource("ShaderMaterial_ho673")
+[node name="Slippers" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(764747087) index="0" unique_id=2010908781]
+material_override = SubResource("ShaderMaterial_311tu")

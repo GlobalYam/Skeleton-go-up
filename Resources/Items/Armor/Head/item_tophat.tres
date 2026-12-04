@@ -44,8 +44,8 @@ script = ExtResource("3_crymg")
 equipment_slot_type = 2
 id = "24"
 item_name = "Tophat"
-description = "Projectiles live 3x as long.
-\"Very classy mr.bones\""
+description = "\"Very classy mr.bones\""
+effects = "Projectiles live 3x as long."
 model = ExtResource("2_ny53b")
 icon = ExtResource("1_xsten")
 strategies = Array[ExtResource("5_3v7or")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_7d4oj")])

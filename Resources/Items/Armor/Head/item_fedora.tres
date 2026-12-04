@@ -35,8 +35,8 @@ script = ExtResource("1_equip")
 equipment_slot_type = 2
 id = "20"
 item_name = "Fedora"
-description = "On-attack: Your attacks fly out behind you. Aim the other way.
-\"Cool guys look the other way\""
+description = "\"Cool guys look the other way\""
+effects = "[color=red]On-attack[/color]: Your attacks fly out behind you. Aim the other way."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("ReverseAttack")])

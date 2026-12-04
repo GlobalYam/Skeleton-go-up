@@ -50,8 +50,8 @@ script = ExtResource("1_equip")
 equipment_slot_type = 5
 id = "12"
 item_name = "Boots"
-description = "On-hit: Slows the enemy hit by 10% for 3 seconds. Stacks with every hit. You move a little slower.
-\"These boots were NOT made for walking\""
+description = "\"These boots were NOT made for walking\""
+effects = "[color=red]On-hit[/color]: Slows the enemy hit by 10% for 3 seconds. Stacks with every hit. You move a little slower."
 model = ExtResource("2_07wy6")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("OnHitSlow")])

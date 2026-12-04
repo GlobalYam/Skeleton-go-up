@@ -47,8 +47,7 @@ script = ExtResource("3_8hhm3")
 equipment_slot_type = 5
 id = "424"
 item_name = "slippers"
-description = "Deal more damage the faster the projectile
-\"arr\""
+description = "\"Comfy\""
 model = ExtResource("2_gkoub")
 icon = ExtResource("1_gkoub")
 strategies = Array[ExtResource("5_f6401")]([SubResource("StatBonusStrategy_stats")])

@@ -69,8 +69,8 @@ script = ExtResource("3_yok18")
 equipment_slot_type = 4
 id = "35"
 item_name = "Shorts"
-description = "On-hit: Gain 1.5 move speed for 5 seconds. Stacks with every hit.
-\"Shorts are fast\""
+description = "\"Shorts are fast\""
+effects = "[color=red]On-hit[/color]: Gain 1.5 move speed for 5 seconds. Stacks with every hit."
 model = ExtResource("2_7c7al")
 icon = ExtResource("1_7c7al")
 strategies = Array[ExtResource("5_axaj6")]([SubResource("StatBonusStrategy_stats"), SubResource("OnHitBuff_attack_speed")])

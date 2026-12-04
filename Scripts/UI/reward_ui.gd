@@ -59,6 +59,14 @@ func focus_first() -> void:
 	if not _cards.is_empty():
 		_cards[0].grab_focus_button()
 
+## Debug: rolls a fresh set of offers from the chest and redraws the cards, so loot can be
+## tested without closing the chest. Returns false when the chest has nothing to reroll
+func reroll() -> bool:
+	if chest == null or not chest.reroll():
+		return false
+	open(chest)
+	return true
+
 func _on_offer_focused(index: int) -> void:
 	if chest == null or index < 0 or index >= chest.offers.size():
 		return
@@ -96,6 +104,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventKey and event.pressed and not event.echo:
+		# Debug: R rerolls the chest's offers while the debug menu is open. The game is paused by
+		# the modal, so this cannot also trigger the player's reset key
+		if event.physical_keycode == KEY_R and DebugUI.visible:
+			if reroll():
+				DebugUI.print("Rerolled chest offers")
+			get_viewport().set_input_as_handled()
+			return
+
 		var index := -1
 		match event.keycode:
 			KEY_1:

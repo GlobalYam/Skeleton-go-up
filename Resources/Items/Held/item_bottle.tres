@@ -58,8 +58,8 @@ equipment_slot_type = 8
 visual_profile = SubResource("Resource_qj2ak")
 id = "13"
 item_name = "Bottle"
-description = "On-hit: Deal bonus damage based on the travel-speed of the attack.
-\"Only for the fastest out there\""
+description = "\"Only for the fastest out there\""
+effects = "[color=red]On-hit[/color]: Deal bonus damage based on the travel-speed of the attack."
 model = ExtResource("2_pmn4d")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("VelocityDamage_hit")])

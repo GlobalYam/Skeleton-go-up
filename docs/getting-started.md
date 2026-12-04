@@ -84,6 +84,8 @@ visible with the toggle key:
   the current session, and it can be saved).
 - Every loaded enemy checks `E` and kills itself. One press can clear the room.
 - Room and inventory messages become visible, but only for five seconds each.
+- `R` rerolls the offers in an open treasure chest's reward panel from the
+  room's loot table.
 
 These behaviours are debug-only but are present in normal builds. See
 [Known problems](known-problems.md#np-023-debug-console-cheats-ship-enabled).

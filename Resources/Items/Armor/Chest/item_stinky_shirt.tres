@@ -60,8 +60,8 @@ script = ExtResource("3_rukg1")
 equipment_slot_type = 3
 id = "30"
 item_name = "Stinky Shirt"
-description = "Gives an area that damages enemies 
-\"Go take a shower my guy\""
+description = "\"Go take a shower my guy\""
+effects = "Gives an area that damages enemies "
 model = ExtResource("2_imx3b")
 icon = ExtResource("1_imx3b")
 strategies = Array[ExtResource("5_r551b")]([SubResource("StatBonusStrategy_stats"), SubResource("KeepStinkAura")])

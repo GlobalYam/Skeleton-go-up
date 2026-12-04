@@ -17,6 +17,9 @@ var _room_picker: DebugRoomPicker
 @onready var debug_print_label: RichTextLabel = $DebugPrintLabel
 
 func _ready() -> void:
+	# The console has to work while the tree is paused too, such as over the chest reward panel, so
+	# its toggle and cheats can be used without closing the modal first
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 
 func _input(event: InputEvent) -> void:

@@ -48,8 +48,9 @@ script = ExtResource("3_q15hf")
 equipment_slot_type = 5
 id = "322"
 item_name = "Pirate shoes"
-description = "Deal more damage the faster the projectile
+description = "
 \"arr\""
+effects = "Deal more damage the faster the projectile"
 model = ExtResource("2_ksi68")
 icon = ExtResource("1_roufy")
 strategies = Array[ExtResource("5_n3cm3")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_0piau")])

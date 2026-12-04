@@ -41,8 +41,8 @@ script = ExtResource("1_equip")
 equipment_slot_type = 4
 id = "9"
 item_name = "Belt"
-description = "On-hit: The attack grows 5% bigger and lasts 0.1 seconds longer for every enemy it hits.
-\"Get ready to loosen that belt\""
+description = "\"Get ready to loosen that belt\""
+effects = "[color=red]On-hit[/color]: The attack grows 5% bigger and lasts 0.1 seconds longer for every enemy it hits."
 model = ExtResource("2_1qk7u")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackGrow_hit")])

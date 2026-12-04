@@ -405,6 +405,15 @@ When visible, `E` does two extra things:
 - Player: adds `+1` to `max_health` and prints the new total.
 - Every enemy: emits `killed` and frees itself (bypassing death state and cash).
 
+With a treasure chest's reward panel open, `R` rerolls its offers from the room's loot table and
+redraws the cards (`RewardUI.reroll()` → `LootChest.reroll()`). This only works while the debug
+console is visible. The game is paused by the modal, so `R` cannot also trigger the player's reset
+key. A chest with no source room, such as one filled by hand, rerolls the stat rolls of its current
+offers instead.
+
+`DebugUI` runs with `PROCESS_MODE_ALWAYS`, so the console can still be toggled and its keys used
+while the tree is paused (the chest panel, inventory, or pause menu).
+
 While it is visible, `+` and `-` (also on the number pad; matched by character, so any
 keyboard layout works) move the player's camera 10% closer or further along its view line,
 between 5 and 120 m (`DebugUI.zoom_camera`). Holding a key repeats. The new distance and

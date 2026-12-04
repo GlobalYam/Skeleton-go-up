@@ -307,7 +307,8 @@ func skip_room() -> void:
 		push_warning("BaseRoom: N pressed, but no door is open.")
 		_is_skipping = false
 		return
-	open.pick_random().enter()
+	var player = get_tree().get_first_node_in_group("player")
+	open.pick_random().enter(player)
 
 ## Shows the hand-placed banners under a door as the type of the room behind it
 func _show_banners(door: DoorPortal, type: RoomData.RoomType) -> void:
@@ -351,5 +352,5 @@ func _spawn_loot_chest(table: Array[ItemData]) -> void:
 
 	# setup() is deliberately called before add_child(). LootChest._ready() can then
 	# assume offers are already populated.
-	chest.setup(table, mini(table.size(), room_data.loot_choice_count))
+	chest.setup(table, room_data.loot_choice_count, room_data)
 	item_spawners[0].add_child(chest)

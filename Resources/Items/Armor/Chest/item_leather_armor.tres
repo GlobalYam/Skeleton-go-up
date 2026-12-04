@@ -35,8 +35,7 @@ script = ExtResource("3_teh40")
 equipment_slot_type = 3
 id = "31"
 item_name = "Leather Armor"
-description = "Leather armor
-\"Almost feels like skin!\""
+description = "\"Almost feels like skin!\""
 model = ExtResource("2_xyj4g")
 icon = ExtResource("1_xyj4g")
 strategies = Array[ExtResource("5_ctfsw")]([SubResource("StatBonusStrategy_stats")])

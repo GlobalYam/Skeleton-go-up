@@ -15,6 +15,10 @@ signal consumed
 
 var offers: Array[InventoryItem] = []
 var _claimed: bool = false
+## Where a debug reroll draws a fresh set of offers from. Set by whoever fills the chest
+var source_room: RoomData
+## How many offers a debug reroll asks the source room for
+var offer_count: int = 3
 
 @onready var interact_area: InteractComponent = $InteractComponent
 ## The shine of a chest that can still be opened, and what bursts out when it opens
@@ -35,7 +39,7 @@ func _ready() -> void:
 	if RunManager.last_run_cleared_boss and hub_loot_room != null:
 		var table := ItemFactory.pick_room_items(hub_loot_room, hub_loot_room.loot_choice_count)
 		if not table.is_empty():
-			setup(table, mini(table.size(), hub_loot_room.loot_choice_count))
+			setup(table, hub_loot_room.loot_choice_count, hub_loot_room)
 			return
 	_show_locked()
 	interact_area.set_deferred("monitorable", false)
@@ -67,9 +71,11 @@ func _show_locked() -> void:
 		playback.start(&"closed")
 
 
-func setup(items: Array[ItemData], count: int = 3) -> void:
+func setup(items: Array[ItemData], count: int = 3, room: RoomData = null) -> void:
 	offers.clear()
 	_claimed = false
+	source_room = room
+	offer_count = maxi(count, 1)
 
 	var seen: Dictionary = {}
 	var pool: Array[ItemData] = []
@@ -85,6 +91,26 @@ func setup(items: Array[ItemData], count: int = 3) -> void:
 		
 	# Disabled due to feedback. "too loud, does not fit"
 	#AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.CHEST_SHINE)
+
+## Debug: fills the chest with a fresh set of offers from the room it came from, so a new set of
+## items and stat rolls can be tested without reloading the level. A chest with no source room
+## rerolls the stats of what it already holds. Returns false when there is nothing to roll, such
+## as after the chest has been claimed
+func reroll() -> bool:
+	if _claimed:
+		return false
+
+	if source_room != null:
+		var table := ItemFactory.pick_room_items(source_room, offer_count)
+		if not table.is_empty():
+			setup(table, offer_count, source_room)
+			return true
+
+	if offers.is_empty():
+		return false
+	for offer in offers:
+		ItemFactory.reroll(offer)
+	return true
 
 func get_interaction_prompt() -> String:
 	if _claimed or offers.is_empty():

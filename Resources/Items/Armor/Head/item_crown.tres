@@ -35,8 +35,8 @@ script = ExtResource("1_equip")
 equipment_slot_type = 2
 id = "19"
 item_name = "Crown"
-description = "On-hit: Everything hit drops a coin.
-\"Heavy is the head that wears the crown\""
+description = "\"Heavy is the head that wears the crown\""
+effects = "[color=red]On-hit[/color]: Everything hit drops a coin."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("CashOnHit")])

@@ -66,8 +66,8 @@ script = ExtResource("3_u3hwy")
 equipment_slot_type = 2
 id = "36"
 item_name = "Farmers hat"
-description = "On-hit: grants 5% crit chance for 3 seconds
-\"Get those rice gains\""
+description = "\"Get those rice gains\""
+effects = "[color=red]On-hit[/color]: grants 5% crit chance for 3 seconds"
 model = ExtResource("2_4k0xe")
 icon = ExtResource("1_3h6hx")
 strategies = Array[ExtResource("5_ro7v4")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_3h6hx")])

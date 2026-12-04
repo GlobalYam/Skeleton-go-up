@@ -154,6 +154,7 @@ size_flags_stretch_ratio = 2.0
 theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
 theme_override_constants/line_separation = -1
 theme_override_fonts/normal_font = ExtResource("4_s8bxo")
+bbcode_enabled = true
 text = "item effects item effects item effects item effectsitem effects item effects item effects item "
 horizontal_alignment = 1
 
@@ -250,6 +251,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 theme_override_colors/default_color = Color(0.1584723, 0.15847233, 0.1584723, 1)
 theme_override_fonts/normal_font = ExtResource("4_s8bxo")
+bbcode_enabled = true
 text = "flavor text flavor text flavor text flavor text flavor text flavor text "
 scroll_active = false
 horizontal_alignment = 1
