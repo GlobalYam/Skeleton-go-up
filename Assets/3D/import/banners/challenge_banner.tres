@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bb4qk2s8pt17n"]
+
+[ext_resource type="Texture2D" uid="uid://btxnltxw1fx7r" path="res://Assets/3D/import/banners/combat_room_banner_BaseColor.png" id="1_8h18j"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_8h18j")
+emission_enabled = true
+emission_energy_multiplier = 0.2
+emission_texture = ExtResource("1_8h18j")
+texture_filter = 2

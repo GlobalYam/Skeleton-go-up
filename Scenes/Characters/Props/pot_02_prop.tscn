@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://kunqnjutlnw1"]
 
 [ext_resource type="PackedScene" uid="uid://bj8kbx1uekhbw" path="res://Scenes/Characters/Props/prop_base.tscn" id="1_base"]
-[ext_resource type="PackedScene" uid="uid://h1uq2jhd0gae" path="res://Assets/3D/asset_scenes/Environment/pot_02.tscn" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://h1uq2jhd0gae" path="res://Assets/3D/asset_scenes/pot_02.tscn" id="2_model"]
 [ext_resource type="Resource" uid="uid://dqa1eu6xw667d" path="res://Resources/Props/pot_stats.tres" id="3_stats"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pot"]

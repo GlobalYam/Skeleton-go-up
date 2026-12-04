@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bdxt80eqe67kq"]
 
 [ext_resource type="PackedScene" uid="uid://bj8kbx1uekhbw" path="res://Scenes/Characters/Props/prop_base.tscn" id="1_base"]
-[ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/Environment/target_dummy.tscn" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://bvlqtf8t3nxoc" path="res://Assets/3D/asset_scenes/target_dummy.tscn" id="2_model"]
 [ext_resource type="Resource" path="res://Resources/Props/training_dummy_stats.tres" id="3_stats"]
 [ext_resource type="Script" uid="uid://0vunjcqm2ys1" path="res://Scripts/Characters/Props/prop_animation.gd" id="4_anim"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="5_hu5fl"]

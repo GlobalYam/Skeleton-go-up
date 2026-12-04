@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dss22i0rugtre" path="res://Scripts/Utility/Generation/door_portal.gd" id="1_8a4dt"]
 [ext_resource type="PackedScene" uid="uid://csdd8xphk7v18" path="res://Scenes/Utility/Generation/door_bars.tscn" id="2_ie417"]
-[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/Environment/door.tscn" id="3_j4sso"]
+[ext_resource type="PackedScene" uid="uid://e2ns3r2tf44e" path="res://Assets/3D/asset_scenes/door.tscn" id="3_j4sso"]
 [ext_resource type="Texture2D" uid="uid://br20mh1nybha0" path="res://Assets/2D/debug/door_plane.png" id="4_uud40"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_door"]

@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://0kbdtd24bev4"]
 
-[ext_resource type="Texture2D" uid="uid://w2uj1fhh2q5u" path="res://Assets/3D/import/Environment/Diningset/diningset2_BaseColor.png" id="1_mtw5f"]
+[ext_resource type="Texture2D" uid="uid://w2uj1fhh2q5u" path="res://Assets/3D/import/Diningset/diningset2_BaseColor.png" id="1_mtw5f"]
 
 [resource]
 transparency = 2

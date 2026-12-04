@@ -1,8 +1,8 @@
 [gd_resource type="VisualShader" format=3 uid="uid://bal0ct7pb4m15"]
 
-[ext_resource type="Texture2D" uid="uid://kk5w5ad8jqph" path="res://Assets/3D/import/Environment/water_shader/flowmap.png" id="2_mfa4l"]
-[ext_resource type="Texture2D" uid="uid://c1fuwcrrcjkrk" path="res://Assets/3D/import/Environment/water_shader/noise_clouds.png" id="3_mfa4l"]
-[ext_resource type="Texture2D" uid="uid://b3dryjfatmojw" path="res://Assets/3D/import/Environment/water_shader/placeholder_water_c.png" id="4_7q1u5"]
+[ext_resource type="Texture2D" uid="uid://kk5w5ad8jqph" path="res://Assets/3D/import/water_shader/flowmap.png" id="2_mfa4l"]
+[ext_resource type="Texture2D" uid="uid://c1fuwcrrcjkrk" path="res://Assets/3D/import/water_shader/noise_clouds.png" id="3_mfa4l"]
+[ext_resource type="Texture2D" uid="uid://b3dryjfatmojw" path="res://Assets/3D/import/water_shader/placeholder_water_c.png" id="4_7q1u5"]
 
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_g4l20"]
 texture = ExtResource("2_mfa4l")

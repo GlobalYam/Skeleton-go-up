@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://5dtfjrd0r5cp"]
+
+[ext_resource type="PackedScene" uid="uid://bet8k1k6cqjyv" path="res://Assets/3D/import/rampart/rampart_wall.glb" id="1_6wnft"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="2_ukgfh"]
+
+[node name="rampart_wall" unique_id=950236552 instance=ExtResource("1_6wnft")]
+
+[node name="bttlement_wall" parent="." index="0" unique_id=1782883091]
+material_override = ExtResource("2_ukgfh")

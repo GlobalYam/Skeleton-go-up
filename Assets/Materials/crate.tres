@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://b5aef7xmck3n3"]
 
-[ext_resource type="Texture2D" uid="uid://bvsbdvqqokwax" path="res://Assets/3D/import/Environment/crate/Crate_BaseColor.png" id="1_eilm1"]
+[ext_resource type="Texture2D" uid="uid://bvsbdvqqokwax" path="res://Assets/3D/import/crate/Crate_BaseColor.png" id="1_eilm1"]
 
 [resource]
 resource_name = "Gargoyle"

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d2nltjg20fjik"]
+
+[ext_resource type="PackedScene" uid="uid://302jfnulwbey" path="res://Assets/3D/import/bone_assets/skeleton_pose1.fbx" id="1_7m577"]
+[ext_resource type="Material" uid="uid://cssboxinno8cx" path="res://Assets/Skeleton/skeleton_broken/skeleton_broken.tres" id="2_ghhpa"]
+
+[node name="skeleton_pose1" unique_id=1839384993 instance=ExtResource("1_7m577")]
+
+[node name="Skelepro" parent="." index="0" unique_id=1474420562]
+material_override = ExtResource("2_ghhpa")

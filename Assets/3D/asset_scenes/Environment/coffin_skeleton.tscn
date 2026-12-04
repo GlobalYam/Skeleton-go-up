@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://p7x5itukbhq6"]
-
-[ext_resource type="PackedScene" uid="uid://c2wxwlyg37r1a" path="res://Assets/3D/import/Environment/bone_assets/coffin_skeleton.glb" id="1_pg8rn"]
-[ext_resource type="Material" uid="uid://cssboxinno8cx" path="res://Assets/Skeleton/skeleton_broken/skeleton_broken.tres" id="2_ho3b6"]
-
-[node name="coffin_skeleton" unique_id=1286795021 instance=ExtResource("1_pg8rn")]
-
-[node name="Skelepro" parent="." index="0" unique_id=1216080936]
-material_override = ExtResource("2_ho3b6")

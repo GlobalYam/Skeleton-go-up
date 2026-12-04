@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://bblnm2x1ovfo2"]
-
-[ext_resource type="PackedScene" uid="uid://bowsbc73bhi6l" path="res://Assets/3D/import/Environment/chains/chain_wall_holder.glb" id="1_in2gr"]
-
-[node name="chain_wall_holder" unique_id=244193373 instance=ExtResource("1_in2gr")]

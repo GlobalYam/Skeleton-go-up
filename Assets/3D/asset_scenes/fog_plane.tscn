@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c60g0kubiivkb"]
+
+[ext_resource type="PackedScene" uid="uid://c084fits1x00j" path="res://Assets/3D/import/fog/fog_plane.fbx" id="1_wojk5"]
+[ext_resource type="Shader" uid="uid://non6kk8fco0u" path="res://Assets/Materials/fog_plane.tres" id="2_8tj1n"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wojk5"]
+render_priority = 10
+shader = ExtResource("2_8tj1n")
+shader_parameter/ColorParameter = Color(0.6706891, 0.67068964, 0.67068905, 1)
+
+[node name="fog_plane" unique_id=837475757 instance=ExtResource("1_wojk5")]
+
+[node name="Plane_001" parent="." index="0" unique_id=1704611816]
+material_override = SubResource("ShaderMaterial_wojk5")
+transparency = 0.44
+lod_bias = 10.0

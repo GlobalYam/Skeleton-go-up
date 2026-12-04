@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://chryc7dp0cbnm"]
+
+[ext_resource type="PackedScene" uid="uid://bslb7rb048rgk" path="res://Assets/3D/import/crate/crate.glb" id="1_bnaf0"]
+[ext_resource type="Material" uid="uid://b5aef7xmck3n3" path="res://Assets/Materials/crate.tres" id="2_xb6kf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xb6kf"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[node name="crate" unique_id=1808162266 instance=ExtResource("1_bnaf0")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="0" unique_id=71151222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=2143040750]
+shape = SubResource("BoxShape3D_xb6kf")
+
+[node name="Crate" parent="." index="1" unique_id=287412680]
+surface_material_override/0 = ExtResource("2_xb6kf")

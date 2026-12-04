@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://euwtjx25a757"]
+
+[ext_resource type="PackedScene" uid="uid://ceo5upd2lqrxc" path="res://Assets/3D/import/banners/banner_rod.fbx" id="1_s1qre"]
+[ext_resource type="Texture2D" uid="uid://dhedcaww7mx0a" path="res://Assets/3D/import/banners/banner_rod_DefaultMaterial_BaseColor.png" id="2_m81cc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jptg"]
+shading_mode = 0
+albedo_texture = ExtResource("2_m81cc")
+texture_filter = 2
+
+[node name="banner_rod" unique_id=1153747556 instance=ExtResource("1_s1qre")]
+
+[node name="Cube" parent="." index="0" unique_id=1562715370]
+surface_material_override/0 = SubResource("StandardMaterial3D_8jptg")

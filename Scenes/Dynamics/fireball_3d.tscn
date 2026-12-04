@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cbmgjf1ldh8pa"]
 
 [ext_resource type="Script" uid="uid://dfn2aokcqjxmk" path="res://Scripts/Combat/fireball_3d.gd" id="1_fireball"]
-[ext_resource type="ArrayMesh" uid="uid://c0gqaplsjdplm" path="res://Assets/3D/import/Environment/fireball/fireball_meshobj.obj" id="2_flame"]
-[ext_resource type="Shader" uid="uid://cswxldyo2itg4" path="res://Assets/3D/import/Environment/fireball/fireball_shader.tres" id="3_shader"]
+[ext_resource type="ArrayMesh" uid="uid://c0gqaplsjdplm" path="res://Assets/3D/import/fireball/fireball_meshobj.obj" id="2_flame"]
+[ext_resource type="Shader" uid="uid://cswxldyo2itg4" path="res://Assets/3D/import/fireball/fireball_shader.tres" id="3_shader"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_flame"]
 render_priority = 5

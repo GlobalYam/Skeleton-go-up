@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://e2ns3r2tf44e"]
+
+[ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/arch.tscn" id="1_ao6xv"]
+[ext_resource type="Material" uid="uid://d2oqro40vur4n" path="res://Assets/Materials/door.tres" id="2_24jfw"]
+[ext_resource type="Material" uid="uid://dl3q1dtg0ytuq" path="res://Assets/Materials/floor_tiles_door.tres" id="3_45suh"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_akqfp"]
+size = Vector3(2.3457031, 0.24316406, 1.668457)
+
+[node name="DoorAsset" type="Node3D" unique_id=1838685819]
+
+[node name="Arch" parent="." unique_id=1690111666 instance=ExtResource("1_ao6xv")]
+
+[node name="portal" type="MeshInstance3D" parent="." unique_id=961733434]
+transform = Transform3D(0.6488589, 0, 0, 0, -4.371139e-08, -1.1418431, 0, 1, -4.9911545e-08, 0, 1.141853, 0.27571058)
+material_override = ExtResource("2_24jfw")
+transparency = 1.0
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ae80x")
+
+[node name="box_placeholder" type="MeshInstance3D" parent="." unique_id=1560713230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0, -0.11974013, -2.9440403)
+material_override = ExtResource("3_45suh")
+mesh = SubResource("BoxMesh_akqfp")
+
+[node name="box_placeholder3" type="MeshInstance3D" parent="." unique_id=1359944261]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 4.7543793, 0.786, 1.117, -3.8631968)
+material_override = ExtResource("3_45suh")
+mesh = SubResource("BoxMesh_akqfp")
+
+[node name="box_placeholder5" type="MeshInstance3D" parent="." unique_id=857798699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.7543793, 0.07881814, 2.3859448, -3.8631968)
+material_override = ExtResource("3_45suh")
+mesh = SubResource("BoxMesh_akqfp")
+
+[node name="box_placeholder4" type="MeshInstance3D" parent="." unique_id=1745871079]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 4.7543793, -0.786, 1.117, -3.8634658)
+material_override = ExtResource("3_45suh")
+mesh = SubResource("BoxMesh_akqfp")

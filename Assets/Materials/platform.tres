@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://bces57prf70t3"]
 
-[ext_resource type="Texture2D" uid="uid://dt6m7apbr06ja" path="res://Assets/3D/import/Environment/platform/platform_DefaultMaterial_BaseColor.png" id="1_ocus4"]
+[ext_resource type="Texture2D" uid="uid://dt6m7apbr06ja" path="res://Assets/3D/import/platform/platform_DefaultMaterial_BaseColor.png" id="1_ocus4"]
 
 [resource]
 diffuse_mode = 3
