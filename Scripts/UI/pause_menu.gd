@@ -24,7 +24,9 @@ func _ready() -> void:
 	button_container.show()
 	hud = get_parent().get_node_or_null("HUD")
 	InputManager.device_changed.connect(_on_device_changed)
-	get_tree().paused = false
+	# Do not cancel the game-start loading screen's pause. It unpauses when it is done.
+	if not LoadingScreen.is_loading():
+		get_tree().paused = false
 
 func toggle_pause():
 	visible = !visible

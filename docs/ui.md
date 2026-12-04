@@ -1,9 +1,10 @@
 # UI and interaction
 
 The UI is a single always-processing `GameUI` overlay owned by the player
-scene. It contains the HUD, inventory, treasure chest selection, pause menu,
-dialogue box, and tooltips. The main menu is separate. Interaction uses an
-`Area3D` pair for pickups, treasure chests, and the shopkeeper.
+scene. It contains the HUD, inventory/equipment screen, chest reward panel,
+pause menu, settings, dialogue box, shop/ring/weapon panels, and tooltips. The
+main menu is separate. Interaction uses an `Area3D` pair for pickups, treasure
+chests, the shopkeeper, and other interactables.
 
 This page describes the current UI, including the parts that are placeholders or
 unreachable. The inventory data model is in [Inventory](inventory.md); pausing
@@ -16,24 +17,31 @@ and save behaviour are in [Save and stats](save-and-stats.md).
 | Scene | Script | Process mode | Role |
 | --- | --- | --- | --- |
 | `Scenes/UI/main_menu.tscn` | `main_menu.gd` | default | Main scene |
-| `Scenes/UI/loading_screen.tscn` | `loading_screen.gd` | **Always** (`process_mode = 3`) | Game-start loading overlay and effect warmup |
-| `Scenes/UI/game_ui.tscn` | `game_ui.gd` | **Always** (`process_mode = 3`) | Overlay root |
-| `Scenes/UI/hud.tscn` | `hud.gd` | inherits Always | Health, cash, interaction icon and prompt |
-| `Scenes/UI/inventory_panel.tscn` | `inventory_panel.gd` | inherits Always | Equipment, bag, stat sheet |
-| `Scenes/UI/pause_menu.tscn` | `pause_menu.gd` | **Always** (`process_mode = 3`) | Pause, settings stub, quit |
-| `Scenes/UI/item_tooltip.tscn` | `item_tooltip.gd` | inherits Always | Item details |
-| `Scenes/UI/slot_widget.tscn` | `slot_widget.gd` | inherits Always | One inventory slot |
-| `Scenes/UI/chest_panel.tscn` | `chest_panel.gd` | inherits Always | Treasure chest choices and item comparison |
-| `Scenes/UI/item_comparison_view.tscn` | `item_comparison_view.gd` | inherits Always | Candidate item preview in chest UI |
+| `Scenes/UI/loading_screen.tscn` | `loading_screen.gd` | **Always** (`process_mode = 3`) | Autoload game-start loading overlay and effect warmup |
+| `Scenes/UI/game_ui.tscn` | `game_ui.gd` | **Always** (`process_mode = 3`) | Overlay root and modal owner |
+| `Scenes/UI/hud.tscn` | `hud.gd` | inherits Always | Health, cash, floor/room, interaction prompt and crosshair |
+| `Scenes/UI/inventory_UI.tscn` | `inventory_panel.gd` | inherits Always | Character preview, selected equipment, stat sheet |
+| `Scenes/UI/settings_panel.tscn` | `settings_panel.gd` | **Always** (set in `_ready()`) | Audio and graphics settings, used by both menus |
+| `Scenes/UI/pause_menu.tscn` | `pause_menu.gd` | **Always** (`process_mode = 3`) | Pause, settings, quit |
+| `Scenes/UI/item_tooltip.tscn` | `item_tooltip.gd` | inherits Always | Item details, used inside comparison views |
+| `Scenes/UI/item_comparison_view.tscn` | `item_comparison_view.gd` | inherits Always | Candidate item beside the equipped item |
+| `Scenes/UI/reward_ui.tscn` | `reward_ui.gd` | inherits Always | Treasure chest reward cards |
+| `Scenes/UI/reward_card.tscn` | `reward_card.gd` | inherits Always | One reward card, model preview, and equipped comparison |
 | `Scenes/UI/shop_panel.tscn` | `shop_panel.gd` | inherits Always | Hub stock, purchases, cash, and item comparison |
-| `Scenes/UI/interaction_prompt.tscn` | HUD child | inherits Always | Contextual action text and key hint |
-| `Scenes/Utility/debug_ui.tscn` | `debug_ui.gd` | autoload | Hidden log overlay |
+| `Scenes/UI/ring_shop_panel.tscn` | `ring_shop_panel.gd` | inherits Always | Hub ring purchases, upgrades, and loadout |
+| `Scenes/UI/weapon_rack_panel.tscn` | `weapon_rack_panel.gd` | inherits Always | Hub weapon unlocks and loadout |
+| `Scenes/UI/interaction_prompt.tscn` | HUD child (`interaction_prompt.gd`) | inherits Always | Contextual action text, key hint, and item comparison |
+| `Scenes/Utility/debug_ui.tscn` | `debug_ui.gd` | autoload | Hidden log overlay and debug keys |
 | `Scenes/Components/interact_component.tscn` | `interact_component.gd` | default | Interactable area |
 | `Scenes/Components/player_interact_component.tscn` | `player_interact_component.gd` | default | Player detector |
 
 `GameUI` is a full-rect `Control` and is part of `skellington.tscn`. The pause
 menu and inventory remain responsive while the tree is paused because their
 process mode is `Always`.
+
+`Scenes/UI/inventory_panel.tscn`, `Scenes/UI/chest_panel.tscn`, and
+`Scenes/UI/slot_widget.tscn` still exist, but nothing in the current game
+instantiates them. They are legacy versions of the inventory/chest UI.
 
 ---
 
@@ -43,23 +51,23 @@ process mode is `Always`.
 small 3D showcase:
 
 - `Background` holds a `SubViewportContainer` → `SubViewport` (1152×648,
-  update mode `Always`) with a `Camera3D` at `z ≈ 7.38`.
+  update mode `Always`) with an orthographic `Camera3D` at `z ≈ 7.89`.
 - `WorldEnvironment` and the rotating `skeleton` instance are siblings of the
-  `SubViewport`, not children of it. The camera is scoped to the viewport, so
-  the effect works because the menu contains no other camera. Adding another
-  camera to this scene will change what is shown.
+  `SubViewport` under `Background`, not children of it. The camera is scoped to
+  the viewport, so the effect works because the menu contains no other camera.
+  Adding another camera to this scene will change what is shown.
 - `_ready()` creates an infinite tween that rotates the skeleton a full turn
   every 4 seconds.
 - `_ready()` also prints a hardcoded developer save path:
-  `Save file location for kasper: /home/kasper/.local/share/godot/...`. See
-  [NP-046](known-problems.md#np-046-main-menu-prints-a-hardcoded-developer-save-path).
+  `Save file location for kasper: /home/kasper/.local/share/godot/app_userdata/NumbersGoUp/`.
+  See [NP-046](known-problems.md#np-046-main-menu-prints-a-hardcoded-developer-save-path).
 
 Buttons:
 
 | Button | Behaviour |
 | --- | --- |
 | **Play Game** | `await LoadingScreen.load_game(game)` → warms effects, then `game_manager.tscn` |
-| **Settings** | Logs `No Settings Yet` to `DebugUI`; no screen opens |
+| **Settings** | Opens the shared `SettingsPanel` and hides the menu buttons |
 | **Quit** | `get_tree().quit()` |
 
 There is no **Continue**, **Load**, **New Game**, or slot picker. The game
@@ -67,7 +75,8 @@ scene always loads the single save slot when it starts. See
 [NP-027](known-problems.md#np-027-one-hardcoded-save-slot-and-no-load-option).
 
 The title is a `RichTextLabel` using `[rainbow][wave]Skeleton Go UP!!!!`.
-All button signals are connected in the scene file.
+All button signals are connected in the scene file. Closing settings restores
+the menu, and the controller gets focus back on the Settings button.
 
 ---
 
@@ -76,8 +85,9 @@ All button signals are connected in the scene file.
 `Scenes/UI/loading_screen.tscn` is the `LoadingScreen` autoload. It is hidden
 except while starting the game from the main menu.
 
-- It pauses the tree, shows a full-screen black `Backdrop` with a progress bar,
-  and loads the game scene (threaded if it is not already cached).
+- It pauses the tree, shows a full-screen black `Backdrop` with the title, status
+  label, and progress bar, and loads the game scene (threaded if it is not
+  already cached).
 - It instantiates every scene in `Scripts/Effects/effect_catalog.gd` once under
   a hidden, non-processing `Node3D`, four at a time, for one frame. This covers
   the death burst, sparkles, crackle trails, crit effect, fireball, damage
@@ -85,7 +95,7 @@ except while starting the game from the main menu.
   the enemy scenes that `BaseRoom` spawns.
 - It also instantiates each distinct `ItemData.model` and equipment
   `visual_profile.visual_scene`, unless `warm_item_models` is off.
-- It then unpauses, fades the overlay out, and lets the game run.
+- It then unpauses, fades the overlay out over 0.25 s, and lets the game run.
 - If loading fails it unpauses and hides, leaving the main menu in place.
 
 The purpose is to move first-use resource loads, material setup and rendering
@@ -97,52 +107,59 @@ still use `TransitionScreen`.
 
 ## HUD
 
-`HUD` is a full-rect `Control` under `GameUI`.
+`HUD` is a full-rect `Control` under `GameUI`. It also shows the current floor
+and room.
 
 ### Health bar
 
-`Scenes/UI/Health_bar.tscn` is instanced as `HealthBar` under
-`HealthContainer/HealthHbox`. It is a `SegmentedHealthBar` (see
-`Scenes/UI/health_bar.gd`).
+The health bar is built by `hud.gd`; there is no `Health_bar.tscn`,
+`health_bar.gd`, or `SegmentedHealthBar` any more.
 
-- Redrawn on `HealthComponent.health_changed(current, max_health)`.
-- One segment per HP (`hp_per_segment = 1`).
-- Bone icons from `Healt_points_full_bone.png` form the first and last health
-  caps; the middle cells are normal segments. The right bone switches to
-  `Healt_points_half_bone.png` whenever health is below max; at 0 HP both bones
-  are broken.
-- The bar grows one cell width per HP until 15 HP, reaching about half the
-  viewport width. Above 15 HP the length stays fixed and the extra HP becomes
-  more cells inside the same length.
-- The red fill runs halfway into each bone cap. At full HP it reaches the
-  centre of the right bone; below full HP it stops at the last filled cell, and
-  the broken right bone signals the missing health.
-- There is no separate rounded end cap, so one point of damage empties exactly
-  one cell (the last middle cell or the right bone cap).
-- `HUD._bar_width()` implements that growth. `HUD._refresh_bar_geometry()` also
-  lowers `cap_left` when the cells get narrow, so the NinePatch pieces do not
-  overlap.
-- Width is recalculated when the viewport resizes.
-- The fill slides to a new value over `drain_time` (0.5 s in the scene).
-- `HealthComponent` clamps health to a lower max, but equipping a health item
-  does not heal. See
+- `HealthContainer/HealthHbox/HealthBarSegments` is an `HBoxContainer` filled at
+  runtime with instances of `Scenes/UI/health_bar_segment.tscn`.
+- `HealthBarEnd` is a separate end piece with its own fill. Together there is one
+  normal segment for every point of max health except the last, plus the end
+  piece for the last point. At 6 max HP that is five segments and one end piece.
+- `_sync_segment_count(maximum)` creates or removes segments only when max
+  health changes. `_apply_health_fill()` fills each segment's `Fill` child by
+  `_shown_health - segment_index`, clamped to 0–1. The end fill uses
+  `_shown_health - segment_count`.
+- Each segment is a 64×64 NinePatch with its fill offset 6 px into the segment,
+  so a filled point reaches into the next piece. A `HealthContainer` bone
+  `TextureRect` is the static left cap; `segments_end.png`/`red_end.png` make
+  the right cap.
+- `HealthComponent.health_changed(current, max_health)` drives the redraw.
+- The first value snaps, so loading a save does not animate up from empty. Later
+  values slide over `fill_animation_time`, which is **0.12 s** in `hud.tscn`
+  (the script export default is 0.35).
+- There is no width cap. High max health can make the bar wider than the screen;
+  see [NP-067](known-problems.md#np-067-the-health-bar-has-no-width-limit).
+- `HealthComponent` clamps health when max health falls, but equipping a health
+  item does not heal. See
   [NP-031](known-problems.md#np-031-changing-max-health-does-not-heal).
 
-### Cash and interaction
+### Cash, floor, room, and interaction
 
-- `CashLabel` displays `Cash: %d`. The target behavior is to refresh from
-  `player.get_cash()` from the existing `cash_changed` signal, so the HUD keeps
-  no cash value of its own. The current source still reads `player.cash`, which
-  is part of the cash ownership regression and stops player startup.
-- `InteractIcon` is a centered prompt at the bottom of the screen. It is shown
-  when the player detector enters an `InteractComponent` and hidden after
-  interaction or exit.
-- The HUD has no enemy health bar, objective text, depth indicator, minimap, or
-  damage numbers.
+- `CashLabel` displays `Cash: %d` from `player.get_cash()`. It refreshes from
+  `player.cash_changed`, so the HUD keeps no cash value of its own.
+- `FloorLabel` displays `Floor: %d` from `RunManager.current_floor`.
+- `RoomLabel` displays `Room: depth/rooms_per_floor`, `Room: Treasure` for a
+  treasure room, or `Room: Skelly's Grave` before a run room is loaded. It is a
+  depth readout, not a count of rooms entered, so an elite skip can show room 4
+  as the second room of a floor.
+- `InteractionPrompt` is a centred panel at the bottom of the screen. It shows
+  the target's prompt and the mapped interact glyph. When the target supplies an
+  `InventoryItem`, it also shows an `ItemComparisonView` preview (new item vs.
+  equipped).
+- `InteractIcon` still exists in the HUD, but the pickup/chest/shopkeeper flow
+  uses the text prompt rather than this icon.
+- The HUD has no enemy health bar, objective text, minimap, or damage numbers.
+  Floor/room labels are the only run progress display.
 
 `HUD._ready()` gets the first node in the `player` group, awaits `player.ready`
-if necessary, then takes `player.stats` and connects `changed`. This ordering is
-why the HUD sees the stats that were loaded by the player's `_ready()`.
+if necessary, then takes `player.stats`, `player.health`, and
+`player.inventory_manager`. It connects `cash_changed`, `health_changed`,
+`RunManager.floor_changed`, and `RunManager.room_change_requested`.
 
 `GameUI` toggles the HUD when the pause menu opens or resumes, so the HUD is
 hidden behind the pause overlay.
@@ -151,131 +168,131 @@ hidden behind the pause overlay.
 
 ## Inventory panel
 
-`InventoryPanel` is hidden at startup and covers the screen with a dim
-background when open. It pauses the tree while visible.
+`InventoryPanel` in `Scenes/UI/inventory_UI.tscn` is hidden at startup. It covers
+most of the screen with a dim, animated background when open. `GameUI` opens it
+as a modal and pauses the tree.
 
 ### Layout
 
 | Area | Contents |
 | --- | --- |
-| Left gear grid | Two filler panels and the **Hand** slot |
-| Center gear grid | **Head**, **Chest**, **Legs**, **Shoes** |
-| Right gear grid | Filler and **Ring 1**, **Ring 2** |
-| Bag | 16 slots in a 4-column grid |
-| Capacity label | `used : max` slot count, not quantity |
-| Stat sheet | "MR Skeletlington" and rows for the original ten stats |
-| Loadout label | Present but never written |
-| Sort button | Present but `visible = false` and unconnected |
-| Tooltip | Floating item panel |
+| Left column | A 3D preview of the player model with clickable body parts |
+| Centre column | **SelectedGearStats**: selected part, equipped item, item list, effects, description, and **Drop** |
+| Right column | **Stats**: health, cash, and the live stat rows |
+| Hidden legacy controls | `Equip`/`Unequip` buttons, live-model toggle, and old bag/sheet nodes |
 
-The visible gear slots are the seven entries in `InventoryManager.equipment`:
-Hand, Head, Chest, Legs, Shoes, Ring 1, Ring 2. `NONE` is not shown.
+There is **no bag grid** in the current screen, and `InventoryManager` has
+`backpack_enabled = false`. A picked-up item therefore equips directly into its
+slot; if the slot is occupied, the old item is dropped back into the world.
+Items that are not equippable are rejected. The `storage` array and its 16 slots
+still exist in the manager, but no current UI exposes them.
 
-The stat sheet contains nodes for the original ten `CharacterStats` keys.
-`CharacterStats.stat_names()` now also returns `stance`, `windup_time`, and
-`recovery_time`; those have no sheet nodes, and `InventoryPanel` skips keys
-without a matching node. **Iframes** and **Lifesteal** rows are
-`visible = false`, although the script still updates their labels. The other
-eight original rows are visible. The sheet shows `stats.total` and the bonus
-from `stats.get_bonus(key)` in green when it is non-zero.
+The equipped parts are the main hand, off-hand, head (a stack of hats), chest,
+legs, and shoes. Rings are not part of this panel: they live in the hub ring
+shop and `RingComponent`. `Scenes/UI/inventory_panel.tscn` still contains the
+old gear grid, bag, capacity label, Loadout label, and hidden Sort button, but
+that scene is not used by `game_ui.tscn`.
 
-`Loadout`, the hidden `Sort` button, and the cooldown overlay on slots are dead
-paths in the current build. See
-[NP-045](known-problems.md#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code).
+The stat sheet uses `PlayerStatsPanel.SHOWN_STATS`: max health, move speed,
+attack, strength, attack speed, attack velocity, attack size, crit chance, and
+cash gain, plus Health and Cash lines. It omits defence, crit multiplier,
+i-frames, life steal, stance, windup, and recovery. For max health, move speed,
+attack size, and crit chance it shows the total and the item bonus in
+parentheses. Attack is shown as the bonus only; attack speed is a percentage;
+attack size is shown as `xN`.
 
 ### Opening and closing
 
-`GameUI._unhandled_input()` handles `toggle_inventory` (`Tab` or `I`):
+`GameUI._input()` handles `toggle_inventory` (`Tab` or `I`):
 
-- If the panel is visible, hide it and set `paused = false`.
-- Otherwise show it and set `paused = true`.
+- If the panel is visible, hide it and clear the modal pause.
+- Otherwise, if no other modal or the pause menu is open, show it and pause the
+  tree.
 
 `GameUI` has `process_mode = Always`, so this input continues to work while the
-tree is paused. The inventory panel itself can be used while paused.
+tree is paused. `Esc`/`ui_cancel` closes the inventory before it can open the
+pause menu. There is no close button in the panel; `Tab`, `I`, and `Esc` are the
+ways out.
 
-There is no close button in the panel. `Tab`, `I`, and leaving the game scene
-are the ways out.
+The old pause/inventory desynchronisation is fixed: `GameUI` owns one
+`_active_modal`, refuses to open a modal while the pause menu is visible, and
+closes the active modal before handling pause. See the archived
+[NP-005](known-problems.md#np-005-pause-and-inventory-overlays-can-desynchronise).
 
-### Mouse actions
+### Mouse and controller actions
 
 | Action | Where | Result |
 | --- | --- | --- |
-| LMB | Bag item | Equip to the first valid slot (rings: Ring 1, then Ring 2, then Ring 1) |
-| LMB | Equipped item | Unequip to the first empty bag slot |
-| RMB | Bag item | Drop one pickup in front of the player |
-| RMB | Equipped item | **Nothing**; gear slots do not connect the signal |
-| Drag | Bag ↔ bag | Exchange the two slots |
-| Drag | Bag ↔ gear | **Nothing**; gear slots have no drop handler |
-| Drag | Gear ↔ bag | **Nothing**; gear slots never start the drop path |
+| LMB | Body part in the 3D preview | Selects that part and opens it in the equipment panel |
+| RMB drag | 3D preview | Rotates the preview horizontally |
+| LMB | Item list row | Selects the item shown in the equipment panel |
+| LMB | **Drop** | Drops the shown item as a pickup in front of the player |
+| Controller right stick | 3D preview | Rotates the preview |
+| Controller shoulder buttons | Anywhere in the panel | Cycles Hand, Off-hand, Head, Chest, Legs, Shoes |
+| Controller A / Cross | Item list focused | Drops the selected item |
+| Controller B / Circle | Anywhere in the panel | Closes the panel |
 
-The tooltip advertises `LMB Equip`, `LMB Unequip`, and `Drag Move`. It does not
-mention right-click dropping. Drag-and-drop is therefore only reliable between
-bag slots; use left click for equipment. See
-[NP-021](known-problems.md#np-021-inventory-drag-and-drop-is-incomplete).
-
-If an equip or unequip fails because the bag is full, the inventory emits
-`inventory_rejected`, and the panel writes the reason to `DebugUI`. The normal
-UI does not show an error. A full pickup is handled by `ItemPickup` and also
-only writes to the debug log. See
-[NP-032](known-problems.md#np-032-inventory-feedback-is-hidden-in-the-debug-console).
+There is no bag-to-gear or gear-to-bag drag and drop; the old slot widgets are
+not used. The equipment panel's `Equip` and `Unequip` buttons are present in the
+scene but hidden, and `_on_equip_button_pressed()` is a no-op. Item changes are
+handled by equipping on pickup and by the **Drop** action.
 
 ### Slot appearance
 
-Each `SlotWidget` draws:
-
-- a dark panel with a border;
-- the item icon, if any;
-- a quantity label when `quantity > 1`;
-- a placeholder label when empty;
-- a crimson border when occupied, grey when empty, gold while a valid drag is
-  hovering;
-- an optional cooldown overlay.
-
-Cooldown rendering exists, but no item currently calls `start_cooldown()`, and
-the overlay's total duration is a fixed 1.0 s unrelated to any item. It never
-appears in normal play.
+There are no inventory slot widgets in the current screen. The 3D preview draws
+corner brackets around the hovered part (cyan) and the selected part (black),
+and hides that selection when the panel closes. `SlotWidget` and its crimson
+occupied/grey empty/gold drag-hover styling belong to the unused
+`inventory_panel.tscn` and are not part of normal play.
 
 ### Tooltip
 
-`ItemTooltip` follows the cursor and clamps itself to the viewport. It shows:
+`ItemTooltip` is no longer attached to inventory slots. It is instanced inside
+`ItemComparisonView`, which is used by the shop, the weapon rack, and the
+interaction prompt. The reward cards use their own equipped-difference box
+instead.
 
-- item name;
-- slot name and `xN` for a stack;
-- 128×128 icon;
-- description;
-- every non-zero effective stat;
-- an `if equipped:` block with the stat difference when a bag item is hovered;
-- action hints.
+- It shows the item name, slot and `xN` stack, icon, description, every non-zero
+  effective stat, and action hints when the caller enables them.
+- `show_for(item, context)` supports `compact`, `follow_cursor`, `show_hints`,
+  `from_equipment`, `backpack_enabled`, and `delta`. `_build_stats()` still
+  ignores `delta`; the comparison view instead shows the candidate and equipped
+  items as two separate tooltips.
+- Effective stats combine the item's `StatBonusStrategy` with
+  `InventoryItem.bonus_stats` (affixes) and `rolled_stats`. Affixes are not
+  generated anywhere yet.
+- Stats are formatted through `CharacterStats.format_key_value()`: attack speed,
+  crit chance, and damage percent use `%`; move speed is a flat value and is no
+  longer mislabelled as a percentage.
+- The roll-range line (`_build_roll_line()`) is present but commented out. The
+  actual rolled values are shown as stats, not as a min–max range.
 
-Effective stats combine the stats of the item's `StatBonusStrategy` with
-`InventoryItem.bonus_stats` (affixes). Affixes are not generated anywhere yet.
-Stats are formatted through `CharacterStats.format_key_value()`: `move_speed`
-and `crit_chance` are formatted as percentages. Move speed is actually a flat
-value, so the tooltip and sheet show a misleading `%`. See
-[NP-034](known-problems.md#np-034-stat-sheet-and-tooltip-labels-are-misleading).
-
-`ItemTooltip.show_for(item, context)` receives comparison context, but the
-current `show_for()` calls `_build_stats(item)` without it. The `if equipped:`
-delta is therefore never rendered even though `_build_stats()` can format a
-delta dictionary. The chest guide fixes the call; see
-[the shared inventory foundation](guides/shop-inventory-and-chest-loot.md#124-add-stat-preview-on-statscomponent).
-
-Invalid items hide the tooltip and print a message.
+Invalid items hide the tooltip. The comparison previews in the shop, weapon
+rack, and interaction prompt are implemented through `ItemComparisonView`; the
+reward card has its own equipped-difference box. See
+[NP-034](known-problems.md#np-034-some-stats-are-missing-or-misformatted-in-the-ui).
 
 ---
 
 ## Treasure chest panel
 
-`GameUI` contains a hidden `ChestPanel`. When the player interacts with a
-`LootChest`, `GameUI.show_chest()` opens the panel and presents its offers as
-buttons with the item name, slot, and icon. Focusing an offer previews its stat
-changes in `ItemComparisonView`; selecting one calls `LootChest.choose()`, which
-hands the item to the player's inventory and consumes the chest on success.
+`GameUI` uses `RewardUI` (`Scenes/UI/reward_ui.tscn`), not the unused
+`ChestPanel`. Interacting with a `LootChest` calls `GameUI.show_chest()`.
+
+- `RewardUI` has five `RewardCard` slots. A chest opens with up to
+  `RoomData.loot_choice_count` offers (three for the current treasure room).
+- Each card shows the item's 3D model or icon, name, effects/stats, flavor text,
+  and an "Equipped" comparison box. Selecting a card calls `LootChest.choose()`,
+  which gives the item to the player and consumes the chest on success.
+- `Esc` closes the panel without claiming. The **Skip** button does the same.
+  Number keys `1`–`5` select an offer directly.
+- Opening a chest also heals the player to full.
+- While the debug console is visible, `R` rerolls the chest offers from its
+  source room and redraws the cards.
 
 The current treasure-room resource offers three distinct item choices by
-default. The player takes one. The panel can also be closed with its close
-button or `Esc`. This is the treasure reward flow, separate from the stock-backed
-hub shop described below.
+default. The player takes one. This is the treasure reward flow, separate from
+the stock-backed hub shop described below.
 
 ---
 
@@ -286,8 +303,26 @@ hub shop described below.
 - Hidden at startup; `_ready()` also forces `get_tree().paused = false`.
 - `toggle_pause()` flips `visible` and `SceneTree.paused` together.
 - **Resume** toggles both and calls `hud.toggle_hud()`.
-- **Settings** logs `No Settings Yet`.
+- **Settings** opens the shared `SettingsPanel` and hides the pause buttons.
 - **Quit** checks `RunManager.is_run_active`.
+
+### Settings
+
+Both the main menu and pause menu open the same `SettingsPanel`.
+
+| Control | Applies |
+| --- | --- |
+| Master / SFX / Music | Bus volume and mute through `AudioServer` |
+| Fullscreen | `DisplayServer.window_set_mode()` |
+| Vsync | `DisplayServer.window_set_vsync_mode()` |
+| Render resolution | `Viewport.scaling_3d_scale`, 0.25–1.0 |
+| Character outlines | `outlines_changed` signal, followed by `CharacterOutline` |
+| Pixel filter | Saved, but `_apply_pixel_filter()` is still a no-op |
+| Reset | Restores the defaults and saves |
+
+Values are stored in `user://settings.cfg`, saved after a short debounce and
+when the panel closes. There is no key-rebinding UI. The pixel-filter gap is
+[NP-026](known-problems.md#np-026-pixel-filter-setting-is-a-no-op).
 
 ### Quit behaviour
 
@@ -313,19 +348,18 @@ Godot cannot resolve (it reports `Parse Error: Busy`). See
 
 ### Pause and inventory can disagree
 
-`PauseMenu` and `GameUI` both set `SceneTree.paused` independently:
+This is fixed in the current build. `GameUI` owns modal state and handles
+`ui_cancel` in this order: inventory, other modal, settings, pause. It refuses to
+open the inventory while a modal or the pause menu is visible, and it closes the
+inventory before it can toggle pause. The previous failure modes (both overlays
+open, or a frozen game with no menu) are no longer reachable through normal
+input.
 
-- With the inventory open, `Esc` flips the pause menu visible and flips
-  `paused` from `true` to `false`. The game resumes with **both** the inventory
-  and pause menu on screen.
-- With the pause menu open, `Tab` opens the inventory without closing the pause
-  menu. Closing the inventory then sets `paused = false` while the pause menu is
-  still visible.
-- Another `Esc` can hide the pause menu while setting `paused = true`, leaving a
-  frozen game with no visible menu.
-
-This is [NP-005](known-problems.md#np-005-pause-and-inventory-overlays-can-desynchronise).
-There is no shared UI state or input blocker to prevent it.
+One pause owner remains: `PauseMenu.toggle_pause()` still flips
+`SceneTree.paused` directly, but it is only called from `GameUI`'s pause handling
+or the menu's own Resume button, and the pause menu cannot coexist with a modal.
+The archived anchor remains at
+[NP-005](known-problems.md#np-005-pause-and-inventory-overlays-can-desynchronise).
 
 ---
 
@@ -342,10 +376,18 @@ timer then hides the box after five seconds.
 
 The shopkeeper (`Scenes/Characters/NPC/Shopkeeper.tscn`) is a
 `CharacterBody3D` on the NPC layer (8) masking World + Player (3). It has an
-`InteractComponent` with a 1 m sphere and `Resources/Shop/hub_stock.tres`.
-Interacting plays the taunt animation and opens the shop panel when stock exists.
-If stock is empty or unassigned, it falls back to a random dialogue line and the
-five-second typewriter box.
+`InteractComponent` with a 1 m sphere.
+
+The hub instance sets `stock_every_item = true`, so it builds a `ShopStock` from
+every registered item, using `Resources/Shop/hub_stock.tres` prices where an item
+is listed and `default_price` (5) otherwise. It does not use only the entries in
+`hub_stock.tres`. The wares shopkeeper itself is behind a `DebugOnly` child in
+`hub.tscn`, so it is hidden and disabled unless the debug console is open. The
+ring shop and weapon rack are normal hub props. Interacting plays the wave
+animation and opens the shop panel when stock exists. If stock is empty or
+unassigned, it falls back to a random dialogue line and the five-second typewriter
+box. The prompt is `Browse wares` when stock exists and `Talk to Mr. Bones`
+otherwise.
 
 ## Shop panel
 
@@ -356,6 +398,14 @@ checks cash and inventory capacity, spends cash, acquires the item, decrements
 finite stock, saves, and refreshes the panel. Failed acquisition refunds cash.
 `-1` stock means unlimited. The hub shop is functional; the run generator does
 not currently produce a `SHOP` room.
+
+The hub also has a ring shop (`RingShopPanel`) and a weapon rack
+(`WeaponRackPanel`). The ring shop buys and upgrades the five rings in
+`Resources/Rings/`, and equips them in five slots. The weapon rack unlocks
+weapons for later use. All three hub panels save their changes. See
+[NP-025](known-problems.md#np-025-there-is-no-run-shop-room-or-selling). The
+item shop still creates stock items without per-instance rolls; see
+[NP-059](known-problems.md#np-059-the-shop-does-not-roll-item-stats).
 
 ---
 
@@ -373,11 +423,11 @@ not currently produce a `SHOP` room.
 - pickups use the default.
 
 The player component keeps all overlapping `InteractComponent`s, then selects
-the highest priority and, among equal priorities, the nearest target. It reads
-each target's prompt and data each frame and updates the contextual prompt when
-the selected target changes. Pickups have higher priority than chests, which
-have higher priority than NPCs. Leaving an area removes only that target; it
-does not automatically hide an unrelated dialogue box.
+the highest priority and, among equal priorities, the nearest target. Pickups
+use priority 20, chests 10, and NPCs 0. It reads each target's prompt and data
+each frame and updates the contextual prompt when the selected target changes.
+Leaving an area removes only that target; it does not automatically hide an
+unrelated dialogue box.
 
 On `E`:
 
@@ -390,25 +440,30 @@ Limitations:
 - overlapping interactables are resolved by priority and distance, not a
   dedicated target-selection UI;
 - prompt visibility depends on the current target's prompt being non-empty;
-- there is no separate aim indicator;
-- `E` is also the debug cheat key when the console is visible.
+- there is no mouse aim indicator. See
+  [NP-051](known-problems.md#np-051-there-is-no-mouse-aim-indicator);
+- `E` also kills enemies when the debug console is visible.
 
 `InteractComponent.interact()` calls `on_interact()` on its parent if that method
-exists. `ItemPickup`, `LootChest`, and `Shopkeeper` implement it.
+exists. `ItemPickup`, `LootChest`, `Shopkeeper`, `RingShop`, and `WeaponRack`
+implement it.
 
 ### Pickup flow
 
 `ItemPickup`:
 
-1. On ready, creates an `InventoryItem` from `item_data` and instantiates the
-   model (`model_scene` or `item_data.model`).
-2. On interact, finds the player's `InventoryManager`.
-3. Calls `add_item()`.
-4. If the item ended up in storage, tries `equip_to_free_slot()`.
-5. Marks itself taken and frees itself.
+1. On ready, creates an `InventoryItem` through `ItemFactory.create(item_data)`
+   if it was not already given one, and instantiates the model
+   (`model_scene` or `item_data.model`).
+2. On interact, finds the first `player` and calls `player.acquire_item()`.
+3. With the backpack disabled, the item equips directly or replaces the item in
+   its slot; the replaced item is dropped as a pickup.
+4. On success, marks itself taken and frees itself.
 
-If the bag is full, it logs `Backpack full: <name>` and stays in the world.
-There is no on-screen feedback.
+If the item cannot be equipped, `acquire_item()` returns a reason and the pickup
+stays in the world. The reason is written to `DebugUI`; there is no on-screen
+message. See
+[NP-032](known-problems.md#np-032-inventory-failure-feedback-is-hidden).
 
 ---
 
@@ -417,43 +472,52 @@ There is no on-screen feedback.
 `DebugUI` is an autoload `CanvasLayer` with a `RichTextLabel`. It starts
 `visible = false`.
 
-- Toggle action: `toggle_console`, bound to **physical keycode 167**, which
-  Godot reports as `KEY_SECTION` ("Section", `§`). It is **not** the grave/accent
-  key (`KEY_QUOTELEFT = 96`) on a US layout.
+- Toggle action: `toggle_console`, bound to physical keycode 48, which is the
+  **`0`** key (not the section key), and to gamepad button 4.
 - Each message is stored with an expiry 5 seconds in the future.
-- At most 30 messages are kept.
+- The queue is trimmed when it exceeds 30 messages before appending, so it can
+  hold 31 entries.
 - The cleanup loop removes expired messages and appends new text.
 - There are no console commands; it is a log display.
 
-When visible, `E` does two extra things:
+While it is visible, these keys are active:
 
-- Player: adds `+1` to `max_health` and prints the new total.
-- Every enemy: emits `killed` and frees itself (bypassing death state and cash).
+| Key | Action |
+| --- | --- |
+| `E` | Kills every loaded enemy (`Enemy._physics_process`) |
+| `R` | Kills the player |
+| `C` | Grants 9999 cash |
+| `P` | Deletes save slot 1 and reloads the scene |
+| `N` | Skips the current room and enters a random open door |
+| `L` | Opens the debug room picker; `Floor +1`/`-1` changes the floor |
+| `+` / `-` | Zooms the camera 10% closer/further, between 5 and 120 m |
+| `,` / `.` | Changes `PixelateEffect.pixel_size` by one, 1–32 |
 
-With a treasure chest's reward panel open, `R` rerolls its offers from the room's loot table and
-redraws the cards (`RewardUI.reroll()` → `LootChest.reroll()`). This only works while the debug
-console is visible. The game is paused by the modal, so `R` cannot also trigger the player's reset
-key. A chest with no source room, such as one filled by hand, rerolls the stat rolls of its current
-offers instead.
+`L` opens `DebugRoomPicker`, which lists every room in the pool with a rendered
+preview and loads a chosen room without moving depth/floor. Its `Floor +1`/`-1`
+buttons change the floor, which is how to reach the floor-5 big boss.
 
-`DebugUI` runs with `PROCESS_MODE_ALWAYS`, so the console can still be toggled and its keys used
-while the tree is paused (the chest panel, inventory, or pause menu).
+With a treasure chest's reward panel open, `R` rerolls its offers from the room's
+loot table and redraws the cards (`RewardUI.reroll()` → `LootChest.reroll()`).
+This only works while the debug console is visible. The game is paused by the
+modal, so `R` cannot also trigger the player's reset key. A chest with no source
+room, such as one filled by hand, rerolls the stat rolls of its current offers
+instead.
 
-While it is visible, `+` and `-` (also on the number pad; matched by character, so any
-keyboard layout works) move the player's camera 10% closer or further along its view line,
-between 5 and 120 m (`DebugUI.zoom_camera`). Holding a key repeats. The new distance and
-`follow_offset` are printed; the change is not saved, so copy a value you like into the
-`PhantomCamera3D`'s `follow_offset` in `skellington.tscn` (36 m, `(16, 28, 16)`, by default).
+`DebugUI` runs with `PROCESS_MODE_ALWAYS`, so the console can still be toggled and
+its keys used while the tree is paused (the chest panel, inventory, or pause
+menu).
 
-`,` and `.` make the pixelation finer and coarser: they change `PixelateEffect.pixel_size` by one,
-between 1 (no pixelation at 1080p) and 32 (`DebugUI.change_pixel_size`). The effect reads it every
-frame, and the character outline follows. The new size is printed; it is not saved, so copy it into
+`+`/`-` move the player's camera along its view line and print the new distance
+and `follow_offset`; the change is not saved. `,`/`.` change the pixelation
+size and print it; copy a value you like into the `PhantomCamera3D`'s
+`follow_offset` in `skellington.tscn` (36 m, `(16, 28, 16)`, by default) or
 `Resources/Rendering/pixelate_compositor.tres` (2 by default).
 
 Because `E` is also `interact`, pressing it near a pickup, chest, or shopkeeper
-performs the normal interaction too. The console starts hidden, but the cheats
-are compiled into normal builds. See
-[NP-023](known-problems.md#np-023-debug-console-cheats-ship-enabled).
+performs the normal interaction too, and with the console open it also kills
+enemies. The console starts hidden, but the cheats are compiled into normal
+builds. See [NP-023](known-problems.md#np-023-debug-console-cheats-ship-enabled).
 
 ---
 
@@ -469,7 +533,7 @@ first useful control.
 | --- | --- | --- | --- |
 | Move | `WASD` | Left stick / D-pad | Player states |
 | Aim | Mouse cursor | Right stick | `Player.get_aim_direction()` |
-| Attack | Left mouse button | `B` / Circle | Player idle/move states |
+| Attack | Left mouse button | `B` / Circle, or RB / R1 | Player idle/move states |
 | Dash | `Space` | `A` / Cross | Player move state |
 | Interact | `E` | `X` / Square | `Player._unhandled_input`, `PlayerInteractComponent` |
 | Pause | `Esc` | Start / Options | `GameUI._input` |
@@ -478,8 +542,8 @@ first useful control.
 | Inventory body part | `[`, `]` | LB / RB or L1 / R1 | `InventoryPanel._unhandled_input` |
 | Inventory rotation | Right-drag | Right stick | `InventoryModelPreview._process` |
 | Inventory drop | Drop button | `A` / Cross | `InventoryPanel._unhandled_input` |
-| Debug console | Section key (physical 167) | Back | `DebugUI._input` |
-| Reset / kill | `R` | — | `Player._unhandled_input` |
+| Debug console | `0` (physical 48) | Back / Select | `DebugUI._input` |
+| Reset / kill player | `R` (debug visible) | — | `Player._unhandled_input` |
 
 The interaction prompt shows `InteractButton.png` for the keyboard and the
 mapped face-button glyph for a controller. The controller crosshair uses
@@ -487,30 +551,32 @@ mapped face-button glyph for a controller. The controller crosshair uses
 direction, and is capped at `HUD.controller_crosshair_distance` metres. It hides
 while the right stick is inside its aiming deadzone.
 
-There is no rebinding UI. The main menu Settings button and the pause menu
-Settings button are both stubs; `SettingsManager` writes a config file but
-applies nothing. See
-[NP-026](known-problems.md#np-026-settings-are-inert).
+There is no rebinding UI. Both Settings buttons open a working panel for audio,
+fullscreen, vsync, render scale, and outlines; the pixel filter is still inert.
+See [NP-026](known-problems.md#np-026-pixel-filter-setting-is-a-no-op).
 
 ---
 
 ## Known UI limitations
 
-- Pause and inventory can desynchronise the paused state.
-- Drag and drop only works between bag slots.
-- Inventory errors are only visible in the hidden debug console.
-- The stat sheet has no rows for stance, windup time, or recovery time, and it
-  hides i-frames and life steal. It labels flat move speed as a percentage.
-- The tooltip receives comparison context but currently drops it.
-- The HUD cash label reads `player.get_cash()` from `PlayerStats.cash`; cash
-  persistence works, but the shopkeeper still has no complete purchase flow.
-- The Sort button, Loadout label, and cooldown overlay are dead.
-- The interaction system remembers only one target and gives no text prompt.
-- The hub shop works, but there is no generated `SHOP` room.
+- There is no backpack UI. Non-equippable pickups are rejected, and replacing an
+  equipped item drops the old one; there is no spare-item storage.
+- Inventory and pickup errors are only visible in the hidden debug console.
+- The stat sheet has no rows for defence, crit multiplier, i-frames, life steal,
+  stance, windup, or recovery.
+- The tooltip accepts comparison context but ignores its `delta`; comparisons
+  rely on the separate equipped tooltip in `ItemComparisonView`.
+- The health bar has no width cap and can overflow at high max health.
+- The shop and ring shop work, but the run generator has no `SHOP` room and
+  there is no selling.
+- The interaction system remembers only one target and gives no mouse aim
+  indicator.
 - The debug console ships with cheats and a non-obvious key.
 - There is no key rebinding or accessibility menu.
 - Controller glyphs cover face buttons, shoulders, and the two 2D stick movement
   markers; controls without supplied art use text.
+- The legacy `inventory_panel.tscn`, `chest_panel.tscn`, and `slot_widget.tscn`
+  are still in the repository but unused.
 
 The complete register is in [Known problems](known-problems.md).
 

@@ -4,8 +4,9 @@ Combat has a working melee pipeline and one enemy projectile. Melee weapons
 spawn a moving `Area3D` swing; gargoyles launch `Fireball3D` projectiles. Both
 damage through `HealthComponent`, which sends characters to hurt or death
 states. Each melee weapon's numbers (damage, size, reach, timing, look) come from
-its `WeaponData` resource (chunk W1); items and rings add to damage, size and
-attack speed, and attack strategies can change an attack when it spawns or hits.
+its `WeaponData` resource (chunk W1); items and rings add damage, strength,
+damage percent, size, crit chance, attack speed and attack velocity, and attack
+strategies can change an attack when it spawns or hits.
 
 This page describes the current source. For the intended weapon/effect model,
 see [Stats roadmap](stats-plan.md). For the player states that call into this
@@ -18,16 +19,18 @@ pipeline, see [Player](player.md).
 | File | Class | Responsibility |
 | --- | --- | --- |
 | `Scripts/Items/Weapons/weapon_data.gd` | `WeaponData` | Every number of one weapon's attack, its look and its own attack strategies |
-| `Resources/Weapons/*.tres` | — | `player_unarmed` (player), `bat_unarmed`, `ghost_unarmed` |
+| `Resources/Weapons/*.tres`, `Resources/Weapons/unarmed/*.tres` | — | Player and enemy weapons: `player_unarmed`, `bat_unarmed`, `ghost_unarmed`, `wizard_unarmed`, `lil_guy_unarmed`, `walking_gargoyle_unarmed`, plus the item weapons |
 | `Scripts/Components/weapon_component.gd` | `Weapon` | Reads a `WeaponData`; cooldown, aim fallback, spawns an `Attack` and runs `on_spawn` |
-| `Scripts/Combat/attack.gd` | `Attack` | Moves the swing, tracks hits, runs `modify_hit_damage`, applies damage |
-| `Scripts/Strategies/attack_strategy.gd` | `AttackStrategy` | Base for strategies that change an attack: `on_spawn`, `modify_hit_damage` |
+| `Scripts/Combat/attack.gd` | `Attack` | Moves the swing, rolls crits, tracks hits, runs strategies, applies damage |
+| `Scripts/Strategies/attack_strategy.gd` | `AttackStrategy` | Base for strategies that change an attack: `on_spawn`, `modify_crit_chance`, `modify_hit_damage` |
 | `Scripts/Components/health_component.gd` | `HealthComponent` | Owns current health; damage, healing, stance, `staggered`/`died`, hit stop |
 | `Scenes/Components/weapon_component.tscn` | — | Bare `Node` with the `Weapon` script |
 | `Scenes/Dynamics/Attack.tscn` | — | `Area3D` swing: sprite, shape, defaults |
 | `Scripts/Characters/Player/player_idle.gd` | `PlayerIdle` | Accepts attack input while standing |
 | `Scripts/Characters/Player/player_move.gd` | `PlayerMove` | Accepts attack input while moving |
-| `Scripts/Characters/Enemies/enemy_recovery.gd` | `EnemyRecovery` | Makes the enemy's one attack |
+| `Scripts/Characters/Enemies/states/enemy_recovery.gd` | `EnemyRecovery` | Makes the enemy's one attack |
+| `Scripts/Characters/Enemies/states/enemy_combat.gd` | `EnemyCombat` | Straight chase used by enemies that hold a combat token |
+| `Scripts/Characters/Enemies/states/enemy_combat_retreat.gd` | `EnemyCombatRetreat` | Backs away when the player is too close |
 | `Scripts/Combat/fireball_3d.gd` | `Fireball3D` | Gargoyle projectile movement, collision, damage, and impact cleanup |
 | `Scenes/Dynamics/fireball_3d.tscn` | — | Fireball mesh, particles, light, and hit area |
 
@@ -50,11 +53,13 @@ Player.attack()
     ▼
 Weapon.attack(direction)
     │  cooldown check, then the cooldown starts
-    │  damage = data.damage + stats.get_bonus(attack)
+    │  damage = data.damage + attack bonus + strength × data.strength_scaling,
+    │           then × (1 + total.damage_percent / 100), rounded, min 1
+    │  crit_chance = stats.total.crit_chance
     │  size = data.attack_size × stats.total.attack_size
     │  strategies = character's attack strategies, then the weapon's
     │  instantiate Attack.tscn into the current level
-    │  position attack_distance forward and Attack.DEFAULT_HEIGHT (1 m) up, point along direction
+    │  position attack_distance forward and Weapon.attack_height (1 m) up, point along direction
     │  on_spawn(attack) for each strategy
     ▼
 Attack (Area3D)
@@ -64,11 +69,13 @@ Attack (Area3D)
     ▼
 Attack.on_hit(body)
     │  HealthComponent.find_on(body)   (direct child only)
+    │  roll the crit with each strategy's modify_crit_chance; a crit doubles
+    │  damage and counts ×5 towards stagger
     │  damage through each strategy's modify_hit_damage, in order
     ▼
-HealthComponent.take_damage(amount)
-     │  current_health -= amount (can go below 0 on overkill)
-    │  health_changed, hit
+HealthComponent.take_damage(amount, stance_multiplier, attacker)
+    │  amount = round(amount); current_health -= amount (can go below 0 on overkill)
+    │  health_changed, hit, hurt
     │  at 0: died signal → StateMachine → PlayerDeath / EnemyDeath
     │        HitStopManager.hit_stop(0.02)
     │  else stance check → staggered signal → StateMachine → PlayerHurt / EnemyHurt
@@ -77,7 +84,8 @@ HealthComponent.take_damage(amount)
 
 Melee damage is applied on overlap. Gargoyle fireballs travel to their first
 World or Player collision and damage the player on impact. There is no player
-projectile, block, dodge window, armour calculation, critical hit, or life steal.
+projectile, block, dodge window, armour calculation, or life steal; crits exist
+on every normal weapon attack (see [Damage, size and strategies](#damage-size-and-strategies)).
 
 ---
 
@@ -93,7 +101,7 @@ Both use the regular windup/recovery state flow.
 | Scene and script | `Scenes/Dynamics/fireball_3d.tscn`, `Scripts/Combat/fireball_3d.gd` |
 | Collision | Layer `0`, mask `3` (World + Player); ignores enemies |
 | Speed and lifetime | 10 m/s and 9 s by default (about 90 m unobstructed) |
-| Damage | Gargoyle's `stats.total.attack`, delivered through `HealthComponent` |
+| Damage | Gargoyle's `stats.total.attack × (1 + damage_percent / 100)`, delivered through `HealthComponent` |
 | Visual orientation | Flame points along its travel direction |
 | Collision result | First world/player collision ends the projectile; player hits take damage |
 
@@ -117,8 +125,8 @@ with a `weapon`: the Sword, Mace, Dagger, Halberd, Ghetto Bludgeon and Broken
 Sword. While one is held it replaces the innate attack: `Player._on_inventory_changed()` calls `Weapon.set_weapon()` with its
 weapon, or `null` for an empty hand. Held items that are not weapons (Bottle, Can)
 are a separate kind of item for the **off-hand** (`OFF_HAND`) and never touch
-attacks. Weapons are not found in runs: for now they are bought in the hub's wares
-shop, a weapon shop comes later. Off-hand items are treasure.
+attacks. Weapons are not found in runs: they are unlocked and taken from the hub's
+weapon rack. Off-hand items are treasure.
 
 | Weapon | Damage | Item's attack | Strength scaling | Size | Distance | Travel | Recovery | Own effect |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -137,16 +145,24 @@ The innate weapons of every character:
 | `WeaponData` field | Meaning | Player | Bat | Ghost |
 | --- | --- | --- | --- | --- |
 | `damage` | Damage of one hit, before bonuses | 1 | 1 | 5 |
-| `attack_size` | Width and length in metres the swing is drawn at; the hitbox is the ellipse that fits it | 3 × 3 | 3 × 3 | 3 × 3 |
+| `attack_size` | Width and length in metres the swing is drawn at; the hitbox is the ellipse that fits it | 2 × 2 | 2 × 2 | 4 × 6 |
 | `attack_lifetime` | Seconds the attack stays | 0.25 | 0.25 | 0.25 |
 | `attack_distance` | Metres in front of the wielder | 1.5 | 1.5 | 3.0 |
-| `attack_velocity` | Travel speed in m/s, added to the wielder's velocity. Not attack speed | 2.0 | 2.0 | 1.5 |
+| `attack_velocity` | Travel speed in m/s, added to the wielder's velocity. Not attack speed | 2.0 | 5.0 | 3.0 |
 | `expire_on_walls` | Expires when its centre point meets a wall | yes | yes | yes |
 | `inherit_velocity` | The wielder's own movement is added to the attack's | yes | yes | yes |
 | `windup_time` | Enemy windup before the strike | 0 | 0.35 | 0.6 |
 | `recovery_time` | The cooldown; an enemy stands still this long after striking | 0.75 | 0.25 | 1.2 |
 | `swing_frames`, `attack_tint` | Look; empty `swing_frames` keeps the scene's swing | white | red | red |
 | `strategies` | The weapon's own attack strategies | none | none | none |
+
+The wizard and the modular lil guy (and the knight, rogue and wild card built on
+it) use `wizard_unarmed.tres`/`lil_guy_unarmed.tres`: 2 damage, 1.5 × 1.5 m,
+1.0 s lifetime, 18 m/s, windup 0.8 s (wizard) or 0.65 s (lil guy), recovery 1.5 s
+or 0.35 s. The walking gargoyle uses `walking_gargoyle_unarmed.tres`: 5 damage,
+3 m distance, 7.5 m/s, 0.6 s windup, 1.2 s recovery. A held weapon from a
+loadout replaces the modular enemy's innate attack, just as the player's main hand
+does.
 
 `Weapon.set_weapon(data)` swaps the weapon (for the hub, chunk W2).
 
@@ -177,15 +193,22 @@ The Ring of Dexterity raises only `attack_speed`.
 
 ### Damage, size and strategies
 
-- **Damage** is `data.damage + stats.get_bonus(&"attack")`: the weapon's damage
-  plus what items add to `attack`, plus `strength × data.strength_scaling`
-  (`Weapon.get_damage()`, never below 1). `attack` is flat, so fast weapons gain the
-  most from it; `strength` (the Ring of Strength, some items) is scaled per weapon:
-  dagger 0.25, sword 0.75, unarmed and Ghetto Bludgeon 1, halberd 2, mace 2.5. Enemies
-  grow by `attack` and have no strength. The base `attack` on the stat sheet
-  is not used; old saves hold 1 there and the save is unchanged.
+- **Damage** is `data.damage + stats.get_bonus(&"attack")` plus
+  `strength × data.strength_scaling`, then multiplied by
+  `1 + stats.total.damage_percent / 100` (`Weapon.get_damage()`, rounded and never
+  below 1). `attack` is flat, so fast weapons gain the most from it; `strength`
+  (the Ring of Strength, some items) is scaled per weapon: dagger 0.25, sword
+  0.75, unarmed and Ghetto Bludgeon 1, halberd 2, mace 2.5. Enemies grow mostly by
+  `damage_percent` from floor scaling or items, and the ones wearing gear can have
+  strength too. The base `attack` on the stat sheet is not used; old saves hold 1
+  there and the save is unchanged.
 - **Size** is `data.attack_size × stats.total.attack_size` (the stat defaults to 1;
-  no item raises it now).
+  the Farmer's hat adds 0.5, and the big boss doubles it).
+- **Crits**: the attack's `crit_chance` is copied from `stats.total.crit_chance`.
+  Each strategy's `modify_crit_chance()` can change it; a hit crits when
+  `randf() * 100` is below it. A crit doubles damage, counts ×5 towards stagger,
+  and spawns the yellow crackle. The player starts at 10% crit. `crit_multiplier`
+  is not used by this roll; only the Broken Sword's `FixedDamageStrategy` reads it.
 - **Attack strategies**: the character's (from its `StatsComponent`, in source
   order) followed by the weapon's are copied onto the attack, then each one's
   `on_spawn(attack)` runs. On every hit, the damage goes through each strategy's
@@ -193,7 +216,7 @@ The Ring of Dexterity raises only `attack_speed`.
   crit is rolled with each strategy's `modify_crit_chance(attack, target, chance)`. Strategies
   keep no state; per-attack state belongs on the `Attack`. The first one in use is
   `AttackTrailStrategy` on the Can: it adds a particle scene
-  (`crackle_trail.tscn`) as a child of each attack, which disappears with it. See the [adding items guide](guides/adding-items.md#attack-strategies-the-can-as-a-worked-example).
+  (`crackle_trail.tscn`) as a child of each attack, which disappears with it. See the [adding items guide](guides/adding-items.md#attack-and-condition-strategies).
 - **On-hit effects trigger on everything with health**: enemies, pots and the training
   dummy alike. A strategy does not check what kind of target it hit, unless that is its
   effect.
@@ -210,34 +233,28 @@ enemies read windup and recovery through `Enemy.get_windup_time()` and
 `get_recovery_time()`; the gargoyle, which has no `Weapon`, overrides them to read
 its stat sheet.
 
-### Idea, not built: a percent damage stat
+### Percent damage
 
-There is no clean way to say "+20% damage" or "-20% damage" today:
-
-- A multiplier on `attack` (`StatMultiplyStrategy`) misbehaves. `Weapon.get_damage()`
-  uses total minus base attack, and the base is 1: x2 gives a bonus of +1 with no
-  items, and +5 instead of +4 with a mace. The weapon's own damage is not multiplied.
-- A multiplier on `strength` does nothing for a character that has none.
-- Flat penalties (the Crown's -1, the blue Wizard hat's 0 to -5) hurt the dagger most
-  up to the minimum of 1, and past that cost it nothing.
-
-A `damage` stat on `CharacterStats`, in percent and 0 by default, would fix this:
+`CharacterStats.damage_percent` is a percent multiplier on the whole hit, 0 by
+default:
 
 ```text
-damage = max(1, (weapon damage + attack bonus + strength × strength_scaling) × (1 + damage / 100))
+damage = max(1, (weapon damage + attack bonus + strength × strength_scaling) × (1 + damage_percent / 100))
 ```
 
 - Several sources add up before they multiply, so +20% and +30% are +50% and the
   equip order does not matter.
-- Buffs and nerfs hit every weapon in the same proportion. The penalties above could
-  become percentages.
-- To build it: the stat, its name in `PERCENT_KEYS`, one line in `get_damage()` and a
-  row in `PlayerStatsPanel`. `StatBonusStrategy`, rolls and tooltips pick it up by
-  themselves. It is one more field in the save, so tell the save's owner.
-- Decide first: what the total may not go below (-100% would leave only the minimum of
-  1), and whether enemies' floor scaling should use it too.
+- It hits every weapon in the same proportion, unlike a flat `attack` bonus.
+- `EnemyScalingStrategy` raises it every floor after the first (+30% per floor by
+  default), and the big boss adds more.
+- It is in `PERCENT_KEYS`, so tooltips format it as a percentage; the live stat
+  sheet still omits it (see
+  [NP-034](known-problems.md#np-034-some-stats-are-missing-or-misformatted-in-the-ui)).
+- It is saved as part of the stat sheet, so old saves load with 0.
+- The result is rounded to a whole number and never below 1, so a large negative
+  bonus still leaves 1 damage.
 
-Crits and hit strategies still come after it, as they do now.
+Crits and hit strategies still come after it.
 
 ### Aim direction
 
@@ -251,11 +268,18 @@ horizontal vector:
   camera's downward tilt.
 - With a zero offset it returns the skeleton model's front (`+Z`).
 
+With a controller, `Player` reads `aim_left/right/up/down` from the right stick
+and runs it through the same fixed isometric axes as movement. Inside
+`aim_stick_deadzone` the stick is ignored and the player faces its movement, or
+keeps its last facing when standing still. The dash also stores its direction as
+the last controller aim.
+
 This math assumes an **orthographic camera looking down at an angle**. The
-current camera is exactly that (orthographic size 20, offset `(16, 28, 16)`).
-A perspective or straight-down camera would make aiming drift from the cursor.
-There is no aim arrow or reticle; an aim indicator is still a TODO in the
-source.
+current camera is exactly that (orthographic size 20, offset `(16, 28, 16)`,
+`v_offset` 0.5). A perspective or straight-down camera would make aiming drift
+from the cursor. There is no mouse aim arrow; the controller's crosshair is drawn
+by the HUD at `HUD.controller_crosshair_distance`, and the mouse cursor is the
+only mouse indicator.
 
 ---
 
@@ -268,7 +292,7 @@ source.
 | Root | `Area3D`, `collision_layer = 0`, `collision_mask = 6` (Player + Enemy) |
 | Collision shape | The scene's `BoxShape3D` `(3, 1, 3)` only gives the size and height; each attack replaces it with an ellipse |
 | Visual | `AnimatedSprite3D` playing `Resources/AttackSprites/attack_swing_frames.tres` (`attack_swing.png`, 18 frames) |
-| Script defaults | `lifetime = 0.25`, `damage = 1.0` |
+| Script defaults | `lifetime = 0.25`, `damage = 1.0`, `crit_chance = 0` |
 
 `Attack._ready()` connects `body_entered`, gives the attack a hitbox of
 its own and sizes it and the swing from `size` (zero keeps the scene's 3 × 3). The
@@ -337,9 +361,9 @@ and reads max health and stance from the `StatsComponent` next to it.
 | Member | What it does |
 | --- | --- |
 | `current_health` | Health left; starts at max, but overkill can make it negative |
-| `fill()` | Sets health to full. `Player._ready()` and `Enemy._ready()` call it once max health is known |
-| `take_damage(amount, stance_multiplier, attacker)` | See below. Ignored once dead |
-| `heal(amount)` | Adds health, never above max. Ignored once dead. Nothing calls it yet |
+| `fill()` | Sets health to full. The player, enemies and props call it once max health is known |
+| `take_damage(amount, stance_multiplier, attacker)` | Rounds the amount, then see below. Ignored once dead |
+| `heal(amount)` | Adds rounded health, never above max. Ignored once dead. The loot chest's full-heal reward calls it |
 | `is_dead()` | `current_health <= 0` |
 | `health_changed(current, max_health)` | After every change to current or max health. The HUD listens |
 | `hit(amount)` | Every hit that got through; connected damage-number components display it |
@@ -349,13 +373,16 @@ and reads max health and stance from the `StatsComponent` next to it.
 
 `take_damage(amount)`:
 
-1. Subtracts `amount` from `current_health`; it does not clamp overkill to 0.
+1. Rounds `amount` to the nearest whole number and subtracts it from
+   `current_health`; it does not clamp overkill to 0.
 2. Logs the hit to `DebugUI`.
-3. Plays the hit sound, flashes the character, and emits `health_changed` and `hit`.
-4. At zero health emits `died`, calls `HitStopManager.hit_stop(0.02)` and stops.
-   The character's `StateMachine` switches to its death state.
-5. Otherwise applies the stance rule; on a stagger emits `staggered` and calls
-   `HitStopManager.hit_stop(0.02)`. The `StateMachine` switches to its hurt state.
+3. Plays the impact sound and emits `health_changed`, `hit` and `hurt`.
+4. At zero health flashes the character red, emits `died`, calls
+   `HitStopManager.hit_stop(0.02)` and stops. The character's `StateMachine`
+   switches to its death state.
+5. Otherwise applies the stance rule; on a stagger flashes red, emits `staggered`
+   and calls `HitStopManager.hit_stop(0.02)`. A non-staggering hit flashes white.
+   The `StateMachine` switches to its hurt state on a stagger.
 
 When the stats change (an item is equipped or removed), `HealthComponent` clamps
 health to the new max and emits `health_changed`. This is the only clamp.
@@ -376,9 +403,11 @@ damage points before it staggers. It is a stat, so strategies can change it:
 
 The player has the default `stance = 0.0`: every hit staggers, even one with a stance
 multiplier of 0. Every enemy has at least 1, so a hit that should not stagger, such as
-a bleed or the stink aura, does not. The bat, wizard and walking gargoyle have 1.
-`ghost_stats.tres` sets `stance = 5.0` (five damage before it staggers). A
-stance-absorbed hit does **not** trigger hit stop.
+a bleed or the stink aura, does not. The bat, wizard, lil guy and walking gargoyle
+have 1; the static gargoyle has 4; `ghost_stats.tres` sets `stance = 5.0`. Every
+enemy also turns on `StatsComponent.stance_follows_max_health`, so floor scaling or
+items that raise its max health raise its stagger threshold in the same proportion.
+A stance-absorbed hit does **not** trigger hit stop.
 
 ### Player hurt and death
 
@@ -403,8 +432,8 @@ Enemy hurt and death are described in [Enemies](enemies.md). For combat
 purposes:
 
 - every hit that emits `staggered` sends the enemy to `EnemyHurt` (unless it is already hurt);
-- the bat's hurt stun is 0.15 s, the gargoyle uses 0.3 s, and the ghost uses
-  the 1.0 s default;
+- the bat and walking gargoyle use 0.15 s, the wizard, lil guy, knight, rogue,
+  wild card and static gargoyle use 0.3 s, and the ghost uses the 1.0 s default;
 - reaching zero health sends the enemy to `EnemyDeath` from any state;
 - `EnemyDeath` emits `killed`, removes collision, awards cash, and frees the
   body after a delay.
@@ -413,20 +442,21 @@ purposes:
 
 ## Hit stop and camera shake
 
-`HealthComponent` calls the `HitStopManager` autoload after a hit that emits
-`staggered`:
+`HealthComponent` calls the `HitStopManager` autoload after a killing hit and
+after a hit that emits `staggered`:
 
 ```text
 HitStopManager.hit_stop(0.02)
     Engine.time_scale = 0
-    camera_3d.shake_on()          # noise amplitude 50
+    camera_3d.shake_on()          # noise amplitude 10 by default
     await timer(0.02, ignore_time_scale)
     camera_3d.shake_off()         # amplitude 0
     Engine.time_scale = 1
 ```
 
 This freezes **all** scaled gameplay, not just the attacker or victim. The
-shake is positional noise on the Phantom Camera rig. Hits also play an audio
+shake is positional noise on the Phantom Camera rig. Without a live player camera
+the manager returns without changing the time scale. Hits also play an audio
 effect and flash the character; connected `DamageNumberComponent` nodes display
 damage values. There is no knockback.
 
@@ -439,17 +469,20 @@ hit stops both run their own coroutines; the last one to finish sets
 ## Pause behaviour
 
 Pausing (`Esc` or the inventory) sets `SceneTree.paused = true`. The player,
-enemies, attacks, and world stop processing. Several timers do not:
+enemies, attacks, and world stop processing. Attack lifetime (`_process`) and the
+weapon cooldown (`_physics_process`) now stop too, so a swing no longer expires
+and a cooldown no longer finishes behind the pause menu.
 
-- the attack lifetime timer (`create_timer` default `process_always = true`);
-- the weapon cooldown timer;
-- enemy despawn timers;
-- the dialogue timer is a `Timer` node under the always-processing UI, so it
-  also continues.
+Several cleanup timers still use `SceneTree.create_timer()` with its default
+`process_always = true` and do continue:
 
-An attack spawned just before pausing can therefore be freed while the game is
-paused, and the cooldown can expire. This is the bug the original notes called
-"Pause Destroyal". It is tracked as
+- enemy and prop despawn timers;
+- fireball impact cleanup;
+- attack-trail and particle-emitter cleanup;
+- the dialogue timer, a `Timer` under the always-processing UI.
+
+The attack half of the old "Pause Destroyal" bug is fixed; dead bodies and
+effects can still disappear while frozen. See
 [NP-020](known-problems.md#np-020-attack-and-despawn-timers-expire-while-paused).
 
 Hit stop is separate from pause: hit stop changes `Engine.time_scale`, while
@@ -459,29 +492,36 @@ pause changes `SceneTree.paused`.
 
 ## What combat does and does not use
 
-| Number | Where it lives | Read by damage code? |
+| Number | Where it lives | Read by combat? |
 | --- | --- | --- |
 | Max health | `CharacterStats.max_health`, through `stats.total.max_health` | Yes, for initial health and HUD |
 | Current health | `current_health` on the `HealthComponent` | Yes |
-| Attack | `CharacterStats.attack` | Yes, as `total.attack` |
+| Attack | `CharacterStats.attack` | Only the item bonus; the weapon owns the base damage |
+| Strength | `CharacterStats.strength` | Yes, scaled by the weapon's `strength_scaling` |
+| Damage percent | `CharacterStats.damage_percent` | Yes, multiplies the whole hit |
 | Move speed | `CharacterStats.move_speed` | Movement and chase only |
+| Attack speed | `CharacterStats.attack_speed` | Yes, shortens the weapon cooldown |
+| Attack velocity | `CharacterStats.attack_velocity` | Yes, adds to attack travel speed |
+| Attack size | `CharacterStats.attack_size` | Yes, multiplies the weapon's hitbox |
 | Stance | `CharacterStats.stance`, through `stats.total.stance` | Yes, stagger threshold |
-| Windup / recovery | `CharacterStats` | Enemy AI only |
-| Attack speed | Player and enemy stats | **No** |
-| Attack size | Player and enemy stats | **No** |
+| Windup / recovery | `CharacterStats` | Enemies without a `Weapon` (the gargoyle); melee enemies read their `WeaponData` |
+| Crit chance | `CharacterStats.crit_chance` | Yes, every normal attack |
+| Crit multiplier | `CharacterStats.crit_multi` | Only `FixedDamageStrategy` on the Broken Sword; normal crits are ×2 |
 | Defence | Player and enemy stats | **No** |
-| Crit chance | Player and enemy stats | **No** |
-| Crit multiplier | Player and enemy stats | **No** |
 | I-frames | Player and enemy stats | **No** |
 | Life steal | Player and enemy stats | **No** |
-| Weapon reach/cooldown/swing | `Weapon` and `Attack.tscn` | Yes, but fixed |
-| `WeaponData` fields | `Resources/Items/**` | **No** |
+| Cash gain | `CharacterStats.cash_gain` | Kill rewards only; the Crown's on-hit coins are a flat strategy amount, not damage |
+| Body size | `CharacterStats.body_size` | Enemy model/collision scale; no damage effect |
+| Weapon reach/cooldown/swing | `WeaponData` through `Weapon` and `Attack` | Yes |
+| `WeaponData` fields | `Resources/Weapons/**` | Yes |
 
-The player's `total.max_health`, `total.move_speed`, `total.attack`, and
+The player's `total.max_health`, `total.move_speed`, `total.attack` (bonus),
+`total.strength`, `total.damage_percent`, `total.attack_speed`,
+`total.attack_velocity`, `total.attack_size`, `total.crit_chance` and
 `total.stance` are read by gameplay. Enemy AI also reads its own
-`total.windup_time` and `total.recovery_time`. The equipment UI displays the
-other bonuses, but combat ignores them. See
-[NP-015](known-problems.md#np-015-only-four-player-stats-affect-gameplay).
+`total.windup_time` and `total.recovery_time` when it has no `Weapon`. The
+equipment UI displays the other bonuses, but combat ignores them. See
+[NP-015](known-problems.md#np-015-defense-i-frames-and-life-steal-are-still-unused).
 
 ---
 
@@ -491,54 +531,65 @@ No code changes are needed to tune the existing numbers:
 
 | What | Where |
 | --- | --- |
-| Damage, size, reach, travel speed, timing, tint of a weapon | Its `WeaponData` in `Resources/Weapons/` (`player_unarmed`, `bat_unarmed`, `ghost_unarmed`) |
+| Damage, size, reach, travel speed, timing, tint of a weapon | Its `WeaponData` in `Resources/Weapons/` or `Resources/Weapons/unarmed/` |
 | Swing shape, lifetime, sprite frames | `Scenes/Dynamics/Attack.tscn` and `attack.gd` defaults |
-| Player base damage / health / speed | `Resources/Characters/Player/average_skeleton.tres` |
-| Bat, ghost, and gargoyle health and speed; gargoyle damage and timings | `Resources/Characters/Enemy/*.tres` |
+| Player base health / speed / timing | `Resources/Characters/Player/average_skeleton.tres` |
+| Enemy health, speed, stance, gargoyle damage and timings | `Resources/Characters/Enemy/*.tres` |
+| Per-floor enemy scaling | `Resources/Run/enemy_scaling.tres` |
+| Big boss scaling and size | `big_boss_*` exports in `BaseRoom`'s Boss room group |
 | Stagger threshold | `CharacterStats.stance`, in the character's `.tres` |
 | Enemy cash reward | `cash_reward` on the enemy scene |
 | Hit-stop duration | Hardcoded `0.02` in `HealthComponent.take_damage()` |
-| Camera shake strength | `amplitude` on `Camera3D` (`50`) |
+| Camera shake strength | `amplitude` on the player's `Camera3D` (`10` by default) |
 
-Because `WeaponData` is not read, changing attack values on an item resource
-does nothing. Create or edit `WeaponData` only if you are implementing that
-system.
+`WeaponData` is read, so changing a weapon resource changes that weapon's damage,
+size, reach, travel, timing and look. Item `attack`, `strength`, `damage_percent`
+and other bonuses live on the item's stat strategies and are added on top.
 
 ---
 
 ## Verifying combat
 
 1. Start the game and enter the hub door.
-2. Enter any combat room with an `EnemySpawnArea`; bats spawn based on current
-   floor and depth. Elite rooms may also spawn ghosts, and selected rooms include
-   authored gargoyles.
-3. Hit the bat three times with the sword (5 health, 2 damage per hit). Without
-   equipment it takes five hits (1 damage).
+2. Enter any combat room with an `EnemySpawnArea`; bats, wizards, knights and
+   rogues spawn based on current floor and depth. Elite rooms also spawn ghosts or
+   walking gargoyles, and selected rooms include authored gargoyles.
+3. On floor 1, hit the bat twice with the Sword (5 health; the sword's 2 weapon
+   damage plus the item's +2 attack is 4 per hit). Without a weapon it takes five
+   hits (1 damage).
 4. Confirm the bat enters hurt, dies, awards cash, and the room opens doors.
-5. Pause during a swing and wait: the swing is freed while paused even though
-   the screen is frozen.
-6. In a gargoyle room, test a player-tracking instance and a static-direction
-   instance. Confirm a fireball damages the player, stops on world geometry, and
-   visually points along its path. See [Enemies](enemies.md#gargoyle-firing-and-projectile)
+5. Pause during a swing: the swing and the cooldown now freeze with the game. Kill
+   an enemy and pause before it despawns; the despawn timer still runs.
+6. In a gargoyle room, test a tracking instance and a static-direction instance.
+   Confirm a fireball damages the player, stops on world geometry, and visually
+   points along its path. See [Enemies](enemies.md#gargoyle-firing-and-projectile)
    for mode settings and [UI](ui.md#debug-console) for the debug console.
+7. Open the debug menu and use its room picker to load a later floor or the boss
+   room. Enemies should have more health, damage, attack speed and speed from
+   `enemy_scaling`; on a fifth floor the boss room should contain the big wild-card
+   boss.
 
 The ghost scene uses the same melee pipeline and can be spawned as an elite-room
 extra at qualifying depths. Its 5 stance means it does not stagger until it has
-taken 5 damage, and its 15 health and 5 attack make it much tougher than the bat.
+taken 5 damage, and its 15 health and 5 weapon damage make it much tougher than
+the bat. The training dummy in the debug room has 1,000,000 health and the
+`aura_target` group, so it shows every hit and aura without dying.
 
 ---
 
 ## Known combat limitations
 
-- Equipped weapons do not change reach, cooldown, swing, or visuals.
-- Attack speed, size, defence, crit, i-frames, and life steal are unused.
+- Defence, i-frames and life steal are unused. `crit_multi` only affects the
+  Broken Sword's fixed-damage crit; normal crits are always ×2.
 - No blocking, dodging, parrying, knockback, or damage types.
-- No enemy health bars; damage numbers are shown by the connected
-  `DamageNumberComponent`.
-- Attacks can hit unintended characters on layers 1–5.
-- Timers expire during pause.
-- Player and melee enemy attacks use the same red/white swing sprite with only a
-  tint difference. Gargoyles use a separate fireball visual and impact burst.
+- No ordinary enemy health bar; damage numbers are shown by the connected
+  `DamageNumberComponent`, and only the big boss shows health text (in debug mode).
+- Attacks watch the Player and Enemy layers (props share the Enemy layer), so a
+  wide swing can hit unintended bodies that are not skipped by `hits_props`.
+- Some cleanup timers still expire while paused (enemy/prop despawn, fireball and
+  particle cleanup).
+- Player, bat and ghost attacks use separate swing sprite sheets and tints;
+  gargoyles use a separate fireball visual and impact burst.
 - Hits play a sound and flash the character; damage numbers and camera shake
   provide additional feedback.
 

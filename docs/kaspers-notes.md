@@ -5,9 +5,9 @@ each claim against the current source. The notes were written against an earlier
 build and are useful as design intent, not as a description of the current game.
 Nothing in the quoted section has been corrected.
 
-Source snapshot: current `Chest` worktree, `HEAD` `0c6134b`, Godot 4.7.2. The
-working tree also contains the in-progress stat/cash migration described in
-[Save and stats](save-and-stats.md).
+Source snapshot: current `Loading` merge, `HEAD` `d136da0`, Godot 4.7.2. The
+working tree also contains audio tweaks in `Scenes/Managers/audio_manager.tscn`
+and `Scripts/Audio/sound_effect_settings.gd`.
 
 ---
 
@@ -61,82 +61,89 @@ lasts about one frame, not 0.12 seconds. This is
 
 The note's clause about "the hitstop i removed from my gameplay experience" is
 ambiguous. In the current source, hit stop itself is **not** removed:
-`HealthComponent.take_damage()` still calls `HitStopManager.hit_stop(0.08)`,
-which briefly sets `Engine.time_scale = 0` and shakes the camera. What is missing
-is the stun window and any i-frames. The `## TODO: i-frames on exit` comment
-remains in `player_hurt.gd`.
+`HealthComponent.take_damage()` calls `HitStopManager.hit_stop(0.02)` on the
+damage paths that reach it, which briefly sets `Engine.time_scale = 0` and shakes
+the camera. What is missing is the stun window and any i-frames. The
+`## TODO: i-frames on exit` comment remains in `player_hurt.gd`.
 
 ### Isaac-style health
 
-**Note status: not implemented. This is design intent.**
+**Note status: partially implemented, but not with the "health per bone" idea.**
 
-The current game has no depth-based damage scaling. Enemy damage is a fixed value
-on each enemy's `CharacterStats` resource:
+The game now scales enemy power and encounter size as a run goes on:
 
-- bat: 1 damage, 5 health;
-- ghost: 5 damage, 15 health, but the ghost is not placed in any room.
+- `BaseRoom` spawns `current_depth * current_floor` regular enemies, so count
+  grows with both depth and floor.
+- `Resources/Run/enemy_scaling.tres` gives every enemy on floors after the first
+  +40 % max health, +30 % damage, +5 attack speed, +0.5 attack velocity, and
+  +0.25 move speed per floor.
+- Boss rooms use half the regular count and `4 × floor` elites.
+- Every fifth floor's boss room spawns the big boss placeholder instead of its
+  usual enemies.
 
-The run has `max_depth = 10`, but `_roll_weighted_type(depth)` ignores depth for
-every reachable value; it rolls combat, treasure, or elite with fixed weights. The
-boss repeats after depth 10 and there is no win state. Nothing increases enemy
-damage, health, or count as the run goes deeper. See
-[NP-002](known-problems.md#np-002-boss-repeats-forever-and-there-is-no-win-state)
-and [NP-039](known-problems.md#np-039-boss-elite-and-shop-rooms-have-no-encounters).
-
-The "1 bone = 2 health" idea is also not the current HUD rule. The HUD uses one
-segment per point of `total.max_health`, and the player starts at 6. See
-[UI](ui.md#hud).
+Scaling is per **floor**, not per room/depth. Nothing raises enemy damage or
+health for deeper rooms on the same floor; only the count does. The original
+"1 bone = 2 health" rule is not used: the player starts at 6 max health, and the
+HUD draws one segment per point of `stats.total.max_health`. There is also still
+no terminal win state. See
+[NP-002](known-problems.md#np-002-no-terminal-win-state),
+[NP-039](known-problems.md#np-039-boss-and-elite-rooms-lack-unique-encounters), and
+[Run generation](run-generation.md#encounters-and-room-clear).
 
 ### Rings
 
-**Note status: still an open design question. Current code implements none of the
-options.**
+**Note status: mostly answered by the current ring shop; the collection idea is
+still open.**
 
-Both ring resources exist:
+Rings are no longer item drops with IDs in `Resources/Items/`. They are
+persistent `RingData` resources in `Resources/Rings/`, owned by `RingComponent`
+and saved in `PlayerStats.ring_levels` / `equipped_rings`.
 
-| Item | ID | Slot | Bonus | Obtainable |
+| Ring | ID | Effect per level | Base price | Price growth |
 | --- | --- | --- | --- | --- |
-| Health Ring | `4` | Either ring slot | `+1` max health | No |
-| Attack Ring | `5` | Either ring slot | `+1` attack | No |
+| Ring of Strength | `strength` | `+1` strength | 5 | 1.15× |
+| Ring of Vitality | `vitality` | `+1` max health | 5 | 1.15× |
+| Ring of Dexterity | `dexterity` | `+5 %` attack speed | 5 | 1.15× |
+| Ring of Haste | `haste` | `+0.5` move speed | 5 | 1.15× |
+| Ring of Greed | `greed` | `+1` cash gain | 10 | 1.5× |
 
-They are not in the hub's 12 pickups, not in the treasure room's 11-entry loot
-table, and not placed in any room. There is no shop and the shopkeeper only plays
-dialogue. Their `model` is unset, so even a placed pickup would be invisible.
+The hub's ring shop buys the first level, upgrades existing rings without a
+level cap, and equips them in five slots. This is the "tiered upgrade bought from
+the shopkeeper" option. Rings are not lootable, and there is no per-run ring
+collection screen.
 
-The current inventory does need the bag for the 12 non-ring items: a newly picked
-up item auto-equips only when a matching slot is free, and unequipped items go to
-the 16-slot bag. A gear-only design would need a different way to hold spare
-items. The ten permanent buffs and the pre-run ring collection are both still
-ideas. See [NP-019](known-problems.md#np-019-rings-are-unobtainable) and
-[NP-025](known-problems.md#np-025-there-is-no-shop).
+The note's premise that the backpack may be unnecessary now matches the build:
+`InventoryManager.backpack_enabled` is `false`, and the current inventory screen
+has no bag. Non-ring items auto-equip, and replacing one drops the old item. See
+[UI](ui.md#inventory-panel) and [Rings](rings.md).
 
 ### Pause Destroyal
 
-**Note status: still reproducible in the current source.**
+**Note status: mostly fixed; one corpse-despawn timer still runs while paused.**
 
-`Attack._ready()` starts its lifetime with:
+The old attack path used `SceneTree.create_timer(lifetime)`, which defaults to
+running while paused. `Attack` now advances `age` in `_process()` and expires
+itself, and `WeaponComponent` counts cooldown down in `_physics_process()`, so
+neither the attack sprite nor the weapon cooldown is consumed while the tree is
+paused. The specific "attack sprite disappears while paused" bug is no longer
+in the current code.
 
-```text
-get_tree().create_timer(lifetime)
-```
-
-`SceneTree.create_timer()` defaults to `process_always = true`, so the timer keeps
-running while `SceneTree.paused` is true. An attack spawned just before pause can
-be freed while the game is frozen; its sprite disappears on resume.
-`Weapon.attack()` uses the same default for its cooldown, and `EnemyDeath` uses it
-for the corpse despawn delay. This is
-[NP-020](known-problems.md#np-020-attack-and-despawn-timers-expire-while-paused).
+`EnemyDeath` still calls `get_tree().create_timer(despawn_time)` with the default
+`process_always = true`, so a corpse can be freed while the game is paused. Other
+effect cleanup can also finish during pause. This is
+[NP-020](known-problems.md#np-020-death-and-effect-timers-expire-while-paused).
 
 ### Inventory Sort button
 
-**Note status: the button is hidden, so the trap is no longer reachable.**
+**Note status: obsolete. The current inventory has no bag, sort button, or
+loadout label.**
 
-`Scenes/UI/inventory_panel.tscn` sets the `Sort` button to `visible = false`.
-`InventoryPanel` never connects a `pressed` signal to it, and the only sort code is
-`InventoryManager.sort_in_place()`, which has no caller. Hiding it did remove the
-"cannot close the inventory after clicking Sort" behaviour. The feature is dead
-code, not a working button. This is
-[NP-045](known-problems.md#np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code).
+`Scenes/UI/inventory_UI.tscn` is the scene used by `game_ui.tscn`. It contains
+the character preview, selected-equipment panel, and stat sheet, with no bag
+grid or Sort button. The old `Scenes/UI/inventory_panel.tscn` still contains a
+hidden Sort button and dead bag code, but nothing instantiates it. The
+"cannot close the inventory after clicking Sort" trap is not reachable in normal
+play.
 
 ### HitStopManager autoload
 
@@ -151,8 +158,9 @@ hit_stop(duration: float)
 
 It finds the player, turns on camera shake through `camera_3d.gd`, sets
 `Engine.time_scale = 0`, awaits a real-time SceneTree timer, turns the shake off,
-and restores `Engine.time_scale = 1`. `HealthComponent.take_damage()` calls it with
-`0.08` seconds on every damage event that reaches the hurt signal.
+and restores `Engine.time_scale = 1`. `HealthComponent.take_damage()` calls it
+with `0.02` seconds on the damage paths that reach it (the note said 0.08 from an
+older build).
 
 Two current consequences:
 
@@ -165,16 +173,21 @@ There is no character colour flash. See
 
 ### Inventory tooltip
 
-**Note status: implemented.**
+**Note status: changed. There is no hover tooltip on inventory slots any more.**
 
-Hovering a bag or gear slot shows the item tooltip with its name, description,
-and stats. The tooltip's `show_for()` currently discards the comparison
-`context`, so the promised comparison against the equipped item is **not**
-rendered; the chest/shop guide changes that call. Stat formatting still includes
-the misleading percentage treatment for move speed and crit chance. See
-[NP-034](known-problems.md#np-034-stat-sheet-and-tooltip-labels-are-misleading),
-[UI](ui.md#inventory-panel), and
-[the chest/shop runbook](guides/shop-inventory-and-chest-loot.md#124-add-stat-preview-on-statscomponent).
+The current inventory shows the selected item's name, model, description, and
+stat bonuses directly in `EquipmentPanel`; it does not attach an `ItemTooltip` to
+slots. `ItemTooltip` is now used inside `ItemComparisonView`, which appears in the
+shop, weapon rack, and interaction prompt. The chest reward cards use their own
+equipped-difference box.
+
+Those comparison tooltips show the item name, slot/stack, icon, description,
+non-zero effective stats, and hints. `show_for()` accepts a `delta` context, but
+`_build_stats()` still ignores it; the comparison view instead draws a separate
+tooltip for the candidate and the equipped item. Stat formatting now uses `%` for
+attack speed, crit chance, and damage percent, while move speed is shown as a
+flat value. See [NP-034](known-problems.md#np-034-some-stats-are-missing-or-misformatted-in-the-ui)
+and [UI](ui.md#tooltip).
 
 ---
 
@@ -182,10 +195,17 @@ the misleading percentage treatment for move speed and crit chance. See
 
 These older claims from the notes no longer describe the build:
 
-- The inventory is no longer optional in practice: it is the only way to equip or
-  unequip items, and it renders the stat sheet.
-- Hit stop was not removed; it still runs on damage.
-- The Sort button is not clickable, so its bug cannot be triggered.
+- The inventory is no longer optional in practice, but the reason changed: the
+  backpack is disabled, so there is no bag to manage. Items auto-equip and the
+  old item drops.
+- Hit stop was not removed; it still runs on damage, now for 0.02 s.
+- The Sort button is not part of the current inventory, so its bug cannot be
+  triggered.
+- Rings are no longer item IDs 4 and 5 with no shop. Five ring types are bought
+  and upgraded in the hub ring shop and saved across runs.
+- The ghost is no longer unplaced: it is one of the elite-room extra enemies.
+- Enemy damage/health now scale per floor, although not per room depth as the
+  original idea described.
 
 For the current planned item model behind the ring and stat ideas, see
 [Stats, items and weapons: the plan](stats-plan.md).

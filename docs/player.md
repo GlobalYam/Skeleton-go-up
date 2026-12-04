@@ -3,7 +3,7 @@
 The player scene is `Scenes/Characters/Player/skellington.tscn`. It is a
 `Character` (a `CharacterBody3D`, see `Scripts/Characters/character.gd`) in the `player` group with its stats in `average_skeleton.tres`,
 a fixed isometric camera, a state machine, a weapon component, an inventory
-manager, health, interaction, and the entire game UI.
+manager, equipment visuals, health, interaction, and the entire game UI.
 
 ---
 
@@ -14,9 +14,10 @@ manager, health, interaction, and the entire game UI.
 | `Player` (`Character`) | Movement, stats, cash accessors, save bridge, input |
 | `average_skeleton.tres` (`PlayerStats`) | Base stats and saved cash, on the `StatsComponent`; listed below |
 | `PhantomCamera3D` | Follow camera rig, orthographic, offset `(16, 28, 16)` |
-| `Camera3D` | Actual camera, `top_level`, orthographic size `20` |
+| `Camera3D` | Actual camera, `top_level`, orthographic size `20`, `v_offset` 0.5 |
 | `PhantomCameraHost` | Applies the Phantom Camera rig |
-| `skeleton` | Animated model; the visible character |
+| `PlayerModel` | Animated model; the visible character |
+| `EquipmentVisuals` | Under the model's skeleton: draws worn and held gear from each item's visual profile |
 | `CollisionShape3D` | Capsule, height 2.25 |
 | `PlayerStateMachine` | Idle, Move, Dash, Hurt, Death |
 | `GameUI` | HUD, inventory, pause, dialogue, tooltip |
@@ -24,6 +25,8 @@ manager, health, interaction, and the entire game UI.
 | `InventoryManager` | Equipment and 16-slot storage |
 | `WeaponComponent` | Spawns the attack |
 | `HealthComponent` | Current health: damage, healing, stagger, death |
+| `RingComponent` | The five ring slots and their levels |
+| `DamageNumberComponent` | Displays damage from the health component's `hit` signal |
 | `PlayerAnimation` | Drives the model's walk animations from the movement, see below |
 
 The player body is on layer 2 (Player) and masks 125: World, Enemy, NPC,
@@ -33,35 +36,46 @@ Interactable, Loot, and Hazard. It does not mask the Components layer.
 
 ## Default stats
 
-The player's `StatsComponent` uses `Resources/Characters/Player/average_skeleton.tres`,
-which writes out every stat:
+The player's `StatsComponent` uses `Resources/Characters/Player/average_skeleton.tres`.
+That resource writes only max health, move speed, windup time and recovery time;
+the rest come from the defaults in `character_stats.gd`:
 
 | Stat | Base | Read by gameplay? |
 | --- | --- | --- |
-| Max health | 6 | Yes — HUD and initial health |
+| Max health | 6 | Yes — HUD, initial health, death |
 | Move speed | 10 | Yes — movement and dash |
-| Attack | 1 | Yes — weapon damage |
-| Attack speed | 10 | No |
-| Attack size | 1 | No |
+| Attack | 1 | Only its bonus — weapons own their base damage |
+| Strength | 0 | Yes — scaled by each weapon's `strength_scaling` |
+| Damage percent | 0 | Yes — multiplies the weapon's whole damage |
+| Attack speed | 0 | Yes — shortens the weapon cooldown |
+| Attack velocity | 0 | Yes — flat m/s added to attack travel |
+| Attack size | 1 | Yes — multiplies the weapon's hitbox |
 | Defence | 1 | No |
-| Crit chance | 10 | No |
-| Crit multiplier | 1.5 | No |
+| Crit chance | 10 | Yes — every weapon can crit |
+| Crit multiplier | 1.5 | Only the Broken Sword's fixed-damage crit; normal crits are ×2 |
 | I-frames | 10 | No |
 | Life steal | 0 | No |
+| Cash gain | 0 | Yes — extra coins per kill (the Crown's on-hit coins are separate) |
+| Body size | 1 | No on the player |
 | Stance | 0 | Yes — damage accumulated before a stagger |
 | Windup time | 0 | Player value; enemy AI reads its own |
 | Recovery time | 0 | Player value; enemy AI reads its own |
 
 The defaults in `character_stats.gd` are a rough default enemy, not the player's
-numbers. Balance the player in `average_skeleton.tres`. The inventory scene has
-sheet rows for the original ten stats only; `stance`, `windup_time`, and
-`recovery_time` exist in the data and item strategies but have no sheet row yet.
+numbers. Balance the player in `average_skeleton.tres`; because it only overrides
+four values, changing a `CharacterStats` default also changes the player's
+unlisted stats. The live stat sheet shows max health, move speed, the attack
+bonus, strength, attack speed, attack velocity, attack size, crit chance and cash
+gain. It omits damage percent, defence, crit multiplier, i-frames, life steal,
+body size, stance, windup and recovery (see
+[NP-034](known-problems.md#np-034-some-stats-are-missing-or-misformatted-in-the-ui)).
 
 Equipment changes these through the stat strategies in the player's
 `StatsComponent` (`player.stats`): `stats.base` holds the numbers above,
 `stats.total` the numbers after the strategies, which is what gameplay reads.
-`PlayerStats` is the saved `base` sheet and adds cash plus item IDs, which are
-not `CharacterStats` stats. See [Save and stats](save-and-stats.md).
+`PlayerStats` is the saved `base` sheet and adds cash, item IDs and rolls, ring
+levels, unlocked weapon IDs and recovery pickups, which are not `CharacterStats`
+stats. See [Save and stats](save-and-stats.md).
 
 ---
 
@@ -87,7 +101,7 @@ This looks diagonal in world X/Z, but the game uses a fixed camera looking from
 `D` is screen-right. The mapping is **constructed for this fixed isometric
 angle**, not computed from the camera each frame. Rotating the camera rig would
 make movement disagree with the screen. The player body itself never yaws; the
-`skeleton` child is rotated to face the cursor (see `face_aim()` below).
+`PlayerModel` child is rotated to face the cursor (see `face_aim()` below).
 
 Movement details:
 
@@ -98,8 +112,8 @@ Movement details:
 - Gravity is applied when not on the floor. There is no jump.
 - `move_and_slide()` is called in `Player._physics_process`.
 - `move()` does not turn the model. `Player.face_aim()` does: it turns the
-  skeleton toward `get_aim_direction()` (the cursor) with `look_at`, instantly.
-  The model's front is `+Z`, so the code targets `skeleton.position - aim`.
+  `PlayerModel` toward `get_aim_direction()` (the cursor) with `look_at`, instantly.
+  The model's front is `+Z`, so the code targets `PlayerModel.global_position - aim`.
   `PlayerIdle` and `PlayerMove` call it every physics frame, so the player always
   looks where it aims, whichever way it walks. Hurt, death and dash do not call
   it: the dash faces its own direction (`face_direction()`), and facing the cursor
@@ -109,12 +123,14 @@ Movement details:
 
 ### Animation
 
-The model scene (`Assets/Skeleton/skeleton.tscn`) has one `AnimationTree`,
-`AnimationBlendTree`, under its `AnimationPlayer`:
+The model scene (`Scenes/Characters/Player/player_model.tscn`, an instance of
+`Assets/Skeleton/Skelly.glb` with added gear and animation nodes) has one
+`AnimationTree`, `AnimationBlendTree`, under its `AnimationPlayer`:
 
 ```text
-output <- DashBlend (Blend2) <- Attack (OneShot, right arm and spine) <- LocoMotion (BlendSpace2D)
-                                                                      <- AttackAnim (Attack clip)
+output <- DashBlend (Blend2) <- hand closed (Blend2) <- Attack (OneShot, right arm) <- LocoMotion (BlendSpace2D)
+                                                                                    <- AttackAnim (Attack clip)
+                                                   <- hand (run clip, 0.01 s timeline)
                              <- Dash (dash clip, one held pose)
 ```
 
@@ -148,9 +164,9 @@ The swing plays on the upper body only, over whatever the legs are doing:
   so a click during the cooldown neither attacks nor restarts the swing. When the
   weapon does attack, it calls `PlayerAnimation.play_attack()`, which sets
   `parameters/Attack/request` to `ONE_SHOT_REQUEST_FIRE`.
-- The `Attack` OneShot's bone filter is the right arm, hand and fingers, the right
-  shoulder and `spine_001` to `spine_003`. Those bones play the `Attack` clip
-  (0.1 s); the legs, left arm and head keep the walk from `LocoMotion`.
+- The `Attack` OneShot's bone filter is the right shoulder, upper arm, forearm,
+  hand and fingers. Those bones play the `Attack` clip (0.1 s); the legs, left arm
+  and head keep the walk from `LocoMotion`.
 - The OneShot has no fade in or out; it ends when the clip ends.
 - The model faces the cursor, and the attack goes toward the cursor, so the swing
   always points where the attack lands.
@@ -171,7 +187,8 @@ The camera is a Phantom Camera rig:
 - Follow target is the player, with offset `(16, 28, 16)`.
 - Follow damping is enabled, so the camera trails slightly during movement.
 - Positional noise is used for hit-stop shake. `camera_3d.gd` sets the noise
-  amplitude to 50 on `shake_on()` and 0 on `shake_off()`.
+  amplitude to its `amplitude` export (10 by default) on `shake_on()` and 0 on
+  `shake_off()`.
 - The camera and rig are `top_level`, so they do not inherit player rotation.
 
 The camera yaw is fixed. Aiming uses the same camera basis and an assumed tilted
@@ -200,7 +217,7 @@ or dead) and to Death on `died`, from any state.
 - Faces the cursor and calls `player.move()` every physics frame.
 - Left mouse button attacks.
 - If velocity becomes exactly `Vector3.ZERO`, transitions to `Idle`.
-- `Space` transitions to `Dash`.
+- `Space` transitions to `Dash` when the dash cooldown is ready.
 
 ### Dash
 
@@ -208,7 +225,7 @@ or dead) and to Death on `died`, from any state.
   nothing.
 - Locks direction and speed on entry:
   - direction is the current input direction;
-  - if no input, the skeleton's front (`+Z`) is used. Since the dash is only
+  - if no input, the model's front (`+Z`) is used. Since the dash is only
     entered from `Move`, a direction is almost always held; the fallback only
     applies if the key is released in the same frame;
   - speed is `total.move_speed * dash_multiplier` (export, 3, so 30 by default).
@@ -222,17 +239,21 @@ or dead) and to Death on `died`, from any state.
   streak (`dash_mesh_object` in `player_model.tscn`) and eases in the dash pose
   over `dash_blend_time`. `exit()` turns both off, also when the dash is cut short.
 - At the end it calls `move()` and transitions to `Idle` or `Move`.
+- A `DashLengthStrategy` on the player can change the distance; a
+  `DashDamageStrategy` makes the dash damage each enemy it overlaps once, using
+  the player's weapon damage as its base. Without one the dash deals no damage.
 - Collision layer 2 and mask 3 are off during the dash, so attacks do not reach
   the player and enemies do not block it.
 - `Engine.time_scale` hit stop still affects the dash because it uses physics
-  delta.
+  delta; a zero-delta step does not move the player.
 
 ### Hurt
 
 - On entry, zeroes velocity and prints current health.
-- **There is no effective stun.** The `stun` field is a typed float and starts
-  at `0.0`; the intended `stun = 0.12` is commented out. On the next physics
-  frame `stun` becomes negative and the state transitions to `Idle`.
+- **There is no effective stun.** The `stun` field is an uninitialized float and
+  starts at `0.0`; the intended `stun = 0.12` is commented out. The first physics
+  frame makes it negative and the next transitions to `Idle`. Later hurts can exit
+  even faster because it is never reset.
 - Staggers while in Hurt are ignored; a killing hit goes to `Death` from the
   machine.
 - No i-frames on exit.
@@ -242,25 +263,33 @@ or dead) and to Death on `died`, from any state.
 - On entry, prints, rotates the whole player transform 1.5 radians around the
   X axis (falls over), and starts a 1.5-second respawn timer.
 - When on the floor, zeroes velocity.
-- When the timer expires, calls `RunManager.end_run()`.
-- `end_run()` sets `is_run_active = false`, resets depth to 1, and reloads the
-  current scene. The game scene is recreated, the hub returns, the player loads
-  the last save, and the run is gone.
+- When the timer expires, collects every coin in the level, clears the run's items
+  (`InventoryManager.clear_run_items()`), then calls `RunManager.end_run()`.
+- `end_run()` saves, sets `is_run_active = false`, resets depth and floor to 1,
+  and reloads the current scene. The game scene is recreated, the hub returns, the
+  player loads the last save, and the run is gone.
 
 `R` (`reset`) calls `Player.kill()`, which deals the player's current health as
-damage. This uses the normal damage and death path.
+damage through the normal damage and death path. It only works while the debug
+menu is open.
 
 ---
 
 ## Attack
 
 Attacking is allowed only in `Idle` and `Move`. There is no attack while
-dashing, hurt, dead, paused, or in the inventory.
+dashing, hurt, dead, paused, or in the inventory. The states check
+`Input.is_action_pressed("attack")`, so holding the button attacks again as soon
+as the weapon's cooldown ends; `Weapon.can_attack` suppresses the click(s) that
+come too early.
 
 `Player.attack()`:
 
-1. Prints "Attack" to the debug log.
-2. Calls `Weapon.attack(Player.get_aim_direction())`.
+1. Returns at once while the weapon is cooling down.
+2. Prints "Attack" to the debug log.
+3. Calls `Weapon.attack(Player.get_aim_direction())`.
+4. Calls `PlayerAnimation.play_attack()` so the upper-body swing matches a real
+   attack.
 
 ### Aim direction
 
@@ -291,19 +320,24 @@ aim direction and capped at `HUD.controller_crosshair_distance` metres.
 
 The player's `WeaponComponent` is instantiated from
 `Scenes/Components/weapon_component.tscn` and reads
-`Resources/Weapons/player_unarmed.tres`: damage 1, 3 × 3 m, 1.5 m forward, 2.0
-travel speed (`attack_velocity`), 0.75 s recovery (the cooldown), white tint. See
-[Combat](combat.md#weapons) for every field.
+`Resources/Weapons/unarmed/player_unarmed.tres`: damage 1, 2 × 2 m, 1.5 m
+forward, 2.0 travel speed (`attack_velocity`), 0.75 s recovery (the cooldown),
+white tint. See [Combat](combat.md#weapons) for every field.
 
-`player_unarmed` is the player's innate weapon. Holding the Sword or the Mace in
-the main hand replaces it with that item's `WeaponData`; an empty main hand is
-unarmed. The Bottle and Can go in the off-hand and do not change the attack. Items' `attack` bonuses still add to the
-weapon's damage and `attack_speed` shortens the cooldown.
+`player_unarmed` is the player's innate weapon. Holding any weapon item (Sword,
+Mace, Dagger, Halberd, Ghetto Bludgeon or Broken Sword) in the main hand replaces
+it with that item's `WeaponData`; an empty main hand is unarmed. The Bottle and Can
+go in the off-hand and never change the attack. Items' `attack` bonuses still add
+to the weapon's damage, and strength, damage percent, attack speed, attack
+velocity, attack size and crit chance all apply on top of the weapon's own values.
 
-The weapon spawns `Attack.tscn` into the current level with damage
-`data.damage + stats.get_bonus(attack)`, positions it `attack_distance` forward,
-points it along the aim direction, and gives it inherited horizontal velocity plus
-the weapon's travel speed (`attack_velocity`, raised by the stat of the same name). See [Combat](combat.md) for the hit pipeline.
+The weapon spawns `Attack.tscn` into the current level with damage from
+`Weapon.get_damage()` (`data.damage + attack bonus + strength × strength_scaling`,
+then `damage_percent`), positions it `attack_distance` forward at
+`Weapon.attack_height` (1 m by default), points it along the aim direction, and
+gives it inherited horizontal velocity plus the weapon's travel speed
+(`attack_velocity`, raised by the stat of the same name). See [Combat](combat.md)
+for the hit pipeline.
 
 ---
 
@@ -312,29 +346,28 @@ the weapon's travel speed (`attack_velocity`, raised by the stat of the same nam
 `E` is handled in `Player._unhandled_input()`:
 
 1. Calls `%PlayerInteractComponent.interact()`.
-2. If `DebugUI.visible`, also adds `+1` to `max_health` and prints the new
-   total.
+2. Does nothing else. (`R` is the debug-only kill key.)
 
 `PlayerInteractComponent` is an `Area3D` with a 1.5 m sphere on mask 16
-(Interactable). It stores the **last** `InteractComponent` area that entered and
-shows the interaction icon. On interaction it:
+(Interactable). It keeps every `InteractComponent` area in range and, every frame,
+picks the best visible target: highest `priority` first, then the closest. A target
+with an empty prompt is skipped, and no target is chosen while a UI modal is open.
+On interaction it:
 
-- hides the icon;
-- calls `interact()` on the stored area;
-- clears the stored area.
-
-If nothing is stored, it calls `GameUI.hide_all()`.
+- clears the current target and hides the prompt;
+- calls `interact()` on it;
+- re-picks the target on the next frame.
 
 Limitations:
 
-- Only one interactable is remembered. Overlapping pickups are resolved by the
-  last area-entered event, and leaving it clears the icon even if another is
-  still in range.
-- After interacting, the icon stays hidden until the player leaves and re-enters
-  the area.
-- The interaction range is 1.5 m from the player's origin plus the target's own
-  area radius; large models may look farther away than they are.
-- `E` is also the debug cheat key when the console is visible.
+- The range is 1.5 m from the player's origin plus the target's own area radius;
+  large models may look farther away than they are.
+- Overlapping interactables are resolved by `Area3D.priority` (pickups 20, chests
+  10, NPCs 0), then distance.
+- The prompt is cleared while an inventory, chest, shop or other `GameUI` modal
+  is open. Pausing freezes the component where it is.
+- `E` is also the debug kill key for enemies while the console is visible, and `N`
+  skips the current room.
 
 ---
 
@@ -349,13 +382,16 @@ Limitations:
 4. Calls `health.fill()` to start at full health.
 
 `load_from_save_data(source)` replaces `stats.base` with a duplicate of the saved
-`PlayerStats`, restores equipped and stored item IDs through `InventoryManager`,
-and calls `_on_inventory_changed()` to rebuild `stats.total`. If the save is
+`PlayerStats`, restores the equipped items and their rolls, the ring levels and
+slots, applies the rings, rebuilds `stats.total`, unlocks a currently held weapon
+for older saves, and drops any recovery pickups the save recorded. If the save is
 missing or rejected, the numbers from `average_skeleton.tres` remain.
 
-`populate_save_data(target)` copies every stat of `stats.base` (`copy_from`),
-exports equipped and stored item IDs, and copies cash from the saved base sheet.
-The saved cash is copied with the base sheet:
+`populate_save_data(target)` copies every stat of `stats.base` (`copy_from`), then
+exports cash, the equipped item IDs (`single_equipment_ids`), their rolls, the
+five ring levels and equipped rings, and the unlocked weapon IDs. Storage is not
+saved while the backpack is disabled. The saved cash is copied with the base
+sheet:
 
 ```gdscript
 target.cash = get_cash()
@@ -369,14 +405,14 @@ The save does **not** copy:
 - current health;
 - run depth or current room;
 - kills or play time (those belong to `GameData`);
-- stack quantities, affixes, or cooldowns.
+- stored items (the backpack is disabled; restore only fills equipped slots);
+- cooldowns.
 
-`drop_item(item)` unequips the item if it is worn, removes it from storage, and
-spawns an `ItemPickup` in front of the player. If the storage is full, an
-equipped item cannot be unequipped, so the drop is aborted. A dropped stack is
-recreated from its `ItemData`, so quantity and affixes are lost. The shared
-acquire/replace/drop path in the guide adds `drop_item_instance()` for returned
-old items.
+`drop_item(item)` removes the item from its equipment slot or hat stack, or from
+storage, and spawns an `ItemPickup` in front of the player through
+`drop_item_instance()`. The pickup is set up from the same `InventoryItem`, so a
+dropped stack or rolled item keeps its quantity and rolls. Old items returned by
+an acquire/replace are dropped the same way.
 
 Cash has one owner: `PlayerStats.cash`, reached as `(stats.base as
 PlayerStats).cash`. `cash_changed` is a notification, not another store. Enemy
@@ -394,21 +430,24 @@ For the exact save format and load timing, see
 - The fixed isometric camera follows with damping and can shake on hit stop.
 - The state machine cleanly prevents attacking during hurt/death.
 - Damage and death use the same `HealthComponent` path as enemies.
-- Item strategies for max health, move speed, attack, and stance update immediately.
-- Save-load restores the base stat sheet, cash, and item IDs on scene entry.
+- Item strategies for health, speed, damage, attack timing/size, crit and cash update immediately.
+- Worn gear is drawn through each item's visual profile; hats stack on the head.
+- Aim works with both the mouse and the right stick, and the controller has a HUD crosshair.
+- Save-load restores the base stat sheet, cash, equipped items and rolls, rings, unlocked weapons, and item IDs on scene entry.
 
 ## What is missing or misleading
 
 | Problem | Effect |
 | --- | --- |
 | Player animation is state/clip dependent | The `PlayerAnimation` controller exists; animation coverage and tuning remain limited |
-| Hurt stun line commented out | Hurt state lasts one physics frame |
+| Hurt stun line commented out | Hurt state lasts about one physics frame |
 | No i-frames after a hit | Hurt lasts one frame, so hits can chain |
-| Fixed weapon values | Equipped weapons only change damage |
+| Defence and life steal are unused | Items that grant them have no combat effect |
 | Max-health changes clamp but do not heal | Equipping a health item raises the maximum without restoring health |
+| Damage percent is not shown on the live stat sheet | Items that multiply all damage cannot be compared in the sheet |
 | No generated `SHOP` room, selling, or item upgrades | Hub purchases from configured stock work and spend saved cash |
 | No run save | Death reloads the last save and loses the run |
-| Attack has no aim indicator | Aiming relies on the cursor and camera math |
+| No mouse aim indicator | Mouse aiming relies on the cursor and camera math; the controller has a crosshair |
 
 The complete list is in [Known problems](known-problems.md).
 

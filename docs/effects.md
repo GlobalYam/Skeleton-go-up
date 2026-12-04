@@ -136,10 +136,12 @@ precompiles pipelines for things it has seen at load or instance time, so the
 first such use can still hitch.
 
 The `LoadingScreen` autoload fixes that at game start. It reads
-`Scripts/Effects/effect_catalog.gd`, loads and instantiates each scene once
-under a hidden node for one frame, and also instantiates every distinct item
-model. See [UI, loading screen](ui.md#loading-screen). It runs only when the
-game is started from the main menu; room changes are unaffected.
+`Scripts/Effects/effect_catalog.gd`, loads and instantiates each scene there in
+small batches (one frame allowed to draw between batches) under a hidden,
+non-processing node, and also instantiates every distinct item model from
+`ItemRegistery` and each item's visual profile. The catalog also lists the enemy
+scenes. See [UI, loading screen](ui.md#loading-screen). It runs
+only when the game is started from the main menu; room changes are unaffected.
 
 Add a new dynamically spawned effect or enemy to `effect_catalog.gd` so it is
 warmed too. Effects that are already placed in a room scene are loaded with the

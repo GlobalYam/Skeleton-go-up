@@ -3,7 +3,8 @@
 This is the documentation index for **NumbersGoUp**, a Godot 4.7.2 isometric
 dungeon prototype. It describes the current scripts, scenes, resources, and
 runtime behavior. The project now includes the configurable floor generator,
-cash persistence, dynamic bat/ghost encounters, the ranged gargoyle feature, and
+cash persistence, dynamic bat/ghost/humanoid encounters, the ranged gargoyle
+feature, rings and the hub ring shop, weapon unlocks at the hub weapon rack, and
 per-instance random item stats on new chest and pickup items.
 
 The project is a prototype, not a finished game. The documentation separates
@@ -34,8 +35,8 @@ document.
    the save/inventory bridges.
 5. **[Combat](combat.md)** — health, weapons, attacks, hit detection, damage,
    death, and hit stop.
-6. **[Enemies](enemies.md)** — bat, ghost, and gargoyle scenes; ranged/static
-    firing; room-clear participation; navigation and rewards.
+6. **[Enemies](enemies.md)** — bat, ghost, humanoid and gargoyle scenes;
+    ranged/static firing; room-clear participation; navigation and rewards.
 7. **[UI](ui.md)** — menu, HUD, inventory screen, tooltips, pause, interaction,
    shopkeeper, and the debug console.
 8. **[Save and stats](save-and-stats.md)** — the stat model, cash ownership,
@@ -59,20 +60,22 @@ document.
 
 These are task-oriented, step-by-step guides for content and implementation work.
 The gargoyle implementation is documented in [Enemies](enemies.md) and
-[Combat](combat.md). Treasure chests and the hub shop are implemented; the
-chest/shop runbook is a historical design document for remaining inventory
-work, not a current-state checklist.
+[Combat](combat.md). Treasure chests, the ring shop and the weapon rack are
+implemented; the wares shopkeeper is debug-only. The chest/shop runbook is a
+historical design document for remaining inventory work, not a current-state
+checklist.
 
 - **[Adding a room](guides/adding-rooms.md)** — scene structure, markers,
   navigation, the `RoomData` resource, loot, and testing.
 - **[Adding an item](guides/adding-items.md)** — item/equipment/weapon resources,
-  IDs, icons, models, random stat ranges, explicit loot tables, the scaffolded
-  tag pools, and save compatibility.
+  IDs, icons, models, random stat ranges, explicit loot tables, the tag pools,
+  and save compatibility.
 - **[Adding items in the Godot editor](guides/adding-items-in-the-editor.md)** — the same for
   non-programmers: clicks in the editor, stat bonuses, trails and the other strategies.
 - **[Chest-first inventory and shop runbook](guides/shop-inventory-and-chest-loot.md)** —
-  a historical design runbook; treasure chest and hub shop features are now
-  implemented, while additional inventory changes remain proposed.
+  a historical design runbook; treasure chest, ring shop, weapon rack and the
+  debug wares shop are now implemented, while additional inventory changes
+  remain proposed.
 
 ---
 
@@ -80,35 +83,38 @@ work, not a current-state checklist.
 
 | Area | State |
 | --- | --- |
-| Main menu, Play/Quit, animated backdrop | Working |
-| Hub shop, shopkeeper, training dummy | Working; no free hub item pickups or generated shop room |
+| Main menu, Play/Settings/Quit, animated backdrop | Working |
+| Hub ring shop, weapon rack, post-boss reward chest, training dummy | Working; the wares shopkeeper is debug-only, with no free hub item pickups or generated shop room |
 | Player movement, fixed isometric camera, dash, attack | Working |
 | Player and enemy health, damage, death, cash reward | Working; cash is stored on `PlayerStats` |
-| Run generation, weighted room choice, floors, doors | Working; configurable through `RunGenerationConfig` |
-| Room clearing and loot spawning | Working; treasure rooms offer a selectable chest reward, chest/pickup creation supports per-instance rolls (no item defines ranges yet), and enemies can opt out of the clear count |
-| Inventory screen, equipment, tooltips, auto-equip | Working; drag/drop only exchanges bag slots |
-| Random item stats | Pipeline implemented for chest/pickup; shop rolls and tag-based pools are not finished |
-| Stats: max health, move speed, attack, stance | Affect gameplay |
-| Stats: attack speed, attack velocity, attack size | Affect weapon cooldown, travel, and hitbox |
+| Run generation, combat/elite choices, floors, doors | Working; configurable through `RunGenerationConfig` |
+| Room clearing and loot spawning | Working; treasure rooms offer a selectable chest reward, chest/pickup creation rolls per-instance stats where an item defines ranges, and enemies can opt out of the clear count |
+| Inventory screen, equipment, tooltips, auto-equip | Working; equipment-focused by default (`backpack_enabled = false`), with click-only gear slots; hats stack |
+| Random item stats | Pipeline implemented for chest/pickup; many items define `stat_rolls`, while shop and weapon-rack offers stay unrolled |
+| Equipped visuals | Working; armour, hats and held weapons are attached to the player model |
+| Stats: max health, move speed, attack, strength, damage percent, attack speed, attack velocity, attack size, crit chance, cash gain, stance | Affect gameplay |
 | Stats: windup and recovery time | Enemy AI reads them; player values are 0 |
-| Stats: defence, crit, i-frames, life steal | Display/data only |
-| Save/load of base stats, cash, item IDs, item rolls, rings | Working, save version 8; no run checkpoint |
+| Stats: defence, i-frames, life steal | Data only and not read by damage; crit multiplier is read only by a fixed-damage strategy, not the normal weapon crit |
+| Save/load of base stats, cash, equipped item IDs and rolls, rings, weapon unlocks | Working, save version 8; no run checkpoint |
 | Cash ownership | `PlayerStats.cash` is the persisted source of truth |
 | Run save/resume, complete kill statistics | Not implemented or not fully wired |
 | Terminal win condition | Not implemented; floors continue after the boss/treasure sequence |
-| Unique boss encounter and generated shop room | Not implemented; the boss room contains gargoyles and normal spawns, while the hub shop works |
-| Settings | Placeholder buttons only |
+| Unique boss encounter and generated shop room | Not implemented; boss rooms add a scaled placeholder big boss every 5 floors, while the hub ring/weapon shops work |
+| Settings | Applied for volume, fullscreen, vsync, render scale and outlines; pixel filter is a no-op |
 
-The runtime room pool contains 17 resources, including the hub. Combat, elite,
-and boss scenes have enemy spawn areas; `BaseRoom` creates bats based on current
-floor and depth, and elite rooms may also add ghosts or walking gargoyles.
-Several rooms contain authored gargoyles, with per-instance firing and room-clear
-settings. The treasure room is enemy-free and spawns a chest with three item
-choices by default; each offer is created through `ItemFactory` and rolls
-per-instance stats when the item defines a range. The hub shop sells its
-configured stock for saved cash; there are no free hub item pickups. The default
-floor cycle is ten rooms, a boss, post-boss treasure, then the next floor; there
-is no final win screen.
+The runtime room pool contains 18 resources, including the hub and the
+debug-only enemy gallery. Combat, elite, and boss scenes have enemy spawn areas;
+`BaseRoom` creates regular enemies (bats, wizards, knights and rogues) based on
+current floor and depth, and elite rooms also add ghosts or walking gargoyles.
+Boss rooms add a scaled placeholder big boss every five floors. Several rooms
+contain authored gargoyles, with per-instance firing and room-clear settings.
+The treasure room is enemy-free and spawns a chest with three item choices by
+default; each offer is created through `ItemFactory` and rolls per-instance
+stats when the item defines a range. The hub's ring shop and weapon rack sell
+and upgrade for saved cash; the wares shopkeeper is debug-only. The post-boss hub
+chest opens only after a run cleared a boss. The default floor cycle is ten
+rooms, a boss, one post-boss treasure, then the next floor; periodic treasure is
+disabled and there is no final win screen.
 
 ---
 
@@ -122,7 +128,7 @@ is no final win screen.
 | [Player](player.md) | Why does the player move, dash, attack, or die like that? |
 | [Combat](combat.md) | Where does damage come from and what is ignored? |
 | [Conditions](conditions.md) | How do timed effects work: buffs, bleeds, auras? |
-| [Enemies](enemies.md) | How do bat/ghost/gargoyle AI and the room-clear toggles work? |
+| [Enemies](enemies.md) | How do bat/ghost/humanoid/gargoyle AI and the room-clear toggles work? |
 | [UI](ui.md) | Which panel handles which input, and what is a placeholder? |
 | [Save and stats](save-and-stats.md) | What is in the save file and when is it written? |
 | [Inventory](inventory.md) | How do items, slots, bonuses, and IDs work? |
@@ -130,7 +136,7 @@ is no final win screen.
 | [Known problems](known-problems.md) | What is broken, missing, or misleading? |
 | [Stats roadmap](stats-plan.md) | What is the intended item/weapon design? |
 | [Character plan](character-plan.md) | How will players, enemies and props share stats, health and weapons? |
-| [Rings plan](rings.md) | How will rings level up, get equipped and be sold in the hub? |
+| [Rings plan](rings.md) | How rings level up, get equipped and are sold in the hub; later sections are plans |
 | [Developer notes](kaspers-notes.md) | What did the original author observe? |
 | [Adding a room](guides/adding-rooms.md) | How do I add a complete new room? |
 | [Adding an item](guides/adding-items.md) | How do I add an item and make it obtainable? |
@@ -142,8 +148,9 @@ is no final win screen.
 ## Terms used in these docs
 
 - **Run** — the sequence of rooms started by walking into the hub door.
-- **Depth** — `RunManager.current_depth`; starts at 1 and increments when a run
-  door is entered.
+- **Depth** — `RunManager.current_depth`; starts at 1 and advances by 1 for a
+  combat door, by `elite_skip` for an elite door, or to the boss depth for a
+  boss door.
 - **Room pool** — every `RoomData` resource found by recursively scanning
   `res://Resources/Rooms/` at startup.
 - **Clear** — `BaseRoom.on_room_cleared()`; called when the room has no remaining
@@ -154,7 +161,8 @@ is no final win screen.
 - **Base stats** — `stats.base`, the starting `CharacterStats` sheet; the
   player's is a `PlayerStats` and is saved to disk.
 - **Total stats** — `stats.total`, the base after every stat strategy ran; what
-  gameplay reads. Rebuilt whenever the equipment changes, not saved.
+  gameplay reads. Rebuilt when equipment or rings change (and for enemies when
+  run scaling is applied); not saved.
 - **Bonus** — `total` minus `base` for one stat, shown in the inventory sheet.
 - **Roll** — a per-instance stat value created by `ItemFactory` from an item's
   `stat_rolls`; stored on `InventoryItem.rolled_stats` and saved in
@@ -172,8 +180,9 @@ is no final win screen.
   behavior.
 - Cash is stored on `PlayerStats`, not as a `CharacterStats` stat, so it does
   not appear in the generic stat list or item stat-strategy fields.
-- The headless smoke test currently loads 17 rooms and 12 item resources. These
-  counts change when content is added.
+- The headless smoke test currently loads 18 rooms and 55 item resources in 8
+  loot tags. These counts change when content is added. The registry prints its
+  misspelled autoload name: `ItemRegistery`.
 - If a page disagrees with the current source, update that page rather than
   carrying forward an old branch/commit snapshot.
 
