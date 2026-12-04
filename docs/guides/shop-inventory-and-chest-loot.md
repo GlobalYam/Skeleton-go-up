@@ -91,6 +91,9 @@ equipment-only UI, shop and cash path are implemented.
 - Tag pools are implemented: `ItemRegistery.get_pool()` and
   `pick_weighted()` are live and the treasure room uses tags.
 - The hub item shop, ring shop with upgrades, and weapon rack exist and save.
+- The hub reward chest holds one item while a boss reward is pending. The flag
+  is saved in `GameData.is_hub_chest_unlocked`, restored on load, and cleared
+  when the item is claimed.
 
 #### Still missing or intentionally limited
 
@@ -101,9 +104,6 @@ equipment-only UI, shop and cash path are implemented.
   ([NP-059](../known-problems.md#np-059-the-shop-does-not-roll-item-stats)).
 - The weapon rack gives a fresh copy with no roll by design.
 - Bag storage is not saved; only equipped items (and the bottom hat) restore.
-- The hub reward chest only opens after a boss clear in the current session; its
-  saved `GameData.is_hub_chest_unlocked` flag is not read
-  ([NP-070](../known-problems.md#np-070-the-hub-chests-saved-flag-is-never-read)).
 - `quality_names`, `defence`, `crit_multi`, `iframes` and `life_steal` remain
   unused or display-only.
 - Enemies added after `BaseRoom._ready()` are not counted toward the clear

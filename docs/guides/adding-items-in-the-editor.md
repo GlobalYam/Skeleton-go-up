@@ -286,7 +286,7 @@ A new item file does nothing until it is put somewhere. Pick one or more:
 
 The treasure room's chest offers random items that have the **`treasure`** tag. The treasure
 room now appears after the boss. The hub also has a reward chest that opens after a boss clear
-in the current session.
+and stays available until its one item is claimed, including across restarts.
 
 1. On the item, open **Loot Pool → Loot Tags**.
 2. Make sure it has `treasure` (copied items already do), plus the slot word (`head`,
@@ -359,7 +359,7 @@ cash. Don't press **P** while the debug menu is open: it deletes your save.
    chest offers without closing it.
 
 You can also clear a boss and return to the hub; the hub chest then opens with the treasure
-room's loot.
+room's loot. The reward stays available until you take one item, including across restarts.
 
 ### What to check
 

@@ -21,7 +21,7 @@ func _ready() -> void:
 		add_child(player)
 		player.global_position = get_spawn_point().global_position
 	RunManager.room_change_requested.connect(_on_room_change_requested)
-	game_data.is_hub_chest_unlocked = RunManager.last_run_cleared_boss
+	game_data.is_hub_chest_unlocked = RunManager.hub_reward_pending
 
 func _process(delta: float) -> void:
 	accumulated_play_time += delta
@@ -82,9 +82,13 @@ func populate_save_data(data: GameData) -> void:
 	data.play_time = accumulated_play_time
 	data.enemies_killed_amount = enemies_killed_amount
 	data.enemies_killed_dict = enemies_killed_dict.duplicate()
-	data.is_hub_chest_unlocked = RunManager.last_run_cleared_boss
+	data.is_hub_chest_unlocked = RunManager.hub_reward_pending
 
 func load_from_save_data(data: GameData) -> void:
 	accumulated_play_time = data.play_time
 	enemies_killed_amount = data.enemies_killed_amount
 	enemies_killed_dict = data.enemies_killed_dict.duplicate()
+	# Restore the unclaimed hub reward. The hub chest checks this one frame later, after the player
+	# has loaded the save.
+	RunManager.hub_reward_pending = data.is_hub_chest_unlocked
+	game_data.is_hub_chest_unlocked = data.is_hub_chest_unlocked

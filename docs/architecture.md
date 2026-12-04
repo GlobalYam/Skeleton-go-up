@@ -216,8 +216,9 @@ Godot cannot resolve that cycle and reports "Parse Error: Busy".
   open.
 - `RingShop` and `WeaponRack`, the normal hub shops.
 - `LootChest` with `hub_reward = true` and `hub_loot_room = 01Treasure.tres`;
-  it opens only after a run cleared a boss (`RunManager.last_run_cleared_boss`,
-  which is in memory and resets on a new process).
+  it offers one item while an unclaimed boss reward is pending. The pending flag
+  is saved in `GameData.is_hub_chest_unlocked`, restored on load, and cleared when
+  the chest is claimed.
 - `DoorPortal` directly under the hub root, with `is_hub_door = true`.
 - `TrainingDummy`, a prop that takes hits and jerks on each one (see
   [Character plan, section 7](character-plan.md#7-props)).

@@ -360,10 +360,12 @@ described above.
 
 The current hub has no free `ItemPickup` instances. Its chest is a reward chest:
 `hub_reward = true` and `hub_loot_room` points at the treasure room. It offers
-loot through the treasure tag pool only after the last run cleared a boss room
-(`RunManager.last_run_cleared_boss`); otherwise it stays locked and chained.
-Opening a chest also heals the player to full. You can still add a hand-placed
-pickup when authoring a scene.
+loot through the treasure tag pool while an unclaimed boss reward is pending
+(`RunManager.hub_reward_pending`). The flag is saved in
+`GameData.is_hub_chest_unlocked`, restored on load, and cleared when one item is
+claimed, so the chest stays available across restarts until used. Otherwise it
+stays locked and chained. Opening a chest also heals the player to full. You can
+still add a hand-placed pickup when authoring a scene.
 
 ### Treasure room
 

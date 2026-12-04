@@ -204,7 +204,7 @@ headless project boot succeeds with this path; no cash startup blocker remains.
 | `play_time` | Yes, accumulated scene time | Yes |
 | `enemies_killed_amount` | Yes, but always 0 | Yes |
 | `enemies_killed_dict` | Yes, but always empty | Yes |
-| `is_hub_chest_unlocked` | Yes, from `RunManager.last_run_cleared_boss` | No; `load_from_save_data()` ignores it |
+| `is_hub_chest_unlocked` | Yes, from `RunManager.hub_reward_pending` | Yes; restored on load and cleared when the hub chest is claimed |
 | `runs_beaten` | **No** | Never used |
 
 `GameManager.enemies_killed()` is never called, so the kill counter stays zero
@@ -460,7 +460,6 @@ It does not preserve:
 - cooldowns;
 - `runs_beaten`;
 - shop stock;
-- the hub chest's unlocked flag;
 - any kill or room statistics.
 
 A character saved with the sword in Hand and the helmet in Head loads with those
@@ -525,8 +524,7 @@ remaining limit.
 - Equipped item rolls are saved; bag item rolls are not.
 - Ring levels and unlocked weapon IDs are saved; the wares shop's debug stock is
   not.
-- Kill and run statistics are never recorded, and the hub chest flag is written
-  but ignored on load.
+- Kill and run statistics are never recorded.
 - Save failures have no UI.
 - Defence, i-frames and life steal still have no gameplay effect.
 

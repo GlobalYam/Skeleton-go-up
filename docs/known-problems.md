@@ -51,7 +51,7 @@ next step.
 | Enemies and content | [NP-039](#np-039-boss-and-elite-rooms-lack-unique-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken), [NP-071](#np-071-the-big-boss-is-too-easy-to-kite) |
 | Items and inventory | [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-025](#np-025-there-is-no-run-shop-room-or-selling), [NP-032](#np-032-inventory-failure-feedback-is-hidden), [NP-033](#np-033-item-registry-drops-duplicate-ids-and-external-items), [NP-034](#np-034-some-stats-are-missing-or-misformatted-in-the-ui), [NP-059](#np-059-the-shop-does-not-roll-item-stats) |
 | UI and input | [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-pixel-filter-setting-is-a-no-op), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-069](#np-069-drawing-a-rings-picture-logs-material-is-null) |
-| Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-runs-have-no-checkpoint), [NP-057](#np-057-stats-names-four-different-things), [NP-070](#np-070-the-hub-chests-saved-flag-is-never-read) |
+| Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-runs-have-no-checkpoint), [NP-057](#np-057-stats-names-four-different-things) |
 | Repository hygiene | [NP-046](#np-046-main-menu-prints-a-hardcoded-developer-save-path), [NP-047](#np-047-tracked-editor-temp-files-remain) |
 
 ---
@@ -1137,25 +1137,6 @@ the picture.
 
 ---
 
-## NP-070: The hub chest's saved flag is never read
-
-| | |
-| --- | --- |
-| Severity | **Medium** |
-| Area | Save |
-| Evidence | **Source** |
-| Status | Open |
-
-`GameData.is_hub_chest_unlocked` (`2d2efba`) is written from `RunManager.last_run_cleared_boss`, but
-loading never restores it, and `LootChest` reads the `RunManager` value. After a restart the chest is
-gone.
-
-**Fix:** For the save's owner: restore it on load, before the hub's chest is ready.
-
-**Related:** [Save and stats](save-and-stats.md).
-
----
-
 ## NP-071: The big boss is too easy to kite
 
 | | |
@@ -1223,6 +1204,7 @@ no longer live.
 <a id="np-045-inventory-sort-loadout-and-cooldown-ui-are-dead-code"></a>
 <a id="np-049-navigation-is-baked-only-in-the-three-bat-rooms"></a>
 <a id="np-065-combat-08s-halberd-uses-a-deleted-material"></a>
+<a id="np-070-the-hub-chests-saved-flag-is-never-read"></a>
 
 ## Reporting a new issue
 

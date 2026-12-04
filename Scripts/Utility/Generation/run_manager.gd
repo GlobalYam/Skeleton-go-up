@@ -19,9 +19,10 @@ var is_run_active: bool = false
 
 ## Whether the run going on has cleared a boss room. Set by BaseRoom.on_room_cleared()
 var boss_cleared_this_run: bool = false
-## Whether the last run that ended cleared a boss room. The hub's reward chest is only there then.
-## Kept in memory only, not saved: after a restart it is false until a run clears a boss
-var last_run_cleared_boss: bool = false
+## Whether an unclaimed hub reward is waiting. A boss clear sets it; claiming the hub chest clears
+## it. It is saved and restored through GameData.is_hub_chest_unlocked, so it survives quitting to
+## the menu or restarting the game until the player takes the item.
+var hub_reward_pending: bool = false
 
 # Post-boss treasure handling
 var is_in_post_boss_treasure: bool = false
@@ -71,10 +72,10 @@ func debug_load_room(data: RoomData) -> void:
 
 ## Ends the run and sends the player back to the hub, by reloading the scene the game started in
 func end_run() -> void:
-	# Only once per run: the death state calls end_run() every frame until the scene reloads, and a
-	# second call would overwrite the flag with false
+	# Only once per run: the death state calls end_run() every frame until the scene reloads
 	if is_run_active:
-		last_run_cleared_boss = boss_cleared_this_run
+		# An unclaimed reward from an earlier boss clear stays until the player claims it.
+		hub_reward_pending = hub_reward_pending or boss_cleared_this_run
 		boss_cleared_this_run = false
 	is_run_active = false
 	current_depth = 1
@@ -86,7 +87,8 @@ func end_run() -> void:
 	get_tree().reload_current_scene()
 
 ## Ends the run without saving, for quitting to the main menu in the middle of a run. Unlike end_run() it
-## does not count a cleared boss (no hub reward chest) and does not reload the scene: the caller changes it
+## does not count a cleared boss this run (no new hub reward) and does not reload the scene: the caller
+## changes it. Any reward already pending before the run stays pending
 func abandon_run() -> void:
 	boss_cleared_this_run = false
 	is_run_active = false

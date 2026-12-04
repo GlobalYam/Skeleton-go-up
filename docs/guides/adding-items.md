@@ -400,13 +400,12 @@ chest or pickup to test rolls.
 ### D. Hub reward chest
 
 `Scenes/Levels/hub.tscn` has a `LootChest` with `hub_reward = true` and
-`hub_loot_room` pointing at the treasure resource. It offers loot only when
-`RunManager.last_run_cleared_boss` is true, which is set by clearing a boss room
-in the current session. Otherwise it stays chained and closed. The offers are
-rolled like any chest, so this is the easiest place to see a new item with random
-stats without starting a run. The unlock is kept in `RunManager` memory; the
-saved `GameData` flag is not read, so a restart locks the chest again (see
-[NP-070](../known-problems.md#np-070-the-hub-chests-saved-flag-is-never-read)).
+`hub_loot_room` pointing at the treasure resource. It offers loot while
+`RunManager.hub_reward_pending` is true. A boss clear sets it; the flag is saved
+in `GameData.is_hub_chest_unlocked` and restored on load, so the chest survives a
+restart until its one item is claimed. Otherwise it stays chained and closed. The
+offers are rolled like any chest, so this is the easiest place to see a new item
+with random stats without starting a run.
 
 ### E. Weapon rack
 
@@ -539,8 +538,6 @@ pickups are not tied to the room clear and are cleared on room change.
 - `defence`, `crit_multi`, `iframes`, and `life_steal` are not read by combat.
 - The registry keeps the first duplicate ID in sorted path order and ignores
   items outside `Resources/Items/` ([NP-033](../known-problems.md#np-033-item-registry-ignores-res-and-keeps-the-first-duplicate-id)).
-- The hub reward chest only opens after a boss clear in the current session; its
-  saved unlock flag is not read ([NP-070](../known-problems.md#np-070-the-hub-chests-saved-flag-is-never-read)).
 - The tag pool is implemented, but room-pool scan order remains filesystem
   dependent ([NP-048](../known-problems.md#np-048-room-and-item-registry-order-is-filesystem-dependent)).
 

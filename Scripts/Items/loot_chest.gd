@@ -3,9 +3,10 @@ extends Node3D
 
 signal consumed
 
-## On for the hub's chest: it offers loot when the last run cleared a boss room
-## (RunManager.last_run_cleared_boss), filled from hub_loot_room's loot settings. Otherwise it
-## stays visible, chained and closed, but cannot be opened
+## On for the hub's chest: it offers loot while an unclaimed boss reward is waiting
+## (RunManager.hub_reward_pending), filled from hub_loot_room's loot settings. Otherwise it stays
+## visible, chained and closed, but cannot be opened. The check is deferred until the player has
+## loaded the save, so a reward saved before a restart is restored
 @export var hub_reward: bool = false
 ## The room whose loot tags and choice count the hub chest uses (the treasure room)
 @export var hub_loot_room: RoomData
@@ -33,12 +34,27 @@ var offer_count: int = 3
 
 func _ready() -> void:
 	animation_tree.animation_started.connect(_on_animation_started)
+	if hub_reward:
+		# Lock it until the deferred check; the player's save load runs during this frame's _ready.
+		shine.stop()
+		if chains != null:
+			chains.visible = true
+		interact_area.set_deferred("monitorable", false)
+		_setup_hub_reward.call_deferred()
+
+
+## The hub chest only. Runs after the player's _ready() has loaded the save, so the persisted
+## pending-reward flag is available. Leaves the chest chained and closed when there is none
+func _setup_hub_reward() -> void:
 	if not hub_reward:
 		return
-	
-	if RunManager.last_run_cleared_boss and hub_loot_room != null:
+	if RunManager.hub_reward_pending and hub_loot_room != null:
 		var table := ItemFactory.pick_room_items(hub_loot_room, hub_loot_room.loot_choice_count)
 		if not table.is_empty():
+			if chains != null:
+				chains.visible = false
+			shine.play()
+			interact_area.set_deferred("monitorable", true)
 			setup(table, hub_loot_room.loot_choice_count, hub_loot_room)
 			return
 	_show_locked()
@@ -151,6 +167,13 @@ func choose(index: int) -> bool:
 	_claimed = true
 	if interact_area != null:
 		interact_area.set_deferred("monitorable", false)
+
+	# The hub reward is one item: consume it and write the item and flag together. Doing this now
+	# means quitting or restarting cannot offer a second pick.
+	if hub_reward:
+		RunManager.hub_reward_pending = false
+		if not SaveManager.save_game():
+			push_warning("LootChest: hub reward claimed, but saving it failed")
 
 	_play_open()
 	shine.stop()
