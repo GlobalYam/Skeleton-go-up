@@ -16,6 +16,7 @@ and save behaviour are in [Save and stats](save-and-stats.md).
 | Scene | Script | Process mode | Role |
 | --- | --- | --- | --- |
 | `Scenes/UI/main_menu.tscn` | `main_menu.gd` | default | Main scene |
+| `Scenes/UI/loading_screen.tscn` | `loading_screen.gd` | **Always** (`process_mode = 3`) | Game-start loading overlay and effect warmup |
 | `Scenes/UI/game_ui.tscn` | `game_ui.gd` | **Always** (`process_mode = 3`) | Overlay root |
 | `Scenes/UI/hud.tscn` | `hud.gd` | inherits Always | Health, cash, interaction icon and prompt |
 | `Scenes/UI/inventory_panel.tscn` | `inventory_panel.gd` | inherits Always | Equipment, bag, stat sheet |
@@ -57,7 +58,7 @@ Buttons:
 
 | Button | Behaviour |
 | --- | --- |
-| **Play Game** | `change_scene_to_packed(game)` → `game_manager.tscn` |
+| **Play Game** | `await LoadingScreen.load_game(game)` → warms effects, then `game_manager.tscn` |
 | **Settings** | Logs `No Settings Yet` to `DebugUI`; no screen opens |
 | **Quit** | `get_tree().quit()` |
 
@@ -67,6 +68,30 @@ scene always loads the single save slot when it starts. See
 
 The title is a `RichTextLabel` using `[rainbow][wave]Skeleton Go UP!!!!`.
 All button signals are connected in the scene file.
+
+---
+
+## Loading screen
+
+`Scenes/UI/loading_screen.tscn` is the `LoadingScreen` autoload. It is hidden
+except while starting the game from the main menu.
+
+- It pauses the tree, shows a full-screen black `Backdrop` with a progress bar,
+  and loads the game scene (threaded if it is not already cached).
+- It instantiates every scene in `Scripts/Effects/effect_catalog.gd` once under
+  a hidden, non-processing `Node3D`, four at a time, for one frame. This covers
+  the death burst, sparkles, crackle trails, crit effect, fireball, damage
+  circle, coin pickup ring, attacks, coin and pickup scenes, the loot chest, and
+  the enemy scenes that `BaseRoom` spawns.
+- It also instantiates each distinct `ItemData.model` and equipment
+  `visual_profile.visual_scene`, unless `warm_item_models` is off.
+- It then unpauses, fades the overlay out, and lets the game run.
+- If loading fails it unpauses and hides, leaving the main menu in place.
+
+The purpose is to move first-use resource loads, material setup and rendering
+pipeline compiles out of gameplay. The catalog is the list to extend when a new
+effect or spawnable scene is added. Room-to-room changes are unaffected and
+still use `TransitionScreen`.
 
 ---
 

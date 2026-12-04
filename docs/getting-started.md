@@ -32,9 +32,14 @@ the supported setup. Use 4.7.2 when reproducing bugs.
    first open can take a minute.
 4. Press **F5**. The main menu appears.
 
-The main menu's **Play Game** button changes to
-`res://Scenes/Managers/game_manager.tscn`. That scene creates the player, keeps
-the hub under `LevelContainer`, and receives room changes from `RunManager`.
+The main menu's **Play Game** button hands off to the `LoadingScreen` autoload
+(`Scenes/UI/loading_screen.tscn`). It shows a black overlay, loads
+`res://Scenes/Managers/game_manager.tscn`, instantiates the on-demand effects
+and item models once to warm their materials and rendering pipelines, then
+reveals the game. See [Effects, warmup](effects.md#startup-warmup). The game
+manager creates the player, keeps the hub under `LevelContainer`, and receives
+room changes from `RunManager`. The loader runs only when starting from the
+main menu; room-to-room changes still use `TransitionScreen`.
 
 **Quit** closes the process. There is no separate "load game" button: the player
 always loads `user://save_slot_1.tres` when the game scene starts.
@@ -96,7 +101,7 @@ These behaviours are debug-only but are present in normal builds. See
 
 ### Autoloads
 
-The project has ten autoloads. Their order matters at startup.
+The project has eleven autoloads. Their order matters at startup.
 
 | Autoload | Source | Purpose |
 | --- | --- | --- |
@@ -110,6 +115,7 @@ The project has ten autoloads. Their order matters at startup.
 | `ItemRegistery` | `Scripts/Managers/item_registery.gd` | Scans `res://Resources/Items/` for `ItemData` IDs |
 | `AudioManager` | `Scenes/Managers/audio_manager.tscn` | Music and sound-effect playback |
 | `TransitionScreen` | `Scenes/UI/transition_screen.tscn` | Scene transition overlay |
+| `LoadingScreen` | `Scenes/UI/loading_screen.tscn` | Game-start loading overlay and effect warmup |
 
 `ItemRegistery` is misspelled in the project settings and in every call site.
 The misspelling is part of the current API; renaming it requires changing the

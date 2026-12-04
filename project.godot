@@ -35,6 +35,7 @@ HitStopManager="*uid://cqd23xn1daix"
 ItemRegistery="*uid://doh2wnfkw2a4n"
 AudioManager="*uid://rpmgyhdjh1ur"
 TransitionScreen="*uid://c3jn2lff7sjr4"
+LoadingScreen="*res://Scenes/UI/loading_screen.tscn"
 
 [display]
 

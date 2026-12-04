@@ -126,3 +126,21 @@ physics callbacks. `Coin.collect_all(player)` collects every coin in the level a
 at 75% opacity, bursting out of a 1 m sphere, mostly upwards (140° spread, up to
 6 m/s), drifting for 1.5 s with light gravity and damping. Tune its look in the
 editor.
+
+## Startup warmup
+
+Several effects are loaded by path only when they are first needed:
+`Character.die()` loads the death burst, `Coin` loads the coin scene, and
+`Attack` loads the attack scene. On Godot 4.7 / Forward+, the renderer only
+precompiles pipelines for things it has seen at load or instance time, so the
+first such use can still hitch.
+
+The `LoadingScreen` autoload fixes that at game start. It reads
+`Scripts/Effects/effect_catalog.gd`, loads and instantiates each scene once
+under a hidden node for one frame, and also instantiates every distinct item
+model. See [UI, loading screen](ui.md#loading-screen). It runs only when the
+game is started from the main menu; room changes are unaffected.
+
+Add a new dynamically spawned effect or enemy to `effect_catalog.gd` so it is
+warmed too. Effects that are already placed in a room scene are loaded with the
+room and do not need an entry.
