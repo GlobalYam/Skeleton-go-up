@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bsorbvthvi2rf"]
+
+[ext_resource type="PackedScene" uid="uid://dondivbvtd8l" path="res://Assets/3D/import/Gear/OffHand/heart_bottle/heart_bottle.glb" id="1_1cw3s"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_dd3j6"]
+[ext_resource type="Texture2D" uid="uid://dkhrha37bsnei" path="res://Assets/3D/import/Gear/OffHand/heart_bottle/heart_bottle_heart_bottle_DefaultMaterial_BaseColor.png" id="3_e1c4i"]
+[ext_resource type="Shader" uid="uid://ebfcu8qrlrxa" path="res://glass.gdshader" id="4_k34e6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tb8jv"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_dd3j6")
+shader_parameter/albedo_texture = ExtResource("3_e1c4i")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4i0i"]
+render_priority = 0
+shader = ExtResource("4_k34e6")
+shader_parameter/glass_color = Color(0.23652783, 0.07374752, 0.3332139, 1)
+shader_parameter/glass_opacity = 0.0630000029925
+shader_parameter/glass_roughness = 0.34800001653
+shader_parameter/shell_offset = 0.05000000074506
+shader_parameter/fresnel_strength = 2.5270001200325
+shader_parameter/fresnel_power = 1.6370000540075
+shader_parameter/fresnel_color = Color(0.99333936, 0.83103955, 0.83673275, 1)
+shader_parameter/rainbow_strength = 0.9410000446975
+shader_parameter/rainbow_scale = 1.3100000622249999
+shader_parameter/rainbow_variation = 0.7610000361475
+shader_parameter/rainbow_speed = 1.1150000529625
+shader_parameter/pearl_strength = 2.3050001094875
+shader_parameter/pearl_scale = 2.0
+shader_parameter/pearl_speed = 0.6150000292125
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/highlight_strength = 3.6550001736124997
+shader_parameter/highlight_power = 19.782000892145
+shader_parameter/highlight_softness = 48.9150022759625
+shader_parameter/highlight_direction = Vector3(0.4, 0.7, 0.6)
+
+[node name="heart_bottle" unique_id=1987058843 instance=ExtResource("1_1cw3s")]
+transform = Transform3D(0.054194447, 0, 0, 0, 0.054194447, 0, 0, 0, 0.054194447, 0, 0.061713725, 0)
+
+[node name="heart_bottle" parent="." index="0" unique_id=1961857389]
+material_override = SubResource("ShaderMaterial_tb8jv")
+material_overlay = SubResource("ShaderMaterial_l4i0i")
+
+[node name="heart_bottle_cap" parent="." index="1" unique_id=335223279]
+transform = Transform3D(1.0939097, 0, 0, 0, 1.0939097, 0, 0, 0, 1.0939097, 0, -0.21274263, 0)
+material_override = SubResource("ShaderMaterial_tb8jv")
