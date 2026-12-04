@@ -5,6 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://dihmlh3qu4r20" path="res://Assets/3D/import/target_dummy/training_dummy_training_dummy_02_TargetDummy_BaseColor.png" id="3_m53gk"]
 [ext_resource type="Texture2D" uid="uid://depow3fu407uq" path="res://Assets/3D/import/target_dummy/training_dummy_target_dummy.png" id="4_m53gk"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m53gk"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_7cp7u")
+shader_parameter/albedo_texture = ExtResource("3_m53gk")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mg7fo"]
 resource_local_to_scene = true
 render_priority = 0
@@ -24,12 +30,6 @@ shader = ExtResource("2_7cp7u")
 shader_parameter/albedo_texture = ExtResource("3_m53gk")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6sf5y"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("2_7cp7u")
-shader_parameter/albedo_texture = ExtResource("3_m53gk")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2y6y2"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_7cp7u")
@@ -69,26 +69,27 @@ graph_offset = Vector2(-341, -81)
 
 [node name="training_dummy" unique_id=793531259 instance=ExtResource("1_jpjwl")]
 
-[node name="base" parent="." index="0" unique_id=1057478323]
-surface_material_override/0 = SubResource("ShaderMaterial_mg7fo")
-
-[node name="Skeleton3D" parent="arms_rig" parent_id_path=PackedInt32Array(898129515) index="0" unique_id=674725701]
+[node name="Skeleton3D" parent="arms_rig" parent_id_path=PackedInt32Array(1187357272) index="0" unique_id=1981163728]
 bones/0/rotation = Quaternion(0.54924995, -0.4975685, -0.49756855, -0.45075014)
 bones/1/rotation = Quaternion(0.56650025, 0.47845197, 0.49257332, -0.4555577)
 
-[node name="arms" parent="arms_rig/Skeleton3D" index="0" unique_id=1132364765]
+[node name="arms" parent="arms_rig/Skeleton3D" index="0" unique_id=1939169596]
+surface_material_override/0 = SubResource("ShaderMaterial_m53gk")
+
+[node name="base" parent="." index="1" unique_id=1936059833]
+surface_material_override/0 = SubResource("ShaderMaterial_mg7fo")
+
+[node name="body" parent="body_rig/Skeleton3D" parent_id_path=PackedInt32Array(1665682652) index="0" unique_id=935762483]
 surface_material_override/0 = SubResource("ShaderMaterial_goe0f")
 
-[node name="body" parent="body_rig/Skeleton3D" parent_id_path=PackedInt32Array(1180905650) index="0" unique_id=1230906377]
+[node name="X" parent="body_rig/Skeleton3D" parent_id_path=PackedInt32Array(1665682652) index="1" unique_id=1040795888]
 surface_material_override/0 = SubResource("ShaderMaterial_2l80w")
 
-[node name="X" parent="body_rig/Skeleton3D" parent_id_path=PackedInt32Array(1180905650) index="1" unique_id=1056679854]
+[node name="Skelepro_001" parent="." index="3" unique_id=1130863970]
+transform = Transform3D(1.1237016, 0, 0, 0, 0.9150561, 0.093492, 0, -0.114129975, 1.1170509, 0, 0.9531628, 0.2099944)
 surface_material_override/0 = SubResource("ShaderMaterial_6sf5y")
 
-[node name="Skelepro_001" parent="." index="3" unique_id=1396588778]
-surface_material_override/0 = SubResource("ShaderMaterial_2y6y2")
-
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(2067642132) index="0" unique_id=1692343451]
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(786699626) index="0" unique_id=1692343451]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")

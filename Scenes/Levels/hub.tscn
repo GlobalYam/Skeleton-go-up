@@ -377,7 +377,7 @@ transform = Transform3D(1.5882279, 0, 0, 0, 1.5882279, 0, 0, 0, 1.5882279, 0, 0,
 visible = false
 
 [node name="TrainingDummy" parent="." unique_id=793531259 instance=ExtResource("3_v04lm")]
-transform = Transform3D(0.7016881, 0, 0.8805958, 0, 1.1259559, 0, -0.8805958, 0, 0.7016881, -7.4191008, 1.9073485e-06, -13.120692)
+transform = Transform3D(0.7870346, 0, 0.9877027, 0, 1.2629061, 0, -0.9877027, 0, 0.7870346, -7.4191008, 1.9073485e-06, -13.120692)
 
 [node name="shoptable" parent="." unique_id=888093173 instance=ExtResource("6_o1nxo")]
 transform = Transform3D(-1.207444, 0, 0.23781346, 0, 1.2306404, 0, -0.23781346, 0, -1.207444, 4.923902, -0.00334543, -19.563797)
