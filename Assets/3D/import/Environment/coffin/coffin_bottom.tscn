@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bl26u7860es8i"]
+
+[ext_resource type="PackedScene" uid="uid://c47s3sehr5pw5" path="res://Assets/3D/import/Environment/coffin/coffin.glb" id="1_rf82f"]
+
+[node name="coffin2" unique_id=1147588792 instance=ExtResource("1_rf82f")]

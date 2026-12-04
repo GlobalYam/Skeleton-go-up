@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://20v8a3x1fco1"]
+
+[ext_resource type="PackedScene" uid="uid://eid1bqqy2dds" path="res://Assets/3D/import/Environment/Trees/tree.glb" id="1_h04a7"]
+[ext_resource type="PackedScene" uid="uid://db8fbbloa7367" path="res://Assets/3D/import/Environment/Trees/treenoleaves.glb" id="2_ceqei"]
+
+[node name="Node3D" type="Node3D" unique_id=1159345400]
+
+[node name="tree2" parent="." unique_id=1633464598 instance=ExtResource("1_h04a7")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)
+visible = false
+
+[node name="treenoleaves" parent="." unique_id=1997409448 instance=ExtResource("2_ceqei")]

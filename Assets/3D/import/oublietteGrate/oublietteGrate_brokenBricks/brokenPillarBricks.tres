@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://clud5ly8tv28v"]
-
-[ext_resource type="Texture2D" uid="uid://b72wgbdwaplup" path="res://Assets/3D/import/oublietteGrate/oublietteGrate_brokenBricks/brokenPillarBricks_Base_color.png" id="1_85hlo"]
-
-[resource]
-albedo_texture = ExtResource("1_85hlo")
-metallic_specular = 0.0
-roughness = 0.0
-texture_filter = 0

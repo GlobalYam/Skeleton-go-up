@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cto2yvmotuw5u"]
+
+[ext_resource type="PackedScene" uid="uid://b2r0qgjjuho5y" path="res://Assets/3D/import/Environment/banners/banner.glb" id="1_7mrxb"]
+[ext_resource type="PackedScene" uid="uid://euwtjx25a757" path="res://Assets/3D/import/Environment/banners/banner_rod.tscn" id="2_5gqyb"]
+[ext_resource type="Material" uid="uid://ctnsvimp8dmkk" path="res://Assets/3D/import/Environment/banners/combat_banner.tres" id="2_h3u8x"]
+
+[node name="banner" unique_id=1898102527 instance=ExtResource("1_7mrxb")]
+
+[node name="banner_rod2" parent="." index="0" unique_id=1153747556 instance=ExtResource("2_5gqyb")]
+
+[node name="Armature" parent="." index="1" unique_id=40705137]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Armature" index="0" unique_id=224572011]
+bones/0/rotation = Quaternion(0.7071068, -6.43441e-07, -6.43441e-07, 0.7071068)
+
+[node name="Plane_004" parent="Armature/Skeleton3D" index="0" unique_id=401564639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.6833465e-09, -0.19865182)
+surface_material_override/0 = ExtResource("2_h3u8x")

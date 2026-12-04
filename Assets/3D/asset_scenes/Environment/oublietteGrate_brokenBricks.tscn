@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dwmyomtitm2yt"]
+
+[ext_resource type="PackedScene" uid="uid://cyrrvekmrcnod" path="res://Assets/3D/import/Environment/oublietteGrate/oublietteGrate_brokenBricks/oublietteGrate_brokenBricks.fbx" id="1_m7jeu"]
+
+[node name="oublietteGrate_brokenBricks" type="Node3D" unique_id=773000204]
+
+[node name="oublietteGrate_brokenBricks" parent="." unique_id=497232817 instance=ExtResource("1_m7jeu")]

@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b0ubgpvanv1ay" path="res://addons/phantom_camera/examples/example_scenes/2D/effect_textures/noise_03.png" id="5_jkmes"]
 [ext_resource type="ArrayMesh" uid="uid://diae4etu1qkli" path="res://Assets/3D/import/ghost/ghost_trail.obj" id="6_vyofm"]
 [ext_resource type="Shader" uid="uid://37fdxwt2m53b" path="res://Scenes/sandbox/iridescent.gdshader" id="7_vyofm"]
-[ext_resource type="Material" uid="uid://ccuek6vpvesjy" path="res://Assets/3D/import/chest/chest.material" id="8_y55wm"]
+[ext_resource type="Material" uid="uid://ccuek6vpvesjy" path="res://Assets/3D/import/Environment/chest/chest.material" id="8_y55wm"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
 

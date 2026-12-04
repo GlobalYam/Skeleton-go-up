@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fgcdnwrdbmex"]
 
-[ext_resource type="PackedScene" uid="uid://bgr70g5o1vysu" path="res://Assets/3D/import/coin/coin.glb" id="1_1qb6n"]
-[ext_resource type="Texture2D" uid="uid://bcpbbs5yc50ev" path="res://Assets/3D/import/coin/coin_DefaultMaterial_BaseColor.png" id="2_6ldys"]
+[ext_resource type="PackedScene" uid="uid://bgr70g5o1vysu" path="res://Assets/3D/import/Environment/coin/coin.glb" id="1_1qb6n"]
+[ext_resource type="Texture2D" uid="uid://bcpbbs5yc50ev" path="res://Assets/3D/import/Environment/coin/coin_DefaultMaterial_BaseColor.png" id="2_6ldys"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s7ppx"]
 shading_mode = 0

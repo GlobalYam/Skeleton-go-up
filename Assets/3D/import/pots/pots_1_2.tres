@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://dbliehv1lxrpr"]
-
-[ext_resource type="Texture2D" uid="uid://dl1q8dfxuqvxc" path="res://Assets/3D/import/pots/pots_01_DefaultMaterial_BaseColor.png" id="1_k5dhb"]
-
-[resource]
-diffuse_mode = 2
-specular_mode = 1
-albedo_texture = ExtResource("1_k5dhb")
-texture_filter = 2
