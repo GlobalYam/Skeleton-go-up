@@ -8,6 +8,9 @@ extends Control
 @onready var play_button: Button = $MainMenuContainer/VBoxContainer/PlayButton
 @onready var settings_button: Button = $MainMenuContainer/VBoxContainer/SettingsButton
 
+## Set while the loading screen owns the transition, so a second Play press does nothing
+var _starting := false
+
 func _ready() -> void:
 	var tween := create_tween().set_loops()
 	tween.tween_property(skeleton, "rotation:y", TAU, 4.0).as_relative()
@@ -43,8 +46,20 @@ func _on_joy_connection_changed(_device: int, connected: bool) -> void:
 		play_button.grab_focus.call_deferred()
 
 func _on_play_button_pressed() -> void:
-	get_tree().change_scene_to_packed(game)
-	
+	if _starting:
+		return
+	_starting = true
+	play_button.disabled = true
+	main_menu_container.hide()
+	set_process_input(false)
+	var started: bool = await LoadingScreen.load_game(game)
+	if not is_instance_valid(self):
+		return
+	if not started:
+		_starting = false
+		play_button.disabled = false
+		main_menu_container.show()
+		set_process_input(true)
 
 func _on_settings_button_pressed() -> void:
 	settings_panel.open()

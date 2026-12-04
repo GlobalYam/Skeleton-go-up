@@ -58,6 +58,7 @@ quitting to the main menu.
 | `ItemRegistery` | `id → ItemData` dictionary; tag pool is scaffolded | Yes |
 | `AudioManager` | Music and sound-effect playback | Yes |
 | `TransitionScreen` | Scene transition overlay | Yes |
+| `LoadingScreen` | Game-start loading overlay, scene loading and effect warmup | Yes |
 | `PhantomCameraManager` | Phantom Camera addon singleton | Yes |
 
 ### Why `RunManager` state matters
@@ -211,8 +212,9 @@ pickups.
 
 | Scene | Used by | Notes |
 | --- | --- | --- |
-| `Scenes/UI/main_menu.tscn` | Main scene | Loads `game_manager.tscn` on Play |
-| `Scenes/Managers/game_manager.tscn` | Main menu | Run container |
+| `Scenes/UI/main_menu.tscn` | Main scene | Hands off to `LoadingScreen` on Play |
+| `Scenes/UI/loading_screen.tscn` | Autoload | Game-start loading overlay, scene loading and effect warmup |
+| `Scenes/Managers/game_manager.tscn` | LoadingScreen | Run container |
 | `Scenes/Managers/run_manager.tscn` | Autoload | Script is the actual state owner |
 | `Scenes/Characters/Player/skellington.tscn` | Game manager | Player, camera, UI |
 | `Scenes/Levels/hub.tscn` | Game manager, `Hub.tres` | Hub |

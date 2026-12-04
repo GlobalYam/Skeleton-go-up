@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b601foh82458c"
+path="res://.godot/imported/scary enemy.wav-c6d4701b2a8e5b9ebcf689cefe2e134e.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/scary enemy.wav"
+dest_files=["res://.godot/imported/scary enemy.wav-c6d4701b2a8e5b9ebcf689cefe2e134e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

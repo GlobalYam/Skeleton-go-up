@@ -82,6 +82,7 @@ static func _spawn(parent: Variant, at: Vector3, ground_height: float, count: in
 		# Must be in the tree before setting global_position
 		parent.add_child(coin)
 		coin.global_position = at
+		AudioManager.play_audio_at_location(coin.global_position, SoundEffect.SOUND_EFFECT_TYPE.COIN_DING)
 		coin.ground = ground_height
 		# In the level, not under the coin, so the last sparkles stay when it is collected
 		ParticleEmitter.spawn(coin.sparkle, coin, -1.0, true)

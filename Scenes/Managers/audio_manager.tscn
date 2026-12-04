@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://x65u5ba3th4c" path="res://Assets/Audio/door.wav" id="7_kd5to"]
 [ext_resource type="AudioStream" uid="uid://bf5jgnxeh866h" path="res://Assets/Audio/finalbossenemyspawn.wav" id="8_uwgts"]
 [ext_resource type="AudioStream" uid="uid://dkxtebn826lx6" path="res://Assets/Audio/coins_1.wav" id="9_57ce3"]
-[ext_resource type="AudioStream" uid="uid://cqt1b1ywuqw5s" path="res://Assets/Audio/lilguy_laugh.wav" id="10_bf05v"]
+[ext_resource type="AudioStream" uid="uid://cqt1b1ywuqw5s" path="res://Assets/Audio/Enemy/LilGuy/lilguy_laugh.wav" id="10_bf05v"]
 [ext_resource type="AudioStream" uid="uid://dqro8wx3b1esh" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_1.wav" id="11_4savl"]
 [ext_resource type="AudioStream" uid="uid://cow8o0yt8oi4h" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_2.wav" id="12_pewo8"]
 [ext_resource type="AudioStream" uid="uid://vnd6rb7c54kr" path="res://Assets/Audio/Enemy/LilGuy/lilGuy_chirp_3.wav" id="13_xf8w6"]
@@ -25,6 +25,18 @@
 [ext_resource type="AudioStream" uid="uid://csougu5f6nmdo" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_2.wav" id="23_tdcfn"]
 [ext_resource type="AudioStream" uid="uid://0ruwchx64gl0" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_3.wav" id="24_mbacm"]
 [ext_resource type="AudioStream" uid="uid://dgqwmkahyp7l7" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_4.wav" id="25_ah1e7"]
+[ext_resource type="AudioStream" uid="uid://bvoqrow7ga1q3" path="res://Assets/Audio/Weapon/weaponImpact_1.wav" id="26_ah1e7"]
+[ext_resource type="AudioStream" uid="uid://br13mvpm2u1i1" path="res://Assets/Audio/Weapon/weaponImpact_2.wav" id="27_uhsfk"]
+[ext_resource type="AudioStream" uid="uid://bklp25i44s5b8" path="res://Assets/Audio/Weapon/weaponImpact_3.wav" id="28_5kuo5"]
+[ext_resource type="AudioStream" uid="uid://cvjfgk45ge4vi" path="res://Assets/Audio/Weapon/weaponSlash_1.wav" id="29_s30u1"]
+[ext_resource type="AudioStream" uid="uid://chdxn6gpbt8f3" path="res://Assets/Audio/Weapon/weaponSlash_2.wav" id="30_ujxwq"]
+[ext_resource type="AudioStream" uid="uid://dctirk3g1x7vt" path="res://Assets/Audio/Weapon/weaponSlash_3.wav" id="31_yavy1"]
+[ext_resource type="AudioStream" uid="uid://s47n1sp2w8c3" path="res://Assets/Audio/Weapon/weaponSlash_4.wav" id="32_bgftu"]
+[ext_resource type="AudioStream" uid="uid://dsbj303ricfkm" path="res://Assets/Audio/Enemy/Gargoyle/fireball.wav" id="33_yavy1"]
+[ext_resource type="AudioStream" uid="uid://4b0kgvorwn5c" path="res://Assets/Audio/Enemy/Gargoyle/fireball_crunch.wav" id="34_bgftu"]
+[ext_resource type="AudioStream" uid="uid://cw6gl1x7p2d15" path="res://Assets/Audio/Enemy/LilGuy/wizard spell.wav" id="35_bgftu"]
+[ext_resource type="AudioStream" uid="uid://chy57xkplrit4" path="res://Assets/Audio/Enviroment/Coin/small dingg2.wav" id="36_n4uxc"]
+[ext_resource type="AudioStream" uid="uid://ce73hk4eggttx" path="res://Assets/Audio/Enviroment/Coin/small dingg.wav" id="37_5maet"]
 
 [sub_resource type="Resource" id="Resource_k08w0"]
 resource_name = "Chest Open"
@@ -211,6 +223,80 @@ pitch_randomness = 0.1
 bus_name = &"SFX"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tdcfn"]
+streams_count = 3
+stream_0/stream = ExtResource("26_ah1e7")
+stream_1/stream = ExtResource("27_uhsfk")
+stream_2/stream = ExtResource("28_5kuo5")
+
+[sub_resource type="Resource" id="Resource_55xxu"]
+resource_name = "Weapon Impact"
+script = ExtResource("2_dm4xc")
+type = 14
+sound_effect = SubResource("AudioStreamRandomizer_tdcfn")
+volume_randomness = 1.0
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a0f6i"]
+streams_count = 4
+stream_0/stream = ExtResource("29_s30u1")
+stream_1/stream = ExtResource("30_ujxwq")
+stream_2/stream = ExtResource("31_yavy1")
+stream_3/stream = ExtResource("32_bgftu")
+
+[sub_resource type="Resource" id="Resource_ah1e7"]
+resource_name = "Weapon Slash"
+script = ExtResource("2_dm4xc")
+type = 15
+sound_effect = SubResource("AudioStreamRandomizer_a0f6i")
+volume_randomness = 1.0
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ujxwq"]
+streams_count = 2
+stream_0/stream = ExtResource("33_yavy1")
+stream_0/weight = 4.0
+stream_1/stream = ExtResource("34_bgftu")
+
+[sub_resource type="Resource" id="Resource_s30u1"]
+resource_name = "Fireball"
+script = ExtResource("2_dm4xc")
+type = 16
+sound_effect = SubResource("AudioStreamRandomizer_ujxwq")
+volume_randomness = 1.0
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="Resource" id="Resource_a0f6i"]
+resource_name = "Wizard Spell"
+script = ExtResource("2_dm4xc")
+type = 17
+sound_effect = ExtResource("35_bgftu")
+volume_randomness = 1.0
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bgftu"]
+streams_count = 2
+stream_0/stream = ExtResource("36_n4uxc")
+stream_1/stream = ExtResource("37_5maet")
+
+[sub_resource type="Resource" id="Resource_bgftu"]
+resource_name = "Coin Ding"
+script = ExtResource("2_dm4xc")
+type = 18
+sound_effect = SubResource("AudioStreamRandomizer_bgftu")
+volume_randomness = 1.0
+pitch_randomness = 0.1
+bus_name = &"SFX"
+metadata/_custom_type_script = "uid://brq3mnph2rxrx"
+
 [node name="AudioManager" type="Node3D" unique_id=2018543830]
 script = ExtResource("1_fjpqp")
-sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8"), SubResource("Resource_8q406"), SubResource("Resource_kd5to"), SubResource("Resource_brptx"), SubResource("Resource_uwgts"), SubResource("Resource_0hew0"), SubResource("Resource_xtky5"), SubResource("Resource_l0gs0"), SubResource("Resource_0aiap"), SubResource("Resource_53c34"), SubResource("Resource_x5jdb")])
+sound_effects = Array[ExtResource("2_dm4xc")]([SubResource("Resource_k08w0"), SubResource("Resource_fjpqp"), SubResource("Resource_y7np8"), SubResource("Resource_8q406"), SubResource("Resource_kd5to"), SubResource("Resource_brptx"), SubResource("Resource_uwgts"), SubResource("Resource_0hew0"), SubResource("Resource_xtky5"), SubResource("Resource_l0gs0"), SubResource("Resource_0aiap"), SubResource("Resource_53c34"), SubResource("Resource_x5jdb"), SubResource("Resource_55xxu"), SubResource("Resource_ah1e7"), SubResource("Resource_s30u1"), SubResource("Resource_a0f6i"), SubResource("Resource_bgftu")])

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c8etrkunsxoor"
-path="res://.godot/imported/hubsong.wav-e28d4c2420fe358fadb7c4e0ed192b70.sample"
+path="res://.godot/imported/hubsong.wav-e03bda70b1b6cddf84fa75cffb86d274.sample"
 
 [deps]
 
-source_file="res://Assets/Audio/hubsong.wav"
-dest_files=["res://.godot/imported/hubsong.wav-e28d4c2420fe358fadb7c4e0ed192b70.sample"]
+source_file="res://Assets/Audio/Music/hubsong.wav"
+dest_files=["res://.godot/imported/hubsong.wav-e03bda70b1b6cddf84fa75cffb86d274.sample"]
 
 [params]
 
