@@ -770,3 +770,9 @@ area_radius = 2.3
 area_randomness = 0.0
 tint = Color(1, 1, 1, 1)
 speed = 0.6
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1272722018]
+transform = Transform3D(0.9877443, 0, 0.15608099, 0, 1, 0, -0.15608099, 0, 0.9877443, 8.216829, 1.0459595, -18.941635)
+visible = false
+use_collision = true
+size = Vector3(1.5334473, 3.091919, 1.1309814)
