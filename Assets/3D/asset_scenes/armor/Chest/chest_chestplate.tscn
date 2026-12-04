@@ -4,7 +4,7 @@
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_rbdvf"]
 [ext_resource type="Texture2D" uid="uid://crucmb8hjnoai" path="res://Assets/3D/import/Gear/Chest/chestplate_chestplate_metal_BaseColor.png" id="3_xppg5"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dn36a"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rbdvf"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_rbdvf")
@@ -12,5 +12,5 @@ shader_parameter/albedo_texture = ExtResource("3_xppg5")
 
 [node name="chestplate2" unique_id=1528233168 instance=ExtResource("1_x4y4g")]
 
-[node name="chestplate" parent="." index="0" unique_id=1102927739]
-material_override = SubResource("ShaderMaterial_dn36a")
+[node name="chestplate" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(2017046152) index="0" unique_id=1194303557]
+material_override = SubResource("ShaderMaterial_rbdvf")
