@@ -5,12 +5,14 @@ strategies, health, attacking, hit feedback and the state machine. It builds on
 the [stats plan](stats-plan.md), which covers items, rings and strategies, and
 changes where some of that plan's pieces live.
 
-This started as a plan, not a description of working code. Most of the shared
-stat, health, and state-machine foundation is now implemented in the project:
-`CharacterStats`, `StatsComponent`, and the shared components exist. This page
-still describes the target design for weapons and other remaining chunks. For
-what the code does today, read [Combat](combat.md),
-[Player](player.md), [Enemies](enemies.md) and [Save and stats](save-and-stats.md).
+This started as a plan, not a description of working code. Most of it is now
+implemented in the project: `CharacterStats`, `StatsComponent`, the shared
+health/state machine/components, chunk W1 (weapons from `WeaponData` and attack
+strategies) and W2 (the hub weapon rack) are built. Rings and the per-instance
+item rolls from the stats plan are built too. This page still describes the
+target design where it goes beyond the current code. For what the code does
+today, read [Combat](combat.md), [Player](player.md),
+[Enemies](enemies.md) and [Save and stats](save-and-stats.md).
 
 ---
 
@@ -39,7 +41,7 @@ together for things that move.
 | How characters share code | Components that work on any node, plus a thin `Character` base class | A thick base class with the logic in it, or components only |
 | Stat data | `CharacterStats`, a resource that is never changed at runtime; `.tres` files stay shared templates | Duplicating the stats resource per character and remembering to do it |
 | One stats class | `CharacterStats` for every character and prop; `EnemyStats` is removed; values that do not apply are 0 (the player's windup) | Separate player and enemy stats classes |
-| `PlayerStats` | Stays, extends `CharacterStats`, and keeps only the save fields (`cash`, item IDs). Still the save record | Renaming it |
+| `PlayerStats` | Stays, extends `CharacterStats`, and keeps the save fields (`cash`, item IDs/rolls, rings, weapon unlocks). Still the save record | Renaming it |
 | Stats at runtime | `StatsComponent`, a node holding two `CharacterStats` sheets, `base` and `total`, and the strategy sources | The `StrategyComponent` node next to a separate stats resource |
 | Stat layers | Two sheets of one class: `stats.base.max_health` and `stats.total.max_health`; the bonus is `total - base` when the UI needs it. A stat is one export on `CharacterStats`, nothing else (decided 2026-10-27 during C1) | `base_*`, `bonus_*` and `total_*` versions of every stat, each listed by hand |
 | When stats are rebuilt | The code that changes the sources calls `rebuild()` once when it is done; there is no automatic rebuild per change | A `changed` signal per add or remove (that clamped health on in-between values) |
@@ -52,7 +54,7 @@ together for things that move.
 | The state machine | One `StateMachine` and `State` for player, enemies and props; the states themselves stay different | Two copies of the machine |
 | Weapons | A `WeaponComponent` per weapon, each with its own `WeaponData` and cooldown; the player has one weapon (an off-hand weapon is out of scope for now and may never be built) | One weapon per character with its numbers on the component |
 | Attack numbers | Live on `WeaponData`, including windup and recovery. The character's `attack` and `attack_speed` stats stay, as modifiers on top of the weapon: extra damage, and a shorter recovery (changed 2026-11-16, see [Rings](rings.md#stat-hooks-chunk-r3)) | Attack timing as character stats; attack speed and size as the weapon's base numbers on the character |
-| Save system | Not changed by this plan; only the two save functions on the player read through the new names. Save issues are recorded as NP-053 to NP-056 for whoever owns the save system | Fixing the save flow here |
+| Save system | Not changed by this plan; only the two save functions on the player read through the new names. Save issues stay in [Known problems](known-problems.md) | Fixing the save flow here |
 | Step 8 of the stats plan | Dropped: current health moves to `HealthComponent` in chunk C2 | A separate late step |
 
 ---
@@ -81,19 +83,23 @@ func copy_from(other: CharacterStats) -> void
 ```
 
 - A new stat is one export here. Nothing else lists the stats.
-- `PlayerStats extends CharacterStats` and keeps only `cash`, `equipped_ids`,
-  `storage_ids` and `inventory`. It is still the save record
-  (`SaveGame.player_stats`). `cash` is not a `CharacterStats` stat and must not
-  appear in `stat_names()`; it is reached through `stats.base as PlayerStats`
-  and only mutated through `Player.add_cash()` / `spend_cash()`. The save copies
-  the stat fields with `copy_from` and cash separately with
-  `target.cash = get_cash()`; the rename from `base_*` bumped the save version to
-  6.
+- `PlayerStats extends CharacterStats` and keeps the save-only fields: `cash`,
+  `single_equipment_ids`, `item_rolls`, `ring_levels`, `equipped_rings` and
+  `unlocked_weapon_ids`, plus legacy fields the migration still reads
+  (`equipped_ids`, `storage_ids`, `hat_ids`, `ring_ids`, `recovery_pickup_ids`,
+  `inventory`). It is still the save record (`SaveGame.player_stats`). `cash` is
+  not a `CharacterStats` stat and must not appear in `stat_names()`; it is
+  reached through `stats.base as PlayerStats` and only mutated through
+  `Player.add_cash()` / `spend_cash()`. The save copies the stat fields with
+  `copy_from` and the save-only fields explicitly; the save is version 8.
 - `bat_stats.tres` and `ghost_stats.tres` switch their script to `CharacterStats`.
-- `windup_time` and `recovery_time` move to `CharacterStats` in C1 and on to
-  `WeaponData` in W1, see [section 6](#6-weapons).
-- The attack stats (`attack`, `attack_speed`, `attack_size`) stay until W1, which
-  moves attack numbers to the weapon. The unused stats are removed later (see the
+- `windup_time` and `recovery_time` moved to `CharacterStats` in C1 and on to
+  `WeaponData` in W1, see [section 6](#6-weapons). The player does not use the
+  stat versions; the gargoyle (an enemy without a `Weapon`) still does.
+- W1 moved the base attack numbers to the weapon. The attack stats that remain
+  (`attack`, `attack_speed`, `attack_velocity`, `attack_size`, `strength`,
+  `damage_percent`) are modifiers on top of it; `attack` is added as a bonus
+  (`get_bonus`, not the base value). The unused stats are removed later (see the
   stats plan's "Unused stats").
 
 ## 2. `StatsComponent`: the stats at runtime
@@ -132,8 +138,9 @@ func rebuild() -> void
 static func apply_strategies(sheet: CharacterStats, from: CharacterStats, strategies: Array[StatStrategy]) -> void
 ```
 
-- The strategy API is today's `StrategyComponent`, moved unchanged. The
-  `StrategyComponent` node is deleted.
+- The strategy API came from `StrategyComponent` and the node is deleted. The
+  live component has since added `Group.CONDITION`, `get_strategies()`,
+  `on_added`/`on_removed` strategy hooks and `stance_follows_max_health`.
 - Gameplay reads `character.stats.total.move_speed`. `total` is rebuilt in place,
   so a reference to it stays valid.
 - A stat strategy gets the `total` sheet and changes it directly, such as
@@ -291,10 +298,12 @@ not inventory items.
 | --- | --- |
 | `id`, `weapon_name`, `icon` | For the hub choice |
 | `damage` | Damage of one hit, before strategies |
+| `strength_scaling` | Damage added per point of the wielder's `strength` |
 | `attack_size` | Width and length of the hitbox and swing |
 | `attack_lifetime`, `attack_distance`, `attack_velocity` | How the attack moves |
 | `windup_time` | Seconds of wind-up before the strike, 0 for an instant player swing. Moved from the stats |
 | `recovery_time` | Seconds after an attack before the weapon can attack again: **the weapon's cooldown** (there is no separate `cooldown` field). Moved from the stats; replaces `Weapon.cooldown` |
+| `inherit_velocity` | Whether the wielder's own movement is added to the attack's |
 | `swing_frames`, `attack_tint` | Look |
 | `expire_on_walls` | The attack expires when its centre point meets a wall; on by default |
 | `strategies` | Attack strategies that belong to this weapon only |
@@ -304,8 +313,8 @@ not inventory items.
 - Holds one `WeaponData` and its own cooldown, timed by the component itself
   rather than a scene tree timer. The cooldown is
   `recovery_time / (1 + attack_speed / 100)`, never below `min_cooldown`, where
-  `attack_speed` is the character's stat (the Ring of Dexterity raises it). Chunk R3
-  of the [rings plan](rings.md) uses the same formula on `Weapon.cooldown` first.
+  `attack_speed` is the character's stat (the Ring of Dexterity raises it). This
+  is the live chunk R3/W1 formula.
 - `attack(direction)` spawns the attack from the weapon's numbers, then copies the
   character's attack strategies (from the `StatsComponent`) followed by the
   weapon's own strategies onto it, and calls their `on_spawn`.
@@ -321,9 +330,10 @@ not inventory items.
   `WeaponComponent` on the player with a `secondary_attack` input may never be
   built. Nothing in W1 depends on it; if it comes back, it is a second component
   as described above.
-- Remembering the hub choice between sessions needs the save system (the chosen
-  weapon ids), so it waits for whoever owns it. Until then the scene's weapons are
-  the default.
+- The hub choice is saved: unlocked weapon IDs live in
+  `PlayerStats.unlocked_weapon_ids`, and the held main-hand item is saved through
+  `single_equipment_ids["HAND"]`. An older save with a weapon held counts it as
+  unlocked on load.
 - A boss has as many `WeaponComponent`s as it has attacks; its states pick one.
 - `EnemyAnimation` reads windup and recovery from the weapon the enemy is using.
 
@@ -333,32 +343,37 @@ Changed 2026-11-16 with the rings. The weapon holds the base numbers (damage,
 windup, recovery); two character stats stay as modifiers that apply to every weapon
 the character uses:
 
-- `attack` adds to the weapon's damage; `strength` does too, scaled by the weapon
-  (the Ring of Strength raises it, since 2026-11-30);
+- `attack` is added to the weapon's damage as a bonus (`stats.get_bonus`, so the
+  base value on the sheet is not used); `strength` scales with the weapon's
+  `strength_scaling` (the Ring of Strength raises it, since 2026-11-30);
+- `damage_percent` multiplies the weapon's whole damage;
 - `attack_speed` is a percent that shortens the weapon's recovery, see
-  [`WeaponComponent`](#weaponcomponent) (the Ring of Dexterity raises it).
+  [`WeaponComponent`](#weaponcomponent) (the Ring of Dexterity raises it);
+- `attack_velocity` is flat m/s added to the weapon's attack travel speed, and
+  `attack_size` multiplies its hitbox.
 
-`attack_size` and anything more specific (for example "+1 damage against ghosts")
-become attack strategies on items and rings.
+Anything more specific (for example "+1 damage against ghosts") becomes an attack
+strategy on items and rings.
 
-The player does not use the `windup_time` and `recovery_time` stats before W1:
-the save holds the player's whole base sheet, so old saves would load
-`recovery_time = 0` and have no cooldown. On `WeaponData`, which is not saved, that
-cannot happen.
+The player does not use the `windup_time` and `recovery_time` stats: the weapon's
+`WeaponData` supplies both. The stats remain for the gargoyle, which has no
+`Weapon`, and because the save holds the player's whole base sheet.
 
 ### The Hand slot and the hand items
 
 Decided 2026-11-18. Held weapons (2026-11-18): every `Weapon` keeps the character's own attack in
 `innate` (`player_unarmed`, `bat_unarmed`, ...) and never forgets it. The **main
 hand** (`EquipmentSlot.Type.HAND`) only accepts `WeaponItemData`, an `EquipmentData`
-with a `weapon`: the Sword and the Mace. While one is held it replaces the innate
+with a `weapon`: the Sword, Mace, Dagger, Halberd, Ghetto Bludgeon and Broken
+Sword. While one is held it replaces the innate
 attack: `Player._on_inventory_changed()` calls `Weapon.set_weapon()` with its
 weapon, or `null` for an empty hand. Held items that are not weapons (Bottle, Can)
 are a separate kind of item for the **off-hand** (`OFF_HAND`) and never touch
-attacks. Weapons are not found in runs: for now they are bought in the hub's wares
-shop, a weapon shop comes later. Off-hand items are treasure.
-The old Sword and Axe items are removed; their bonuses became `sword_weapon` and
-`mace_weapon`.
+attacks. Weapons are not found in runs: they are unlocked and taken at the hub's
+weapon rack, which saves the unlocked IDs. Off-hand items are treasure.
+The old Sword and Axe items were removed; their bonuses became `sword_weapon` and
+`mace_weapon`. Their old IDs 1 and 2 were later reused by Duck floatie and Cowboy
+Belt, so a pre-expansion save may restore one of those instead.
 
 ## 7. Props
 
@@ -416,22 +431,23 @@ One stable feature per chunk. Each is reviewed and committed before the next.
 | C2 | `HealthComponent` owns current health, healing and the signals; stance becomes a stat; HUD on `health_changed`. I-frames stay as the collision-layer switching | One clamp, healing, enemy health bars |
 | C3 | Shared `StateMachine` and `State`; hurt and death driven by health signals | States wired by hand, death found by polling |
 | C4 | Thin `Character` base; `Player` and `Enemy` extend it | One way to reach any character's parts |
-| 3 | Run equipment rules (stats plan step 3) | Hats stack, replacing destroys, pickup by interact |
-| 4 | Rings (stats plan step 4) | Meta progression |
-| W1 | `WeaponData` drives `WeaponComponent`; windup and recovery move to it, recovery is the cooldown and `attack_speed` shortens it; `AttackStrategy` with `on_spawn` and `Attack.on_hit` (stats plan steps 5 and 7). **Built 2026-11-18**: damage is weapon damage plus the `attack` bonus only, `attack_size` stays a stat multiplier, `destroy_on_environment` included, the gargoyle keeps its stat timing | Weapons that differ, attack strategies, ranged attacks |
-| 6 | The enemy spawner adds strategies to `enemy.stats` (stats plan step 6) | Enemy buffs by depth |
-| W2 | Choosing the weapon in the hub. ~~A secondary `WeaponComponent` and the `secondary_attack` input~~: off-hand weapons are out of scope for now and may never be built | Weapon choice. Expected late in development |
+| 3 | Run equipment rules (stats plan step 3) | Partially built: hats stack, pickup is interact-based and run gear clears on death; stacking still exists and a replaced item drops rather than being destroyed |
+| 4 | Rings (stats plan step 4) | Built: meta progression, see [Rings](rings.md) |
+| W1 | `WeaponData` drives `WeaponComponent`; windup and recovery move to it, recovery is the cooldown and `attack_speed` shortens it; `AttackStrategy` with `on_spawn` and `Attack.on_hit` (stats plan steps 5 and 7). **Built 2026-11-18**: damage is weapon damage plus the `attack` bonus and strength scaling, `attack_size` stays a stat multiplier, `expire_on_walls` included, the gargoyle keeps its stat timing | Weapons that differ, attack strategies, ranged attacks |
+| 6 | The enemy spawner adds strategies to `enemy.stats` (stats plan step 6) | Partially built: floor scaling and big-boss buffs add per-enemy sources; the full run-flow spawner is still open |
+| W2 | Choosing the weapon in the hub. **Built 2026-11-20**: the weapon rack unlocks with cash, takes/puts away weapons, and saves `unlocked_weapon_ids`. ~~A secondary `WeaponComponent` and the `secondary_attack` input~~: off-hand weapons are out of scope for now and may never be built | Weapon choice |
 
 ---
 
 ## Still open
 
-- **Order of chunks 3 and 4 against W1.** The table above keeps the stats plan's
-  order; W1 could move earlier if weapons matter more than rings.
+- **Order of chunks 3 and 4 against W1.** Resolved in practice: W1, W2 and rings
+  are built; chunk 3 remains partial.
 - **I-frame time.** An export on `HealthComponent` or the `iframes` stat.
 - ~~The Hand slot~~: decided 2026-11-18, see [The Hand slot](#the-hand-slot-and-the-hand-items).
-- **The weapon shop** in the hub, replacing the wares shop for weapons.
-- **Saving the hub weapon choice.** Needs the save system's owner.
+- ~~The weapon shop~~: built as the hub weapon rack.
+- ~~Saving the hub weapon choice~~: built with `unlocked_weapon_ids` and the
+  saved main-hand item.
 - **Knockback.** Who applies it (a listener on `hit`, or an attack strategy) and
   where resistance lives.
 - **Life steal** needs the damage actually dealt, which `Attack.on_hit` returns.

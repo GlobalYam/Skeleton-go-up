@@ -62,7 +62,7 @@ to the hub makes a new player without any. A condition outlives whoever applied 
 | --- | --- |
 | `DamageHolderEffect` | Damages the character that has it (a bleed). No stagger by default |
 | `SpawnAttackEffect` | Spawns an [attack](combat.md#the-attack-node) round it, which stays there unless `inherit_velocity` is on. No strategies, no crits, no stagger, no props by default |
-| `DamageAreaEffect` | Damages every enemy in a radius directly, without an attack. Ignores height and walls |
+| `DamageAreaEffect` | On a player holder, damages every enemy (and `aura_target` prop) in a radius directly, without an attack; on an enemy holder it damages the player instead. Ignores height and walls |
 | `ApplyConditionEffect` | Applies another condition to it |
 | `CountDownConditionsEffect`, `ExtendConditionsEffect` | See [Time](#time) |
 

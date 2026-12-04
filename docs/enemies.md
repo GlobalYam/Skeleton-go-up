@@ -1,16 +1,24 @@
 # Enemies
 
-The project has four enemy types: **bat**, **ghost**, **walking gargoyle**, and
-**static gargoyle**. Bats are the default enemies spawned in rooms with an
-`EnemySpawnArea`; elite rooms can also spawn ghosts and walking gargoyles. Static
-gargoyles are authored into selected combat, elite, and boss scenes. Bats, ghosts
-and walking gargoyles chase and use melee attacks. Static gargoyles are
-stationary ranged enemies with player-tracking and static-direction modes, and
-fire `Fireball3D` projectiles.
+The project's enemy bodies are the **bat**, **wizard**, **knight**, **rogue**,
+**lil guy**, **wild card**, **ghost**, **walking gargoyle**, and **static
+gargoyle**. The bat, wizard, knight and rogue are the default enemies spawned in
+rooms with an `EnemySpawnArea`; elite rooms also spawn ghosts and walking
+gargoyles. The lil guy is the base modular body the knight, rogue and wild card
+extend. Static gargoyles are authored into selected combat, elite, and boss
+scenes. The wild card is the big-boss placeholder that replaces the boss room's
+usual enemies every fifth floor.
 
+Bats, wizards, knights, rogues, lil guys, wild cards, ghosts and walking
+gargoyles chase and use melee attacks. Static gargoyles are stationary ranged
+enemies with player-tracking and static-direction modes, and fire `Fireball3D`
+projectiles.
+
+Every enemy is scaled by `Resources/Run/enemy_scaling.tres` on later floors.
 Room-clear counts, collision layers, and the gargoyle room-clear options are
 described below. The run has encounters across combat, elite, and boss rooms,
-but there is no unique scripted boss character or final win state.
+but there is no unique scripted boss character or final win state; the "big boss"
+is a scaled wild card.
 
 ---
 
@@ -21,26 +29,41 @@ but there is no unique scripted boss character or final win state.
 | Bat body | `Scenes/Characters/Enemies/bat_enemy.tscn` | Spawned by `BaseRoom` in rooms with enemy spawn areas |
 | Bat model | `Scenes/Characters/Enemies/Asset-Scenes/bat.tscn` | `bat_enemy.tscn` |
 | Bat stats | `Resources/Characters/Enemy/bat_stats.tres` | `bat_enemy.tscn` |
-| Wizard body | `Scenes/Characters/Enemies/wizard_enemy.tscn` (a copy of the bat with the lilGuy model) | Spawned by `BaseRoom`, picked at random with the bat from `spawn_enemies` |
-| Wizard model | `Scenes/Characters/Enemies/lilGuy_enemy.tscn` (model only, despite the name) | `wizard_enemy.tscn` |
-| Wizard stats and weapon | `Resources/Characters/Enemy/wizard_stats.tres` (4 health, speed 5), `Resources/Weapons/unarmed/wizard_unarmed.tres` (looping swirl, 18 m/s, lives 3 s, so it attacks from about 56 m; passes through walls) | `wizard_enemy.tscn` |
-| Ghost body | `Scenes/Characters/Enemies/ghost_enemy.tscn` | Additional enemy in elite rooms at qualifying depths |
+| Wizard body | `Scenes/Characters/Enemies/wizard_enemy.tscn` (a copy of the bat with the lilGuy model) | Spawned by `BaseRoom` from `spawn_enemies` |
+| Wizard model | `Scenes/Characters/Enemies/Asset-Scenes/lilGuy_enemy.tscn` (model only, despite the name) | `wizard_enemy.tscn` |
+| Wizard stats and weapon | `Resources/Characters/Enemy/wizard_stats.tres` (4 health, speed 12), `Resources/Weapons/unarmed/wizard_unarmed.tres` (looping swirl, 18 m/s, 1 s lifetime, about 20 m reach, stops at walls) | `wizard_enemy.tscn` |
+| Lil guy body | `Scenes/Characters/Enemies/lil_guy_enemy.tscn` | Base for the knight, rogue and wild card; not spawned directly |
+| Modular model | `Scenes/Characters/Enemies/Asset-Scenes/ModularGuy_enemy.tscn` | `lil_guy_enemy.tscn` (shared by knight, rogue and wild card) |
+| Lil guy weapon | `Resources/Weapons/unarmed/lil_guy_unarmed.tres` (2 damage, 1.5 × 1.5 m, 1 s, 18 m/s, 0.65 s windup, 0.35 s recovery) | `lil_guy_enemy.tscn` |
+| Knight body | `Scenes/Characters/Enemies/knight_enemy.tscn` (inherits the lil guy) | Spawned by `BaseRoom` from `spawn_enemies` |
+| Knight loadout | `Resources/Characters/Enemy/Loadouts/knight_loadout.tres` (Sword, a random knight helmet) | `knight_enemy.tscn`'s `EnemyEquipment` |
+| Rogue body | `Scenes/Characters/Enemies/rogue_enemy.tscn` (inherits the lil guy) | Spawned by `BaseRoom` from `spawn_enemies` |
+| Rogue loadout | `Resources/Characters/Enemy/Loadouts/rogue_loadout.tres` (Dagger, Scythian hat) | `rogue_enemy.tscn`'s `EnemyEquipment` |
+| Wild card body | `Scenes/Characters/Enemies/wild_card_enemy.tscn` (inherits the lil guy) | The every-fifth-floor big boss (`BaseRoom.big_boss_scene`) |
+| Wild card loadout | `Resources/Characters/Enemy/Loadouts/wild_card_loadout.tres` (`wild_card = true`: random allowed head item, random allowed weapon, random tint) | `wild_card_enemy.tscn`'s `EnemyEquipment` |
+| Ghost body | `Scenes/Characters/Enemies/ghost_enemy.tscn` | Additional enemy in elite rooms |
 | Ghost model | `Scenes/Characters/Enemies/Asset-Scenes/ghost.tscn` | `ghost_enemy.tscn` |
-| Ghost stats | `Resources/Characters/Enemy/ghost_stats.tres` | `ghost_enemy.tscn` |
-| Walking gargoyle body | `Scenes/Characters/Enemies/walking_gargoyle_enemy.tscn` | Additional enemy in elite rooms at qualifying depths |
+| Ghost stats and weapon | `Resources/Characters/Enemy/ghost_stats.tres`, `Resources/Weapons/unarmed/ghost_unarmed.tres` | `ghost_enemy.tscn` |
+| Walking gargoyle body | `Scenes/Characters/Enemies/walking_gargoyle_enemy.tscn` | Additional enemy in elite rooms |
 | Walking gargoyle model | `Scenes/Characters/Enemies/Asset-Scenes/walking_gargoyle.tscn` (instance of `gargoyle.glb` + `AnimationTree`) | `walking_gargoyle_enemy.tscn` |
 | Walking gargoyle animation tree | `Assets/3D/import/Gargoyle/gargoyle_anim_tree.tres` | `walking_gargoyle.tscn` |
-| Walking gargoyle stats and weapon | `Resources/Characters/Enemy/walking_gargoyle_stats.tres`, `Resources/Weapons/walking_gargoyle_unarmed.tres` | `walking_gargoyle_enemy.tscn` |
-| Static gargoyle enemy | `Scenes/Characters/Enemies/static_gargoyle_enemy.tscn` | Authored encounters in Combat 07, Elite 02, and Boss 01 |
+| Walking gargoyle stats and weapon | `Resources/Characters/Enemy/walking_gargoyle_stats.tres`, `Resources/Weapons/unarmed/walking_gargoyle_unarmed.tres` | `walking_gargoyle_enemy.tscn` |
+| Static gargoyle enemy | `Scenes/Characters/Enemies/static_gargoyle_enemy.tscn` | Authored encounters in Combat 04, 07 and 08, Elite 02, and Boss 01 |
 | Gargoyle statue prop | `Scenes/Characters/Props/gargoyle_statue.tscn` | Decorative placements; not counted as an enemy |
 | Static gargoyle stats | `Resources/Characters/Enemy/gargoyle_enemy_stats.tres` | `static_gargoyle_enemy.tscn` |
 | Fireball | `Scenes/Dynamics/fireball_3d.tscn`, `Scripts/Combat/fireball_3d.gd` | Gargoyle ranged attacks |
+| Enemy equipment | `Scripts/Components/enemy_equipment.gd` | Lil guy, knight, rogue and wild card: draws a loadout and applies its item stats |
+| Enemy loadout resource | `Scripts/Resources/enemy_loadout.gd` | `Resources/Characters/Enemy/Loadouts/*.tres` |
 | Base script | `Scripts/Characters/Enemies/enemy_base.gd` | Every enemy body |
 | State machine | `Scripts/Utility/state_machine.gd` (shared with the player) | Enemy state machines |
 
-`Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` is an editor temporary
-file, not a usable scene. See
-[NP-047](known-problems.md#np-047-a-committed-editor-temp-file-remains).
+The enemy scenes are also warmed at startup by `LoadingScreen`; their paths are
+in `Scripts/Effects/effect_catalog.gd`.
+
+`Scenes/Characters/Enemies/Slime.tscn1858409884.tmp` and
+`Scenes/Characters/Enemies/bat_enemy.tscn30637931781.tmp` are editor temporary
+files, not usable scenes. See
+[NP-047](known-problems.md#np-047-tracked-editor-temp-files-remain).
 
 Every enemy body uses `collision_layer = 4` (Enemy) and
 `collision_mask = 5` (World + Enemy). `Fireball3D` uses layer `0`, mask `3`
@@ -51,14 +74,28 @@ Every enemy body uses `collision_layer = 4` (Enemy) and
 ## Stats
 
 Enemies use the same `CharacterStats` resource as the player
-(`bat_stats.tres`, `ghost_stats.tres`), assigned to the `base` of their
-`StatsComponent` node. Only a few fields are read by the AI or damage code.
-Since chunk W1 a melee enemy's damage, reach and timing come from the
-`WeaponData` on its `Weapon` (`Resources/Weapons/bat_unarmed.tres`,
-`ghost_unarmed.tres`; the ghost holds a spear, but it cannot be swapped, so it
-counts as the ghost's unarmed attack for now), see [Combat](combat.md#weapons). The `attack`,
-`windup_time` and `recovery_time` stats are then not read; strategies that add to
-`attack` or `attack_speed` still apply on top of the weapon.
+(`bat_stats.tres`, `ghost_stats.tres`, `wizard_stats.tres`, ...), assigned to the
+`base` of their `StatsComponent` node. Since chunk W1 a melee enemy's damage,
+reach and timing come from the `WeaponData` on its `Weapon`, see
+[Combat](combat.md#weapons). The `attack` stat is then only a bonus, and
+`windup_time`/`recovery_time` are only read by enemies without a `Weapon` (the
+gargoyle). Strategies that add `attack`, `strength`, `damage_percent` or
+`attack_speed` still apply on top of the weapon.
+
+From floor 2 onward, every enemy in a room also gets a copy of
+`Resources/Run/enemy_scaling.tres` from `BaseRoom`, with `floor - 1` stacks:
+
+| Scaling per floor after the first | Default |
+| --- | --- |
+| `max_health` | +40% of its own |
+| `damage_percent` | +30 |
+| `attack_speed` | +5 |
+| `attack_velocity` | +0.5 m/s (also lengthens melee reach) |
+| `move_speed` | +0.25 |
+
+Enemies also set `stats.stance_follows_max_health = true`, so stance rises with
+the scaled health. The big boss adds 10 more stacks, ×10 max health, ×2 body size,
+×2 attack size, +50 attack speed and +2 attack velocity on top.
 
 ### Bat
 
@@ -70,12 +107,12 @@ counts as the ghost's unarmed attack for now), see [Combat](combat.md#weapons). 
 | `windup_time` | 0.35 s | No; 0.35 s is on `bat_unarmed.tres` |
 | `recovery_time` | 0.25 s | No; 0.25 s is on `bat_unarmed.tres` |
 | `attack_speed` | 0 (default) | Yes, shortens the weapon cooldown |
-| `attack_size` | 1 | No |
-| `defence` | 1 | No |
-| `crit_chance` | 10 | No |
-| `crit_multi` | 1.5 | No |
-| `iframes` | 10 | No |
-| `life_steal` | 0 | No |
+| `attack_size` | 1 (default) | Yes, multiplies the weapon's 2 × 2 m attack |
+| `defence` | 1 (default) | No |
+| `crit_chance` | 0 | Yes, but 0 here means the bat never crits |
+| `crit_multi` | 1.5 (default) | Only the Broken Sword's fixed-damage crit |
+| `iframes` | 10 (default) | No |
+| `life_steal` | 0 (default) | No |
 | `stance` | 1.0 | Yes, every hit of 1 damage or more staggers |
 
 ### Ghost
@@ -88,14 +125,39 @@ counts as the ghost's unarmed attack for now), see [Combat](combat.md#weapons). 
 | `windup_time` | 0.6 | No; on `ghost_unarmed.tres` |
 | `recovery_time` | 1.2 | No; on `ghost_unarmed.tres` |
 | `stance` | 5.0 | Yes |
+| `crit_chance` | 0 | Yes, but 0 here means the ghost never crits |
 | `cash_reward` | 2 (scene override) | Yes |
 | `despawn_time` | 2.0 (scene override) | Yes |
+| weapon `attack_size` | 4 × 6 (`ghost_unarmed.tres`) | Yes |
 | weapon `attack_distance` | 3.0 (`ghost_unarmed.tres`) | Yes |
-| weapon `attack_velocity` | 1.5 (`ghost_unarmed.tres`) | Yes |
+| weapon `attack_velocity` | 3.0 (`ghost_unarmed.tres`) | Yes |
+
+### Wizard, lil guy, knight, rogue and wild card
+
+All five use `wizard_stats.tres` as a base: 4 health, move speed 12, stance 1,
+crit chance 0, and the default 1 attack.
+
+- **Wizard** uses `wizard_unarmed.tres` (2 damage, 1.5 × 1.5 m, 1 s lifetime,
+  18 m/s, 0.8 s windup, 1.5 s recovery) and has no equipment.
+- **Lil guy** uses `lil_guy_unarmed.tres` (2 damage, 1.5 × 1.5 m, 1 s, 18 m/s,
+  0.65 s windup, 0.35 s recovery). It is the template, not spawned directly.
+- **Knight** holds the Sword's `WeaponData` (2 damage, 0.6 s windup, 0.55 s
+  recovery) and the Sword item's +2 attack and +10 attack speed, so it hits for
+  4 before crits. Its random helmet can add +15 max health (teal), +5 max health
+  and +5 strength (red), +10 attack speed and +5 crit chance (yellow), or +3
+  attack velocity and a longer, purple attack (purple). Its health is therefore
+  4, 9 or 19 depending on the roll.
+- **Rogue** holds the Dagger (1 damage, 0.4 s windup, 0.2 s recovery) and the
+  Dagger item's +1 attack and +10 attack speed, so it hits for 2 very quickly.
+  Its Scythian hat has no stat strategies.
+- **Wild card** ignores its fixed loadout: each spawn gets a random enemy-allowed
+  head item, a random enemy-allowed weapon and a random tint. As the big boss it
+  also receives the `big_boss_*` scaling above.
 
 The bat uses `stance = 1.0`, the default `cash_reward = 1`, and
 `despawn_time = 1.5`. Its scene overrides the hurt state's `stun_time` to 0.15;
-the ghost uses the default 1.0.
+the ghost uses the default 1.0. The knight, rogue, lil guy and wild card override
+the hurt state to 0.3 s, and the walking gargoyle uses 0.15 s.
 
 `Enemy._ready()` calls `health.fill()`. Every enemy has its own
 `StatsComponent` and `HealthComponent`, so bats share their `bat_stats.tres` but
@@ -118,16 +180,25 @@ not their health. The resource is never written to.
 | `cash_reward`, `death_effect`, `area_radius` (from `Character`, Death group) | Cash paid on death, the death particles (empty: the shared burst), and the radius they emit from. See [Effects](effects.md) |
 | `@export var counts_toward_room_clear: bool` | Whether `BaseRoom` waits for this enemy's `killed` signal; defaults to `true` |
 | `@export var despawn_when_room_cleared: bool` | If not counted, whether `BaseRoom` removes it on clear; defaults to `false` |
+| `@export var is_elite: bool` | Gets the first free combat token when an elite has none; ghosts, walking gargoyles and the big boss set it |
+| `@export var show_debug_health: bool` | Shows current / max health above the enemy while the debug menu is open; the big boss sets it |
+| `@export var bravery`, `too_close_share` | Retreat chance and the "too close" fraction of reach; see [Retreat](#retreat) |
+| `has_token` | Whether this enemy holds one of its room's combat tokens, see [Combat idle](#combat-idle) |
 | `@onready var nav_agent` | `$NavigationAgent3D` |
-| `_physics_process()` | `move_and_slide()`, the debug kill key and the debug path drawing |
-| `attack(direction)` | Forwards to `weapon.attack(direction)` |
+| `_physics_process()` | `move_and_slide()`, the debug kill key, path drawing, range rings and debug health text |
+| `attack(direction)` | Plays the weapon sound, then calls `weapon.attack(direction)` |
 | `get_attack_reach()` | How far the attack reaches: `weapon.get_reach()`, the gargoyle returns its `attack_range` |
 | `target_in_reach(target)` | Whether `target` is within `get_attack_reach()` (3D distance) |
-| `choose_point_in_range(target, reach, flank_angle)` | A random point on the navmesh to attack `target` from, see [Choosing a point](#choosing-a-point) |
+| `choose_point_in_range(target, reach, flank_angle, min_fraction, max_fraction)` | A random point on the navmesh to attack `target` from, see [Choosing a point](#choosing-a-point) |
 | `face_point(point)` | `look_at` at the enemy's own height, skipped when the point is where it stands |
 | `choose_random_point()` | A random point anywhere on the enemy's navmesh, spread evenly over its area |
-| `@export position_outer_range`, `position_inner_range` | Positioning group, 20 m and 12 m by default; see [Combat position](#combat-position) |
+| `@export position_outer_range`, `position_inner_range` | Positioning group, 18 m and 12 m by default; see [Combat position](#combat-position) |
 | `outside_outer_range(target)`, `inside_inner_range(target)` | Flat-distance checks against those two ranges |
+| `body_size` scaling (`_apply_body_size()`) | Scales `Model` and `CollisionShape3D` from the feet whenever the stats change |
+
+`Enemy._ready()` also calls `stats.rebuild()` before `health.fill()`, turns on
+stance-follows-max-health, and records the placed transforms of the model and
+collision shape so `body_size` can scale them.
 
 The root is in the `enemy` group, but room clear detection uses the `Enemy`
 **class**, not the group. `BaseRoom` counts only enemies whose
@@ -147,8 +218,9 @@ It exists so a developer can clear a room, and it ships in normal builds. See
 
 While `DebugUI.visible` is true, `Enemy._physics_process()` sets
 `nav_agent.debug_enabled`, so Godot draws each enemy's navigation path to its
-target. In `EnemyCombatPursue` the path ends at the chosen point. Godot only draws
-it in debug builds (run from the editor or a debug export).
+target. In `EnemyCombatPursue` and `EnemyCombatPosition` the path ends at the
+chosen point; `EnemyCombat` heads straight for the player. Godot only draws it in
+debug builds (run from the editor or a debug export).
 
 ### Debug range rings
 
@@ -158,6 +230,12 @@ ground around the player for every enemy: **green** for `position_inner_range`,
 frame, so changing the ranges in the editor's Remote inspector shows at once.
 Enemies with the same ranges draw on top of each other. The ring mesh is only
 made the first time the menu opens.
+
+### Debug health
+
+An enemy with `show_debug_health` on shows `current / max` health as a billboard
+above its collision shape while the debug menu is open. The label is made the
+first time it is shown. The big boss (`BaseRoom._make_big_boss()`) enables it.
 
 ---
 
@@ -179,45 +257,52 @@ every enemy. Its states extend `State` (`Scripts/Utility/state.gd`).
    lower-case name. `change_to(state)` switches directly.
 7. Every change emits `state_changed(state)`, which `EnemyAnimation` listens to.
 
-Enemy scenes set `hurt_state = EnemyHurt` and `death_state = EnemyDeath`. Bat,
-ghost and walking gargoyle start in `EnemyIdle` (fall, then fight); the static gargoyle starts in its custom
-`EnemyIdle` state. Its custom idle/combat/windup states do not navigate or add
-gravity, while recovery, hurt, and death use the shared enemy scripts.
+Enemy scenes set `hurt_state = EnemyHurt` and `death_state = EnemyDeath`. Every
+chaser starts in `EnemyIdle` (fall, then fight); the static gargoyle starts in its
+custom `EnemyIdle` state. Its custom idle/combat/windup states do not navigate or
+add gravity, while recovery, hurt, and death use the shared enemy scripts.
 
 ### States
 
 | State | Script | Behaviour |
 | --- | --- | --- |
-| `EnemyCombatIdle` | `enemy_combat_idle.gd` | Stand facing the player; attack if in reach, walk back if beyond the outer range, else pursue when a random timer runs out |
-| `EnemyCombatPursue` | `enemy_combat_pursue.gd` | Pick a point in reach of the player (or, sometimes, anywhere) and walk to it; attack if the player comes in reach, walk back if beyond the outer range |
+| `EnemyCombatIdle` | `enemy_combat_idle.gd` | Stand facing the player; attack if in reach, walk back if beyond the outer range, chase with a token, else pursue when a random timer runs out |
+| `EnemyCombatPursue` | `enemy_combat_pursue.gd` | Pick a point in reach of the player (or, sometimes, anywhere) and walk to it; attack if the player comes in reach, walk back if beyond the outer range, chase with a token |
 | `EnemyCombatPosition` | `enemy_combat_position.gd` | Walk back toward the player until within the inner range, so the enemy is rarely off-screen; never attacks |
-| `EnemyCombat` | `enemy_combat.gd` | **Unused, kept for now.** The old chase straight at the player |
+| `EnemyCombat` | `enemy_combat.gd` | **Token holder.** Chase straight at the player and attack on reach; returns to the normal loop if it has no token |
+| `EnemyCombatRetreat` | `enemy_combat_retreat.gd` | Back away from a player who is too close, then return to idle. See [Retreat](#retreat) |
 | `EnemyWindup` | `enemy_windup.gd` | Stop, face the player, wait `windup_time` |
 | `EnemyRecovery` | `enemy_recovery.gd` | Strike once, stand still for `recovery_time`, then `EnemyIdle` |
 | `EnemyHurt` | `enemy_hurt.gd` | Stop, wait `stun_time` |
 | `EnemyDeath` | `enemy_death.gd` | Emit `killed`, award cash, remove collision, despawn |
-| `EnemyIdle` | `enemy_idle.gd` | Fall to the floor, then enter `EnemyCombatIdle` |
+| `EnemyIdle` | `enemy_idle.gd` | Fall to the floor, then ask `Enemy.combat_state_name()` for the next state |
 | `EnemyIdle` (static gargoyle) | `gargoyle_enemy_idle.gd` | Stay still briefly, then enter stationary ranged combat |
 | `EnemyCombat` (static gargoyle) | `gargoyle_enemy_combat.gd` | Track/check a player, or start static firing without a target |
 | `EnemyWindup` (static gargoyle) | `gargoyle_enemy_windup.gd` | Telegraph; tracking rechecks line of sight, static mode needs no player |
 
-The chaser loop for bat, ghost and walking gargoyle (being tuned in playtesting,
-will change):
+The chaser loop for the melee enemies (being tuned in playtesting, will change):
 
 ```text
-                     beyond outer range (from idle or pursue)
-                 ┌──────────────────────────────► EnemyCombatPosition
-                 │      ◄──── within inner range ────┘
-EnemyIdle ── landed ──► EnemyCombatIdle ── timer ──► EnemyCombatPursue
-    ▲                     │      ▲                     │        │
-    │          in reach   │      └─ arrived / stuck ───┘        │ in reach
-    │                     ▼                                     │
-    │                 EnemyWindup ◄─────────────────────────────┘
-    │                     │ windup_time
-    │                     ▼
-    └── recovery_time ─ EnemyRecovery
-                          │ enter
-                          └── strike once
+                         too close + bravery roll
+EnemyIdle ── landed ──► combat_state_name() ───────────► EnemyCombatRetreat
+    ▲                         │  ▲                              │ end
+    │                         │  └──────────────────────────────┘
+    │                         ├─ holds a token ─────────► EnemyCombat
+    │                         └─ otherwise ─────────────► EnemyCombatIdle
+    │                                                          │ timer
+    │                                                          ▼
+    │                                                   EnemyCombatPursue
+    │      beyond outer range (from idle or pursue)             │ in reach
+    │              ┌───────────────────────────────────────────┘
+    │              ▼
+    │      EnemyCombatPosition ── within inner range ──► EnemyCombatIdle
+    │
+    │      EnemyCombatIdle / Pursue ── in reach ──► EnemyWindup
+    │                                                   │ windup_time
+    │                                                   ▼
+    └── recovery_time ─────────────────────────── EnemyRecovery
+                                                        │ enter
+                                                        └── strike once
 
 Any state but Hurt and Death
     staggered ──────────────► EnemyHurt
@@ -233,7 +318,9 @@ Any state
 lands. `EnemyDeath` is not connected to damage; the health check in
 `EnemyHurt` is the death trigger.
 
-Every state that is not on the floor goes back to `EnemyIdle`, which falls first.
+The idle, combat, pursue, position, retreat and windup states go back to
+`EnemyIdle` when the enemy leaves the floor; `EnemyIdle` falls first. Recovery,
+hurt and death do not.
 
 ### Combat idle
 
@@ -241,10 +328,16 @@ Every state that is not on the floor goes back to `EnemyIdle`, which falls first
 random timer between `min_wait_time` and `max_wait_time` (exports, 0.05–0.3 s).
 Each physics frame it stops, looks for the player if it has none yet, and then:
 
+- if it holds a combat token, goes to `EnemyCombat` and chases straight on;
 - if `enemy.target_in_reach(player)`, goes to `EnemyWindup`;
 - if `enemy.outside_outer_range(player)`, goes to `EnemyCombatPosition`;
 - otherwise faces the player and counts the timer down;
 - when the timer runs out, goes to `EnemyCombatPursue`.
+
+`BaseRoom` hands out `combat_tokens` (2 by default) deferred, closest to the
+player first, with at least one elite holding one if an elite is present. A token
+holder chases directly; the rest circle. When a holder dies its token goes to
+another enemy.
 
 ### Combat pursue
 
@@ -258,6 +351,7 @@ Each physics frame it stops, looks for the player if it has none yet, and then:
 Each physics frame:
 
 - with no player, goes back to `EnemyCombatIdle`;
+- if it holds a combat token, goes to `EnemyCombat`;
 - if the player is within reach, stops and goes to `EnemyWindup`;
 - if `enemy.outside_outer_range(player)`, goes to `EnemyCombatPosition`;
 - when `nav_agent.is_navigation_finished()`, goes back to `EnemyCombatIdle`;
@@ -278,7 +372,7 @@ stuck. The random-point pursues often free them.
 The point is picked once, on enter. A player who walks away is caught up with by
 the next idle → pursue round.
 
-The agent's `target_desired_distance` must be small (0.5 m on the bat and ghost).
+The agent's `target_desired_distance` must be small (0.5 m on every chaser).
 "Finished" means within that distance of the point; at the old 3.0 m an enemy
 could stop up to 3 m short of a point that is already near the edge of reach,
 then loop between idle and pursue without ever attacking.
@@ -291,7 +385,7 @@ player, so it never spends long off-screen. The ranges are exports on `Enemy`
 
 | Export | Default | Meaning |
 | --- | --- | --- |
-| `position_outer_range` | 20 m | Beyond this, `EnemyCombatIdle` and `EnemyCombatPursue` switch to `EnemyCombatPosition` |
+| `position_outer_range` | 18 m | Beyond this, `EnemyCombatIdle` and `EnemyCombatPursue` switch to `EnemyCombatPosition` |
 | `position_inner_range` | 12 m | `EnemyCombatPosition` walks back until the enemy is within this, then goes to `EnemyCombatIdle` |
 
 The gap between the two keeps an enemy near the edge from flipping between states.
@@ -324,7 +418,8 @@ position on the navmesh from which an attack of `reach` can hit `target`:
 1. Takes the enemy's current side of the target (the flat direction from the
    target to the enemy).
 2. Up to `POINT_TRIES` (8) times, picks a random angle within ±`flank_angle`
-   degrees of that side and a random distance between 0.5 and 0.9 of `reach`.
+   degrees of that side and a random distance between 0.2 and 0.6 of `reach` by
+   default (`min_reach_fraction`/`max_reach_fraction`; the retreat passes 0.6–0.9).
    0 keeps the enemy on the straight line, 90 lets it go out to either side, 180
    anywhere round the target.
 3. Snaps the point to the navmesh with `NavigationServer3D.map_get_closest_point`.
@@ -333,8 +428,10 @@ position on the navmesh from which an attack of `reach` can hit `target`:
    both measured flat.
 4. If no try is kept, returns the navmesh point closest to the target.
 
-The 0.9 top of the band leaves room for the agent stopping
-`target_desired_distance` short of the point. Line of sight is not checked.
+The top of the band leaves room for the agent stopping
+`target_desired_distance` short of the point and keeps the enemy inside its
+reach. The fallback when every try is off the ground is the navmesh point closest
+to the target, not a straight-line point. Line of sight is not checked.
 
 ### Reach
 
@@ -342,26 +439,29 @@ The 0.9 top of the band leaves room for the agent stopping
 can hit:
 
 ```text
-attack_distance + attack_size.y × stats.attack_size / 2 + (attack_velocity + stats.attack_velocity) × attack_lifetime
+attack_distance + attack_size.y × stats.attack_size × hitbox_scale / 2 + (attack_velocity + stats.attack_velocity) × attack_lifetime
 ```
 
-where the hitbox spawns, plus the front half of its length, plus how far it
-travels. The wielder's own velocity is left out, enemies stand still when they
-strike. With the current weapons: bat 1.5 + 1 + 0.625 = **3.1 m**, ghost
-3 + 1.5 + 0.375 = **4.9 m**, walking gargoyle 3 + 1.5 + 1.875 = **6.4 m**. The
-hitbox's width is not counted, so a wide attack can still hit slightly outside
-reach on the diagonal.
+where the hitbox spawns, plus the front half of its length (scaled to the drawn
+frame by `AttackFrames.scale_of()`), plus how far it travels. The wielder's own
+velocity is left out, enemies stand still when they strike. With the current
+weapons: bat 1.5 + 0.94 + 1.25 = **3.69 m**, ghost 3 + 2.07 + 0.75 = **5.82 m**,
+walking gargoyle 3 + 1.5 + 1.875 = **6.4 m**, wizard/lil guy 1.5 + 0.43 + 18 =
+**19.93 m**. The hitbox's width is not counted, so a wide attack can still hit
+slightly outside reach on the diagonal.
 
 Attacks are checked before distance, so an enemy whose reach is longer than its
 `position_outer_range` (18 m) attacks from beyond it and does not walk closer. The
-wizard's reach is 28.9 m.
+wizard's reach is about 19.9 m (see
+[NP-066](known-problems.md#np-066-the-wizard-attacks-from-beyond-its-outer-range)).
 
 ### Retreat
 
 `EnemyCombatRetreat` backs away from a player who came too close: within
-`Enemy.too_close_share` (0.5) of its reach, 14.5 m for the wizard. `Enemy.bravery` is
-how likely it is to stay: 1 never retreats (the default), 0 always does. The wizard
-has 0.25, the walking gargoyle 0.6, the bat 0.75 and the ghost 0.9.
+`Enemy.too_close_share` (0.5) of its reach, about 10 m for the wizard. `Enemy.bravery`
+is how likely it is to stay: 1 never retreats (the default), 0 always does. The
+wizard, lil guy, knight, rogue and wild card have 0.25, the walking gargoyle 0.6,
+the bat 0.75 and the ghost 0.9.
 
 - Decided in `Enemy.combat_state_name()`, which only `EnemyIdle` calls, so it is rolled
   once after each attack, stagger or landing, never every frame.
@@ -371,27 +471,26 @@ has 0.25, the walking gargoyle 0.6, the bat 0.75 and the ghost 0.9.
 - Ends on arrival, when stuck or after `max_time` (2 s), in `EnemyCombatIdle`.
 - The static gargoyle has its own idle state and never retreats.
 
-### Old combat (unused)
+### Token combat
 
-`EnemyCombat` is kept but no scene enters it. `EnemyCombat.enter()` caches the body and looks up the first node in the
-`player` group.
+`EnemyCombat` is the straight chase used by token holders. `EnemyCombat.enter()`
+caches the body and looks up the first node in the `player` group.
 
 Each physics frame:
 
-- If the body is not on the floor, transition to `EnemyIdle`.
-- Otherwise zero velocity.
-- Look up the player again if it was null (the player may enter after the
-  enemy).
-- With no player, stand still.
-- Set the navigation target to the player's position.
-- Get the next path position.
-- `look_at` that point at the enemy's own height.
-- Move toward it at `stats.total.move_speed`.
+- if the body is not on the floor, transitions to `EnemyIdle`;
+- zeroes velocity;
+- looks up the player again if it was null;
+- without a token, returns to `EnemyCombatIdle`;
+- if the player is within reach, goes to `EnemyWindup`;
+- otherwise sets the navigation target to the player's position, takes the next
+  path point, faces it with the guarded `face_point()`, and moves at
+  `stats.total.move_speed` with a flat direction.
 
-When the `NavigationAgent3D` emits `target_reached`, the scene connection sends
-the enemy to `EnemyWindup`. It was built for a `target_desired_distance` of
-3.0 m ("reached" meant within 3 m of the player); the scenes now use 0.5 m for
-the pursue state, so re-enabling this state needs that changed back.
+Unlike pursue, it does not pick a flanking or random point; it keeps walking at
+the player until it can strike. It is also what used to be documented as the unused
+`EnemyCombat`; the token system now turns it on for up to `combat_tokens` enemies
+per room.
 
 ### Windup
 
@@ -444,8 +543,9 @@ another hit can re-enter hurt immediately.
 
 1. Sets `collision_layer = 0` so the body cannot be hit or block movement.
 2. Emits `killed`, which decrements the room's enemy count.
-3. Calls `enemy.die()`, the death every character shares (`Character.die()`): it
-   drops `cash_reward` coins (plus the Ring of Greed's) and spawns the death effect round the body. See
+3. Plays the enemy's `death_sound` and calls `enemy.die()`, the death every
+   character shares (`Character.die()`): it drops `cash_reward` coins (plus the
+   Ring of Greed's `cash_gain`) and spawns the death effect round the body. See
    [Effects](effects.md).
 4. Starts a despawn timer and frees the body when it expires.
 
@@ -475,8 +575,9 @@ but does not use navigation, floor checks, or movement. Its exported
 Both modes use the configured windup and recovery timing. `EnemyRecovery` calls
 the overridden `GargoyleEnemy.attack()`, which creates a fireball at `Muzzle`.
 `Fireball3D` travels at 10 m/s by default, uses a 9 s lifetime, collides with
-World or Player, damages the player's `HealthComponent`, and points its visible
-flame along the shot direction. World geometry can stop either mode's shots.
+World or Player, damages the player's `HealthComponent` with
+`stats.total.attack × (1 + damage_percent / 100)`, and points its visible flame
+along the shot direction. World geometry can stop either mode's shots.
 
 Decorative gargoyles use `gargoyle_statue.tscn`, which has static collision but
 no `Enemy` script and therefore never participates in room clear counting.
@@ -485,7 +586,8 @@ no `Enemy` script and therefore never participates in room clear counting.
 
 ## Navigation
 
-Bat and ghost chasing relies on `NavigationAgent3D` and a baked navigation mesh.
+Every chasing enemy (bat, wizard, knight, rogue, lil guy, wild card, ghost and
+walking gargoyle) uses `NavigationAgent3D` and a baked navigation mesh.
 Gargoyles keep the agent node because `Enemy` expects it, but their custom states
 never request a path. Room scenes with enemy spawn areas include navigation
 regions for the dynamically spawned chasers.
@@ -497,16 +599,15 @@ Consequences:
   still (or logs `look_at` errors).
 - The agent must be able to reach the room's playable floor. Walls and props
   affect the bake.
-- The agent target distance is 0.5 m on the bat and ghost, so they walk onto the
-  point `EnemyCombatPursue` picked. Attacks start from `target_in_reach`, not
-  from the agent; see [Combat pursue](#combat-pursue).
-- The new combat states turn with `Enemy.face_point`, which skips the turn when
-  the point is where the enemy stands. The old `EnemyCombat` and `EnemyWindup` call `look_at` with the next path point or the
-  player's position. If either point has the same horizontal position as the
-  enemy, Godot logs
+- The agent target distance is 0.5 m on every chaser, so they walk onto the point
+  `EnemyCombatPursue` or `EnemyCombatPosition` picked. Attacks start from
+  `target_in_reach`, not from the agent; see [Combat pursue](#combat-pursue).
+- The combat states turn with `Enemy.face_point`, which skips the turn when the
+  point is where the enemy stands. `EnemyWindup` still calls `look_at` directly
+  with the player's position. If that point has the same horizontal position as
+  the enemy, Godot logs
   `ERROR: Node origin and target are in the same position, look_at() failed.`
-  This is reproducible with the bat when the navigation target coincides with
-  its own position. See
+  See
   [NP-024](known-problems.md#np-024-enemy-chase-can-spam-look-at-errors).
 
 ### Physical collision
@@ -524,8 +625,9 @@ on layer 2 and its mask includes Enemy:
 
 ## Animation
 
-`EnemyAnimation` is a separate node on the bat and ghost scenes. On ready it
-searches the enemy for an `AnimationTree`, activates it, and switches it to **manual**
+`EnemyAnimation` is a separate node on the bat, ghost, walking gargoyle and the
+lil guy family (knight, rogue, wild card inherit it). On ready it searches the
+enemy for an `AnimationTree`, activates it, and switches it to **manual**
 processing. `_process` advances the tree by `delta * speed`, and the state
 machine's `state_changed` signal picks the animation:
 
@@ -533,15 +635,17 @@ machine's `state_changed` signal picks the animation:
 | --- | --- | --- |
 | `EnemyWindup` | attack, cut to start | scaled so the strike frame lands at the end of windup |
 | `EnemyRecovery` | attack, continuing | scaled so the last frame lands at the end of recovery |
-| `EnemyCombat`, `EnemyCombatPursue`, `EnemyCombatPosition` | move | 1.0 |
+| `EnemyCombat`, `EnemyCombatPursue`, `EnemyCombatPosition`, `EnemyCombatRetreat` | move | 1.0 |
 | `EnemyCombatIdle` | idle (the default case) | 1.0 |
 | `EnemyHurt` | hurt | 1.0 |
 | `EnemyDeath` | death start, then optional death end | 1.0 |
 | Everything else | idle | 1.0 |
 
 `strike_frame` is an exported frame number. At 0, the animation is split
-proportionally between windup and recovery. The bat uses frame 20; the ghost
-uses 34. The exported animation names must exist in the model's tree.
+proportionally between windup and recovery. The bat uses frame 20, the ghost 34,
+the walking gargoyle 65, the wizard 60 and the lil guy family 16. The exported
+animation names must exist in the model's tree. The bat can also drop its lifted
+model to the ground on death (`death_fall_time`, 0.77 s).
 
 The player uses a separate `PlayerAnimation` controller with its own animation
 tree.
@@ -562,44 +666,56 @@ state `EnemyAnimation` started on its own.
 
 | Enemy | Health | Speed | Attack | Windup | Recovery | Stance | Cash | Placed? |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bat | 5 | 7 | 1 | 0.35 s | 0.25 s | 0 | 1 | Dynamically spawned in rooms with enemy spawn areas |
-| Ghost | 15 | 6 | 5 | 0.6 s | 1.2 s | 5 | 2 | Additional dynamic spawn in elite rooms at qualifying depths |
-| Walking gargoyle | 20 | 7 | 5 (weapon) | 0.6 s | 1.2 s | 0 | 1 | Additional dynamic spawn in elite rooms at qualifying depths |
-| Static gargoyle | 10 | 0 | 1 | 0.8 s | 0.7 s | 4 | 1 | Authored in Combat 07, Elite 02, and Boss 01 |
+| Bat | 5 | 7 | 1 | 0.35 s | 0.25 s | 1 | 1 | Dynamically spawned in rooms with enemy spawn areas |
+| Wizard | 4 | 12 | 2 (weapon) | 0.8 s | 1.5 s | 1 | 1 | Dynamically spawned in rooms with enemy spawn areas |
+| Knight | 4, 9 or 19 (helmet) | 12 | 4+ (Sword + item attack) | 0.6 s | 0.55 s (less with attack speed) | 1 | 1 | Dynamically spawned in rooms with enemy spawn areas |
+| Rogue | 4 | 12 | 2 (Dagger + item attack) | 0.4 s | 0.2 s (less with attack speed) | 1 | 1 | Dynamically spawned in rooms with enemy spawn areas |
+| Lil guy | 4 | 12 | 2 (weapon) | 0.65 s | 0.35 s | 1 | 1 | Template only; not spawned directly |
+| Wild card | 4 base (big boss scaling on top) | 12 | Random weapon/gear | weapon's | weapon's | 1 | 1 | Boss room every 5th floor, as the big boss |
+| Ghost | 15 | 6 | 5 | 0.6 s | 1.2 s | 5 | 2 | Additional dynamic spawn in elite rooms |
+| Walking gargoyle | 20 | 7 | 5 (weapon) | 0.6 s | 1.2 s | 1 | 1 | Additional dynamic spawn in elite rooms |
+| Static gargoyle | 10 | 0 | 1 | 0.8 s | 0.7 s | 4 | 1 | Authored in Combat 04, 07, 08, Elite 02, and Boss 01 |
 
-The ghost's `attack_distance` (3.0), `attack_speed` (1.5), red tint, death
-animation name, and 2.0 s despawn are scene overrides. It also has a larger
-model scale. It is otherwise the same chaser AI. Gargoyle firing and room-clear
-settings can be changed per scene instance.
+The ghost's weapon supplies its 4 × 6 m attack, 3.0 m distance, 3.0 m/s travel
+and red tint. Its scene overrides the death animation name (`death`), the despawn
+time (2.0 s) and the model scale (1.3). It is otherwise the same chaser AI.
+Gargoyle firing and room-clear settings can be changed per scene instance. The
+knight's random helmet changes its health and sometimes strength, attack speed or
+crit chance; the wild card's gear is random on every spawn.
 
 ---
 
 ## Adding or changing an enemy
 
-1. Duplicate `bat_enemy.tscn`, `ghost_enemy.tscn` or `walking_gargoyle_enemy.tscn`
-   in the FileSystem dock. Keep the model in its own scene under
-   `Scenes/Characters/Enemies/Asset-Scenes/` that *instances* the `.glb` (as
-   `bat.tscn` does). Making the imported model local copies the mesh, textures
-   and animations into the scene as text (the old moving gargoyle was 966 KiB).
+1. Duplicate `bat_enemy.tscn`, `ghost_enemy.tscn`, `walking_gargoyle_enemy.tscn`
+   or `lil_guy_enemy.tscn` in the FileSystem dock. Keep the model in its own
+   scene under `Scenes/Characters/Enemies/Asset-Scenes/` that *instances* the
+   `.glb` (as `bat.tscn` does). Making the imported model local copies the mesh,
+   textures and animations into the scene as text (the old moving gargoyle was
+   966 KiB).
 2. Duplicate the matching `CharacterStats` resource if the numbers differ, and
    assign it to the `StatsComponent` node's `base`.
 3. Assign the required components on the root. Chasers need a `Weapon`; every
    enemy needs `HealthComponent` and `NavigationAgent3D` because of the shared
    base script. The state machine expects all state nodes to remain children of
-   `StateMachine`, and needs `hurt_state` and `death_state` set.
-4. Keep `initial_state` set; the bat and ghost start in `EnemyIdle`. A chaser
-   needs `EnemyCombatIdle`, `EnemyCombatPursue` and `EnemyCombatPosition` nodes under `StateMachine`
-   (with those names: `EnemyIdle` and the pursue/idle states transition by
-   name, and a missing name is silently ignored), and a small
-   `target_desired_distance` on its agent.
-5. Set `stance` in the enemy's stats `.tres`; set `cash_reward` and the hurt
-   state's `stun_time` on the scene.
+   `StateMachine`, and needs `hurt_state` and `death_state` set. A modular enemy
+   also needs an `EnemyEquipment` node with a loadout.
+4. Keep `initial_state` set; chasers start in `EnemyIdle`. A chaser needs
+   `EnemyCombatIdle`, `EnemyCombatPursue`, `EnemyCombatPosition`,
+   `EnemyCombatRetreat` and `EnemyCombat` nodes under `StateMachine` (with those
+   names: `EnemyIdle` and `combat_state_name()` transition by name, and a missing
+   name is silently ignored), and a small `target_desired_distance` on its agent.
+5. Set `stance` in the enemy's stats `.tres`; set `cash_reward`, `bravery`, the
+   hurt state's `stun_time` and any audio exports on the scene. Set
+   `is_elite` for elite extras.
 6. Place chasers under a room with a baked `NavigationRegion3D`. A stationary
    gargoyle does not need a path, but keep the agent node.
-7. To spawn it as an elite extra, add it to `BaseRoom.elite_extra_enemies`.
+7. To spawn it as a regular enemy, add it to `BaseRoom.spawn_enemies`; as an
+   elite extra, add it to `BaseRoom.elite_extra_enemies`.
 8. Set room-clear participation on the instance if needed, then test in the full
    game, not only with **Play Scene**: room counting, loot,
-   and doors depend on `BaseRoom` and `RunManager`.
+   and doors depend on `BaseRoom` and `RunManager`. Add the scene to
+   `Scripts/Effects/effect_catalog.gd` so the loading screen warms it.
 
 Enemy scenes are found recursively as class `Enemy` by
 `BaseRoom.find_children("*", "Enemy", true, false)`. A body without the
@@ -611,16 +727,18 @@ For the complete room workflow, see [Adding a room](guides/adding-rooms.md).
 
 ## Known enemy limitations
 
-- No dedicated boss character or terminal victory state exists; the boss room
-  uses authored gargoyles, half the usual bats and many elites (see
-  [Run generation](run-generation.md#encounters-and-room-clear)).
+- There is still no dedicated boss character or terminal victory state. The only
+  boss is the scaled wild-card placeholder every fifth floor, and it is easy to
+  kite (see [NP-071](known-problems.md#np-071-the-big-boss-is-too-easy-to-kite)).
 - The ghost and walking gargoyle are elite-room extras rather than default enemies.
 - Enemies do not avoid each other; the navmesh ignores them, so crowds jam (see
   [Combat pursue](#combat-pursue)).
 - `BaseRoom` discovers and counts enemies once during `_ready()`; enemies added
   later are not included automatically.
-- `look_at` errors can spam when the navigation point coincides with the body.
-- No enemy health bar, aggro indicator, patrol, or group AI.
+- `look_at` errors can still spam in `EnemyWindup` when the player's point
+  coincides with the body.
+- No ordinary enemy health bar (the big boss has debug-only text), aggro
+  indicator, patrol, or group AI.
 - Melee enemy attacks can damage other enemies; gargoyle fireballs ignore them.
 - Debug `E` kills bypass cash, animation, and death state.
 

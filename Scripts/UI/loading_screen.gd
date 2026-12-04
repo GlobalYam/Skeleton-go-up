@@ -87,6 +87,8 @@ func load_game(scene: PackedScene) -> bool:
 	await get_tree().process_frame
 	await get_tree().process_frame
 
+	# Keep the new scene paused even if one of its _ready() methods normally unpauses.
+	get_tree().paused = true
 	await _warm_up()
 
 	get_tree().paused = false

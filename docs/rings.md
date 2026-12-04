@@ -5,12 +5,13 @@ from earlier runs, upgrades them as often as they can pay for, and wears up to f
 at a time. A ring only changes stats, through the same strategies items use (see the
 [stats plan](stats-plan.md)).
 
-Agreed 2026-11-16. Sections 1–3 and 5 are built (chunk R2); the stat hooks in
-section 4 are chunk R3; its attack speed half was built with chunk W1 of the
-character plan (2026-11-18), the cash half is still to do. It replaces
-step 4 of the [stats plan](stats-plan.md#steps) and its `RingCollection` sketch.
-Sections marked **Later** are written down so the first version does not block
-them; they are not built in the chunks below.
+Agreed 2026-11-16. Sections 1–5 are built: the data/catalog/component/save and
+the hub shop in chunks R2, and all the stat hooks in section 4 in R3 (the attack
+speed half with chunk W1 of the character plan, the cash half with the coin
+rewards on 2026-12-01). It replaces step 4 of the
+[stats plan](stats-plan.md#steps) and its `RingCollection` sketch. Sections marked
+**Later** are written down so the first version does not block them; they are
+not built in the chunks below.
 
 ---
 
@@ -123,8 +124,8 @@ func restore(saved_levels: Dictionary, saved_slots: Array[String]) -> void
 
 After any change it updates the `StatsComponent`: each worn ring is one source in
 `Group.META`, keyed by its id, holding its per-level strategies repeated `level`
-times. It removes only its own ring sources first, so other `META` sources (a
-weapon, later) stay. Then it calls `stats.rebuild()` once, the same explicit pattern the
+times. It removes only its own ring sources first, so other `META` sources stay.
+Then it calls `stats.rebuild()` once, the same explicit pattern the
 inventory uses. A ring taken off keeps its level. Buying is not done here: the shop
 spends the cash and then calls `upgrade()`.
 
@@ -138,7 +139,7 @@ exist any more; they go when the inventory UI is replaced.
 
 Numbers are per level and live in each ring's `.tres`, to be tuned after playtesting.
 Prices start at `base_price` 5 with `price_growth` 1.15 for every ring, except the
-Ring of Greed: `base_price` 10, `price_growth` 1.5 (10, 15, 22, 34, 51, 76, ...).
+Ring of Greed: `base_price` 10, `price_growth` 1.5 (10, 15, 23, 34, 51, 76, ...).
 
 | # | Ring | Effect per level | Code it needs |
 | --- | --- | --- | --- |
@@ -150,11 +151,12 @@ Ring of Greed: `base_price` 10, `price_growth` 1.5 (10, 15, 22, 34, 51, 76, ...)
 
 ### Stat hooks (chunk R3)
 
-**Status 2026-11-18:** the `attack_speed` hook, `min_cooldown`, the default of 0 and
-the `PERCENT_KEYS` fix were built in chunk W1, on `WeaponData.recovery_time`
-directly. The `push_speed` rename is no longer needed: the `Weapon` exports moved
-into `WeaponData` (`attack_velocity`). **2026-11-20:** `cash_gain` and
-the kill reward are built too, as a flat bonus (below), which finishes R3.
+**Status:** built. The `attack_speed` hook, `min_cooldown`, the default of 0 and
+the `PERCENT_KEYS` fix landed with chunk W1, on `WeaponData.recovery_time`
+directly. There is no longer a separate forward-push export on `Weapon`; the
+number lives in `WeaponData.attack_velocity`. `cash_gain` and the kill reward
+are built too, as a flat bonus (below), so R3 is complete. All five rings in the
+table above are implemented and sold by the ring shop.
 
 - **`attack_speed`** becomes a percent bonus where 0 is normal speed: the
   `CharacterStats` default changes from 10 to 0. It shortens the weapon's
@@ -165,9 +167,9 @@ the kill reward are built too, as a flat bonus (below), which finishes R3.
   ```
 
   The cooldown is the weapon's **recovery time**, the pause after an attack before
-  the next one. Until chunk W1 of the [character plan](character-plan.md#order)
-  that number is `Weapon.cooldown`; W1 replaces it with `WeaponData.recovery_time`
-  and the formula stays. `min_cooldown` (0.1 s) is a new export on `Weapon`.
+  the next one, read from `WeaponData.recovery_time` since chunk W1 of the
+  [character plan](character-plan.md#order). `min_cooldown` (0.1 s) is an export
+  on `Weapon`.
   - Why not the player's `recovery_time` stat now: the save holds the player's
     whole base stat sheet and loading replaces the `.tres` values with it. Every
     existing save has `recovery_time = 0`, so reading the stat would give old saves
@@ -178,12 +180,12 @@ the kill reward are built too, as a flat bonus (below), which finishes R3.
   - Enemies keep their own windup and recovery as they are. Whether attack speed
     also shortens an enemy's recovery is decided with the enemy buffs (step 6 of
     the [stats plan](stats-plan.md#steps)).
-  - At high attack speed the swing animation restarts before it ends. Following
+  - At high attack speed the swing animation can restart before it ends. Following
     "code owns timing", the swing should be sped up to fit the cooldown, which needs
-    a TimeScale node in the player's AnimationTree (editor work). Left for W1.
-- **`Weapon.attack_speed` is renamed `push_speed`.** It is the forward push given
-  to the swing, not a rate, and clashes with the stat. The export is set in
-  `weapon_component.gd`, `weapon_component.tscn` and `ghost_enemy.tscn`.
+    a TimeScale node in the player's AnimationTree (editor work). Still open.
+- **The old `Weapon.attack_speed` export is gone.** It was the forward push
+  given to the swing, not a rate; that number is now
+  `WeaponData.attack_velocity`, and the stat is `CharacterStats.attack_speed`.
 - **`cash_gain`** is a **flat** stat on `CharacterStats`, default 0 (added in R2 so
   the Ring of Greed has something to raise; not in `PERCENT_KEYS`, so it shows as
   "+1", not "+1%"). Enemy and prop deaths drop `Player.get_kill_coins(reward)` coins:
@@ -209,13 +211,16 @@ The hub has two shops:
 
 | Shop | What | Visible |
 | --- | --- | --- |
-| Ring shop (new) | Every ring: buy, upgrade, equip, unequip | Always, where the Shopkeeper stood |
-| Wares shop | The existing `Shopkeeper` and `ShopPanel` with `hub_stock.tres` | Only while the debug menu is open; moved aside |
+| Ring shop (new) | Every ring: buy, upgrade, equip, unequip | Always, at the ring stall in the hub |
+| Wares shop | The existing `Shopkeeper` and `ShopPanel` with `hub_stock.tres` | Only while the debug menu is open; hidden by `DebugOnly` |
 
-- **Wares shop:** its scripts and scenes are not changed. A small `DebugOnly` node
-  placed under the Shopkeeper in `hub.tscn` hides its parent and sets it to
-  `PROCESS_MODE_DISABLED` while the debug menu is closed, which also takes its
-  interaction area out of physics. `DebugOnly` can hide any other debug object.
+- **Wares shop:** it still uses the `Shopkeeper` and `ShopPanel`, but the hub
+  sets `stock_every_item = true`, so it lists every registered item at
+  `default_price` (or the price in `hub_stock.tres`) and does not roll item stats.
+  A small `DebugOnly` node placed under the Shopkeeper in `hub.tscn` hides its
+  parent and sets it to `PROCESS_MODE_DISABLED` while the debug menu is closed,
+  which also takes its interaction area out of physics. `DebugOnly` can hide any
+  other debug object.
 - **Ring shop:** `Scenes/Characters/NPC/ring_shop.tscn`, a `Node3D` with an
   `InteractComponent` and a script with `get_interaction_prompt()` and
   `on_interact()`, the contract the Shopkeeper uses. It uses the Shopkeeper's
@@ -281,10 +286,9 @@ It is built on `RingComponent` and `RingData` as they are; only the UI changes.
 
 ## 7. Known limits
 
-- **HUD health bar.** The bar draws one segment per point of max health. It
-  grows until 15 HP (about half the screen) and then adds cells inside that
-  length, so high Vitality no longer overflows it sideways, but the cells become
-  very thin past roughly 30 HP. It may need grouping or a number past that point.
+- **HUD health bar.** The bar draws one segment per point of max health and has
+  no width cap, so high Vitality can make it wider than the screen. See
+  [NP-067](known-problems.md#np-067-the-health-bar-has-no-width-limit).
 - **Uncapped move speed** eventually outruns physics and the camera. A cap or soft
   cap comes after playtesting.
 - **Uncapped attack speed** is held at `min_cooldown` (0.1 s).
@@ -296,9 +300,10 @@ It is built on `RingComponent` and `RingData` as they are; only the UI changes.
 | # | Chunk | State |
 | --- | --- | --- |
 | R1 | This document | Done |
-| R2 | `RingData`, `RingCatalog`, `RingComponent`, the save fields, the five ring `.tres` with placeholder sprites, old Health and Attack rings deleted (and removed from `hub_stock.tres` and the treasure loot table), the `cash_gain` stat, `DebugOnly`, ring shop scene, `RingShopPanel`, `RingSlotsRow`. Strength and Vitality work | Done |
-| R3 | [Stat hooks](#stat-hooks-chunk-r3): ~~attack speed shortens the weapon cooldown (with `min_cooldown`, `attack_speed` default 0), `Weapon.attack_speed` renamed `push_speed`, `PERCENT_KEYS` fix~~ (done in W1, Dexterity works); ~~`cash_gain` read by kill rewards so Greed works~~ (done, coins since 2026-12-01) | Done |
+| R2 | `RingData`, `RingCatalog`, `RingComponent`, the save fields, the five ring `.tres`, old Health and Attack rings deleted (and removed from `hub_stock.tres` and the treasure pool), the `cash_gain` stat, `DebugOnly`, ring shop scene, `RingShopPanel`, `RingSlotsRow`. Strength and Vitality work | Done |
+| R3 | [Stat hooks](#stat-hooks-chunk-r3): attack speed shortens the weapon cooldown (with `min_cooldown`, `attack_speed` default 0, `PERCENT_KEYS` fixed), and `cash_gain` is read by kill rewards. The forward push moved to `WeaponData.attack_velocity` | Done |
 
-After R2 the ring shop is placed and the Shopkeeper moved aside in the editor.
+After R2 the ring shop is placed in the hub and the wares Shopkeeper is hidden
+unless the debug menu is open.
 
 *China #1*

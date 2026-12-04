@@ -12,6 +12,9 @@ not a proposed architecture.
 Main menu (Scenes/UI/main_menu.tscn)
     │  Play Game
     ▼
+LoadingScreen (Scenes/UI/loading_screen.tscn)
+    │  loads game_manager.tscn, warms effect catalog + item models
+    ▼
 Game manager (Scenes/Managers/game_manager.tscn)
     ├─ Hub (Scenes/Levels/hub.tscn) under LevelContainer
     ├─ Player (Scenes/Characters/Player/skellington.tscn)
@@ -47,19 +50,21 @@ quitting to the main menu.
 
 ## Autoloads and global state
 
+Order follows `project.godot`.
+
 | Autoload | Owns | Persists across scene changes? |
 | --- | --- | --- |
+| `PhantomCameraManager` | Phantom Camera addon singleton | Yes |
 | `InputManager` | Last-used device, controller family, cursor visibility, action glyphs | Yes |
+| `DebugUI` | On-screen log queue and visibility | Yes |
 | `RunManager` | Room pool, `current_depth`, `current_room`, `is_run_active` | Yes |
 | `SaveManager` | `current_save`, save/load functions | Yes |
-| `DebugUI` | On-screen log queue and visibility | Yes |
+| `SettingsManager` | `user://settings.cfg` ConfigFile; applies audio, display, render scale and outlines (pixel filter is a no-op) | Yes |
 | `HitStopManager` | `Engine.time_scale` freeze and camera shake | Yes |
-| `SettingsManager` | `user://settings.cfg` ConfigFile | Yes |
-| `ItemRegistery` | `id → ItemData` dictionary; tag pool is scaffolded | Yes |
+| `ItemRegistery` | `id → ItemData` dictionary and tag pools | Yes |
 | `AudioManager` | Music and sound-effect playback | Yes |
-| `TransitionScreen` | Scene transition overlay | Yes |
+| `TransitionScreen` | Room-to-room transition overlay | Yes |
 | `LoadingScreen` | Game-start loading overlay, scene loading and effect warmup | Yes |
-| `PhantomCameraManager` | Phantom Camera addon singleton | Yes |
 
 ### Why `RunManager` state matters
 
@@ -110,13 +115,16 @@ script attached.
 
 On `_ready` it:
 
-1. Collects the direct `Door3D` children of `Doors` into `doors`.
+1. Collects the direct `DoorPortal` children of `Doors` into `doors`.
 2. Collects direct `Marker3D` children of `ItemSpawnMarkers` into
    `item_spawners`.
-3. Finds all descendants of class `Enemy`, counts only those with
-   `counts_toward_room_clear = true`, and connects those `killed` signals.
-4. Calls `on_room_cleared()` immediately if the count is zero.
-5. Logs the room root name to `DebugUI`.
+3. Spawns the room's regular/elite enemies at `EnemySpawnArea` points.
+4. Finds all descendants of class `Enemy`, scales them for the floor, counts
+   only those with `counts_toward_room_clear = true`, and connects those
+   `killed` signals.
+5. Hands out combat tokens and calls `on_room_cleared()` immediately if the
+   counted enemy total is zero.
+6. Logs the room root name to `DebugUI`.
 
 On clear it:
 
@@ -125,45 +133,51 @@ On clear it:
 2. Asks `ItemFactory.pick_room_items()` for the room's items. `CHEST` mode
    creates one `LootChest` with rolled offers; `PICKUPS` mode creates rolled
    pickup instances.
-3. Requests two choices from `RunManager`.
+3. Requests the next choices from `RunManager` (a combat/elite pair, or the
+   boss/treasure options near the end of a floor).
 4. Gives each placed door one choice with `setup_door()`, in child order, which
-   activates it, and shows the `RoomBanner`s under it as that room's type. Doors
-   without a choice stay inactive and their banners stay plain and rolled up.
+   activates it and passes whether the door changes floor; it also shows the
+   `RoomBanner`s under it as that room's type. Doors without a choice stay
+   inactive and their banners stay plain and rolled up.
 
-`Door3D` (`Scripts/Utility/Generation/door_3d.gd`, `@tool`) is a flat plane
-placed by hand in the room. Its `size` export (width, height) sizes the plane
-and the trigger box; its `depth` export is the trigger's thickness. The plane
-shows in the editor, and in game only while the debug menu (`DebugUI`) is open.
-The hub's door has `is_hub_door` set and is active from the start.
+Only as many pickup-mode loot items as there are item markers can be spawned.
+The chest uses the first marker. The current treasure scene's marker count caps
+its configured loot count.
 
-Only as many loot items as there are item markers can be spawned. The current
-treasure scene's marker count caps its configured loot count.
+### `DoorPortal`
 
-### `Door3D`
+`Scenes/Utility/Generation/door_portal.tscn` is an `Area3D` with a door asset,
+`DoorBars`, a box trigger, and a debug `Plane`, placed by hand under a room's
+`Doors` (or directly under the hub).
 
-`Scenes/Utility/Generation/door_3d.tscn` is an `Area3D` with a `Plane` mesh and a
-box trigger, placed by hand under a room's `Doors`.
-
-- `size` and `depth` (exports, `@tool`) set the plane and trigger by scaling the
-  child nodes, so the door itself and the banners under it are never stretched.
+- Scaling the `DoorPortal` node resizes the asset, bars, trigger and plane
+  together; there are no separate `size`/`depth` exports.
 - The plane is visible in the editor; in game it follows `DebugUI.visible`.
-- `is_active` is false until `setup_door(data)` stores the `RoomData` and
-  activates it.
-- A normal door increments `RunManager.current_depth` and requests the target
-  room. It acts only on a body in the `player` group.
-- A hub door (`is_hub_door = true`) is active from the start and calls
-  `RunManager.start_new_run()` instead.
+  `door_visible` can hide the door asset itself.
+- `is_active` is false until `setup_door(data, floor_exit)` stores the
+  `RoomData` and activates it; `DoorBars` plays its opening animation.
+- A normal door calls `RunManager.advance_depth(target, floor_exit)` and then
+  requests the target room. It acts only on a body in the `player` group.
+- A hub door (`is_hub_door = true`) is active from the start, refills the
+  player's health, and calls `RunManager.start_new_run()` instead.
 
 ### Player scene
 
 `Scenes/Characters/Player/skellington.tscn` owns:
 
 - `Player` body, `StatsComponent` (stats from `average_skeleton.tres`), `HealthComponent`,
-  `InventoryManager`, `WeaponComponent`.
+  `InventoryManager`, `WeaponComponent`, and `RingComponent`.
 - `PlayerStateMachine` with Idle, Move, Dash, Hurt, and Death states.
 - `PhantomCamera3D`, `Camera3D`, and `PhantomCameraHost`.
-- `GameUI`, which contains HUD, inventory, pause menu, dialogue, and tooltips.
+- `PlayerModel` with `EquipmentVisuals`, which attaches equipped armour, hats,
+  and held weapons to the skeleton.
+- `GameUI`, which contains the HUD, inventory, pause menu, dialogue, tooltips,
+  and the chest/shop/ring-shop/weapon-rack panels.
 - `PlayerInteractComponent`.
+
+The `WeaponComponent` has an innate unarmed `WeaponData`; equipping a
+`WeaponItemData` swaps in the held weapon's damage, reach, cooldown, size and
+swing.
 
 The player scene is instantiated by `GameManager` and added directly under the
 game manager, not under `LevelContainer`. Room changes do not free the player.
@@ -174,10 +188,13 @@ game manager, not under `LevelContainer`. Room changes do not free the player.
 children are:
 
 - `HUD` — segmented health bar, cash, and contextual interaction prompt.
-- `InventoryPanel` — equipment, bag, stats sheet, tooltip.
-- `ChestPanel` and `ShopPanel` — treasure chest choices and hub purchases.
+- `Inventory` (`inventory_UI.tscn`) — equipment, stat sheet and tooltip.
+- `RewardPanel` — treasure chest choices.
+- `ShopPanel`, `RingShopPanel`, and `WeaponRackPanel` — wares, ring, and weapon
+  purchases.
 - `DialogueBox` — shopkeeper text and a five-second timer.
-- `PauseMenu` — Resume, Settings, Quit, and run-loss warning.
+- `PauseMenu` — Resume, Settings, Quit, and run-loss warning. Its
+  `SettingsPanel` is shared with the main menu.
 
 `PauseMenu` loads the main menu by path string instead of an exported
 `PackedScene`. A static reference would form a cycle:
@@ -189,20 +206,28 @@ Godot cannot resolve that cycle and reports "Parse Error: Busy".
 `Scenes/Levels/hub.tscn` is a hand-built level with `base_room.gd` on its root
 (`Hub`). It contains:
 
-- `WorldEnvironment` (black sky, fog, glow). The game manager's
-  `DirectionalLight3D` starts hidden, so the torches are the only lights.
+- The game manager's `WorldEnvironment` supplies a black sky and enables
+  volumetric fog (density 0 in the scene). The hub has its own visible
+  `DirectionalLight3D`, while the game manager's directional light starts
+  hidden; torches add local light.
 - `SpawnPoint` at the player start, in front of the training dummy.
-- `Shopkeeper` with its own `InteractComponent`.
-- `Door3D` in the arch, with `is_hub_door = true` and
-  `starting_room_data = 01Combat.tres`.
+- `Shopkeeper` with its own `InteractComponent`, `stock_every_item = true`, and
+  a `DebugOnly` child that hides the wares shop unless the debug console is
+  open.
+- `RingShop` and `WeaponRack`, the normal hub shops.
+- `LootChest` with `hub_reward = true` and `hub_loot_room = 01Treasure.tres`;
+  it opens only after a run cleared a boss (`RunManager.last_run_cleared_boss`,
+  which is in memory and resets on a new process).
+- `DoorPortal` directly under the hub root, with `is_hub_door = true`.
 - `TrainingDummy`, a prop that takes hits and jerks on each one (see
   [Character plan, section 7](character-plan.md#7-props)).
-- Set dressing: arch, decorative chest, display box, torches,
-  and the `hub` node with the walls, stairs, floor and their collisions.
+- Set dressing: arch, display box, torches, pots, coins, and the `hub` node with
+  the walls, stairs, floor and their collisions.
 
-The hub has no `RoomData` assigned, so `BaseRoom` returns early in
-`on_room_cleared()`: no loot spawning and no generated doors. It has no item
-pickups.
+The hub has no `room_data` assigned on the scene instance, so `BaseRoom`
+returns early in `on_room_cleared()`: no loot spawning and no generated doors.
+Its root does use `base_room.gd`, and `Hub.tres` exists in the pool, but the
+`HUB` room type is never rolled. It has no free item pickups.
 
 ---
 
@@ -218,43 +243,56 @@ pickups.
 | `Scenes/Managers/run_manager.tscn` | Autoload | Script is the actual state owner |
 | `Scenes/Characters/Player/skellington.tscn` | Game manager | Player, camera, UI |
 | `Scenes/Levels/hub.tscn` | Game manager, `Hub.tres` | Hub |
-| `Scenes/Levels/Rooms/Combat/01–10_combat_room.tscn` | Room resources | Combat scenes have enemy spawn areas; authored gargoyles in 07 |
-| `Scenes/Levels/Rooms/Elite/01–03_elite_room.tscn` | Room resources | Enemy spawns; authored gargoyles/statue in 02 |
-| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One reward marker; spawns a selectable chest from the explicit 12-item table; offers roll through `ItemFactory` |
-| `Scenes/Levels/Rooms/Boss/01_boss_room.tscn` | Room resource | Enemy spawns and authored gargoyles; no unique boss character |
+| `Scenes/Levels/Rooms/Combat/01–11_combat_room.tscn` | Room resources | Enemy spawn areas; authored gargoyles in 04, 07 and 08 |
+| `Scenes/Levels/Rooms/Elite/01–03_elite_room.tscn` | Room resources | Enemy spawns; authored gargoyle/statue in 02 |
+| `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One reward marker; spawns a selectable chest from the `treasure` tag pool; offers roll through `ItemFactory` |
+| `Scenes/Levels/Rooms/Boss/01_boss_room.tscn` | Room resource | Enemy spawns and authored gargoyles; adds the big-boss placeholder on qualifying floors |
+| `Scenes/Levels/Rooms/Debug/enemy_gallery_room.tscn` | `EnemyGallery.tres` | Debug-only enemy showcase, reached through the room picker |
 | `Scenes/Levels/Rooms/Dungeon/dungeon.tscn` | Treasure room | Geometry sub-scene |
-| `Scenes/Characters/Enemies/bat_enemy.tscn` | Rooms with enemy spawn areas | Dynamically spawned `Bat` body |
+| `Scenes/Characters/Enemies/bat_enemy.tscn` | Regular room spawns | Dynamically spawned `Bat` body |
+| `Scenes/Characters/Enemies/wizard_enemy.tscn` | Regular room spawns | Humanoid caster with a wizard loadout |
+| `Scenes/Characters/Enemies/knight_enemy.tscn` | Regular room spawns | Humanoid melee enemy with a knight loadout |
+| `Scenes/Characters/Enemies/rogue_enemy.tscn` | Regular room spawns | Humanoid melee enemy with a rogue loadout |
+| `Scenes/Characters/Enemies/wild_card_enemy.tscn` | Boss rooms | Big-boss placeholder scene |
 | `Scenes/Characters/Enemies/ghost_enemy.tscn` | Elite rooms | Extra chaser enemy at qualifying depths |
 | `Scenes/Characters/Enemies/walking_gargoyle_enemy.tscn` | Elite rooms | Extra chaser enemy at qualifying depths |
-| `Scenes/Characters/Enemies/static_gargoyle_enemy.tscn` | Combat 07, Elite 02, Boss 01 | Stationary ranged enemy |
-| `Scenes/Characters/Props/gargoyle_statue.tscn` | Decorative room placements | Static prop, excluded from enemy count |
+| `Scenes/Characters/Enemies/static_gargoyle_enemy.tscn` | Combat 04/07/08, Elite 02, Boss 01 | Stationary ranged enemy |
+| `Scenes/Characters/Props/gargoyle_statue.tscn` | Boss room | Static prop, excluded from enemy count |
+| `Scenes/Characters/Props/training_dummy_prop.tscn` | Hub | Hittable training prop |
+| `Scenes/Characters/Props/pot_01–04_prop.tscn` | Hub and rooms | Hittable set dressing |
 | `Scenes/Characters/Enemies/Asset-Scenes/bat.tscn` | `bat_enemy.tscn` | Animated model |
 | `Scenes/Characters/Enemies/Asset-Scenes/ghost.tscn` | `ghost_enemy.tscn` | Animated model |
+| `Scenes/Characters/Enemies/lil_guy_enemy.tscn` | Knight, rogue and wild-card inherited scenes | Shared humanoid enemy base |
+| `Scenes/Characters/Enemies/Asset-Scenes/lilGuy_enemy.tscn` | `wizard_enemy.tscn` | Animated model |
+| `Scenes/Characters/Enemies/Asset-Scenes/ModularGuy_enemy.tscn` | `lil_guy_enemy.tscn` | Animated humanoid base |
 | `Scenes/Characters/Enemies/Asset-Scenes/walking_gargoyle.tscn` | `walking_gargoyle_enemy.tscn` | Animated model (`gargoyle.glb` + `gargoyle_anim_tree.tres`) |
 | `Scenes/Characters/NPC/Shopkeeper.tscn` | Hub | The wares shop: opens stock-backed shop; dialogue is the empty-stock fallback. Hidden by a `DebugOnly` child unless the debug menu is open |
 | `Scenes/Characters/NPC/ring_shop.tscn` | Hub | Opens `RingShopPanel`; its keeper invites and waves goodbye (`ShopkeeperAnimations`); see [Rings](rings.md) |
+| `Scenes/Characters/NPC/weapon_rack.tscn` | Hub | Opens `WeaponRackPanel`; unlocks weapons once, then holds them for free |
 | `Scenes/Components/health_component.tscn` | Player/enemy scenes | Node component |
 | `Scenes/Components/weapon_component.tscn` | Player/enemy scenes | Attack spawner |
-| `Scenes/Components/interact_component.tscn` | Pickups, loot chest, shopkeeper | Area3D |
+| `Scenes/Components/interact_component.tscn` | Pickups, loot chest, shops | Area3D |
 | `Scenes/Components/player_interact_component.tscn` | Player | Area3D detector |
 | `Scenes/Dynamics/Attack.tscn` | `Weapon` | Swing sprite and hitbox |
 | `Scenes/Dynamics/fireball_3d.tscn` | `GargoyleEnemy` | Ranged projectile with visual, collision, and impact effects |
-| `Scenes/Utility/Generation/door_3d.tscn` | Hub and `BaseRoom` | Transition trigger |
-| `Scenes/Items/item_pickup.tscn` | Pickup-mode room loot, player drops, optional placed pickups | Pickup container |
-| `Scenes/Items/loot_chest.tscn` | Treasure-room clear | Offers item choices through `ChestPanel` |
-| `Assets/3D/import/Gear/Weapons/sword.glb`, `Assets/3D/asset_scenes/weapons/morningstar.tscn` (the glb scaled to 0.118) | Sword and Mace item `model` | Pickup and held models |
-| `Scenes/Items/Armor/Head/01hat.tscn` | Hat item `model` | Visual model used at pickup |
+| `Scenes/Utility/Generation/door_portal.tscn` | Hub and `BaseRoom` | Transition trigger |
+| `Scenes/Items/item_pickup.tscn` | Pickup-mode room loot, player drops | Pickup container |
+| `Scenes/Items/loot_chest.tscn` | Treasure-room clear, hub reward | Offers item choices through `RewardPanel` |
+| `Scenes/Items/coin.tscn` | Combat 11, Elite 03 | Visual coin prop |
+| `Scenes/Items/coin_drop.tscn` | `Coin.drop()` | Dropped coin with sparkle, drop burst and pickup ring |
+| Item `model` scenes under `Assets/3D/` (for example `Environment/sword.tscn` and `weapons/morningstar.tscn`) | Weapon/equipment `model` and visual profiles | Pickup and held models |
 | `Scenes/UI/game_ui.tscn` | Player scene | UI root |
 | `Scenes/UI/hud.tscn` | Game UI | HUD |
-| `Scenes/UI/inventory_panel.tscn` | Game UI | Inventory |
-| `Scenes/UI/item_tooltip.tscn` | Inventory panel | Tooltip |
-| `Scenes/UI/chest_panel.tscn` | Game UI | Treasure reward choice |
-| `Scenes/UI/shop_panel.tscn` | Game UI | Hub purchases from `ShopStock` |
+| `Scenes/UI/inventory_UI.tscn` | Game UI | Inventory |
+| `Scenes/UI/item_tooltip.tscn` | Comparison views; legacy inventory layout | Tooltip |
+| `Scenes/UI/reward_ui.tscn` | Game UI | Treasure chest reward choice |
+| `Scenes/UI/shop_panel.tscn` | Game UI | Debug wares purchases from `ShopStock` |
 | `Scenes/UI/ring_shop_panel.tscn` | Game UI | Buy, upgrade, equip and unequip rings |
 | `Scenes/UI/ring_slots_row.tscn` | Ring shop panel | The five worn rings |
-| `Scenes/UI/item_comparison_view.tscn` | Chest/shop panels | Item stat preview |
-| `Scenes/UI/slot_widget.tscn` | Inventory panel | Slot widget |
+| `Scenes/UI/weapon_rack_panel.tscn` | Game UI | Unlock, take, and put away weapons |
+| `Scenes/UI/item_comparison_view.tscn` | Chest/shop/rack panels | Item stat preview |
 | `Scenes/UI/pause_menu.tscn` | Game UI | Pause menu |
+| `Scenes/UI/settings_panel.tscn` | Main menu, pause menu | Shared settings panel |
 | `Scenes/Utility/debug_ui.tscn` | Autoload | Hidden log |
 | `Scenes/Environment/torch.tscn` | Hub, rooms | Decoration |
 
@@ -264,15 +302,19 @@ pickups.
 | --- | --- |
 | `Scenes/Levels/Rooms/base_room.tscn` | Template scene; not referenced by a `RoomData` |
 | `Scenes/Levels/devroom.tscn` | Legacy test room; not referenced |
-| `Scenes/Items/coin.tscn` | Visual only; not referenced |
+| `Scenes/Items/healing_pool.tscn` | Legacy test pickup; not referenced |
 | `Scenes/Items/Weapons/base_weapon.tscn` | Template weapon scene; not referenced |
-| `Scenes/Components/hitbox_component.tscn` | Legacy area-to-area damage path; only embedded in unused weapon models |
+| `Scenes/Components/hitbox_component.tscn` | Legacy area-to-area damage path; not placed in current scenes |
 | `Scenes/Components/hurtbox_component.tscn` | Legacy; not placed in any current character |
+| `Scenes/UI/inventory_panel.tscn` | Legacy inventory layout; the player uses `inventory_UI.tscn` |
+| `Scenes/UI/slot_widget.tscn` | Only used by the legacy `inventory_panel.tscn` |
+| `Scenes/UI/chest_panel.tscn` | Legacy chest layout; the game uses `reward_ui.tscn` |
+| `Scenes/Characters/Enemies/Asset-Scenes/bigGuy.tscn` | Unreferenced animation asset |
+| `Scenes/sandbox/*.tscn` | Editor sandbox scenes; not part of the game flow (their shaders are referenced elsewhere) |
 
-`Scenes/Items/Weapons/01sword.tscn` and `01axe.tscn` are used as **pickup
-models**, not as equipped weapons. Their old `HitboxComponent` children are on
-the Components layer (layer 8) and are inert in the current damage pipeline.
-Do not assume those scenes define weapon damage.
+Weapon item scenes now come from each item's `model` and `visual_profile`
+(`EquipmentVisuals` strips collision nodes when it attaches a cosmetic). There
+are no current `01sword.tscn`/`01axe.tscn` scenes to treat as damage dealers.
 
 ---
 
@@ -282,31 +324,37 @@ Do not assume those scenes define weapon damage.
 
 ```text
 stats.base (the player's PlayerStats)
-    + stat strategies of the equipped InventoryItems, run in equip order
+    + equipped item strategies, run in equip order
+    + ring strategies, repeated once per ring level
     = stats.total
           ├─ total.max_health → HUD bone count and initial health
           ├─ total.move_speed → player movement and dash
-          ├─ total.attack → Weapon damage
+          ├─ total.attack/strength/damage_percent → Weapon.get_damage()
+          ├─ total.attack_speed → Weapon.get_cooldown()
+          ├─ total.attack_velocity/attack_size → attack travel and hitbox
+          ├─ total.crit_chance → attack crit roll
+          ├─ total.cash_gain → extra coins per kill
           └─ total.stance → HealthComponent stagger threshold
 ```
 
-The other stats on `stats.total` exist and are displayed (or are skipped by the
-sheet when no row exists), but no player combat code reads them. Enemy AI also
-reads `total.windup_time` and `total.recovery_time`. See
+Enemy AI also reads `total.windup_time` and `total.recovery_time`; enemies use
+`body_size` for model and collision scaling. Defence, i-frames and life steal
+are stored but not read. `crit_multi` is not used by the normal weapon crit
+(which doubles damage) and is only read by a fixed-damage strategy. See
 [Save and stats](save-and-stats.md) and [Stats roadmap](stats-plan.md).
 
 Cash is a save-only field on the player's `PlayerStats` base sheet, not a
 `CharacterStats` stat and not a strategy. `Player.get_cash()` reads
 `PlayerStats.cash`; `add_cash()` and `spend_cash()` write it. The player loads
-and saves it through `SaveManager`. The hub's `ShopPanel` spends this cash on its
-configured `ShopStock`. The chest/shop runbook is a historical design document,
-not a current-state checklist.
+and saves it through `SaveManager`. `ShopPanel`, `RingShopPanel` and
+`WeaponRackPanel` spend this cash. The chest/shop runbook is a historical design
+document, not a current-state checklist.
 
 ### Items
 
 ```text
 Resources/Items/**/*.tres
-    │  ItemRegistery scans at startup (tag pool scaffolded)
+    │  ItemRegistery scans at startup and builds tag pools
     ▼
 id → ItemData dictionary
     │  ItemFactory.create() on chest/pickup
@@ -318,8 +366,9 @@ SaveGame.player_stats.single_equipment_ids + item_rolls
 ```
 
 Item pickups carry a direct `ItemData`/`InventoryItem` reference; the registry is
-needed for restoring IDs from a save, ID uniqueness, and the planned tag pool.
-The shop still creates plain `InventoryItem.new()` offers, so it does not roll.
+needed for restoring IDs from a save, ID uniqueness, tag pools, and loot
+weighting. The wares shop and weapon rack create plain `InventoryItem.new()`
+offers, so those purchases do not roll random stats.
 
 ### Rooms
 
@@ -328,17 +377,18 @@ Resources/Rooms/**/*.tres
     │  RunManager recursively scans at startup
     ▼
 room_pool: Array[RoomData]
-    │  weighted roll by room_type
+    │  choice by room_type (combat/elite, boss, treasure)
     ▼
-get_next_choices() → Door3D.setup_door()
+get_next_choices() → DoorPortal.setup_door()
     │  player enters door
     ▼
 GameManager instantiates RoomData.room_scene
 ```
 
-`RunManager.room_pool` is also exported on the autoload scene and has 11 entries
-serialized in `run_manager.tscn`, but `_ready()` clears it and rescans the folder.
-Editing the exported array in the inspector has no runtime effect.
+`RunManager.room_pool` is exported on the autoload scene, but `_ready()` clears
+it and rescans the folder. Editing the exported array in the inspector has no
+runtime effect. The scan includes `HUB` and `DEBUG` resources; neither type is
+picked by the run generator.
 
 ---
 
@@ -347,24 +397,26 @@ Editing the exported array in the inspector has no runtime effect.
 | Event | What changes | What is reset |
 | --- | --- | --- |
 | New process | Autoloads created, room/item scans run | All state |
-| Play Game | `game_manager` scene loaded, player loads save | Scene-local state |
+| Play Game | `LoadingScreen` loads `game_manager`, warms effects/item models, then reveals it; the player loads the save | Scene-local state |
 | Hub door entered | `RunManager` floor/depth reset, `is_run_active = true`, random combat room | Hub is freed |
-| Room cleared | Loot and doors spawn | Nothing |
-| Normal door entered | `current_depth` advances, next room requested | Current room is freed |
-| Final post-boss treasure exit | `current_floor` increments, depth resets to 1, first combat room requested | Current room is freed |
-| Player death | After 1.5 s, `end_run()` saves, then reloads the game scene | Run depth, room, run loot; player reloads the last save (cash, equipped items and rolls, rings) |
+| Room cleared | Enemies despawn if configured, loot and doors spawn | Nothing |
+| Normal door entered | `current_depth` advances (+1 combat, +`elite_skip` elite, or to the boss depth), next room requested | Current room is freed |
+| Final post-boss treasure exit | `current_floor` increments, depth resets to 0, first combat room requested | Current room is freed |
+| Player death | After 1.5 s, coins are collected, run items are cleared, `end_run()` saves and reloads the game scene | Run depth, room, run loot; cash/base stats are saved, rings and unlocked weapons persist |
 | Pause → Quit in hub | Saves, then changes to main menu | Scene state; save persists |
 | Pause → Quit during run → confirm | `abandon_run()`, then main menu, **without saving** | Run progress, run items and cash earned in the run |
 | Window close | Nothing explicit | Any unsaved progress |
 
-The default generator has 10 room slots per floor, periodic treasure at depth
-5, a boss at depth 10, then post-boss treasure before the next floor. The cycle
-repeats; there is no terminal victory state.
+The default generator has 10 room slots per floor, one boss at depth 10, one
+post-boss treasure, then the next floor. Periodic treasure is disabled in the
+current config (`treasure_every_n_rooms = 0`). The cycle repeats; there is no
+terminal victory state.
 
-The death reload is a full scene reload. It does **not** resume the run. The
-player's inventory, base stats, and cash revert to the last save (or defaults
-if no save exists); current health is reset to full. Run progress is not saved,
-tracked as [NP-001](known-problems.md#np-001-no-run-save-or-resume).
+The death reload is a full scene reload. It does **not** resume the run. Before
+saving, `PlayerDeath` clears the backpack and run equipment except the
+main-hand weapon, so run loot is lost while rings and unlocked weapons persist.
+Current health is reset to full. Run progress is not saved, tracked as
+[NP-001](known-problems.md#np-001-no-run-save-or-resume).
 
 ---
 
@@ -386,8 +438,8 @@ tracked as [NP-001](known-problems.md#np-001-no-run-save-or-resume).
   its own door. Its root has the `BaseRoom` script but no `RoomData`.
 - **UI is `process_mode = ALWAYS`.** The pause menu and game UI continue to
   process while the tree is paused. The player, enemies, and world do not. This
-  is why the inventory can open while paused; it is also why pause and inventory
-  can get out of sync.
+  is why the inventory can open while paused. `GameUI` coordinates modals and the
+  pause menu; do not add a second pause owner.
 - **The player's stats component survives only as long as the player scene.**
   On death the scene reloads and `_ready` loads the save again. The saved base
   sheet (including cash) is not an autoload.

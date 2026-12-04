@@ -81,6 +81,7 @@ func move() -> void:
 
 ## Moves the player in a fixed direction at the given speed, ignoring input. Called by the dash state
 func dash(direction: Vector3, speed: float) -> void:
+	AudioManager.play_audio_at_location(global_position, SoundEffect.SOUND_EFFECT_TYPE.DASH_SWOOSH)
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 

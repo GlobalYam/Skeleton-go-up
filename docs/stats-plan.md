@@ -10,22 +10,24 @@ The things that carry strategies come in three kinds with different lifetimes:
 rings that last between runs, run items that are lost on death, and weapons chosen
 in the hub.
 
-This is a plan, not a description of working code. Agreed 2026-10-21 on branch
-`StrategySystem`. On 2026-10-23 the [character plan](character-plan.md) changed
+This began as a plan and much of it is now working code; the forward-looking
+sections remain design. Agreed 2026-10-21 on branch `StrategySystem`. On
+2026-10-23 the [character plan](character-plan.md) changed
 where some pieces live: strategies moved from `StrategyComponent` into a
 `StatsComponent` (done in chunk C1), current health moves into `HealthComponent`, and attack numbers into
 `WeaponData`. Where the two plans differ, the character plan wins. For what the code does today, read
 [Save and stats](save-and-stats.md), [Combat](combat.md) and
 [Inventory](inventory.md).
 
-> **2026-11-20 update — per-instance stat rolls are implemented.**
+> **Update — per-instance stat rolls, tag pools and hub weapons are implemented.**
 > `StatRollRange` + `ItemData.stat_rolls` + `ItemFactory.create()` +
-> `InventoryItem.rolled_stats` now give chest and pickup items their own stat
+> `InventoryItem.rolled_stats` give chest and pickup items their own stat
 > values. A roll replaces the authored amount for that stat; old saves keep the
 > authored fallback. Equipped rolls save in `PlayerStats.item_rolls` (v8).
-> Still missing: the shop does not roll, no item has `stat_rolls` authored yet,
-> and tag-based loot pools are scaffolded behind a registry stub. The rest of
-> this page is the forward-looking plan.
+> 45 of the 55 item resources now author `stat_rolls`, the registry implements
+> tag pools and weighted picks, and the treasure room uses them. The hub weapon
+> rack unlocks and saves weapons. Still missing: the debug-only wares shop does
+> not roll. The rest of this page is the forward-looking design.
 
 ---
 
@@ -33,23 +35,23 @@ where some pieces live: strategies moved from `StrategyComponent` into a
 
 | Piece | State | Consequence |
 | --- | --- | --- |
-| Item stats | One `StatBonusStrategy` in `ItemData.strategies`, optionally overridden per instance by `stat_rolls` | Several stats affect gameplay; others are data-only |
-| Random stat rolls | `StatRollRange` + `ItemFactory` + `InventoryItem.rolled_stats`; chest/pickup only | New items can roll 1–10 style ranges; shop and tag pools are not finished |
+| Item stats | One or more `StatBonusStrategy` entries in `ItemData.strategies`, optionally overridden per instance by `stat_rolls` | Several stats affect gameplay; others are data-only |
+| Random stat rolls | `StatRollRange` + `ItemFactory` + `InventoryItem.rolled_stats`; chest, room pickup and hand pickup | 45 of 55 items roll; the wares shop and the weapon rack deliberately hand out unrolled copies |
 | `ItemEffect` | Deleted | Replaced by strategies |
-| `WeaponData` | Used by `Weapon` since W1; `WeaponItemData` holds the main-hand item | Weapons have their own damage, size, timing and look |
-| `Weapon` component | Owns scene, distance, speed, cooldown and tint; damage from `data.damage + stats.get_bonus("attack")` | The place attack strategies are applied |
+| `WeaponData` | Used by `Weapon` since W1; `WeaponItemData` holds the main-hand item | Weapons have their own damage, size, timing, strength scaling and look |
+| `Weapon` component | Reads `WeaponData`; damage from `data.damage + stats.get_bonus("attack") + strength × strength_scaling`, then `damage_percent`; timing from `WeaponData.recovery_time` shortened by `attack_speed` | The place attack strategies are applied |
 | `Attack._on_body_entered` | Calls `Attack.on_hit()` with the attack's strategies | The place hit strategies are applied |
 | Stacking | Identical stackable items merge into one `InventoryItem` with a `quantity` | Rolled items never merge; stacking remains a placeholder for unrolled items |
-| Rings | Ordinary `EquipmentData` in the two ring slots, stackable to 9999 | Became hub purchases with levels; see [Rings](rings.md) |
+| Rings | `RingData` levels in `RingComponent`, five worn slots, saved on `PlayerStats` | Built; bought and upgraded at the hub ring shop, see [Rings](rings.md) |
 | Pickups | Interact to take; acquisition equips or replaces | Already interact-based |
-| Enemy stats | Duplicated per enemy in `Enemy._ready()` | Stat strategies on one bat do not leak to the others |
+| Enemy stats | Each enemy has its own `StatsComponent`; its `.tres` base is shared, and `BaseRoom` adds per-enemy scaling | Enemy strategies are source-tagged, so one bat's scaling does not leak to another |
 
 The live damage path today:
 
 ```text
-stats.total.attack
-    -> Weapon.attack() sets Attack.damage
-    -> Attack hits a body
+WeaponData.damage + stats.get_bonus("attack") + strength x strength_scaling
+    -> Weapon.get_damage() applies damage_percent
+    -> Attack.on_hit() rolls crit and runs modify_hit_damage
     -> HealthComponent.take_damage()
 ```
 
@@ -84,8 +86,8 @@ item: the level is how many times the ring has been bought.
 
 ### Rings
 
-Planned in detail in [Rings](rings.md) (2026-11-16), which replaces the
-`RingCollection` sketch that stood here. In short: a ring is an id and an uncapped
+Designed in detail in [Rings](rings.md) (2026-11-16) and built in R2/R3, replacing
+the `RingCollection` sketch that stood here. A ring is an id and an uncapped
 level, kept in a `RingComponent` outside `InventoryManager` and saved on
 `PlayerStats`; up to five are worn; effects are stat strategies only; rings are
 bought, upgraded and equipped only in the hub's ring shop.
@@ -100,8 +102,8 @@ bought, upgraded and equipped only in the hub's ring shop.
 - A pickup is taken by pressing interact, so an unwanted item can be left lying.
 - When the run ends, by death or restart, every run item is removed.
 - The bag and the inventory screen stay as they are for now and are repurposed
-  for chests later. The player will need a way to look through the hats one by
-  one; that is a UI change for later.
+  for chests later. Looking through the hats one by one is already built: the
+  head card has previous/next controls and shows the selected hat's position.
 
 ### Weapons
 
@@ -134,10 +136,11 @@ func apply(_stats: Resource) -> void:
 	pass
 ```
 
-One generic strategy covers every item and ring bonus. Since 2026-11-18 an item has
-one `StatBonusStrategy` that lists every stat of `CharacterStats.stat_names()` in the
-Inspector, 0 for the stats it leaves alone (it used to be one entry per stat, each
-with a `stat` dropdown and an `amount`):
+One generic strategy covers every item and ring bonus. Since 2026-11-18 an item
+uses `StatBonusStrategy` entries that each list every stat of
+`CharacterStats.stat_names()` in the Inspector, 0 for the stats it leaves alone
+(it used to be one entry per stat, each with a `stat` dropdown and an `amount`).
+Most items need one; some use two or more:
 
 ```gdscript
 @tool
@@ -181,7 +184,8 @@ func modify_hit_damage(_attack: Attack, _target: Node3D, damage: float) -> float
 Spawn and hit hooks share one class because many effects need both: a pierce or
 chain effect sets a counter at spawn and spends it on hits, and an element hat
 tints the swing and burns on hit. Keeping them together keeps one idea in one
-script and one `.tres`.
+script and one `.tres`. The live `AttackStrategy` has since added
+`modify_crit_chance(attack, target, chance)`, which runs before the crit roll.
 
 ### Rules for every strategy
 
@@ -196,8 +200,11 @@ script and one `.tres`.
 ## 3. The strategy component
 
 > **Moved in C1.** This API was a separate `StrategyComponent`; chunk C1 of the
-> [character plan](character-plan.md) moved it unchanged into `StatsComponent`,
-> which also holds the bonuses and totals. The rules below still apply.
+> [character plan](character-plan.md) moved it into `StatsComponent`, which also
+> holds the bonuses and totals. The rules below still apply. The live component
+> has since added `Group.CONDITION` for temporary conditions, `get_strategies()`,
+> `strategy.on_added()` / `on_removed()` hooks, and `stance_follows_max_health`
+> for enemies.
 
 `StatsComponent` (`Scripts/Components/stats_component.gd`) is a component node
 on every character that has stats: the player and every enemy. It is found the way
@@ -317,8 +324,10 @@ enemies get the same behaviour for free.
 
 ## 5. Items
 
-- `ItemData.strategies: Array[Strategy]` replaces `effects`. One list in the
-  inspector; the component picks the stat and attack strategies out of it. Done.
+- `ItemData.strategies: Array[Strategy]` replaced the old effect objects. One
+  list in the inspector; the component picks the stat and attack strategies out
+  of it. Done. `ItemData.effects` is now only the written UI text, separate from
+  `description`.
 - Every `bonus_*` on `EquipmentData` became a `StatBonusStrategy` in that list,
   embedded in the item's `.tres`, and the fields are deleted. `bonus_attack` is a
   stat strategy on `attack` for now and moves to an attack strategy once weapons
@@ -333,8 +342,8 @@ enemies get the same behaviour for free.
 
 ## 6. Weapons
 
-Weapons are planned in detail in the [character plan](character-plan.md#6-weapons).
-In short:
+Weapons are designed in detail in the [character plan](character-plan.md#6-weapons);
+the W1/W2 parts below are built. In short:
 
 - `WeaponData` holds every attack number: damage, size, lifetime, distance,
   forward speed, cooldown, windup, recovery, look, and a flag for ranged attacks
@@ -353,7 +362,7 @@ In short:
 | Number | Home | Changed by |
 | --- | --- | --- |
 | Max health, move speed, other character stats | `stats.base` (the `.tres`), rebuilt into `stats.total` | Stat strategies from rings and run items |
-| Current health | `StatsComponent`; `HealthComponent` from chunk C2 | Damage and healing |
+| Current health | `HealthComponent` after chunk C2 | Damage and healing |
 | Ring levels | `RingComponent`, saved on `PlayerStats` | Buying a ring in the hub |
 | Cash | Saved with the rings | Kills during a run, spent in the hub |
 | Damage, size, lifetime, forward speed, swing sprite, tint | The `Attack`, filled from the weapon when it spawns | Attack strategies, `on_spawn` |
@@ -390,16 +399,16 @@ In short:
   a held weapon replaces the innate attack; weapons are sold in the hub, not found.
 - **Quitting mid-run.** Whether run items and depth are saved so the run resumes,
   or lost like a death.
-- **All rings or a choice.** All owned rings are active for now; a per-run choice
-  limited by finger count is decided after playtesting.
-- **Hat browser.** The inventory screen needs a way to look through the hats one by
-  one.
+- **All rings or a choice.** Up to five rings are worn at once, one per slot; a
+  per-run choice limited by finger count is decided after playtesting.
+- ~~**Hat browser.**~~ Built: the head card steps through the worn hats.
 - **Chests.** The bag and inventory screen become the chest inventory later.
 - **After the hit.** Life steal needs the damage actually dealt, and knockback or
   burn want the target after the hit. `on_hit` has no step for that yet.
 - **Order after loading.** Only matters if run items are saved mid-run.
-- **Unused stats.** Defence, crit, i-frames and life steal need a strategy or a
-  combat step before they mean anything. Removing them is cleaner than showing them.
+- **Unused stats.** Defence, i-frames and life steal need a combat step before
+  they mean anything; crit chance is used and crit multiplier only reaches the
+  Broken Sword. Removing the unused ones is cleaner than showing them.
 
 ---
 
@@ -413,19 +422,20 @@ Chunks C1 to C4 of the [character plan](character-plan.md#order) come before ste
 | --- | --- | --- |
 | 1 | Enemy timing in `EnemyStats`, strike frame on `EnemyAnimation`, tint on the weapon | Done |
 | 2 | `Strategy`, `StatStrategy`, `StatBonusStrategy` and `StrategyComponent` with sources and groups. Component on the player; every `bonus_*` converted; equip and unequip add and remove sources; health clamped; `ItemEffect` deleted | Done |
-| 3 | Run equipment rules: stacking and merging removed, hats stack in the head slot, equipping destroys the old item, pickup by interact, `clear_group(StatsComponent.Group.RUN)` when a run ends | Not started |
-| 4 | Rings: planned in [Rings](rings.md), chunks R1–R3 | R1 (plan) done |
+| 3 | Run equipment rules: stacking and merging removed, hats stack in the head slot, equipping destroys the old item, pickup by interact, `clear_group(StatsComponent.Group.RUN)` when a run ends | Partially built: hats stack, pickups are interact-based and `clear_run_items()` drops run gear on death. Stacking still exists for unrolled items, and a replaced item currently drops as a pickup instead of being destroyed |
+| 4 | Rings: designed in [Rings](rings.md), chunks R1–R3 | Built (R2/R3); all five rings work |
 | 5 | `AttackStrategy`: weapon pulls `on_spawn` from the component; `Attack.on_hit` with `modify_hit_damage` then `take_damage` | Done in chunk W1. First real one: the Can's `AttackTrailStrategy` (crackle trail), 2026-11-18 |
-| 6 | The spawner gives each enemy its strategies, through `enemy.stats` (no scene change after C1) | Not started, needs the run flow spawner |
-| 7 | Weapons chosen in the hub: `Weapon` reads `WeaponData`, attack size from the weapon, attack bonus moves to an attack strategy | `Weapon` reads `WeaponData`: done in W1 (the attack bonus and `attack_size` stay stats, as modifiers). Hub choice not started. Chunk W1 (one weapon) and W2 (hub choice) in the character plan. Off-hand weapons are out of scope for now and may never be built |
+| 6 | The spawner gives each enemy its strategies, through `enemy.stats` (no scene change after C1) | Partially built: `BaseRoom` adds floor scaling and big-boss strategies per enemy. Enemy loadouts exist; the full run-flow spawner is still open |
+| 7 | Weapons chosen in the hub: `Weapon` reads `WeaponData`, attack size from the weapon, attack bonus moves to an attack strategy | Built: `Weapon` reads `WeaponData` (W1), and the hub weapon rack unlocks, takes and saves weapons (W2). The attack bonus and `attack_size` stay stats as modifiers. Off-hand weapons are out of scope for now and may never be built |
 | 8 | ~~Remove unused stats, move current health into `HealthComponent`~~ | Dropped: current health moves in chunk C2; unused stats stay an open point |
 
 ### Working alongside this
 
-- Give new items their bonuses with one `StatBonusStrategy` in `strategies`.
+- Give new items their bonuses with one or more `StatBonusStrategy` entries in
+  `strategies`.
 - Do not build on stacking, `quantity` or `is_stackable`. Step 3 removes them.
 - Do not add rings as `EquipmentData`; they get their own `RingData`, see [Rings](rings.md).
 - A new weapon is a `<name>_weapon` `WeaponData` plus a `<name>_item` `WeaponItemData` (main hand), sold in the hub.
 - Held items that are not weapons are `EquipmentData` for the `OFF_HAND` slot, found as treasure.
 - Keep new per-weapon attack numbers out of the `Weapon` component; they belong in
-  `WeaponData` once chunk W1 lands.
+  `WeaponData` (W1 is built).

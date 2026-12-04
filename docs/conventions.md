@@ -17,7 +17,7 @@ The guides for the two common content tasks are
 - Renderer: **Forward+**.
 - Physics: **Jolt Physics**.
 - Main scene: `res://Scenes/UI/main_menu.tscn`.
-- Project name: `NumbersGoUp`; folder: `numbers-go-up`.
+- Project name: `NumbersGoUp`.
 - The game is a prototype. Systems are allowed to be partial, but the docs and
   the issue register must say so.
 
@@ -43,7 +43,7 @@ Resource discovery is folder-based, not list-based:
 
 - every `RoomData` `.tres`/`.res` under `Resources/Rooms/` is scanned into the
   run pool;
-- every `ItemData` `.tres` under `Resources/Items/` is registered by ID.
+- every `ItemData` `.tres`/`.res` under `Resources/Items/` is registered by ID.
 
 Moving a resource out of those roots makes it disappear from the game. The
 exported `RunManager.room_pool` array in the inspector is overwritten at startup;
@@ -109,9 +109,11 @@ Keep these ownership rules intact:
 - **`BaseRoom` owns room clear logic.** Every run-room root must have
   `base_room.gd`. `GameManager` casts the instantiated root to `BaseRoom` and
   then assigns `room_data`; a root without the script causes a null access.
-- **The hub is not a `BaseRoom`.** It is a hand-built scene with its own door,
-  shopkeeper, pickups, and spawn point. It is loaded directly by
-  `GameManager`, not selected from the room pool.
+- **The hub is not a generated room.** Its root uses `base_room.gd` but the
+  instance has no `room_data`. It is a hand-built scene with its own door,
+  debug-only wares shopkeeper, ring shop, weapon rack, reward chest and spawn
+  point. It is loaded directly by `GameManager`, not selected from the room
+  pool, even though `Hub.tres` exists.
 - **Rooms are added after `room_data` is assigned.** This ordering is what lets
   `BaseRoom._ready()` spawn loot.
 - **Rooms do not own the player or UI.** They only provide geometry, markers,
@@ -159,11 +161,12 @@ The autoload order in `project.godot` is:
 | 3 | `DebugUI` | Hidden log overlay |
 | 4 | `RunManager` | Room pool, depth, choices, run state |
 | 5 | `SaveManager` | Save/load one slot |
-| 6 | `SettingsManager` | Inert settings file |
+| 6 | `SettingsManager` | Settings file; applies audio, display, render scale and outlines (pixel filter is a no-op) |
 | 7 | `HitStopManager` | Time freeze and camera shake |
-| 8 | `ItemRegistery` | Item ID registry |
+| 8 | `ItemRegistery` | Item ID registry and tag pools |
 | 9 | `AudioManager` | Music and sound playback |
-| 10 | `TransitionScreen` | Scene transition overlay |
+| 10 | `TransitionScreen` | Room-to-room transition overlay |
+| 11 | `LoadingScreen` | Game-start loading overlay, scene loading and effect warmup |
 
 Order matters at startup. The room and item scans run in `_ready`; the player
 loads the save when the game scene is created, after autoloads are ready.
@@ -186,11 +189,11 @@ The project uses UIDs extensively.
 - Do not reuse an item `id` after deleting an item; saves use IDs as their only
   item reference.
 - Do not rename `RoomData.room_name` expecting a save migration; run state is
-  not saved, but logs and the hub check use it.
+  not saved, but logs and the debug room picker use it.
 - Keep item resources under `Resources/Items/` and room resources under
   `Resources/Rooms/`; the scans are recursive but rooted there.
-- `.tres` is preferred. The item registry ignores `.res`; the room scan accepts
-  both.
+- `.tres` is preferred. Both the item registry and the room scan accept `.tres`
+  and `.res`.
 
 When a resource is duplicated in the editor, give it a new `id` and a new
 `room_name`, then update the scene/resource references. Duplicating a scene does
@@ -204,9 +207,9 @@ Layer values from `project.godot`:
 
 | Layer | Bit value | Name | Current use |
 | --- | --- | --- | --- |
-| 1 | 1 | World | World geometry; enemy bodies by default |
+| 1 | 1 | World | World geometry |
 | 2 | 2 | Player | Player body |
-| 3 | 4 | Enemy | Named but unused by enemy scenes |
+| 3 | 4 | Enemy | Enemy character bodies |
 | 4 | 8 | NPC | Shopkeeper body |
 | 5 | 16 | Interactable | `InteractComponent` areas |
 | 6 | 32 | Loot | Reserved; pickups do not use it |
@@ -215,26 +218,30 @@ Layer values from `project.godot`:
 
 Concrete current masks:
 
-- Player body: layer 2, mask 125 (World, Enemy, NPC, Interactable, Loot,
-  Hazard).
-- Enemy body: layer 1, mask 1 (the default).
-- Attack: layer 0, mask 31 (World, Player, Enemy, NPC, Interactable).
-- Interactable area: layer 16, mask 0.
-- Player interaction area: layer 0, mask 16.
-- Door: layer 1 (default), mask 2 (Player).
-- Shopkeeper body: layer 8, mask 3 (World, Player).
+- Player body: layer 65538 (layer 2 plus unnamed layer 17), mask 125 (World,
+  Enemy, NPC, Interactable, Loot, Hazard).
+- Enemy body: `collision_layer = 4` (Enemy bit; layer 3), mask 5
+  (World + Enemy).
+- Attack: `collision_layer = 0`, mask 6 (Player + Enemy).
+- Interactable area: `collision_layer = 16` (Interactable bit; layer 5), mask 0.
+- Player interaction area: layer 0, mask 16 (Interactable bit).
+- Door: default collision layer, mask 65538 (layer 2 plus unnamed layer 17).
+- Shopkeeper body: `collision_layer = 8` (NPC bit; layer 4), mask 3
+  (World, Player).
 
 Rules:
 
 - Set a body's layer to what it **is**, and its mask to what it should collide
-  with. Enemies should be layer 3 and mask World + Player, not layer 1.
+  with. Enemy bodies are on the Enemy layer (4) but their mask is World + Enemy,
+  so enemies do not collide with the player.
 - Interaction areas use layer 5 and no mask; the player detector uses mask 5.
-- Attack masks should include only intended damage targets. The current 31 is
-  broad and lets attacks hit unintended characters.
-- Test physical collision separately from attack collision. The enemy layer bug
-  makes the player blocked by enemies while enemies pass through the player.
-- See [NP-010](known-problems.md#np-010-enemies-use-the-world-layer) and
-  [NP-016](known-problems.md#np-016-attacks-can-damage-unintended-characters).
+- Attack masks should include only intended damage targets. The current mask 6
+  is Player + Enemy, so attacks do not hit NPC/interactable or world geometry.
+- Test physical collision separately from attack collision. Enemies can pass
+  through the player because the player's mask includes Enemy but the enemy mask
+  does not include Player.
+- The player mask and door mask also include an unnamed layer 17
+  (value 65536); keep both in step if you change player detection.
 
 ---
 
@@ -250,16 +257,20 @@ Consequences and rules:
 - Opening the inventory sets `SceneTree.paused = true`; closing it sets it back
   to false. Do not set `paused` from two different UI nodes without a shared
   state check.
-- `PauseMenu.toggle_pause()` and `GameUI.show_inventory_panel()` both own the
-  pause flag. Their overlap is a known bug:
-  [NP-005](known-problems.md#np-005-pause-and-inventory-overlays-can-desynchronise).
+- `GameUI.open_modal()` owns modal pauses and `PauseMenu.toggle_pause()` owns the
+  pause menu. `GameUI` refuses to open a modal while the pause menu is visible
+  and closes the active modal before handling pause. The old pause/inventory
+  overlap is fixed; the archived `NP-005` anchor is kept for old links.
 - `SceneTree.create_timer(seconds)` uses `process_always = true` by default, so
-  it continues while the tree is paused unless you pass `false`. Attack
-  lifetime, weapon cooldown, and enemy despawn timers use the default and expire
-  during pause. See
+  it continues while the tree is paused unless you pass `false`. Enemy/prop
+  death despawn timers, fireball impact cleanup, audio cleanup and the debug-log
+  cleanup use the default and expire during pause. Attack lifetime and weapon
+  cooldown use `_process`/`_physics_process` on pausable nodes, so they stop with
+  the tree. See
   [NP-020](known-problems.md#np-020-attack-and-despawn-timers-expire-while-paused).
 - A node `Timer` follows its node's process mode. The dialogue timer is under
-  `GameUI`, so it runs while paused.
+  `GameUI`, so it runs while paused. The chest-open effect timer explicitly
+  passes `false` so it waits during the modal pause.
 - Hit stop sets `Engine.time_scale = 0`. The hit-stop timer explicitly ignores
   time scale; most gameplay timers do not. Do not confuse pause with hit stop.
 - UI animations and tweens use scaled time. A hit stop also freezes them unless
@@ -274,16 +285,17 @@ in real time, or use physics delta.
 
 The save is a `SaveGame` resource with:
 
-- `version` (currently **6**);
-- `player_stats` (base stats, cash, and item ID arrays);
-- `game_data` (play time and lifetime counters).
+- `version` (currently **8**);
+- `player_stats` (base stats, cash, equipped item IDs and rolls, rings, and
+  unlocked weapon IDs);
+- `game_data` (play time, counters, and hub-chest flag).
 
 Rules:
 
 - Bump `SaveGame.CURRENT_VERSION` whenever the on-disk shape changes.
-- The loader rejects a mismatched version without migration. If you need to keep
-  old saves, implement a migration before bumping, or document that saves are
-  discarded.
+- `SaveMigration` upgrades v6 saves to v7 and v7 to v8 on load. The loader
+  rejects a save newer than `CURRENT_VERSION`. If you need to keep older saves,
+  add a migration before bumping, or document that saves are discarded.
 - A new stat is one int or float export on `CharacterStats`. Tooltips,
   `StatBonusStrategy`'s fields and the save all read `CharacterStats.stat_names()`.
   Also:
@@ -299,21 +311,25 @@ Rules:
   mutate it through `add_cash()` / `spend_cash()`; never add a `Player.cash`,
   HUD, shop, manager, or `GameData` copy. `cash_changed` is a notification.
 - Item IDs are permanent keys. Never reuse an ID.
-- Quantities, affixes, and cooldowns are not saved; adding them requires changing
-  the ID-array format and the version.
+- Only the bottom hat in the head stack is saved; extra hats and backpack
+  storage are not. Quantities, affixes, and cooldowns are not saved; adding them
+  requires changing the saved item-record format and the version.
 - There is one hardcoded slot (`1`). A slot picker is a feature, not a rename.
 - Save on an explicit hub Quit, at `RunManager.end_run()`, and after a
-  successful shop purchase (planned). There is no autosave. See
+  successful wares, ring, or weapon-rack purchase. There is no autosave. See
   [Save and stats](save-and-stats.md).
 
 ### Save-related checks
 
-1. Save with items equipped and stored.
-2. Relaunch and verify both arrays.
+1. Save with equipped items (including rolled items), rings, and an unlocked
+   weapon.
+2. Relaunch and verify the equipped IDs, item rolls, ring levels/slots, and
+   weapon unlocks survive.
 3. Save a stack of 2+ and check the quantity survives (it currently does not).
-4. Change a version number and verify the mismatch is reported.
+4. Change a version number and verify the mismatch/migration is reported.
 5. Try an unknown ID and confirm the warning.
-6. Try more than 16 stored items and confirm the UI limit.
+6. With `backpack_enabled` turned on, try more than 16 stored items and confirm
+   the UI limit. Storage itself is not saved.
 
 ---
 
@@ -324,8 +340,8 @@ A run-room scene must satisfy all of these:
 - Root is a `Node3D` with `Scripts/Utility/Generation/base_room.gd`.
 - A direct child `SpawnPoint` (`Marker3D`) exists. Missing it places the player
   at `Vector3.ZERO`.
-- A direct child `Doors` (`Node3D`) contains at least two `Door3D` instances
-  (`Scenes/Utility/Generation/door_3d.tscn`) for two choices.
+- A direct child `Doors` (`Node3D`) contains at least two `DoorPortal` instances
+  (`Scenes/Utility/Generation/door_portal.tscn`) for two choices.
 - Optional direct child `ItemSpawnMarkers` (`Node3D`) contains `Marker3D`
   children; `loot_count` is capped by this count.
 - Enemies are descendants with the `Enemy` class and a `killed` signal.
@@ -343,9 +359,11 @@ Room clear behaviour:
   signals. The normal room spawns happen before this count.
 - A non-counted enemy can opt into `despawn_when_room_cleared`; otherwise it
   remains active after the counted enemies are gone.
-- Zero enemies clears immediately.
-- On clear, it spawns loot and requests two choices from `RunManager`.
-- It activates one placed door per choice, in child order of `Doors`.
+- Zero counted enemies clears immediately.
+- On clear, it spawns loot and requests the next choices from `RunManager` (one
+  or two doors, depending on depth: combat/elite, boss, or post-boss treasure).
+- It activates one placed door per choice, in child order of `Doors`, and passes
+  the floor-exit flag.
 - An enemy added after `_ready` is not counted.
 - A room with zero doors traps the player.
 
@@ -366,18 +384,24 @@ See [Run generation](run-generation.md) and
 - Leave `is_stackable` and `max_stack_size` at their defaults. Stacking is a
   placeholder, loses quantity on save, and rolled items never stack.
 - Fixed bonuses are one `StatBonusStrategy` in `strategies`, every stat listed, 0
-  if unaffected. Max health, move speed, attack, attack speed, attack velocity,
-  attack size, and stance affect gameplay.
+  if unaffected. Max health, move speed, attack, strength, damage percent,
+  attack speed, attack velocity, attack size, crit chance, cash gain, and stance
+  affect gameplay.
 - Random stats use `stat_rolls`; the roll replaces the authored amount for that
   stat. Keep the authored value as the legacy fallback. Do not put rolls on a
   stackable item.
 - Attack strategies are supported; see `AttackTrailStrategy` and the Can.
-- `loot_tags` and `loot_weight` are scaffolded for automatic pools but are not
-  usable until the registry pool exists. Use `loot_table` for now.
-- The resource lives under `Resources/Items/` and is `.tres`.
-- It is made obtainable through a room `loot_table`, the hub shop stock, or a hub
-  `ItemPickup`. Creating the resource alone does not place it.
-- Pickup models are visual only where no equipment visual profile exists.
+- `loot_tags` and `loot_weight` work through `ItemRegistery.get_pool()` and
+  `pick_weighted()`; a room can use `loot_table` or `loot_tags`. The treasure
+  room uses the `treasure` tag.
+- The resource lives under `Resources/Items/` and is `.tres` (the registry also
+  accepts `.res`, but `.tres` is preferred).
+- It is made obtainable through a room `loot_table`/`loot_tags`, the hub ring
+  shop, the weapon rack, the post-boss hub chest, or the debug wares shop.
+  Creating the resource alone does not place it.
+- Equipment `model` and `visual_profile` scenes are attached to the player by
+  `EquipmentVisuals`; pickup and reward cards use the model for display.
+  Cosmetic copies strip collision nodes.
 - Tooltips read the instance, so a missing icon/name is visible immediately and
   rolled values come from `InventoryItem.get_effective_stats()`.
 
@@ -415,18 +439,22 @@ When connecting:
 
 - `DebugUI.print()` adds a five-second line to the hidden console. It is not a
   substitute for a visible error message.
-- The console toggle is the **Section** key (physical keycode 167), not the
-  backtick/grave key. See [UI](ui.md#debug-console).
-- With the console visible, `E` adds max health and kills enemies. Do not leave
-  it open while testing normal balance.
+- The console toggle is the **0** key (physical keycode 48), not the
+  backtick/grave or Section key. See [UI](ui.md#debug-console).
+- With the console visible, `E` (interact) makes every loaded enemy kill itself,
+  `N` skips the room, `P` deletes the save and reloads, `C` grants cash, `L`
+  opens the room picker, `R` kills the player (or rerolls an open chest), and
+  `+`/`-`/`,`/`.` adjust camera and pixelation. Do not leave the console open
+  while testing normal balance.
 - Headless boot is the fastest smoke test:
 
   ```bash
   godot --headless --path . --quit-after 5
   ```
 
-  It should print `Loaded 17 rooms into the pool.`,
-  `ItemRegistry: 12 items`, and the main-menu save-path line, then exit 0.
+  It should print `Loaded 18 rooms into the pool.`,
+  `ItemRegistery: 55 items, 8 tags`, and the main-menu save-path line, then
+  exit 0.
 - Play the **full game**, not only a room scene, when testing rooms, loot,
   doors, saving, or run depth. A room scene has no `RunManager` room request and
   no `room_data` unless loaded through the game manager, so loot will not spawn.
@@ -439,15 +467,19 @@ When connecting:
 
 1. `godot --headless --path . --quit-after 5` exits 0 with the expected counts.
 2. Main menu → Play → hub loads; player is at `SpawnPoint`, not the origin.
-3. Pick up an item with `E`; it appears in the bag or equips.
+3. Pick up equipment with `E`; it auto-equips or swaps out the current item. With
+   backpack storage off, non-equippable loot is rejected.
 4. Open and close inventory with `Tab`; pause and resume with `Esc`; do not
    leave the tree in the wrong pause state.
 5. Start a run; confirm the first room and doors.
-6. Clear a bat room; confirm doors appear and the room does not re-clear twice.
-7. Enter a door; depth increases and the old room is freed.
-8. Die or press `R`; the game scene reloads and the hub returns.
-9. Quit from the hub; relaunch; cash, equipment, and base stats persist. Cash
-   must still be the value on `PlayerStats.cash`, not a separate HUD/player copy.
+6. Clear a room; confirm doors appear and the room does not re-clear twice.
+7. Enter a door; depth increases (or an elite skips ahead) and the old room is
+   freed.
+8. Die, or press `R` while the debug console is open; the game scene reloads and
+   the hub returns.
+9. Quit from the hub; relaunch; cash, equipped items and rolls, rings, weapon
+   unlocks, and base stats persist. Cash must still be the value on
+   `PlayerStats.cash`, not a separate HUD/player copy.
 10. Check the debug console for new errors, especially `look_at` failures.
 11. `git status` shows only the files you intended to change.
 12. Update [Known problems](known-problems.md) if you fixed or introduced an
@@ -473,8 +505,9 @@ When connecting:
 
 - Do not commit `.godot/`, imported caches, crash logs, or exported builds.
 - Remove editor temporary files. `Scenes/Characters/Enemies/Slime.tscn1858409884.tmp`
-  is a committed example of what not to keep. See
-  [NP-047](known-problems.md#np-047-a-committed-editor-temp-file-remains).
+  and `Scenes/Characters/Enemies/bat_enemy.tscn30637931781.tmp` are committed
+  examples of what not to keep. See
+  [NP-047](known-problems.md#np-047-tracked-editor-temp-files-remain).
 - Do not leave the project on a broken scene dependency cycle.
 - Do not rename autoloads, item IDs, or save fields without checking every
   reference and the save implications.
@@ -497,11 +530,10 @@ When connecting:
 | Room scene not under `Resources/Rooms/` | Never enters the pool |
 | Item not under `Resources/Items/` | Not registered; save ID cannot restore |
 | Duplicate item ID | First scanned file wins, silently |
-| `.res` item | Ignored by the registry |
+| `.res` item | Accepted by the registry, though `.tres` is preferred |
 | Renamed item ID | Existing save loses the item |
-| Paused timer default | Attack despawns while paused |
+| Paused timer default | Enemy/prop despawn timers continue while paused |
 | Editing the exported room pool | Overwritten by the folder scan |
-| Editing `WeaponData` | Has no effect; `Weapon` does not read it |
 | Hiding `Sort` | No sort UI; `sort_in_place()` is not called |
 
 When in doubt, read the relevant script and run the full game once. The
