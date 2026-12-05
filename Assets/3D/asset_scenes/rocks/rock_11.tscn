@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://deae03svv0ujv"]
 
 [ext_resource type="PackedScene" uid="uid://slkb3avc7xcx" path="res://Assets/3D/import/Environment/rocks/rock_11.glb" id="1_txl28"]
-[ext_resource type="Material" uid="uid://bkcjyo7dgdrt6" path="res://Assets/Materials/Environment_Master.tres" id="2_nkk2t"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_nkk2t"]
+[ext_resource type="Texture2D" uid="uid://dqxv6b3fn5due" path="res://Assets/3D/import/Environment/rocks/rocks_var_02_BaseColor.png" id="3_6nu6w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vosvo"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_nkk2t")
+shader_parameter/albedo_texture = ExtResource("3_6nu6w")
 
 [node name="rock_11" unique_id=1348001341 instance=ExtResource("1_txl28")]
 
-[node name="rock_011" parent="." index="0" unique_id=2087658289]
-surface_material_override/0 = ExtResource("2_nkk2t")
+[node name="rock_011" parent="." index="0" unique_id=2132079963]
+surface_material_override/0 = SubResource("ShaderMaterial_vosvo")

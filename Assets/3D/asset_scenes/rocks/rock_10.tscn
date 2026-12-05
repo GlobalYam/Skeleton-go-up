@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://dfvwp5sgja8vy"]
 
 [ext_resource type="PackedScene" uid="uid://5s8fha5w8ad" path="res://Assets/3D/import/Environment/rocks/rock_10.glb" id="1_qtllc"]
-[ext_resource type="Material" uid="uid://bkcjyo7dgdrt6" path="res://Assets/Materials/Environment_Master.tres" id="2_ptti8"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_ptti8"]
+[ext_resource type="Texture2D" uid="uid://dqxv6b3fn5due" path="res://Assets/3D/import/Environment/rocks/rocks_var_02_BaseColor.png" id="3_kmxi3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1mgaa"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_ptti8")
+shader_parameter/albedo_texture = ExtResource("3_kmxi3")
 
 [node name="rock_10" unique_id=611243668 instance=ExtResource("1_qtllc")]
 
-[node name="rock_010" parent="." index="0" unique_id=1728185405]
-surface_material_override/0 = ExtResource("2_ptti8")
+[node name="rock_010" parent="." index="0" unique_id=1184244201]
+surface_material_override/0 = SubResource("ShaderMaterial_1mgaa")

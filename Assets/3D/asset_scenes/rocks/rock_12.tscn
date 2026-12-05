@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://dx2esa1xpbhr3"]
 
 [ext_resource type="PackedScene" uid="uid://bp3d3tj17emcu" path="res://Assets/3D/import/Environment/rocks/rock_12.glb" id="1_igqpn"]
-[ext_resource type="Material" uid="uid://bkcjyo7dgdrt6" path="res://Assets/Materials/Environment_Master.tres" id="2_her4q"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_her4q"]
+[ext_resource type="Texture2D" uid="uid://dqxv6b3fn5due" path="res://Assets/3D/import/Environment/rocks/rocks_var_02_BaseColor.png" id="3_7b1qn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gvc5k"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_her4q")
+shader_parameter/albedo_texture = ExtResource("3_7b1qn")
 
 [node name="rock_12" unique_id=1623913325 instance=ExtResource("1_igqpn")]
 
-[node name="rock_012" parent="." index="0" unique_id=1400980751]
-surface_material_override/0 = ExtResource("2_her4q")
+[node name="rock_012" parent="." index="0" unique_id=1769695658]
+surface_material_override/0 = SubResource("ShaderMaterial_gvc5k")
