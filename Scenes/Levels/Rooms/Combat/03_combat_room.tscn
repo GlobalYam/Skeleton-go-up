@@ -53,13 +53,16 @@ room_size = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_ufy5q")]
-transform = Transform3D(4.7495527, 0, 0, 0, 1, 0, 0, 0, 1, -0.84571695, 2.18321, -37.640514)
+transform = Transform3D(4.7495527, 0, 0, 0, 1, 0, 0, 0, 1.4165963, -0.84571695, 2.18321, -38.910767)
 
 [node name="EnemySpawnArea2" parent="." unique_id=960461653 instance=ExtResource("3_ufy5q")]
-transform = Transform3D(-2.0760955e-07, 0, 1, 0, 1, 0, -4.7495527, 0, -4.371139e-08, -17.624634, 2.18321, -19.262531)
+transform = Transform3D(-2.0760955e-07, 0, 1.721884, 0, 1, 0, -4.7495527, 0, -7.526594e-08, -16.423319, 2.18321, -19.823145)
 
 [node name="EnemySpawnArea3" parent="." unique_id=399158813 instance=ExtResource("3_ufy5q")]
-transform = Transform3D(-2.0760955e-07, 0, 1, 0, 1, 0, -4.7495527, 0, -4.371139e-08, 16.837921, 2.18321, -19.262533)
+transform = Transform3D(-2.0760955e-07, 0, 1.721884, 0, 1, 0, -4.7495527, 0, -7.526594e-08, 16.837921, 2.18321, -19.74306)
+
+[node name="EnemySpawnArea4" parent="." unique_id=399194236 instance=ExtResource("3_ufy5q")]
+transform = Transform3D(3.2982953, 0, 0, 0, 0.69444335, 0, 0, 0, 1.195751, 0.44372177, 2.18321, -8.112984)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28208923, 27.557608)
@@ -1027,7 +1030,7 @@ sides = 16
 [node name="stones_circle2" parent="." unique_id=1588367647 instance=ExtResource("23_g2w4v")]
 transform = Transform3D(-3.1690462, 2.7704687e-07, 1.7114785e-14, 2.7704687e-07, 3.1690462, 2.8713845e-07, 0, 1.8888987e-07, -4.817384, -0.16721153, 27.979729, -47.71453)
 
-[node name="on_wall_stones_001" parent="stones_circle2" index="0" unique_id=681209078]
+[node name="on_wall_stones_001" parent="stones_circle2" index="0" unique_id=814182165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.323489e-23, 0, -0.057380605)
 material_override = ExtResource("24_dg8vr")
 
