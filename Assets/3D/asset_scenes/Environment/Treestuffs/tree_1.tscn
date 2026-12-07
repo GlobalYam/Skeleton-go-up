@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://wt1hfa7psphm"]
+
+[ext_resource type="PackedScene" uid="uid://eid1bqqy2dds" path="res://Assets/3D/import/Environment/Trees/tree.glb" id="1_n0iiq"]
+[ext_resource type="Shader" uid="uid://fv7cif3pi676" path="res://Assets/Materials/shaders/UnlitEnvironment_Master.gdshader" id="2_3kqre"]
+[ext_resource type="Texture2D" uid="uid://bf2s4kum3bmab" path="res://Assets/3D/import/Environment/Trees/Tree_4_BaseColor.png" id="3_miqgr"]
+[ext_resource type="Texture2D" uid="uid://da4c8cv05fx6e" path="res://Assets/3D/import/Environment/Trees/Tree_1_BaseColor.png" id="4_51jdy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p1m26"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_3kqre")
+shader_parameter/albedo_texture = ExtResource("3_miqgr")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m8jvp"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_3kqre")
+shader_parameter/albedo_texture = ExtResource("4_51jdy")
+
+[node name="tree" unique_id=529520528 instance=ExtResource("1_n0iiq")]
+
+[node name="leaves" parent="." index="0" unique_id=37062782]
+visible = false
+material_override = SubResource("ShaderMaterial_p1m26")
+
+[node name="trunk" parent="." index="1" unique_id=758712919]
+material_override = SubResource("ShaderMaterial_m8jvp")
