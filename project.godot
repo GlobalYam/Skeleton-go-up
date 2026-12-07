@@ -34,6 +34,7 @@ SettingsManager="*uid://sxfbn1t12yn1"
 HitStopManager="*uid://cqd23xn1daix"
 ItemRegistery="*uid://doh2wnfkw2a4n"
 AudioManager="*uid://rpmgyhdjh1ur"
+UIClickSound="*res://Scripts/UI/ui_click_sound.gd"
 TransitionScreen="*uid://c3jn2lff7sjr4"
 LoadingScreen="*res://Scenes/UI/loading_screen.tscn"
 

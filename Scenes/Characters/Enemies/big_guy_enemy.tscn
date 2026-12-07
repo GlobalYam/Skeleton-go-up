@@ -1,9 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://2xcmfkowv75b"]
 
 [ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
 [ext_resource type="Resource" path="res://Resources/Characters/Enemy/big_guy_stats.tres" id="2_stats"]
 [ext_resource type="PackedScene" uid="uid://d2x7treacptcd" path="res://Scenes/Characters/Enemies/Asset-Scenes/bigGuy.tscn" id="3_model"]
-[ext_resource type="Script" path="res://Scripts/Components/enemy_equipment.gd" id="eq_script"]
 [ext_resource type="Script" uid="uid://cvc67mo72g78j" path="res://Scripts/Utility/state_machine.gd" id="4_machine"]
 [ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/states/enemy_idle.gd" id="5_idle"]
 [ext_resource type="Script" uid="uid://dqo15ip1x8rms" path="res://Scripts/Characters/Enemies/states/enemy_combat.gd" id="6_combat"]
@@ -20,92 +19,92 @@
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_4ppji"]
 [ext_resource type="Script" uid="uid://w2ulr486obl6" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]
 [ext_resource type="Script" uid="uid://bdcjxnja5dk0o" path="res://Scripts/Characters/Enemies/states/enemy_combat_retreat.gd" id="21_retreat"]
+[ext_resource type="Script" uid="uid://kvikcte8aoly" path="res://Scripts/Components/enemy_equipment.gd" id="eq_script"]
 [ext_resource type="Resource" path="res://Resources/Weapons/unarmed/lil_guy_unarmed.tres" id="w1_weapon"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bigguy"]
 size = Vector3(1.6, 3.2, 1.6)
 
-[node name="BigGuy" type="CharacterBody3D" node_paths=PackedStringArray("weapon") groups=["enemy"]]
+[node name="BigGuy" type="CharacterBody3D" unique_id=311475354 node_paths=PackedStringArray("weapon") groups=["enemy"]]
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_base")
-windup_sound = 8
 weapon = NodePath("WeaponComponent")
-bravery = 1.0
+windup_sound = 8
 
-[node name="Model" parent="." instance=ExtResource("3_model")]
+[node name="Model" parent="." unique_id=53701289 instance=ExtResource("3_model")]
 transform = Transform3D(-1.5, 0, -1.3113417e-07, 0, 1.5, 0, 1.3113417e-07, 0, -1.5, 0, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=467185580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("BoxShape3D_bigguy")
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state", "hurt_state", "death_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1705635612 node_paths=PackedStringArray("initial_state", "hurt_state", "death_state")]
 script = ExtResource("4_machine")
 initial_state = NodePath("EnemyIdle")
 hurt_state = NodePath("EnemyHurt")
 death_state = NodePath("EnemyDeath")
 
-[node name="EnemyIdle" type="Node" parent="StateMachine"]
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=1538589035]
 script = ExtResource("5_idle")
 
-[node name="EnemyCombat" type="Node" parent="StateMachine"]
+[node name="EnemyCombat" type="Node" parent="StateMachine" unique_id=258666798]
 script = ExtResource("6_combat")
 
-[node name="EnemyWindup" type="Node" parent="StateMachine"]
+[node name="EnemyWindup" type="Node" parent="StateMachine" unique_id=1414420089]
 script = ExtResource("7_attack")
 
-[node name="EnemyRecovery" type="Node" parent="StateMachine"]
+[node name="EnemyRecovery" type="Node" parent="StateMachine" unique_id=653472783]
 script = ExtResource("13_recovery")
 
-[node name="EnemyHurt" type="Node" parent="StateMachine"]
+[node name="EnemyHurt" type="Node" parent="StateMachine" unique_id=1687215529]
 script = ExtResource("8_hurt")
 stun_time = 0.2
 
-[node name="EnemyDeath" type="Node" parent="StateMachine"]
+[node name="EnemyDeath" type="Node" parent="StateMachine" unique_id=1879853196]
 script = ExtResource("9_death")
 
-[node name="EnemyCombatIdle" type="Node" parent="StateMachine"]
+[node name="EnemyCombatIdle" type="Node" parent="StateMachine" unique_id=1327037304]
 script = ExtResource("10_yiiuy")
 
-[node name="EnemyCombatPursue" type="Node" parent="StateMachine"]
+[node name="EnemyCombatPursue" type="Node" parent="StateMachine" unique_id=2024226197]
 script = ExtResource("11_8nnu3")
 
-[node name="EnemyCombatPosition" type="Node" parent="StateMachine"]
+[node name="EnemyCombatPosition" type="Node" parent="StateMachine" unique_id=403407022]
 script = ExtResource("20_combat_position")
 
-[node name="EnemyCombatRetreat" type="Node" parent="StateMachine"]
+[node name="EnemyCombatRetreat" type="Node" parent="StateMachine" unique_id=559738906]
 script = ExtResource("21_retreat")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1011917079]
 target_desired_distance = 0.5
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=1525150432]
 script = ExtResource("10_health")
 
-[node name="StatsComponent" type="Node" parent="."]
+[node name="StatsComponent" type="Node" parent="." unique_id=928184255]
 script = ExtResource("13_stats")
 base = ExtResource("2_stats")
 
-[node name="WeaponComponent" parent="." instance=ExtResource("11_weapon")]
+[node name="WeaponComponent" parent="." unique_id=1950060576 instance=ExtResource("11_weapon")]
 innate = ExtResource("w1_weapon")
 attack_height = 0.4
 
-[node name="EnemyAnimation" type="Node" parent="." node_paths=PackedStringArray("state_machine")]
+[node name="EnemyAnimation" type="Node" parent="." unique_id=1112731595 node_paths=PackedStringArray("state_machine")]
 script = ExtResource("12_anim")
 state_machine = NodePath("../StateMachine")
 idle_animation = "loop_Idle"
 chase_animation = "loop_Walk"
 attack_animation = "SlamAttack"
-strike_frame = 45
 hurt_animation = "Hurt"
 death_animation = "Die"
 death_end_animation = ""
+strike_frame = 45
 
-[node name="EnemyEquipment" type="Node" parent="."]
+[node name="EnemyEquipment" type="Node" parent="." unique_id=622926514]
 script = ExtResource("eq_script")
 
-[node name="DamageNumberComponent" parent="." instance=ExtResource("15_4ppji")]
+[node name="DamageNumberComponent" parent="." unique_id=1275459929 instance=ExtResource("15_4ppji")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="1_equip"]
 [ext_resource type="PackedScene" uid="uid://ccsn50ud2bwam" path="res://Assets/3D/asset_scenes/weapons/morningstar.tscn" id="2_model"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="3_e882l"]
-[ext_resource type="Resource" path="res://Resources/Weapons/big_guy_morningstar_weapon.tres" id="3_weapon"]
+[ext_resource type="Resource" uid="uid://c4xeb8lj3upsa" path="res://Resources/Weapons/big_guy_morningstar_weapon.tres" id="3_weapon"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_p0wrs"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="4_placement"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="5_profile"]
