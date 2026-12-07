@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://baobp40ft4fcb"]
+
+[ext_resource type="PackedScene" uid="uid://djygmndchcd85" path="res://Assets/3D/import/Environment/bone_assets/skeleton_pose4.fbx" id="1_qkktn"]
+[ext_resource type="Material" uid="uid://bkcjyo7dgdrt6" path="res://Assets/Materials/Environment_Master.tres" id="2_p6fka"]
+
+[node name="skeleton_pose4" unique_id=1038228150 instance=ExtResource("1_qkktn")]
+
+[node name="Skelepro" parent="." index="0" unique_id=2066845993]
+material_override = ExtResource("2_p6fka")
+
+[node name="Skelepro_001" parent="." index="1" unique_id=1657025161]
+material_override = ExtResource("2_p6fka")
