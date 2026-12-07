@@ -52,13 +52,10 @@ directional_shadow_mode = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.36212, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_gbvvc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3.1711984, -14, 2.413, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.9902546, -14, 2.413, -3.4950304)
 
 [node name="EnemySpawnArea2" parent="." unique_id=203880370 instance=ExtResource("2_gbvvc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3.1711984, 14, 2.413, 0)
-
-[node name="EnemySpawnArea3" parent="." unique_id=955636346 instance=ExtResource("2_gbvvc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.715064, 0.3245182, 2.413, -4.271311)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.9902546, 14, 2.413, -3.4950304)
 
 [node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=1339685241]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1, -12)

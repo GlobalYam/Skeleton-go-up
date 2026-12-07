@@ -17,7 +17,7 @@ boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/stretch_mode=4
 boot_splash/image="uid://nisw2r02rk63"
 config/icon="uid://bljlpnr7a614m"
-config/windows_native_icon="res://Assets/2D/icons/game_icons.ico"
+config/windows_native_icon="res://Assets/2D/icons/desktop_icon_256(1).ico"
 
 [audio]
 
