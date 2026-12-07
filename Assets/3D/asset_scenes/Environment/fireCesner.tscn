@@ -1,16 +1,25 @@
 [gd_scene format=3 uid="uid://ctck0m12iwx04"]
 
 [ext_resource type="PackedScene" uid="uid://sitbxysck6cc" path="res://Assets/3D/import/Gear/Weapons/fireCesner/fireCesner.fbx" id="1_rsky5"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_te6jp"]
+[ext_resource type="Texture2D" uid="uid://c7sw16du5cabc" path="res://Assets/3D/import/Gear/Weapons/fireCesner/fireCesner_Base_color.png" id="3_wa7yl"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rsky5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wa7yl"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_te6jp")
+shader_parameter/albedo_texture = ExtResource("3_wa7yl")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vjci5"]
 size = Vector3(0.52612305, 1.681694, 0.57795906)
 
-[node name="fireCesner" type="Node3D" unique_id=2130047722]
+[node name="fireCesner" unique_id=1595757850 instance=ExtResource("1_rsky5")]
 
-[node name="fireCesner" parent="." unique_id=2021243452 instance=ExtResource("1_rsky5")]
+[node name="fireCesner" parent="." index="0" unique_id=2123279926]
+material_override = SubResource("ShaderMaterial_wa7yl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="fireCesner" unique_id=1243225317]
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=1900119715]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="fireCesner/StaticBody3D" unique_id=38359817]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1029397588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008544922, 0.83501816, -0.010109901)
-shape = SubResource("BoxShape3D_rsky5")
+shape = SubResource("BoxShape3D_vjci5")
