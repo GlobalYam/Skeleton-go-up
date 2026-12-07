@@ -39,7 +39,7 @@ depth = 32
 noise = SubResource("FastNoiseLite_0cp3m")
 
 [sub_resource type="FogMaterial" id="FogMaterial_7rp6n"]
-albedo = Color(0.34906504, 0.34906504, 0.34906498, 1)
+albedo = Color(0.38786, 0.43, 0.3698, 1)
 emission = Color(0.041757256, 0.005448642, 0.002793745, 1)
 height_falloff = 0.25
 edge_fade = 1e-05
@@ -104,17 +104,17 @@ size = Vector3(10.240234, 1, 5.817505)
 material = ExtResource("6_8t51v")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1962707174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.186844, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.603043, 0)
 material_override = ExtResource("6_8t51v")
 use_collision = true
 radius = 25.810059
-height = 8.335205
+height = 21.167603
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D" unique_id=1541287548]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32966614, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.062607, 0)
 operation = 2
 radius = 11.748047
-height = 12.861816
+height = 47.215454
 
 [node name="CSGCylinder3D3" type="CSGCylinder3D" parent="." unique_id=450036300]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7470703, 0)
@@ -296,7 +296,7 @@ transform = Transform3D(1.9836051, 0, 1.0212309, 0, 2.1497116, 0, -0.8285965, 0,
 transform = Transform3D(1.9885268, 0, -1.0065864, 0, 2.1497116, 0, 0.8167145, 0, 2.4508252, -14.007154, 1.7336426, -45.129948)
 
 [node name="tree" parent="." unique_id=1159345400 instance=ExtResource("18_dcvob")]
-transform = Transform3D(0.06532565, 0, -0.997864, 0, 1, 0, 0.997864, 0, 0.06532565, 27, -3.3388624, -22)
+transform = Transform3D(0.06532565, 0, -0.997864, 0, 1, 0, 0.997864, 0, 0.06532565, 27, -6.3388624, -22)
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="tree" unique_id=949173521]
 transform = Transform3D(0.06532565, 0, 0.997864, 0, 1, 0, -0.997864, 0, 0.06532565, 0.018390656, -0.49502754, -0.2809162)
@@ -341,7 +341,7 @@ transform = Transform3D(-0.33251864, 3.5527137e-15, -0.9430964, -2.0509439e-16, 
 transform = Transform3D(-0.46845877, 2.353676e-15, -0.46845883, -2.88941e-16, 0.6625009, -2.88941e-16, 0.46845883, 4.881089e-31, -0.46845877, 2.0973892, 1.0815992, -1.1307716)
 
 [node name="tree2" parent="." unique_id=1240492060 instance=ExtResource("18_dcvob")]
-transform = Transform3D(0.8701067, 0, 0.49286348, 0, 1, 0, -0.49286348, 0, 0.8701067, -25.47638, -3.3388624, -21.760132)
+transform = Transform3D(0.8701067, 0, 0.49286348, 0, 1, 0, -0.49286348, 0, 0.8701067, -25.47638, -6.3388624, -21.760132)
 
 [node name="CSGCylinder3D4" type="CSGCylinder3D" parent="tree2" unique_id=2111555322]
 transform = Transform3D(0.87010634, -1.161685e-09, -0.49286324, 3.72529e-09, 1.0000001, -3.3527613e-08, 0.49286345, -1.7283796e-09, 0.8701064, 0.13384056, -0.70794773, -0.19986534)
@@ -506,10 +506,21 @@ transform = Transform3D(0.9419738, -0.18516304, 0, 0.18516304, 0.9419738, 0, 0, 
 
 [node name="tree" parent="tree3" unique_id=1427285285 instance=ExtResource("24_q47mc")]
 
+[node name="tree2" parent="tree3" unique_id=556755626 instance=ExtResource("24_q47mc")]
+transform = Transform3D(-0.925596, 0.37851286, -8.578121e-08, 0.37851286, 0.9255959, 1.686194e-08, 8.578121e-08, -1.6861945e-08, -1, 122.565414, -32.58539, -20.994497)
+
 [node name="tree5" parent="." unique_id=1484330519 instance=ExtResource("18_dcvob")]
 transform = Transform3D(0.2651861, -0.18516302, -0.9038755, 0.05212742, 0.94197375, -0.1776741, 0.9211726, 0, 0.27026087, -64.98798, -41.375732, -28.340635)
 
 [node name="tree" parent="tree5" unique_id=1137423764 instance=ExtResource("24_q47mc")]
+
+[node name="tree2" parent="tree5" unique_id=130335102 instance=ExtResource("24_q47mc")]
+transform = Transform3D(-0.99410343, 0.10655961, -0.020099223, 0.106559634, 0.92559606, -0.36320388, -0.020099044, -0.36320388, -0.93149304, 86.10884, -33.354057, -106.54349)
+
+[node name="tree9" parent="." unique_id=722893774 instance=ExtResource("18_dcvob")]
+transform = Transform3D(-0.012413115, 0.12519763, 0.6601178, 0.036489196, 0.6593816, -0.12437187, -0.6708937, 0.03354662, -0.018978165, -31.987984, -20.375732, -47.340637)
+
+[node name="tree" parent="tree9" unique_id=809365492 instance=ExtResource("24_q47mc")]
 
 [node name="tree4" parent="." unique_id=1506582259 instance=ExtResource("18_dcvob")]
 transform = Transform3D(0.96000004, 0, 0, 0, 0.96000004, 0, 0, 0, 0.96, 45.404926, -20.84, 9.879997)
@@ -523,7 +534,36 @@ transform = Transform3D(0.69767505, 0, -0.71641433, 0, 1.5, 0, 0.71641433, 0, 0.
 [node name="tree8" parent="." unique_id=63990634 instance=ExtResource("18_dcvob")]
 transform = Transform3D(-0.76641655, 0, -0.9233666, 0, 1.8000001, 0, 0.9233666, 0, -0.76641655, -31.436558, -37.284424, 28.518436)
 
+[node name="tree10" parent="." unique_id=760849541 instance=ExtResource("18_dcvob")]
+transform = Transform3D(-0.31532094, 0, -0.38803697, 0, 0.74999994, 0, 0.38803697, 0, -0.31532094, -10.052963, -37.4823, 37.173203)
+
+[node name="tree" parent="tree10" unique_id=904498289 instance=ExtResource("24_q47mc")]
+
+[node name="tree2" parent="tree10" unique_id=114031404 instance=ExtResource("24_q47mc")]
+transform = Transform3D(-0.31058282, 0, 1.1591108, 0, 1.1999998, 0, -1.1591108, 0, -0.31058282, 48.64586, -11.873615, 63.24047)
+
+[node name="tree3" parent="tree10" unique_id=864605894 instance=ExtResource("24_q47mc")]
+transform = Transform3D(0.31058285, 0, -1.1591104, 0, 1.1999998, 0, 1.1591104, 0, 0.31058285, -193.0732, -22.540283, 14.324812)
+
+[node name="tree11" parent="." unique_id=240247651 instance=ExtResource("18_dcvob")]
+transform = Transform3D(0.71641433, 0, 0.69767505, 0, 1.5, 0, -0.69767505, 0, 0.71641433, 12.262161, -37.284424, 40.08236)
+
+[node name="tree12" parent="." unique_id=974681139 instance=ExtResource("18_dcvob")]
+transform = Transform3D(0.92336667, 0, -0.7664165, 0, 1.8000003, 0, 0.7664165, 0, 0.92336667, 27.874838, -37.284424, 30.740372)
+
+[node name="tree13" parent="." unique_id=1118026258 instance=ExtResource("18_dcvob")]
+transform = Transform3D(0.29320383, 0, -0.40500796, 0, 0.7499999, 0, 0.40500796, 0, 0.29320383, 23.965208, -37.4823, -1.3006248)
+
+[node name="tree14" parent="." unique_id=446454214 instance=ExtResource("18_dcvob")]
+transform = Transform3D(-0.48848063, 0, 0.8725747, 0, 1.5, 0, -0.8725747, 0, -0.48848063, 32.55082, -37.284424, -22.102432)
+
+[node name="tree15" parent="." unique_id=598261057 instance=ExtResource("18_dcvob")]
+transform = Transform3D(1.1948571, 0, 0.11098051, 0, 1.8000003, 0, -0.11098051, 0, 1.1948571, 21.997337, -37.284424, -40.770645)
+
 [node name="FogVolume" type="FogVolume" parent="." unique_id=392030323]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.4324, -9.824375)
-size = Vector3(100, 29.318542, 126.35181)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.29324, -9.824375)
+size = Vector3(100, 35, 126.35181)
 material = SubResource("FogMaterial_7rp6n")
+
+[node name="tree16" parent="." unique_id=1947921774 instance=ExtResource("18_dcvob")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, -14, -41)
