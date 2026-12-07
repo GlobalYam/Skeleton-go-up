@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cxpaqw1cwnigy" path="res://Scenes/Managers/game_manager.tscn" id="2_u7lva"]
 [ext_resource type="FontFile" uid="uid://dc7sqxlok3u2k" path="res://addons/phantom_camera/fonts/editundo.ttf" id="4_mrfpk"]
 [ext_resource type="PackedScene" uid="uid://vhr3p3e3n7gf" path="res://Scenes/Characters/Player/player_model.tscn" id="4_u7lva"]
+[ext_resource type="Texture2D" uid="uid://b37mifnn5jw72" path="res://Assets/2D/UI/main_menu_title/main_menu_title.png" id="5_4pqbp"]
 [ext_resource type="PackedScene" uid="uid://dji6d3lf3usvk" path="res://Scenes/UI/settings_panel.tscn" id="5_mrfpk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u7lva"]
@@ -45,13 +46,13 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="Background/SubViewportContainer" unique_id=1567497745]
 handle_input_locally = false
 scaling_3d_mode = 5
-scaling_3d_scale = 0.1987
+scaling_3d_scale = 0.35
 anisotropic_filtering_level = 0
 size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="Background/SubViewportContainer/SubViewport" unique_id=174541628]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.8918247)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6801233, 0, 7.8918247)
 projection = 1
 size = 9.0
 
@@ -65,13 +66,16 @@ transform = Transform3D(2.0123281, 0, -0.1417599, 0, 2.0173151, 0, 0.1417599, 0,
 unique_name_in_owner = true
 z_index = 2
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = -1
+anchor_left = 0.032986112
+anchor_top = 0.20987654
+anchor_right = 0.9730903
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenuContainer" unique_id=1207424681]
 layout_mode = 2
@@ -82,6 +86,7 @@ layout_mode = 2
 theme_override_constants/margin_bottom = 100
 
 [node name="Label" type="RichTextLabel" parent="MainMenuContainer/VBoxContainer" unique_id=1158069574]
+visible = false
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("4_mrfpk")
 theme_override_font_sizes/normal_font_size = 76
@@ -127,6 +132,12 @@ theme_override_fonts/font = ExtResource("4_mrfpk")
 theme_override_font_sizes/font_size = 36
 text = "Quit"
 flat = true
+
+[node name="MainMenuTitle" type="Sprite2D" parent="." unique_id=1263410214]
+top_level = true
+position = Vector2(305, 274.00003)
+scale = Vector2(0.476792, 0.47679207)
+texture = ExtResource("5_4pqbp")
 
 [node name="SettingsPanel" parent="." unique_id=1379839250 instance=ExtResource("5_mrfpk")]
 unique_name_in_owner = true
