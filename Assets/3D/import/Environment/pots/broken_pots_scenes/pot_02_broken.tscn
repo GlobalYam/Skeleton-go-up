@@ -1,9 +1,7 @@
 [gd_scene format=4 uid="uid://cnqmaxw4wmh1q"]
 
 [ext_resource type="Material" uid="uid://dbliehv1lxrpr" path="res://Assets/3D/import/Environment/pots/pots_1_2.tres" id="1_vrvq6"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_60ywv"]
-load_path = "res://.godot/imported/pot_02_broken_pots_01_DefaultMaterial_BaseColor.png-7ca658e7fad02ff739ab945b5e056631.s3tc.ctex"
+[ext_resource type="Texture2D" uid="uid://dyirk7tfqvu8j" path="res://Assets/3D/import/Environment/pots/pot_02_broken_pots_01_DefaultMaterial_BaseColor.png" id="tex_fix_60ywv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gmfy5"]
 resource_name = "pots_01"
@@ -13,7 +11,7 @@ metallic = 1.0
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_operator = 1
-emission_texture = SubResource("CompressedTexture2D_60ywv")
+emission_texture = ExtResource("tex_fix_60ywv")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_8y823"]
 _surfaces = [{

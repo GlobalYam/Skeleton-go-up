@@ -156,6 +156,10 @@ its configured loot count.
   `door_visible` can hide the door asset itself.
 - `is_active` is false until `setup_door(data, floor_exit)` stores the
   `RoomData` and activates it; `DoorBars` plays its opening animation.
+- `Blocker` is a `StaticBody3D` (layer World) with the trigger's box. It keeps
+  the player and enemies out of a locked doorway, and is switched off (deferred)
+  when the door opens or, for a hub door, at `_ready`. Before 2026-12-07 a locked
+  door had no collision, so the player could walk into the doorway.
 - A normal door calls `RunManager.advance_depth(target, floor_exit)` and then
   requests the target room. It acts only on a body in the `player` group.
 - A hub door (`is_hub_door = true`) is active from the start, refills the

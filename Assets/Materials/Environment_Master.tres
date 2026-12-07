@@ -1,12 +1,10 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bkcjyo7dgdrt6"]
 
 [ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="1_fsnlk"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fsnlk"]
-load_path = "res://.godot/imported/rocks_var_02_BaseColor.png-be999c81cf583671beb5d1d531dfdca3.s3tc.ctex"
+[ext_resource type="Texture2D" uid="uid://dqxv6b3fn5due" path="res://Assets/3D/import/Environment/rocks/rocks_var_02_BaseColor.png" id="tex_fix_fsnlk"]
 
 [resource]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_fsnlk")
-shader_parameter/albedo_texture = SubResource("CompressedTexture2D_fsnlk")
+shader_parameter/albedo_texture = ExtResource("tex_fix_fsnlk")

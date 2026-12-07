@@ -20,11 +20,12 @@ texture_filter = 0
 material = SubResource("StandardMaterial3D_door")
 size = Vector2(1.2977178, 2.2836862)
 
-[node name="DoorPortal" type="Area3D" unique_id=848256822 node_paths=PackedStringArray("door_bars", "door_asset")]
+[node name="DoorPortal" type="Area3D" unique_id=848256822 node_paths=PackedStringArray("door_bars", "door_asset", "blocker")]
 collision_mask = 65538
 script = ExtResource("1_8a4dt")
 door_bars = NodePath("DoorBars")
 door_asset = NodePath("DoorAsset")
+blocker = NodePath("Blocker/CollisionShape3D")
 
 [node name="DoorBars" parent="." unique_id=1574770850 instance=ExtResource("2_ie417")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18371928, 0)
@@ -32,6 +33,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18371928, 0)
 [node name="DoorAsset" parent="." unique_id=1838685819 instance=ExtResource("3_j4sso")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1740430256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.141853, 0.27571058)
+shape = SubResource("BoxShape3D_door")
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Blocker"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.141853, 0.27571058)
 shape = SubResource("BoxShape3D_door")
 
