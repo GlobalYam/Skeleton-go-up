@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bnuil7hyopxo8" path="res://Assets/3D/import/Gear/Chest/leather_armor_leather_armor_leather_BaseColor.png" id="3_iaamu"]
 [ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ga8sj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iaamu"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ga8sj")
@@ -13,6 +13,7 @@ shader_parameter/albedo_texture = ExtResource("3_iaamu")
 
 [node name="leather_armor2" unique_id=2098211414 instance=ExtResource("1_y8qp6")]
 script = ExtResource("body_shapes")
+hide_shoulder_blades = 1.0
 
-[node name="leather_armor" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(1511280113) index="0" unique_id=92477977]
-material_override = SubResource("ShaderMaterial_ga8sj")
+[node name="leather_armor" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(976836600) index="0" unique_id=1465144947]
+material_override = SubResource("ShaderMaterial_iaamu")
