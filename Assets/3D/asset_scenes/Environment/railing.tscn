@@ -6,10 +6,12 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5s0xg"]
 resource_name = "Material.001"
 cull_mode = 2
-shading_mode = 2
 diffuse_mode = 3
 specular_mode = 1
 albedo_texture = ExtResource("2_8ch2y")
+emission_enabled = true
+emission_energy_multiplier = 0.3
+emission_texture = ExtResource("2_8ch2y")
 texture_filter = 2
 metadata/_gltf_primary_texture_coord = 0
 
@@ -130,15 +132,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2, 0, 0, 0)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_wtsxe")
 
-[node name="Cube_001" parent="." index="1" unique_id=982611441]
+[node name="Cube_001" parent="." index="1" unique_id=816623325]
 visible = false
 cast_shadow = 0
 
-[node name="Cube_002" parent="." index="2" unique_id=1515356923]
+[node name="Cube_002" parent="." index="2" unique_id=64268430]
 visible = false
 cast_shadow = 0
 
-[node name="Cube_003" parent="." index="3" unique_id=932680332]
+[node name="Cube_003" parent="." index="3" unique_id=920940728]
 visible = false
 cast_shadow = 0
 

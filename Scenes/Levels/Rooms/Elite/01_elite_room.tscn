@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://hcosfp0i6gsb" path="res://Assets/3D/asset_scenes/rocks/rock_03.tscn" id="15_q47mc"]
 [ext_resource type="PackedScene" uid="uid://baaccras4q53e" path="res://Assets/3D/asset_scenes/rocks/rock_07.tscn" id="16_td75o"]
 [ext_resource type="PackedScene" uid="uid://cx8cp7fq6044l" path="res://Assets/3D/asset_scenes/Environment/railing.tscn" id="17_c0m62"]
+[ext_resource type="PackedScene" uid="uid://20v8a3x1fco1" path="res://Assets/3D/asset_scenes/Environment/tree.tscn" id="18_dcvob"]
+[ext_resource type="PackedScene" uid="uid://dx2esa1xpbhr3" path="res://Assets/3D/asset_scenes/rocks/rock_12.tscn" id="19_ijxw5"]
+[ext_resource type="PackedScene" uid="uid://vubhnp3cfotl" path="res://Assets/3D/asset_scenes/rocks/rock_01.tscn" id="20_v80q0"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ae80x"]
@@ -37,7 +40,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.614626, -0.019241214, 18.2
 transform = Transform3D(1.218808, 0, 0, 0, 0.66059375, 0, 0, 0, 1.218808, 0.049552917, 0.6579315, -0.34416962)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.627089, -13.057159)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.627089, -11.311567)
 
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
 transform = Transform3D(4.882, 0, 0, 0, 4.273, 0, 0, 0, 4.273, -6.368, 2.3974776, -33.59274)
@@ -101,9 +104,9 @@ size = Vector3(5.1779785, 1.4846191, 7.833008)
 material = ExtResource("6_8t51v")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=33528962]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86495197, -38.925415)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86495197, -38.60608)
 use_collision = true
-size = Vector3(31.031494, 1.7813721, 19.823242)
+size = Vector3(31.031494, 1.7813721, 19.18457)
 material = ExtResource("6_8t51v")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D2" unique_id=1919575840]
@@ -235,14 +238,124 @@ transform = Transform3D(1.3713274, 0, 0, 0, 1.3713274, 0, 0, 0, 1.3713274, -1.44
 [node name="rock_37" parent="rocks" unique_id=654457405 instance=ExtResource("16_td75o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7493973, 0.82123375, 6.6611347)
 
-[node name="railing" parent="." unique_id=22384346 instance=ExtResource("17_c0m62")]
+[node name="railing" type="Node3D" parent="." unique_id=1781629040]
+
+[node name="railing" parent="railing" unique_id=22384346 instance=ExtResource("17_c0m62")]
 transform = Transform3D(0.84564215, 0, 2.4358768, 0, 2.1497116, 0, -1.9763982, 0, 1.0422394, -7.947048, 1.7336426, -30.44486)
 
-[node name="railing2" parent="." unique_id=2041177442 instance=ExtResource("17_c0m62")]
+[node name="railing2" parent="railing" unique_id=2041177442 instance=ExtResource("17_c0m62")]
 transform = Transform3D(1.9836051, 0, 1.0212309, 0, 2.1497116, 0, -0.8285965, 0, 2.4447591, -11.952265, 1.7336426, -34.528072)
 
-[node name="railing3" parent="." unique_id=576945561 instance=ExtResource("17_c0m62")]
+[node name="railing3" parent="railing" unique_id=576945561 instance=ExtResource("17_c0m62")]
 transform = Transform3D(1.9836051, 0, 1.0212309, 0, 2.1497116, 0, -0.8285965, 0, 2.4447591, -13.994726, 1.7336426, -39.41759)
 
-[node name="railing4" parent="." unique_id=1700949844 instance=ExtResource("17_c0m62")]
+[node name="railing4" parent="railing" unique_id=1700949844 instance=ExtResource("17_c0m62")]
 transform = Transform3D(1.9885268, 0, -1.0065864, 0, 2.1497116, 0, 0.8167145, 0, 2.4508252, -14.007154, 1.7336426, -45.129948)
+
+[node name="railing2" type="Node3D" parent="." unique_id=195712146]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="railing" parent="railing2" unique_id=1368433864 instance=ExtResource("17_c0m62")]
+transform = Transform3D(0.84564215, 0, 2.4358768, 0, 2.1497116, 0, -1.9763982, 0, 1.0422394, -7.947048, 1.7336426, -30.44486)
+
+[node name="railing2" parent="railing2" unique_id=1997542049 instance=ExtResource("17_c0m62")]
+transform = Transform3D(1.9836051, 0, 1.0212309, 0, 2.1497116, 0, -0.8285965, 0, 2.4447591, -11.952265, 1.7336426, -34.528072)
+
+[node name="railing3" parent="railing2" unique_id=168555813 instance=ExtResource("17_c0m62")]
+transform = Transform3D(1.9836051, 0, 1.0212309, 0, 2.1497116, 0, -0.8285965, 0, 2.4447591, -13.994726, 1.7336426, -39.41759)
+
+[node name="railing4" parent="railing2" unique_id=1442274827 instance=ExtResource("17_c0m62")]
+transform = Transform3D(1.9885268, 0, -1.0065864, 0, 2.1497116, 0, 0.8167145, 0, 2.4508252, -14.007154, 1.7336426, -45.129948)
+
+[node name="tree" parent="." unique_id=1159345400 instance=ExtResource("18_dcvob")]
+transform = Transform3D(0.06532565, 0, -0.997864, 0, 1, 0, 0.997864, 0, 0.06532565, 27, -8.37454, -22)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="tree" unique_id=949173521]
+transform = Transform3D(0.06532565, 0, 0.997864, 0, 1, 0, -0.997864, 0, 0.06532565, 0.018390656, -0.49502754, -0.2809162)
+material_override = ExtResource("6_8t51v")
+radius = 5.0
+height = 1.4438477
+
+[node name="tree rocks2" type="Node3D" parent="tree/CSGCylinder3D2" unique_id=1658384002]
+transform = Transform3D(-0.48068053, 1.7077203e-15, -0.87689567, -6.167906e-16, 1, 0, 0.87689567, -3.1153592e-15, -0.48068053, 0, 0, 0)
+
+[node name="rock_14" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=1683061833 instance=ExtResource("14_tk20v")]
+transform = Transform3D(0.4233366, 5.293956e-22, 0, -1.0587912e-22, 0.42333674, 0, 1.323489e-22, 9.99919e-38, 0.4233366, 0.595871, 0.97924805, 1.7573242)
+
+[node name="rock_05" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=200618299 instance=ExtResource("12_v80q0")]
+transform = Transform3D(0.31428224, 8.977038e-16, 0.59070337, 1.9384634e-16, 0.66910714, 3.643403e-16, -0.59070337, -2.4629406e-15, 0.31428224, 1.9107094, 1.4056396, 0.22766113)
+
+[node name="rock_09" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=338074053 instance=ExtResource("8_7grki")]
+transform = Transform3D(-2.6226832e-08, -0.6, -1.0658141e-15, 0.51961523, -2.2713104e-08, -0.3, 0.3, -1.3113417e-08, 0.51961523, -2.1386719, 0.9901409, 1.0402832)
+
+[node name="rock_06" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=1395007481 instance=ExtResource("9_dcvob")]
+transform = Transform3D(-0.43174383, 3.5527137e-15, 0.90199625, -2.6629554e-16, 1, 5.5634283e-16, -0.90199625, 2.5154785e-30, -0.43174383, -2.4049072, 0.887846, -0.48158264)
+
+[node name="rock_10" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=1329113238 instance=ExtResource("8_7grki")]
+transform = Transform3D(0.58988345, 2.963749e-15, 0.58988345, 3.6383456e-16, 0.8342212, 3.6383456e-16, -0.58988345, 2.0984654e-30, 0.58988345, -0.20682526, 0.6538305, -2.3322144)
+
+[node name="rock_12" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=1623913325 instance=ExtResource("19_ijxw5")]
+transform = Transform3D(-2.8958835e-08, 2.353676e-15, 0.6625009, -1.7861537e-23, 0.6625009, 4.0862434e-16, -0.6625009, 1.6665068e-30, -2.8958835e-08, -0.6835022, 1.0815992, 2.2826538)
+
+[node name="rock_01" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=1561476096 instance=ExtResource("20_v80q0")]
+transform = Transform3D(0.042341996, 3.5527137e-15, -0.9991032, 2.6116145e-17, 1, -6.1623743e-16, 0.9991032, 2.5154785e-30, 0.042341996, -1.8044777, 1.0192065, -1.7131195)
+
+[node name="rock_08" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=1125112827 instance=ExtResource("16_td75o")]
+transform = Transform3D(0.293607, 1.5821973e-15, -0.33485922, 1.8109403e-16, 0.44534895, -2.0653803e-16, 0.33485922, 1.1202657e-30, 0.293607, -2.2167091, 1.2158923, -0.80589485)
+
+[node name="rock_11" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=564186381 instance=ExtResource("8_7grki")]
+transform = Transform3D(0.21213202, 0.42426398, 0.3674234, 0.51961523, -2.2713104e-08, -0.3, -0.21213198, 0.424264, -0.36742336, 2.24786, 0.9901409, 0.7766762)
+
+[node name="rock_07" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=1778916095 instance=ExtResource("9_dcvob")]
+transform = Transform3D(-0.33251864, 3.5527137e-15, -0.9430964, -2.0509439e-16, 1, -5.81693e-16, 0.9430964, 7.3676713e-31, -0.33251864, 1.3599949, 0.887846, 2.0410557)
+
+[node name="rock_13" parent="tree/CSGCylinder3D2/tree rocks2" unique_id=651794965 instance=ExtResource("19_ijxw5")]
+transform = Transform3D(-0.46845877, 2.353676e-15, -0.46845883, -2.88941e-16, 0.6625009, -2.88941e-16, 0.46845883, 4.881089e-31, -0.46845877, 2.0973892, 1.0815992, -1.1307716)
+
+[node name="tree2" parent="." unique_id=1240492060 instance=ExtResource("18_dcvob")]
+transform = Transform3D(0.8701067, 0, 0.49286348, 0, 1, 0, -0.49286348, 0, 0.8701067, -25, -8.37454, -22)
+
+[node name="tree3" parent="tree2" unique_id=954504159 instance=ExtResource("18_dcvob")]
+transform = Transform3D(0.089018434, 0.03582344, -0.38831982, -0.11631378, 0.38261816, 0.008633674, 0.37221867, 0.11099594, 0.09556706, 0.73009205, 4.9109173, -0.32235527)
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="tree2/tree3" unique_id=2111555322]
+transform = Transform3D(1.6306791, -0.7269607, 1.7499759, 0.53672564, 2.3913622, 0.49326423, -1.8173645, 0.05396041, 1.7158897, 3.9137573, -11.683624, 1.6994781)
+material_override = ExtResource("6_8t51v")
+radius = 5.0
+height = 1.4438477
+
+[node name="tree rocks" type="Node3D" parent="." unique_id=632592558]
+transform = Transform3D(0.99999994, -3.5527135e-15, 0, -6.167906e-16, 1, 0, -7.080442e-16, 0, 0.99999994, -25, -8.37454, -22)
+
+[node name="rock_14" parent="tree rocks" unique_id=197194683 instance=ExtResource("14_tk20v")]
+transform = Transform3D(0.4233366, 5.293956e-22, 0, -1.0587912e-22, 0.42333674, 0, 1.323489e-22, 9.99919e-38, 0.4233366, 0.595871, 0.97924805, 1.7573242)
+
+[node name="rock_05" parent="tree rocks" unique_id=865028921 instance=ExtResource("12_v80q0")]
+transform = Transform3D(0.31428224, 8.977038e-16, 0.59070337, 1.9384634e-16, 0.66910714, 3.643403e-16, -0.59070337, -2.4629406e-15, 0.31428224, 1.9107094, 1.4056396, 0.22766113)
+
+[node name="rock_09" parent="tree rocks" unique_id=1981352104 instance=ExtResource("8_7grki")]
+transform = Transform3D(-2.6226832e-08, -0.6, -1.0658141e-15, 0.51961523, -2.2713104e-08, -0.3, 0.3, -1.3113417e-08, 0.51961523, -2.1386719, 0.9901409, 1.0402832)
+
+[node name="rock_06" parent="tree rocks" unique_id=178874980 instance=ExtResource("9_dcvob")]
+transform = Transform3D(-0.43174383, 3.5527137e-15, 0.90199625, -2.6629554e-16, 1, 5.5634283e-16, -0.90199625, 2.5154785e-30, -0.43174383, -2.4049072, 0.887846, -0.48158264)
+
+[node name="rock_10" parent="tree rocks" unique_id=1524607123 instance=ExtResource("8_7grki")]
+transform = Transform3D(0.58988345, 2.963749e-15, 0.58988345, 3.6383456e-16, 0.8342212, 3.6383456e-16, -0.58988345, 2.0984654e-30, 0.58988345, -0.20682526, 0.6538305, -2.3322144)
+
+[node name="rock_12" parent="tree rocks" unique_id=1179065858 instance=ExtResource("19_ijxw5")]
+transform = Transform3D(-2.8958835e-08, 2.353676e-15, 0.6625009, -1.7861537e-23, 0.6625009, 4.0862434e-16, -0.6625009, 1.6665068e-30, -2.8958835e-08, -0.6835022, 1.0815992, 2.2826538)
+
+[node name="rock_01" parent="tree rocks" unique_id=57383034 instance=ExtResource("20_v80q0")]
+transform = Transform3D(0.042341996, 3.5527137e-15, -0.9991032, 2.6116145e-17, 1, -6.1623743e-16, 0.9991032, 2.5154785e-30, 0.042341996, -1.8044777, 1.0192065, -1.7131195)
+
+[node name="rock_08" parent="tree rocks" unique_id=1798009560 instance=ExtResource("16_td75o")]
+transform = Transform3D(0.293607, 1.5821973e-15, -0.33485922, 1.8109403e-16, 0.44534895, -2.0653803e-16, 0.33485922, 1.1202657e-30, 0.293607, -2.2167091, 1.2158923, -0.80589485)
+
+[node name="rock_11" parent="tree rocks" unique_id=681718419 instance=ExtResource("8_7grki")]
+transform = Transform3D(0.21213202, 0.42426398, 0.3674234, 0.51961523, -2.2713104e-08, -0.3, -0.21213198, 0.424264, -0.36742336, 2.24786, 0.9901409, 0.7766762)
+
+[node name="rock_07" parent="tree rocks" unique_id=1792653691 instance=ExtResource("9_dcvob")]
+transform = Transform3D(-0.33251864, 3.5527137e-15, -0.9430964, -2.0509439e-16, 1, -5.81693e-16, 0.9430964, 7.3676713e-31, -0.33251864, 1.3599949, 0.887846, 2.0410557)
+
+[node name="rock_13" parent="tree rocks" unique_id=1946028571 instance=ExtResource("19_ijxw5")]
+transform = Transform3D(-0.46845877, 2.353676e-15, -0.46845883, -2.88941e-16, 0.6625009, -2.88941e-16, 0.46845883, 4.881089e-31, -0.46845877, 2.0973892, 1.0815992, -1.1307716)
