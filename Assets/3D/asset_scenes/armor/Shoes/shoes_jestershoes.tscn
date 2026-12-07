@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b0ypn7bb1ln4x" path="res://Assets/3D/import/Gear/Shoes/jestershoes_jestershoes_BaseColor.png" id="3_xufr7"]
 [ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rbqub"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xufr7"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_id55u")
@@ -13,6 +13,7 @@ shader_parameter/albedo_texture = ExtResource("3_xufr7")
 
 [node name="jestershoes" unique_id=2054859841 instance=ExtResource("1_bjlpp")]
 script = ExtResource("body_shapes")
+feet_shrink = 1.0
 
-[node name="jestersshoes" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(1895023458) index="0" unique_id=1593362243]
-material_override = SubResource("ShaderMaterial_rbqub")
+[node name="jestersshoes" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(454675308) index="0" unique_id=238663310]
+material_override = SubResource("ShaderMaterial_xufr7")

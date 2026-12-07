@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bwabqogtnq0oy" path="res://Assets/3D/import/Gear/Shoes/boots_boots_BaseColor.png" id="3_3fd2h"]
 [ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jfij5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3fd2h"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_0geex")
@@ -13,6 +13,7 @@ shader_parameter/albedo_texture = ExtResource("3_3fd2h")
 
 [node name="boots2" unique_id=1035337229 instance=ExtResource("1_qcarq")]
 script = ExtResource("body_shapes")
+feet_shrink = 1.0
 
-[node name="boots" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(1938064116) index="0" unique_id=1683204316]
-material_override = SubResource("ShaderMaterial_jfij5")
+[node name="boots" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(1292231033) index="0" unique_id=395333927]
+material_override = SubResource("ShaderMaterial_3fd2h")
