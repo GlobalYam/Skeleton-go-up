@@ -117,10 +117,19 @@ room_size = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("3_pi100")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0343764, 0.5, -8.480015)
+transform = Transform3D(2.1743941, 0, 0, 0, 1, 0, 0, 0, 1.1759784, 5.2904425, 0.5, -9.431117)
+
+[node name="EnemySpawnArea2" parent="." unique_id=1680838482 instance=ExtResource("3_pi100")]
+transform = Transform3D(-8.76621e-08, 0, -1, 0, 1, 0, 2.005475, 0, -4.371139e-08, 13.987382, 0.5, 1.694441)
+
+[node name="EnemySpawnArea3" parent="." unique_id=992420681 instance=ExtResource("3_pi100")]
+transform = Transform3D(-7.468735e-08, 0, -1, 0, 1, 0, 1.7086473, 0, -4.371139e-08, -0.66725636, 0.5, 2.513361)
+
+[node name="EnemySpawnArea4" parent="." unique_id=831174485 instance=ExtResource("3_pi100")]
+transform = Transform3D(-3.369673e-08, 0, -1, 0, 1, 0, 0.77089125, 0, -4.371139e-08, 5.9754953, 0.5, 6.095024)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.254836)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6794357, 0, 14.42126)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.662718)
@@ -275,75 +284,46 @@ transform = Transform3D(-1.9777476, 0, -0.2975141, 0, 2, 0, 0.2975141, 0, -1.977
 [node name="_collisions" type="Node3D" parent="." unique_id=663572273]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_collisions" unique_id=1634238987]
+visible = false
 navigation_mesh = SubResource("NavigationMesh_hqb26")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="_collisions/NavigationRegion3D" unique_id=331520033]
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=331520033]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.905157, 9.653259, 0)
 visible = false
 size = Vector3(5.4470215, 28.998657, 8.100586)
 
-[node name="pillars" type="Node3D" parent="_collisions/NavigationRegion3D" unique_id=2128987726]
+[node name="pillars" type="Node3D" parent="." unique_id=2128987726]
 visible = false
 
-[node name="pillar_01" parent="_collisions/NavigationRegion3D/pillars" unique_id=593485746 instance=ExtResource("8_qoytf")]
+[node name="pillar_01" parent="pillars" unique_id=593485746 instance=ExtResource("8_qoytf")]
 transform = Transform3D(-6.556708e-08, 0, 1, 0, 1.7861488, 0, -1.5, 0, -4.371139e-08, -2.4804688, -0.027497292, 10.846462)
 
-[node name="pillar_02" parent="_collisions/NavigationRegion3D/pillars" unique_id=1427306061 instance=ExtResource("8_qoytf")]
+[node name="pillar_02" parent="pillars" unique_id=1427306061 instance=ExtResource("8_qoytf")]
 transform = Transform3D(-6.556708e-08, 0, 1, 0, 1.7861488, 0, -1.5, 0, -4.371139e-08, -2.4804688, -0.027497292, -8.015457)
 
-[node name="pillar_03" parent="_collisions/NavigationRegion3D/pillars" unique_id=481232803 instance=ExtResource("8_qoytf")]
+[node name="pillar_03" parent="pillars" unique_id=481232803 instance=ExtResource("8_qoytf")]
 transform = Transform3D(-6.556708e-08, 0, 1, 0, 1.7861488, 0, -1.5, 0, -4.371139e-08, 12.8211355, -0.027497292, 10.846462)
 
-[node name="pillar_04" parent="_collisions/NavigationRegion3D/pillars" unique_id=137263695 instance=ExtResource("8_qoytf")]
+[node name="pillar_04" parent="pillars" unique_id=137263695 instance=ExtResource("8_qoytf")]
 transform = Transform3D(-6.556708e-08, 0, 1, 0, 1.7861488, 0, -1.5, 0, -4.371139e-08, 12.8211355, -0.027497292, -8.015457)
 
-[node name="floor" type="CSGBox3D" parent="_collisions/NavigationRegion3D" unique_id=653401037]
+[node name="floor" type="CSGBox3D" parent="." unique_id=653401037]
 transform = Transform3D(0.9131364, 0, 0, 0, 1, 0, 0, 0, 3.1919458, 6.169639, -0.5014912, 0.9975745)
 visible = false
 material_override = ExtResource("6_sug13")
 use_collision = true
 size = Vector3(25.76535, 1, 10.031555)
 
-[node name="walls2" type="MeshInstance3D" parent="_collisions/NavigationRegion3D" unique_id=11782272]
+[node name="walls3" type="MeshInstance3D" parent="." unique_id=11782272]
 transform = Transform3D(0.796119, 0, 0, 0, 0.68588984, 0, 0, 0, 0.8930315, 6.4555855, -0.07852754, 5.0949135)
 visible = false
 material_override = ExtResource("18_lwwhg")
 mesh = SubResource("ArrayMesh_or03b")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="_collisions/NavigationRegion3D/walls2" unique_id=1540304567]
+[node name="StaticBody3D" type="StaticBody3D" parent="walls3" unique_id=1540304567]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="_collisions/NavigationRegion3D/walls2/StaticBody3D" unique_id=347285929]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls3/StaticBody3D" unique_id=347285929]
 shape = SubResource("ConcavePolygonShape3D_7svde")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="_collisions" unique_id=910753450]
-
-[node name="main_side_collision" type="CollisionShape3D" parent="_collisions/StaticBody3D" unique_id=1035677669]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.418919, 2.255651, 0.9132576)
-shape = SubResource("BoxShape3D_wnhr5")
-debug_color = Color(0.9838951, 0.119195215, 3.85046e-07, 0.42000002)
-
-[node name="main_side_collision2" type="CollisionShape3D" parent="_collisions/StaticBody3D" unique_id=320925606]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.079217, 2.255651, 17.506199)
-shape = SubResource("BoxShape3D_wnhr5")
-debug_color = Color(0.9838951, 0.119195215, 3.85046e-07, 0.42000002)
-
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1295506981]
-transform = Transform3D(0.18906653, -0.9731985, -0.13091406, 0.38585022, -0.04896704, 0.92126095, -0.9029803, -0.22469284, 0.3662509, 8.871864, 13.291288, 2.2848644)
-light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
-light_energy = 0.9
-shadow_enabled = true
-shadow_opacity = 0.79
-shadow_blur = 2.0
-directional_shadow_mode = 0
-
-[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=774217881]
-transform = Transform3D(0.06115681, -0.9381422, 0.3408063, 0.021754354, 0.34261715, 0.93922323, -0.99789107, -0.050025914, 0.041362137, 8.871864, 13.291288, 2.2848644)
-light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
-light_energy = 0.5
-shadow_enabled = true
-shadow_opacity = 0.79
-shadow_blur = 2.0
-directional_shadow_mode = 0
 
 [node name="walls2" type="MeshInstance3D" parent="." unique_id=832040744]
 transform = Transform3D(0.796119, 0, 0, 0, 0.68588984, 0, 0, 0, 0.8930315, 6.4555855, -0.07852754, 5.0949135)
@@ -354,6 +334,36 @@ mesh = SubResource("ArrayMesh_or03b")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="walls2/StaticBody3D" unique_id=944865734]
 shape = SubResource("ConcavePolygonShape3D_7svde")
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=774217881]
+transform = Transform3D(0.06115681, -0.9381423, 0.34080634, 0.021754354, 0.34261718, 0.93922323, -0.99789107, -0.050025873, 0.041362055, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.5
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1295506981]
+transform = Transform3D(0.18906653, -0.97319853, -0.13091408, 0.38585022, -0.048967052, 0.921261, -0.9029803, -0.22469284, 0.36625087, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
+light_energy = 0.9
+shadow_enabled = true
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=910753450]
+
+[node name="main_side_collision" type="CollisionShape3D" parent="StaticBody3D" unique_id=1035677669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.418919, 2.255651, 0.9132576)
+shape = SubResource("BoxShape3D_wnhr5")
+debug_color = Color(0.9838951, 0.119195215, 3.85046e-07, 0.42000002)
+
+[node name="main_side_collision2" type="CollisionShape3D" parent="StaticBody3D" unique_id=320925606]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.079217, 2.255651, 17.506199)
+shape = SubResource("BoxShape3D_wnhr5")
+debug_color = Color(0.9838951, 0.119195215, 3.85046e-07, 0.42000002)
 
 [node name="on_wall_stones_002" type="MeshInstance3D" parent="." unique_id=11813856]
 transform = Transform3D(0.796119, 0, 0, 0, 0.68588984, 0, 0, 0, 0.8930315, -6.9316235, -0.42147246, 5.0949135)

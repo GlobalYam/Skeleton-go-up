@@ -28,7 +28,6 @@ agent_max_slope = 60.2
 
 [node name="EliteRoom2" type="Node3D" unique_id=469947491 groups=["level"]]
 script = ExtResource("1_nn34c")
-room_size = 0
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_sfh5g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14.032611, 0)
