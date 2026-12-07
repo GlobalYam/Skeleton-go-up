@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c4xeb8lj3upsa"]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
+[ext_resource type="SpriteFrames" uid="uid://cgrlddxt6tjxe" path="res://Resources/AttackSprites/damage_aura_frames.tres" id="2_aura"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_icrys"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = "big_guy_morningstar_weapon"
+weapon_name = "Big Guy's Morningstar"
+damage = 10.0
+strength_scaling = 0.0
+attack_size = Vector2(9, 9)
+attack_lifetime = 0.4
+attack_distance = 2.0
+attack_velocity = 0.0
+expire_on_walls = false
+inherit_velocity = false
+windup_time = 1.0
+recovery_time = 1.6
+swing_frames = ExtResource("2_aura")

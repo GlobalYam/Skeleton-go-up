@@ -152,9 +152,10 @@ Do **not** add:
   `max(1, depth / 5) × floor` extras from `elite_extra_enemies` (ghost, walking
   gargoyle). Boss rooms spawn half the usual regular enemies plus 4 elites per
   floor.
-- Every 5 floors the boss room also spawns a **big boss** (the wild-card enemy)
-  with extra scaling, ×10 health, ×2 size and reach, and more attack speed and
-  velocity. With `big_boss_keeps_other_enemies` off, it is alone.
+- Every boss room also spawns one Big Guy brute (`boss_enemy_scene`) on its `BossSpawnPoint`
+  marker (a `Marker3D` directly under the room root; give each boss room one). Every 5
+  floors it is the **big boss**, with extra scaling, ×10 health, ×2 size and reach,
+  and more attack speed and velocity. With `big_boss_keeps_other_enemies` off, it is alone.
 - A room without spawn areas spawns nothing from this system. Hand-placed enemies
   still count on top.
 - Enemies, whether spawned or hand-placed, get `enemy_scaling` for

@@ -7,8 +7,9 @@
 script = ExtResource("1_weapon")
 id = "sword_weapon"
 weapon_name = "Sword"
-windup_time = 0.6
 damage = 2.0
 strength_scaling = 0.75
 attack_velocity = 2.0
+windup_time = 0.6
 recovery_time = 0.55
+attack_sound = 15

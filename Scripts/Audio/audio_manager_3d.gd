@@ -51,7 +51,8 @@ var sound_effect_dict: Dictionary = {} ## Internal reference dictionary built fr
 #--------------- ONE-SHOT SOUND EFFECT METHODS ---------------#
 
 ## Creates a sound effect at a specific location if the limit has not been reached. Pass [param location] for the global position of the audio effect, and [param type] for the SoundEffect to be queued.
-func play_audio_at_location(location: Vector3, type: SoundEffect.SOUND_EFFECT_TYPE) -> void:
+## volume_offset_db is added to the sound effect's own volume (Enemy.sound_volume_db uses it)
+func play_audio_at_location(location: Vector3, type: SoundEffect.SOUND_EFFECT_TYPE, volume_offset_db := 0.0) -> void:
 	if sound_effect_dict.has(type):
 		var sound_effect: SoundEffect = sound_effect_dict[type]
 		if sound_effect.has_open_limit():
@@ -60,7 +61,7 @@ func play_audio_at_location(location: Vector3, type: SoundEffect.SOUND_EFFECT_TY
 			add_child(new_3d_audio)
 			new_3d_audio.position = location
 			new_3d_audio.stream = sound_effect.sound_effect
-			new_3d_audio.volume_db = sound_effect.get_randomized_volume_db()
+			new_3d_audio.volume_db = sound_effect.get_randomized_volume_db() + volume_offset_db
 			new_3d_audio.bus = _get_valid_bus_name(sound_effect.bus_name)
 			new_3d_audio.pitch_scale = sound_effect.get_randomized_pitch_scale()
 			new_3d_audio.max_distance = sound_effect.max_distance_3d

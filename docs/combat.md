@@ -154,6 +154,7 @@ The innate weapons of every character:
 | `windup_time` | Enemy windup before the strike | 0 | 0.35 | 0.6 |
 | `recovery_time` | The cooldown; an enemy stands still this long after striking | 0.75 | 0.25 | 1.2 |
 | `swing_frames`, `attack_tint` | Look; empty `swing_frames` keeps the scene's swing | white | red | red |
+| `attack_sound` | `SoundEffect` played where the attack comes out (`Player.attack()`); only the player plays it, enemies use their own `weapon_sound` | `WEAPON_SLASH` | none | none |
 | `strategies` | The weapon's own attack strategies | none | none | none |
 
 The wizard and the modular lil guy (and the knight, rogue and wild card built on

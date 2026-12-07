@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://bv8lep8gvwos0" path="res://Scripts/Characters/Player/player_animation.gd" id="18_anim"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="23_p7pm1"]
 [ext_resource type="Resource" uid="uid://cvj1hv8p4qln1" path="res://Resources/Weapons/unarmed/player_unarmed.tres" id="w1_weapon"]
+[ext_resource type="Script" path="res://Scripts/Audio/player_listener.gd" id="l1_listener"]
 
 [sub_resource type="Resource" id="Resource_ujfka"]
 script = ExtResource("3_176hj")
@@ -95,6 +96,10 @@ v_offset = 0.5
 fov = 33.0
 size = 20.0
 script = ExtResource("8_t00kl")
+
+[node name="AudioListener" type="AudioListener3D" parent="." node_paths=PackedStringArray("camera")]
+script = ExtResource("l1_listener")
+camera = NodePath("../Camera3D")
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1380185247]
 process_priority = 300

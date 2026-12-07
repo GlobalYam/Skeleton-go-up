@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/rogue_enemy.tscn" id="13_rogue"]
 [ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/wild_card_enemy.tscn" id="14_wild"]
 [ext_resource type="Script" path="res://Scripts/Utility/enemy_gallery_reroll.gd" id="15_reroll"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/big_guy_brute.tscn" id="16_big_guy"]
 
 [node name="EnemyGalleryRoom" type="Node3D"]
 script = ExtResource("1_room")
@@ -89,6 +90,11 @@ enemy_scene = ExtResource("13_rogue")
 transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 10.5, 0, -3)
 script = ExtResource("5_stand")
 enemy_scene = ExtResource("14_wild")
+
+[node name="BigGuyBrute" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 0, 0, -8)
+script = ExtResource("5_stand")
+enemy_scene = ExtResource("16_big_guy")
 
 [node name="AnimationSwitch" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)

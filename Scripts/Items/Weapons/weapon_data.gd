@@ -46,6 +46,9 @@ extends Resource
 @export var swing_frames: SpriteFrames
 ## Colour the swing is tinted with, white leaves it as drawn
 @export var attack_tint := Color.WHITE
+## Played where the attack comes out. Only the player plays it for now; enemies use their own
+## weapon_sound (Enemy). UNASSIGNED_SOUND: silent
+@export var attack_sound := SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
 
 ## Attack strategies that belong to this weapon only. They run after the character's own
 @export var strategies: Array[AttackStrategy] = []

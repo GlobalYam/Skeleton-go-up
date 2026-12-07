@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EnemyLoadout" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/enemy_loadout.gd" id="1_loadout"]
+[ext_resource type="Resource" path="res://Resources/Characters/Enemy/Weapons/big_guy_morningstar_item.tres" id="2_weapon"]
+
+[resource]
+script = ExtResource("1_loadout")
+weapon = ExtResource("2_weapon")

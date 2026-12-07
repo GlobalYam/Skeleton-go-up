@@ -48,7 +48,7 @@ next step.
 | Runs and progression | [NP-001](#np-001-no-run-save-or-resume), [NP-002](#np-002-no-terminal-win-state), [NP-040](#np-040-there-is-no-save-and-quit-or-direct-return-to-hub), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-runs-have-no-checkpoint) |
 | Rooms and doors | [NP-006](#np-006-combat-room-05-has-only-one-door), [NP-036](#np-036-doors-activated-on-the-player-do-not-trigger-until-re-entered), [NP-038](#np-038-room-pool-is-runtime-scanned-and-includes-the-hub), [NP-048](#np-048-room-pool-order-is-filesystem-dependent), [NP-050](#np-050-runmanager-keeps-unused-state) |
 | Combat and stats | [NP-011](#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames), [NP-015](#np-015-defense-i-frames-and-life-steal-are-still-unused), [NP-020](#np-020-death-and-effect-timers-expire-while-paused), [NP-024](#np-024-enemy-windup-can-spam-look-at-errors), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-041](#np-041-healthcomponent-assumes-a-direct-child-layout), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-062](#np-062-a-character-with-stance-0-is-staggered-by-every-hit), [NP-063](#np-063-move-speed-0-breaks-the-player-model), [NP-066](#np-066-the-wizard-attacks-from-beyond-its-outer-range), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-068](#np-068-the-graphics-device-was-lost-during-combat) |
-| Enemies and content | [NP-039](#np-039-boss-and-elite-rooms-lack-unique-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken), [NP-071](#np-071-the-big-boss-is-too-easy-to-kite) |
+| Enemies and content | [NP-039](#np-039-boss-and-elite-rooms-lack-unique-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken), [NP-071](#np-071-the-big-boss-is-too-easy-to-kite), [NP-072](#np-072-3d-sounds-are-heard-from-the-camera-not-the-player) |
 | Items and inventory | [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-025](#np-025-there-is-no-run-shop-room-or-selling), [NP-032](#np-032-inventory-failure-feedback-is-hidden), [NP-033](#np-033-item-registry-drops-duplicate-ids-and-external-items), [NP-034](#np-034-some-stats-are-missing-or-misformatted-in-the-ui), [NP-059](#np-059-the-shop-does-not-roll-item-stats) |
 | UI and input | [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-pixel-filter-setting-is-a-no-op), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-069](#np-069-drawing-a-rings-picture-logs-material-is-null) |
 | Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-runs-have-no-checkpoint), [NP-057](#np-057-stats-names-four-different-things) |
@@ -1160,6 +1160,37 @@ or leap), ranged or area attacks that punish distance, or adds it summons. Tune 
 
 ---
 
+## NP-072: 3D sounds are heard from the camera, not the player
+
+| | |
+| --- | --- |
+| Severity | **Low** |
+| Area | Audio |
+| Evidence | **Reproduced** (playtest, 2026-12-07) |
+| Status | Open; a fix is in the code, switched off |
+
+There is no `AudioListener3D` in play, so Godot hears 3D sounds from the camera, about 36 m
+above and behind the player. Zooming the camera in makes every sound louder at once (about
++6 dB at half the distance), and sounds near the camera are louder than sounds near the
+player: the boss room's pillar gargoyles sound louder than the fight.
+
+**The fix, switched off:** `Scripts/Audio/player_listener.gd` on the `AudioListener` node in
+`Scenes/Characters/Player/skellington.tscn` moves the ear to the player (1 m up, turned like
+the camera, so left and right still match the screen). Tick its `enabled` to try it. It is off
+because every sound is tuned for the camera's distance: all sound effects in
+`Scenes/Managers/audio_manager.tscn` use the default 3D settings (Inverse falloff,
+`unit_size_3d` 10, `max_db_3d` +6, no `max_distance_3d`). Heard from the player, a sound
+10 m away plays about 11 dB louder than today and a sound right next to the player about 17 dB
+louder (it hits the +6 dB cap), while far sounds drop off much more.
+
+**Next step:** Turn `enabled` on and retune by ear: lower the SFX bus, or the default
+`unit_size_3d` in `Scripts/Audio/sound_effect_settings.gd` (3 keeps about today's level for
+sounds 10 m away), and per sound where needed.
+
+**Related:** [Enemies](enemies.md).
+
+---
+
 ## Behaviors that are missing but intentional
 
 These gaps are not current defects. They are listed so the register does not
@@ -1211,8 +1242,8 @@ no longer live.
 1. Reproduce it in the full game, not only in an isolated scene.
 2. Note the branch and commit (`git rev-parse --short HEAD`).
 3. State whether it is source-only or reproduced.
-4. Give it the next free `NP-###` (currently the next is `NP-072`) and a heading
-   of the form `## NP-072: Short title`.
+4. Give it the next free `NP-###` (currently the next is `NP-073`) and a heading
+   of the form `## NP-073: Short title`.
 5. Add it to the appropriate group in the summary.
 6. Link the affected guide or system page.
 7. Do not reuse removed IDs or renumber existing entries.

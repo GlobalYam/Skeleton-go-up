@@ -147,3 +147,11 @@ surface_material_override/0 = SubResource("StandardMaterial3D_nbl65")
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_47kj0")
 anim_player = NodePath("..")
+
+[node name="WeaponSocket" type="BoneAttachment3D" parent="Bigguy/Skeleton3D" index="1"]
+bone_name = "BigGuy_Weapon"
+bone_idx = 41
+
+[node name="WeaponPoint" type="Marker3D" parent="Bigguy/Skeleton3D/WeaponSocket"]
+gizmo_extents = 1.0
+transform = Transform3D(0.00964161, -0.00057207217, -0.0031735122, 0.001139601, 0.009964166, 0.0016660817, 0.003016575, -0.0019357841, 0.009513795, -0.14331716, -0.0099929655, 0.004072188)

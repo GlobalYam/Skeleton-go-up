@@ -23,6 +23,9 @@ signal killed
 @export var windup_sound: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
 @export var death_sound: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
 @export var weapon_sound: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
+## Added to the volume of all three sounds above, in dB. Negative is quieter (the boss room's pillar
+## gargoyles use -20)
+@export_range(-40.0, 6.0, 0.5) var sound_volume_db := 0.0
 
 @export_group("Positioning")
 ## Beyond this flat distance from the player, the combat states send the enemy to EnemyCombatPosition,
@@ -244,15 +247,15 @@ func get_windup_time() -> float:
 
 func play_windup_sound() -> void:
 	if windup_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
-		AudioManager.play_audio_at_location(global_position, windup_sound)
+		AudioManager.play_audio_at_location(global_position, windup_sound, sound_volume_db)
 
 func play_death_sound() -> void:
 	if death_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
-		AudioManager.play_audio_at_location(global_position, death_sound)
+		AudioManager.play_audio_at_location(global_position, death_sound, sound_volume_db)
 
 func play_weapon_sound() -> void:
 	if weapon_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
-		AudioManager.play_audio_at_location(global_position, weapon_sound)
+		AudioManager.play_audio_at_location(global_position, weapon_sound, sound_volume_db)
 
 ## Seconds the enemy stands still after striking: the weapon's cooldown, so the next windup only
 ## starts once the weapon can attack again

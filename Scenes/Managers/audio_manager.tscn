@@ -25,9 +25,7 @@
 [ext_resource type="AudioStream" uid="uid://csougu5f6nmdo" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_2.wav" id="23_tdcfn"]
 [ext_resource type="AudioStream" uid="uid://0ruwchx64gl0" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_3.wav" id="24_mbacm"]
 [ext_resource type="AudioStream" uid="uid://dgqwmkahyp7l7" path="res://Assets/Audio/Enemy/Ghost/ghostSpear_4.wav" id="25_ah1e7"]
-[ext_resource type="AudioStream" uid="uid://bvoqrow7ga1q3" path="res://Assets/Audio/Weapon/weaponImpact_1.wav" id="26_ah1e7"]
 [ext_resource type="AudioStream" uid="uid://br13mvpm2u1i1" path="res://Assets/Audio/Weapon/weaponImpact_2.wav" id="27_uhsfk"]
-[ext_resource type="AudioStream" uid="uid://bklp25i44s5b8" path="res://Assets/Audio/Weapon/weaponImpact_3.wav" id="28_5kuo5"]
 [ext_resource type="AudioStream" uid="uid://cvjfgk45ge4vi" path="res://Assets/Audio/Weapon/weaponSlash_1.wav" id="29_s30u1"]
 [ext_resource type="AudioStream" uid="uid://chdxn6gpbt8f3" path="res://Assets/Audio/Weapon/weaponSlash_2.wav" id="30_ujxwq"]
 [ext_resource type="AudioStream" uid="uid://dctirk3g1x7vt" path="res://Assets/Audio/Weapon/weaponSlash_3.wav" id="31_yavy1"]
@@ -61,6 +59,7 @@ resource_name = "Hit 1"
 script = ExtResource("2_dm4xc")
 type = 3
 sound_effect = ExtResource("5_8q406")
+volume = 6.0
 volume_randomness = 2.6
 pitch_randomness = 0.2
 bus_name = &"SFX"
@@ -224,17 +223,11 @@ pitch_randomness = 0.1
 bus_name = &"SFX"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tdcfn"]
-streams_count = 3
-stream_0/stream = ExtResource("26_ah1e7")
-stream_1/stream = ExtResource("27_uhsfk")
-stream_2/stream = ExtResource("28_5kuo5")
-
 [sub_resource type="Resource" id="Resource_55xxu"]
 resource_name = "Weapon Impact"
 script = ExtResource("2_dm4xc")
 type = 14
-sound_effect = SubResource("AudioStreamRandomizer_tdcfn")
+sound_effect = ExtResource("27_uhsfk")
 volume_randomness = 1.0
 pitch_randomness = 0.1
 bus_name = &"SFX"

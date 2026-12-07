@@ -48,11 +48,13 @@ enum RoomSize {
 @export_range(0.0, 2.0, 0.05) var boss_regular_share: float = 0.5
 ## Elite enemies a boss room spawns per floor, picked from elite_extra_enemies
 @export var boss_elites_per_floor: int = 4
-## Every this many floors (5: floors 5, 10, 15...) the boss room spawns a big boss: one
-## big_boss_scene enemy with extra scaling, health and size. A placeholder for real boss fights.
-## 0: never
+## Spawned once in every boss room, along with the room's usual enemies. On a big boss floor it is
+## the big boss. It stands on the room's BossSpawnPoint marker (placed by hand, apart from the spawn
+## areas); without one, at a random spot like the others. Empty: no boss enemy
+@export var boss_enemy_scene: PackedScene = preload("res://Scenes/Characters/Enemies/big_guy_brute.tscn")
+## Every this many floors (5: floors 5, 10, 15...) the boss enemy is a big boss: extra scaling,
+## health and size on top of its own. A placeholder for real boss fights. 0: never
 @export var big_boss_every_floors: int = 5
-@export var big_boss_scene: PackedScene = preload("res://Scenes/Characters/Enemies/wild_card_enemy.tscn")
 ## Extra floors of enemy_scaling stacked on the big boss, on top of the floor's own
 @export var big_boss_scaling_stacks: int = 10
 ## Multiplies the big boss's max health after everything else
@@ -66,7 +68,7 @@ enum RoomSize {
 ## Metres per second added to how fast the big boss's attacks travel
 @export var big_boss_attack_velocity: float = 2.0
 ## Whether the boss room's usual enemies spawn alongside the big boss. Off: the big boss is alone
-@export var big_boss_keeps_other_enemies: bool = false
+@export var big_boss_keeps_other_enemies: bool = true
 @export_group("")
 ## How many enemies in this room may hold a combat token at a time. Holders chase the player straight
 ## on (EnemyCombat) instead of circling (EnemyCombatIdle/Pursue). When a holder dies, its token goes
@@ -78,6 +80,8 @@ enum RoomSize {
 
 # Living enemies in the room that can hold a token
 var _token_enemies: Array[Enemy] = []
+# The boss_enemy_scene enemy this room spawned, if any. It always takes a token first
+var _boss_enemy: Enemy
 
 func _ready() -> void:
 	if doors_node != null:
@@ -117,6 +121,7 @@ func _ready() -> void:
 ## Gives combat tokens to the enemies without one that are closest to the player, until
 ## combat_tokens enemies hold one, or every enemy does. Random if there is no player yet.
 ## Elites first: if no elite holds a token, the closest elite without one gets the first free token.
+## The boss enemy (boss_enemy_scene) before anyone: it always holds one, until it dies.
 ## Tokens are never taken from a holder, so this only applies when one is free
 func _hand_out_tokens() -> void:
 	var holders := _token_enemies.filter(func(enemy: Enemy) -> bool: return enemy.has_token).size()
@@ -133,6 +138,9 @@ func _hand_out_tokens() -> void:
 		var elite_index := waiting.find_custom(func(enemy: Enemy) -> bool: return enemy.is_elite)
 		if elite_index > 0:
 			waiting.push_front(waiting.pop_at(elite_index))
+	var boss_index := waiting.find(_boss_enemy) if _boss_enemy != null else -1
+	if boss_index > 0:
+		waiting.push_front(waiting.pop_at(boss_index))
 	for enemy: Enemy in waiting.slice(0, maxi(combat_tokens - holders, 0)):
 		enemy.has_token = true
 
@@ -160,7 +168,8 @@ func _spawn_enemies() -> void:
 		# Fewer regular enemies, many more elites
 		regular_count = roundi(regular_count * boss_regular_share)
 		elite_count = boss_elites_per_floor * floor_number
-	var big_boss := _is_big_boss_room()
+	var is_boss_room := room_data != null and room_data.room_type == RoomData.RoomType.BOSS
+	var big_boss := _is_big_boss_room() and boss_enemy_scene != null
 	if big_boss and not big_boss_keeps_other_enemies:
 		regular_count = 0
 		elite_count = 0
@@ -171,22 +180,29 @@ func _spawn_enemies() -> void:
 	if not elite_extra_enemies.is_empty():
 		for i in elite_count:
 			scenes.append(elite_extra_enemies.pick_random())
-	if big_boss and big_boss_scene != null:
-		scenes.push_front(big_boss_scene)
+	# First, so it is the one made the big boss below
+	if is_boss_room and boss_enemy_scene != null:
+		scenes.push_front(boss_enemy_scene)
+	var boss_marker := get_node_or_null("BossSpawnPoint") as Node3D
 	var taken: Array[Vector3] = []
 	for scene in scenes:
 		var spot: Vector3 = areas.pick_random().random_point()
-		# Another spot if it is too close to an earlier one; after 10 tries the last one is used
-		for attempt in 10:
-			if not taken.any(func(other: Vector3): return other.distance_to(spot) < spawn_spacing):
-				break
-			spot = areas.pick_random().random_point()
+		if is_boss_room and boss_enemy_scene != null and taken.is_empty() and boss_marker != null:
+			spot = boss_marker.global_position
+		else:
+			# Another spot if it is too close to an earlier one; after 10 tries the last one is used
+			for attempt in 10:
+				if not taken.any(func(other: Vector3): return other.distance_to(spot) < spawn_spacing):
+					break
+				spot = areas.pick_random().random_point()
 		taken.append(spot)
 		var enemy := scene.instantiate() as Node3D
 		add_child(enemy)
 		enemy.global_position = spot
-		if big_boss and taken.size() == 1 and enemy is Enemy:
-			_make_big_boss(enemy)
+		if is_boss_room and boss_enemy_scene != null and taken.size() == 1:
+			_boss_enemy = enemy as Enemy
+			if big_boss and _boss_enemy != null:
+				_make_big_boss(_boss_enemy)
 	if room_data and room_data.room_type == RoomData.RoomType.BOSS:
 		AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.BOSS_SPAWN)
 		return

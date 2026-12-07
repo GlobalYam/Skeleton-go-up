@@ -140,13 +140,16 @@ unique boss character.
 +0.25 move speed per floor after the first. `BaseRoom` adds it to authored and
 spawned enemies.
 
-**Big boss placeholder (every 5th floor).** On floors 5, 10, 15… the boss room
-spawns one **big boss** instead of its usual enemies: a wild-card lil guy (random
-enemy-allowed hat and weapon) with 10 extra stacks of `enemy_scaling`, ×10 max
-health, ×2 body size, ×2 attack size, +50 % attack speed and +2 attack velocity,
-marked elite. Every number is an export in the `BaseRoom` Boss room group
-(`big_boss_*`); `big_boss_keeps_other_enemies` keeps the usual spawns as well and
-is off by default. Authored gargoyles in the scene still appear. In debug mode
+**Boss enemy and big boss (since 2026-12-07).** Every boss room also spawns one
+**Big Guy brute** (`BaseRoom.boss_enemy_scene`) along with its usual enemies. It
+stands on the room's `BossSpawnPoint` marker, placed by hand apart from the spawn
+areas (in `01_boss_room` between the two pillars nearest the exit door); a boss
+room without the marker puts it at a random spawn-area spot. On
+floors 5, 10, 15… that Big Guy is the **big boss**: 10 extra stacks of
+`enemy_scaling`, ×10 max health, ×2 body size, ×2 attack size, +50 % attack speed
+and +2 attack velocity, on top of its own stats. Every number is an export in the
+`BaseRoom` Boss room group (`big_boss_*`); `big_boss_keeps_other_enemies` is on,
+so the usual enemies spawn with it. The wild card was the big boss before. Authored gargoyles in the scene still appear. In debug mode
 its health shows above its head (`Enemy.show_debug_health`). To test it, open the
 room picker (`L` in the debug menu), press **Floor +1** until the header says
 floor 5, and load the boss room. It is a stand-in for real boss fights and plays

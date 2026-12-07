@@ -39,8 +39,13 @@ is a scaled wild card.
 | Knight loadout | `Resources/Characters/Enemy/Loadouts/knight_loadout.tres` (Sword, a random knight helmet) | `knight_enemy.tscn`'s `EnemyEquipment` |
 | Rogue body | `Scenes/Characters/Enemies/rogue_enemy.tscn` (inherits the lil guy) | Spawned by `BaseRoom` from `spawn_enemies` |
 | Rogue loadout | `Resources/Characters/Enemy/Loadouts/rogue_loadout.tres` (Dagger, Scythian hat) | `rogue_enemy.tscn`'s `EnemyEquipment` |
-| Wild card body | `Scenes/Characters/Enemies/wild_card_enemy.tscn` (inherits the lil guy) | The every-fifth-floor big boss (`BaseRoom.big_boss_scene`) |
+| Wild card body | `Scenes/Characters/Enemies/wild_card_enemy.tscn` (inherits the lil guy) | Not spawned in runs (the gallery has a stand and a re-roll); was the big boss until 2026-12-07 |
 | Wild card loadout | `Resources/Characters/Enemy/Loadouts/wild_card_loadout.tres` (`wild_card = true`: random allowed head item, random allowed weapon, random tint) | `wild_card_enemy.tscn`'s `EnemyEquipment` |
+| Big guy body | `Scenes/Characters/Enemies/big_guy_enemy.tscn` (the lil guy's setup with the Big Guy model, 1.6 × 3.2 m collision, never retreats) | Base for Big Guy variants; not spawned directly |
+| Big guy model | `Scenes/Characters/Enemies/Asset-Scenes/bigGuy.tscn` (`BigGuy.glb` + `AnimationTree`; `WeaponPoint` on the `BigGuy_Weapon` bone, set so the player's hand placement of a weapon fits the grip) | `big_guy_enemy.tscn` |
+| Big guy stats | `Resources/Characters/Enemy/big_guy_stats.tres` (120 health, speed 4, stance 25) | `big_guy_enemy.tscn` |
+| Big guy brute | `Scenes/Characters/Enemies/big_guy_brute.tscn` (the main variant, elite; `weapon_sound` `HIT_1`, `hit.wav`, at the slam) with `Resources/Characters/Enemy/Loadouts/big_guy_brute_loadout.tres` | Once in every boss room (`BaseRoom.boss_enemy_scene`); the big boss on every fifth floor |
+| Big guy morningstar | `Resources/Characters/Enemy/Weapons/big_guy_morningstar_item.tres` (enemy-only: outside `Resources/Items`, so it never drops or sells) and `Resources/Weapons/big_guy_morningstar_weapon.tres`: overhand slam (`SlamAttack`, strike frame 45), 10 damage, a 9 × 9 m ring (`damage_aura_frames`) 2 m in front, 1.0 s windup, 1.6 s recovery | `big_guy_brute_loadout.tres` |
 | Ghost body | `Scenes/Characters/Enemies/ghost_enemy.tscn` | Additional enemy in elite rooms |
 | Ghost model | `Scenes/Characters/Enemies/Asset-Scenes/ghost.tscn` | `ghost_enemy.tscn` |
 | Ghost stats and weapon | `Resources/Characters/Enemy/ghost_stats.tres`, `Resources/Weapons/unarmed/ghost_unarmed.tres` | `ghost_enemy.tscn` |
@@ -181,6 +186,7 @@ not their health. The resource is never written to.
 | `@export var counts_toward_room_clear: bool` | Whether `BaseRoom` waits for this enemy's `killed` signal; defaults to `true` |
 | `@export var despawn_when_room_cleared: bool` | If not counted, whether `BaseRoom` removes it on clear; defaults to `false` |
 | `@export var is_elite: bool` | Gets the first free combat token when an elite has none; ghosts, walking gargoyles and the big boss set it |
+| `windup_sound`, `weapon_sound`, `death_sound`, `sound_volume_db` (Audio group) | Sounds at windup start, when the attack comes out, and on death; `sound_volume_db` is added to all three (the boss room's pillar gargoyles use −20) |
 | `@export var show_debug_health: bool` | Shows current / max health above the enemy while the debug menu is open; the big boss sets it |
 | `@export var bravery`, `too_close_share` | Retreat chance and the "too close" fraction of reach; see [Retreat](#retreat) |
 | `has_token` | Whether this enemy holds one of its room's combat tokens, see [Combat idle](#combat-idle) |
@@ -335,7 +341,9 @@ Each physics frame it stops, looks for the player if it has none yet, and then:
 - when the timer runs out, goes to `EnemyCombatPursue`.
 
 `BaseRoom` hands out `combat_tokens` (2 by default) deferred, closest to the
-player first, with at least one elite holding one if an elite is present. A token
+player first, with at least one elite holding one if an elite is present. In a
+boss room the Big Guy (`boss_enemy_scene`) always takes one first and keeps it
+until it dies, so one token is left for the rest. A token
 holder chases directly; the rest circle. When a holder dies its token goes to
 another enemy.
 

@@ -25,3 +25,4 @@ attack_velocity = 2.0
 windup_time = 0.7
 recovery_time = 0.8
 strategies = Array[ExtResource("2_attack")]([SubResource("Crit_on_bleeding"), SubResource("Bleed_on_hit")])
+attack_sound = 15

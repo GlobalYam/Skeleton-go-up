@@ -60,6 +60,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 3.1711984, 14, 2.413, 0)
 [node name="EnemySpawnArea3" parent="." unique_id=955636346 instance=ExtResource("2_gbvvc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.715064, 0.3245182, 2.413, -4.271311)
 
+[node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=1339685241]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1, -12)
+gizmo_extents = 2.0
+
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.8952)
 
@@ -87,6 +91,7 @@ attack_interval = 4.0
 turn_speed = 100.0
 counts_toward_room_clear = false
 despawn_when_room_cleared = true
+sound_volume_db = -20.0
 
 [node name="pillar_05" parent="_Meshes/_setdressing" unique_id=1888998666 instance=ExtResource("3_wipix")]
 transform = Transform3D(-1.09278496e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, -1.09278496e-07, 7, 1, 0)
@@ -105,6 +110,7 @@ attack_interval = 2.0
 turn_speed = 100.0
 counts_toward_room_clear = false
 despawn_when_room_cleared = true
+sound_volume_db = -20.0
 
 [node name="torch" parent="_Meshes/_setdressing/pillar_04" unique_id=2138142190 instance=ExtResource("3_k4ukw")]
 transform = Transform3D(-2.1855698e-07, 0.25881913, 0.9659259, -1.4210855e-15, 0.9659259, -0.25881913, -1.0000002, -5.656672e-08, -2.111098e-07, 0.41274834, 1.2, 2.3841858e-07)
@@ -120,6 +126,7 @@ attack_interval = 1.0
 turn_speed = 100.0
 counts_toward_room_clear = false
 despawn_when_room_cleared = true
+sound_volume_db = -20.0
 
 [node name="torch" parent="_Meshes/_setdressing/pillar_03" unique_id=423591546 instance=ExtResource("3_k4ukw")]
 transform = Transform3D(-4.3711392e-08, 0.25881907, 0.9659258, 0, 0.9659258, -0.25881907, -1, -1.131334e-08, -4.222196e-08, 0.40719676, 1.2, 0)
@@ -144,6 +151,7 @@ attack_interval = 4.0
 turn_speed = 100.0
 counts_toward_room_clear = false
 despawn_when_room_cleared = true
+sound_volume_db = -20.0
 
 [node name="stair" parent="_Meshes/_setdressing" unique_id=2101410682 instance=ExtResource("5_7rp6n")]
 transform = Transform3D(-0.39081886, 0, 1.4743493e-07, 0, 1.5546217, 0, -3.4166472e-08, 0, -1.6864591, 0, 2.4237227, -28.89027)

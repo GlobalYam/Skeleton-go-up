@@ -567,8 +567,9 @@ walking gargoyle). Selected scenes also contain authored gargoyles; see
 [Enemies](enemies.md).
 
 Boss rooms use `boss_regular_share = 0.5` and
-`boss_elites_per_floor = 4`. Every fifth floor they replace the usual spawns
-with the big boss placeholder unless `big_boss_keeps_other_enemies` is on.
+`boss_elites_per_floor = 4`, plus one Big Guy brute (`boss_enemy_scene`). Every
+fifth floor the Big Guy is made the big boss; the usual spawns stay unless
+`big_boss_keeps_other_enemies` is turned off.
 
 Gargoyle instances expose `counts_toward_room_clear` and
 `despawn_when_room_cleared`. Non-counted gargoyles can remain active after the

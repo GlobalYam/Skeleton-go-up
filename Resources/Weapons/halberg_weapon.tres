@@ -14,3 +14,4 @@ attack_size = Vector2(3, 6)
 attack_distance = 2.0
 attack_velocity = 1.5
 recovery_time = 1.2
+attack_sound = 15

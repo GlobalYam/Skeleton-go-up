@@ -7,9 +7,10 @@
 script = ExtResource("1_1j1of")
 id = "dagger_weapon"
 weapon_name = "Dagger"
-windup_time = 0.4
 strength_scaling = 0.25
 attack_size = Vector2(2, 2)
 attack_distance = 2.0
 attack_velocity = 3.0
+windup_time = 0.4
 recovery_time = 0.2
+attack_sound = 15
