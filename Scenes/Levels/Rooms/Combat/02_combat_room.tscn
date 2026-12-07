@@ -8,6 +8,7 @@
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="3_cdy1y"]
 [ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="6_1yicp"]
 [ext_resource type="PackedScene" uid="uid://gjjcivv14o5q" path="res://Assets/3D/asset_scenes/Environment/rampart_tower.tscn" id="8_7watl"]
+[ext_resource type="PackedScene" uid="uid://ccsn50ud2bwam" path="res://Assets/3D/asset_scenes/weapons/morningstar.tscn" id="8_oc57i"]
 [ext_resource type="PackedScene" uid="uid://cx8cp7fq6044l" path="res://Assets/3D/asset_scenes/Environment/railing.tscn" id="8_vbdj1"]
 [ext_resource type="PackedScene" uid="uid://vg22crq1nnnq" path="res://Assets/3D/asset_scenes/Environment/pillar_02.tscn" id="9_7watl"]
 [ext_resource type="PackedScene" uid="uid://b1t84q32ho1di" path="res://Assets/3D/asset_scenes/Environment/arch.tscn" id="9_acd7l"]
@@ -31,6 +32,9 @@
 [ext_resource type="PackedScene" uid="uid://d3spp5sn5rr01" path="res://Assets/3D/asset_scenes/rocks/rock_09.tscn" id="30_rhb8s"]
 [ext_resource type="PackedScene" uid="uid://cckeefff02qba" path="res://Assets/3D/asset_scenes/rocks/rock_04.tscn" id="31_mkrix"]
 [ext_resource type="PackedScene" uid="uid://bmrwuhhh34ghc" path="res://Assets/3D/asset_scenes/rocks/rock_08.tscn" id="32_4x8ej"]
+[ext_resource type="PackedScene" uid="uid://baobp40ft4fcb" path="res://Assets/3D/asset_scenes/Environment/skeleton_pose_4.tscn" id="34_y3pop"]
+[ext_resource type="PackedScene" uid="uid://fccxcpepu2xj" path="res://Assets/3D/asset_scenes/armor/Hats/hat_knight_R.tscn" id="35_y3pop"]
+[ext_resource type="PackedScene" uid="uid://b0ik8q4slw6fl" path="res://Assets/3D/import/Gear/Weapons/spear.glb" id="36_y5um2"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_to8yd"]
@@ -46,8 +50,9 @@ render_priority = 0
 shader = ExtResource("19_yabpq")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_to8yd"]
-vertices = PackedVector3Array(-2, 0.5, -8.357361, -1.75, 0.5, -7.357361, 7, 0.5, -7.357361, -7, 0.5, -11.607361, 7, 0.5, -36.10736, -7, 0.5, -36.10736, -4.25, 0.5, -0.10736084, -7, 0.5, 2.8926392, -7, 0.5, 24.39264, 7, 0.5, 24.39264)
-polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 5), PackedInt32Array(2, 5, 4), PackedInt32Array(6, 1, 2), PackedInt32Array(6, 2, 7), PackedInt32Array(7, 2, 8), PackedInt32Array(8, 2, 9)]
+vertices = PackedVector3Array(-2.7063274, 0.5, -8.857361, -1.7063274, 0.5, -7.607361, 7.0436726, 0.5, -7.607361, -7.2063274, 0.5, -11.857361, 7.0436726, 0.5, -36.10736, -7.2063274, 0.5, -36.10736, -4.2063274, 0.5, -0.60736084, -3.9563274, 0.5, 0.14263916, -3.2063274, 0.5, 0.14263916, -1.9563274, 0.5, 1.3926392, -1.7063274, 0.5, 3.6426392, 7.0436726, 0.5, 3.6426392, -1.9563274, 0.5, 5.392639, -3.4563274, 0.5, 6.892639, -7.2063274, 0.5, 24.39264, 7.0436726, 0.5, 24.39264, -7.2063274, 0.5, 6.892639)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 5), PackedInt32Array(2, 5, 4), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 1), PackedInt32Array(10, 9, 11), PackedInt32Array(11, 9, 1), PackedInt32Array(11, 1, 2), PackedInt32Array(1, 9, 8), PackedInt32Array(12, 10, 11), PackedInt32Array(12, 11, 13), PackedInt32Array(13, 11, 15), PackedInt32Array(13, 15, 14), PackedInt32Array(14, 16, 13)]
+region_min_size = 19.0
 
 [node name="CombatRoom2" type="Node3D" unique_id=469947491]
 script = ExtResource("1_ocf5r")
@@ -76,10 +81,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 18.65)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.028091, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_gao66")]
-transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 1.9690909, -4, 0.5, -27.355)
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 1.9690909, -4, 0.5, -21.734222)
 
 [node name="EnemySpawnArea2" parent="." unique_id=1299329352 instance=ExtResource("2_gao66")]
-transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 1.9690909, 4, 0.5, -27.355)
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 1.9690909, 4, 0.5, -21.734222)
 
 [node name="Doors" type="Node3D" parent="." unique_id=220642516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -35.38138)
@@ -114,6 +119,83 @@ polygon = PackedVector2Array(-5.622528, -15.575924, -7.049778, 12.691631, 6.2316
 depth = 5.0
 
 [node name="_setdressing" type="Node3D" parent="_Meshes" unique_id=1884781937]
+
+[node name="morningstar" parent="_Meshes/_setdressing" unique_id=939930748 instance=ExtResource("8_oc57i")]
+transform = Transform3D(1.6069089, 5.5373316, 19.28377, -5.669093, -18.431845, 5.765104, 19.24545, -5.8917756, 0.088107824, -10.499412, 16.927372, 8.046311)
+
+[node name="rock_18" parent="_Meshes/_setdressing/morningstar" unique_id=611243668 instance=ExtResource("22_mgx2j")]
+transform = Transform3D(0.037982907, -0.013994032, -0.028808728, -0.019604165, -0.045498602, -0.003745899, -0.025326915, 0.014231034, -0.04030512, 0.0063319653, 0.96497613, 0.109412745)
+
+[node name="rock_19" parent="_Meshes/_setdressing/morningstar" unique_id=1561476096 instance=ExtResource("23_4x8ej")]
+transform = Transform3D(0.01989682, 0.0169398, -0.042256795, -0.0062715183, -0.044656705, -0.02085485, -0.04509171, 0.013685746, -0.01574534, 0.079545826, 0.93864083, 0.1082667)
+
+[node name="rock_20" parent="_Meshes/_setdressing/morningstar" unique_id=654457405 instance=ExtResource("24_40b8x")]
+transform = Transform3D(0.046864014, -0.013994032, 0.0087411795, -0.0104100155, -0.045498602, -0.017028995, 0.012801275, 0.014231034, -0.045848474, -0.08172847, 0.97721195, 0.061960578)
+
+[node name="rock_21" parent="_Meshes/_setdressing/morningstar" unique_id=1266397444 instance=ExtResource("25_oc57i")]
+transform = Transform3D(0.02440901, -0.0072974935, -0.0047124345, -0.008304582, -0.02372624, -0.006273737, -0.0025484043, 0.0074210837, -0.024691973, -0.059785523, 0.9563286, 0.09689695)
+
+[node name="rock_22" parent="_Meshes/_setdressing/morningstar" unique_id=1348001341 instance=ExtResource("26_cd0pw")]
+transform = Transform3D(-0.031161368, -0.011969941, -0.022484517, 0.0023223585, -0.038917705, 0.016882703, -0.023217512, 0.012172664, 0.0318663, 0.12175256, 0.90661573, 0.06218958)
+
+[node name="rock_23" parent="_Meshes/_setdressing/morningstar" unique_id=1623913325 instance=ExtResource("27_y3pop")]
+transform = Transform3D(0.02524389, -0.008242788, -0.01229764, -0.010898347, -0.026799664, -0.004408394, -0.010020057, 0.008382387, -0.026187092, 0.119632006, 0.860581, -0.079631776)
+
+[node name="rock_24" parent="_Meshes/_setdressing/morningstar" unique_id=1720085804 instance=ExtResource("28_x3u1y")]
+transform = Transform3D(0.006972148, -0.013994032, -0.047159657, -0.01662536, -0.045498602, 0.011043214, -0.046297565, 0.014231034, -0.011067571, 0.13796544, 0.8763789, -0.0154263675)
+
+[node name="rubble" type="Node3D" parent="_Meshes/_setdressing" unique_id=1668344351]
+
+[node name="rock_10" parent="_Meshes/_setdressing/rubble" unique_id=2026263014 instance=ExtResource("22_mgx2j")]
+transform = Transform3D(0.896858, 0, -0.4423186, 0, 1, 0, 0.4423186, 0, 0.896858, -5.973668, -0.2640381, -10.332332)
+
+[node name="rock_01" parent="_Meshes/_setdressing/rubble" unique_id=978490533 instance=ExtResource("23_4x8ej")]
+transform = Transform3D(0.50701904, 0.58222353, -0.6355686, -0.25715962, 0.80597186, 0.53317755, 0.822679, -0.10688855, 0.55836743, -5.0273438, -0.20029366, -9.792085)
+
+[node name="rock_07" parent="_Meshes/_setdressing/rubble" unique_id=865716715 instance=ExtResource("24_40b8x")]
+transform = Transform3D(0.9304644, 0, 0.3663824, 0, 1, 0, -0.3663824, 0, 0.9304644, -7.395913, -0.2639103, -11.526999)
+
+[node name="rock_02" parent="_Meshes/_setdressing/rubble" unique_id=2078973161 instance=ExtResource("25_oc57i")]
+transform = Transform3D(0.52147186, 0, 0, 0, 0.52147186, 0, 0, 0, 0.52147186, -7.565516, 0.1980235, -11.293871)
+
+[node name="rock_11" parent="_Meshes/_setdressing/rubble" unique_id=1907280206 instance=ExtResource("26_cd0pw")]
+transform = Transform3D(-0.5599081, 0, -0.59836227, 0, 0.8553603, 0, 0.54811954, 0, -0.61123145, -3.7170858, -0.11492473, -9.193885)
+
+[node name="rock_12" parent="_Meshes/_setdressing/rubble" unique_id=403701104 instance=ExtResource("27_y3pop")]
+transform = Transform3D(0.56882864, 0, -0.15290686, 0, 0.5890217, 0, 0.15290686, 0, 0.56882864, -2.295217, -0.07201278, -6.664044)
+
+[node name="rock_05" parent="_Meshes/_setdressing/rubble" unique_id=438662318 instance=ExtResource("28_x3u1y")]
+transform = Transform3D(0.33112258, 0, -0.9435877, 0, 1, 0, 0.9435877, 0, 0.33112258, -2.3235652, -0.09698081, -8.279871)
+
+[node name="rock_03" parent="_Meshes/_setdressing/rubble" unique_id=1640022664 instance=ExtResource("25_oc57i")]
+transform = Transform3D(0.6315323, 0, 0, 0, 0.6315323, 0, 0, 0, 0.6315323, -2.4038544, -0.07787067, -8.763524)
+
+[node name="rock_06" parent="_Meshes/_setdressing/rubble" unique_id=1168072829 instance=ExtResource("29_y5um2")]
+transform = Transform3D(-0.090068586, 4.3533724e-08, 0.99593556, -4.3533724e-08, 1, -4.764841e-08, -0.99593556, -4.764841e-08, -0.090068586, -2.6893284, -0.021272302, -4.990378)
+
+[node name="rock_09" parent="_Meshes/_setdressing/rubble" unique_id=1626769014 instance=ExtResource("30_rhb8s")]
+transform = Transform3D(0.37290272, -0.17535833, 0.409383, 0.1180864, 0.55376065, 0.12963852, -0.4294189, 0, 0.39115322, -3.4852529, -0.89801025, -8.4484215)
+
+[node name="rock_08" parent="_Meshes/_setdressing/rubble" unique_id=2059793682 instance=ExtResource("28_x3u1y")]
+transform = Transform3D(1.1197774, -0.6732938, 0.3279281, 0.5671437, 1.147616, 0.4196291, -0.4890905, -0.2107507, 1.2373915, -7.313477, -0.12530112, 3.1460452)
+
+[node name="rock_13" parent="_Meshes/_setdressing/rubble" unique_id=1829120189 instance=ExtResource("26_cd0pw")]
+transform = Transform3D(0.117823854, 0, -0.7214684, 0, 0.73102605, 0, 0.7214684, 0, 0.117823854, -6.013382, -0.20525676, 2.008977)
+
+[node name="rock_14" parent="_Meshes/_setdressing/rubble" unique_id=587413867 instance=ExtResource("24_40b8x")]
+transform = Transform3D(0.64819276, 0, -0.7614763, 0, 1, 0, 0.7614763, 0, 0.64819276, -3.807767, -0.04912758, -1.4780848)
+
+[node name="rock_04" parent="_Meshes/_setdressing/rubble" unique_id=492362972 instance=ExtResource("31_mkrix")]
+transform = Transform3D(1.1617401, 0, -0.6965489, 0, 1.2922188, 0, 0.5658527, 0, 1.4300697, -3.2026277, 0.12934, -3.3050835)
+
+[node name="rock_15" parent="_Meshes/_setdressing/rubble" unique_id=2016454972 instance=ExtResource("28_x3u1y")]
+transform = Transform3D(0.5772824, -0.07237391, 0, 0.07237391, 0.5772824, 0, 0, 0, 0.5818015, -4.5209827, 0.0051920414, -0.33745173)
+
+[node name="rock_16" parent="_Meshes/_setdressing/rubble" unique_id=615737408 instance=ExtResource("32_4x8ej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1371145, -0.19636393, 0.5521695)
+
+[node name="rock_17" parent="_Meshes/_setdressing/rubble" unique_id=1909570583 instance=ExtResource("29_y5um2")]
+transform = Transform3D(0.85225534, -0.45285636, 0.2618816, 0.29044816, -0.0067347735, -0.9568671, 0.43508714, 0.89155823, 0.12579156, -4.5701647, -1.1195006, -9.617106)
 
 [node name="railing_r" parent="_Meshes/_setdressing" unique_id=860056090 instance=ExtResource("8_vbdj1")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 8, 0, -32.484)
@@ -599,10 +681,39 @@ visible = false
 [node name="skeleton_pose3" parent="_Meshes/_background" unique_id=1171161043 instance=ExtResource("21_yabpq")]
 transform = Transform3D(17.780466, -2.2887192, 22.703787, 1.2407296, 28.836782, 1.9352974, -22.785099, -0.21574797, 17.822397, -28.011679, -25.448427, -11.297633)
 
+[node name="pillar_02" parent="_Meshes/_background" unique_id=1653072168 instance=ExtResource("9_7watl")]
+transform = Transform3D(-1.7484555e-07, 0, 4, 0, 5, 0, -4, 0, -1.7484555e-07, 9.43, -21.156, -19.856)
+
+[node name="skeleton_pose4" parent="_Meshes/_background/pillar_02" unique_id=1038228150 instance=ExtResource("34_y3pop")]
+transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1, 0, 1.25, 0, -5.4639237e-08, 0, 4.142, 0.07)
+
+[node name="knighthelm" parent="_Meshes/_background/pillar_02/skeleton_pose4" unique_id=1327412599 instance=ExtResource("35_y3pop")]
+
+[node name="spear2" parent="_Meshes/_background/pillar_02/skeleton_pose4" unique_id=2142917465 instance=ExtResource("36_y5um2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010735154, 0, 0.29600024)
+
+[node name="pillar_03" parent="_Meshes/_background" unique_id=121710460 instance=ExtResource("9_7watl")]
+transform = Transform3D(-1.7484555e-07, 0, -4, 0, 5, 0, 4, 0, -1.7484555e-07, -9.43, -21.156, -19.856)
+
+[node name="skeleton_pose4" parent="_Meshes/_background/pillar_03" unique_id=676710426 instance=ExtResource("34_y3pop")]
+transform = Transform3D(-5.4639237e-08, 0, 1.25, 0, 1, 0, -1.25, 0, -5.4639237e-08, 0, 4.142, 0.06999993)
+
+[node name="knighthelm" parent="_Meshes/_background/pillar_03/skeleton_pose4" unique_id=2340936 instance=ExtResource("35_y3pop")]
+
+[node name="spear2" parent="_Meshes/_background/pillar_03/skeleton_pose4" unique_id=2128341587 instance=ExtResource("36_y5um2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0071054697, 0, 0.29600024)
+
 [node name="_Collission" type="Node3D" parent="." unique_id=1234193399]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="_Collission" unique_id=1900396550]
 navigation_mesh = SubResource("NavigationMesh_to8yd")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="_Collission/NavigationRegion3D" unique_id=704024341]
+transform = Transform3D(6.246472, 0, 0, 0, 6.246472, 0, 0, 0, 6.246472, -5.3330913, 1.7470601, 3.4805136)
+visible = false
+use_collision = true
+height = 0.68774414
+sides = 12
 
 [node name="bridge" type="CSGBox3D" parent="_Collission/NavigationRegion3D" unique_id=1985151051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -5.8036804)
@@ -637,54 +748,3 @@ size = Vector3(22.946228, 6.421753, 1)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.029001, 0, -49.1829)
 use_collision = true
 size = Vector3(24.35611, 6.421753, 1)
-
-[node name="rock_10" parent="." unique_id=611243668 instance=ExtResource("22_mgx2j")]
-transform = Transform3D(0.896858, 0, -0.4423186, 0, 1, 0, 0.4423186, 0, 0.896858, -5.973668, -0.2640381, -10.332332)
-
-[node name="rock_01" parent="." unique_id=1561476096 instance=ExtResource("23_4x8ej")]
-transform = Transform3D(0.50701904, 0.58222353, -0.6355686, -0.25715962, 0.80597186, 0.53317755, 0.822679, -0.10688855, 0.55836743, -5.0273438, -0.20029366, -9.792085)
-
-[node name="rock_07" parent="." unique_id=654457405 instance=ExtResource("24_40b8x")]
-transform = Transform3D(0.9304644, 0, 0.3663824, 0, 1, 0, -0.3663824, 0, 0.9304644, -7.395913, -0.2639103, -11.526999)
-
-[node name="rock_02" parent="." unique_id=1266397444 instance=ExtResource("25_oc57i")]
-transform = Transform3D(0.52147186, 0, 0, 0, 0.52147186, 0, 0, 0, 0.52147186, -7.565516, 0.1980235, -11.293871)
-
-[node name="rock_11" parent="." unique_id=1348001341 instance=ExtResource("26_cd0pw")]
-transform = Transform3D(-0.5599081, 0, -0.59836227, 0, 0.8553603, 0, 0.54811954, 0, -0.61123145, -3.7170858, -0.11492473, -9.193885)
-
-[node name="rock_12" parent="." unique_id=1623913325 instance=ExtResource("27_y3pop")]
-transform = Transform3D(0.56882864, 0, -0.15290686, 0, 0.5890217, 0, 0.15290686, 0, 0.56882864, -2.295217, -0.07201278, -6.664044)
-
-[node name="rock_05" parent="." unique_id=1720085804 instance=ExtResource("28_x3u1y")]
-transform = Transform3D(0.33112258, 0, -0.9435877, 0, 1, 0, 0.9435877, 0, 0.33112258, -2.3235652, -0.09698081, -8.279871)
-
-[node name="rock_03" parent="." unique_id=1640022664 instance=ExtResource("25_oc57i")]
-transform = Transform3D(0.6315323, 0, 0, 0, 0.6315323, 0, 0, 0, 0.6315323, -2.4038544, -0.07787067, -8.763524)
-
-[node name="rock_06" parent="." unique_id=1168072829 instance=ExtResource("29_y5um2")]
-transform = Transform3D(-0.090068586, 4.3533724e-08, 0.99593556, -4.3533724e-08, 1, -4.764841e-08, -0.99593556, -4.764841e-08, -0.090068586, -2.6893284, -0.021272302, -4.990378)
-
-[node name="rock_09" parent="." unique_id=1626769014 instance=ExtResource("30_rhb8s")]
-transform = Transform3D(0.37290272, -0.17535833, 0.409383, 0.1180864, 0.55376065, 0.12963852, -0.4294189, 0, 0.39115322, -3.4852529, -0.89801025, -8.4484215)
-
-[node name="rock_08" parent="." unique_id=2059793682 instance=ExtResource("28_x3u1y")]
-transform = Transform3D(1.1197774, -0.6732938, 0.3279281, 0.5671437, 1.147616, 0.4196291, -0.4890905, -0.2107507, 1.2373915, -7.313477, -0.12530112, 3.1460452)
-
-[node name="rock_13" parent="." unique_id=1829120189 instance=ExtResource("26_cd0pw")]
-transform = Transform3D(0.117823854, 0, -0.7214684, 0, 0.73102605, 0, 0.7214684, 0, 0.117823854, -6.013382, -0.20525676, 2.008977)
-
-[node name="rock_14" parent="." unique_id=587413867 instance=ExtResource("24_40b8x")]
-transform = Transform3D(0.64819276, 0, -0.7614763, 0, 1, 0, 0.7614763, 0, 0.64819276, -3.807767, -0.04912758, -1.4780848)
-
-[node name="rock_04" parent="." unique_id=492362972 instance=ExtResource("31_mkrix")]
-transform = Transform3D(1.1617401, 0, -0.6965489, 0, 1.2922188, 0, 0.5658527, 0, 1.4300697, -3.2026277, 0.12934, -3.3050835)
-
-[node name="rock_15" parent="." unique_id=2016454972 instance=ExtResource("28_x3u1y")]
-transform = Transform3D(0.5772824, -0.07237391, 0, 0.07237391, 0.5772824, 0, 0, 0, 0.5818015, -4.5209827, 0.0051920414, -0.33745173)
-
-[node name="rock_16" parent="." unique_id=615737408 instance=ExtResource("32_4x8ej")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1371145, -0.19636393, 0.5521695)
-
-[node name="rock_17" parent="." unique_id=1909570583 instance=ExtResource("29_y5um2")]
-transform = Transform3D(0.85225534, -0.45285636, 0.2618816, 0.29044816, -0.0067347735, -0.9568671, 0.43508714, 0.89155823, 0.12579156, -4.5701647, -1.1195006, -9.617106)

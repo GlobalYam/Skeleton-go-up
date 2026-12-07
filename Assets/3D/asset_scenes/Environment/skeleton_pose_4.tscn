@@ -1,12 +1,23 @@
 [gd_scene format=3 uid="uid://baobp40ft4fcb"]
 
 [ext_resource type="PackedScene" uid="uid://djygmndchcd85" path="res://Assets/3D/import/Environment/bone_assets/skeleton_pose4.fbx" id="1_qkktn"]
-[ext_resource type="Material" uid="uid://bkcjyo7dgdrt6" path="res://Assets/Materials/Environment_Master.tres" id="2_p6fka"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_p6fka"]
+[ext_resource type="Texture2D" uid="uid://bqcql4cwg1efo" path="res://Assets/Skeleton/SkellyStatue_BaseColor.png" id="3_33wmd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_33wmd"]
+render_priority = 0
+shader = ExtResource("2_p6fka")
+shader_parameter/albedo_texture = ExtResource("3_33wmd")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rddy0"]
+render_priority = 0
+shader = ExtResource("2_p6fka")
+shader_parameter/albedo_texture = ExtResource("3_33wmd")
 
 [node name="skeleton_pose4" unique_id=1038228150 instance=ExtResource("1_qkktn")]
 
 [node name="Skelepro" parent="." index="0" unique_id=2066845993]
-material_override = ExtResource("2_p6fka")
+surface_material_override/0 = SubResource("ShaderMaterial_33wmd")
 
 [node name="Skelepro_001" parent="." index="1" unique_id=1657025161]
-material_override = ExtResource("2_p6fka")
+surface_material_override/0 = SubResource("ShaderMaterial_rddy0")
