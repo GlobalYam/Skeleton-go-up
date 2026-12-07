@@ -472,7 +472,7 @@ not a new roll.
 Use this to verify the current save path:
 
 1. Delete `user://save_slot_1.tres` (or rename it).
-2. Start the game and confirm the HUD shows `Cash: 0`.
+2. Start the game and confirm the HUD shows 0 cash (next to the coin).
 3. Kill an enemy. The HUD must show its reward exactly once.
 4. Reach a treasure room, open its chest, choose an item, and check the stat
    sheet after equipping it.

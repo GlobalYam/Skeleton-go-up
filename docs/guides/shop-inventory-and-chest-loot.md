@@ -2887,7 +2887,7 @@ shop/cash scope; unlimited stock is the simplest correct behavior.
 
 1. Start with cash `0`.
 2. Kill one enemy with a cash reward of `1`.
-3. HUD must show `Cash: 1`.
+3. HUD must show 1 cash (next to the coin).
 4. Kill another; HUD must show `2`. If it shows `3`, the `add_cash()` fix from
    Step 4.1 is missing.
 5. Save/load or die. Cash must remain the same.

@@ -140,9 +140,22 @@ The health bar is built by `hud.gd`; there is no `Health_bar.tscn`,
 
 ### Cash, floor, room, and interaction
 
-- `CashLabel` displays `Cash: %d` from `player.get_cash()`. It refreshes from
+- The three labels sit in the **collapsing panel** (`Scenes/UI/colapsing_hud.tscn`
+  with `Scripts/UI/hud_collapsing_ui.gd`, since 2026-12-07), instanced in `hud.tscn`
+  as `CollapsingHUD` and moved 45 px down so it clears the health bar and 18 px left
+  so its frame lines up with the bar's left edge (x 20). Cash stays on top; floor
+  and room fold away under it. It stays open (`auto_close_delay` 0; above 0 it
+  closes by itself that many seconds after the scene starts), and the `Banner`
+  button under it opens and closes it with the mouse. The banner takes no keyboard or controller focus, and
+  there is no key or button for it yet. A banner click also counts as an attack,
+  because the player reads the attack action directly. The diamond background
+  scrolls (`Scenes/UI/hud_background.gd`). The panel is as wide as its widest line
+  (`fit_to_text()`, run whenever a label's text or the screen size changes), with
+  the same gap after the text as before it (`right_padding` below 0).
+- `CashLabel` displays the cash number (`"       %d"`: the spaces leave room for
+  the panel's coin picture) from `player.get_cash()`. It refreshes from
   `player.cash_changed`, so the HUD keeps no cash value of its own.
-- `FloorLabel` displays `Floor: %d` from `RunManager.current_floor`.
+- `FloorLabel` displays ` Floor: %d` from `RunManager.current_floor`.
 - `RoomLabel` displays `Room: depth/rooms_per_floor`, `Room: Treasure` for a
   treasure room, or `Room: Skelly's Grave` before a run room is loaded. It is a
   depth readout, not a count of rooms entered, so an elite skip can show room 4

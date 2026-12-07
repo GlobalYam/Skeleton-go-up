@@ -5,9 +5,11 @@ extends Control
 @onready var interact_icon: MarginContainer = $InteractIcon
 @onready var interaction_prompt: InteractionPrompt = $InteractionPrompt
 @onready var crosshair: TextureRect = $Crosshair
-@onready var cash_label: Label = $VBoxContainer/CashLabel
-@onready var floor_label: Label = $VBoxContainer/FloorLabel
-@onready var room_label: Label = $VBoxContainer/RoomLabel
+# In the collapsing panel (Scenes/UI/colapsing_hud.tscn, Lappu's): cash on top, floor and room
+# fold away under the banner. The leading spaces leave room for the panel's coin picture
+@onready var cash_label: Label = $CollapsingHUD/Container/Header/CashLabel
+@onready var floor_label: Label = $CollapsingHUD/Container/Header/ExtraRows/FloorLabel
+@onready var room_label: Label = $CollapsingHUD/Container/Header/ExtraRows/RoomLabel
 
 @onready var health_bar_end: TextureRect = %HealthBarEnd
 @onready var health_bar_segments: HBoxContainer = %HealthBarSegments
@@ -99,10 +101,10 @@ func hide_interaction_prompt() -> void:
 	interaction_prompt.hide_prompt()
 
 func update_cash(_amount: int = 0) -> void:
-	cash_label.text = "Cash: %d" % (player.get_cash() if player != null else 0)
+	cash_label.text = "       %d" % (player.get_cash() if player != null else 0)
 
 func update_floor(_amount: int = 0) -> void:
-	floor_label.text = "Floor: %d" % (RunManager.current_floor if player != null else 0)
+	floor_label.text = " Floor: %d" % (RunManager.current_floor if player != null else 0)
 
 ## The room's depth out of the boss depth, such as "Room: 4/10". Depth, not rooms entered: an
 ## elite door skips ahead (RunManager.advance_depth), so room 4 can be the second room of a floor.
@@ -110,11 +112,11 @@ func update_floor(_amount: int = 0) -> void:
 func update_room(_data = null) -> void:
 	var room := RunManager.current_room
 	if room == null:
-		room_label.text = "Room: Skelly's Grave"
+		room_label.text = " Room: Skelly's Grave"
 	elif room.room_type == RoomData.RoomType.TREASURE:
-		room_label.text = "Room: Treasure"
+		room_label.text = " Room: Treasure"
 	else:
-		room_label.text = "Room: %d/%d" % [RunManager.current_depth, RunManager.generation.rooms_per_floor]
+		room_label.text = " Room: %d/%d" % [RunManager.current_depth, RunManager.generation.rooms_per_floor]
 
 ## One segment per HP. The last HP is the rounded end piece. Every normal fill
 ## starts 6 px into its segment, so a filled HP reaches 6 px into the next one.

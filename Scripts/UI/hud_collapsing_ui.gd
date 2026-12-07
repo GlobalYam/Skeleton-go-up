@@ -1,14 +1,17 @@
 extends Container
 
-## Seconds the full HUD stays open after the scene starts. Only happens once.
+## Seconds the full HUD stays open after the scene starts. Only happens once. 0: stays open
 @export var auto_close_delay := 5.0
 ## Seconds the open/close slide takes.
 @export var anim_time := 0.35
+## Space between the widest text and the panel's right edge. Below 0: the same as on the left
+@export var right_padding := -1.0
 
 @onready var handle: Button = %Banner
 @onready var extra_rows: VBoxContainer = %ExtraRows
 @onready var name_label: Label = %CashLabel
 @onready var room_label: Label = %ExtraRows/RoomLabel
+@onready var floor_label: Label = %ExtraRows/FloorLabel
 @onready var frame: Control = $"../frame"
 @onready var mask: Control = $"../mask"
 
@@ -20,6 +23,8 @@ var _closed_shift := 0.0  # how far the panel bottom moves up when closed
 var _frame_open_bottom := 0.0
 var _mask_open_bottom := 0.0
 var _handle_open_y := 0.0
+# How far the mask's right edge sits inside the frame's
+var _mask_inset := 0.0
 
 
 func _ready() -> void:
@@ -33,7 +38,15 @@ func _ready() -> void:
 	# Closed panel ends the same distance under Cash as the open one does under Room.
 	_closed_shift = room_label.get_global_rect().end.y - name_label.get_global_rect().end.y
 
-	get_tree().create_timer(auto_close_delay).timeout.connect(_on_auto_close)
+	# The panel is as wide as its widest line: refit whenever a text changes, or the screen size
+	_mask_inset = frame.get_global_rect().end.x - mask.get_global_rect().end.x
+	for label: Label in [name_label, floor_label, room_label]:
+		label.minimum_size_changed.connect(fit_to_text)
+	(get_parent() as Control).resized.connect(fit_to_text)
+	fit_to_text()
+
+	if auto_close_delay > 0.0:
+		get_tree().create_timer(auto_close_delay).timeout.connect(_on_auto_close)
 
 
 func toggle() -> void:
@@ -57,6 +70,26 @@ func collapse() -> void:
 		return
 	expanded = false
 	_animate(_closed_shift, 0.0)
+
+
+## Sets the panel's right edge so the widest of the three lines fits, with right_padding after it.
+## The left edge stays where the scene puts it
+func fit_to_text() -> void:
+	var widest := 0.0
+	for label: Label in [name_label, floor_label, room_label]:
+		widest = maxf(widest, label.get_combined_minimum_size().x)
+	var padding := right_padding if right_padding >= 0.0 else global_position.x - frame.global_position.x
+	var right := global_position.x + widest + padding
+	_set_right_edge(frame, right)
+	_set_right_edge(mask, right - _mask_inset)
+
+
+## Moves a panel's right edge to global x, leaving its left edge: the right anchor goes to the left
+## one (lower would drag the left anchor with it), so the offset is measured from there
+func _set_right_edge(panel: Control, x: float) -> void:
+	var parent := panel.get_parent() as Control
+	panel.anchor_right = panel.anchor_left
+	panel.offset_right = x - parent.global_position.x - panel.anchor_left * parent.size.x
 
 
 func set_header(item_name: String) -> void:

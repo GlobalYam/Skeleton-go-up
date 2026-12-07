@@ -97,6 +97,7 @@ offset_top = 49.0
 offset_right = 314.0
 offset_bottom = 142.0
 script = ExtResource("7_collapse")
+auto_close_delay = 0.0
 
 [node name="Header" type="VBoxContainer" parent="Container" unique_id=540122350]
 unique_name_in_owner = true
@@ -140,6 +141,7 @@ texture = ExtResource("6_ftkmj")
 [node name="Banner" type="Button" parent="." unique_id=1070660805]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
+focus_mode = 0
 layout_mode = 0
 offset_left = 54.0
 offset_top = 153.0

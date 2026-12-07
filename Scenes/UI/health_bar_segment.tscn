@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3pyssc0pe7qo"]
 
-[ext_resource type="Texture2D" uid="uid://b3ernrudg03ya" path="res://Assets/2D/UI/health_bar/segments.png" id="1_xints"]
-[ext_resource type="Texture2D" uid="uid://cqhrdx76x5k7e" path="res://Assets/2D/UI/health_bar/red.png" id="2_fill"]
+[ext_resource type="Texture2D" uid="uid://yqesx5dcr38v" path="res://Assets/2D/UI/health_bar/segments.png" id="1_xints"]
+[ext_resource type="Texture2D" uid="uid://ddq7eqcrh47q3" path="res://Assets/2D/UI/health_bar/red.png" id="2_fill"]
 
 [node name="HealthBarSegment" type="NinePatchRect" unique_id=67144447]
 anchors_preset = 15
