@@ -5,34 +5,47 @@
 [ext_resource type="Texture2D" uid="uid://dihmlh3qu4r20" path="res://Assets/3D/import/Environment/target_dummy/training_dummy_training_dummy_02_TargetDummy_BaseColor.png" id="3_m53gk"]
 [ext_resource type="Texture2D" uid="uid://depow3fu407uq" path="res://Assets/3D/import/Environment/target_dummy/training_dummy_target_dummy.png" id="4_m53gk"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_m53gk"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ntw1"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_7cp7u")
 shader_parameter/albedo_texture = ExtResource("3_m53gk")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mg7fo"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mjc6x"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_7cp7u")
 shader_parameter/albedo_texture = ExtResource("3_m53gk")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_goe0f"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2cmyt"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_7cp7u")
 shader_parameter/albedo_texture = ExtResource("3_m53gk")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2l80w"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eje4g"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_7cp7u")
 shader_parameter/albedo_texture = ExtResource("3_m53gk")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6sf5y"]
+[sub_resource type="Shader" id="Shader_mjc6x"]
+code = "shader_type spatial;
+// Make the Material Override unique for unique textures ik its so fucked up this engine just weird like that
+// Change between render_mode vertex_lighting and unshaded and nothing for different shading lol
+render_mode cull_disabled, specular_disabled;
+uniform sampler2D albedo_texture : source_color, filter_nearest_mipmap;
+void fragment() {
+    vec4 tex_color = texture(albedo_texture, UV);
+    ALBEDO = tex_color.rgb;
+    ALPHA = tex_color.a;
+    ALPHA_SCISSOR_THRESHOLD = 0.3;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qob05"]
 resource_local_to_scene = true
 render_priority = 0
-shader = ExtResource("2_7cp7u")
+shader = SubResource("Shader_mjc6x")
 shader_parameter/albedo_texture = ExtResource("4_m53gk")
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jpjwl"]
@@ -69,27 +82,27 @@ graph_offset = Vector2(-341, -81)
 
 [node name="training_dummy" unique_id=793531259 instance=ExtResource("1_jpjwl")]
 
-[node name="Skeleton3D" parent="arms_rig" parent_id_path=PackedInt32Array(1187357272) index="0" unique_id=1981163728]
+[node name="Skeleton3D" parent="arms_rig" parent_id_path=PackedInt32Array(1969744975) index="0" unique_id=576232928]
 bones/0/rotation = Quaternion(0.54924995, -0.4975685, -0.49756855, -0.45075014)
 bones/1/rotation = Quaternion(0.56650025, 0.47845197, 0.49257332, -0.4555577)
 
-[node name="arms" parent="arms_rig/Skeleton3D" index="0" unique_id=1939169596]
-surface_material_override/0 = SubResource("ShaderMaterial_m53gk")
+[node name="arms" parent="arms_rig/Skeleton3D" index="0" unique_id=1212306057]
+surface_material_override/0 = SubResource("ShaderMaterial_0ntw1")
 
-[node name="base" parent="." index="1" unique_id=1936059833]
-surface_material_override/0 = SubResource("ShaderMaterial_mg7fo")
+[node name="base" parent="." index="1" unique_id=1926116895]
+surface_material_override/0 = SubResource("ShaderMaterial_mjc6x")
 
-[node name="body" parent="body_rig/Skeleton3D" parent_id_path=PackedInt32Array(1665682652) index="0" unique_id=935762483]
-surface_material_override/0 = SubResource("ShaderMaterial_goe0f")
+[node name="body" parent="body_rig/Skeleton3D" parent_id_path=PackedInt32Array(99075073) index="0" unique_id=47596565]
+surface_material_override/0 = SubResource("ShaderMaterial_2cmyt")
 
-[node name="X" parent="body_rig/Skeleton3D" parent_id_path=PackedInt32Array(1665682652) index="1" unique_id=1040795888]
-surface_material_override/0 = SubResource("ShaderMaterial_2l80w")
+[node name="X" parent="body_rig/Skeleton3D" parent_id_path=PackedInt32Array(99075073) index="1" unique_id=585937796]
+surface_material_override/0 = SubResource("ShaderMaterial_eje4g")
 
-[node name="Skelepro_001" parent="." index="3" unique_id=1130863970]
+[node name="Skelepro_001" parent="." index="3" unique_id=917219010]
 transform = Transform3D(1.1237016, 0, 0, 0, 0.9150561, 0.093492, 0, -0.114129975, 1.1170509, 0, 0.9531628, 0.2099944)
-surface_material_override/0 = SubResource("ShaderMaterial_6sf5y")
+surface_material_override/0 = SubResource("ShaderMaterial_qob05")
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(786699626) index="0" unique_id=1692343451]
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1252806297) index="0" unique_id=1692343451]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")

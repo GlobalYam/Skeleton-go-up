@@ -248,6 +248,7 @@ bind/67/pose = Transform3D(-13.023727, 0.77704144, 99.14535, -0.05223783, 99.996
 
 [node name="shorts" type="Node3D" unique_id=1200728830]
 script = ExtResource("body_shapes")
+thigh_bone_in = 0.62
 
 [node name="shorts2" type="Node3D" parent="." unique_id=1812588548]
 

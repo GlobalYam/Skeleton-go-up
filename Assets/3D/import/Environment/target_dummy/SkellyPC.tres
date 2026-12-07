@@ -5,6 +5,7 @@
 [resource]
 resource_name = "SkellyPC"
 cull_mode = 2
+shading_mode = 2
 diffuse_mode = 3
 albedo_texture = ExtResource("1_nkpvi")
 metallic = 1.0
