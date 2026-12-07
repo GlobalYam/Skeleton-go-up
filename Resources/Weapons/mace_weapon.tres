@@ -18,5 +18,5 @@ attack_distance = 2.0
 attack_velocity = 1.5
 windup_time = 0.9
 recovery_time = 1.5
-strategies = Array[ExtResource("2_d1xfa")]([SubResource("Spikes_on_crit")])
 attack_sound = 15
+strategies = Array[ExtResource("2_d1xfa")]([SubResource("Spikes_on_crit")])

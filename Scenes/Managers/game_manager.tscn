@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://83ug0fxtq3it" path="res://Resources/game_data.tres" id="2_6lden"]
 [ext_resource type="PackedScene" uid="uid://dhinsy1svsdjw" path="res://Scenes/Characters/Player/skellington.tscn" id="3_hqrb7"]
 [ext_resource type="Compositor" uid="uid://bv2sk8q2ul5h1" path="res://Resources/Rendering/pixelate_compositor.tres" id="4_j1mdm"]
-[ext_resource type="Script" path="res://Scripts/Rendering/character_outline.gd" id="9_outline"]
+[ext_resource type="Script" uid="uid://d3vcyo0ihhin1" path="res://Scripts/Rendering/character_outline.gd" id="9_outline"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sxnff"]
 ground_bottom_color = Color(0, 0, 0, 1)
@@ -37,7 +37,7 @@ transform = Transform3D(0.8634371, -0.43687204, 0.2522281, 2.4507012e-08, 0.4999
 visible = false
 shadow_enabled = true
 
-[node name="CharacterOutline" type="Node" parent="."]
+[node name="CharacterOutline" type="Node" parent="." unique_id=1185815486]
 script = ExtResource("9_outline")
 
 [node name="LevelContainer" type="Node3D" parent="." unique_id=1725111567]

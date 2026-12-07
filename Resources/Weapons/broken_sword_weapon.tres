@@ -13,5 +13,5 @@ id = "broken_sword_weapon"
 weapon_name = "Broken Sword"
 strength_scaling = 0.0
 windup_time = 0.6
-strategies = Array[ExtResource("2_lucat")]([SubResource("Fixed_damage")])
 attack_sound = 15
+strategies = Array[ExtResource("2_lucat")]([SubResource("Fixed_damage")])

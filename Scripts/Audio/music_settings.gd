@@ -20,6 +20,7 @@ extends Resource
 ## Example: MENU_MUSIC, BATTLE_MUSIC, VICTORY_MUSIC
 enum TRACK_TYPE {
 	UNASSIGNED_MUSIC_TRACK, # Add new tracks below this line, separated by commas
+	TEST,
 	
 }
 

@@ -55,6 +55,7 @@ func start_new_run() -> void:
 		push_error("RunManager: No COMBAT or ELITE rooms in roompool.")
 		return
 	request_room_change(first)
+	AudioManager.play_music(MusicTrack.TRACK_TYPE.TEST)
 
 ## Debug (DebugRoomPicker): loads a room as the next room without moving depth or floor on. From the
 ## hub it starts a run first, at depth 1 on the floor the picker shows (its Floor buttons change it).
@@ -85,6 +86,7 @@ func end_run() -> void:
 	SaveManager.save_game()
 	_reset_transition_state()
 	get_tree().reload_current_scene()
+	AudioManager.stop_all_music()
 
 ## Ends the run without saving, for quitting to the main menu in the middle of a run. Unlike end_run() it
 ## does not count a cleared boss this run (no new hub reward) and does not reload the scene: the caller
