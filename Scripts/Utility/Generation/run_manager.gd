@@ -50,11 +50,11 @@ func start_new_run() -> void:
 	boss_cleared_this_run = false
 	
 	_reset_transition_state()
-	var start_rooms = _get_rooms_by_type(RoomData.RoomType.COMBAT)
-	if start_rooms.is_empty():
-		push_error("RunManager: No COMBAT rooms in roompool.")
+	var first := _pick_fight_room(RoomData.RoomType.COMBAT, current_floor, current_depth, [])
+	if first == null:
+		push_error("RunManager: No COMBAT or ELITE rooms in roompool.")
 		return
-	request_room_change(start_rooms.pick_random())
+	request_room_change(first)
 
 ## Debug (DebugRoomPicker): loads a room as the next room without moving depth or floor on. From the
 ## hub it starts a run first, at depth 1 on the floor the picker shows (its Floor buttons change it).
@@ -193,16 +193,74 @@ func _post_boss_treasure_choices() -> Array[RoomData]:
 	result.append(data)
 	return result
 
-## One combat room and one elite room, in random door order. Just the combat room if there are no
-## elite rooms
+## One combat door and one elite door, in random order, each with a room sized for the enemies it
+## will get at the depth (and floor) the door leads to. The two doors get different rooms when
+## there are enough
 func _combat_or_elite_choices() -> Array[RoomData]:
 	var result: Array[RoomData] = []
-	for type in [RoomData.RoomType.COMBAT, RoomData.RoomType.ELITE]:
-		var room := _pick_room(type)
+	var taken: Array[PackedScene] = []
+	if current_room != null:
+		taken.append(current_room.room_scene)
+	for type: RoomData.RoomType in [RoomData.RoomType.COMBAT, RoomData.RoomType.ELITE]:
+		var to_floor := current_floor
+		var to_depth := current_depth
+		if next_door_advances_floor:
+			to_floor += 1
+			to_depth = 0
+		to_depth += generation.elite_skip if type == RoomData.RoomType.ELITE else 1
+		var room := _pick_fight_room(type, to_floor, to_depth, taken)
 		if room != null:
 			result.append(room)
+			taken.append(room.room_scene)
 	result.shuffle()
 	return result
+
+## Regular enemies a room spawns: depth x floor. Boss rooms take a share of it
+func regular_enemy_count(floor_number: int, depth: int) -> int:
+	return maxi(0, depth * floor_number)
+
+## Elite enemies an elite room adds on top: at least one, more deeper in a floor and on later floors
+func elite_enemy_count(floor_number: int, depth: int) -> int:
+	return maxi(1, floori(depth / 5.0)) * floor_number
+
+## All the enemies a combat or elite room spawns at that floor and depth
+func enemy_count_for(type: RoomData.RoomType, floor_number: int, depth: int) -> int:
+	var count := regular_enemy_count(floor_number, depth)
+	if type == RoomData.RoomType.ELITE:
+		count += elite_enemy_count(floor_number, depth)
+	return count
+
+## The room size (RoomData.get_room_size()) for that many enemies, from the generation thresholds
+func room_size_for(enemy_count: int) -> int:
+	if enemy_count <= generation.small_room_max_enemies:
+		return 0
+	if enemy_count <= generation.medium_room_max_enemies:
+		return 1
+	return 2
+
+## A room for a combat or elite door, picked by size only from every combat and elite room: their
+## type in the pool only tells the artists which is which. The door's own type decides the rest
+## (depth skip, elite enemies, banners), so the room comes back as a copy with that type.
+## Rooms in `taken` are left out while others fit. With no room of the size, the nearest size
+## that has one. Null if the pool has no combat or elite rooms
+func _pick_fight_room(type: RoomData.RoomType, floor_number: int, depth: int,
+		taken: Array[PackedScene]) -> RoomData:
+	var rooms := room_pool.filter(func(r: RoomData):
+		return r.room_scene != null \
+			and (r.room_type == RoomData.RoomType.COMBAT or r.room_type == RoomData.RoomType.ELITE))
+	if rooms.is_empty():
+		return null
+	var free := rooms.filter(func(r: RoomData): return not taken.has(r.room_scene))
+	if not free.is_empty():
+		rooms = free
+	var size := room_size_for(enemy_count_for(type, floor_number, depth))
+	var nearest := 3
+	for r: RoomData in rooms:
+		nearest = mini(nearest, absi(r.get_room_size() - size))
+	rooms = rooms.filter(func(r: RoomData): return absi(r.get_room_size() - size) == nearest)
+	var room := (rooms.pick_random() as RoomData).duplicate() as RoomData
+	room.room_type = type
+	return room
 
 ## A random room of a type, not the room the player is in now (unless it is the only one), so a
 ## door never leads back into the same room. Null if the pool has none of that type

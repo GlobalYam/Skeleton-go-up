@@ -550,13 +550,16 @@ treasure slot" rule no longer applies. The boss is always at
 
 ### Normal rooms have no random treasure
 
-Every normal slot offers exactly one combat and one elite room (or fewer if the
-room scene has only one door). There is no extra random treasure roll.
+Every normal slot offers exactly one combat and one elite door (or fewer if the
+room scene has only one door). There is no extra random treasure roll. Both doors
+pick from the same pool of every combat and elite room, by the size that fits the
+enemy count behind the door; see
+[Rooms are picked by size](run-generation.md#rooms-are-picked-by-size-since-2026-12-07).
 
 ### Encounter population
 
 Combat, elite, and boss room scenes have `EnemySpawnArea` nodes. `BaseRoom`
-spawns `RunManager.current_depth * RunManager.current_floor` regular enemies
+spawns `RunManager.regular_enemy_count(floor, depth)` = `depth * floor` regular enemies
 (picked from bat, wizard, knight, rogue) in a room with at least one spawn area.
 Elite rooms additionally spawn
 `maxi(1, floori(current_depth / 5.0)) * current_floor` extra enemies (ghost,

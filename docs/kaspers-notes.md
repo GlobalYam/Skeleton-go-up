@@ -73,7 +73,8 @@ the camera. What is missing is the stun window and any i-frames. The
 The game now scales enemy power and encounter size as a run goes on:
 
 - `BaseRoom` spawns `current_depth * current_floor` regular enemies, so count
-  grows with both depth and floor.
+  grows with both depth and floor. Doors pick a room of a size that fits the
+  count (see run-generation.md).
 - `Resources/Run/enemy_scaling.tres` gives every enemy on floors after the first
   +40 % max health, +30 % damage, +5 attack speed, +0.5 attack velocity, and
   +0.25 move speed per floor.

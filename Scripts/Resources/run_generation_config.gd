@@ -27,6 +27,14 @@ extends Resource
 ## Set to 0.0 if the cadence must be exact.
 @export var random_treasure_chance: int = 0
 
+@export_category("Room Sizes")
+## A combat or elite door picks its room by size only, from every combat and elite room: the
+## enemy count the room will get (RunManager.enemy_count_for) chooses the size. Up to this many
+## enemies: a small room
+@export_range(0, 100, 1) var small_room_max_enemies: int = 12
+## Up to this many: a medium room. More: a large room
+@export_range(0, 100, 1) var medium_room_max_enemies: int = 26
+
 @export_category("Room Overrides")
 ## Optional: force a specific boss resource instead of a random BOSS room.
 @export var boss_room_override: RoomData

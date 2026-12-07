@@ -32,7 +32,8 @@ What the doors of a cleared room offer (`RunManager.get_next_choices()`):
 | The final treasure room | **combat** or **elite** on the next floor (depth 1 or 3) |
 
 Treasure rooms only come after the boss. A door never leads back into the room
-the player is in (unless it is the only room of its type). Examples:
+the player is in, and the two doors lead to different rooms (unless the pool is
+too small). Examples:
 
 ```text
 fastest floor 1 (from the hub):   1 → E4 → E7 → B10 → T
@@ -40,7 +41,7 @@ fastest later floor:          T → E3 → E6 → E9 → B10 → T
 all combat:                   T → 1 → 2 → … → 9 → B10 → T
 ```
 
-`C` is a combat room, `E` an elite room, `B` the boss-room resource, and `T` a
+`C` is a combat door, `E` an elite door, `B` the boss-room resource, and `T` a
 post-boss treasure room. The cycle repeats indefinitely; there is no terminal
 win state. The room pool currently loads **18** resources, including the hub and
 the debug-only enemy gallery.
@@ -54,6 +55,43 @@ but that field is unused. Read the `.tres` before testing a schedule.
 `treasure_depths`, `treasure_rooms_per_trigger`, `random_treasure_chance`,
 `combat_room_chance`, and `elite_room_chance`. They are **unused** since
 2026-11-20 and kept only so their values stay in the `.tres`.
+
+## Rooms are picked by size (since 2026-12-07)
+
+Combat and elite doors share **one pool: every COMBAT and ELITE room**. The type
+on a room's `.tres` (and its folder) only tells the artists which room is which;
+a player who only takes elite doors still sees every room. What a door picks is
+decided by size (`RunManager._pick_fight_room`):
+
+1. The door's type and the depth and floor it leads to give the enemy count the
+   room will spawn (`RunManager.enemy_count_for`): regular enemies, plus elite
+   enemies behind an elite door.
+2. The count chooses a size from `RunGenerationConfig`: up to
+   `small_room_max_enemies` (12) a **small** room, up to `medium_room_max_enemies`
+   (26) a **medium** room, more a **large** room. The limits were chosen on
+   2026-12-07 from in-game shots of each room filled with enemies.
+3. A random room of that size (`BaseRoom.room_size` on the scene root, read by
+   `RoomData.get_room_size()`; a room that never set it is medium). If no room
+   has that size, the nearest size that has one.
+
+The door gets a copy of the room's `RoomData` with the **door's** type, so the
+elite door still skips depth, spawns elites and shows the elite banner whatever
+room it leads to. `BaseRoom` spawns with the same count functions, so a room
+always gets the count it was picked for.
+
+With the default thresholds (S small, M medium, L large):
+
+| Floor | Combat door, depth 1 → 9 | Elite door, first depth → 9 |
+| --- | --- | --- |
+| 1 | all S | (4) all S |
+| 2 | S S S S S S M M M | (3) S S S M M M M |
+| 3 | S S S S M M M M L | (3) S M M M M L L |
+| 4 | S S S M M M L L L | (3) M M M L L L L |
+| 5 | S S M M M L L L L | (3) M M L L L L L |
+| 6 | S S M M L L L L L | (3) M L L L L L L |
+
+Floor 1 is small rooms only; medium rooms start on floor 2 and large rooms on
+floor 3. From floor 4 on, elite doors no longer lead to small rooms.
 
 ## Loot and item rolls
 
@@ -82,9 +120,9 @@ item model, see [Inventory](inventory.md#per-instance-random-stats) and
 ## Encounters and room clear
 
 Combat, elite, and boss scenes have `EnemySpawnArea` nodes. `BaseRoom` creates
-`current_depth * current_floor` regular enemies (picked from `spawn_enemies`:
-bat, wizard, knight, rogue) in rooms with spawn areas. Elite rooms add
-`max(1, depth / 5) * floor` elite enemies, each picked from
+`depth * floor` regular enemies (`RunManager.regular_enemy_count`, picked from
+`spawn_enemies`: bat, wizard, knight, rogue) in rooms with spawn areas. Elite
+rooms add `max(1, depth / 5) * floor` elite enemies, each picked from
 `elite_extra_enemies` (ghost, walking gargoyle), so every elite room has at
 least one. An elite door's skip raises depth, so the elite room itself and every
 room after it on that floor spawn more.

@@ -24,10 +24,11 @@ enum RoomSize {
 	LARGE,
 }
 
-## How big this room is. Nothing uses it yet: the challenge budget will, to decide how many
-## enemies the room gets
+## How big this room is. Combat and elite doors pick their room by it, from the number of enemies
+## the room will get (RunManager.room_size_for and the thresholds in RunGenerationConfig)
 @export var room_size: RoomSize = RoomSize.MEDIUM
-## Spawned in the room's EnemySpawnAreas: depth x floor of them, each picked at random from this list
+## Spawned in the room's EnemySpawnAreas: depth x floor of them (RunManager.regular_enemy_count),
+## each picked at random from this list
 @export var spawn_enemies: Array[PackedScene] = [
 		preload("uid://do33to7n4ofmj"),  # bat_enemy.tscn
 		preload("res://Scenes/Characters/Enemies/wizard_enemy.tscn"),
@@ -148,15 +149,17 @@ func _spawn_enemies() -> void:
 	var areas: Array[Node] = find_children("*", "EnemySpawnArea", true, false)
 	if areas.is_empty():
 		return
-	var regular_count := RunManager.current_depth * RunManager.current_floor
+	var floor_number := RunManager.current_floor
+	var depth := RunManager.current_depth
+	# The same counts the door picked this room's size for
+	var regular_count := RunManager.regular_enemy_count(floor_number, depth)
 	var elite_count := 0
 	if room_data and room_data.room_type == RoomData.RoomType.ELITE:
-		# At least one elite enemy, even in an early elite room
-		elite_count = maxi(1, floori(RunManager.current_depth / 5.0)) * RunManager.current_floor
+		elite_count = RunManager.elite_enemy_count(floor_number, depth)
 	elif room_data and room_data.room_type == RoomData.RoomType.BOSS:
 		# Fewer regular enemies, many more elites
 		regular_count = roundi(regular_count * boss_regular_share)
-		elite_count = boss_elites_per_floor * RunManager.current_floor
+		elite_count = boss_elites_per_floor * floor_number
 	var big_boss := _is_big_boss_room()
 	if big_boss and not big_boss_keeps_other_enemies:
 		regular_count = 0

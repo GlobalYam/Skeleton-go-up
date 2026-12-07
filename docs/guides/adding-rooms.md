@@ -440,6 +440,7 @@ bad test run. The run itself is not saved.
 - [ ] Root is `Node3D` with `base_room.gd`.
 - [ ] Direct child `SpawnPoint` on the floor, facing into the room.
 - [ ] Direct child `Doors` with two `door_portal.tscn` instances, sized with the portal's scale.
+- [ ] `room_size` (Small / Medium / Large) set on the root for combat and elite rooms: doors pick rooms by it, from the enemy count. Unset means Medium.
 - [ ] Optional direct child `ItemSpawnMarkers` with one marker per loot item (one for a chest).
 - [ ] Floor and walls have collision.
 - [ ] Every enemy is present before the scene loads and is class `Enemy`.
