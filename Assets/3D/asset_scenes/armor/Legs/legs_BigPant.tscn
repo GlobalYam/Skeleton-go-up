@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dhsfnoafrxmnx" path="res://Assets/3D/import/Gear/Legs/bigpant.glb" id="1_mm81s"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_oxhxy"]
 [ext_resource type="Texture2D" uid="uid://bvh2t3lgimuuy" path="res://Assets/3D/import/Gear/Legs/BigPant_1_BaseColor.png" id="3_u7uek"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ysg08"]
 resource_local_to_scene = true
@@ -11,6 +12,7 @@ shader = ExtResource("2_oxhxy")
 shader_parameter/albedo_texture = ExtResource("3_u7uek")
 
 [node name="bigpant" unique_id=2051140719 instance=ExtResource("1_mm81s")]
+script = ExtResource("body_shapes")
 
 [node name="BigPant" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(290264012) index="0" unique_id=1538952268]
 material_override = SubResource("ShaderMaterial_ysg08")

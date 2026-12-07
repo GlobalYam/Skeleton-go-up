@@ -9,6 +9,8 @@ extends Node
 ##   Each hat above it stands upright on the hat below: its Bottom point on that hat's Top point,
 ##   with its own Bottom and Top straight above each other, whatever angle the head is at
 ## - Main hand, off-hand: the placement in the item's visual profile
+## Worn items and the bottom hat can also squeeze the body with the model's blend shapes
+## (BodyShapes on the item scene's root), so it does not poke through them.
 ## Item scenes are modelled on a copy of Skelly, so they are brought into this skeleton the same
 ## way Skelly.glb brings in its own skeleton. The scale of the player model does not matter
 
@@ -43,6 +45,10 @@ var _head_bone := -1
 ## The player model's up, in skeleton space
 var _upright := Vector3.UP
 var _placeholder_nodes: Array[Node3D] = []
+## The skeleton's own meshes that have blend shapes (the body), found before any item is added
+var _body_meshes: Array[MeshInstance3D] = []
+## The highest value each blend shape is asked for by the items drawn this refresh
+var _shape_weights: Dictionary[StringName, float] = {}
 var _last_inventory: InventoryManager
 
 func _ready() -> void:
@@ -63,6 +69,11 @@ func _ready() -> void:
 	if model_root != null:
 		_upright = (transform_in(_skeleton, model_root).basis.inverse() * Vector3.UP).normalized()
 	_skeleton.skeleton_updated.connect(_stand_hats_upright)
+
+	for child in _skeleton.get_children():
+		var mesh := child as MeshInstance3D
+		if mesh != null and mesh.mesh != null and mesh.mesh.get_blend_shape_count() > 0:
+			_body_meshes.append(mesh)
 
 	for node in _skeleton.find_children("*", "Node3D", true, false):
 		if node.is_in_group("equipment_placeholder"):
@@ -86,8 +97,10 @@ func refresh_from_inventory(inventory: InventoryManager) -> void:
 	_last_inventory = inventory
 	_clear_visuals()
 	_update_placeholder_visibility()
+	_shape_weights.clear()
 	if not live_visuals_enabled or inventory == null or _skeleton == null:
 		_keep_hats(0)
+		_apply_body_shapes()
 		return
 
 	for slot: EquipmentSlot.Type in inventory.equipment:
@@ -98,6 +111,10 @@ func refresh_from_inventory(inventory: InventoryManager) -> void:
 			continue
 		_spawn_item(item, slot)
 	_refresh_hats(inventory.hats)
+	# Only the bottom hat touches the head; the hats stacked on it do not squeeze the body
+	if not _hat_visuals.is_empty():
+		_take_body_shapes(_hat_visuals[0])
+	_apply_body_shapes()
 
 func _spawn_item(item: InventoryItem, slot: EquipmentSlot.Type) -> void:
 	var data := item.data as EquipmentData
@@ -123,6 +140,7 @@ func _add_worn(scene: PackedScene, data: EquipmentData, slot: EquipmentSlot.Type
 	var visual := _instantiate_cosmetic(scene)
 	if visual == null:
 		return
+	_take_body_shapes(visual)
 
 	var has_rigid_mesh := false
 	for node in visual.find_children("*", "MeshInstance3D", true, false):
@@ -220,6 +238,25 @@ func _stand_hats_upright() -> void:
 		var placed := Transform3D(upright, top - upright * _hat_bottoms[i])
 		_hat_visuals[i].transform = placed
 		below = placed
+
+## Adds an item scene's BodyShapes sliders to this refresh, keeping the highest value per shape
+func _take_body_shapes(visual: Node3D) -> void:
+	var shapes := visual as BodyShapes
+	if shapes == null:
+		return
+	for shape: StringName in BodyShapes.SHAPES:
+		var weight: float = shapes.get(BodyShapes.SHAPES[shape])
+		_shape_weights[shape] = maxf(_shape_weights.get(shape, 0.0), weight)
+
+## Sets every blend shape on the body: what the drawn items asked for, the rest back to 0
+func _apply_body_shapes() -> void:
+	for body in _body_meshes:
+		if not is_instance_valid(body):
+			continue
+		for shape: StringName in BodyShapes.SHAPES:
+			var index := body.find_blend_shape_by_name(shape)
+			if index >= 0:
+				body.set_blend_shape_value(index, _shape_weights.get(shape, 0.0))
 
 ## Held items keep their hand-tuned placements from the visual profile
 func _add_held(scene: PackedScene, data: EquipmentData, slot: EquipmentSlot.Type) -> void:

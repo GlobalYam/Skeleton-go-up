@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cjul2l8ecpu33" path="res://Assets/3D/import/Gear/Hats/hat_pirate.glb" id="1_53yfs"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_w2odk"]
 [ext_resource type="Texture2D" uid="uid://bl0r6ugsoq6j2" path="res://Assets/3D/import/Gear/Hats/hat_pirate_hat_pirate_c.png" id="3_us7gw"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vorao"]
 resource_local_to_scene = true
@@ -11,6 +12,7 @@ shader = ExtResource("2_w2odk")
 shader_parameter/albedo_texture = ExtResource("3_us7gw")
 
 [node name="hat_pirate2" unique_id=414970907 instance=ExtResource("1_53yfs")]
+script = ExtResource("body_shapes")
 
 [node name="hat_pirate" parent="." index="0" unique_id=1932670164]
 material_override = SubResource("ShaderMaterial_vorao")

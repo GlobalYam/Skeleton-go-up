@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ddr1vhwpmhi7b" path="res://Assets/3D/import/Gear/Shoes/jordans.glb" id="1_0wkpf"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_utim7"]
 [ext_resource type="Texture2D" uid="uid://cmnukxf5fltmb" path="res://Assets/3D/import/Gear/Shoes/jordans_Jordans_BaseColor.png" id="3_ptvea"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_utim7"]
 resource_local_to_scene = true
@@ -11,6 +12,7 @@ shader = ExtResource("2_utim7")
 shader_parameter/albedo_texture = ExtResource("3_ptvea")
 
 [node name="jordans2" unique_id=1219722440 instance=ExtResource("1_0wkpf")]
+script = ExtResource("body_shapes")
 
 [node name="jordans" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(454094397) index="0" unique_id=1035365384]
 material_override = SubResource("ShaderMaterial_utim7")

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ds75lxmypmier" path="res://Assets/3D/import/Gear/Chest/shirt_plain.glb" id="1_eh4f4"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_jem2t"]
 [ext_resource type="Texture2D" uid="uid://bl02ulub3iado" path="res://Assets/3D/import/Gear/Chest/shirt_plain_Shirt_plain_BaseColor.png" id="3_sg1sr"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4f01w"]
 resource_local_to_scene = true
@@ -11,6 +12,7 @@ shader = ExtResource("2_jem2t")
 shader_parameter/albedo_texture = ExtResource("3_sg1sr")
 
 [node name="shirt_plain" unique_id=1823007578 instance=ExtResource("1_eh4f4")]
+script = ExtResource("body_shapes")
 
 [node name="Shirt_plain" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(361079560) index="0" unique_id=1816010419]
 material_override = SubResource("ShaderMaterial_4f01w")

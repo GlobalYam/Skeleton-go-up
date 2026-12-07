@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d34mu0f5rslip" path="res://Assets/3D/import/Gear/Hats/crown.glb" id="1_om0ft"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_lqob5"]
 [ext_resource type="Texture2D" uid="uid://33bbnenrq3b" path="res://Assets/3D/import/Gear/Hats/crown_Crown_BaseColor.png" id="3_pinf8"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3diav"]
 resource_local_to_scene = true
@@ -11,6 +12,7 @@ shader = ExtResource("2_lqob5")
 shader_parameter/albedo_texture = ExtResource("3_pinf8")
 
 [node name="crown2" unique_id=837231945 instance=ExtResource("1_om0ft")]
+script = ExtResource("body_shapes")
 
 [node name="crown" parent="." index="0" unique_id=138224309]
 material_override = SubResource("ShaderMaterial_3diav")

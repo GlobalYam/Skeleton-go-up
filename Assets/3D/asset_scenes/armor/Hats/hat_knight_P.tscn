@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_4xb64"]
 [ext_resource type="Texture2D" uid="uid://v0w7rn8laa8n" path="res://Assets/3D/import/Gear/Hats/knighthelm/knighthel_helmet_r_BaseColor.png" id="1_24v2b"]
 [ext_resource type="Texture2D" uid="uid://geokhv7wf3hy" path="res://Assets/3D/import/Gear/Hats/knighthelm/helmet_p_BaseColor.png" id="2_xefll"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_whu6y"]
 resource_local_to_scene = true
@@ -53,6 +54,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_j2t16")
 
 [node name="knighthelm" type="Node3D" unique_id=1327412599]
+script = ExtResource("body_shapes")
 
 [node name="knighthel" type="Node3D" parent="." unique_id=2049935040]
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_8qn85"]
 [ext_resource type="Texture2D" uid="uid://d38egwxmawgut" path="res://Assets/3D/import/Gear/Hats/scythianHat_scythianHat_Base_color.png" id="2_7m681"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q3upq"]
 resource_local_to_scene = true
@@ -51,6 +52,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_8sf4q")
 
 [node name="Scythianhat" type="Node3D" unique_id=593774679]
+script = ExtResource("body_shapes")
 
 [node name="scythianHat" type="Node3D" parent="." unique_id=999040201]
 

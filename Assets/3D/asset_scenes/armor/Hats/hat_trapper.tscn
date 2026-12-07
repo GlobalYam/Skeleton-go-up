@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_op1kq"]
 [ext_resource type="Texture2D" uid="uid://dtvjdu07p452q" path="res://Assets/3D/import/Gear/Hats/trapperhat_trapperhat_BaseColor.png" id="2_t7iki"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t7iki"]
 resource_local_to_scene = true
@@ -52,6 +53,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_woat0")
 
 [node name="trapperhat" type="Node3D" unique_id=840123617]
+script = ExtResource("body_shapes")
 
 [node name="trapperhat2" type="Node3D" parent="." unique_id=1025206432]
 

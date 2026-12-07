@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://p7icetnk0c5q" path="res://Assets/3D/import/Gear/Hats/hardhat_hardhat_BaseColor.png" id="1_hxy07"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_yhq3t"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cghki"]
 resource_local_to_scene = true
@@ -52,6 +53,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_aol0o")
 
 [node name="hardhat" type="Node3D" unique_id=1207283263]
+script = ExtResource("body_shapes")
 
 [node name="hardhat2" type="Node3D" parent="." unique_id=99066871]
 

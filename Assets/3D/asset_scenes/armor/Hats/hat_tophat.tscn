@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_3nscg"]
 [ext_resource type="Texture2D" uid="uid://b6qi413ba74ee" path="res://Assets/3D/import/Gear/Hats/tophat_Tophat_BaseColor.png" id="2_yi5mi"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gtmgn"]
 resource_local_to_scene = true
@@ -52,6 +53,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_yn5la")
 
 [node name="Tophat" type="Node3D" unique_id=1786478298]
+script = ExtResource("body_shapes")
 
 [node name="tophat" type="Node3D" parent="." unique_id=1622754938]
 

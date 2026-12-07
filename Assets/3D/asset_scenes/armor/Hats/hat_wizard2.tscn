@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://crfrofqbme7lf" path="res://Assets/3D/import/Gear/Hats/wizardhat2.glb" id="1_uql2m"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_pjun8"]
 [ext_resource type="Texture2D" uid="uid://decxjtmsaotyt" path="res://Assets/3D/import/Gear/Hats/wizardhat2_Wizardhat2_BaseColor.png" id="3_eg3ga"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iasck"]
 resource_local_to_scene = true
@@ -11,6 +12,7 @@ shader = ExtResource("2_pjun8")
 shader_parameter/albedo_texture = ExtResource("3_eg3ga")
 
 [node name="wizardhat22" unique_id=757037915 instance=ExtResource("1_uql2m")]
+script = ExtResource("body_shapes")
 
 [node name="wizardhat2" parent="." index="0" unique_id=1707606614]
 material_override = SubResource("ShaderMaterial_iasck")

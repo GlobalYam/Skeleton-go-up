@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dvoshyslpcnin" path="res://Assets/3D/import/Gear/Hats/hat_cap2.glb" id="1_ad5jn"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_g0cb5"]
 [ext_resource type="Texture2D" uid="uid://ceqidn4o6s5k8" path="res://Assets/3D/import/Gear/Hats/hat_cap2_Cap_BaseColor.png" id="3_nf1s2"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7w4vn"]
 resource_local_to_scene = true
@@ -11,6 +12,7 @@ shader = ExtResource("2_g0cb5")
 shader_parameter/albedo_texture = ExtResource("3_nf1s2")
 
 [node name="hat_cap2" unique_id=482065295 instance=ExtResource("1_ad5jn")]
+script = ExtResource("body_shapes")
 
 [node name="Cap" parent="." index="0" unique_id=2020876087]
 material_override = SubResource("ShaderMaterial_7w4vn")

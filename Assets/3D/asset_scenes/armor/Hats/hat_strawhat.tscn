@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dq5okmmjnnugp" path="res://Assets/3D/import/Gear/Hats/strawhat.glb" id="1_7r7ga"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_s7tnp"]
 [ext_resource type="Texture2D" uid="uid://ckniduyai5jyf" path="res://Assets/3D/import/Gear/Hats/strawhat_Strawhat_BaseColor.png" id="3_s4kwr"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l8rxi"]
 resource_local_to_scene = true
@@ -11,6 +12,7 @@ shader = ExtResource("2_s7tnp")
 shader_parameter/albedo_texture = ExtResource("3_s4kwr")
 
 [node name="strawhat2" unique_id=1070852229 instance=ExtResource("1_7r7ga")]
+script = ExtResource("body_shapes")
 
 [node name="strawhat" parent="." index="0" unique_id=1534948436]
 material_override = SubResource("ShaderMaterial_l8rxi")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_520up"]
 [ext_resource type="Texture2D" uid="uid://b3blja3jl6gue" path="res://Assets/3D/import/Gear/Legs/legs_cowboy_belt_legs_cowboy_belt_var1_BaseColor.png" id="2_ofu1r"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_14m4c"]
 resource_local_to_scene = true
@@ -246,6 +247,7 @@ bind/67/bone = -1
 bind/67/pose = Transform3D(-13.023727, 0.77704144, 99.14535, -0.05223783, 99.996895, -0.7905038, -99.14829, -0.15472747, -13.022853, -17.186337, -0.98589325, -14.325605)
 
 [node name="cowboy_belt" type="Node3D" unique_id=225864659]
+script = ExtResource("body_shapes")
 
 [node name="legs_cowboy_belt" type="Node3D" parent="." unique_id=358241271]
 

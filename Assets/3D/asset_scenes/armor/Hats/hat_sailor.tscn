@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_s6d8y"]
 [ext_resource type="Texture2D" uid="uid://iivdjvwp4s8l" path="res://Assets/3D/import/Gear/Hats/Sailorhat_Sailorhat_BaseColor.png" id="2_bqraq"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_co4nu"]
 resource_local_to_scene = true
@@ -52,6 +53,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_38mpf")
 
 [node name="sailorhat" type="Node3D" unique_id=476400356]
+script = ExtResource("body_shapes")
 
 [node name="Sailorhat2" type="Node3D" parent="." unique_id=668246490]
 

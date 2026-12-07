@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_bh6yn"]
 [ext_resource type="Texture2D" uid="uid://bn8112o0672q3" path="res://Assets/3D/import/Gear/Legs/hoodie_tied/legs_tied_hoodie_var3_BaseColor.png" id="2_v0xpb"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mvrni"]
 resource_local_to_scene = true
@@ -245,6 +246,7 @@ bind/67/bone = -1
 bind/67/pose = Transform3D(-13.023727, 0.77704144, 99.14535, -0.05223783, 99.996895, -0.7905038, -99.14829, -0.15472747, -13.022853, -17.186337, -0.98589325, -14.325605)
 
 [node name="tied_hoodie" type="Node3D" unique_id=1512620291]
+script = ExtResource("body_shapes")
 
 [node name="legs_tied_hoodie" type="Node3D" parent="." unique_id=1160694735]
 

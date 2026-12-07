@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://o4c8kkdtdoea"]
 
 [ext_resource type="PackedScene" uid="uid://dbmuxogtv2nmo" path="res://Assets/3D/import/Gear/Chest/chest_bikini_top/chest_bikini_top.glb" id="1_owdlk"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [node name="chest_bikini_top" unique_id=882835752 instance=ExtResource("1_owdlk")]
+script = ExtResource("body_shapes")

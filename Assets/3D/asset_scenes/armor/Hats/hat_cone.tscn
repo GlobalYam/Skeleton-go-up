@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_0a6du"]
 [ext_resource type="Texture2D" uid="uid://cff6ymtnuhrpr" path="res://Assets/3D/import/Gear/Hats/conehat_Conehat_BaseColor.png" id="2_aliyj"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j80yk"]
 resource_local_to_scene = true
@@ -52,6 +53,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_b8sfp")
 
 [node name="conehat" type="Node3D" unique_id=814265408]
+script = ExtResource("body_shapes")
 
 [node name="conehat" type="Node3D" parent="." unique_id=346940443]
 

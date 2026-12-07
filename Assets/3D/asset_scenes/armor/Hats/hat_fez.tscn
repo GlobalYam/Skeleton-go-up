@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://baakqjh3ab006" path="res://Assets/3D/import/Gear/Hats/fez_Fez_BaseColor.png" id="1_aq3c0"]
 [ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="1_cg415"]
+[ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ntym4"]
 resource_local_to_scene = true
@@ -52,6 +53,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_qbf54")
 
 [node name="Fez" type="Node3D" unique_id=1169955503]
+script = ExtResource("body_shapes")
 
 [node name="fez" type="MeshInstance3D" parent="." unique_id=640963899]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62426, -0.019509)
