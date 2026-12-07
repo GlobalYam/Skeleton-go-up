@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://da6oxf2jsfbcj"]
+
+[ext_resource type="PackedScene" uid="uid://813y06yx864e" path="res://Assets/3D/import/Gear/Chest/sweatshirt.glb" id="1_sd578"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_rrimp"]
+[ext_resource type="Texture2D" uid="uid://d3eafngs6hhs0" path="res://Assets/3D/import/Gear/Chest/hoodie_sweatshirt_BaseColor.png" id="3_xpe56"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_65w8n"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_rrimp")
+shader_parameter/albedo_texture = ExtResource("3_xpe56")
+
+[node name="sweatshirt2" unique_id=1172754520 instance=ExtResource("1_sd578")]
+
+[node name="sweatshirt" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(855614136) index="0" unique_id=144258341]
+material_override = SubResource("ShaderMaterial_65w8n")

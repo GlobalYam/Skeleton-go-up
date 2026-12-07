@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ierkfjx5myxt"]
+
+[ext_resource type="PackedScene" uid="uid://dupvm50umw6sp" path="res://Assets/3D/import/Gear/Chest/hoodie.glb" id="1_62qmf"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_33t5a"]
+[ext_resource type="Texture2D" uid="uid://mnh7eadvmwy8" path="res://Assets/3D/import/Gear/Chest/hoodie_1_BaseColor.png" id="3_irlim"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qngw8"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_33t5a")
+shader_parameter/albedo_texture = ExtResource("3_irlim")
+
+[node name="hoodie2" unique_id=1656338343 instance=ExtResource("1_62qmf")]
+
+[node name="hoodie" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(1482656356) index="0" unique_id=798111534]
+material_override = SubResource("ShaderMaterial_qngw8")
