@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://gfg5pqsfkdc7" path="res://Scripts/Audio/audio_manager_helper.gd" id="26_5hh7b"]
 [ext_resource type="PackedScene" uid="uid://cmot48qn1dguq" path="res://Scenes/Characters/NPC/ring_shop.tscn" id="30_rings"]
 [ext_resource type="Script" uid="uid://eu64jvd1hqw" path="res://Scripts/Utility/debug_only.gd" id="31_debug"]
+[ext_resource type="PackedScene" uid="uid://bp3qldu54thul" path="res://Assets/3D/asset_scenes/weapons/ghettoBludgeon.tscn" id="32_2w5x5"]
 [ext_resource type="PackedScene" uid="uid://c00h8kfetiv2f" path="res://Scenes/Characters/Props/pot_04_prop.tscn" id="34_qmn55"]
 [ext_resource type="PackedScene" uid="uid://brepq8ykkbkfl" path="res://Assets/3D/asset_scenes/Environment/treasure_room_banner.tscn" id="35_6cddu"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/Environment/pillar_01.tscn" id="36_o1nxo"]
@@ -42,6 +43,7 @@
 [ext_resource type="Resource" uid="uid://bgaihbbhm5vkw" path="res://Resources/Rooms/Treasure/01Treasure.tres" id="41_treasure"]
 [ext_resource type="PackedScene" uid="uid://yghxnxaykbq4" path="res://Assets/3D/import/Environment/coin_pile/coin_pile_partial_01.glb" id="42_1pjpe"]
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle.tscn" id="43_sparkle"]
+[ext_resource type="PackedScene" uid="uid://b7dksue5eyrtg" path="res://Assets/3D/asset_scenes/Environment/planks.tscn" id="44_lmipk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oapbb"]
 albedo_texture = ExtResource("13_mfl3c")
@@ -526,7 +528,7 @@ script = ExtResource("31_debug")
 transform = Transform3D(1.7066901, 0, -0.28303283, 0, 1.7299999, 0, 0.28303283, 0, 1.7066901, 5.3550515, 0, -20.941212)
 
 [node name="WeaponRack" parent="." unique_id=1402771930 instance=ExtResource("40_weapon_rack")]
-transform = Transform3D(0.7771253, 0, 0.6293701, 0, 1, 0, -0.6293701, 0, 0.7771253, -8.6, 0, -16.6)
+transform = Transform3D(1.0529205, 0, 0.8527282, 0, 1.3548915, 0, -0.8527282, 0, 1.0529205, -8.781927, 0, -16.824638)
 
 [node name="DoorPortal" parent="." unique_id=848256822 instance=ExtResource("7_vxfih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0448637, 0.110824585, -24.897938)
@@ -687,27 +689,35 @@ transform = Transform3D(0.48641273, 0, 0, 0, 0.48641273, 0, 0, 0, 0.48641273, -4
 [node name="Pot01Prop" parent="." unique_id=1725475468 instance=ExtResource("16_pot")]
 transform = Transform3D(0.5905265, 0, 0, 0, 0.8987118, 0, 0, 0, 0.5905265, -11.496482, 0.053575993, -10.994599)
 
-[node name="brokensword" parent="." unique_id=585627790 instance=ExtResource("19_8o5u1")]
+[node name="weapons" type="Node3D" parent="." unique_id=2037468802]
 transform = Transform3D(0.9480086, 0.057877585, 0.37535843, -0.059238877, 1.0195085, -0.0075866273, -0.375146, -0.014730516, 0.9497434, -11.036476, 1.7934544, -16.950863)
 
-[node name="sword_iron" parent="." unique_id=725147251 instance=ExtResource("17_hlg7g")]
-transform = Transform3D(2.3329709, 0, 0.91986537, 0, 2.507769, 0, -0.91986537, 0, 2.3329709, -8.947457, 1.7326987, -17.827463)
+[node name="brokensword" parent="weapons" unique_id=585627790 instance=ExtResource("19_8o5u1")]
+transform = Transform3D(1, -2.7939677e-09, -2.9802322e-08, 5.5879354e-09, 0.9999999, 9.313226e-10, 0, -1.8626451e-09, 1, 0, 0, 0)
 
-[node name="sword2" parent="sword_iron" unique_id=857994473 instance=ExtResource("18_6e5rp")]
+[node name="sword_iron" parent="weapons/brokensword" unique_id=725147251 instance=ExtResource("17_hlg7g")]
+transform = Transform3D(2.4514365, -0.14243774, -0.0030341148, 0.14245626, 2.4513702, 0.018096235, 0.0019791722, -0.018241767, 2.4555044, 2.2175841, 0.06891823, -0.04597664)
+
+[node name="sword2" parent="weapons/brokensword/sword_iron" unique_id=857994473 instance=ExtResource("18_6e5rp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41688874, 0, -1.6763806e-08)
+visible = false
+
+[node name="halberd2" parent="weapons/brokensword/sword_iron" unique_id=1956671399 instance=ExtResource("22_owdgl")]
+transform = Transform3D(0.5707274, 0, 0.0031498224, 0, 0.5707361, 0, -0.0031498224, 0, 0.5707274, -0.35909224, -0.4909913, 0.014633179)
+
+[node name="ghettoBludgeon" parent="weapons/brokensword/sword_iron" unique_id=1691093561 instance=ExtResource("32_2w5x5")]
+transform = Transform3D(0.6155919, 0, 0, 0, 0.6155918, 0, 0, 0, 0.6155919, 0.41688895, -0.2065669, 0)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1993425353]
 transform = Transform3D(0.12651794, 0, 0.049884666, 0, 0.1359973, 0, -0.049884666, 0, 0.12651794, -8.822377, 1.7326987, -17.83884)
+visible = false
 material_override = ExtResource("12_xaor2")
 size = Vector3(21.1875, 1, 1.519104)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=998027083]
-transform = Transform3D(0.12651794, 0, 0.049884666, 0, 0.1359973, 0, -0.049884666, 0, 0.12651794, -10.667243, 1.7326987, -17.000772)
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=998027083]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, -14.88031, 0, 0.75694275)
 material_override = ExtResource("12_xaor2")
 size = Vector3(10.113831, 1, 3.0330353)
-
-[node name="halberd2" parent="." unique_id=1956671399 instance=ExtResource("22_owdgl")]
-transform = Transform3D(1.3285931, 0, 0.5323408, 0, 1.4312744, 0, -0.5323408, 0, 1.3285931, -9.7717495, 0.50140584, -17.463009)
 
 [node name="morningstar2" parent="." unique_id=1571723732 instance=ExtResource("23_qden5")]
 transform = Transform3D(0.17032379, 0, -0.004663609, 0, 0.17038764, 0, 0.004663609, 0, 0.17032379, -10.407866, 1.8873377, -17.121157)
@@ -778,3 +788,6 @@ transform = Transform3D(0.9877443, 0, 0.15608099, 0, 1, 0, -0.15608099, 0, 0.987
 visible = false
 use_collision = true
 size = Vector3(1.5334473, 3.091919, 1.1309814)
+
+[node name="PlanksAsset" parent="." unique_id=434487202 instance=ExtResource("44_lmipk")]
+transform = Transform3D(1.7933587, -0.37844658, 0, 0, 0, 1.0000001, -0.73322546, -0.9256232, 0, -9.062949, 1.3175035, -16.7276)
