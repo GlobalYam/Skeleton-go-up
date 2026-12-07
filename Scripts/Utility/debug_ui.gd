@@ -7,6 +7,8 @@ const ZOOM_STEP := 1.1
 ## Closest and furthest the camera may be from the player, in metres
 const ZOOM_RANGE := Vector2(5.0, 120.0)
 
+@onready var debug_print_label: RichTextLabel = $DebugPrintLabel
+
 @export var log_duration: float = 5.0 # How long a message stays on screen
 
 # Array to hold our log entries: [{ "text": "Hello", "expires_at": 12450 }, ...]
@@ -14,17 +16,24 @@ var _log_queue: Array[Dictionary] = []
 var _timer_active: bool = false
 var _room_picker: DebugRoomPicker
 
-@onready var debug_print_label: RichTextLabel = $DebugPrintLabel
+var enabled = OS.is_debug_build()
 
 func _ready() -> void:
+	if not enabled:
+		visible = false
+		process_mode = Node.PROCESS_MODE_DISABLED
+		return
 	# The console has to work while the tree is paused too, such as over the chest reward panel, so
 	# its toggle and cheats can be used without closing the modal first
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 
 func _input(event: InputEvent) -> void:
+	if not enabled:
+		return
 	if event.is_action_pressed("toggle_console"):
 		toggle_visibility()
+		pass
 	# P while the debug menu is open: wipe the save and start fresh, for playtesting
 	elif visible and event is InputEventKey and event.pressed and not event.echo \
 			and event.physical_keycode == KEY_P:
@@ -54,6 +63,8 @@ func _input(event: InputEvent) -> void:
 ## Opens the room picker (DebugRoomPicker), made the first time it is needed so it finds the game's
 ## environment for its pictures
 func open_room_picker() -> void:
+	if not enabled:
+		return
 	if _room_picker == null:
 		_room_picker = DebugRoomPicker.new()
 		add_child(_room_picker)
@@ -124,10 +135,14 @@ func reset_save() -> void:
 
 
 func toggle_visibility() -> void:
+	if not enabled:
+		return
 	visible = !visible
 
 
 func print(text: String) -> void:
+	if not enabled:
+		return
 	# 1. Calculate when this specific line should disappear
 	var expiry_time = Time.get_ticks_msec() + (log_duration * 1000.0)
 

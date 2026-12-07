@@ -77,6 +77,7 @@ func _on_quit_button_pressed() -> void:
 	SaveManager.save_game(1)
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+	AudioManager.stop_all_audio()
 
 
 func _on_warning_return_button_pressed() -> void:
@@ -90,6 +91,7 @@ func _on_warning_quit_button_pressed() -> void:
 	RunManager.abandon_run()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+	AudioManager.stop_all_audio()
 
 
 ## The warning is a child of QuitButton inside ButtonContainer, so it cannot hide the buttons (that hid the

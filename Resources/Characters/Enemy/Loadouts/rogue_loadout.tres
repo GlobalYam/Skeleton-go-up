@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="EnemyLoadout" format=3]
+[gd_resource type="Resource" script_class="EnemyLoadout" format=3 uid="uid://b433fmf370lma"]
 
-[ext_resource type="Script" path="res://Scripts/Resources/enemy_loadout.gd" id="1_loadout"]
+[ext_resource type="Script" uid="uid://b3yp0gcfcxor0" path="res://Scripts/Resources/enemy_loadout.gd" id="1_loadout"]
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="2_equip"]
 [ext_resource type="Resource" uid="uid://2vijwvcvjruj" path="res://Resources/Items/Armor/Head/item_scythian.tres" id="3_hat"]
 [ext_resource type="Resource" uid="uid://brxtedvs1tmq4" path="res://Resources/Items/Weapons/dagger_item.tres" id="4_dagger"]
