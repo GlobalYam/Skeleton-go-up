@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://q6a12ro4pxnt" path="res://Assets/3D/asset_scenes/Environment/chains.tscn" id="5_de8hr"]
 [ext_resource type="PackedScene" uid="uid://0sxs234fs22q" path="res://Scenes/Characters/Props/gargoyle_statue.tscn" id="6_k4ukw"]
 [ext_resource type="PackedScene" uid="uid://pudvmw7omfsl" path="res://Scenes/Characters/Enemies/static_gargoyle_enemy.tscn" id="12_0cp3m"]
+[ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="12_sm0lk"]
 [ext_resource type="PackedScene" uid="uid://cbmgjf1ldh8pa" path="res://Scenes/Dynamics/fireball_3d.tscn" id="14_hq61m"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
@@ -192,6 +193,133 @@ operation = 2
 radius = 20.0
 height = 1.0
 sides = 16
+
+[node name="Floor_light" type="CSGBox3D" parent="_Meshes/_setdressing" unique_id=578622415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.412, 0)
+material_override = ExtResource("12_sm0lk")
+size = Vector3(4, 1, 29.83277)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=660333034]
+transform = Transform3D(-5.370248, 0, 2.3658768e-06, 0, 15.330444, 0, -1.614653e-07, 0, -11.535576, -3.639558e-07, -0.5784805, 8.365273)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="CSGCylinder3D15" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=510763822]
+transform = Transform3D(0.69956344, 0, -3.305566e-07, 0, 2.1115158, 0, 6.901571e-08, 0, 1.1205338, 3.6200806e-06, -0.45294976, -2.6299524)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light/CSGCylinder3D15" unique_id=1877903607]
+transform = Transform3D(13.235525, 0, 9.094947e-13, 0, 10.550125, 0, -1.4210855e-14, 0, 12.4628725, 9.094947e-13, -0.33065772, -1.9172297)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="CSGCylinder3D18" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=509596845]
+transform = Transform3D(1.1055343, 0, -2.1830053e-06, 0, 2.1115158, 0, 2.69281e-07, 0, 4.0468597, -5.8081982e-06, -0.46657366, -21.26015)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light/CSGCylinder3D18" unique_id=951379556]
+transform = Transform3D(13.235525, 0, 9.094947e-13, 0, 10.550125, 0, -1.4210855e-14, 0, 12.4628725, 9.094947e-13, -0.33065772, -1.9172297)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=757857283]
+transform = Transform3D(-4.8335178e-08, 0, -0.18818383, 0, 1.10578, 0, 1.10578, 0, -8.225776e-09, 0, 0.06333643, 0)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light/CSGCylinder3D7" unique_id=1345151679]
+transform = Transform3D(10.550125, 0, -7.1054274e-15, 0, 10.550125, 0, 0, 0, 6.5856647, 9.507449e-09, -0.3306577, -1.1967854)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=967214280]
+transform = Transform3D(1.4500549e-07, 0, 0.18818383, 0, 1.10578, 0, -1.1057796, 0, 2.4677325e-08, 0, 0.06333643, 0)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light/CSGCylinder3D9" unique_id=283722632]
+transform = Transform3D(10.550125, 0, 0, 0, 10.550127, 0, -4.5474735e-13, 0, 6.5856647, 2.8522358e-08, -0.33065775, -1.1967854)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=1082943097]
+transform = Transform3D(-0.075845666, 0, 1.8983403e-07, 0, 1.4531054, 0, -2.2804243e-09, 0, -0.9255953, 0, -0.138, 6.591)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D12" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=1029768478]
+transform = Transform3D(0.28490844, 0, 0.55376005, 0, 2.2806444, 0, -1.0632932, 0, 0.14837956, 0.75, -0.491, 0)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light/CSGCylinder3D12" unique_id=1832719472]
+transform = Transform3D(9.025261, 0, -1.0658141e-14, 0, 10.550126, 0, 5.684342e-14, 0, 14.313278, -8.8003596e-09, -0.33065772, -2.6010926)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="CSGCylinder3D13" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=489462462]
+transform = Transform3D(0.28490853, 0, -0.55376005, 0, 2.2806444, 0, 1.0632932, 0, 0.14837952, -0.75, -0.491, 0)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light/CSGCylinder3D13" unique_id=1530905577]
+transform = Transform3D(9.02526, 0, 1.1368684e-13, 0, 10.550127, 0, -4.2632564e-14, 0, 14.313278, -6.40357e-08, -0.3306578, -2.6010926)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="CSGCylinder3D14" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=1017272998]
+transform = Transform3D(-1.576067, 0, -5.929708e-08, 0, 2.2806447, 0, 1.8517119e-07, 0, -1.277845, 0, -0.491, -3.7171078)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light/CSGCylinder3D14" unique_id=1938132183]
+transform = Transform3D(10.550126, 0, 0, 0, 10.550126, 0, 0, 0, 10.550126, 0, -0.33065772, -1.9172306)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="CSGCylinder3D16" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=1434542331]
+transform = Transform3D(0.9221816, 0, -1.2662416e-08, 0, 2.2806447, 0, -2.7726912e-08, 0, 0.3086979, 0, -0.55044323, 5.6560087)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light/CSGCylinder3D16" unique_id=855413887]
+transform = Transform3D(9.088618, 0, -5.684342e-14, 0, 10.550126, 0, 1.7053026e-13, 0, 13.033664, -5.0144138e-09, -0.33065772, -2.1283245)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="CSGCylinder3D17" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light" unique_id=1946807624]
+transform = Transform3D(1.1059442, 0, -3.5501202e-08, 0, 2.2806447, 0, -3.3252036e-08, 0, 0.86548626, 0, -0.55, 5.994)
+radius = 5.0
+height = 1.0
+sides = 32
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_Meshes/_setdressing/Floor_light/CSGCylinder3D17" unique_id=412052816]
+transform = Transform3D(13.032551, 0, -5.684342e-14, 0, 10.550127, 0, 2.4158453e-13, 0, 10.497885, -5.0143854e-09, -0.33065775, -2.1283245)
+operation = 2
+height = 0.19476318
+sides = 32
+
+[node name="Node3D" type="Node3D" parent="_Meshes/_setdressing" unique_id=1866433524]
 
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=1096090168]
 
