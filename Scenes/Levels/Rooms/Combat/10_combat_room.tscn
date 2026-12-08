@@ -247,11 +247,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_fi88l")
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ae80x"]
-radius = 0.6508789
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wx5j4"]
-
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_di2wf")
 room_size = 2
@@ -457,8 +452,20 @@ transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, -7.199906)
 [node name="railing2" parent="_meshes/railings" unique_id=540480186 instance=ExtResource("15_4sr5m")]
 transform = Transform3D(1.5147898, 0, -0.8976215, 0, 1.7607706, 0, 0.8976215, 0, 1.5147898, -17.984104, 9.401109, 30.546766)
 
+[node name="railing12" parent="_meshes/railings" unique_id=281301830 instance=ExtResource("15_4sr5m")]
+transform = Transform3D(1.5147898, 0, -0.8976215, 0, 1.7607706, 0, 0.8976215, 0, 1.5147898, -19.779346, 9.401109, 33.576347)
+
+[node name="railing13" parent="_meshes/railings" unique_id=1962770285 instance=ExtResource("15_4sr5m")]
+transform = Transform3D(1.5147898, 0, -0.8976215, 0, 1.7607706, 0, 0.8976215, 0, 1.5147898, -21.574589, 9.401109, 36.605927)
+
 [node name="railing9" parent="_meshes/railings" unique_id=1071559256 instance=ExtResource("15_4sr5m")]
 transform = Transform3D(0.86303574, 0, -1.5347579, 0, 1.7607706, 0, 1.5347579, 0, 0.86303574, 30.652636, 9.401, -17.97823)
+
+[node name="railing10" parent="_meshes/railings" unique_id=478915485 instance=ExtResource("15_4sr5m")]
+transform = Transform3D(0.86303574, 0, -1.5347579, 0, 1.7607706, 0, 1.5347579, 0, 0.86303574, 33.689713, 9.401, -19.761992)
+
+[node name="railing11" parent="_meshes/railings" unique_id=2067535322 instance=ExtResource("15_4sr5m")]
+transform = Transform3D(0.86303574, 0, -1.5347579, 0, 1.7607706, 0, 1.5347579, 0, 0.86303574, 36.759228, 9.401, -21.488064)
 
 [node name="windows" type="Node3D" parent="_meshes" unique_id=997948181]
 
@@ -812,17 +819,6 @@ transform = Transform3D(-0.25831914, 0, -0.5783706, 0, 0.633436, 0, 0.5783706, 0
 [node name="rock_30" parent="rocks" unique_id=1990002728 instance=ExtResource("25_q55km")]
 transform = Transform3D(1.123682, 0, -0.17793578, 0, 1.1376829, 0, 0.17793578, 0, 1.123682, 24.502758, -0.19431114, -13.634149)
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1647581032]
-transform = Transform3D(9.330356, 0, -6.646698, 0, 7.292539, 0, 8.767169, 0, 7.073669, 13.277433, -1.5228269, -16.325203)
-visible = false
-mesh = SubResource("CapsuleMesh_ae80x")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=878465786]
-transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=2011722180]
-shape = SubResource("CapsuleShape3D_wx5j4")
-
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1823912964]
 transform = Transform3D(0.96714085, 0, -0.25424105, 0, 3.136778, 0, 0.25424105, 0, 0.96714085, -6.2151875, 0, 25.197218)
 visible = false
@@ -871,6 +867,7 @@ sides = 16
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=773610563]
 transform = Transform3D(0.7891657, 0, 0, 0, 0.7891657, 0, 0, 0, 0.7891657, -15.7892, 0.935791, 16.223322)
+visible = false
 use_collision = true
 radius = 3.171875
 height = 3.871582
@@ -881,6 +878,24 @@ transform = Transform3D(0.6203004, 0, 0.7843642, 0, 1, 0, -0.7843642, 0, 0.62030
 size = Vector3(6.06485, 3.0927124, 2.875824)
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D" unique_id=778469397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1280499, -0.80322266, 2.3712616)
+radius = 3.171875
+height = 3.6064453
+sides = 16
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=1367000587]
+transform = Transform3D(1.3726459, 0, -0.17459619, 0, 1.0259154, 0, 0.18162385, 0, 1.3195335, 11.633627, 0.935791, -18.184301)
+visible = false
+use_collision = true
+radius = 3.171875
+height = 3.871582
+sides = 16
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCylinder3D2" unique_id=1490377445]
+transform = Transform3D(0.6203004, 0, 0.7843642, 0, 1, 0, -0.7843642, 0, 0.6203004, 1.4056892, -0.29550177, 0.97961235)
+size = Vector3(6.06485, 3.0927124, 2.875824)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D2" unique_id=1743812025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1280499, -0.80322266, 2.3712616)
 radius = 3.171875
 height = 3.6064453
