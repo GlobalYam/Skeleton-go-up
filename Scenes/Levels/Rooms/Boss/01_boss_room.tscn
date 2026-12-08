@@ -73,41 +73,40 @@ transform = Transform3D(2.5, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0.9923679, -2.6363945)
 
 [node name="_setdressing" type="Node3D" parent="_Meshes" unique_id=993845038]
 
-[node name="pillar_06_damaged" parent="_Meshes/_setdressing" unique_id=122302565 instance=ExtResource("5_0cp3m")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 7, 1, -10)
+[node name="Node3D" type="Node3D" parent="_Meshes/_setdressing" unique_id=1866433524]
 
-[node name="torch" parent="_Meshes/_setdressing/pillar_06_damaged" unique_id=394064487 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(1.3113419e-07, -0.25881913, -0.9659259, -1.4210855e-15, 0.9659259, -0.25881913, 1.0000002, 3.394003e-08, 1.2666588e-07, -0.41274953, 1.1999999, -1.4305115e-06)
+[node name="torch5" parent="_Meshes/_setdressing/Node3D" unique_id=423591546 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(-1.0927848e-07, 0.6470477, 2.4148145, 0, 2.4148145, -0.6470477, -2.5, -2.8283349e-08, -1.05554896e-07, -5.982008, 4, -10)
+
+[node name="torch4" parent="_Meshes/_setdressing/Node3D" unique_id=2138142190 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(3.2783547e-07, -0.6470478, -2.4148147, -3.5527137e-15, 2.4148147, -0.6470478, 2.5000005, 8.485007e-08, 3.1666474e-07, 5.968129, 4, 9.999999)
+
+[node name="torch3" parent="_Meshes/_setdressing/Node3D" unique_id=1112516123 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(3.2783547e-07, -0.6470478, -2.4148147, -3.5527137e-15, 2.4148147, -0.6470478, 2.5000005, 8.485007e-08, 3.1666468e-07, 5.9679294, 4, -1.9073485e-06)
+
+[node name="torch2" parent="_Meshes/_setdressing/Node3D" unique_id=394064487 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(3.2783547e-07, -0.6470478, -2.4148147, -3.5527137e-15, 2.4148147, -0.6470478, 2.5000005, 8.485007e-08, 3.166647e-07, 5.9681263, 3.9999998, -10.000004)
+
+[node name="torch" parent="_Meshes/_setdressing/Node3D" unique_id=333357153 instance=ExtResource("3_k4ukw")]
+transform = Transform3D(-1.0927848e-07, 0.6470477, 2.4148145, 0, 2.4148145, -0.6470477, -2.5, -2.8283349e-08, -1.05554896e-07, -5.982008, 4, 10)
+
+[node name="pillar_06_damaged" parent="_Meshes/_setdressing" unique_id=122302565 instance=ExtResource("5_0cp3m")]
+transform = Transform3D(2.5, 0, 0, 0, 2, 0, 0, 0, 2.5, 7, 1, -10)
 
 [node name="pillar_05" parent="_Meshes/_setdressing" unique_id=1888998666 instance=ExtResource("3_wipix")]
-transform = Transform3D(-1.09278496e-07, 0, -2.5, 0, 2.5, 0, 2.5, 0, -1.09278496e-07, 7, 1, 0)
-
-[node name="torch" parent="_Meshes/_setdressing/pillar_05" unique_id=1112516123 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(1.0000002, 4.5253376e-08, 1.6888785e-07, -1.4210855e-15, 0.9659259, -0.25881913, -1.748456e-07, 0.25881913, 0.9659259, -7.448941e-07, 1.2, 0.4128282)
+transform = Transform3D(-1.09278474e-07, 0, -2.5, 0, 2, 0, 2.5, 0, -1.09278474e-07, 7, 1, 0)
 
 [node name="pillar_04" parent="_Meshes/_setdressing" unique_id=1400935393 instance=ExtResource("3_wipix")]
-transform = Transform3D(-2.5, 0, 2.1855695e-07, 0, 2.5, 0, -2.1855695e-07, 0, -2.5, 7, 1, 10)
-
-[node name="torch" parent="_Meshes/_setdressing/pillar_04" unique_id=2138142190 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(-2.1855698e-07, 0.25881913, 0.9659259, -1.4210855e-15, 0.9659259, -0.25881913, -1.0000002, -5.656672e-08, -2.111098e-07, 0.41274834, 1.2, 2.3841858e-07)
+transform = Transform3D(-2.5, 0, 3.774895e-07, 0, 2, 0, -3.774895e-07, 0, -2.5, 7, 1, 10)
 
 [node name="pillar_03" parent="_Meshes/_setdressing" unique_id=1372777416 instance=ExtResource("3_wipix")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, -10)
-
-[node name="torch" parent="_Meshes/_setdressing/pillar_03" unique_id=423591546 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(-4.3711392e-08, 0.25881907, 0.9659258, 0, 0.9659258, -0.25881907, -1, -1.131334e-08, -4.222196e-08, 0.40719676, 1.2, 0)
+transform = Transform3D(2.5, 0, 0, 0, 2, 0, 0, 0, 2.5, -7, 1, -10)
 
 [node name="pillar_02_destroyed" parent="_Meshes/_setdressing" unique_id=1191019354 instance=ExtResource("4_gbvvc")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, -0.29244268)
-
-[node name="torch" parent="_Meshes/_setdressing/pillar_02_destroyed" unique_id=1819539689 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(-4.3711392e-08, 0.25881907, 0.9659258, 0, 0.9659258, -0.25881907, -1, -1.131334e-08, -4.222196e-08, 0.40727568, 1.2, 0.11697707)
+transform = Transform3D(2.5, 0, 0, 0, 2, 0, 0, 0, 2.5, -7, 1, -0.29244268)
 
 [node name="pillar_01" parent="_Meshes/_setdressing" unique_id=613522275 instance=ExtResource("3_wipix")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -7, 1, 10)
-
-[node name="torch" parent="_Meshes/_setdressing/pillar_01" unique_id=333357153 instance=ExtResource("3_k4ukw")]
-transform = Transform3D(-4.3711392e-08, 0.25881907, 0.9659258, 0, 0.9659258, -0.25881907, -1, -1.131334e-08, -4.222196e-08, 0.40719676, 1.2, 0)
+transform = Transform3D(2.5, 0, 0, 0, 2, 0, 0, 0, 2.5, -7, 1, 10)
 
 [node name="stair" parent="_Meshes/_setdressing" unique_id=2101410682 instance=ExtResource("5_7rp6n")]
 transform = Transform3D(-0.39081886, 0, 1.4743493e-07, 0, 1.5546217, 0, -3.4166472e-08, 0, -1.6864591, 0, 2.4237227, -28.89027)
@@ -151,8 +150,6 @@ operation = 2
 radius = 20.0
 height = 1.0
 sides = 16
-
-[node name="Node3D" type="Node3D" parent="_Meshes/_setdressing" unique_id=1866433524]
 
 [node name="_background" type="Node3D" parent="_Meshes" unique_id=1096090168]
 
