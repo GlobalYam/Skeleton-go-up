@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://big76n50e4udb" path="res://Assets/3D/asset_scenes/Environment/skeleton_pose_3.tscn" id="11_pqda5"]
 [ext_resource type="PackedScene" uid="uid://clkqoynr058e6" path="res://Assets/3D/asset_scenes/Environment/judasCradle.tscn" id="12_mp6os"]
 [ext_resource type="PackedScene" uid="uid://bx8wtey4trmrt" path="res://Assets/3D/asset_scenes/Environment/table.tscn" id="13_pqda5"]
+[ext_resource type="PackedScene" uid="uid://bw8dnbsjnvgjk" path="res://Assets/3D/asset_scenes/Environment/log_straight.tscn" id="13_yousn"]
 [ext_resource type="PackedScene" uid="uid://brscavlkk65rk" path="res://Assets/3D/asset_scenes/Environment/stool1.tscn" id="14_hhtng"]
 [ext_resource type="PackedScene" uid="uid://y0o0u3pxo8xq" path="res://Assets/3D/asset_scenes/weapons/staff.tscn" id="15_a0lm4"]
 [ext_resource type="PackedScene" uid="uid://b8bta3isrmpbf" path="res://Assets/3D/asset_scenes/Environment/oublietteGrate.tscn" id="15_s0xhf"]
@@ -227,6 +228,12 @@ transform = Transform3D(1.1086555, 0, -0.45922017, 0, 1.2, 0, 0.45922017, 0, 1.1
 transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 1.5427957, 0.9417484, 4.011998)
 
 [node name="trim" type="Node3D" parent="_meshes/_setdressing" unique_id=277720249]
+
+[node name="log_straight2" parent="_meshes/_setdressing/trim" unique_id=1680431387 instance=ExtResource("13_yousn")]
+transform = Transform3D(-2.9621985, 0, -8.014965e-08, 0, 3.7030091, 0, 8.014965e-08, 0, -2.9621985, 3.4, 0.611, -14.455)
+
+[node name="log_straight" parent="_meshes/_setdressing/trim" unique_id=636336998 instance=ExtResource("13_yousn")]
+transform = Transform3D(-1.2948179e-07, 0, -2.962198, 0, 3.7030087, 0, 2.962198, 0, -1.2948179e-07, -3.4, 0.611, -14.532)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_meshes/_setdressing/trim" unique_id=3502543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.385847, -0.38573307, 3.2105675)
