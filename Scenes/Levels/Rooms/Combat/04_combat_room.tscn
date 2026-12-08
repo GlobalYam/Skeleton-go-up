@@ -590,8 +590,8 @@ size = Vector3(4.3947754, 0.5040283, 34.38114)
 material = ExtResource("12_e6fen")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=962081607]
-transform = Transform3D(-1, 8.742278e-08, -4.3711385e-08, -4.3711385e-08, 1.9106855e-15, 1, 8.742278e-08, 1, 0, 8.595534, 8.684151, -31.568056)
-size = Vector3(12.534338, 17.036636, 3.0736542)
+transform = Transform3D(-1, 8.742278e-08, -4.3711385e-08, -4.3711385e-08, 1.9106855e-15, 1, 8.742278e-08, 1, 0, -0.56262875, 8.684151, -31.568056)
+size = Vector3(30.850666, 17.036636, 3.0736542)
 material = SubResource("StandardMaterial3D_8sfmg")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=641745455]
