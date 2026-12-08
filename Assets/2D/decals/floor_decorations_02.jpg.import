@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dalpdofpefn6o"
-path.s3tc="res://.godot/imported/floor_decoration_01.png-0226105d58c59ab8fcc9ae51160c0b75.s3tc.ctex"
+uid="uid://hcf6j73rbd1t"
+path.s3tc="res://.godot/imported/floor_decorations_02.jpg-3e5f0e4f77c1d980de620fdc45d9c866.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Assets/2D/decals/floor_decoration_01.png"
-dest_files=["res://.godot/imported/floor_decoration_01.png-0226105d58c59ab8fcc9ae51160c0b75.s3tc.ctex"]
+source_file="res://Assets/2D/decals/floor_decorations_02.jpg"
+dest_files=["res://.godot/imported/floor_decorations_02.jpg-3e5f0e4f77c1d980de620fdc45d9c866.s3tc.ctex"]
 
 [params]
 

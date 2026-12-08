@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://csuxkpcbleovt" path="res://Assets/3D/asset_scenes/Environment/torch.tscn" id="9_4vfef"]
 [ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="10_4555e"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/Environment/pillar_01.tscn" id="14_8sfmg"]
+[ext_resource type="Texture2D" uid="uid://ctsqbioh0cvxh" path="res://Assets/2D/decals/floor_decorations.png" id="14_dcph0"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_saldv"]
@@ -187,6 +188,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_6x5p2")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8sfmg"]
+shading_mode = 0
+specular_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+
 [node name="05CombatRoom" type="Node3D" unique_id=2089073097]
 script = ExtResource("1_lu774")
 room_size = 0
@@ -209,78 +215,80 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.625, 0, -31.835403)
 transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, -0.94305325, 2.231343, 1.1555653)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=763304750]
+visible = false
 navigation_mesh = SubResource("NavigationMesh_saldv")
 
-[node name="05_combat_room2" type="Node3D" parent="NavigationRegion3D" unique_id=2019903568]
+[node name="05_combat_room2" type="Node3D" parent="." unique_id=2019903568]
 
-[node name="floor" type="MeshInstance3D" parent="NavigationRegion3D/05_combat_room2" unique_id=1506124645]
+[node name="floor" type="MeshInstance3D" parent="05_combat_room2" unique_id=1506124645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+layers = 2
 material_override = ExtResource("2_akuda")
 mesh = SubResource("ArrayMesh_wycno")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/05_combat_room2/floor" unique_id=708651189]
+[node name="StaticBody3D" type="StaticBody3D" parent="05_combat_room2/floor" unique_id=708651189]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/05_combat_room2/floor/StaticBody3D" unique_id=1663702744]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="05_combat_room2/floor/StaticBody3D" unique_id=1663702744]
 shape = SubResource("ConcavePolygonShape3D_br83a")
 
-[node name="floor_trim" type="MeshInstance3D" parent="NavigationRegion3D/05_combat_room2" unique_id=1516289298]
+[node name="floor_trim" type="MeshInstance3D" parent="05_combat_room2" unique_id=1516289298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 material_override = ExtResource("7_4555e")
 mesh = SubResource("ArrayMesh_a80sg")
 
-[node name="on_wall_stones" type="MeshInstance3D" parent="NavigationRegion3D/05_combat_room2" unique_id=885320935]
+[node name="on_wall_stones" type="MeshInstance3D" parent="05_combat_room2" unique_id=885320935]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 material_override = ExtResource("6_rt71l")
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_370gp")
 
-[node name="wall2" type="MeshInstance3D" parent="NavigationRegion3D/05_combat_room2" unique_id=1442968238]
+[node name="wall2" type="MeshInstance3D" parent="05_combat_room2" unique_id=1442968238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 material_override = ExtResource("10_4555e")
 mesh = SubResource("ArrayMesh_v1qir")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/05_combat_room2/wall2" unique_id=1813556834]
+[node name="StaticBody3D" type="StaticBody3D" parent="05_combat_room2/wall2" unique_id=1813556834]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/05_combat_room2/wall2/StaticBody3D" unique_id=1503667505]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="05_combat_room2/wall2/StaticBody3D" unique_id=1503667505]
 shape = SubResource("ConcavePolygonShape3D_4555e")
 
-[node name="wall_art" type="MeshInstance3D" parent="NavigationRegion3D/05_combat_room2" unique_id=1780574392]
+[node name="wall_art" type="MeshInstance3D" parent="05_combat_room2" unique_id=1780574392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("ArrayMesh_f5dhe")
 
-[node name="coffins" type="Node3D" parent="NavigationRegion3D" unique_id=766606182]
+[node name="coffins" type="Node3D" parent="." unique_id=766606182]
 
-[node name="Coffin" parent="NavigationRegion3D/coffins" unique_id=1482195399 instance=ExtResource("6_4vfef")]
+[node name="Coffin" parent="coffins" unique_id=1482195399 instance=ExtResource("6_4vfef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.013187647, -3.5)
 
-[node name="coffin_top2" parent="NavigationRegion3D/coffins/Coffin" unique_id=1252085657 instance=ExtResource("7_rt71l")]
+[node name="coffin_top2" parent="coffins/Coffin" unique_id=1252085657 instance=ExtResource("7_rt71l")]
 transform = Transform3D(-0.99854755, 0, 0.053876676, 0, 1, 0, -0.053876676, 0, -0.99854755, 0.0066078603, 1.387275, 0.0068510654)
 
-[node name="Coffin4" parent="NavigationRegion3D/coffins" unique_id=1410029721 instance=ExtResource("6_4vfef")]
+[node name="Coffin4" parent="coffins" unique_id=1410029721 instance=ExtResource("6_4vfef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, -0.013187647, -3.5)
 
-[node name="coffin_top2" parent="NavigationRegion3D/coffins/Coffin4" unique_id=1703043006 instance=ExtResource("7_rt71l")]
+[node name="coffin_top2" parent="coffins/Coffin4" unique_id=1703043006 instance=ExtResource("7_rt71l")]
 transform = Transform3D(0.9919739, 0, 0.1264424, 0, 1, 0, -0.1264424, 0, 0.9919739, -0.9788134, 1.387275, 0.009273506)
 
-[node name="Coffin5" parent="NavigationRegion3D/coffins" unique_id=1142953686 instance=ExtResource("6_4vfef")]
+[node name="Coffin5" parent="coffins" unique_id=1142953686 instance=ExtResource("6_4vfef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.004076, -0.013187647, -11.503231)
 
-[node name="coffin_top2" parent="NavigationRegion3D/coffins/Coffin5" unique_id=1979389923 instance=ExtResource("7_rt71l")]
+[node name="coffin_top2" parent="coffins/Coffin5" unique_id=1979389923 instance=ExtResource("7_rt71l")]
 transform = Transform3D(0.9668501, 0, -0.25534433, 0, 1, 0, 0.25534433, 0, 0.9668501, 0.0038989335, 1.387275, 0.0044021253)
 
-[node name="Coffin6" parent="NavigationRegion3D/coffins" unique_id=1036579297 instance=ExtResource("6_4vfef")]
+[node name="Coffin6" parent="coffins" unique_id=1036579297 instance=ExtResource("6_4vfef")]
 transform = Transform3D(0.99991834, 0, 0.012779644, 0, 1, 0, -0.012779644, 0, 0.99991834, -12.004076, -0.013187647, -7.515964)
 
-[node name="Coffin2" parent="NavigationRegion3D/coffins" unique_id=294823385 instance=ExtResource("6_4vfef")]
+[node name="Coffin2" parent="coffins" unique_id=294823385 instance=ExtResource("6_4vfef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.013187647, -7.483261)
 
-[node name="coffin_top2" parent="NavigationRegion3D/coffins/Coffin2" unique_id=1502150149 instance=ExtResource("7_rt71l")]
+[node name="coffin_top2" parent="coffins/Coffin2" unique_id=1502150149 instance=ExtResource("7_rt71l")]
 transform = Transform3D(0.86522585, 0, 0.5013822, 0, 1, 0, -0.5013822, 0, 0.86522585, -0.001800403, 1.387275, -0.011825742)
 
-[node name="Coffin3" parent="NavigationRegion3D/coffins" unique_id=1828966430 instance=ExtResource("6_4vfef")]
+[node name="Coffin3" parent="coffins" unique_id=1828966430 instance=ExtResource("6_4vfef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.013187647, -11.498821)
 
-[node name="coffin_top2" parent="NavigationRegion3D/coffins/Coffin3" unique_id=804197044 instance=ExtResource("7_rt71l")]
+[node name="coffin_top2" parent="coffins/Coffin3" unique_id=804197044 instance=ExtResource("7_rt71l")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.6290065, 0.77739996, 0, -0.7774, 0.6290065, -0.37492925, 0.80019706, -1.4730254)
 
 [node name="invis walls" type="Node3D" parent="." unique_id=1480849356]
@@ -373,3 +381,25 @@ transform = Transform3D(2.0013175, 0, 0, 0, 2.0013175, 0, 0, 0, 2.0013175, -10.9
 
 [node name="pillar_02" parent="." unique_id=627655937 instance=ExtResource("14_8sfmg")]
 transform = Transform3D(2.0013175, 0, 0, 0, 2.0013175, 0, 0, 0, 2.0013175, -10.932012, 0, -15.182038)
+
+[node name="Decal" type="Decal" parent="." unique_id=1369505500]
+transform = Transform3D(12.292968, 0, 0, 0, 12.292968, 0, 0, 0, 12.292968, 0, 0, -7.4212294)
+layers = 2
+texture_albedo = ExtResource("14_dcph0")
+emission_energy = 0.0
+cull_mask = 1048574
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1853078253]
+transform = Transform3D(-1, 8.742278e-08, -4.3711385e-08, -4.3711385e-08, 1.9106855e-15, 1, 8.742278e-08, 1, 0, -0.7985085, 8.684151, -40.97126)
+size = Vector3(12.534338, 17.036636, 3.0736542)
+material = SubResource("StandardMaterial3D_8sfmg")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=1370060361]
+transform = Transform3D(-1, 8.742278e-08, -4.3711385e-08, -4.3711385e-08, 1.9106855e-15, 1, 8.742278e-08, 1, 0, -0.7985067, -19.644707, -19.82594)
+size = Vector3(113.08789, 120.40381, 3.0736542)
+material = SubResource("StandardMaterial3D_8sfmg")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=265212545]
+transform = Transform3D(3.5527137e-15, -1.9106855e-15, 1, 1, -8.742278e-08, -3.5527137e-15, 8.742278e-08, 1, 0, 4.1497946, 5.2498245, -40.97126)
+size = Vector3(12.534338, 17.036636, 3.0736542)
+material = SubResource("StandardMaterial3D_8sfmg")
