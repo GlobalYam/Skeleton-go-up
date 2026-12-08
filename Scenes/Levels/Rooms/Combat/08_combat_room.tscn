@@ -245,8 +245,34 @@ data = PackedVector3Array(-20.389399, 0, -7.4209, -8.1942, 0, -7.4209, -20.38939
 shading_mode = 0
 albedo_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_77nqk"]
+shading_mode = 0
+specular_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+
 [node name="BaseRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_y3qmm")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18.368164)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1709065150]
+transform = Transform3D(1, 0, 0, 0, 0.359048, 0.93331915, 0, -0.93331915, 0.359048, 8.871864, 13.291288, 2.2848644)
+light_color = Color(4.5724212e-07, 0.280847, 0.36326328, 1)
+light_energy = 1.8
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=344928871]
+transform = Transform3D(0.9513716, -1.7009238e-08, 0.3080457, -0.3048239, -0.14425045, 0.9414214, 0.044435713, -0.98954123, -0.13723578, 8.871864, 13.291288, 2.2848644)
+light_color = Color(0.28884682, 0.23959902, 0.2417905, 1)
+light_energy = 3.0
+shadow_enabled = true
+shadow_bias = 0.01
+shadow_opacity = 0.79
+shadow_blur = 2.0
+directional_shadow_mode = 0
 
 [node name="KillPlane" parent="." unique_id=1725183777 instance=ExtResource("2_4eq3y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.054199, 0)
@@ -274,9 +300,6 @@ transform = Transform3D(0.4188777, 0, 0, 0, 0.4188777, 0, 0, 0, 0.4188777, -1.48
 
 [node name="RoomBanner4" parent="Doors/Door2" unique_id=79484076 instance=ExtResource("3_8mfbp")]
 transform = Transform3D(0.4188777, 0, 0, 0, 0.4188777, 0, 0, 0, 0.4188777, 1.5024948, 2.3187225, 0.22399902)
-
-[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18.368164)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2052381114]
 navigation_mesh = SubResource("NavigationMesh_ae80x")
@@ -412,20 +435,26 @@ area_size = Vector2(2.3579774, 0.9803591)
 [node name="Node3D" parent="NavigationRegion3D/Model" unique_id=1391563653 instance=ExtResource("16_lcyeq")]
 transform = Transform3D(2.2259986, 0, -0.6090453, 0, 2.3078141, 0, 0.6090453, 0, 2.2259986, 14.252958, 0.0005842531, 0.79116607)
 
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D/Model/Node3D" unique_id=1552227183]
+transform = Transform3D(2.5140948, 0, -5.9604645e-08, 0, 0.8446145, 0, 5.9604645e-08, 0, 2.5140948, -0.010727882, 0.84716153, 0.06537199)
+visible = false
+use_collision = true
+sides = 16
+
 [node name="Node3D2" parent="NavigationRegion3D/Model" unique_id=1225420126 instance=ExtResource("17_1owd3")]
-transform = Transform3D(2.2259986, 0, -0.6090453, 0, 2.3078141, 0, 0.6090453, 0, 2.2259986, 15.113503, 0.0005841153, -1.0076054)
+transform = Transform3D(2.2259986, 0, -0.6090453, 0, 2.3078141, 0, 0.6090453, 0, 2.2259986, 15.001612, 0.0005841153, -0.59865177)
 
 [node name="Node3D3" parent="NavigationRegion3D/Model" unique_id=745437176 instance=ExtResource("17_1owd3")]
-transform = Transform3D(-0.79224414, 0, 2.167569, 0, 2.307814, 0, -2.167569, 0, -0.79224414, 11.612881, 0.0005841153, 1.8572314)
+transform = Transform3D(-0.79224414, 0, 2.167569, 0, 2.307814, 0, -2.167569, 0, -0.79224414, 12.482539, 0.0005841153, 1.539372)
 
 [node name="Node3D4" parent="NavigationRegion3D/Model" unique_id=1657654627 instance=ExtResource("18_myf75")]
 transform = Transform3D(1.4319249, 0, -1.5694001, 0, 2.1244824, 0, 1.5694001, 0, 1.4319249, 15.769075, -0.05434086, 2.2040553)
 
 [node name="crate" parent="NavigationRegion3D/Model" unique_id=1808162266 instance=ExtResource("19_myf75")]
-transform = Transform3D(2.5797865, 0, -1.2040304, 0, 2.846926, 0, 1.2040304, 0, 2.5797865, 17.592896, 0, -4.7004395)
+transform = Transform3D(2.5797865, 0, -1.2040304, 0, 2.846926, 0, 1.2040304, 0, 2.5797865, 18.317957, 0, -4.7004395)
 
 [node name="crate2" parent="NavigationRegion3D/Model" unique_id=1456818105 instance=ExtResource("19_myf75")]
-transform = Transform3D(3.8601313, 0, 0, 0, 3.8601313, 0, 0, 0, 3.8601313, 14.076172, 0, -5.3276367)
+transform = Transform3D(3.8601313, 0, 0, 0, 3.8601313, 0, 0, 0, 3.8601313, 15.766544, 0, -5.3276367)
 
 [node name="Pot03Prop" parent="NavigationRegion3D/Model" unique_id=1725475468 instance=ExtResource("20_ee0pr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.036072, 0, 5.3071594)
@@ -470,20 +499,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.196411, 2.3102415, 0.64099
 [node name="newsboyhat" parent="NavigationRegion3D/Model" unique_id=370140259 instance=ExtResource("25_hwaxx")]
 transform = Transform3D(2.5907645, 0, 0, 0, 2.5428627, -0.49589515, 0, 0.49589515, 2.5428627, 15.835028, -2.6937647, 1.4885786)
 
-[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1709065150]
-transform = Transform3D(1, 0, 0, 0, 0.359048, 0.93331915, 0, -0.93331915, 0.359048, 8.871864, 13.291288, 2.2848644)
-light_color = Color(4.5724212e-07, 0.280847, 0.36326328, 1)
-light_energy = 1.8
-shadow_enabled = true
-shadow_opacity = 0.79
-shadow_blur = 2.0
-directional_shadow_mode = 0
+[node name="_void" type="Node3D" parent="." unique_id=1649738375]
 
-[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=344928871]
-transform = Transform3D(0.95137155, -1.3465104e-08, 0.30804566, -0.30482388, -0.14425045, 0.9414214, 0.04443571, -0.98954123, -0.13723578, 8.871864, 13.291288, 2.2848644)
-light_color = Color(0.28884682, 0.23959902, 0.2417905, 1)
-light_energy = 3.0
-shadow_enabled = true
-shadow_opacity = 0.79
-shadow_blur = 2.0
-directional_shadow_mode = 0
+[node name="CSGBox3D" type="CSGBox3D" parent="_void" unique_id=763249745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4508038, 0)
+material_override = SubResource("StandardMaterial3D_77nqk")
+size = Vector3(100, 1, 100)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_void" unique_id=935447927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5431614, -35.349052)
+material_override = SubResource("StandardMaterial3D_77nqk")
+size = Vector3(100, 1, 30)
