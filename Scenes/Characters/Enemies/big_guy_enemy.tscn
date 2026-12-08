@@ -17,10 +17,10 @@
 [ext_resource type="Script" uid="uid://bsifulg6h7ily" path="res://Scripts/Characters/Enemies/states/enemy_recovery.gd" id="13_recovery"]
 [ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="13_stats"]
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="15_4ppji"]
+[ext_resource type="Resource" uid="uid://r0mofvtyj0yo" path="res://Resources/Weapons/unarmed/big_guy_unarmed.tres" id="18_fspgc"]
 [ext_resource type="Script" uid="uid://w2ulr486obl6" path="res://Scripts/Characters/Enemies/states/enemy_combat_position.gd" id="20_combat_position"]
 [ext_resource type="Script" uid="uid://bdcjxnja5dk0o" path="res://Scripts/Characters/Enemies/states/enemy_combat_retreat.gd" id="21_retreat"]
 [ext_resource type="Script" uid="uid://kvikcte8aoly" path="res://Scripts/Components/enemy_equipment.gd" id="eq_script"]
-[ext_resource type="Resource" path="res://Resources/Weapons/unarmed/lil_guy_unarmed.tres" id="w1_weapon"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bigguy"]
 size = Vector3(1.6, 3.2, 1.6)
@@ -87,8 +87,9 @@ script = ExtResource("13_stats")
 base = ExtResource("2_stats")
 
 [node name="WeaponComponent" parent="." unique_id=1950060576 instance=ExtResource("11_weapon")]
-innate = ExtResource("w1_weapon")
-attack_height = 0.4
+innate = ExtResource("18_fspgc")
+min_cooldown = 1.0
+attack_height = 0.2
 
 [node name="EnemyAnimation" type="Node" parent="." unique_id=1112731595 node_paths=PackedStringArray("state_machine")]
 script = ExtResource("12_anim")
@@ -99,7 +100,7 @@ attack_animation = "SlamAttack"
 hurt_animation = "Hurt"
 death_animation = "Die"
 death_end_animation = ""
-strike_frame = 45
+strike_frame = 64
 
 [node name="EnemyEquipment" type="Node" parent="." unique_id=622926514]
 script = ExtResource("eq_script")

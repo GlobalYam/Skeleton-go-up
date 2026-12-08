@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b3phaf1hbx34"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/big_guy_enemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://2xcmfkowv75b" path="res://Scenes/Characters/Enemies/big_guy_enemy.tscn" id="1_base"]
 [ext_resource type="Resource" path="res://Resources/Characters/Enemy/Loadouts/big_guy_brute_loadout.tres" id="2_loadout"]
 
-[node name="BigGuyBrute" instance=ExtResource("1_base")]
+[node name="BigGuyBrute" unique_id=1389952383 instance=ExtResource("1_base")]
 is_elite = true
 weapon_sound = 3
 
-[node name="EnemyEquipment" parent="."]
+[node name="EnemyEquipment" parent="." index="8" unique_id=622926514]
 loadout = ExtResource("2_loadout")

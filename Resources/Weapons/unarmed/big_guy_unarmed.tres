@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://r0mofvtyj0yo"]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_dx8f7"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_iflnm"]
+[ext_resource type="SpriteFrames" uid="uid://db5q1slypift5" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="3_fbxd2"]
+
+[resource]
+script = ExtResource("1_dx8f7")
+id = "lil_guy_unarmed"
+weapon_name = "Lil Guy Unarmed"
+damage = 2.0
+attack_size = Vector2(1.5, 1.5)
+attack_lifetime = 1.0
+attack_velocity = 18.0
+windup_time = 0.65
+recovery_time = 0.35
+swing_frames = ExtResource("3_fbxd2")
+attack_tint = Color(1, 0.25, 0.25, 1)
