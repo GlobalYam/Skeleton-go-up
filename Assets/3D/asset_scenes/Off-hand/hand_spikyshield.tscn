@@ -1,5 +1,16 @@
 [gd_scene format=3 uid="uid://bvyd81gx64ans"]
 
 [ext_resource type="PackedScene" uid="uid://bfrwny5kfd4rp" path="res://Assets/3D/import/Gear/OffHand/spikyshield.glb" id="1_6mgna"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_5ohoa"]
+[ext_resource type="Texture2D" uid="uid://bjshygsn1s1rt" path="res://Assets/3D/import/Gear/OffHand/Spikyshield_BaseColor.png" id="3_cidqw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_om6fq"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_5ohoa")
+shader_parameter/albedo_texture = ExtResource("3_cidqw")
 
 [node name="spikyshield" unique_id=870683132 instance=ExtResource("1_6mgna")]
+
+[node name="Spikyshield" parent="." index="0" unique_id=335113458]
+material_override = SubResource("ShaderMaterial_om6fq")
