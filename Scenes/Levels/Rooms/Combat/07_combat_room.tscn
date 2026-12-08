@@ -13,7 +13,7 @@
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="11_dy8nk"]
 [ext_resource type="Material" uid="uid://c6mk420b3x3m6" path="res://Assets/Materials/wall_top.tres" id="12_tw1ij"]
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/Environment/platform.tscn" id="13_tw1ij"]
-[ext_resource type="PackedScene" uid="uid://c5js0st8fvuc6" path="res://Assets/3D/asset_scenes/Environment/skeleton_pose_2.tscn" id="14_5efoy"]
+[ext_resource type="PackedScene" uid="uid://bt0tcjbqvtuwi" path="res://Assets/3D/asset_scenes/Environment/skeleton_pose_6.tscn" id="15_588di"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8t377"]
@@ -389,8 +389,8 @@ height = 0.26501465
 [node name="platform2" parent="platform" unique_id=1319785834 instance=ExtResource("13_tw1ij")]
 transform = Transform3D(0.38506058, 0, 0.15949732, 0, 0.41678658, 0, -0.15949732, 0, 0.38506058, 0, 1.0129309, 0)
 
-[node name="skeleton_pose2" parent="platform/platform2" unique_id=910724810 instance=ExtResource("14_5efoy")]
-transform = Transform3D(10.802972, 0, -4.474738, 0, 11.693052, 0, 4.474738, 0, 10.802972, -0.5032265, 0.846515, -0.3299864)
+[node name="skeleton_pose6" parent="platform/platform2" unique_id=302067990 instance=ExtResource("15_588di")]
+transform = Transform3D(10.999999, 0, -7.1525574e-07, 0, 11.000001, 0, 7.1525574e-07, 0, 10.999999, 0, 0.917711, 0)
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1921334934]
 transform = Transform3D(0.18906653, -0.9731985, -0.13091406, 0.38585022, -0.04896704, 0.92126095, -0.9029803, -0.22469284, 0.3662509, 8.871864, 13.291288, 2.2848644)
