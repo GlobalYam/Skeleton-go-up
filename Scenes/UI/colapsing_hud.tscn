@@ -74,6 +74,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="frame" type="NinePatchRect" parent="." unique_id=1797751361]
+modulate = Color(0, 0, 0, 1)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.033
@@ -141,12 +142,12 @@ texture = ExtResource("6_ftkmj")
 [node name="Banner" type="Button" parent="." unique_id=1070660805]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
-focus_mode = 0
 layout_mode = 0
 offset_left = 54.0
 offset_top = 153.0
 offset_right = 86.0
 offset_bottom = 218.0
+focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_btn_hover")
