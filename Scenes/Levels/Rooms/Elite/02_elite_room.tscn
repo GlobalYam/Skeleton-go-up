@@ -473,7 +473,6 @@ transform = Transform3D(1.7320505, 0, 1.0000005, 0, 2, 0, -1.0000005, 0, 1.73205
 transform = Transform3D(0.99999946, 0, 1.7320513, 0, 2, 0, -1.7320513, 0, 0.99999946, -5.3582945, 2.861023e-06, 40.2982)
 
 [node name="_Collisions" type="Node3D" parent="." unique_id=213338667]
-visible = false
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_Collisions" unique_id=1234710801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4609056, 2.361267, 27.967854)
@@ -491,10 +490,6 @@ size = Vector3(10, 1, 47.70746)
 
 [node name="StaticBody3D3" type="StaticBody3D" parent="_Collisions" unique_id=928150411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1735997, 0, 21.498413)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="_Collisions/StaticBody3D3" unique_id=2130481508]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9548984, 1.3879743, -37.35035)
-shape = SubResource("BoxShape3D_4vpxw")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="_Collisions/StaticBody3D3" unique_id=2095414303]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.22299814, 1.3879743, -10.938902)
