@@ -252,6 +252,10 @@ shading_mode = 0
 specular_mode = 2
 albedo_color = Color(0, 0, 0, 1)
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ae80x"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2smds"]
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_xgwgk"]
 _surfaces = [{
 "aabb": AABB(-0.4301501, -1.1884379, -0.43015012, 0.8603001, 2.455809, 0.86030024),
@@ -593,6 +597,52 @@ size = Vector3(100, 1, 30)
 transform = Transform3D(-5.73e-09, 0.99999994, 0, -0.13108712, -4.3711385e-08, 0, 0, 0, 1, 6.782736, 4.866151, -35.37665)
 material_override = SubResource("StandardMaterial3D_77nqk")
 size = Vector3(100, 1, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=792838720]
+transform = Transform3D(5.9833913, 0, 0, 0, 4.8984747, 0, 0, 0, 5.9833913, 14.304899, 0, 1.1664494)
+visible = false
+mesh = SubResource("CapsuleMesh_ae80x")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=9312560]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=940229684]
+shape = SubResource("CapsuleShape3D_2smds")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1499072713]
+transform = Transform3D(-2.6150258e-07, -4.8977304, -0.10427916, 5.983392, -2.1411914e-07, 0, -4.5581814e-09, -0.08537108, 5.982483, 18.512747, 0.876709, -6.46493)
+visible = false
+mesh = SubResource("CapsuleMesh_ae80x")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=702072119]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=737050957]
+shape = SubResource("CapsuleShape3D_2smds")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=794925349]
+transform = Transform3D(-2.6150258e-07, -4.8977304, -0.10427916, 5.9833913, -2.1411913e-07, 3.3209451e-16, -4.558182e-09, -0.08537108, 5.982483, -7.254187, 0.8767089, 14.414687)
+visible = false
+use_collision = true
+size = Vector3(1, 0.64385986, 1.7312698)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=1695715564]
+transform = Transform3D(0.9999999, -1.1286562e-11, -1.0998431e-09, -1.6900203e-11, 0.9996834, -0.03073425, 1.0998428e-09, 0.020599164, 0.9996834, 7.4505806e-08, 2.7169075, -2.457732)
+size = Vector3(1, 0.6350708, 2.4072266)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D" unique_id=166214147]
+transform = Transform3D(-5.9704696e-08, -0.9997584, -0.014593426, 0.13092256, -0.014077449, 1.0090935, -0.79576653, -0.0023160048, 0.1660201, -1.4901161e-08, 0.12455022, -0.91370296)
+radius = 0.44433594
+sides = 16
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=79106408]
+transform = Transform3D(0.9999999, -3.524154e-08, 4.3706375e-08, -5.258088e-08, 0.015202654, 1.2213395, -4.3706322e-08, -0.8185839, 0.015202652, 2.9802322e-08, 1.4494816, -3.6358314)
+use_collision = true
+size = Vector3(1, 0.6554718, 1.7312698)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGBox3D" unique_id=212556416]
+transform = Transform3D(-9.929626e-08, -0.9997584, -0.014593452, -0.96991086, -0.0030425927, 0.21810783, -0.11926884, 0.011488407, -0.8235038, -4.4703484e-08, 0.3638289, -3.7223396)
+use_collision = true
+radius = 0.42578125
+sides = 16
 
 [node name="torch2" type="Node3D" parent="." unique_id=715964971]
 transform = Transform3D(1.6614131, 0.24275668, 0.77744484, -0.26881233, 1.8306768, 0.002828965, -0.76882446, -0.11548706, 1.6790524, 15.175537, 2.38126, 0.3800236)
