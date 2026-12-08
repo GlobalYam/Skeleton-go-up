@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_11n81"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="1_vxfih"]
+[ext_resource type="Texture2D" uid="uid://b863fdq0rrkg5" path="res://Assets/2D/decals/crack_003.png" id="2_lmipk"]
 [ext_resource type="PackedScene" uid="uid://dxkcbdj8ili5b" path="res://Scenes/Items/loot_chest.tscn" id="3_1dkmm"]
 [ext_resource type="PackedScene" uid="uid://bdxt80eqe67kq" path="res://Scenes/Characters/Props/training_dummy_prop.tscn" id="3_v04lm"]
 [ext_resource type="PackedScene" uid="uid://8k0u0dx75d0a" path="res://Assets/3D/import/Environment/chest/chest_chains.glb" id="4_mfl3c"]
@@ -366,6 +367,16 @@ data = PackedVector3Array(8.6125, 0.0042, -10.5289, 9.4300995, 3.6731, -10.5085,
 [node name="Hub" type="Node3D" unique_id=373975904]
 script = ExtResource("1_11n81")
 
+[node name="Decals" type="Node3D" parent="." unique_id=1374929435]
+
+[node name="Decal" type="Decal" parent="Decals" unique_id=913875921]
+transform = Transform3D(-1.6684655, 1.7359014e-08, -0.81556046, 3.180902e-08, 0.7963616, -1.01725306e-07, 0.7419111, -1.7359017e-08, -1.8340936, -7.2460246, -0.003565958, -13.139346)
+layers = 524288
+size = Vector3(2, 2.7988281, 2)
+texture_albedo = ExtResource("2_lmipk")
+modulate = Color(0.0627451, 0, 0, 1)
+cull_mask = 1048574
+
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1226423556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027908325, 0.45622492, -11.602566)
 
@@ -549,6 +560,7 @@ mesh = SubResource("ArrayMesh_0b7ib")
 
 [node name="floor2" type="MeshInstance3D" parent="hub" unique_id=1990443082]
 transform = Transform3D(1.1454657, 0, 0, 0, 1.1454657, 0, 0, 0, 1.1454657, 0, 0, -8.188903)
+layers = 3
 material_override = ExtResource("1_vxfih")
 mesh = SubResource("ArrayMesh_d67xg")
 
@@ -599,6 +611,7 @@ mesh = SubResource("ArrayMesh_jdmjf")
 
 [node name="walls" type="MeshInstance3D" parent="hub" unique_id=1011102670]
 transform = Transform3D(1.1454657, 0, 0, 0, 1.1454657, 0, 0, 0, 1.1454657, 0, 0, -8.188903)
+layers = 3
 material_override = ExtResource("17_qmn55")
 mesh = SubResource("ArrayMesh_4x8mb")
 
