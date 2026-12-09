@@ -79,7 +79,8 @@ func change_pixel_size(step: int) -> void:
 		print("No pixelation effect found")
 		return
 	effect.pixel_size = clampi(effect.pixel_size + step, 1, 32)
-	var height := get_viewport().get_visible_rect().size.y
+	# Real window pixels, as the effect uses: get_visible_rect() is the stretched UI canvas
+	var height := float(get_window().size.y)
 	print("Pixel size %d (blocks of %d screen pixels)" % [effect.pixel_size,
 		maxi(1, roundi(effect.pixel_size * height / 1080.0))])
 
