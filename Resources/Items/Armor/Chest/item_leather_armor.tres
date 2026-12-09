@@ -6,17 +6,21 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_4shlr"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_ctfsw"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_lr8u3"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_4shlr"]
+[ext_resource type="Script" uid="uid://ddjqiux0kwp10" path="res://Scripts/Conditions/heal_effect.gd" id="8_ctfsw"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_lr8u3"]
 
-[sub_resource type="Resource" id="Resource_4xxe7"]
+[sub_resource type="Resource" id="Resource_60s6t"]
 script = ExtResource("4_4shlr")
-metadata/_custom_type_script = "uid://wv63wty38srp"
+max_value = 5.0
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_5dvu0"]
 script = ExtResource("6_lr8u3")
-max_health = 5.0
+max_health = 1.0
 move_speed = 0.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -26,9 +30,18 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_suvgv"]
+script = ExtResource("8_ctfsw")
+
+[sub_resource type="Resource" id="Resource_tp1k0"]
+script = ExtResource("9_lr8u3")
+trigger = 1
+effects = Array[ExtResource("7_4shlr")]([SubResource("Resource_suvgv")])
 
 [resource]
 script = ExtResource("3_teh40")
@@ -36,9 +49,10 @@ equipment_slot_type = 3
 id = "31"
 item_name = "Leather Armor"
 description = "\"Almost feels like skin!\""
+effects = "[color=red]On-crit[/color]: Heal 1 health."
 model = ExtResource("2_xyj4g")
 icon = ExtResource("1_xyj4g")
-strategies = Array[ExtResource("5_ctfsw")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_ctfsw")]([SubResource("Resource_5dvu0"), SubResource("Resource_tp1k0")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
-stat_rolls = Array[ExtResource("4_4shlr")]([SubResource("Resource_4xxe7")])
+stat_rolls = Array[ExtResource("4_4shlr")]([SubResource("Resource_60s6t")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

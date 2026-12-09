@@ -2,10 +2,15 @@ class_name SpawnAttackEffect
 extends ConditionEffect
 
 ## Spawns an attack round the character that has the condition, such as the Stinky Shirt's pulse.
-## Stays where it spawned, unless inherit_velocity is on. Has no strategies and never crits:
-## on-hit effects belong to the main weapon
+## Stays where it spawned, unless inherit_velocity is on or it has a speed. Crits only on a target
+## that takes crits ("Vulnerable"): on-hit effects belong to the main weapon, unless listed in
+## strategies, such as the Pirate shoes' coins
 
 @export var damage: float = 1.0
+## Adds a percent of one of the holder's stats to the damage, such as 10 of move_speed for the Fire
+## Beanie. Empty adds nothing
+@export var damage_stat: StringName = &""
+@export var damage_stat_percent: float = 0.0
 ## Width and length in metres. Equal for a circle
 @export var size := Vector2(8, 8)
 ## Seconds the attack stays
@@ -17,6 +22,15 @@ extends ConditionEffect
 @export var expire_on_walls := false
 ## Keeps moving with the velocity the holder has when it spawns. Off, it stays where it spawned
 @export var inherit_velocity := false
+## Metres per second it flies at, in a random direction on the ground. 0 keeps it in place
+@export var speed: float = 0.0
+## Attack strategies this attack has, such as a CashOnHitStrategy. Run like a weapon's
+@export var strategies: Array[AttackStrategy] = []
+## The attack is the applier's instead of the holder's, so it hits the holder's own side: Curse's
+## wave from a dying enemy hits the other enemies. Nothing spawns if the applier is gone
+@export var from_applier := false
+## Everything it hits gets the condition that spawned it, such as Curse spreading
+@export var hits_give_condition := false
 
 @export_group("Look")
 ## Empty keeps the attack scene's own swing
@@ -24,30 +38,49 @@ extends ConditionEffect
 ## Alpha below 1 makes the swing see-through
 @export var tint := Color.WHITE
 
-func run(holder: Character, _condition: Condition) -> void:
-	# Deferred: a hit can count conditions down, and hitboxes can't be added during its physics callback
-	_spawn.call_deferred(holder)
+func run(holder: Character, condition: Condition) -> void:
+	var source := holder
+	if from_applier:
+		source = condition.get_applier() if condition != null else null
+		if source == null:
+			return
+	var given: ConditionData = condition.data if hits_give_condition and condition != null else null
+	# Deferred: a hit can count conditions down, and hitboxes can't be added during its physics
+	# callback. Where it spawns is taken now: a dying holder may be gone by then
+	_spawn.call_deferred(source, holder.global_position, given)
 
-# Untyped: the holder may be gone by now
-func _spawn(who: Variant) -> void:
+# Untyped: the source may be gone by now
+func _spawn(who: Variant, at: Vector3, given: ConditionData) -> void:
 	var holder := Character.if_valid(who)
 	if holder == null or not holder.is_inside_tree():
 		return
 	var attack := Attack.create()
 	attack.source = holder
 	attack.damage = damage
+	if not damage_stat.is_empty() and holder.stats != null:
+		attack.damage += float(holder.stats.total.get(damage_stat)) * damage_stat_percent / 100.0
 	attack.size = size
 	attack.lifetime = lifetime
 	attack.stance_multiplier = stance_multiplier
 	attack.hits_props = hits_props
 	attack.expire_on_walls = expire_on_walls
 	attack.inherit_velocity = inherit_velocity
-	attack.launch(GameManager.spawn_parent(holder),
-			holder.global_position + Vector3.UP * Attack.DEFAULT_HEIGHT, Vector3.FORWARD)
+	var direction := Vector3.FORWARD
+	if speed > 0.0:
+		direction = Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU)
+	attack.strategies.assign(strategies.filter(func(strategy: AttackStrategy) -> bool: return strategy != null))
+	if given != null:
+		var spread := TriggerEffectStrategy.new()
+		spread.condition = given
+		spread.apply_to_target = true
+		attack.strategies.append(spread)
+	attack.launch(GameManager.spawn_parent(holder), at + Vector3.UP * Attack.DEFAULT_HEIGHT, direction)
+	for strategy in attack.strategies:
+		strategy.on_spawn(attack)
 	if swing_frames != null:
 		attack.set_swing_frames(swing_frames)
 	attack.swing.modulate = tint
 	# The scene's alpha cut draws every pixel fully opaque
 	if tint.a < 1.0:
 		attack.swing.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
-	attack.travel(Vector3.ZERO)
+	attack.travel(direction * speed)

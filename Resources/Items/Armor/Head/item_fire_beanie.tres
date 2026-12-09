@@ -6,20 +6,25 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_fr57r"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_bc6jk"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_dk4o0"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_fr57r"]
+[ext_resource type="Script" uid="uid://rk78eph2buum" path="res://Scripts/Conditions/spawn_attack_effect.gd" id="8_bc6jk"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="9_dk4o0"]
+[ext_resource type="SpriteFrames" uid="uid://cgrlddxt6tjxe" path="res://Resources/AttackSprites/damage_aura_frames.tres" id="10_qu3n3"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="11_mxraf"]
 
-[sub_resource type="Resource" id="Roll_attack_velocity"]
+[sub_resource type="Resource" id="Resource_88010"]
 script = ExtResource("4_fr57r")
 stat = &"move_speed"
-min_value = 0.5
-max_value = 4.0
+max_value = 2.0
 step = 0.5
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_qt34t"]
 script = ExtResource("6_dk4o0")
 max_health = 0.0
-move_speed = 2.0
+move_speed = 1.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -29,9 +34,24 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_y6h8a"]
+script = ExtResource("8_bc6jk")
+damage = 0.0
+damage_stat = &"move_speed"
+damage_stat_percent = 10.0
+size = Vector2(4, 4)
+swing_frames = ExtResource("10_qu3n3")
+tint = Color(1, 0.45, 0.1, 0.55)
+
+[sub_resource type="Resource" id="Resource_0fpv5"]
+script = ExtResource("11_mxraf")
+trigger = 3
+effects = Array[ExtResource("7_fr57r")]([SubResource("Resource_y6h8a")])
 
 [resource]
 script = ExtResource("3_wsfae")
@@ -39,8 +59,9 @@ equipment_slot_type = 2
 id = "23"
 item_name = "Fire Beanie"
 description = "\"Too fast for you\""
+effects = "[color=red]On-dash[/color]: A burst of flames deals damage equal to 10% of your move-speed around you."
 model = ExtResource("2_n2v1c")
 icon = ExtResource("1_d712x")
-strategies = Array[ExtResource("5_bc6jk")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_bc6jk")]([SubResource("Resource_qt34t"), SubResource("Resource_0fpv5")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
-stat_rolls = Array[ExtResource("4_fr57r")]([SubResource("Roll_attack_velocity")])
+stat_rolls = Array[ExtResource("4_fr57r")]([SubResource("Resource_88010")])

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3 uid="uid://dkd5vm4stehwo"]
+
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="1_1kkcy"]
+[ext_resource type="Script" uid="uid://rk78eph2buum" path="res://Scripts/Conditions/spawn_attack_effect.gd" id="2_3m4h4"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="3_ij4uu"]
+[ext_resource type="SpriteFrames" uid="uid://cgrlddxt6tjxe" path="res://Resources/AttackSprites/damage_aura_frames.tres" id="4_e6ts4"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="5_4l5oa"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="6_hixa3"]
+[ext_resource type="PackedScene" uid="uid://bg558wcndmqv2" path="res://Scenes/Dynamics/damage_circle.tscn" id="7_reclc"]
+
+[sub_resource type="Resource" id="Resource_bnpjs"]
+script = ExtResource("2_3m4h4")
+size = Vector2(12, 12)
+swing_frames = ExtResource("4_e6ts4")
+tint = Color(0.35, 0.75, 0.1, 0.2)
+
+[resource]
+script = ExtResource("5_4l5oa")
+condition_name = "Stinky"
+description = "Every 0.5 seconds, deal 1 damage to every enemy within 6 m."
+duration = 0.5
+stacking = 2
+on_expire = Array[ExtResource("1_1kkcy")]([SubResource("Resource_bnpjs")])
+visual = ExtResource("7_reclc")

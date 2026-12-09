@@ -4,11 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://c3wddlnvb6wo5" path="res://Assets/Easter eggs/Sombrero.jpg" id="2_icon"]
 [ext_resource type="PackedScene" uid="uid://l4iu54eid2hw" path="res://Assets/3D/asset_scenes/armor/Hats/hat_strawhat.tscn" id="3_model"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_op5d8"]
-[ext_resource type="Script" uid="uid://cthd11exylm3k" path="res://Scripts/Strategies/slow_attack_damage_strategy.gd" id="slow_attack_damage"]
+[ext_resource type="Script" uid="uid://duuu2b0kkcr2f" path="res://Scripts/Strategies/attack_shape_strategy.gd" id="7_g3uw2"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_h2bxy"]
 script = ExtResource("stat_bonus_strategy")
 max_health = 0.0
 move_speed = 0.0
@@ -16,8 +16,8 @@ attack = 0.0
 strength = 0.0
 damage_percent = 0.0
 attack_speed = 0.0
-attack_velocity = 0.0
-attack_size = 0.5
+attack_velocity = 10.0
+attack_size = 0.0
 defence = 0.0
 crit_chance = 0.0
 crit_multi = 0.0
@@ -29,17 +29,18 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
-[sub_resource type="Resource" id="SlowAttackDamage"]
-script = ExtResource("slow_attack_damage")
+[sub_resource type="Resource" id="Resource_23cx8"]
+script = ExtResource("7_g3uw2")
+lifetime_bonus = 0.5
 
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 2
 id = "21"
 item_name = "Straw hat"
-description = "\"Take it slow, enjoy the sun\""
-effects = "[color=red]On-hit[/color]: The slower your weapon attacks, the more damage it deals. Fast weapons deal less."
+description = "\"A strange sense of freedom emanates from this hat\""
+effects = "[color=red]On-attack[/color]: Your attacks last 0.5 seconds longer."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("SlowAttackDamage")])
+strategies = Array[ExtResource("strategy")]([SubResource("Resource_h2bxy"), SubResource("Resource_23cx8")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])

@@ -4,19 +4,19 @@
 [ext_resource type="PackedScene" uid="uid://flhve1ly83v7" path="res://Assets/3D/asset_scenes/armor/Shoes/shoes_chucks.tscn" id="2_hpp2f"]
 [ext_resource type="Texture2D" uid="uid://3ckhkcf8kjrg" path="res://Assets/2D/UI/ItemIcons/shoes.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_hpp2f"]
+[ext_resource type="Script" uid="uid://cdf3ri6oa5vix" path="res://Scripts/Strategies/velocity_damage_strategy.gd" id="7_7bcst"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
-[sub_resource type="Resource" id="Resource_rsvpn"]
+[sub_resource type="Resource" id="Resource_uwnyv"]
 script = ExtResource("4_hpp2f")
 stat = &"move_speed"
-max_value = 4.0
-metadata/_custom_type_script = "uid://wv63wty38srp"
+max_value = 5.0
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_okcd5"]
 script = ExtResource("stat_bonus_strategy")
 max_health = 0.0
-move_speed = 2.0
+move_speed = 1.0
 attack = 0.0
 strength = 0.0
 damage_percent = 0.0
@@ -34,15 +34,20 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="Resource_c0go2"]
+script = ExtResource("7_7bcst")
+damage_per_speed = 0.1
+
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 5
 id = "11"
 item_name = "Shoes"
 description = "Good running shoes."
+effects = "[color=red]On-hit[/color]: Deal bonus damage equal to 10% of the attack's speed."
 model = ExtResource("2_hpp2f")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("strategy")]([SubResource("Resource_okcd5"), SubResource("Resource_c0go2")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
-stat_rolls = Array[ExtResource("4_hpp2f")]([SubResource("Resource_rsvpn")])
+stat_rolls = Array[ExtResource("4_hpp2f")]([SubResource("Resource_uwnyv")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

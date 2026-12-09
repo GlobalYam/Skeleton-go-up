@@ -30,12 +30,12 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
-[sub_resource type="Resource" id="AttackShape"]
-script = ExtResource("attack_shape")
-lifetime_multiplier = 1.5
-
 [sub_resource type="Resource" id="AttackTint"]
 script = ExtResource("attack_tint")
+
+[sub_resource type="Resource" id="Resource_0v5kj"]
+script = ExtResource("attack_shape")
+lifetime_bonus = 1.0
 
 [resource]
 script = ExtResource("1_equip")
@@ -43,9 +43,9 @@ equipment_slot_type = 2
 id = "knight_hat_purple"
 item_name = "Purple Knight Helmet"
 description = "\"For king and crypt\""
-effects = "[color=red]On-attack[/color]: Your attacks last 50 % longer and turn purple."
+effects = "[color=red]On-attack[/color]: Your attacks last 1 second longer and turn purple."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackShape"), SubResource("AttackTint")])
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackTint"), SubResource("Resource_0v5kj")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
 enemy_allowed = false

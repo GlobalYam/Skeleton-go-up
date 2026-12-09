@@ -21,7 +21,10 @@ const MIN_DURATION := 0.05
 ## What the condition is: conditions with the same name count as the same one for stacking and
 ## keeping, whatever item they came from. Empty: only the same resource counts as the same
 @export var condition_name: String = ""
-## Seconds it lasts
+## What it does, shown wherever an item's text names it in quotes: "-2 move-speed." The name and
+## (Stacks) or (Does not stack) are added from condition_name and stacking, see get_definition()
+@export_multiline var description: String = ""
+## Seconds it lasts, unless whatever gives it sets its own (TriggerEffectStrategy.duration)
 @export var duration: float = 5.0
 @export var stacking := Stacking.STACK
 ## Held while the condition lasts, such as a stat bonus
@@ -35,6 +38,9 @@ const MIN_DURATION := 0.05
 @export var on_tick: Array[ConditionEffect] = []
 ## What happens when the time is up
 @export var on_expire: Array[ConditionEffect] = []
+## What happens when the holder dies while it has the condition, such as Curse spreading. Runs once
+## however many stacks there are, also when the condition's own damage kills
+@export var on_death: Array[ConditionEffect] = []
 
 @export_group("Look")
 ## A scene shown on the character while it has the condition, at its feet. Its root is a Node3D
@@ -42,6 +48,11 @@ const MIN_DURATION := 0.05
 ## Puts the visual in the middle of the character's model instead, and a ParticleEmitter emits from
 ## the character's area_radius (its Death group) instead of the scene's own
 @export var visual_fits_body := false
+
+## The line shown under an item's text that names it: Name: description (Stacks)
+func get_definition() -> String:
+	var stacks := "(Stacks)" if stacking == Stacking.STACK else "(Does not stack)"
+	return "%s: %s %s" % [condition_name, description.strip_edges(), stacks]
 
 ## Whether the other counts as the same condition
 func is_same_condition(other: ConditionData) -> bool:

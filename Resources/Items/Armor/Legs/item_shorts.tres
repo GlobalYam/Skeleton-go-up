@@ -6,9 +6,10 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_urluu"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_axaj6"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_3wbjq"]
-[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="7_lgb2u"]
 [ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_u5ov5"]
-[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="8_7apoc"]
+[ext_resource type="Resource" uid="uid://cwrwmdqvoi7ou" path="res://Resources/Conditions/speedy.tres" id="7_yok18"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_urluu"]
+[ext_resource type="Script" uid="uid://spvembspjo7h" path="res://Scripts/Conditions/count_down_conditions_effect.gd" id="10_axaj6"]
 
 [sub_resource type="Resource" id="Resource_yo0v0"]
 script = ExtResource("4_urluu")
@@ -23,6 +24,7 @@ max_health = 0.0
 move_speed = 2.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -32,37 +34,24 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
-[sub_resource type="Resource" id="Buff_attack_speed_bonus"]
-script = ExtResource("6_3wbjq")
-max_health = 0.0
-move_speed = 1.5
-attack = 0.0
-strength = 0.0
-attack_speed = 0.0
-attack_velocity = 0.0
-attack_size = 0.0
-defence = 0.0
-crit_chance = 0.0
-crit_multi = 0.0
-iframes = 0.0
-life_steal = 0.0
-cash_gain = 0.0
-stance = 0.0
-windup_time = 0.0
-recovery_time = 0.0
+[sub_resource type="Resource" id="Resource_3wbjq"]
+script = ExtResource("9_urluu")
+condition = ExtResource("7_yok18")
 
-[sub_resource type="Resource" id="Buff_attack_speed"]
-script = ExtResource("7_lgb2u")
-condition_name = "Shorts speed"
-strategies = Array[ExtResource("5_axaj6")]([SubResource("Buff_attack_speed_bonus")])
+[sub_resource type="Resource" id="Resource_lgb2u"]
+script = ExtResource("10_axaj6")
+seconds = 5.0
+only = ExtResource("7_yok18")
 
-[sub_resource type="Resource" id="OnHitBuff_attack_speed"]
-script = ExtResource("8_7apoc")
-condition = SubResource("Buff_attack_speed")
+[sub_resource type="Resource" id="Resource_7apoc"]
+script = ExtResource("9_urluu")
+trigger = 3
+effects = Array[ExtResource("7_u5ov5")]([SubResource("Resource_lgb2u")])
 
 [resource]
 script = ExtResource("3_yok18")
@@ -70,10 +59,11 @@ equipment_slot_type = 4
 id = "35"
 item_name = "Shorts"
 description = "\"Shorts are fast\""
-effects = "[color=red]On-hit[/color]: Gain 1.5 move speed for 5 seconds. Stacks with every hit."
+effects = "[color=red]On-hit[/color]: Gain \"Speedy\" for 5 seconds.
+[color=red]On-dash[/color]: Count down every \"Speedy\" by 5 seconds."
 model = ExtResource("2_7c7al")
 icon = ExtResource("1_7c7al")
-strategies = Array[ExtResource("5_axaj6")]([SubResource("StatBonusStrategy_stats"), SubResource("OnHitBuff_attack_speed")])
+strategies = Array[ExtResource("5_axaj6")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_3wbjq"), SubResource("Resource_7apoc")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
 stat_rolls = Array[ExtResource("4_urluu")]([SubResource("Resource_yo0v0")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -12,6 +12,7 @@ script = ExtResource("2_damage")
 [resource]
 script = ExtResource("1_condition")
 condition_name = "Bleed"
+description = "1 damage every second."
 tick_interval = 1.0
 on_tick = Array[ExtResource("3_effect")]([SubResource("BleedDamage")])
 visual = ExtResource("4_drip")

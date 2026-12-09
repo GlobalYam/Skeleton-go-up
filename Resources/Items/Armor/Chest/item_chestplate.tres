@@ -4,19 +4,28 @@
 [ext_resource type="PackedScene" uid="uid://crjupx2upbs60" path="res://Assets/3D/asset_scenes/armor/Chest/chest_chestplate.tscn" id="2_cgw2u"]
 [ext_resource type="Texture2D" uid="uid://cq0q4f8eg7l6o" path="res://Assets/2D/UI/ItemIcons/chestplate.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_cgw2u"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_xw4df"]
+[ext_resource type="Script" uid="uid://du7tvi6wsjmj3" path="res://Scripts/Conditions/extend_conditions_effect.gd" id="8_7m2i4"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_bvxbx"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
-[sub_resource type="Resource" id="Resource_4xxe7"]
+[sub_resource type="Resource" id="Resource_0jmad"]
 script = ExtResource("4_cgw2u")
-min_value = 2.0
-max_value = 20.0
-metadata/_custom_type_script = "uid://wv63wty38srp"
+min_value = 15.0
+max_value = 25.0
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_jrpwp"]
+script = ExtResource("4_cgw2u")
+stat = &"move_speed"
+min_value = -5.0
+max_value = -3.0
+step = 0.5
+
+[sub_resource type="Resource" id="Resource_2f6bu"]
 script = ExtResource("stat_bonus_strategy")
-max_health = 5.0
-move_speed = 0.0
+max_health = 15.0
+move_speed = -5.0
 attack = 0.0
 strength = 0.0
 damage_percent = 0.0
@@ -34,15 +43,24 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="Resource_fr3l2"]
+script = ExtResource("8_7m2i4")
+
+[sub_resource type="Resource" id="Resource_kmn2p"]
+script = ExtResource("9_bvxbx")
+trigger = 4
+effects = Array[ExtResource("7_xw4df")]([SubResource("Resource_fr3l2")])
+
 [resource]
 script = ExtResource("1_equip")
 equipment_slot_type = 3
 id = "8"
 item_name = "Chestplate"
 description = "Heavy plate for the ribcage."
+effects = "[color=red]On-hurt[/color]: All your conditions last 0.5 seconds longer."
 model = ExtResource("2_cgw2u")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("strategy")]([SubResource("Resource_2f6bu"), SubResource("Resource_kmn2p")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
-stat_rolls = Array[ExtResource("4_cgw2u")]([SubResource("Resource_4xxe7")])
+stat_rolls = Array[ExtResource("4_cgw2u")]([SubResource("Resource_0jmad"), SubResource("Resource_jrpwp")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

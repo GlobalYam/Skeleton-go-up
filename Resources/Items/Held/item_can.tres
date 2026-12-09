@@ -56,9 +56,9 @@ metadata/_custom_type_script = "uid://brf42dcnev6bb"
 script = ExtResource("6_0t2lw")
 equipment_slot = 8
 socket_name = &"SocketHandLeft"
+local_transform = Transform3D(-0.94836473, 0.11209226, 0.2967148, 0.05626991, 0.98009145, -0.19040598, -0.3121507, -0.16387819, -0.9357916, 13.360371, 0.2464047, 4.614187)
 visual_scale = 100.0
 auto_center = false
-world_offset = Vector3(0, -0.02, 0.02)
 metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
 
 [sub_resource type="Resource" id="Resource_ju6y1"]
@@ -73,7 +73,6 @@ visual_profile = SubResource("Resource_ju6y1")
 id = "14"
 item_name = "Can"
 description = "\"Pure energy in a can\""
-effects = "Your attacks come out faster, fly faster and crackle."
 model = ExtResource("2_m1ttk")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_g7cyg")])

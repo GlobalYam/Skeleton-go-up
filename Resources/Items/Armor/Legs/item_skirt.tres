@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bfpkn5jgfshvq" path="res://Assets/3D/asset_scenes/armor/Legs/legs_skirt.tscn" id="2_axyhk"]
 [ext_resource type="Texture2D" uid="uid://yl8e0bt3jya7" path="res://Assets/2D/UI/ItemIcons/skirt.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_axyhk"]
+[ext_resource type="Resource" uid="uid://5h6xvvf0hf7" path="res://Resources/Conditions/rapid.tres" id="7_865a2"]
 [ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_tusrg"]
-[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="buff_data"]
-[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="on_hit_buff"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_lmytx"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
@@ -38,35 +38,9 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
-[sub_resource type="Resource" id="Buff_attack_speed_bonus"]
-script = ExtResource("stat_bonus_strategy")
-max_health = 0.0
-move_speed = 0.0
-attack = 0.0
-strength = 0.0
-damage_percent = 0.0
-attack_speed = 3.0
-attack_velocity = 0.0
-attack_size = 0.0
-defence = 0.0
-crit_chance = 0.0
-crit_multi = 0.0
-iframes = 0.0
-life_steal = 0.0
-cash_gain = 0.0
-body_size = 0.0
-stance = 0.0
-windup_time = 0.0
-recovery_time = 0.0
-
-[sub_resource type="Resource" id="Buff_attack_speed"]
-script = ExtResource("buff_data")
-condition_name = "Twirling"
-strategies = Array[ExtResource("strategy")]([SubResource("Buff_attack_speed_bonus")])
-
-[sub_resource type="Resource" id="OnHitBuff_attack_speed"]
-script = ExtResource("on_hit_buff")
-condition = SubResource("Buff_attack_speed")
+[sub_resource type="Resource" id="Resource_3mfw0"]
+script = ExtResource("9_lmytx")
+condition = ExtResource("7_865a2")
 
 [resource]
 script = ExtResource("1_equip")
@@ -74,10 +48,10 @@ equipment_slot_type = 4
 id = "10"
 item_name = "Skirt"
 description = "\"TWIRL!! TWIRL!! FASTER!! FASTER!!\""
-effects = "[color=red]On-hit[/color]: Gain 3% attack speed for 5 seconds. Stacks with every hit."
+effects = "[color=red]On-hit[/color]: Gain \"Rapid\" for 5 seconds."
 model = ExtResource("2_axyhk")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("OnHitBuff_attack_speed")])
+strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_3mfw0")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
 stat_rolls = Array[ExtResource("4_axyhk")]([SubResource("Resource_yo0v0")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -24,6 +24,8 @@ var dash_damage: float = 0.0
 var dash_direction: Vector3
 var dash_speed: float
 var player: Player
+## Radians a second the model spins this dash, 0 without a SpinDashStrategy (the dash animation plays)
+var spin_speed: float = 0.0
 
 # Enemies already hit by this dash, so one dash damages each enemy once
 var _damaged_enemies: Dictionary = {}
@@ -40,7 +42,7 @@ func enter():
 	var move_speed := maxf(player.stats.total.move_speed, 1.0)
 	dash_speed = move_speed * dash_multiplier
 	var speed_up_ratio := move_speed / player.stats.base.move_speed
-	player.dash_cooldown = dash_cooldown / speed_up_ratio
+	player.dash_cooldown = _get_dash_cooldown(dash_cooldown / speed_up_ratio)
 	
 	# The direction and speed are locked for the whole dash
 	dash_direction = player.get_input()
@@ -48,15 +50,20 @@ func enter():
 		# The skeleton model's front is +Z
 		dash_direction = Vector3(skeleton.global_basis.z.x, 0, skeleton.global_basis.z.z).normalized()
 	player.face_direction(dash_direction)
-	player.animation.set_dashing(true)
+	spin_speed = _get_spin_speed()
+	if spin_speed == 0.0:
+		player.animation.set_dashing(true)
 	_step(get_physics_process_delta_time())
 	player.set_collision_layer_value(2, false)
 	player.set_collision_mask_value(3, false)
 	_hit_enemies()
+	player.fire_trigger(TriggerEffectStrategy.Trigger.ON_DASH)
 
 ## Also runs when the dash is cut short, for example by dying
 func exit():
 	player.animation.set_dashing(false)
+	if spin_speed != 0.0:
+		player.face_direction(dash_direction)
 
 func physics_update(_delta: float):
 	if dash_traveled >= dash_length:
@@ -66,6 +73,8 @@ func physics_update(_delta: float):
 		else:
 			state_transitioned.emit(self, "playermove")
 	else:
+		if spin_speed != 0.0:
+			skeleton.rotate_object_local(Vector3.UP, spin_speed * _delta)
 		_step(_delta)
 		_hit_enemies()
 
@@ -76,6 +85,20 @@ func _get_dash_length() -> float:
 		if strategy is DashLengthStrategy:
 			length = strategy.apply_to_distance(length)
 	return maxf(length, 0.1)
+
+## The spin of the first enabled SpinDashStrategy on the player, 0 without one
+func _get_spin_speed() -> float:
+	for strategy in player.stats.get_strategies():
+		if strategy is SpinDashStrategy and strategy.enabled:
+			return strategy.spin_speed
+	return 0.0
+
+## The cooldown after move speed, with every DashCooldownStrategy on the player applied in order
+func _get_dash_cooldown(cooldown: float) -> float:
+	for strategy in player.stats.get_strategies():
+		if strategy is DashCooldownStrategy:
+			cooldown = strategy.apply_to_cooldown(cooldown)
+	return maxf(cooldown, 0.0)
 
 ## The player's weapon damage with every DashDamageStrategy applied in order. 0 without one
 func _get_dash_damage() -> float:

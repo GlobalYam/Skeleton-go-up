@@ -29,7 +29,7 @@ visual_profile = SubResource("Profile_hand")
 id = "430589"
 item_name = "Broken Sword"
 description = "A broken sword."
-effects = "Deal only 1 damage"
+effects = "[color=red]When-worn[/color]: Every hit deals exactly 1 damage."
 model = ExtResource("2_s3ilx")
 icon = ExtResource("1_s3ilx")
 loot_tags = Array[StringName]([&"treasure", &"weapon"])

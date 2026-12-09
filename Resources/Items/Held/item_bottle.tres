@@ -44,9 +44,9 @@ script = ExtResource("velocity_damage")
 script = ExtResource("6_th8pv")
 equipment_slot = 8
 socket_name = &"SocketHandLeft"
+local_transform = Transform3D(-0.94836473, 0.11209226, 0.2967148, 0.05626991, 0.98009145, -0.19040598, -0.3121507, -0.16387819, -0.9357916, 13.360371, 0.2464047, 4.614187)
 visual_scale = 100.0
 auto_center = false
-world_offset = Vector3(0, -0.02, 0.02)
 metadata/_custom_type_script = "uid://cfdw6xjxrqi6t"
 
 [sub_resource type="Resource" id="Resource_qj2ak"]
@@ -61,7 +61,7 @@ visual_profile = SubResource("Resource_qj2ak")
 id = "13"
 item_name = "Bottle"
 description = "\"Only for the fastest out there\""
-effects = "[color=red]On-hit[/color]: Deal bonus damage based on the travel-speed of the attack."
+effects = "[color=red]On-hit[/color]: Deal +1 damage for every 12 m/s the attack travels."
 model = ExtResource("2_pmn4d")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("VelocityDamage_hit")])

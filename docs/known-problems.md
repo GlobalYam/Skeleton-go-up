@@ -47,7 +47,7 @@ next step.
 | --- | --- |
 | Runs and progression | [NP-001](#np-001-no-run-save-or-resume), [NP-002](#np-002-no-terminal-win-state), [NP-040](#np-040-there-is-no-save-and-quit-or-direct-return-to-hub), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-runs-have-no-checkpoint) |
 | Rooms and doors | [NP-006](#np-006-combat-room-05-has-only-one-door), [NP-036](#np-036-doors-activated-on-the-player-do-not-trigger-until-re-entered), [NP-038](#np-038-room-pool-is-runtime-scanned-and-includes-the-hub), [NP-048](#np-048-room-pool-order-is-filesystem-dependent), [NP-050](#np-050-runmanager-keeps-unused-state) |
-| Combat and stats | [NP-011](#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames), [NP-015](#np-015-defense-i-frames-and-life-steal-are-still-unused), [NP-020](#np-020-death-and-effect-timers-expire-while-paused), [NP-024](#np-024-enemy-windup-can-spam-look-at-errors), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-041](#np-041-healthcomponent-assumes-a-direct-child-layout), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-062](#np-062-a-character-with-stance-0-is-staggered-by-every-hit), [NP-063](#np-063-move-speed-0-breaks-the-player-model), [NP-066](#np-066-the-wizard-attacks-from-beyond-its-outer-range), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-068](#np-068-the-graphics-device-was-lost-during-combat) |
+| Combat and stats | [NP-011](#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames), [NP-015](#np-015-defense-i-frames-and-life-steal-are-still-unused), [NP-020](#np-020-death-and-effect-timers-expire-while-paused), [NP-024](#np-024-enemy-windup-can-spam-look-at-errors), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-041](#np-041-healthcomponent-assumes-a-direct-child-layout), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-062](#np-062-a-character-with-stance-0-is-staggered-by-every-hit), [NP-063](#np-063-move-speed-0-breaks-the-player-model), [NP-066](#np-066-the-wizard-attacks-from-beyond-its-outer-range), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-068](#np-068-the-graphics-device-was-lost-during-combat), [NP-073](#np-073-attack-size-grows-too-fast), [NP-074](#np-074-crit-multiplier-does-nothing-on-most-items) |
 | Enemies and content | [NP-039](#np-039-boss-and-elite-rooms-lack-unique-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken), [NP-071](#np-071-the-big-boss-is-too-easy-to-kite), [NP-072](#np-072-3d-sounds-are-heard-from-the-camera-not-the-player) |
 | Items and inventory | [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-025](#np-025-there-is-no-run-shop-room-or-selling), [NP-032](#np-032-inventory-failure-feedback-is-hidden), [NP-033](#np-033-item-registry-drops-duplicate-ids-and-external-items), [NP-034](#np-034-some-stats-are-missing-or-misformatted-in-the-ui), [NP-059](#np-059-the-shop-does-not-roll-item-stats) |
 | UI and input | [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-pixel-filter-setting-is-a-no-op), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-069](#np-069-drawing-a-rings-picture-logs-material-is-null) |
@@ -1160,6 +1160,45 @@ or leap), ranged or area attacks that punish distance, or adds it summons. Tune 
 
 ---
 
+## NP-074: Crit multiplier does nothing on most items
+
+| | |
+| --- | --- |
+| Severity | **Medium** |
+| Area | Combat, item balance |
+| Evidence | **Source** (2026-12-09) |
+| Status | Open; to be decided later |
+
+A critical hit always doubles damage; the `crit_multi` stat is not read by the crit roll. Only
+the Broken Sword's `FixedDamageStrategy` uses it. Items that add or roll `crit_multi` (such as
+the Plain Shirt and the sandals) therefore do nothing with it.
+
+**To decide (user, 2026-12-09):** either every attack's crit uses `crit_multi`, or the stat is
+reworked or removed from items.
+
+---
+
+## NP-073: Attack size grows too fast
+
+| | |
+| --- | --- |
+| Severity | **Medium** |
+| Area | Combat, item balance |
+| Evidence | **Source** + playtest note (2026-12-09) |
+| Status | Open; to be decided |
+
+`attack_size` multiplies both the width and the length of every attack
+(`data.attack_size × stats.total.attack_size`, see [Combat](combat.md)), so the area it
+covers grows with the square of the stat: +1 size (×2) is four times the area, +2 (×3) nine
+times. Hats such as the Tophat (+3 to +5) and Newsboy hat stack without limit, so the
+scaling gets out of hand quickly.
+
+**Planned (user, 2026-12-09):** make the stat scale the *area* instead, perhaps: the
+width and length each grow by the square root of the multiplier, so ×2 size is twice the
+area. Item numbers that add `attack_size` would need a second look afterwards.
+
+---
+
 ## NP-072: 3D sounds are heard from the camera, not the player
 
 | | |
@@ -1242,8 +1281,8 @@ no longer live.
 1. Reproduce it in the full game, not only in an isolated scene.
 2. Note the branch and commit (`git rev-parse --short HEAD`).
 3. State whether it is source-only or reproduced.
-4. Give it the next free `NP-###` (currently the next is `NP-073`) and a heading
-   of the form `## NP-073: Short title`.
+4. Give it the next free `NP-###` (currently the next is `NP-075`) and a heading
+   of the form `## NP-075: Short title`.
 5. Add it to the appropriate group in the summary.
 6. Link the affected guide or system page.
 7. Do not reuse removed IDs or renumber existing entries.

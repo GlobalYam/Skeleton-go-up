@@ -6,26 +6,21 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_cshuk"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_2t1od"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_vvofs"]
+[ext_resource type="Resource" uid="uid://dswq6baif8yh8" path="res://Resources/Conditions/heat.tres" id="7_v12yg"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="8_6q7qg"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_p2pyi"]
 
-[sub_resource type="Resource" id="Resource_rsvpn"]
+[sub_resource type="Resource" id="Resource_f7h44"]
 script = ExtResource("4_cshuk")
-min_value = 2.0
 max_value = 5.0
-metadata/_custom_type_script = "uid://wv63wty38srp"
 
-[sub_resource type="Resource" id="Resource_8aeru"]
-script = ExtResource("4_cshuk")
-stat = &"attack_size"
-max_value = 2.5
-step = 0.5
-metadata/_custom_type_script = "uid://wv63wty38srp"
-
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_w3qus"]
 script = ExtResource("6_vvofs")
-max_health = 0.0
+max_health = 1.0
 move_speed = 0.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -35,9 +30,15 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_yt373"]
+script = ExtResource("9_p2pyi")
+trigger = 3
+condition = ExtResource("7_v12yg")
 
 [resource]
 script = ExtResource("3_cyweu")
@@ -45,9 +46,10 @@ equipment_slot_type = 5
 id = "212"
 item_name = "Legwarmers"
 description = "\"KEeping it warm\""
+effects = "[color=red]On-dash[/color]: Gain \"Heat\" for 2 seconds."
 model = ExtResource("2_hlf7e")
 icon = ExtResource("1_y37vn")
-strategies = Array[ExtResource("5_2t1od")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_2t1od")]([SubResource("Resource_w3qus"), SubResource("Resource_yt373")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
-stat_rolls = Array[ExtResource("4_cshuk")]([SubResource("Resource_rsvpn"), SubResource("Resource_8aeru")])
+stat_rolls = Array[ExtResource("4_cshuk")]([SubResource("Resource_f7h44")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

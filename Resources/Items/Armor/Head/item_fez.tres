@@ -6,18 +6,20 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_eu15y"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_0f26r"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_u4roo"]
+[ext_resource type="Script" uid="uid://d0iejmtwo2bcb" path="res://Scripts/Strategies/stance_damage_strategy.gd" id="7_gdg7j"]
 
-[sub_resource type="Resource" id="Resource_i74hi"]
+[sub_resource type="Resource" id="Resource_f4shy"]
 script = ExtResource("4_eu15y")
-max_value = 3.0
-metadata/_custom_type_script = "uid://wv63wty38srp"
+stat = &"strength"
+min_value = 2.0
+max_value = 5.0
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_eu15y"]
 script = ExtResource("6_u4roo")
-max_health = 2.0
+max_health = 0.0
 move_speed = 0.0
 attack = 0.0
-strength = 0.0
+strength = 2.0
 damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
@@ -33,15 +35,19 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="Resource_0f26r"]
+script = ExtResource("7_gdg7j")
+
 [resource]
 script = ExtResource("3_f4shy")
 equipment_slot_type = 2
 id = "3"
 item_name = "Fez"
 description = "\"Provides zero protection from the sun, the rain, or questionable life choices.\""
+effects = "[color=red]On-hit[/color]: Hits count 5 more towards staggering the enemy (+5 stance-damage)."
 model = ExtResource("2_gdg7j")
 icon = ExtResource("1_lt2n7")
-strategies = Array[ExtResource("5_0f26r")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_0f26r")]([SubResource("Resource_eu15y"), SubResource("Resource_0f26r")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
-stat_rolls = Array[ExtResource("4_eu15y")]([SubResource("Resource_i74hi")])
+stat_rolls = Array[ExtResource("4_eu15y")]([SubResource("Resource_f4shy")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -255,18 +255,18 @@ visible = false
 
 [node name="SocketHandLeft" type="BoneAttachment3D" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D" index="2" unique_id=822591136]
 transform = Transform3D(-0.06379355, 0.5473755, -0.8344524, 0.7863945, 0.54237294, 0.29566035, 0.6144216, -0.6373477, -0.4650527, 25.849115, 44.896484, -58.67403)
-bone_name = "Skelly_index_001_L"
-bone_idx = 8
+bone_name = "Skelly_hand_L"
+bone_idx = 7
 
 [node name="EquipmentHitTarget" type="Area3D" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D/SocketHandLeft" index="0" unique_id=1422837889]
-transform = Transform3D(0.8069604, 0.44617185, -0.38696963, -0.09866305, 0.74784034, 0.6565065, 0.582306, -0.49159533, 0.6474981, 0, 0, 0)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("3_o774r")
 part = 5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D/SocketHandLeft/EquipmentHitTarget" index="0" unique_id=1894504052]
-transform = Transform3D(0.99835795, -0.0004924238, 0.057383537, 0.0016044974, 0.99980986, -0.019393638, -0.05736442, 0.01945351, 0.9981617, 7.9093513, 0.5542097, -3.4123383)
+transform = Transform3D(0.99835795, 0.0004924238, -0.057383537, -0.0016044974, 0.99980986, -0.019393638, 0.05736442, 0.01945351, 0.9981617, -7.9093513, 0.5542097, -3.4123383)
 shape = SubResource("CapsuleShape3D_1ohit")
 
 [node name="SocketHead" type="BoneAttachment3D" parent="Skelly_Skeleton/Skelly_skelly/Skeleton3D" index="3" unique_id=2089572102]

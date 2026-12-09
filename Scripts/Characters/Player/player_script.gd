@@ -186,6 +186,8 @@ func add_cash(amount: int) -> void:
 		return
 	save_stats.cash = maxi(0, save_stats.cash + amount)
 	cash_changed.emit(get_cash())
+	if amount > 0:
+		fire_trigger(TriggerEffectStrategy.Trigger.ON_CASH, null, amount)
 
 
 ## How many coins a kill drops: the reward plus the cash_gain stat (flat, from the Ring of Greed),

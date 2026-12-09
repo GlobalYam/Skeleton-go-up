@@ -44,10 +44,11 @@ func fill() -> void:
 	current_health = stats.total.max_health
 	health_changed.emit(current_health, stats.total.max_health)
 
-## stance_multiplier scales how much the hit counts towards a stagger, such as 5 for a critical hit.
-## attacker is who dealt it, pass it through Character.if_valid() if it may be gone. crit marks a
-## critical hit, only for how it is shown
-func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Character = null, crit := false) -> void:
+## stance_multiplier scales how much the hit counts towards a stagger, such as 5 for a critical hit,
+## and stance_bonus is added to that (StanceDamageStrategy). attacker is who dealt it, pass it
+## through Character.if_valid() if it may be gone. crit marks a critical hit, only for how it is
+## shown. Every hit that is not a killing one fires the owner's on-hurt triggers
+func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Character = null, crit := false, stance_bonus: float = 0.0) -> void:
 	if is_dead():
 		return
 	last_hit_crit = crit
@@ -66,6 +67,10 @@ func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Charac
 		# Having this BEFORE died.emit makes it so that pot shards do not flash red
 		# Prop_death handles its own flash and makes it white for clarity
 		character.flash(0.5, Color.RED)
+		# Before died: the one killed still has its conditions, for "if the target had Bleed"
+		var killer := Character.if_valid(attacker)
+		if killer != null and killer != character:
+			killer.fire_trigger(TriggerEffectStrategy.Trigger.ON_KILL, character)
 		
 		died.emit()
 		HitStopManager.hit_stop(0.02)
@@ -73,7 +78,8 @@ func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Charac
 		return
 	
 	# Hits smaller than the stance add up until they are enough to stagger
-	_stance_damage += amount * stance_multiplier
+	_stance_damage += amount * stance_multiplier + stance_bonus
+	character.fire_trigger(TriggerEffectStrategy.Trigger.ON_HURT, attacker)
 	if _stance_damage >= stats.total.stance:
 		_stance_damage = 0.0
 		staggered.emit()

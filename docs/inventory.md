@@ -19,8 +19,8 @@ and input details are in [UI](ui.md). The longer-term design is in the
 >   created. The hub's reward chest uses the treasure room's tag pool.
 > - The hub wares shop **does not roll yet**; it still creates plain
 >   `InventoryItem.new()` offers, including for the weapons it lists.
-> - 45 of the 55 item resources declare `stat_rolls`. The Chestplate (2–20) and
->   Leather Armor (1–10) are live examples.
+> - 44 of the 55 item resources declare `stat_rolls`. The Chestplate (15–25) and
+>   Leather Armor (1–5) are live examples.
 > - Loot tags and weighted pools are implemented: `ItemRegistery.get_pool()`
 >   builds tag lists and `pick_weighted()` chooses from them. The treasure room
 >   uses `loot_tags = [&"treasure"]`, so explicit `loot_table` lists are no
@@ -173,10 +173,10 @@ See [Stats roadmap](stats-plan.md).
 
 ### Why the authored value stays
 
-The Chestplate still has `max_health = 5` in its base strategy, and its roll
-range is 2–20. The authored value is the fallback for saves written before v8,
+The Chestplate has `max_health = 15` in its base strategy, and its roll
+range is 15–25. The authored value is the fallback for saves written before v8,
 for shop copies and for any instance created without a roll. A rolled value
-**replaces** it for that instance; it does not add to 5.
+**replaces** it for that instance; it does not add to 15.
 
 ### Where rolls happen
 
@@ -279,42 +279,63 @@ was picked. Explicit `loot_table` rooms do not use this rule.
 There are **55** item resources under `Resources/Items/`. All are
 `EquipmentData` or `WeaponItemData`; rings are `RingData`. Every item is tagged
 `treasure`; weapons also carry `weapon`, and armour carries `armor` plus its slot
-tag. Forty-five declare `stat_rolls`; the other ten use fixed authored values.
+tag. Forty-four declare `stat_rolls`; the other eleven use fixed authored values.
 
 | Slot | Items |
 | --- | --- |
 | Main hand | `430589` Broken Sword (fixed), `18` Dagger, `ghetto_bludgeon` Ghetto Bludgeon, `17` Halberd, `16` Mace, `15` Sword |
 | Head | `29` Beige Bicycle helmet, `45` blue Wizard hat, `25` Childhood Joy, `19` Crown (fixed), `36` Farmers hat (fixed), `20` Fedora (fixed), `3` Fez, `23` Fire Beanie, `37` Hard hat, `hard_hat_blue` Hard hat but blue, `28` Ladybug Bicycle helmet, `38` Newsboy hat, `39` Pirate hat, `knight_hat_purple` Purple Knight Helmet (fixed), `26` Red Bicycle helmet, `knight_hat_red` Red Knight Helmet (fixed), `40` Sailor hat, `41` Scythian hat, `21` Straw hat (fixed), `knight_hat_teal` Teal Knight Helmet (fixed), `24` Tophat, `345` Trapper hat, `22` Wizard hat, `27` Yellow Bicycle helmet, `knight_hat_yellow` Yellow Knight Helmet (fixed) |
-| Chest | `32` Chainmail, `8` Chestplate, `34` Fancy Shirt, `31` Leather Armor, `33` Plain Shirt, `30` Stinky Shirt, `stinky_shirt_cloud` Stinky Shirt (cloud) |
+| Chest | `32` Chainmail, `8` Chestplate, `34` Fancy Shirt, `31` Leather Armor, `33` Plain Shirt, `30` Stinky Shirt |
 | Legs | `9` Belt, `2` Cowboy Belt, `1` Duck floatie, `66` Hoodie, `35` Shorts, `10` Skirt |
 | Shoes | `12` Boots (fixed), `123` Jester shoes, `555` Jordans, `212` Legwarmers, `2122` Legwarmers 2, `322` Pirate shoes, `3223` sandals, `11` Shoes, `424` slippers |
-| Off-hand | `13` Bottle, `14` Can |
+| Off-hand | `blade_dark_rites` Blade of Dark-Rites (fixed), `13` Bottle, `14` Can |
 
 Items with written `effects` (these are gameplay strategies, not just vanity
-text):
+text). The condition definitions shown under them in game come from
+[Conditions](conditions.md#in-use):
 
 | Item | Effect |
 | --- | --- |
-| Broken Sword | Deal only 1 damage |
-| Ghetto Bludgeon | On-hit: 25% chance to bleed; always crits bleeding enemies |
-| Mace | On-crit: three spikes burst out and damage nearby enemies |
-| blue Wizard hat | On-attack: attacks become giant bolts that last three times longer |
-| Crown | On-hit: everything hit drops a coin |
-| Farmers hat | On-hit: gain 5% crit chance for 3 seconds |
-| Fedora | On-attack: attacks fly out behind you |
-| Purple Knight Helmet | On-attack: attacks last 50% longer and turn purple |
-| Straw hat | On-hit: slower weapons deal more damage |
-| Tophat | Projectiles live 3× as long |
-| Stinky Shirt / Stinky Shirt (cloud) | Leaves an area that damages enemies |
-| Belt | On-hit: the attack grows 5% bigger and lasts 0.1 s longer per enemy hit |
-| Shorts | On-hit: gain 1.5 move speed for 5 seconds, stacking |
-| Skirt | On-hit: gain 3% attack speed for 5 seconds, stacking |
-| Boots | On-hit: slow the enemy by 10% for 3 seconds; you move a little slower |
-| Jester shoes | Deal half your damage when dashing into enemies |
-| Jordans | Dash 1.5× longer |
-| Pirate shoes | Deal more damage the faster the projectile |
-| Bottle | On-hit: bonus damage based on the attack's travel speed |
-| Can | Attacks come out faster, fly faster and crackle |
+| Chainmail | On-hurt: Gain "Rush" for 5 seconds. |
+| Chestplate | On-hurt: All your conditions last 0.5 seconds longer. |
+| Fancy Shirt | On-hurt: Gain "Vulnerable" for 5 seconds.<br>On-hit: Count down all your conditions by 0.5 seconds. |
+| Leather Armor | On-crit: Heal 1 health. |
+| Plain Shirt | On-hurt: Count down all your conditions by 1 second. |
+| Stinky Shirt | When-worn: Become "Stinky". |
+| Farmers hat | On-hit: Gain "Crit-cultivation" for 3 seconds. |
+| Crown | On-hit: Everything hit drops a coin. |
+| Fedora | Too good to be true? Crit +100% (also, unmentioned: attacks fly out behind you) |
+| Fez | On-hit: Hits count 5 more towards staggering the enemy (+5 stance-damage). |
+| Fire Beanie | On-dash: A burst of flames deals damage equal to 10% of your move-speed around you. |
+| Hard hat | On-hurt: 10% chance to heal 5 health. |
+| Hard hat but blue | On-hurt: 5% chance to heal 10 health. |
+| Purple Knight Helmet | On-attack: Your attacks last 1 second longer and turn purple. |
+| Newsboy hat | On-dash: Count down all your conditions by 0.5 seconds. |
+| Pirate hat | On-gold-gained: For every coin, 5% chance to slash in a random direction, dealing 5 damage. |
+| Childhood Joy | On-dash: Spin like a propeller and gain "Whimsy" for 5 seconds.<br>When-worn: 25% shorter dash cooldown. |
+| Sailor hat | On-dash: Gain "Rush" for 1 second. |
+| Straw hat | On-attack: Your attacks last 0.5 seconds longer. |
+| Trapper hat | On-hit: Target gains "Frost" for 2 seconds. |
+| Wizard hat | On-attack: Your attacks become small bolts that last five times longer.<br>On-hit: The bolt flies off in a random direction. |
+| blue Wizard hat | On-attack: Your attacks become giant bolts that last three times longer. |
+| Belt | On-hit: The attack grows 5% bigger and lasts 0.1 seconds longer for every enemy it hits. |
+| Cowboy Belt | On-hit: Target gains "Vulnerable" for 5 seconds.<br>On-attack: Gain "Sluggish" for 2 seconds. |
+| Duck floatie | When-worn: Your attacks last 2.5 seconds longer. (Also turns attacks into duck floaties with a trail.) |
+| Hoodie | On-hurt: Gain "Heat" for 2 seconds. |
+| Shorts | On-hit: Gain "Speedy" for 5 seconds.<br>On-dash: Count down every "Speedy" by 5 seconds. |
+| Skirt | On-hit: Gain "Rapid" for 5 seconds. |
+| Boots | On-hit: Target gains "Soaked" for 5 seconds. |
+| Jester shoes | On-dash: Deal half of your weapon damage to every enemy you dash through. |
+| Jordans | When-worn: Your dash goes 1.5 times as far. |
+| Legwarmers | On-dash: Gain "Heat" for 2 seconds. |
+| Legwarmers 2 | On-dash: Gain "Heat" for 5 seconds. |
+| Pirate shoes | On-dash: A wave deals 1 damage around you. Everything it hits drops 1 coin.<br>When-worn: +1.5 seconds dash cooldown. |
+| Shoes | On-hit: Deal bonus damage equal to 10% of the attack's speed. |
+| Blade of Dark-Rites | On-hit: If you have "Bleed", target gains "Bleed" for 5 seconds. Otherwise gain "Bleed" for 5 seconds.<br>On-hit: Count down every "Curse" on the target by 1 second.<br>On-kill: If the target had "Bleed", heal 1 health. |
+| Bottle | On-hit: Deal +1 damage for every 12 m/s the attack travels. |
+| Broken Sword | When-worn: Every hit deals exactly 1 damage. |
+| Ghetto Bludgeon | On-hit: 25% chance: target gains "Bleed" for 5 seconds.<br>When-worn: Hits on bleeding enemies are always critical. |
+| Mace | On-crit: 3 spikes burst out of the enemy hit, damaging enemies around it. |
 
 The exact authored stat amounts and roll ranges are in each `.tres`; this table
 lists the IDs, names, slots and which items roll.
@@ -325,8 +346,8 @@ Sword (1), Axe (2) or Hat (3) can therefore restore a different item instead of
 logging an unknown ID. Old Helmet (6) and Glasses (7) IDs are still unknown and
 are dropped with a warning.
 
-The Chestplate and Leather Armor are the live roll examples: `max_health` 2–20
-and 1–10 respectively. Another 43 items, including most weapons, also roll.
+The Chestplate and Leather Armor are the live roll examples: `max_health` 15–25
+and 1–5 respectively. Another 42 items, including most weapons, also roll.
 
 Player gameplay reads max health, move speed, strength, damage percent, attack
 speed, attack velocity, attack size, crit chance, cash gain and stance. Crit

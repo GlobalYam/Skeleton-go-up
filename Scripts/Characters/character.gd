@@ -26,8 +26,8 @@ const EFFECT_MESH := &"character_effect_mesh"
 @export_group("")
 
 ## Gives this character a condition, see ConditionData. applier is who it came from
-func apply_condition(condition: ConditionData, applier: Character = null) -> void:
-	_get_conditions().apply(condition, applier)
+func apply_condition(condition: ConditionData, applier: Character = null, length := -1.0) -> void:
+	_get_conditions().apply(condition, applier, length)
 
 ## Starts a condition kept going by a strategy, see KeepConditionStrategy
 func start_kept_condition(condition: ConditionData) -> void:
@@ -38,11 +38,24 @@ func has_condition(condition: ConditionData) -> bool:
 	var conditions := ConditionComponent.find_on(self)
 	return conditions != null and conditions.find(condition) != null
 
-## Counts every condition on this character down, see ConditionComponent.count_down()
-func count_down_conditions(seconds: float) -> void:
+## Counts every condition on this character down, or with only just the ones of that name, see
+## ConditionComponent.count_down()
+func count_down_conditions(seconds: float, only: ConditionData = null) -> void:
 	var conditions := ConditionComponent.find_on(self)
 	if conditions != null:
-		conditions.count_down(seconds)
+		conditions.count_down(seconds, only)
+
+## Runs every TriggerEffectStrategy this character holds for the trigger, times times (such as once
+## per coin). other is who it happened with: the one hit, or who dealt the hurt. Called by the dash,
+## HealthComponent and Player.add_cash; hits, crits and attacks run through the attack itself.
+## Duck-typed, not named, so Character does not depend on the strategy classes
+func fire_trigger(trigger: int, other: Character = null, times: int = 1) -> void:
+	if stats == null:
+		return
+	for strategy in stats.get_strategies():
+		if strategy.has_method(&"fire") and strategy.get(&"trigger") == trigger:
+			for i in times:
+				strategy.fire(self, other)
 
 ## Makes every condition on this character last longer
 func extend_conditions(seconds: float) -> void:

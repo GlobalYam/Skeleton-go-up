@@ -176,7 +176,7 @@ The rolled number **replaces** the number in the StatBonusStrategy for that stat
 added on top. Keep the authored value as the fallback for old saves.
 
 Items bought in the shop, rings and weapons taken from the weapon rack do not roll. Items from
-chests and ground pickups do. The Chestplate currently rolls `2–20` max health; the item
+chests and ground pickups do. The Chestplate currently rolls `15–25` max health; the item
 tooltip shows the rolled number, but its range line is currently disabled.
 
 ---
@@ -226,15 +226,19 @@ an example.
 | Strategy | What it does | Settings | Used by |
 | --- | --- | --- | --- |
 | **AttackTrailStrategy** | Every attack leaves a particle trail | Trail Scene, Offset | Can, Duck floatie |
-| **AttackShapeStrategy** | Changes how long attacks last and how big they are | Lifetime Multiplier (`5` = five times as long), Size (width and length in metres; `0, 0` keeps the weapon's) | Wizard hat, Tophat, Knight helmets, blue Wizard hat, Duck floatie |
+| **AttackShapeStrategy** | Changes how long attacks last and how big they are | Lifetime Multiplier (`5` = five times as long), Lifetime Bonus (seconds added), Size (width and length in metres; `0, 0` keeps the weapon's) | Wizard hat, Tophat, Knight helmets, blue Wizard hat, Duck floatie |
 | **AttackGrowOnHitStrategy** | Each attack grows every time it hits something | Size Growth (`0.05` = 5% bigger per hit), Lifetime Bonus (seconds added per hit) | Belt |
 | **RandomTurnOnHitStrategy** | After a hit, the attack flies off in a random direction, so it can bounce between enemies | none | Wizard hat |
 | **ReverseAttackStrategy** | Attacks come out behind the player, flying the other way | none | Fedora |
 | **CashOnHitStrategy** | Coins dropped by everything hit: enemies, pots, the training dummy | Cash Per Hit | Crown |
-| **SlowAttackDamageStrategy** | Slow weapons hit harder, fast weapons softer | Reference Cooldown, Min Multiplier, Max Multiplier | Straw hat |
-| **VelocityDamageStrategy** | The faster the attack moves, the more damage (running into enemies counts) | Speed Per Bonus, Bonus Damage | Bottle, Pirate shoes |
+| **SlowAttackDamageStrategy** | Slow weapons hit harder, fast weapons softer | Reference Cooldown, Min Multiplier, Max Multiplier | Unused (was the Straw hat) |
+| **VelocityDamageStrategy** | The faster the attack moves, the more damage (running into enemies counts) | Speed Per Bonus, Bonus Damage, or Damage Per Speed (`0.1` = 10% of the speed) | Bottle, Shoes |
 | **SpikesOnCritStrategy** | Critical hits burst spikes out of the enemy | Count, Spike Damage, Speed, Lifetime, Size, Tint | Mace (built into the weapon) |
-| **OnHitConditionStrategy** | Each hit gives a **condition** for a short time: to the player, or to the enemy hit | Condition, Chance (`0.25` = a quarter of the hits), Apply To Target | Skirt, Boots, Shorts, Farmers hat |
+| **TriggerEffectStrategy** | When something happens (a hit, a crit, an attack, a dash, getting hurt, a coin), gives a **condition** and/or runs **effects** | Trigger, Chance, Condition, Apply To Target, Effects | Skirt, Boots, Shorts, Chainmail, Legwarmers, Hard hats, ... |
+| **OnHitConditionStrategy** | The older on-hit-only version of TriggerEffectStrategy | Condition, Chance, Apply To Target | Ghetto Bludgeon weapon |
+| **DashCooldownStrategy** | Longer or shorter dash cooldown | Multiplier, Extra Seconds | Childhood Joy, Pirate shoes |
+| **SpinDashStrategy** | The player spins like a propeller while dashing (the old dash look) | Enabled, Spin Speed | Childhood Joy |
+| **StanceDamageStrategy** | Hits stagger enemies sooner | Stance Damage | Fez |
 | **ConditionCritStrategy** | Hits on enemies that have a condition are always critical hits | Condition | Ghetto Bludgeon weapon |
 | **KeepConditionStrategy** | The player always has a **condition** while wearing the item: it starts over every time it runs out | Condition | Stinky Shirt |
 | **StatMultiplyStrategy** | Multiplies one stat instead of adding to it, such as `0.9` move speed for a 10% slow | Stat, Multiplier | inside the Boots' condition |
@@ -245,24 +249,31 @@ an example.
 | **DashLengthStrategy** | Makes the dash longer | Length Multiplier, Extra Distance | Jordans |
 | **FixedDamageStrategy** | Replaces the hit's damage with a fixed number | Damage | Broken Sword weapon |
 
-### Conditions (OnHitConditionStrategy)
+### Conditions (TriggerEffectStrategy)
 
 A condition only lasts a few seconds. It can hold strategies meanwhile, and do things when it
-ticks or runs out, see [Conditions](../conditions.md). Used for "on hit" effects:
+ticks or runs out, see [Conditions](../conditions.md). Named conditions are files in
+`Resources/Conditions/` ("Rapid", "Soaked", "Heat"...): reuse one when it fits.
 
-- **Skirt**: every hit makes the player attack faster for a short time.
-- **Boots**: every hit slows the enemy that was hit (**Apply To Target** is on).
-- **Shorts** and **Farmers hat** also use on-hit conditions.
+- **Skirt**: every hit gives the player "Rapid" (faster attacks) for a short time.
+- **Boots**: every hit gives the enemy hit "Soaked" (**Apply To Target** is on).
+- **Legwarmers**: every dash gives the player "Heat", which ends in a fire wave.
 
 To set one up:
 
-1. Add an **OnHitConditionStrategy** to the item's Strategies and open it.
-2. **Condition**: click **`<empty>`** → pick **ConditionData** and open it. Give it a **Condition Name**.
+1. Add a **TriggerEffectStrategy** to the item's Strategies, open it and pick its **Trigger**.
+2. **Condition**: drag a file from `Resources/Conditions/`. For a new one, make a new
+   **ConditionData** file there with a **Condition Name** and a **Description** (what it does,
+   such as `-2 move-speed.`). **Duration** on the strategy: 0 keeps the condition's own length.
 3. **Duration**: seconds it lasts.
 4. The condition's own **Strategies**: add what it does, the same way as on an item. For
    example a **StatBonusStrategy** with Attack Speed `30`, or a **StatMultiplyStrategy** with
    Stat `move_speed` and Multiplier `0.9`.
 5. **Apply To Target**: on = the enemy that was hit gets it; off = the player gets it.
+6. **Effects** (optional): things that happen on the player at once, such as a **HealEffect**
+   or a **SpawnAttackEffect** wave, with or without a condition.
+7. Write the item's **Effects** text in the shared format, see
+   [Conditions](../conditions.md#how-item-text-describes-them).
 
 With **Stacking** on Stack every hit adds one more copy, with no limit. Keep the numbers small.
 
