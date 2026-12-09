@@ -316,6 +316,47 @@ material = SubResource("ShaderMaterial_ufvj5")
 vertices = PackedVector3Array(-8.25, 0.084990025, -19, -11.5, 0.084990025, -17.25, -15.5, 0.084990025, -13.75, -4.5, 0.084990025, -3.5, -2.75, 0.084990025, -5, -19, 0.084990025, -8.25, -20.5, 0.084990025, -1.75, -5.25, 0.084990025, -1.5, -1.5, 0.084990025, -5.25, -1.75, 0.084990025, -20.5, 1.5, 0.084990025, -5.25, 1.75, 0.084990025, -20.5, 15.25, 0.084990025, -14, 11.5, 0.084990025, -17.25, 8.25, 0.084990025, -19, 3.5, 0.084990025, -4.5, 20.5, 0.084990025, -1.75, 19, 0.084990025, -8.25, 5, 0.084990025, -2.75, 5.25, 0.084990025, -1.5, -4.5, 3.58499, -0.75, -4.25, 3.58499, 1.75, -3.5, 3.58499, 3, -0.75, 3.58499, 4.5, 1.75, 3.58499, 4.25, 3, 3.58499, 3.5, 4.5, 3.58499, 0.75, 4.25, 3.58499, -1.75, 3.5, 3.58499, -3, 0.75, 3.58499, -4.5, -1.75, 3.58499, -4.25, -3, 3.58499, -3.5, -4.25, 0.084990025, -0.5, -4, 0.084990025, 1.5, -3.25, 0.084990025, 2.75, -2.75, 0.084990025, -3.25, -0.5, 0.084990025, 4.25, 1.5, 0.084990025, 4, 2.75, 0.084990025, 3.25, 4.25, 0.084990025, 0.5, 4, 0.084990025, -1.5, 3.25, 0.084990025, -2.75, 0.5, 0.084990025, -4.25, -1.5, 0.084990025, -4, -20.5, 0.084990025, 1.75, -5.25, 0.084990025, 1.5, 5.25, 0.084990025, 1.5, 20.5, 0.084990025, 1.75, -19, 0.084990025, 8.25, -17.25, 0.084990025, 11.5, -14, 0.084990025, 15.25, -4.5, 0.084990025, 3.5, -8.25, 0.084990025, 19, -1.75, 0.084990025, 20.5, -1.5, 0.084990025, 5.25, -2.75, 0.084990025, 5, 13.75, 0.084990025, 15.5, 17.25, 0.084990025, 11.5, 19, 0.084990025, 8.25, 5, 0.084990025, 2.75, 1.75, 0.084990025, 20.5, 8.25, 0.084990025, 19, 3.5, 0.084990025, 4.5, 1.5, 0.084990025, 5.25)
 polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 4), PackedInt32Array(2, 4, 3), PackedInt32Array(5, 2, 6), PackedInt32Array(6, 2, 3), PackedInt32Array(6, 3, 7), PackedInt32Array(4, 0, 8), PackedInt32Array(8, 0, 9), PackedInt32Array(8, 9, 10), PackedInt32Array(10, 9, 11), PackedInt32Array(13, 12, 14), PackedInt32Array(14, 12, 11), PackedInt32Array(11, 12, 15), PackedInt32Array(11, 15, 10), PackedInt32Array(17, 16, 12), PackedInt32Array(12, 16, 18), PackedInt32Array(18, 16, 19), PackedInt32Array(12, 18, 15), PackedInt32Array(22, 21, 20), PackedInt32Array(25, 24, 23), PackedInt32Array(27, 26, 28), PackedInt32Array(28, 26, 29), PackedInt32Array(30, 29, 31), PackedInt32Array(31, 29, 20), PackedInt32Array(25, 23, 26), PackedInt32Array(26, 23, 22), PackedInt32Array(26, 22, 20), PackedInt32Array(26, 20, 29), PackedInt32Array(33, 32, 34), PackedInt32Array(34, 32, 35), PackedInt32Array(38, 37, 36), PackedInt32Array(41, 40, 39), PackedInt32Array(43, 42, 35), PackedInt32Array(35, 42, 41), PackedInt32Array(39, 38, 41), PackedInt32Array(41, 38, 36), PackedInt32Array(41, 36, 34), PackedInt32Array(41, 34, 35), PackedInt32Array(45, 44, 7), PackedInt32Array(7, 44, 6), PackedInt32Array(19, 16, 46), PackedInt32Array(46, 16, 47), PackedInt32Array(49, 48, 50), PackedInt32Array(50, 48, 44), PackedInt32Array(50, 44, 51), PackedInt32Array(51, 44, 45), PackedInt32Array(52, 50, 53), PackedInt32Array(53, 50, 55), PackedInt32Array(53, 55, 54), PackedInt32Array(51, 55, 50), PackedInt32Array(57, 56, 58), PackedInt32Array(58, 56, 47), PackedInt32Array(47, 56, 59), PackedInt32Array(47, 59, 46), PackedInt32Array(61, 60, 56), PackedInt32Array(56, 60, 62), PackedInt32Array(62, 60, 63), PackedInt32Array(62, 59, 56), PackedInt32Array(54, 63, 53), PackedInt32Array(53, 63, 60)]
 
+[sub_resource type="Curve" id="Curve_6b6n3"]
+_data = [Vector2(0, 0.173913), 0.0, 10.306764, 0, 0, Vector2(0.13944224, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_evumt"]
+curve = SubResource("Curve_6b6n3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gp1bw"]
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(0, 1.205, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = 4.4099975
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 0.48999774
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_evumt")
+anim_speed_max = 0.66999996
+
+[sub_resource type="Gradient" id="Gradient_iq7y0"]
+offsets = PackedFloat32Array(0.4978166, 0.558952, 0.75545853)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nls4m"]
+gradient = SubResource("Gradient_iq7y0")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iq7y0"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = SubResource("GradientTexture2D_nls4m")
+emission_enabled = true
+emission = Color(0.59657764, 0.6795375, 0.931756, 1)
+emission_energy_multiplier = 1.16
+
+[sub_resource type="QuadMesh" id="QuadMesh_72dan"]
+material = SubResource("StandardMaterial3D_iq7y0")
+size = Vector2(0.3, 0.3)
+
 [node name="CombatRoom" type="Node3D" unique_id=469947491 groups=["level"]]
 script = ExtResource("1_kbkea")
 room_size = 2
@@ -471,7 +512,7 @@ transform = Transform3D(4.4263043, 0, 0, 0, 4.4263043, 0, 0, 0, 4.4263043, 1.703
 [node name="tree_epic" parent="_Meshes/__setdressing" unique_id=1151430078 instance=ExtResource("13_qndel")]
 transform = Transform3D(4.053415, 0, -2.9355168, 0, 5.004741, 0, 2.9355168, 0, 4.053415, 0, 4.1818657, 0)
 
-[node name="tree_retopo" parent="_Meshes/__setdressing/tree_epic" index="0" unique_id=801606601]
+[node name="tree_retopo" parent="_Meshes/__setdressing/tree_epic" index="0" unique_id=2103317335]
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0.26199365, -0.2867024, 0.1774714)
 material_overlay = SubResource("ShaderMaterial_q01mq")
 surface_material_override/0 = SubResource("ShaderMaterial_afngp")
@@ -1398,5 +1439,29 @@ use_collision = true
 radius = 21.0
 height = 6.1636963
 sides = 32
+
+[node name="bubbles" type="GPUParticles3D" parent="." unique_id=701288683]
+transform = Transform3D(-2.5001388, 0, 1.7732756, 0, 0.5598626, 0, -8.191782, 0, -0.54120517, -23.01877, -6.8657694, 4.088293)
+cast_shadow = 0
+amount = 75
+lifetime = 22.700000000000003
+preprocess = 27.15
+speed_scale = 0.3
+randomness = 1.0
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_gp1bw")
+draw_pass_1 = SubResource("QuadMesh_72dan")
+
+[node name="bubbles2" type="GPUParticles3D" parent="." unique_id=820570494]
+transform = Transform3D(-2.5001388, 0, 1.7732756, 0, 0.5598626, 0, -8.191782, 0, -0.54120517, 25.809198, -6.8657694, -2.1306877)
+cast_shadow = 0
+amount = 75
+lifetime = 22.700000000000003
+preprocess = 27.15
+speed_scale = 0.3
+randomness = 1.0
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_gp1bw")
+draw_pass_1 = SubResource("QuadMesh_72dan")
 
 [editable path="_Meshes/__setdressing/tree_epic"]
