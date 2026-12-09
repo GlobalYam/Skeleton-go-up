@@ -44,7 +44,7 @@ equipment_slot_type = 5
 id = "11"
 item_name = "Shoes"
 description = "Good running shoes."
-effects = "[color=red]On-hit[/color]: Deal bonus damage equal to 10% of the attack's speed."
+effects = "[color=red]On-hit[/color]: Deal +1 damage for every 10 m/s the attack travels."
 model = ExtResource("2_hpp2f")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("Resource_okcd5"), SubResource("Resource_c0go2")])

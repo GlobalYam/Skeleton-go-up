@@ -150,6 +150,9 @@ The fire, flame and coin waves are placeholder looks: the aura sprite, tinted.
 
 ### How item text describes them
 
+The writing rules (wording, numbers, one line per trigger) are in
+[Item text style](guides/item-text-style.md).
+
 Every item's `effects` follows one format (2026-12-09), one line per trigger, naming each
 condition in quotes:
 
@@ -160,9 +163,11 @@ condition in quotes:
 The definition is not written in the item. `ConditionText.with_definitions()`
 (`Scripts/Conditions/condition_text.gd`) adds one line per condition the text names, from the
 condition's file: `[Soaked: -2 move-speed. (Stacks)]`. The name comes from `condition_name`, the
-middle from `description`, and `(Stacks)` or `(Does not stack)` from `stacking`. The reward cards
-and the weapon rack show item text through it. The item tooltip and the equipment panel show no
-effects text at all yet.
+middle from `description`, and `(Stacks)` or `(Does not stack)` from `stacking`. The reward cards,
+the weapon rack, the item tooltip (effects, then the flavour line) and the inventory's equipment
+panel (effects above the stat bonuses) show item text through it. Call it from UI scripts only: a
+resource or character script that uses it closes a compile cycle through the `RunManager` autoload,
+and every room fails to load.
 
 - Triggers, in red: `On-hit`, `On-crit`, `On-attack`, `On-dash`, `On-hurt`,
   `On-gold-gained`, `On-kill`, and `When-worn` for anything always on.
@@ -182,3 +187,23 @@ effects text at all yet.
   through, all white at the end. `Condition.elapsed / duration` is the fraction.
   Another option, already built: a `TimerRing` arc round the character's feet, fed with
   `set_time_left(index, duration - elapsed)` (see [effects](effects.md#timer-ring)).
+
+## Condition particles
+
+Every condition shows small particles while it runs: `visual` on its ConditionData, with
+`visual_fits_body` on (placed at the body's centre, as wide as the body). The scenes are in
+`Scenes/Dynamics/Conditions/` (ParticleEmitter presets, the sparkle and crackle sheets); Bleed,
+Curse and Stinky keep their own scenes. Colour, amount and size are on each scene.
+
+| Condition | Particles |
+|---|---|
+| Frost | icy blue sparkles |
+| Heat | orange embers rising |
+| Soaked | small bubbles rising |
+| Vulnerable | red crackle |
+| Crit-cultivation | small gold crackle |
+| Rush | yellow sparks at the feet |
+| Speedy | green sparkles at the legs |
+| Rapid | yellow sparks, upper body |
+| Sluggish | slow grey-green drips |
+| Whimsy | rainbow sparkles |

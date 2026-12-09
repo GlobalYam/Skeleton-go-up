@@ -250,6 +250,12 @@ not used. The equipment panel's `Equip` and `Unequip` buttons are present in the
 scene but hidden, and `_on_equip_button_pressed()` is a no-op. Item changes are
 handled by equipping on pickup and by the **Drop** action.
 
+The equipment panel shows the selected item's effects (with condition
+definitions) above its stat bonuses, then the flavour description.
+`EquipmentPanel._fit_text()` keeps the whole text inside the panel: when it
+would push the title or the Drop button out, the item picture gets shorter (down
+to 64 px), then the effects text smaller (down to size 8).
+
 ### Slot appearance
 
 There are no inventory slot widgets in the current screen. The 3D preview draws
@@ -265,8 +271,12 @@ occupied/grey empty/gold drag-hover styling belong to the unused
 interaction prompt. The reward cards use their own equipped-difference box
 instead.
 
-- It shows the item name, slot and `xN` stack, icon, description, every non-zero
-  effective stat, and action hints when the caller enables them.
+- It shows the item name, slot and `xN` stack, icon, the item's effects with the
+  definitions of the conditions they name (`ConditionText`), the flavour description
+  (not when `compact`), every non-zero effective stat, and action hints when the
+  caller enables them. The text wraps at `TEXT_WIDTH` (340, compact 260) and the
+  tooltip shrinks to it a frame after showing, once the text has measured itself.
+  Compact tooltips include the effects, so the pickup pop-up grows with long texts.
 - `show_for(item, context)` supports `compact`, `follow_cursor`, `show_hints`,
   `from_equipment`, `backpack_enabled`, and `delta`. `_build_stats()` still
   ignores `delta`; the comparison view instead shows the candidate and equipped
@@ -557,6 +567,11 @@ first useful control.
 | Inventory drop | Drop button | `A` / Cross | `InventoryPanel._unhandled_input` |
 | Debug console | `0` (physical 48) | Back / Select | `DebugUI._input` |
 | Reset / kill player | `R` (debug visible) | — | `Player._unhandled_input` |
+
+Dropped items (`ItemPickup`) take two presses: the first shows a small `Inspect: "Name"` prompt and
+inspects the item (`is_inspected`), which turns the prompt into the full pickup view with the item
+and its comparison; the next press picks it up. Every dropped item works so, the player's own drops
+too, and it folds back to the small prompt when the player walks away (`on_interaction_lost()`).
 
 The interaction prompt shows `InteractButton.png` for the keyboard and the
 mapped face-button glyph for a controller. The controller crosshair uses

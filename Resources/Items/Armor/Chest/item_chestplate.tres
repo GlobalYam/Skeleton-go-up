@@ -57,7 +57,7 @@ equipment_slot_type = 3
 id = "8"
 item_name = "Chestplate"
 description = "Heavy plate for the ribcage."
-effects = "[color=red]On-hurt[/color]: All your conditions last 0.5 seconds longer."
+effects = "[color=red]On-hurt[/color]: Extend all your conditions by 0.5 seconds."
 model = ExtResource("2_cgw2u")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("Resource_2f6bu"), SubResource("Resource_kmn2p")])

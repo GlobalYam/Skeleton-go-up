@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d6de1skixqyj" path="res://Scripts/Effects/particle_emitter.gd" id="1_emitter"]
+
+[sub_resource type="ParticleProcessMaterial" id="Process"]
+emission_shape = 1
+emission_sphere_radius = 0.4
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 0.15
+initial_velocity_max = 0.35
+gravity = Vector3(0, 0.15, 0)
+scale_min = 0.6
+scale_max = 1.2
+color = Color(0.6, 0.82, 1, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="Mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="Draw"]
+material = SubResource("Mat")
+radius = 0.056
+height = 0.112
+radial_segments = 6
+rings = 3
+
+[node name="SoakedBubbles" type="GPUParticles3D"]
+amount = 9
+lifetime = 1.4
+randomness = 0.5
+visibility_aabb = AABB(-2, -2, -2, 4, 4, 4)
+process_material = SubResource("Process")
+draw_pass_1 = SubResource("Draw")
+script = ExtResource("1_emitter")
+area_radius = 1.0
+area_randomness = 1.0

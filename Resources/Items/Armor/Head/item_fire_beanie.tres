@@ -59,7 +59,7 @@ equipment_slot_type = 2
 id = "23"
 item_name = "Fire Beanie"
 description = "\"Too fast for you\""
-effects = "[color=red]On-dash[/color]: A burst of flames deals damage equal to 10% of your move-speed around you."
+effects = "[color=red]On-dash[/color]: Deal damage equal to 10% of your move-speed to everything within 2 m."
 model = ExtResource("2_n2v1c")
 icon = ExtResource("1_d712x")
 strategies = Array[ExtResource("5_bc6jk")]([SubResource("Resource_qt34t"), SubResource("Resource_0fpv5")])

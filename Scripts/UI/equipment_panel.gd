@@ -32,12 +32,26 @@ var _listed_items: Array[InventoryItem] = []
 ## Which hat the head view shows, counted from the top of the stack (0 is the top hat)
 var _hat_index := 0
 var _spin_view: ItemSpinView
+## The picture's height and text size when the text fits, see _fit_text()
+var _picture_height := 0.0
+var _font_size := 0
+## Counts _fit_text() calls, so an older one still waiting for a frame stops
+var _fit_run := 0
+
+## The smallest the item picture gets before the text gets smaller
+const MIN_PICTURE_HEIGHT := 64.0
+## The smallest text size the effects get to, so they never turn unreadable
+const MIN_FONT_SIZE := 8
 
 
 func _ready() -> void:
 	live_models_toggle.toggled.connect(_on_live_models_toggled)
 	hat_up_button.pressed.connect(_step_hat.bind(-1))
 	hat_down_button.pressed.connect(_step_hat.bind(1))
+	# Item effects carry colours and condition definitions
+	item_effects.bbcode_enabled = true
+	_picture_height = item_picture.custom_minimum_size.y
+	_font_size = item_effects.get_theme_font_size(&"normal_font_size")
 	_spin_view = ItemSpinView.new()
 	item_picture.add_child(_spin_view)
 	_spin_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -200,7 +214,45 @@ func _select_item(item: InventoryItem) -> void:
 			CharacterStats.get_stat_label(StringName(key)),
 			CharacterStats.format_signed(float(bonuses[key]))
 		])
-	item_effects.text = "\n".join(lines) if not lines.is_empty() else "No stat bonuses."
+	var stats_text := "\n".join(lines) if not lines.is_empty() else "No stat bonuses."
+	# The written effects above the stat bonuses
+	item_effects.text = ConditionText.with_definitions(data.effects) + "\n\n" + stats_text if not data.effects.is_empty() else stats_text
+	_fit_text()
+
+
+## Makes the whole text fit in the panel, so long effects never push the title or the buttons out:
+## first the item picture gets shorter, down to MIN_PICTURE_HEIGHT, then the effects text smaller,
+## down to MIN_FONT_SIZE. Each step waits a frame for the labels to measure their new height
+func _fit_text() -> void:
+	_fit_run += 1
+	var run := _fit_run
+	var box := item_effects.get_parent() as Control
+	var frame := box.get_parent() as Control
+	item_picture.custom_minimum_size.y = _picture_height
+	var font_size := _font_size
+	item_effects.remove_theme_font_size_override(&"normal_font_size")
+	item_effects.remove_theme_font_size_override(&"bold_font_size")
+	for step in 40:
+		# The panel can be refreshed while it leaves the tree (the player died, the scene changes)
+		if not is_inside_tree():
+			return
+		await get_tree().process_frame
+		if run != _fit_run or not is_inside_tree():
+			return
+		# The box is the frame's full size less its margins
+		var room := frame.size.y - (box.offset_top - box.offset_bottom)
+		var overflow := box.get_combined_minimum_size().y - room
+		if overflow <= 0.0:
+			return
+		if item_picture.custom_minimum_size.y > MIN_PICTURE_HEIGHT:
+			item_picture.custom_minimum_size.y = maxf(MIN_PICTURE_HEIGHT,
+				item_picture.custom_minimum_size.y - overflow)
+		elif font_size > MIN_FONT_SIZE:
+			font_size -= 1
+			item_effects.add_theme_font_size_override(&"normal_font_size", font_size)
+			item_effects.add_theme_font_size_override(&"bold_font_size", font_size)
+		else:
+			return
 
 
 func _on_equip_button_pressed() -> void:

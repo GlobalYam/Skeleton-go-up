@@ -79,7 +79,9 @@ func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Charac
 	
 	# Hits smaller than the stance add up until they are enough to stagger
 	_stance_damage += amount * stance_multiplier + stance_bonus
-	character.fire_trigger(TriggerEffectStrategy.Trigger.ON_HURT, attacker)
+	# Every damage counts, conditions such as Bleed included (they come through here too). The
+	# attacker may have been freed this frame
+	character.fire_trigger(TriggerEffectStrategy.Trigger.ON_HURT, Character.if_valid(attacker))
 	if _stance_damage >= stats.total.stance:
 		_stance_damage = 0.0
 		staggered.emit()

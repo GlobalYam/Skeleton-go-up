@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="2_xoydg"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_601ap"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="4_5kcjd"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/frost_sparkles.tscn" id="visual_frost"]
 
 [sub_resource type="Resource" id="Resource_1fmno"]
 script = ExtResource("4_5kcjd")
@@ -33,3 +34,5 @@ description = "-1 move-speed."
 duration = 2.0
 stacking = 1
 strategies = Array[ExtResource("3_601ap")]([SubResource("Resource_1fmno")])
+visual = ExtResource("visual_frost")
+visual_fits_body = true

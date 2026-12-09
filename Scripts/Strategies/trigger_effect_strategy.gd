@@ -15,7 +15,8 @@ enum Trigger {
 	ON_ATTACK,
 	## Every dash the player starts
 	ON_DASH,
-	## Every hit the holder takes. other is who dealt it, null for a bleed
+	## Every hit the holder takes, damage from conditions such as Bleed included. other is who dealt
+	## it (for a condition, who gave it), null if unknown or gone
 	ON_HURT,
 	## Every coin the player gains: once per cash
 	ON_CASH,

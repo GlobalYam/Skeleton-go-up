@@ -298,45 +298,45 @@ text). The condition definitions shown under them in game come from
 | Item | Effect |
 | --- | --- |
 | Chainmail | On-hurt: Gain "Rush" for 5 seconds. |
-| Chestplate | On-hurt: All your conditions last 0.5 seconds longer. |
+| Chestplate | On-hurt: Extend all your conditions by 0.5 seconds. |
 | Fancy Shirt | On-hurt: Gain "Vulnerable" for 5 seconds.<br>On-hit: Count down all your conditions by 0.5 seconds. |
 | Leather Armor | On-crit: Heal 1 health. |
 | Plain Shirt | On-hurt: Count down all your conditions by 1 second. |
-| Stinky Shirt | When-worn: Become "Stinky". |
+| Stinky Shirt | When-worn: Gain "Stinky" for as long as you wear it. |
 | Farmers hat | On-hit: Gain "Crit-cultivation" for 3 seconds. |
-| Crown | On-hit: Everything hit drops a coin. |
-| Fedora | Too good to be true? Crit +100% (also, unmentioned: attacks fly out behind you) |
-| Fez | On-hit: Hits count 5 more towards staggering the enemy (+5 stance-damage). |
-| Fire Beanie | On-dash: A burst of flames deals damage equal to 10% of your move-speed around you. |
+| Crown | On-hit: Everything you hit drops 1 coin. |
+| Fedora | Too good to be true? Crit +100% |
+| Fez | On-hit: Deal +5 stance-damage, so enemies stagger sooner. |
+| Fire Beanie | On-dash: Deal damage equal to 10% of your move-speed to everything within 2 m. |
 | Hard hat | On-hurt: 10% chance to heal 5 health. |
 | Hard hat but blue | On-hurt: 5% chance to heal 10 health. |
-| Purple Knight Helmet | On-attack: Your attacks last 1 second longer and turn purple. |
+| Purple Knight Helmet | On-attack: Your attacks last 1 second longer. |
 | Newsboy hat | On-dash: Count down all your conditions by 0.5 seconds. |
-| Pirate hat | On-gold-gained: For every coin, 5% chance to slash in a random direction, dealing 5 damage. |
-| Childhood Joy | On-dash: Spin like a propeller and gain "Whimsy" for 5 seconds.<br>When-worn: 25% shorter dash cooldown. |
+| Pirate hat | On-gold-gained: 5% chance per coin to slash in a random direction, dealing 5 damage. |
+| Childhood Joy | On-dash: Gain "Whimsy" for 5 seconds.<br>When-worn: Your dash spins you like a propeller. Your dash cooldown is 25% shorter. |
 | Sailor hat | On-dash: Gain "Rush" for 1 second. |
 | Straw hat | On-attack: Your attacks last 0.5 seconds longer. |
 | Trapper hat | On-hit: Target gains "Frost" for 2 seconds. |
-| Wizard hat | On-attack: Your attacks become small bolts that last five times longer.<br>On-hit: The bolt flies off in a random direction. |
-| blue Wizard hat | On-attack: Your attacks become giant bolts that last three times longer. |
-| Belt | On-hit: The attack grows 5% bigger and lasts 0.1 seconds longer for every enemy it hits. |
+| Wizard hat | On-attack: Your attacks become small bolts that last 5 times longer.<br>On-hit: The bolt flies off in a random direction. |
+| blue Wizard hat | On-attack: Your attacks become giant bolts that last 3 times longer. |
+| Belt | On-hit: Your attack grows 5% bigger and lasts 0.1 seconds longer for every enemy it hits. |
 | Cowboy Belt | On-hit: Target gains "Vulnerable" for 5 seconds.<br>On-attack: Gain "Sluggish" for 2 seconds. |
-| Duck floatie | When-worn: Your attacks last 2.5 seconds longer. (Also turns attacks into duck floaties with a trail.) |
+| Duck floatie | When-worn: Your attacks last 2.5 seconds longer. |
 | Hoodie | On-hurt: Gain "Heat" for 2 seconds. |
 | Shorts | On-hit: Gain "Speedy" for 5 seconds.<br>On-dash: Count down every "Speedy" by 5 seconds. |
 | Skirt | On-hit: Gain "Rapid" for 5 seconds. |
 | Boots | On-hit: Target gains "Soaked" for 5 seconds. |
-| Jester shoes | On-dash: Deal half of your weapon damage to every enemy you dash through. |
+| Jester shoes | On-dash: Deal 50% of your weapon damage to every enemy you dash through. |
 | Jordans | When-worn: Your dash goes 1.5 times as far. |
 | Legwarmers | On-dash: Gain "Heat" for 2 seconds. |
 | Legwarmers 2 | On-dash: Gain "Heat" for 5 seconds. |
-| Pirate shoes | On-dash: A wave deals 1 damage around you. Everything it hits drops 1 coin.<br>When-worn: +1.5 seconds dash cooldown. |
-| Shoes | On-hit: Deal bonus damage equal to 10% of the attack's speed. |
-| Blade of Dark-Rites | On-hit: If you have "Bleed", target gains "Bleed" for 5 seconds. Otherwise gain "Bleed" for 5 seconds.<br>On-hit: Count down every "Curse" on the target by 1 second.<br>On-kill: If the target had "Bleed", heal 1 health. |
+| Pirate shoes | On-dash: Deal 1 damage to everything within 3 m. Everything hit drops 1 coin.<br>When-worn: Your dash cooldown is 1.5 seconds longer. |
+| Shoes | On-hit: Deal +1 damage for every 10 m/s the attack travels. |
+| Blade of Dark-Rites | On-hit: If you have "Bleed", target gains "Bleed" for 5 seconds. Otherwise gain "Bleed" for 5 seconds. Count down every "Curse" on the target by 1 second.<br>On-kill: If the target had "Bleed", heal 1 health. |
 | Bottle | On-hit: Deal +1 damage for every 12 m/s the attack travels. |
-| Broken Sword | When-worn: Every hit deals exactly 1 damage. |
-| Ghetto Bludgeon | On-hit: 25% chance: target gains "Bleed" for 5 seconds.<br>When-worn: Hits on bleeding enemies are always critical. |
-| Mace | On-crit: 3 spikes burst out of the enemy hit, damaging enemies around it. |
+| Broken Sword | When-worn: Your hits deal exactly 1 damage. |
+| Ghetto Bludgeon | On-hit: 25% chance: target gains "Bleed" for 5 seconds.<br>When-worn: Your hits on bleeding enemies are always critical. |
+| Mace | On-crit: Fire 3 spikes out of the enemy hit, each dealing 2 damage. |
 
 The exact authored stat amounts and roll ranges are in each `.tres`; this table
 lists the IDs, names, slots and which items roll.

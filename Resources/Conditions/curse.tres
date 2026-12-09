@@ -29,7 +29,7 @@ tint = Color(0.45, 0.15, 0.6, 0.55)
 [resource]
 script = ExtResource("2_condition")
 condition_name = "Curse"
-description = "-5 move-speed. When it ends, take 3 damage. On death, a wave deals 1 damage to nearby allies and curses them."
+description = "-5 move-speed. When it ends, take 3 damage. On death, a wave deals 1 damage to allies within 3 m and curses them."
 duration = 10.0
 strategies = Array[ExtResource("3_strategy")]([SubResource("CurseSlow")])
 on_expire = Array[ExtResource("1_effect")]([SubResource("CurseDamage")])

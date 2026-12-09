@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="2_pteqr"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_ncogv"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="4_mx8el"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/crit_cultivation_crackle.tscn" id="visual_crit_cultivation"]
 
 [sub_resource type="Resource" id="Resource_4lhg8"]
 script = ExtResource("4_mx8el")
@@ -32,3 +33,5 @@ condition_name = "Crit-cultivation"
 description = "+5% crit-chance."
 duration = 3.0
 strategies = Array[ExtResource("3_ncogv")]([SubResource("Resource_4lhg8")])
+visual = ExtResource("visual_crit_cultivation")
+visual_fits_body = true

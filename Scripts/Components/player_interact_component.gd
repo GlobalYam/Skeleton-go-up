@@ -44,7 +44,9 @@ func interact() -> void:
 		return
 
 	var target := _current
-	_set_current(null)
+	# Not _set_current(null): pressing is not walking away, so the target keeps its state
+	_current = null
+	game_ui.hide_interaction_prompt()
 	target.interact()
 	call_deferred("_refresh_target")
 
@@ -83,6 +85,11 @@ func _refresh_target() -> void:
 
 
 func _set_current(target: InteractComponent) -> void:
+	# The one left behind may fold back up (a dropped item goes back to its small prompt)
+	if _current != null and _current != target and is_instance_valid(_current):
+		var left := _current.get_parent()
+		if left != null and left.has_method("on_interaction_lost"):
+			left.on_interaction_lost()
 	_current = target
 	if target == null:
 		game_ui.hide_interaction_prompt()

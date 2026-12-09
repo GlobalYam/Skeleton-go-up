@@ -43,7 +43,7 @@ equipment_slot_type = 2
 id = "knight_hat_purple"
 item_name = "Purple Knight Helmet"
 description = "\"For king and crypt\""
-effects = "[color=red]On-attack[/color]: Your attacks last 1 second longer and turn purple."
+effects = "[color=red]On-attack[/color]: Your attacks last 1 second longer."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("AttackTint"), SubResource("Resource_0v5kj")])

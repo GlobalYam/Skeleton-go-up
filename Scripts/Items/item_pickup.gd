@@ -96,16 +96,35 @@ func _fit_shine(model: Node3D) -> void:
 	shine.area_radius = maxf(bounds.size.x, maxf(bounds.size.y, bounds.size.z)) * 0.5
 	shine.apply_area()
 
+## Whether the player has inspected it: until then the prompt is a small "Inspect" line, after that
+## the full pickup view with the item and its comparison. Every dropped item starts uninspected,
+## the player's own drops too, and goes back to it when the player walks away, so items on the
+## floor never fill the screen
+var is_inspected := false
+
+## The player is no longer next to it (PlayerInteractComponent): back to the small prompt
+func on_interaction_lost() -> void:
+	is_inspected = false
+
 func get_interaction_prompt() -> String:
 	if is_taken or item_data == null:
 		return ""
+	if not is_inspected:
+		return "Inspect: \"%s\"" % item_data.item_name
 	return "Pick up %s" % item_data.item_name
 
 func get_interaction_data() -> Dictionary:
+	if not is_inspected:
+		# No "item": the prompt stays small, without the item view
+		return {"kind": "item_inspect"}
 	return {"kind": "item", "item": inventory_item}
 
+## The first interact inspects (the prompt grows into the full pickup view), the next picks it up
 func on_interact() -> void:
 	if is_taken or inventory_item == null:
+		return
+	if not is_inspected:
+		is_inspected = true
 		return
 
 	var player := get_tree().get_first_node_in_group("player") as Player

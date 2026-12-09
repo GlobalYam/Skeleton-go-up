@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="1_g0xkw"]
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="2_b6hqd"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_ft5i3"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/whimsy_rainbow.tscn" id="visual_whimsy"]
 
 [resource]
 script = ExtResource("2_b6hqd")
 condition_name = "Whimsy"
 description = "Does nothing."
 stacking = 1
+visual = ExtResource("visual_whimsy")
+visual_fits_body = true

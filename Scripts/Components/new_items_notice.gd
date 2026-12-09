@@ -29,9 +29,14 @@ func _start() -> void:
 		return
 	if not _player.is_node_ready():
 		await _player.ready
-	_player.cash_changed.connect(func(_amount: int) -> void: check())
+	# A method, not a lambda: the player outlives the hub, and a method's connection ends with
+	# this node, a lambda's would be called on it after it is freed
+	_player.cash_changed.connect(_on_cash_changed)
 	# After the hub has settled, so the text is not lost in the arrival
 	get_tree().create_timer(1.5).timeout.connect(check)
+
+func _on_cash_changed(_amount: int) -> void:
+	check()
 
 ## Says the notice if something has become affordable since the last check
 func check() -> void:

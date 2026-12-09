@@ -67,8 +67,7 @@ id = "25"
 item_name = "Childhood Joy"
 description = "\"Full of whimsy and wonder\""
 effects = "[color=red]On-dash[/color]: Gain \"Whimsy\" for 5 seconds.
-[color=red]When-worn[/color]: Your dash spins you like a propeller.
-[color=red]When-worn[/color]: 25% shorter dash cooldown."
+[color=red]When-worn[/color]: Your dash spins you like a propeller. Your dash cooldown is 25% shorter."
 model = ExtResource("2_87caf")
 icon = ExtResource("1_b6oxm")
 strategies = Array[ExtResource("5_3fy2k")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_k2rct"), SubResource("Resource_a4yv7"), SubResource("Resource_lkw10")])

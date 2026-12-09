@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="2_u3cns"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_s5fmp"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="4_mmp7v"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/rush_sparks.tscn" id="visual_rush"]
 
 [sub_resource type="Resource" id="Resource_nyerr"]
 script = ExtResource("4_mmp7v")
@@ -32,3 +33,5 @@ condition_name = "Rush"
 description = "+10 move-speed and +10 attack-velocity."
 stacking = 1
 strategies = Array[ExtResource("3_s5fmp")]([SubResource("Resource_nyerr")])
+visual = ExtResource("visual_rush")
+visual_fits_body = true

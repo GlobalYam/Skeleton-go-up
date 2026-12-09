@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="2_5ieka"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_hcvd4"]
 [ext_resource type="Script" uid="uid://c650uxpwsu4kp" path="res://Scripts/Strategies/take_crits_strategy.gd" id="4_m0vew"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/vulnerable_crackle.tscn" id="visual_vulnerable"]
 
 [sub_resource type="Resource" id="Resource_fn0co"]
 script = ExtResource("4_m0vew")
@@ -14,3 +15,5 @@ condition_name = "Vulnerable"
 description = "All damage taken is critical."
 stacking = 1
 strategies = Array[ExtResource("3_hcvd4")]([SubResource("Resource_fn0co")])
+visual = ExtResource("visual_vulnerable")
+visual_fits_body = true

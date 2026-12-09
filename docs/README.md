@@ -74,6 +74,8 @@ checklist.
   and save compatibility.
 - **[Adding items in the Godot editor](guides/adding-items-in-the-editor.md)** — the same for
   non-programmers: clicks in the editor, stat bonuses, trails and the other strategies.
+- **[Item text style](guides/item-text-style.md)** — how to word item effects and condition
+  descriptions: trigger tags, exact numbers, one line per trigger.
 - **[Chest-first inventory and shop runbook](guides/shop-inventory-and-chest-loot.md)** —
   a historical design runbook; treasure chest, ring shop, weapon rack and the
   debug wares shop are now implemented, while additional inventory changes
@@ -142,6 +144,7 @@ disabled and there is no final win screen.
 | [Developer notes](kaspers-notes.md) | What did the original author observe? |
 | [Adding a room](guides/adding-rooms.md) | How do I add a complete new room? |
 | [Adding an item](guides/adding-items.md) | How do I add an item and make it obtainable? |
+| [Item text style](guides/item-text-style.md) | How do I word an item's effects or a condition's description? |
 | [Adding items in the Godot editor](guides/adding-items-in-the-editor.md) | I don't program: how do I add an item? |
 | [Chest and shop runbook](guides/shop-inventory-and-chest-loot.md) | How do I implement chests, pickups, equipment-only inventory, and the shop? |
 

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d6de1skixqyj" path="res://Scripts/Effects/particle_emitter.gd" id="1_emitter"]
+[ext_resource type="Texture2D" uid="uid://b2h7pkbq8hx73" path="res://Assets/2D/Effects/sparkle.png" id="2_tex"]
+
+[sub_resource type="ParticleProcessMaterial" id="Process"]
+emission_shape = 1
+emission_sphere_radius = 0.4
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_max = 0.1
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.9
+color = Color(0.65, 0.88, 1, 1)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_tex")
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 4
+particles_anim_v_frames = 3
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Draw"]
+material = SubResource("Mat")
+size = Vector2(0.42, 0.42)
+
+[node name="FrostSparkles" type="GPUParticles3D"]
+amount = 7
+lifetime = 0.8
+randomness = 0.5
+visibility_aabb = AABB(-2, -2, -2, 4, 4, 4)
+process_material = SubResource("Process")
+draw_pass_1 = SubResource("Draw")
+script = ExtResource("1_emitter")
+area_radius = 1.0
+area_randomness = 1.0

@@ -61,8 +61,7 @@ equipment_slot_type = 8
 visual_profile = SubResource("Profile")
 id = "blade_dark_rites"
 item_name = "Blade of Dark-Rites"
-effects = "[color=red]On-hit[/color]: If you have \"Bleed\", target gains \"Bleed\" for 5 seconds. Otherwise gain \"Bleed\" for 5 seconds.
-[color=red]On-hit[/color]: Count down every \"Curse\" on the target by 1 second.
+effects = "[color=red]On-hit[/color]: If you have \"Bleed\", target gains \"Bleed\" for 5 seconds. Otherwise gain \"Bleed\" for 5 seconds. Count down every \"Curse\" on the target by 1 second.
 [color=red]On-kill[/color]: If the target had \"Bleed\", heal 1 health."
 model = ExtResource("2_model")
 strategies = Array[ExtResource("5_strategy")]([SubResource("BleedTarget"), SubResource("BleedSelf"), SubResource("CountDownTarget"), SubResource("KillHeal")])

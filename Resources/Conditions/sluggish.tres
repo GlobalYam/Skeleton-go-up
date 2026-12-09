@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="2_wywpn"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_o0mcu"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="4_misx8"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/sluggish_drips.tscn" id="visual_sluggish"]
 
 [sub_resource type="Resource" id="Resource_yeb08"]
 script = ExtResource("4_misx8")
@@ -32,3 +33,5 @@ condition_name = "Sluggish"
 description = "-20% attack-speed."
 duration = 2.0
 strategies = Array[ExtResource("3_o0mcu")]([SubResource("Resource_yeb08")])
+visual = ExtResource("visual_sluggish")
+visual_fits_body = true

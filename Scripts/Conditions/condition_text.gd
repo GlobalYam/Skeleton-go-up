@@ -5,12 +5,14 @@ extends RefCounted
 ## gets a line "[Rush: +10 move-speed and +10 attack-velocity. (Does not stack)]" after it.
 ## The definitions come from the condition files in Resources/Conditions/ (ConditionData.description),
 ## so the text on every item stays in step with the condition. See docs/conditions.md
+## Use it from UI scripts only: from ItemData or other game scripts it closes a compile cycle
+## through the RunManager autoload
 
 const FOLDER := "res://Resources/Conditions"
 
 static var _by_name: Dictionary = {}
 static var _loaded := false
-static var _quoted := RegEx.create_from_string("\"([^\"]+)\"")
+static var _quoted: RegEx
 
 ## The text with a definition line for every condition it names, each once, in the order named
 static func with_definitions(text: String) -> String:
@@ -24,6 +26,8 @@ static func with_definitions(text: String) -> String:
 ## Every condition the text names in quotes, each once
 static func named_in(text: String) -> Array[ConditionData]:
 	var found: Array[ConditionData] = []
+	if _quoted == null:
+		_quoted = RegEx.create_from_string("\"([^\"]+)\"")
 	for match in _quoted.search_all(text):
 		var data := find(match.get_string(1))
 		if data != null and not found.has(data):

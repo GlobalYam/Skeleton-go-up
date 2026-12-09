@@ -173,6 +173,10 @@ func get_visual_center() -> Vector3:
 	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		if not mesh.is_visible_in_tree() or mesh.has_meta(EFFECT_MESH):
 			continue
+		# Only meshes in the character's own world: the player's inventory preview model sits
+		# under the player in a SubViewport at the origin, and would pull the centre towards it
+		if mesh.get_viewport() != get_viewport():
+			continue
 		var box := mesh.global_transform * mesh.get_aabb()
 		bounds = box if not found else bounds.merge(box)
 		found = true

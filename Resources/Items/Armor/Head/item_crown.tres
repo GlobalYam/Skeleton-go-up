@@ -38,7 +38,7 @@ equipment_slot_type = 2
 id = "19"
 item_name = "Crown"
 description = "\"Heavy is the head that wears the crown\""
-effects = "[color=red]On-hit[/color]: Everything hit drops a coin."
+effects = "[color=red]On-hit[/color]: Everything you hit drops 1 coin."
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("CashOnHit")])

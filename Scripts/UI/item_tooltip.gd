@@ -2,6 +2,9 @@ class_name ItemTooltip
 extends PanelContainer
 
 const CURSOR_GAP := Vector2(20, 20)
+## Width the effects and flavour text wrap at, so long effects read as lines, not a narrow column
+const TEXT_WIDTH := 340.0
+const COMPACT_TEXT_WIDTH := 260.0
 
 @onready var title: Label = %Title
 @onready var subtitle: Label = %Subtitle
@@ -32,9 +35,16 @@ func show_for(item: InventoryItem, context: Dictionary = {}) -> void:
 	subtitle.text = " - ".join(meta)
 	subtitle.visible = not meta.is_empty()
 
-	description.text = data.description
+	# The effects first, then the flavour line. Compact tooltips leave the flavour out
 	var compact := bool(context.get("compact", false))
-	description.visible = not compact and not data.description.is_empty()
+	var parts: PackedStringArray = []
+	if not data.effects.is_empty():
+		parts.append(ConditionText.with_definitions(data.effects))
+	if not compact and not data.description.is_empty():
+		parts.append(data.description)
+	description.text = "\n\n".join(parts)
+	description.visible = not parts.is_empty()
+	description.custom_minimum_size.x = COMPACT_TEXT_WIDTH if compact else TEXT_WIDTH
 
 	# This is the actual context fix. The old code called _build_stats(item).
 	stats.text = _build_stats(item, context)
@@ -48,8 +58,19 @@ func show_for(item: InventoryItem, context: Dictionary = {}) -> void:
 
 	_follow_cursor_enabled = bool(context.get("follow_cursor", true))
 	show()
+	# Shrinks back to the new text, which may be shorter than the last item's. Again a frame later,
+	# once the text has measured its wrapped height
+	reset_size()
+	_shrink_next_frame()
 	if _follow_cursor_enabled:
 		_follow_cursor()
+
+func _shrink_next_frame() -> void:
+	if not is_inside_tree():
+		return
+	await get_tree().process_frame
+	if is_inside_tree():
+		reset_size()
 
 func _process(_delta: float) -> void:
 	if visible and _follow_cursor_enabled:

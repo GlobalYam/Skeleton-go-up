@@ -46,7 +46,7 @@ equipment_slot_type = 3
 id = "30"
 item_name = "Stinky Shirt"
 description = "\"Go take a shower my guy\""
-effects = "[color=red]When-worn[/color]: Become \"Stinky\"."
+effects = "[color=red]When-worn[/color]: Gain \"Stinky\" for as long as you wear it."
 model = ExtResource("2_imx3b")
 icon = ExtResource("1_imx3b")
 strategies = Array[ExtResource("5_r551b")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_n8ap3")])

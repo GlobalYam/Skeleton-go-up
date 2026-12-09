@@ -32,6 +32,16 @@ extends ConditionEffect
 ## Everything it hits gets the condition that spawned it, such as Curse spreading
 @export var hits_give_condition := false
 
+@export_group("Sound")
+## Played where the attack spawns, such as the fireball sound for Heat's explosion. UNASSIGNED_SOUND:
+## silent
+@export var sound := SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
+## A single sound file to play instead, always the same one (a SoundEffect such as FIREBALL may
+## pick between several). Used before sound when set
+@export var sound_file: AudioStream
+## Added to the sound's own volume, in dB: above 0 louder. For sound_file, its volume
+@export var sound_volume_db := 0.0
+
 @export_group("Look")
 ## Empty keeps the attack scene's own swing
 @export var swing_frames: SpriteFrames
@@ -84,3 +94,15 @@ func _spawn(who: Variant, at: Vector3, given: ConditionData) -> void:
 	if tint.a < 1.0:
 		attack.swing.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	attack.travel(direction * speed)
+	if sound_file != null:
+		var player := AudioStreamPlayer3D.new()
+		player.stream = sound_file
+		player.volume_db = sound_volume_db
+		player.pitch_scale = randf_range(0.95, 1.05)
+		player.bus = &"SFX"
+		player.finished.connect(player.queue_free)
+		GameManager.spawn_parent(holder).add_child(player)
+		player.global_position = at
+		player.play()
+	elif sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
+		AudioManager.play_audio_at_location(at, sound, sound_volume_db)

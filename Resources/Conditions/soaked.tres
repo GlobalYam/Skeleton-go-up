@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="2_4i53l"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_bple8"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="4_m6e7x"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/soaked_bubbles.tscn" id="visual_soaked"]
 
 [sub_resource type="Resource" id="Resource_038xx"]
 script = ExtResource("4_m6e7x")
@@ -31,3 +32,5 @@ script = ExtResource("2_4i53l")
 condition_name = "Soaked"
 description = "-2 move-speed."
 strategies = Array[ExtResource("3_bple8")]([SubResource("Resource_038xx")])
+visual = ExtResource("visual_soaked")
+visual_fits_body = true

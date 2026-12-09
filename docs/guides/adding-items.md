@@ -132,7 +132,7 @@ ring).
 Write `effects` in the shared format: one red trigger per line (`[color=red]On-hit[/color]: ...`),
 named conditions in quotes. Don't define them in the item: the UI adds each condition's definition
 from its file in `Resources/Conditions/` (its `description`). See
-[Conditions](../conditions.md#how-item-text-describes-them).
+[Conditions](../conditions.md#how-item-text-describes-them) and [Item text style](item-text-style.md).
 
 `description` and `effects` are rendered in `RichTextLabel`s (item tooltip,
 reward cards, weapon rack), so tags such as

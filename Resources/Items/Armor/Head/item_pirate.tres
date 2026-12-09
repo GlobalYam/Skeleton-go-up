@@ -58,7 +58,7 @@ equipment_slot_type = 2
 id = "39"
 item_name = "Pirate hat"
 description = "\"swashbuckler\""
-effects = "[color=red]On-gold-gained[/color]: For every coin, 5% chance to slash in a random direction, dealing 5 damage."
+effects = "[color=red]On-gold-gained[/color]: 5% chance per coin to slash in a random direction, dealing 5 damage."
 model = ExtResource("2_dhjpi")
 icon = ExtResource("1_dhjpi")
 strategies = Array[ExtResource("5_aq1h6")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_xb3kq")])

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="2_yrqp4"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_yp637"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="4_i4n1v"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/speedy_sparkles.tscn" id="visual_speedy"]
 
 [sub_resource type="Resource" id="Resource_h0anf"]
 script = ExtResource("4_i4n1v")
@@ -31,3 +32,5 @@ script = ExtResource("2_yrqp4")
 condition_name = "Speedy"
 description = "+1.5 move-speed."
 strategies = Array[ExtResource("3_yp637")]([SubResource("Resource_h0anf")])
+visual = ExtResource("visual_speedy")
+visual_fits_body = true

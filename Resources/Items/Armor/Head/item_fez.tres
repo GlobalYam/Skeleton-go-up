@@ -44,7 +44,7 @@ equipment_slot_type = 2
 id = "3"
 item_name = "Fez"
 description = "\"Provides zero protection from the sun, the rain, or questionable life choices.\""
-effects = "[color=red]On-hit[/color]: Hits count 5 more towards staggering the enemy (+5 stance-damage)."
+effects = "[color=red]On-hit[/color]: Deal +5 stance-damage, so enemies stagger sooner."
 model = ExtResource("2_gdg7j")
 icon = ExtResource("1_lt2n7")
 strategies = Array[ExtResource("5_0f26r")]([SubResource("Resource_eu15y"), SubResource("Resource_0f26r")])

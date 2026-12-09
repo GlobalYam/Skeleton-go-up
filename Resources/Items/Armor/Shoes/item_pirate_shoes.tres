@@ -72,8 +72,8 @@ id = "322"
 item_name = "Pirate shoes"
 description = "
 \"arr\""
-effects = "[color=red]On-dash[/color]: A wave deals 1 damage around you. Everything it hits drops 1 coin.
-[color=red]When-worn[/color]: +1.5 seconds dash cooldown."
+effects = "[color=red]On-dash[/color]: Deal 1 damage to everything within 3 m. Everything hit drops 1 coin.
+[color=red]When-worn[/color]: Your dash cooldown is 1.5 seconds longer."
 model = ExtResource("2_ksi68")
 icon = ExtResource("1_roufy")
 strategies = Array[ExtResource("5_n3cm3")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_j8gyo"), SubResource("Resource_xfr1t")])
