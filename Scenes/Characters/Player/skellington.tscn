@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="23_p7pm1"]
 [ext_resource type="Resource" uid="uid://cvj1hv8p4qln1" path="res://Resources/Weapons/unarmed/player_unarmed.tres" id="w1_weapon"]
 [ext_resource type="Script" path="res://Scripts/Audio/player_listener.gd" id="l1_listener"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Player/cooldown_ring.tscn" id="c1_ring"]
 
 [sub_resource type="Resource" id="Resource_ujfka"]
 script = ExtResource("3_176hj")
@@ -258,6 +259,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="PlayerAnimation" type="Node" parent="." unique_id=214362760]
 script = ExtResource("18_anim")
+
+[node name="CooldownRing" parent="." instance=ExtResource("c1_ring")]
 
 [connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]
 

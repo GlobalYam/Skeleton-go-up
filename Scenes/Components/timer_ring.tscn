@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://c818y44wggemx" path="res://Scripts/Components/timer_ring.gd" id="1_ring"]
+[ext_resource type="Shader" uid="uid://ckgfxm8uyknl1" path="res://Scripts/Components/timer_ring.gdshader" id="2_ring"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ring"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+render_priority = 10
+shader = ExtResource("2_ring")
+
+[node name="TimerRing" type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ring")
+material_override = SubResource("ShaderMaterial_ring")
+script = ExtResource("1_ring")

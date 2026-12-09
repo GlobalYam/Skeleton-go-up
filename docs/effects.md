@@ -161,6 +161,29 @@ connected to the HealthComponent's `hit` signal) spawns one number per hit; hits
 nothing. A character without the node shows no numbers (pots, for example). Crits are known
 from `HealthComponent.last_hit_crit`, set by `take_damage(..., crit)`, which `Attack` passes.
 
+## Timer ring
+
+`TimerRing` (`Scenes/Components/timer_ring.tscn`, `Scripts/Components/timer_ring.gd` and
+`timer_ring.gdshader`) shows up to 4 timers as thin arcs on a flat quad, such as round a
+character's feet. Each arc is a `TimerRingArc` resource (`Scripts/Resources/timer_ring_arc.gd`):
+
+| Field | Meaning |
+|---|---|
+| `source`, `property` | Node (relative to the ring) and property holding the seconds left, such as `../WeaponComponent` + `cooldown_left`. Empty: fed from code |
+| `color` | Arc colour; its alpha is the arc's strength |
+| `inner`, `outer` | Radii as a share of the half width (1 = edge of the quad) |
+| `min_shown` | Runs shorter than this never show |
+
+A timer counts down to 0; when its value jumps up a new run starts and that value is the full
+arc. While running the arc fills clockwise from the top (the part still running is drawn at
+`track_alpha`, 0.2); at 0 it pulses wider and brighter and fades out over `pulse_time`
+(0.3 s). With nothing running the ring is hidden. It only reads the timers.
+
+To use it elsewhere, instance `timer_ring.tscn` (or inherit it, as the player's
+`cooldown_ring.tscn` does) and fill in `arcs`. A timer without a property on a node, such as a
+condition's time left, is fed with `set_time_left(index, seconds)` every frame. The mesh
+carries `Character.EFFECT_MESH`, so a character's hit flash and `get_visual_center()` skip it.
+
 ## Startup warmup
 
 Several effects are loaded by path only when they are first needed:

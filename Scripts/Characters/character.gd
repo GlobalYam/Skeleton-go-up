@@ -8,6 +8,10 @@ extends CharacterBody3D
 @onready var health: HealthComponent = HealthComponent.find_on(self)
 @onready var state_machine: StateMachine = StateMachine.find_on(self)
 
+## Meta on a mesh that is an effect drawn on the character, not part of its body, such as the
+## player's cooldown ring: flash() and get_visual_center() skip it
+const EFFECT_MESH := &"character_effect_mesh"
+
 @export_group("Death")
 ## Coins this character drops when it dies. The Ring of Greed adds to them, see
 ## Player.get_kill_coins(). 0 drops nothing
@@ -106,7 +110,7 @@ func flash(duration: float = 0.2, color: Color = Color.WHITE) -> void:
 	# Looked up on every hit, so meshes added or freed since the last one are included
 	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
 		# Particles of a condition, such as a bleed, would turn into solid squares
-		if mesh is GPUParticles3D:
+		if mesh is GPUParticles3D or mesh.has_meta(EFFECT_MESH):
 			continue
 		mesh.material_overlay = _flash_material
 	# A new hit restarts the fade. Tweens follow the time scale, so it waits out the hit stop
@@ -123,7 +127,7 @@ func get_visual_center() -> Vector3:
 	var bounds := AABB()
 	var found := false
 	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
-		if not mesh.is_visible_in_tree():
+		if not mesh.is_visible_in_tree() or mesh.has_meta(EFFECT_MESH):
 			continue
 		var box := mesh.global_transform * mesh.get_aabb()
 		bounds = box if not found else bounds.merge(box)
