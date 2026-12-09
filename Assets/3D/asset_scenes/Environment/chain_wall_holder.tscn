@@ -1,5 +1,21 @@
 [gd_scene format=3 uid="uid://bblnm2x1ovfo2"]
 
 [ext_resource type="PackedScene" uid="uid://bowsbc73bhi6l" path="res://Assets/3D/import/Environment/chains/chain_wall_holder.glb" id="1_in2gr"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_4vfmf"]
+[ext_resource type="Texture2D" uid="uid://c4y2cbi3ercji" path="res://Assets/3D/import/Environment/chains/chain_wall_holder_chain_combined_Material_BaseColor.png" id="3_flv30"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_02byd"]
+render_priority = 0
+shader = ExtResource("2_4vfmf")
+shader_parameter/albedo_texture = ExtResource("3_flv30")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx3fb"]
+render_priority = 0
+shader = ExtResource("2_4vfmf")
+shader_parameter/albedo_texture = ExtResource("3_flv30")
 
 [node name="chain_wall_holder" unique_id=244193373 instance=ExtResource("1_in2gr")]
+
+[node name="wall_holder" parent="." index="0" unique_id=1483260876]
+surface_material_override/0 = SubResource("ShaderMaterial_02byd")
+surface_material_override/1 = SubResource("ShaderMaterial_fx3fb")
