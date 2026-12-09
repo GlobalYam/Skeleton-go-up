@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bt2kpno5gigxd"
-path.s3tc="res://.godot/imported/bossman_var_BaseColor.png-9c4ca2207b3c59124b640eff456be136.s3tc.ctex"
+path="res://.godot/imported/bossman_var_BaseColor.png-9c4ca2207b3c59124b640eff456be136.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://Assets/3D/import/BigGuy/bossman_var_BaseColor.png"
-dest_files=["res://.godot/imported/bossman_var_BaseColor.png-9c4ca2207b3c59124b640eff456be136.s3tc.ctex"]
+dest_files=["res://.godot/imported/bossman_var_BaseColor.png-9c4ca2207b3c59124b640eff456be136.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
