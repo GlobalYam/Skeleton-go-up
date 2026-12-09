@@ -138,29 +138,79 @@ Every heal that adds health, from any source (chest, healing pool), goes through
 
 - `heal_burst.tscn`, a green instance of the sparkle burst preset. It is a placeholder for a
   "+" sprite effect a teammate is making; swap the scene in `HealthComponent.HEAL_EFFECT`.
-- A green "+N" as floating text.
+- A green "+N" as floating text; quick heals add up into one number.
 
 A heal at full health adds nothing and shows nothing.
 
 ### Floating text
 
-`FloatingText` (`Scripts/Effects/floating_text.gd`, a `Label3D`) is the one system for numbers
-and short text that behave like particles. `FloatingText.spawn(text, node, style)` puts it in
-the level (so it outlives the node), starting at a character's visual centre (any other node: its
-origin). It shoots up about 0.9 m, stretched tall, braking hard to a stop in 0.28 s; squashes
-flat where it stops and springs back; holds 0.3 s; then shrinks and fades in 0.25 s. A small
-random offset across the screen (never towards the camera) keeps numbers from stacking. It is
-drawn on top of everything. The timings are constants at the top of the script.
+Damage numbers, heals and short lines said by characters (barks) are all floating text. Each one is a
+`FloatingText` (`Scripts/Effects/FloatingText/floating_text.gd`): a `CanvasGroup` holding a
+`RichTextLabel`, drawn on the screen and placed every frame over a point in the world. The
+`FloatingTexts` autoload (`floating_texts.gd`) pools them on canvas layer -1, above the 3D world
+and below the HUD and menus, so they are never hidden by walls and are the same size at any
+distance. They pause with the game. Text keeps going when the node it came from is freed.
 
-| Style | Used for | Look |
-|---|---|---|
-| `DAMAGE` | hits on enemies and props | white |
-| `CRIT` | critical hits | orange, 1.5× size |
-| `HURT` | damage the player takes | red, 1.15× size |
-| `HEAL` | health gained | green |
+| Call | Use |
+|---|---|
+| `FloatingTexts.spawn_number(value, node, style)` | A number: bigger for bigger amounts; heals merge into one |
+| `FloatingTexts.say(text, node)` | A bark over a character's head that follows them |
+| `FloatingText.spawn(text, node, style)` | Any text (old call, still works) |
+
+Text starts at a character's visual centre (any other node: its origin). How it moves:
+
+- **Pop on the hit frame.** It appears small and a little tall, overshoots to its biggest size about
+  70 ms later, then springs back with a short wobble. Both curves are continuous: the spring back
+  leaves the peak from rest and dips a little below full size, and the squash eases from tall to
+  normal during the pop, then swells wide and wobbles out at the pace of `settle_time`. The pop plays during a hit stop
+  (`Engine.time_scale` 0) on real time; the rest of the flight waits for the game.
+- **Flight.** A small particle: a launch speed up and sideways, gravity and drag, in UI canvas units
+  (the 1152x648 canvas), so it moves the same at any window size.
+- **Flash.** It starts in the style's flash colour and turns to its colour.
+- **Exit.** It shrinks and fades in its last moments. The `CanvasGroup` fades the fill, outline and
+  shadow as one picture, so the outline never shows through.
+- **Outline and shadow.** Drawn on the `CanvasGroup` by `floating_text_outline.gdshader`, not by the
+  font: exactly one font pixel round every side, and the shadow one font pixel lower. The font's own
+  outline rounded unevenly at these scales (thinner on some sides).
+- **Stacking.** Quick hits on the same target (within 0.4 s) take the next slot, 14 units sideways
+  and 14 up per slot, so they don't land on each other. Newer text draws on top of older.
+- **Size by amount.** `1 + magnitude_gain * log10(amount / reference_damage)`, kept between 0.85 and
+  1.6. `reference_damage` (3, on the autoload) is a typical hit that isn't a crit.
+- **Merging.** A style with a `merge_window` (heals, 0.5 s) adds a new number on the same target to
+  the one still showing, which pops again a little bigger.
+- **Barks.** On screen for `1 + 0.055 x letters` seconds (1.4 to 4). One per speaker: a new line
+  replaces the last. If the speaker is freed, the line stays where they were and fades.
+- **Letters.** A style with a `letter_stagger` shows its letters one by one with a small hop, with
+  the `[pop]` text effect (`RTPopIn`, `rt_pop_in.gd`).
+
+**Font.** `Resources/FloatingText/editundo_crisp.ttf`, a copy of the UI's editundo imported without
+smoothing, hinting or subpixel positioning; the UI font is unchanged. It is drawn at 16, its own
+pixel grid, and scaled so that a font pixel is a whole number of screen pixels once settled
+(`pixel_size`): 1.2 canvas units is 2 screen pixels at 1080p. Positions are rounded to whole
+screen pixels. Sizes therefore change in steps: at 1080p, hits from 1 to about 15 show at the same
+size, bigger ones one step up.
+
+**Styles.** Each style is a `FloatingTextStyle` (`floating_text_style.gd`) in
+`Resources/FloatingText/`; tune them in the inspector, also while the game runs (remote
+inspector). Speeds in canvas units per second.
+
+| Style | Used for | Colour | Pixel size | Life | Pop | Launch up / side | Gravity | Extras |
+|---|---|---|---|---|---|---|---|---|
+| `DAMAGE` | hits on enemies and props | white | 1.2 | 0.75 s | 0.4 to 1.35 | 168-204 / 54 | 480 | |
+| `CRIT` | critical hits | orange | 1.8 | 1.0 s | 0.3 to 1.8, slower 0.32 s spring back | 192-216 / 30 | 390 | "!", shake, tilt, letters hop, on top |
+| `HURT` | damage the player takes | red | 1.2 | 0.8 s | 0.4 to 1.4 | 108-132 / 96 | 660 | "-", shake, tilt, falls away |
+| `HEAL` | health gained | green | 1.2 | 0.9 s | 0.6 to 1.15 | 42-54 / 0 | 0 | "+", rises slowly, merges |
+| `BARK` | lines said by characters | white | 0.9 | by length | 0.6 to 1.1 | 0 | 0 | follows the speaker 2.2 m above its origin, letters hop |
+
+**Sandbox.** `Scenes/sandbox/floating_text_sandbox.tscn` (script
+`Scripts/Effects/FloatingText/floating_text_sandbox.gd`): the game camera's angle and some
+targets. Keys: 1-4 damage, crit, hurt, heal; Space (hold) 12 hits a second; M heal ticks; H a crit
+with a hit stop; B a bark on the walking target; T slow motion for the text only
+(`FloatingTexts.time_mult`); R reloads the styles. Recorded with Movie Maker it plays a fixed
+sequence instead.
 
 Damage numbers: `DamageNumberComponent` (on the player, the enemies and the training dummy,
-connected to the HealthComponent's `hit` signal) spawns one number per hit; hits of 0 show
+connected to the HealthComponent's `hit` signal) spawns one number per hit with `spawn_number`; hits of 0 show
 nothing. A character without the node shows no numbers (pots, for example). Crits are known
 from `HealthComponent.last_hit_crit`, set by `take_damage(..., crit)`, which `Attack` passes.
 

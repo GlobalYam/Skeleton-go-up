@@ -61,6 +61,7 @@ Order follows `project.godot`.
 | `SaveManager` | `current_save`, save/load functions | Yes |
 | `SettingsManager` | `user://settings.cfg` ConfigFile; applies audio, display, render scale and outlines (pixel filter is a no-op) | Yes |
 | `HitStopManager` | `Engine.time_scale` freeze and camera shake | Yes |
+| `FloatingTexts` | Pool of floating texts (damage numbers, heals, barks) on canvas layer -1 | Yes |
 | `ItemRegistery` | `id → ItemData` dictionary and tag pools | Yes |
 | `AudioManager` | Music and sound-effect playback | Yes |
 | `TransitionScreen` | Room-to-room transition overlay | Yes |

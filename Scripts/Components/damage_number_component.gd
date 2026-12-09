@@ -1,8 +1,9 @@
 extends Node3D
 class_name DamageNumberComponent
 
-## Shows every hit on its owner as a floating number (FloatingText): orange and bigger for a critical
-## hit, red when the owner is the player. A character without this node shows no damage numbers.
+## Shows every hit on its owner as a floating number (FloatingTexts.spawn_number): bigger for bigger
+## hits, orange and bigger for a critical hit, red when the owner is the player. A character without
+## this node shows no damage numbers.
 ## Connected to the HealthComponent's hit signal in each scene. See docs/effects.md
 
 func _on_health_component_hit(amount: float) -> void:
@@ -15,4 +16,4 @@ func _on_health_component_hit(amount: float) -> void:
 		style = FloatingText.Style.HURT
 	elif health != null and health.last_hit_crit:
 		style = FloatingText.Style.CRIT
-	FloatingText.spawn(str(roundi(amount)), owner_node, style)
+	FloatingTexts.spawn_number(roundi(amount), owner_node, style)

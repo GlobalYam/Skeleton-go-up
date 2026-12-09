@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FloatingTextStyle" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Effects/FloatingText/floating_text_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+pixel_size = 0.9
+lifetime = 2.0
+z = 2
+pop_from = 0.6
+pop_peak = 1.1
+pop_in_time = 0.1
+settle_time = 0.15
+squash = 0.05
+launch_speed_min = 0.0
+launch_speed_max = 0.0
+side_speed = 0.0
+gravity = 0.0
+drag = 8.0
+world_offset = Vector3(0, 2.2, 0)
+fade_time = 0.25
+end_scale = 0.95
+letter_stagger = 0.03
+letter_hop = 3.0

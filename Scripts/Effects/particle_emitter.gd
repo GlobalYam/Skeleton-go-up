@@ -141,7 +141,7 @@ static func spawn(scene: PackedScene, at: Node3D, radius := -1.0, follow := fals
 	return emitter
 
 ## Where effects spawned at a node belong: the level, so they outlive the node and are freed with the
-## room. Also used by FloatingText.
+## room.
 ## GameManager.spawn_parent(), without naming GameManager: it preloads rooms, chests and enemies, so any
 ## of those with an emitter in its scene would make this script depend on itself and not compile
 static func level_of(node: Node) -> Node:

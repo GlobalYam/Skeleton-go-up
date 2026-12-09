@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FloatingTextStyle" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Effects/FloatingText/floating_text_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+color = Color(0.36862746, 0.8862745, 0.47843137, 1)
+lifetime = 0.9
+prefix = "+"
+pop_from = 0.6
+pop_peak = 1.15
+pop_in_time = 0.1
+settle_time = 0.15
+squash = 0.0
+launch_speed_min = 42.0
+launch_speed_max = 54.0
+side_speed = 0.0
+gravity = 0.0
+drag = 1.2
+fade_time = 0.25
+end_scale = 0.9
+merge_window = 0.5

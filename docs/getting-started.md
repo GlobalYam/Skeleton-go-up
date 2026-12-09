@@ -106,7 +106,7 @@ These behaviours are debug-only but are present in normal builds. See
 
 ### Autoloads
 
-The project has eleven autoloads. Their order matters at startup.
+The project has thirteen autoloads. Their order matters at startup.
 
 | Autoload | Source | Purpose |
 | --- | --- | --- |
@@ -117,6 +117,7 @@ The project has eleven autoloads. Their order matters at startup.
 | `SaveManager` | `Scripts/Managers/save_manager.gd` | Reads/writes the single save slot |
 | `SettingsManager` | `Scripts/Managers/settings_manager.gd` | Writes and applies `user://settings.cfg` (audio, display, render scale, outlines; pixel filter is a no-op) |
 | `HitStopManager` | `Scripts/Managers/hit_stop_manager.gd` | Freezes `Engine.time_scale` briefly and shakes the camera |
+| `FloatingTexts` | `Scripts/Effects/FloatingText/floating_texts.gd` | Damage numbers, heals and barks on a canvas layer under the HUD |
 | `ItemRegistery` | `Scripts/Managers/item_registery.gd` | Scans `res://Resources/Items/` for `ItemData` IDs and tag pools |
 | `AudioManager` | `Scenes/Managers/audio_manager.tscn` | Music and sound-effect playback |
 | `TransitionScreen` | `Scenes/UI/transition_screen.tscn` | Scene transition overlay |
