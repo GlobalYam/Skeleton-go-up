@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://Resources/Conditions/allure.tres" id="1_allure"]
+[ext_resource type="Script" uid="uid://dhf6b5exr2b28" path="res://Scripts/Strategies/keep_condition_strategy.gd" id="2_keep_conditi"]
+[ext_resource type="PackedScene" uid="uid://o4c8kkdtdoea" path="res://Assets/3D/asset_scenes/armor/Chest/chest_bikini_top.tscn" id="3_chest_bikini"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="5_equipment_da"]
+
+[sub_resource type="Resource" id="KeepAllure"]
+script = ExtResource("2_keep_conditi")
+condition = ExtResource("1_allure")
+
+[resource]
+script = ExtResource("5_equipment_da")
+equipment_slot_type = 3
+id = "bikini_top"
+item_name = "Bikini top"
+description = "Too hot to hand"
+effects = "[color=red]When-worn[/color]: Gain \"Allure\" for as long as you wear it."
+model = ExtResource("3_chest_bikini")
+strategies = Array[ExtResource("4_strategy")]([SubResource("KeepAllure")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])

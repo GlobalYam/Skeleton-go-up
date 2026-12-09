@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3]
+
+[ext_resource type="Resource" uid="uid://dswq6baif8yh8" path="res://Resources/Conditions/heat.tres" id="1_heat"]
+[ext_resource type="Script" uid="uid://gohuc1jejy1c" path="res://Scripts/Conditions/apply_condition_effect.gd" id="2_apply_condit"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="3_condition_ef"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="4_condition_da"]
+
+[sub_resource type="Resource" id="AllureHeat"]
+script = ExtResource("2_apply_condit")
+condition = ExtResource("1_heat")
+duration = 2.0
+
+[resource]
+script = ExtResource("4_condition_da")
+condition_name = "Allure"
+description = "Every 2 seconds, gain \"Heat\" for 2 seconds."
+duration = 2.0
+stacking = 1
+on_expire = Array[ExtResource("3_condition_ef")]([SubResource("AllureHeat")])

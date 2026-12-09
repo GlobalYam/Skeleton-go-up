@@ -94,6 +94,7 @@ character holds. The effects run with no condition of their own (`condition` is 
 | `ApplyConditionEffect` | Applies another condition to it |
 | `CountDownConditionsEffect`, `ExtendConditionsEffect` | See [Time](#time). The count down can be limited to one condition's name (`only`), such as the Shorts' "Speedy" |
 | `HealEffect` | Heals the holder by `amount` |
+| `RandomEffect` | Runs one of its `effects`, picked at random each time (the camo Sleeveless) |
 
 `ConditionData.on_death` runs when the holder dies while it has the condition, once per name
 however many stacks (Curse). `SpawnAttackEffect.from_applier` makes the attack the applier's, so a
@@ -104,6 +105,25 @@ that spawned it.
 (`damage_stat`, `damage_stat_percent`: the Fire Beanie's 10% of move speed), fly in a random
 direction at `speed` (the Pirate hat's slash), and carry attack `strategies` (the Pirate shoes'
 `CashOnHitStrategy`). It crits only on a target that takes crits.
+`gives_condition` (and `gives_duration`) makes every hit give a condition, also when a trigger runs
+it (the brown Jacket's Frost wave, the Grunge pants' Curse wave); `damage_taken_percent` adds a
+percent of the last damage the holder took (`HealthComponent.LAST_DAMAGE_META`, set just before
+On-hurt fires: the Spiky shield).
+
+Other pieces added 2026-12-10:
+
+- `EscalateConditionStrategy` (a `TriggerEffectStrategy`): moves the other one involved one step
+  along `steps`, the furthest it qualifies for, with `step_durations` (the Utility belt).
+- `PerItemWornStrategy`: `per_item` added to one `stat` for every worn item, counted by
+  `StatsComponent.count_items()` (sources that are items) and set on the sheet as meta; the equip
+  preview sets the count after the swap. The Backpacks. `WeaponComponent` keeps the attack size
+  multiplier at 0.25 or more, since the brown Backpack can push it under 0.
+- `RandomStatStrategy` with `Strategy.for_instance()`: ConditionComponent asks each condition
+  strategy for its own copy, and this one returns a `StatBonusStrategy` with one stat rolled
+  (`scales` per stat, attack-speed in percent). "Chaos".
+- `HomeOnHitStrategy`: on a hit, forgets the bodies the attack no longer touches and turns it
+  towards the closest enemy it hasn't hit (the Enchanted Tome). Attacks standing still don't turn.
+- `DamageHolderEffect` works without a condition (an item's trigger): nobody is credited.
 
 Auras and pulses also hit props in the `aura_target` group: the training dummy, not
 pots.
@@ -135,9 +155,15 @@ still count as the same condition, but the text lookup warns and uses the first.
 | **Sluggish** | `sluggish.tres` | 2 s, −20% attack speed, stacks | Cowboy Belt (on attack) |
 | **Rush** | `rush.tres` | 5 s, +10 move speed and attack velocity, refreshes | Chainmail (5 s, on hurt), Sailor hat (1 s, on dash) |
 | **Heat** | `heat.tres` | 2 s, stacks; when it ends, a 6 m fire wave for 5 damage | Legwarmers (2 s) and Legwarmers 2 (5 s) on dash, Hoodie (2 s) on hurt |
-| **Curse** | `curse.tres` | 10 s, −5 move speed, stacks; when it ends, 3 damage to the holder; when the holder dies (also from that damage), a 6 m purple wave from the applier deals 1 damage to the holder's allies and curses them. Dark purple crackle smoke (`Scenes/Dynamics/curse_smoke.tscn`) | Blade of Dark-Rites counts it down 1 s per hit. Planned: Dark Tome, Grunge pants, Utility belt |
+| **Curse** | `curse.tres` | 10 s, −5 move speed, stacks; when it ends, 3 damage to the holder; when the holder dies (also from that damage), a 6 m purple wave from the applier deals 1 damage to the holder's allies and curses them. Dark purple crackle smoke (`Scenes/Dynamics/curse_smoke.tscn`) | Blade of Dark-Rites counts it down 1 s per hit; Dark Tome (target, 10 s, on crit), Grunge pants (dash wave), Utility belt (5 s, after Bleed) |
 | **Whimsy** | `whimsy.tres` | 5 s, does nothing, refreshes | Childhood Joy (on dash) |
 | **Crit-cultivation** | `crit_cultivation.tres` | 3 s, +5% crit chance, stacks | Farmers hat (on hit) |
+| **Keen** | `keen.tres` | 5 s, +5% crit chance, stacks | Jacket (camo) (on hurt) |
+| **Sanguine Strength** | `sanguine_strength.tres` | 3 s, +1 strength, stacks | Impaling blades (on hurt) |
+| **Allure** | `allure.tres` | 2 s, refreshes, kept going; each expiry gives "Heat" for 2 s | Bikini top |
+| **Shiny** | `shiny.tres` | 3 s, refreshes; every second a 3 m wave, 1 damage at 50 times stance | High-vis vest (on hurt) |
+| **Regenerate** | `regenerate.tres` | 3 s, heal 1 every second, refreshes | Love-potion (5% on hit) |
+| **Chaos** | `chaos.tres` | 3 s, stacks; one of strength (-1 to +1.5), attack speed (-10% to +15%) or attack velocity (-1 to +1.5), rolled per stack | Luminous Tome (on hit) |
 | **Stinky** | `stinky.tres` | 0.5 s, kept going; each expiry a 12 m pulse for 1 damage | Stinky Shirt |
 
 Items that use a trigger without a condition: Leather Armor (on crit, heal 1), Hard hat (on
@@ -207,3 +233,7 @@ Curse and Stinky keep their own scenes. Colour, amount and size are on each scen
 | Rapid | yellow sparks, upper body |
 | Sluggish | slow grey-green drips |
 | Whimsy | rainbow sparkles |
+| Keen | gold crackle (Crit-cultivation's scene) |
+| Shiny | pale yellow sparkles (`shiny_sparkles.tscn`) |
+| Regenerate | green sparkles (Speedy's scene) |
+| Chaos | rainbow sparkles (Whimsy's scene) |

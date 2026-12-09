@@ -19,3 +19,8 @@ func on_removed(_character: Node3D, _source: Variant) -> void:
 ## and its autoloads, a class cycle that stops the game from compiling
 func keeps_condition(_data: Resource) -> bool:
 	return false
+
+## The strategy one holder gets: itself, as strategies keep no state. One that rolls something per
+## holder, such as RandomStatStrategy, returns a new copy. Asked by ConditionComponent
+func for_instance() -> Strategy:
+	return self

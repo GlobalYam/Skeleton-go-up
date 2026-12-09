@@ -8,4 +8,5 @@ extends ConditionEffect
 @export var stance_multiplier: float = 0.0
 
 func run(holder: Character, condition: Condition) -> void:
-	holder.health.take_damage(damage, stance_multiplier, condition.get_applier())
+	# No condition when an item's trigger runs it (the camo Jacket): then nobody dealt it
+	holder.health.take_damage(damage, stance_multiplier, condition.get_applier() if condition != null else null)

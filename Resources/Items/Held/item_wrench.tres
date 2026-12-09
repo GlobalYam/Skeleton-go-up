@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="1_equipment_vi"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="2_equipment_vi"]
+[ext_resource type="Script" uid="uid://du7tvi6wsjmj3" path="res://Scripts/Conditions/extend_conditions_effect.gd" id="3_extend_condi"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="4_condition_ef"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="5_trigger_effe"]
+[ext_resource type="PackedScene" uid="uid://ca0xpb0yg0jnx" path="res://Assets/3D/asset_scenes/Off-hand/hand_wrench.tscn" id="6_hand_wrench"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="7_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="8_equipment_da"]
+
+[sub_resource type="Resource" id="Placement_left"]
+script = ExtResource("1_equipment_vi")
+equipment_slot = 8
+socket_name = &"SocketHandLeft"
+local_transform = Transform3D(-0.94836473, 0.11209226, 0.2967148, 0.05626991, 0.98009145, -0.19040598, -0.3121507, -0.16387819, -0.9357916, 13.360371, 0.2464047, 4.614187)
+auto_center = false
+
+[sub_resource type="Resource" id="Profile"]
+script = ExtResource("2_equipment_vi")
+placements = Array[ExtResource("1_equipment_vi")]([SubResource("Placement_left")])
+
+[sub_resource type="Resource" id="Extend"]
+script = ExtResource("3_extend_condi")
+seconds = 1.0
+
+[sub_resource type="Resource" id="HitExtend"]
+script = ExtResource("5_trigger_effe")
+effects = Array[ExtResource("4_condition_ef")]([SubResource("Extend")])
+
+[resource]
+script = ExtResource("8_equipment_da")
+equipment_slot_type = 8
+visual_profile = SubResource("Profile")
+id = "wrench"
+item_name = "Wrench"
+effects = "[color=red]On-hit[/color]: Extend all your conditions by 1 second."
+model = ExtResource("6_hand_wrench")
+strategies = Array[ExtResource("7_strategy")]([SubResource("HitExtend")])
+loot_tags = Array[StringName]([&"treasure", &"held"])

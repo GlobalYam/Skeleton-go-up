@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="1_stat_bonus_s"]
+[ext_resource type="Resource" uid="uid://dvliwd5wsqq0v" path="res://Resources/Conditions/bleed.tres" id="2_bleed"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="3_trigger_effe"]
+[ext_resource type="Resource" path="res://Resources/Conditions/sanguine_strength.tres" id="4_sanguine_str"]
+[ext_resource type="PackedScene" uid="uid://ba7gd1x2auwhi" path="res://Assets/3D/asset_scenes/armor/Chest/chest_swords.tscn" id="5_chest_swords"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="6_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="7_equipment_da"]
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("1_stat_bonus_s")
+max_health = 20.0
+
+[sub_resource type="Resource" id="HitBleed"]
+script = ExtResource("3_trigger_effe")
+condition = ExtResource("2_bleed")
+duration = 5.0
+
+[sub_resource type="Resource" id="HurtStrength"]
+script = ExtResource("3_trigger_effe")
+trigger = 4
+condition = ExtResource("4_sanguine_str")
+duration = 3.0
+
+[resource]
+script = ExtResource("7_equipment_da")
+equipment_slot_type = 3
+id = "impaling_blades"
+item_name = "Impaling blades"
+description = "Strength requires sacrifice."
+effects = "[color=red]On-hit[/color]: Gain \"Bleed\" for 5 seconds.\n[color=red]On-hurt[/color]: Gain \"Sanguine Strength\" for 3 seconds."
+model = ExtResource("5_chest_swords")
+strategies = Array[ExtResource("6_strategy")]([SubResource("Stats"), SubResource("HitBleed"), SubResource("HurtStrength")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])

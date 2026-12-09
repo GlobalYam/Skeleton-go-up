@@ -63,10 +63,17 @@ func get_damage() -> float:
 ## How far from the wielder an attack can hit, in metres: where the hitbox spawns, plus the front
 ## half of its length, plus how far it travels in its lifetime. The wielder's own velocity is left
 ## out, enemies stand still when they strike
+## The attack_size stat, never below MIN_ATTACK_SIZE: items can take it under 0 (the brown Backpack)
+func get_size_multiplier() -> float:
+	return maxf(source.stats.total.attack_size, MIN_ATTACK_SIZE)
+
+## The smallest attack_size multiplier an attack gets
+const MIN_ATTACK_SIZE := 0.25
+
 func get_reach() -> float:
 	if data == null:
 		return 0.0
-	var length := data.attack_size.y * source.stats.total.attack_size \
+	var length := data.attack_size.y * get_size_multiplier() \
 			* AttackFrames.scale_of(data.swing_frames)
 	var travel_speed := data.attack_velocity + source.stats.total.attack_velocity
 	return data.attack_distance + length / 2.0 + travel_speed * data.attack_lifetime
@@ -92,7 +99,7 @@ func attack(direction := Vector3.ZERO) -> void:
 	spawned_attack.damage = get_damage()
 	spawned_attack.crit_chance = source.stats.total.crit_chance
 	spawned_attack.cooldown = get_cooldown()
-	spawned_attack.size = data.attack_size * source.stats.total.attack_size
+	spawned_attack.size = data.attack_size * get_size_multiplier()
 	spawned_attack.lifetime = data.attack_lifetime
 	spawned_attack.expire_on_walls = data.expire_on_walls
 	spawned_attack.inherit_velocity = data.inherit_velocity

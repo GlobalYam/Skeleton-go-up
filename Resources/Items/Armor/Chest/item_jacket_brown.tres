@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" uid="uid://bxmrr4t4lq66l" path="res://Resources/Conditions/frost.tres" id="1_frost"]
+[ext_resource type="Resource" uid="uid://cgrlddxt6tjxe" path="res://Resources/AttackSprites/damage_aura_frames.tres" id="2_damage_aura_"]
+[ext_resource type="Script" uid="uid://rk78eph2buum" path="res://Scripts/Conditions/spawn_attack_effect.gd" id="3_spawn_attack"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="4_condition_ef"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="5_trigger_effe"]
+[ext_resource type="Resource" uid="uid://dswq6baif8yh8" path="res://Resources/Conditions/heat.tres" id="6_heat"]
+[ext_resource type="PackedScene" uid="uid://wriwnv8hno3r" path="res://Assets/3D/asset_scenes/armor/Chest/chest_bigJakt.tscn" id="7_chest_bigJak"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="8_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="9_equipment_da"]
+
+[sub_resource type="Resource" id="FrostWave"]
+script = ExtResource("3_spawn_attack")
+damage = 0.0
+size = Vector2(6, 6)
+gives_condition = ExtResource("1_frost")
+gives_duration = 3.0
+swing_frames = ExtResource("2_damage_aura_")
+tint = Color(0.5, 0.8, 1, 0.55)
+
+[sub_resource type="Resource" id="HurtWave"]
+script = ExtResource("5_trigger_effe")
+trigger = 4
+effects = Array[ExtResource("4_condition_ef")]([SubResource("FrostWave")])
+
+[sub_resource type="Resource" id="FrostHeat"]
+script = ExtResource("5_trigger_effe")
+condition = ExtResource("6_heat")
+duration = 5.0
+only_if = ExtResource("1_frost")
+only_if_on_other = true
+
+[resource]
+script = ExtResource("9_equipment_da")
+equipment_slot_type = 3
+id = "jacket_brown"
+item_name = "Jacket (brown)"
+description = "Keeps the Frost out and the Heat in."
+effects = "[color=red]On-hurt[/color]: A wave gives everything within 3 m \"Frost\" for 3 seconds.\n[color=red]On-hit[/color]: If the target has \"Frost\", gain \"Heat\" for 5 seconds."
+model = ExtResource("7_chest_bigJak")
+strategies = Array[ExtResource("8_strategy")]([SubResource("HurtWave"), SubResource("FrostHeat")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])

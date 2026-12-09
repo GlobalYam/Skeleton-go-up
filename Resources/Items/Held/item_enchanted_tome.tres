@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="1_equipment_vi"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="2_equipment_vi"]
+[ext_resource type="Script" path="res://Scripts/Strategies/home_on_hit_strategy.gd" id="3_home_on_hit_"]
+[ext_resource type="PackedScene" uid="uid://cn6h72i8kx3ie" path="res://Assets/3D/asset_scenes/Off-hand/hand_book_M.tscn" id="4_hand_book_M"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="6_equipment_da"]
+
+[sub_resource type="Resource" id="Placement_left"]
+script = ExtResource("1_equipment_vi")
+equipment_slot = 8
+socket_name = &"SocketHandLeft"
+local_transform = Transform3D(-0.94836473, 0.11209226, 0.2967148, 0.05626991, 0.98009145, -0.19040598, -0.3121507, -0.16387819, -0.9357916, 13.360371, 0.2464047, 4.614187)
+auto_center = false
+
+[sub_resource type="Resource" id="Profile"]
+script = ExtResource("2_equipment_vi")
+placements = Array[ExtResource("1_equipment_vi")]([SubResource("Placement_left")])
+
+[sub_resource type="Resource" id="Home"]
+script = ExtResource("3_home_on_hit_")
+
+[resource]
+script = ExtResource("6_equipment_da")
+equipment_slot_type = 8
+visual_profile = SubResource("Profile")
+id = "enchanted_tome"
+item_name = "Enchanted Tome"
+description = "Combining spells brings ultimate power."
+effects = "[color=red]On-hit[/color]: Your attack turns towards the closest enemy it hasn't hit yet."
+model = ExtResource("4_hand_book_M")
+strategies = Array[ExtResource("5_strategy")]([SubResource("Home")])
+loot_tags = Array[StringName]([&"treasure", &"held"])

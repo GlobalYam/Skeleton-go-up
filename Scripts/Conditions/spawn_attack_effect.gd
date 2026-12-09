@@ -32,6 +32,15 @@ extends ConditionEffect
 ## Everything it hits gets the condition that spawned it, such as Curse spreading
 @export var hits_give_condition := false
 
+## A condition every hit gives, such as Frost from the brown Jacket's wave. Works from a trigger too,
+## where hits_give_condition has no condition to pass on
+@export var gives_condition: ConditionData
+## Seconds gives_condition lasts, 0 for its own duration
+@export var gives_duration := 0.0
+## Adds this percent of the last damage the holder took (HealthComponent.LAST_DAMAGE_META), for
+## On-hurt retaliation such as the Spiky shield's
+@export var damage_taken_percent: float = 0.0
+
 @export_group("Sound")
 ## Played where the attack spawns, such as the fireball sound for Heat's explosion. UNASSIGNED_SOUND:
 ## silent
@@ -55,18 +64,26 @@ func run(holder: Character, condition: Condition) -> void:
 		if source == null:
 			return
 	var given: ConditionData = condition.data if hits_give_condition and condition != null else null
+	var given_length := -1.0
+	if gives_condition != null:
+		given = gives_condition
+		given_length = gives_duration if gives_duration > 0.0 else -1.0
+	# Read now: the next hit taken changes it
+	var extra := 0.0
+	if damage_taken_percent != 0.0:
+		extra = float(holder.get_meta(HealthComponent.LAST_DAMAGE_META, 0.0)) * damage_taken_percent / 100.0
 	# Deferred: a hit can count conditions down, and hitboxes can't be added during its physics
 	# callback. Where it spawns is taken now: a dying holder may be gone by then
-	_spawn.call_deferred(source, holder.global_position, given)
+	_spawn.call_deferred(source, holder.global_position, given, given_length, extra)
 
 # Untyped: the source may be gone by now
-func _spawn(who: Variant, at: Vector3, given: ConditionData) -> void:
+func _spawn(who: Variant, at: Vector3, given: ConditionData, given_length := -1.0, extra_damage := 0.0) -> void:
 	var holder := Character.if_valid(who)
 	if holder == null or not holder.is_inside_tree():
 		return
 	var attack := Attack.create()
 	attack.source = holder
-	attack.damage = damage
+	attack.damage = damage + extra_damage
 	if not damage_stat.is_empty() and holder.stats != null:
 		attack.damage += float(holder.stats.total.get(damage_stat)) * damage_stat_percent / 100.0
 	attack.size = size
@@ -82,6 +99,7 @@ func _spawn(who: Variant, at: Vector3, given: ConditionData) -> void:
 	if given != null:
 		var spread := TriggerEffectStrategy.new()
 		spread.condition = given
+		spread.duration = maxf(given_length, 0.0)
 		spread.apply_to_target = true
 		attack.strategies.append(spread)
 	attack.launch(GameManager.spawn_parent(holder), at + Vector3.UP * Attack.DEFAULT_HEIGHT, direction)

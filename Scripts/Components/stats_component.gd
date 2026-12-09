@@ -138,10 +138,20 @@ func get_attack_strategies() -> Array[AttackStrategy]:
 
 ## Rebuilds total from base and every held stat strategy, then emits changed once
 func rebuild() -> void:
+	total.set_meta(PerItemWornStrategy.ITEMS_META, count_items())
 	apply_strategies(total, base, get_stat_strategies())
 	if stance_follows_max_health and base.max_health > 0.0:
 		total.stance *= total.max_health / base.max_health
 	changed.emit()
+
+
+## How many items are worn: sources that are items (the player's InventoryItem, an enemy's ItemData).
+## Rings, conditions and floor scaling don't count. For PerItemWornStrategy
+func count_items() -> int:
+	return _entries.filter(
+		func(entry: Dictionary) -> bool:
+			return entry.source is InventoryItem or entry.source is ItemData,
+	).size()
 
 
 ## Fills sheet with the stats of from, then runs the given stat strategies on it in order.

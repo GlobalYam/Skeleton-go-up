@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3]
+
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="1_stat_bonus_s"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="2_strategy"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="3_condition_da"]
+
+[sub_resource type="Resource" id="SanguineBonus"]
+script = ExtResource("1_stat_bonus_s")
+strength = 1.0
+
+[resource]
+script = ExtResource("3_condition_da")
+condition_name = "Sanguine Strength"
+description = "+1 strength."
+duration = 3.0
+stacking = 0
+strategies = Array[ExtResource("2_strategy")]([SubResource("SanguineBonus")])

@@ -355,6 +355,9 @@ func preview_delta(candidate: InventoryItem, target_slot: EquipmentSlot.Type, st
 		held.append_array(StatsComponent.stat_strategies_in(candidate.get_strategies()))
 
 	var preview := CharacterStats.new()
+	# The items worn after the swap, for PerItemWornStrategy
+	var worn := stats.count_items() - (1 if current != null else 0) + (0 if stats.has_source(candidate) else 1)
+	preview.set_meta(PerItemWornStrategy.ITEMS_META, worn)
 	StatsComponent.apply_strategies(preview, stats.base, held)
 
 	var delta: Dictionary = {}

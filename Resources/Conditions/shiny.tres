@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3]
+
+[ext_resource type="Resource" uid="uid://cgrlddxt6tjxe" path="res://Resources/AttackSprites/damage_aura_frames.tres" id="1_damage_aura_"]
+[ext_resource type="Script" uid="uid://rk78eph2buum" path="res://Scripts/Conditions/spawn_attack_effect.gd" id="2_spawn_attack"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="3_condition_ef"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/shiny_sparkles.tscn" id="4_shiny_sparkl"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="5_condition_da"]
+
+[sub_resource type="Resource" id="ShinyWave"]
+script = ExtResource("2_spawn_attack")
+damage = 1.0
+size = Vector2(6, 6)
+stance_multiplier = 50.0
+swing_frames = ExtResource("1_damage_aura_")
+tint = Color(1, 0.95, 0.5, 0.55)
+
+[resource]
+script = ExtResource("5_condition_da")
+condition_name = "Shiny"
+description = "Every second, a wave deals 1 damage with high stance-damage within 3 m."
+duration = 3.0
+stacking = 1
+tick_interval = 1.0
+on_tick = Array[ExtResource("3_condition_ef")]([SubResource("ShinyWave")])
+visual = ExtResource("4_shiny_sparkl")
+visual_fits_body = true

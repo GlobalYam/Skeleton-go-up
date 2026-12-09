@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" path="res://Resources/Conditions/shiny.tres" id="1_shiny"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="2_trigger_effe"]
+[ext_resource type="PackedScene" uid="uid://cmjjhm1ue0ei0" path="res://Assets/3D/asset_scenes/armor/Chest/chest_high_visibility_vest.tscn" id="3_chest_high_v"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="5_equipment_da"]
+
+[sub_resource type="Resource" id="HurtShiny"]
+script = ExtResource("2_trigger_effe")
+trigger = 4
+condition = ExtResource("1_shiny")
+duration = 3.0
+
+[resource]
+script = ExtResource("5_equipment_da")
+equipment_slot_type = 3
+id = "high_vis_vest"
+item_name = "High-vis vest"
+description = "Hard to miss."
+effects = "[color=red]On-hurt[/color]: Gain \"Shiny\" for 3 seconds."
+model = ExtResource("3_chest_high_v")
+strategies = Array[ExtResource("4_strategy")]([SubResource("HurtShiny")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])

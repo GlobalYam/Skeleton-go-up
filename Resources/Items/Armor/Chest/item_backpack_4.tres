@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="1_stat_bonus_s"]
+[ext_resource type="Script" path="res://Scripts/Strategies/per_item_worn_strategy.gd" id="2_per_item_wor"]
+[ext_resource type="PackedScene" uid="uid://dfsr0b510ee7i" path="res://Assets/3D/asset_scenes/armor/Chest/chest_backpack_4.tscn" id="3_chest_backpa"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="5_equipment_da"]
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("1_stat_bonus_s")
+strength = -20.0
+
+[sub_resource type="Resource" id="PerItem"]
+script = ExtResource("2_per_item_wor")
+stat = &"strength"
+per_item = 5.0
+
+[resource]
+script = ExtResource("5_equipment_da")
+equipment_slot_type = 3
+id = "backpack_4"
+item_name = "Backpack"
+effects = "[color=red]When-worn[/color]: +5 strength for every item you wear, this one included."
+model = ExtResource("3_chest_backpa")
+strategies = Array[ExtResource("4_strategy")]([SubResource("Stats"), SubResource("PerItem")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])

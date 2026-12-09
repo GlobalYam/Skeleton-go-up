@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="1_equipment_vi"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="2_equipment_vi"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="3_stat_bonus_s"]
+[ext_resource type="PackedScene" uid="uid://beoyhpwvclonc" path="res://Assets/3D/asset_scenes/Off-hand/hand_book.tscn" id="4_hand_book"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="6_equipment_da"]
+
+[sub_resource type="Resource" id="Placement_left"]
+script = ExtResource("1_equipment_vi")
+equipment_slot = 8
+socket_name = &"SocketHandLeft"
+local_transform = Transform3D(-0.94836473, 0.11209226, 0.2967148, 0.05626991, 0.98009145, -0.19040598, -0.3121507, -0.16387819, -0.9357916, 13.360371, 0.2464047, 4.614187)
+auto_center = false
+
+[sub_resource type="Resource" id="Profile"]
+script = ExtResource("2_equipment_vi")
+placements = Array[ExtResource("1_equipment_vi")]([SubResource("Placement_left")])
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("3_stat_bonus_s")
+strength = 50.0
+max_health = 50.0
+cash_gain = -999.0
+
+[resource]
+script = ExtResource("6_equipment_da")
+equipment_slot_type = 8
+visual_profile = SubResource("Profile")
+id = "scarlet_tome"
+item_name = "Small Scarlet Tome"
+description = "Hoarding leads to stagnation."
+model = ExtResource("4_hand_book")
+strategies = Array[ExtResource("5_strategy")]([SubResource("Stats")])
+loot_tags = Array[StringName]([&"treasure", &"held"])

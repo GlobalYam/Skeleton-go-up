@@ -277,19 +277,20 @@ was picked. Explicit `loot_table` rooms do not use this rule.
 
 ## Item catalogue
 
-There are **55** item resources under `Resources/Items/`. All are
+There are **76** item resources under `Resources/Items/`. All are
 `EquipmentData` or `WeaponItemData`; rings are `RingData`. Every item is tagged
 `treasure`; weapons also carry `weapon`, and armour carries `armor` plus its slot
-tag. Forty-four declare `stat_rolls`; the other eleven use fixed authored values.
+tag. Forty-four declare `stat_rolls`; the other thirty-two use fixed authored values (the 21 added on
+2026-12-10 from the item page all do).
 
 | Slot | Items |
 | --- | --- |
 | Main hand | `430589` Broken Sword (fixed), `18` Dagger, `ghetto_bludgeon` Ghetto Bludgeon, `17` Halberd, `16` Mace, `15` Sword |
 | Head | `29` Beige Bicycle helmet, `45` blue Wizard hat, `25` Childhood Joy, `19` Crown (fixed), `36` Farmers hat (fixed), `20` Fedora (fixed), `3` Fez, `23` Fire Beanie, `37` Hard hat, `hard_hat_blue` Hard hat but blue, `28` Ladybug Bicycle helmet, `38` Newsboy hat, `39` Pirate hat, `knight_hat_purple` Purple Knight Helmet (fixed), `26` Red Bicycle helmet, `knight_hat_red` Red Knight Helmet (fixed), `40` Sailor hat, `41` Scythian hat, `21` Straw hat (fixed), `knight_hat_teal` Teal Knight Helmet (fixed), `24` Tophat, `345` Trapper hat, `22` Wizard hat, `27` Yellow Bicycle helmet, `knight_hat_yellow` Yellow Knight Helmet (fixed) |
-| Chest | `32` Chainmail, `8` Chestplate, `34` Fancy Shirt, `31` Leather Armor, `33` Plain Shirt, `30` Stinky Shirt |
-| Legs | `9` Belt, `2` Cowboy Belt, `1` Duck floatie, `66` Hoodie, `35` Shorts, `10` Skirt |
+| Chest | `32` Chainmail, `8` Chestplate, `34` Fancy Shirt, `31` Leather Armor, `33` Plain Shirt, `30` Stinky Shirt; added 2026-12-10, all fixed: `backpack_brown`, `backpack_blue`, `backpack_green`, `backpack_4` Backpacks, `jacket_brown`, `jacket_camo`, `sleeveless_brown`, `sleeveless_camo`, `bikini_top`, `high_vis_vest`, `impaling_blades` |
+| Legs | `9` Belt, `2` Cowboy Belt, `1` Duck floatie, `66` Hoodie, `35` Shorts, `10` Skirt, `grunge_pants` Grunge pants, `utility_belt` Utility belt (fixed) |
 | Shoes | `12` Boots (fixed), `123` Jester shoes, `555` Jordans, `212` Legwarmers, `2122` Legwarmers 2, `322` Pirate shoes, `3223` sandals, `11` Shoes, `424` slippers |
-| Off-hand | `blade_dark_rites` Blade of Dark-Rites (fixed), `13` Bottle, `14` Can |
+| Off-hand | `blade_dark_rites` Blade of Dark-Rites (fixed), `13` Bottle, `14` Can, `scarlet_tome` Small Scarlet Tome, `enchanted_tome` Enchanted Tome, `screwdriver` Screwdriver, `spiky_shield` Spiky shield, `dark_tome` Dark Tome, `luminous_tome` Luminous Tome, `wrench` Wrench, `love_potion` Love-potion (fixed). New off-hand items use the Bottle's hand placement until tuned |
 
 Items with written `effects` (these are gameplay strategies, not just vanity
 text). The condition definitions shown under them in game come from
@@ -337,6 +338,24 @@ text). The condition definitions shown under them in game come from
 | Broken Sword | When-worn: Your hits deal exactly 1 damage. |
 | Ghetto Bludgeon | On-hit: 25% chance: target gains "Bleed" for 5 seconds.<br>When-worn: Your hits on bleeding enemies are always critical. |
 | Mace | On-crit: Fire 3 spikes out of the enemy hit, each dealing 2 damage. |
+| Backpacks (brown, blue, green, 4th) | When-worn: +1 attack-size / +10% crit-chance / +5 max-health / +5 strength for every item you wear, this one included (`PerItemWornStrategy`). Stats -3 attack-size / -50% crit-chance / -10 max-health / -20 strength. |
+| Jacket (brown) | On-hurt: A wave gives everything within 3 m "Frost" for 3 seconds.<br>On-hit: If the target has "Frost", gain "Heat" for 5 seconds. |
+| Jacket (camo) | On-hit: Take 1 damage.<br>On-hurt: Gain "Keen" for 5 seconds.<br>On-crit: Heal 3 health. |
+| Sleeveless (brown) | On-hit: If you don't have "Heat", gain "Frost" for 3 seconds.<br>On-hurt: Extend all your conditions by 0.5 seconds. |
+| Sleeveless (camo) | On-hurt: Gain one of "Frost", "Rush" or "Heat", picked at random, for 3 seconds. |
+| Bikini top | When-worn: Gain "Allure" for as long as you wear it. |
+| High-vis vest | On-hurt: Gain "Shiny" for 3 seconds. |
+| Impaling blades | On-hit: Gain "Bleed" for 5 seconds.<br>On-hurt: Gain "Sanguine Strength" for 3 seconds. |
+| Grunge pants | On-dash: Take 5 damage. A wave gives everything within 3 m "Curse" for 10 seconds. |
+| Utility belt | On-hit: If the target has "Bleed", it gains "Curse" for 5 seconds. Otherwise, if it has "Frost", it gains "Bleed" for 3 seconds. Otherwise, if it has "Soaked", it gains "Frost" for 3 seconds. |
+| Small Scarlet Tome | No effects text: +50 strength, +50 max-health, -999 cash_gain (kills drop no coins). |
+| Enchanted Tome | On-hit: Your attack turns towards the closest enemy it hasn't hit yet (moving attacks only). |
+| Screwdriver | On-hit: Extend every condition on the target by 1 second. |
+| Spiky shield | On-hurt: Attack in a random direction for 50% of the damage taken. |
+| Dark Tome | On-crit: Target gains "Curse" for 10 seconds. |
+| Luminous Tome | On-hit: Gain "Chaos" for 3 seconds. |
+| Wrench | On-hit: Extend all your conditions by 1 second. |
+| Love-potion | On-hit: 5% chance: gain "Regenerate" for 3 seconds. |
 
 The exact authored stat amounts and roll ranges are in each `.tres`; this table
 lists the IDs, names, slots and which items roll.

@@ -49,7 +49,11 @@ func apply(data: ConditionData, applier: Character = null, length := -1.0) -> vo
 	_active.append(condition)
 	set_physics_process(true)
 	if not data.strategies.is_empty():
-		stats.add_source(condition, data.strategies, StatsComponent.Group.CONDITION)
+		var own: Array[Strategy] = []
+		for strategy in data.strategies:
+			if strategy != null:
+				own.append(strategy.for_instance())
+		stats.add_source(condition, own, StatsComponent.Group.CONDITION)
 		stats.rebuild()
 	_show_visual(condition)
 	condition_applied.emit(condition)

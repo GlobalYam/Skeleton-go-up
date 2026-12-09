@@ -64,7 +64,11 @@ Rules:
 Current numeric IDs are `1–3`, `8–41`, `45`, `66`, `123`, `212`, `322`, `345`,
 `424`, `555`, `2122`, `3223`, and `430589`. Descriptive IDs currently in use are
 `ghetto_bludgeon`, `hard_hat_blue`, `knight_hat_purple`, `knight_hat_red`,
-`knight_hat_teal`, `knight_hat_yellow` and `blade_dark_rites`. `stinky_shirt_cloud` was removed on 2026-12-09:
+`knight_hat_teal`, `knight_hat_yellow`, `blade_dark_rites`, and from 2026-12-10 `backpack_brown`,
+`backpack_blue`, `backpack_green`, `backpack_4`, `jacket_brown`, `jacket_camo`, `sleeveless_brown`,
+`sleeveless_camo`, `bikini_top`, `high_vis_vest`, `impaling_blades`, `grunge_pants`, `utility_belt`,
+`scarlet_tome`, `enchanted_tome`, `screwdriver`, `spiky_shield`, `dark_tome`, `luminous_tome`, `wrench`
+and `love_potion`. `stinky_shirt_cloud` was removed on 2026-12-09:
 do not reuse it.
 
 Use any string not in that list. For a numeric ID, `67` is the next unused

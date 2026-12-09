@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="1_equipment_vi"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="2_equipment_vi"]
+[ext_resource type="Resource" path="res://Resources/Conditions/chaos.tres" id="3_chaos"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="4_trigger_effe"]
+[ext_resource type="PackedScene" uid="uid://bfsaxuxok7h5b" path="res://Assets/3D/asset_scenes/Off-hand/hand_tome_M.tscn" id="5_hand_tome_M"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="6_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="7_equipment_da"]
+
+[sub_resource type="Resource" id="Placement_left"]
+script = ExtResource("1_equipment_vi")
+equipment_slot = 8
+socket_name = &"SocketHandLeft"
+local_transform = Transform3D(-0.94836473, 0.11209226, 0.2967148, 0.05626991, 0.98009145, -0.19040598, -0.3121507, -0.16387819, -0.9357916, 13.360371, 0.2464047, 4.614187)
+auto_center = false
+
+[sub_resource type="Resource" id="Profile"]
+script = ExtResource("2_equipment_vi")
+placements = Array[ExtResource("1_equipment_vi")]([SubResource("Placement_left")])
+
+[sub_resource type="Resource" id="HitChaos"]
+script = ExtResource("4_trigger_effe")
+condition = ExtResource("3_chaos")
+duration = 3.0
+
+[resource]
+script = ExtResource("7_equipment_da")
+equipment_slot_type = 8
+visual_profile = SubResource("Profile")
+id = "luminous_tome"
+item_name = "Luminous Tome"
+effects = "[color=red]On-hit[/color]: Gain \"Chaos\" for 3 seconds."
+model = ExtResource("5_hand_tome_M")
+strategies = Array[ExtResource("6_strategy")]([SubResource("HitChaos")])
+loot_tags = Array[StringName]([&"treasure", &"held"])

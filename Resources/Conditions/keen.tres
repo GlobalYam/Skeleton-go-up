@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3]
+
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="1_stat_bonus_s"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="2_strategy"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/crit_cultivation_crackle.tscn" id="3_crit_cultiva"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="4_condition_da"]
+
+[sub_resource type="Resource" id="KeenBonus"]
+script = ExtResource("1_stat_bonus_s")
+crit_chance = 5.0
+
+[resource]
+script = ExtResource("4_condition_da")
+condition_name = "Keen"
+description = "+5% crit-chance."
+duration = 5.0
+stacking = 0
+strategies = Array[ExtResource("2_strategy")]([SubResource("KeenBonus")])
+visual = ExtResource("3_crit_cultiva")
+visual_fits_body = true

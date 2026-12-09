@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" uid="uid://bxmrr4t4lq66l" path="res://Resources/Conditions/frost.tres" id="1_frost"]
+[ext_resource type="Resource" uid="uid://dswq6baif8yh8" path="res://Resources/Conditions/heat.tres" id="2_heat"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="3_trigger_effe"]
+[ext_resource type="Script" uid="uid://du7tvi6wsjmj3" path="res://Scripts/Conditions/extend_conditions_effect.gd" id="4_extend_condi"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="5_condition_ef"]
+[ext_resource type="PackedScene" uid="uid://dnnrk120m0uhe" path="res://Assets/3D/asset_scenes/armor/Chest/chest_bigsleeveless.tscn" id="6_chest_bigsle"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="7_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="8_equipment_da"]
+
+[sub_resource type="Resource" id="HitFrost"]
+script = ExtResource("3_trigger_effe")
+condition = ExtResource("1_frost")
+duration = 3.0
+only_if = ExtResource("2_heat")
+only_if_missing = true
+
+[sub_resource type="Resource" id="Extend"]
+script = ExtResource("4_extend_condi")
+seconds = 0.5
+
+[sub_resource type="Resource" id="HurtExtend"]
+script = ExtResource("3_trigger_effe")
+trigger = 4
+effects = Array[ExtResource("5_condition_ef")]([SubResource("Extend")])
+
+[resource]
+script = ExtResource("8_equipment_da")
+equipment_slot_type = 3
+id = "sleeveless_brown"
+item_name = "Sleeveless (brown)"
+description = "Keeps the Frost in... Just keep moving!"
+effects = "[color=red]On-hit[/color]: If you don't have \"Heat\", gain \"Frost\" for 3 seconds.\n[color=red]On-hurt[/color]: Extend all your conditions by 0.5 seconds."
+model = ExtResource("6_chest_bigsle")
+strategies = Array[ExtResource("7_strategy")]([SubResource("HitFrost"), SubResource("HurtExtend")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3]
+
+[ext_resource type="Script" uid="uid://ddjqiux0kwp10" path="res://Scripts/Conditions/heal_effect.gd" id="1_heal_effect"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="2_condition_ef"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/speedy_sparkles.tscn" id="3_speedy_spark"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="4_condition_da"]
+
+[sub_resource type="Resource" id="RegenHeal"]
+script = ExtResource("1_heal_effect")
+amount = 1.0
+
+[resource]
+script = ExtResource("4_condition_da")
+condition_name = "Regenerate"
+description = "Heal 1 health every second."
+duration = 3.0
+stacking = 1
+tick_interval = 1.0
+on_tick = Array[ExtResource("2_condition_ef")]([SubResource("RegenHeal")])
+visual = ExtResource("3_speedy_spark")
+visual_fits_body = true

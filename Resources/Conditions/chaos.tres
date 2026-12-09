@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Strategies/random_stat_strategy.gd" id="1_random_stat_"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="2_strategy"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/whimsy_rainbow.tscn" id="3_whimsy_rainb"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="4_condition_da"]
+
+[sub_resource type="Resource" id="ChaosRoll"]
+script = ExtResource("1_random_stat_")
+
+[resource]
+script = ExtResource("4_condition_da")
+condition_name = "Chaos"
+description = "Strength, attack-speed or attack-velocity, picked at random, goes up or down by a random amount, more often up."
+duration = 3.0
+stacking = 0
+strategies = Array[ExtResource("2_strategy")]([SubResource("ChaosRoll")])
+visual = ExtResource("3_whimsy_rainb")
+visual_fits_body = true

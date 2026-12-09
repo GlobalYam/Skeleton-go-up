@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="1_stat_bonus_s"]
+[ext_resource type="Resource" uid="uid://bxmrr4t4lq66l" path="res://Resources/Conditions/frost.tres" id="2_frost"]
+[ext_resource type="Script" uid="uid://gohuc1jejy1c" path="res://Scripts/Conditions/apply_condition_effect.gd" id="3_apply_condit"]
+[ext_resource type="Resource" uid="uid://br0p7d4ba2r6w" path="res://Resources/Conditions/rush.tres" id="4_rush"]
+[ext_resource type="Resource" uid="uid://dswq6baif8yh8" path="res://Resources/Conditions/heat.tres" id="5_heat"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="6_condition_ef"]
+[ext_resource type="Script" path="res://Scripts/Conditions/random_effect.gd" id="7_random_effec"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="8_trigger_effe"]
+[ext_resource type="PackedScene" uid="uid://qxakk204wf3a" path="res://Assets/3D/asset_scenes/armor/Chest/chest_bigsleeveless_2.tscn" id="9_chest_bigsle"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="10_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="11_equipment_da"]
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("1_stat_bonus_s")
+max_health = 5.0
+
+[sub_resource type="Resource" id="GiveFrost"]
+script = ExtResource("3_apply_condit")
+condition = ExtResource("2_frost")
+duration = 3.0
+
+[sub_resource type="Resource" id="GiveRush"]
+script = ExtResource("3_apply_condit")
+condition = ExtResource("4_rush")
+duration = 3.0
+
+[sub_resource type="Resource" id="GiveHeat"]
+script = ExtResource("3_apply_condit")
+condition = ExtResource("5_heat")
+duration = 3.0
+
+[sub_resource type="Resource" id="PickOne"]
+script = ExtResource("7_random_effec")
+effects = Array[ExtResource("6_condition_ef")]([SubResource("GiveFrost"), SubResource("GiveRush"), SubResource("GiveHeat")])
+
+[sub_resource type="Resource" id="HurtRandom"]
+script = ExtResource("8_trigger_effe")
+trigger = 4
+effects = Array[ExtResource("6_condition_ef")]([SubResource("PickOne")])
+
+[resource]
+script = ExtResource("11_equipment_da")
+equipment_slot_type = 3
+id = "sleeveless_camo"
+item_name = "Sleeveless (camo)"
+description = "WOW! I cant even see the sleeves!"
+effects = "[color=red]On-hurt[/color]: Gain one of \"Frost\", \"Rush\" or \"Heat\", picked at random, for 3 seconds."
+model = ExtResource("9_chest_bigsle")
+strategies = Array[ExtResource("10_strategy")]([SubResource("Stats"), SubResource("HurtRandom")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])

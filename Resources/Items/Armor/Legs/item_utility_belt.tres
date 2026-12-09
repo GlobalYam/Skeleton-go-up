@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Resource" uid="uid://cx46db0a4chto" path="res://Resources/Conditions/soaked.tres" id="1_soaked"]
+[ext_resource type="Resource" uid="uid://bxmrr4t4lq66l" path="res://Resources/Conditions/frost.tres" id="2_frost"]
+[ext_resource type="Resource" uid="uid://dvliwd5wsqq0v" path="res://Resources/Conditions/bleed.tres" id="3_bleed"]
+[ext_resource type="Resource" uid="uid://bqet7jtn542lw" path="res://Resources/Conditions/curse.tres" id="4_curse"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="5_condition_da"]
+[ext_resource type="Script" path="res://Scripts/Strategies/escalate_condition_strategy.gd" id="6_escalate_con"]
+[ext_resource type="PackedScene" uid="uid://tbfdpvqx4i2p" path="res://Assets/3D/asset_scenes/armor/Legs/legs_toolbag.tscn" id="7_legs_toolbag"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="8_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="9_equipment_da"]
+
+[sub_resource type="Resource" id="Escalate"]
+script = ExtResource("6_escalate_con")
+steps = Array[ExtResource("5_condition_da")]([ExtResource("1_soaked"), ExtResource("2_frost"), ExtResource("3_bleed"), ExtResource("4_curse")])
+step_durations = Array[float]([0.0, 3.0, 3.0, 5.0])
+
+[resource]
+script = ExtResource("9_equipment_da")
+equipment_slot_type = 4
+id = "utility_belt"
+item_name = "Utility belt"
+effects = "[color=red]On-hit[/color]: If the target has \"Bleed\", it gains \"Curse\" for 5 seconds. Otherwise, if it has \"Frost\", it gains \"Bleed\" for 3 seconds. Otherwise, if it has \"Soaked\", it gains \"Frost\" for 3 seconds."
+model = ExtResource("7_legs_toolbag")
+strategies = Array[ExtResource("8_strategy")]([SubResource("Escalate")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])

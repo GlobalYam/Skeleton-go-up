@@ -33,6 +33,9 @@ var _stance_damage: float = 0.0
 @onready var stats: StatsComponent = StatsComponent.find_on(get_parent())
 @onready var character: Character = get_parent()
 
+## Meta on the character: the last damage it took, set just before On-hurt fires
+const LAST_DAMAGE_META := &"last_damage_taken"
+
 func _ready() -> void:
 	stats.changed.connect(_on_stats_changed)
 
@@ -80,7 +83,8 @@ func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Charac
 	# Hits smaller than the stance add up until they are enough to stagger
 	_stance_damage += amount * stance_multiplier + stance_bonus
 	# Every damage counts, conditions such as Bleed included (they come through here too). The
-	# attacker may have been freed this frame
+	# attacker may have been freed this frame. The amount is kept for effects that answer it
+	character.set_meta(LAST_DAMAGE_META, amount)
 	character.fire_trigger(TriggerEffectStrategy.Trigger.ON_HURT, Character.if_valid(attacker))
 	if _stance_damage >= stats.total.stance:
 		_stance_damage = 0.0
