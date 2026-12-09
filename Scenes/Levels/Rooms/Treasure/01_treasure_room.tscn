@@ -326,6 +326,9 @@ height_falloff = 0.2
 edge_fade = 1e-05
 density_texture = SubResource("NoiseTexture3D_evumt")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_dk443"]
+size = Vector3(5.131897, 1, 17.38623)
+
 [node name="TreasureRoom" type="Node3D" unique_id=469947491]
 script = ExtResource("1_myer3")
 
@@ -1082,8 +1085,16 @@ transform = Transform3D(2.7637517, 0, 0, 0, 2.4578266, 0, 0, 0, 5.337042, 8.5158
 size = Vector3(1.4689231, 1.7317283, 2.6870189)
 material = SubResource("FogMaterial_vv42t")
 
-[node name="healing_pool" type="CSGBox3D" parent="." unique_id=685224694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5553904, 0.40561223, 3.622716)
+[node name="healing_pool" type="Area3D" parent="." unique_id=1056765148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.433028, 0.3069687, 4.4862223)
 
-[node name="healing_pool1" type="CSGBox3D" parent="." unique_id=120055853]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.555, 0.406, 3.623)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="healing_pool" unique_id=72807434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.178, -0.171)
+shape = SubResource("BoxShape3D_dk443")
+
+[node name="healing_pool2" type="Area3D" parent="." unique_id=1870846540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.433, 0.307, 4.486)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="healing_pool2" unique_id=1785383995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.178, -0.171)
+shape = SubResource("BoxShape3D_dk443")
