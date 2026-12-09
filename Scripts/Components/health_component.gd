@@ -102,7 +102,7 @@ func heal(amount: float) -> void:
 		healed.emit(gained)
 		AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.HEAL)
 		ParticleEmitter.spawn(HEAL_EFFECT, character)
-		FloatingText.spawn("+" + str(roundi(gained)), character, FloatingText.Style.HEAL)
+		FloatingTexts.spawn_number(roundi(gained), character, FloatingText.Style.HEAL)
 
 # The only clamp: losing max health never leaves more health than the new max
 func _on_stats_changed() -> void:
