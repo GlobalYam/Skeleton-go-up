@@ -1,33 +1,18 @@
 extends Node3D
 class_name DamageNumberComponent
 
-@onready var label: Label3D = $Label3D
-
-@export var label_x: float = -0.75
-@export var label_y: float = 0.75
-@export var label_z: float = 0.0
-
-var timer: float = 0.0
-var old_amount: float = 0
-
-func _ready() -> void:
-	label.position.y = get_parent().scale.y + 2.5
-
-
-func _process(delta: float) -> void:
-	label.rotation = Vector3(label_x, label_y, label_z)
-	label.rotation -= get_parent().rotation
-	if timer > 0:
-		timer -= delta
-	else:
-		label.text = ""
-		pass
-
+## Shows every hit on its owner as a floating number (FloatingText): orange and bigger for a critical
+## hit, red when the owner is the player. A character without this node shows no damage numbers.
+## Connected to the HealthComponent's hit signal in each scene. See docs/effects.md
 
 func _on_health_component_hit(amount: float) -> void:
-	
-	if timer > 0:
-		amount += old_amount
-	old_amount = amount
-	timer = 1
-	label.text = str(roundi(amount))
+	if amount <= 0:
+		return
+	var owner_node := get_parent() as Node3D
+	var health := HealthComponent.find_on(owner_node)
+	var style := FloatingText.Style.DAMAGE
+	if owner_node is Player:
+		style = FloatingText.Style.HURT
+	elif health != null and health.last_hit_crit:
+		style = FloatingText.Style.CRIT
+	FloatingText.spawn(str(roundi(amount)), owner_node, style)

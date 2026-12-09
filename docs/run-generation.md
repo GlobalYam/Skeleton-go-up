@@ -31,6 +31,16 @@ What the doors of a cleared room offer (`RunManager.get_next_choices()`):
 | A non-final post-boss treasure | another **treasure** room |
 | The final treasure room | **combat** or **elite** on the next floor (depth 1 or 3) |
 
+The treasure room has two **healing pools** (`HealingPool`,
+`Scripts/Utility/Generation/healing_pool.gd`, on the Area3D zones `healing_pool` and
+`healing_pool2`). While the player stands in one it heals every `tick_interval` (0.5 s),
+the first heal on stepping in, without limit. The heals grow the longer the player stays, so a
+large late-run health pool fills quickly too: the first is `heal_amount` (1) and each next one
+is `ramp_per_tick` (1.25) times the last, rounded: 1, 1, 2, 2, 2, 3, 4, 5, 6, 7, 9 ... (about
+40 health in 5 s). Stepping out starts over. The script sets the area to see only the Player
+layer. Every heal plays the `HEAL` sound, a placeholder (the coin ding pitched up) until a real
+heal sound is added in `audio_manager.tscn`.
+
 Treasure rooms only come after the boss. A door never leads back into the room
 the player is in, and the two doors lead to different rooms (unless the pool is
 too small). Examples:

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dggptdheeekkr"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_myer3"]
+[ext_resource type="Script" path="res://Scripts/Utility/Generation/healing_pool.gd" id="2_healpool"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_idh63"]
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_rln3j"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_5drni"]
@@ -1087,6 +1088,7 @@ material = SubResource("FogMaterial_vv42t")
 
 [node name="healing_pool" type="Area3D" parent="." unique_id=1056765148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.433028, 0.3069687, 4.4862223)
+script = ExtResource("2_healpool")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="healing_pool" unique_id=72807434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.178, -0.171)
@@ -1094,6 +1096,7 @@ shape = SubResource("BoxShape3D_dk443")
 
 [node name="healing_pool2" type="Area3D" parent="." unique_id=1870846540]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.433, 0.307, 4.486)
+script = ExtResource("2_healpool")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="healing_pool2" unique_id=1785383995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.178, -0.171)

@@ -22,6 +22,7 @@ const SCENE_PATHS := [
 	"res://Scenes/Dynamics/death_burst.tscn",
 	"res://Scenes/Dynamics/sparkle.tscn",
 	"res://Scenes/Dynamics/sparkle_burst.tscn",
+	"res://Scenes/Dynamics/heal_burst.tscn",
 	"res://Scenes/Dynamics/sparkle_ring.tscn",
 	"res://Scenes/Dynamics/coin_pickup_ring.tscn",
 	# Items

@@ -127,6 +127,40 @@ at 75% opacity, bursting out of a 1 m sphere, mostly upwards (140° spread, up t
 6 m/s), drifting for 1.5 s with light gravity and damping. Tune its look in the
 editor.
 
+## Healing and floating text
+
+Every heal that adds health, from any source (chest, healing pool), goes through
+`HealthComponent.heal()`, which sends `healed(amount)` with the health really added
+(never past max health), plays the `HEAL` sound and shows on the character:
+
+- `heal_burst.tscn`, a green instance of the sparkle burst preset. It is a placeholder for a
+  "+" sprite effect a teammate is making; swap the scene in `HealthComponent.HEAL_EFFECT`.
+- A green "+N" as floating text.
+
+A heal at full health adds nothing and shows nothing.
+
+### Floating text
+
+`FloatingText` (`Scripts/Effects/floating_text.gd`, a `Label3D`) is the one system for numbers
+and short text that behave like particles. `FloatingText.spawn(text, node, style)` puts it in
+the level (so it outlives the node), starting at a character's visual centre (any other node: its
+origin). It shoots up about 0.9 m, stretched tall, braking hard to a stop in 0.28 s; squashes
+flat where it stops and springs back; holds 0.3 s; then shrinks and fades in 0.25 s. A small
+random offset across the screen (never towards the camera) keeps numbers from stacking. It is
+drawn on top of everything. The timings are constants at the top of the script.
+
+| Style | Used for | Look |
+|---|---|---|
+| `DAMAGE` | hits on enemies and props | white |
+| `CRIT` | critical hits | orange, 1.5× size |
+| `HURT` | damage the player takes | red, 1.15× size |
+| `HEAL` | health gained | green |
+
+Damage numbers: `DamageNumberComponent` (on the player, the enemies and the training dummy,
+connected to the HealthComponent's `hit` signal) spawns one number per hit; hits of 0 show
+nothing. A character without the node shows no numbers (pots, for example). Crits are known
+from `HealthComponent.last_hit_crit`, set by `take_damage(..., crit)`, which `Attack` passes.
+
 ## Startup warmup
 
 Several effects are loaded by path only when they are first needed:

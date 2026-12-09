@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle_burst.tscn" id="1_sparkle_burst"]
+
+[node name="HealBurst" instance=ExtResource("1_sparkle_burst")]
+amount = 12
+offset = Vector3(0, 1, 0)
+area_radius = 0.6
+tint = Color(0.35, 1, 0.45, 1)

@@ -16,9 +16,16 @@ signal hurt(amount: float, attacker: Character)
 signal staggered
 ## Once, when health reaches 0
 signal died
+## Every heal that added health, with how much it really added (never past max health)
+signal healed(amount: float)
+
+## Shown on every heal. Placeholder: a green sparkle burst until the "+" sprite effect is in
+const HEAL_EFFECT := preload("res://Scenes/Dynamics/heal_burst.tscn")
 
 
 var current_health: float = 0.0
+## Whether the latest hit was a critical hit, set before hit is sent, such as for a bigger damage number
+var last_hit_crit := false
 
 # Damage taken since the owner was last staggered, see CharacterStats.stance
 var _stance_damage: float = 0.0
@@ -38,10 +45,12 @@ func fill() -> void:
 	health_changed.emit(current_health, stats.total.max_health)
 
 ## stance_multiplier scales how much the hit counts towards a stagger, such as 5 for a critical hit.
-## attacker is who dealt it, pass it through Character.if_valid() if it may be gone
-func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Character = null) -> void:
+## attacker is who dealt it, pass it through Character.if_valid() if it may be gone. crit marks a
+## critical hit, only for how it is shown
+func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Character = null, crit := false) -> void:
 	if is_dead():
 		return
+	last_hit_crit = crit
 	# Health only exists as whole numbers: every hit, crits and percentages included, is rounded to
 	# the nearest one here, where all damage arrives
 	amount = roundf(amount)
@@ -80,12 +89,20 @@ func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Charac
 func kill() -> void:
 	take_damage(current_health)
 
-## Adds health, never above max
+## Adds health, never above max. Every heal that adds something plays the heal sound and shows the
+## heal effect and the amount as floating text
 func heal(amount: float) -> void:
 	if is_dead():
 		return
+	var before := current_health
 	current_health = minf(current_health + roundf(amount), stats.total.max_health)
 	health_changed.emit(current_health, stats.total.max_health)
+	var gained := current_health - before
+	if gained > 0:
+		healed.emit(gained)
+		AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.HEAL)
+		ParticleEmitter.spawn(HEAL_EFFECT, character)
+		FloatingText.spawn("+" + str(roundi(gained)), character, FloatingText.Style.HEAL)
 
 # The only clamp: losing max health never leaves more health than the new max
 func _on_stats_changed() -> void:
