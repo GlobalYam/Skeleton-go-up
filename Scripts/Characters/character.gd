@@ -89,36 +89,67 @@ func drop_coins(count: int) -> void:
 	# The place is taken now: the character may be gone by the time the coins are added
 	Coin.drop(GameManager.spawn_parent(self), get_visual_center(), global_position.y, count)
 
-# One overlay per character, so hitting one bat never flashes the others
-var _flash_material: StandardMaterial3D
+## For meshes that cut holes by alpha (see CharacterOutline.cutout_of), such as the tuft cards on the
+## knight helmets: they flash in their own shape, not as rectangles. Every other mesh keeps the plain
+## StandardMaterial3D flash
+const FLASH_CUTOUT_SHADER := preload("res://Scripts/Rendering/flash_cutout.gdshader")
+
+# This character's flash overlays, so hitting one bat never flashes the others. One per kind of
+# mesh: [cut-out texture or null, outlined], as each kind needs its own next pass
+var _flash_materials := {}
 var _flash_tween: Tween
 
 ## Covers every mesh under the character in color, then fades it out over duration.
 ## Everything visible flashes: the model, and later anything attached to it such as equipped items.
 ## Uses material_overlay, so the meshes' own (often shared) materials are never changed
 func flash(duration: float = 0.2, color: Color = Color.WHITE) -> void:
-	if _flash_material == null:
-		_flash_material = StandardMaterial3D.new()
-		_flash_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		_flash_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		# Drawn after everything else that is transparent. Without it a model whose own material
-		# is sorted as transparent (the ghost's alpha antialiasing) is drawn over its flash
-		_flash_material.render_priority = Material.RENDER_PRIORITY_MAX
-	_flash_material.albedo_color = color
-	# The outline (CharacterOutline) is drawn after the flash, so it stays during a hit
-	_flash_material.next_pass = CharacterOutline.overlay_for(_any_outlined_mesh())
 	# Looked up on every hit, so meshes added or freed since the last one are included
 	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
 		# Particles of a condition, such as a bleed, would turn into solid squares
 		if mesh is GPUParticles3D or mesh.has_meta(EFFECT_MESH):
 			continue
-		mesh.material_overlay = _flash_material
+		var material := _flash_material_for(mesh)
+		# The outline (CharacterOutline) is drawn after the flash, so it stays during a hit. Set
+		# on every hit, as the outline can be switched off in the settings
+		material.next_pass = CharacterOutline.overlay_for(mesh)
+		mesh.material_overlay = material
 	# A new hit restarts the fade. Tweens follow the time scale, so it waits out the hit stop
 	if _flash_tween:
 		_flash_tween.kill()
+	_set_flash_color(color)
 	_flash_tween = create_tween()
-	_flash_tween.tween_property(_flash_material, "albedo_color:a", 0.0, duration)
+	_flash_tween.tween_method(func(alpha: float) -> void:
+		_set_flash_color(Color(color, alpha)), color.a, 0.0, duration)
 	_flash_tween.tween_callback(_clear_flash)
+
+func _flash_material_for(mesh: GeometryInstance3D) -> Material:
+	var cutout := CharacterOutline.cutout_of(mesh)
+	var key := [cutout[0], mesh.has_meta(CharacterOutline.OUTLINED)]
+	if not _flash_materials.has(key):
+		var material: Material
+		if cutout[0] == null:
+			var plain := StandardMaterial3D.new()
+			plain.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			plain.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			material = plain
+		else:
+			var cut := ShaderMaterial.new()
+			cut.shader = FLASH_CUTOUT_SHADER
+			cut.set_shader_parameter(&"alpha_texture", cutout[0])
+			cut.set_shader_parameter(&"alpha_cut", cutout[1])
+			material = cut
+		# Drawn after everything else that is transparent. Without it a model whose own material
+		# is sorted as transparent (the ghost's alpha antialiasing) is drawn over its flash
+		material.render_priority = Material.RENDER_PRIORITY_MAX
+		_flash_materials[key] = material
+	return _flash_materials[key]
+
+func _set_flash_color(color: Color) -> void:
+	for material: Material in _flash_materials.values():
+		if material is StandardMaterial3D:
+			(material as StandardMaterial3D).albedo_color = color
+		else:
+			(material as ShaderMaterial).set_shader_parameter(&"flash_color", color)
 
 ## The middle of the character's model: the bounds of its visible meshes, in world space. Labels
 ## such as damage numbers are not meshes, so they do not count. The character's origin if it has
@@ -136,11 +167,5 @@ func get_visual_center() -> Vector3:
 
 func _clear_flash() -> void:
 	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):
-		if mesh.material_overlay == _flash_material:
+		if mesh.material_overlay != null and mesh.material_overlay in _flash_materials.values():
 			mesh.material_overlay = CharacterOutline.overlay_for(mesh)
-
-func _any_outlined_mesh() -> GeometryInstance3D:
-	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
-		if mesh.has_meta(CharacterOutline.OUTLINED):
-			return mesh
-	return null

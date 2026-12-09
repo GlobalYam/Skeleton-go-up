@@ -83,6 +83,15 @@ block, and different at every window size and aspect ratio, until 2026-12-09. Me
 worn items or a new room's enemies, are found as they enter the tree. `Character.flash()` draws the
 outline after its flash and puts it back when the flash ends.
 
+Meshes that cut holes by alpha, such as the tuft cards on the knight helmets (`Gear_Master.gdshader`,
+alpha cut 0.3), get `character_outline_cutout.gdshader` and `flash_cutout.gdshader` instead:
+the same outline and flash, but reading the mesh's own texture and leaving out the pixels it
+leaves out, so a card is not drawn as a solid black or white rectangle. `CharacterOutline.cutout_of()`
+finds them: a ShaderMaterial with `ALPHA` in its code and an `albedo_texture` parameter, or a
+StandardMaterial3D with alpha scissor or hash. One material per texture; every other mesh keeps
+the plain shaders. A character's flash materials are kept per kind of mesh (texture, outlined or
+not), as each needs its own outline as next pass.
+
 It is the "Character Outlines" checkbox in the settings (Graphics), saved as `outlines` in
 `user://settings.cfg` and on by default: `SettingsManager.outlines_changed` turns `enabled` on the
 node on and off live. On the node: `color` and `width` (in game pixels). On sharp,
