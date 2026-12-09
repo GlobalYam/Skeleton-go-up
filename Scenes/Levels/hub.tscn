@@ -786,6 +786,14 @@ area_radius = 1.5
 area_randomness = 0.0
 tint = Color(1, 1, 1, 1)
 
+[node name="ShopRing-BoxShine" parent="ShopTableShine" unique_id=1871638281 instance=ExtResource("43_sparkle")]
+transform = Transform3D(0.47077197, 0, 0, 0, 0.52373075, 0, 0, 0, 0.2831607, 3.5124464, 0.39389062, 0.7848835)
+amount = 8
+lifetime = 0.9
+area_radius = 1.5
+area_randomness = 0.0
+tint = Color(1, 1, 1, 1)
+
 [node name="WeaponRackShine" parent="." unique_id=908954643 instance=ExtResource("43_sparkle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 2.4, -17.6)
 amount = 6

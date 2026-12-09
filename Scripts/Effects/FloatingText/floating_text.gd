@@ -186,7 +186,8 @@ func _update(delta: float) -> void:
 	visible = true
 	# Whole screen pixels, so the font's pixels line up with the screen's
 	var per_screen := _screen_per_canvas()
-	var at := cam.unproject_position(_anchor) + _offset + stack_offset + jitter
+	var bob := Vector2(0.0, -sin(age * s.bob_speed * TAU) * s.bob_amplitude)
+	var at := cam.unproject_position(_anchor) + _offset + stack_offset + jitter + bob
 	position = (at * per_screen).round() / per_screen
 
 	# Scale, squash and tilt

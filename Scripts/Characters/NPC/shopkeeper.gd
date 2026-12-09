@@ -14,18 +14,7 @@ var game_ui: GameUI
 @export var stock_every_item := false
 @export var default_price := 5
 
-var dialogue_options: Array = [
-	"Who are you?",
-	"I am Mr. Bones, i will eat your bones!", 
-	"Welcome to the bread bank
-	we sell bread, we sell loafs
-	we got bread on deck, bread on the floor",
-	"I am the leader of the notorious Boneless Gang.",
-	"It's dangerous to go alone! 
-	Take this.",
-	"Idk what to say man,
-	i have been stuck here for 6000 years"
-]
+@onready var speech: SpeechComponent = get_node_or_null("Speech") as SpeechComponent
 
 func _ready() -> void:
 	if stock_every_item:
@@ -80,5 +69,6 @@ func on_interact() -> void:
 			animations.wave_when_closed(game_ui)
 		return
 
-	game_ui.dialogue_label_text(dialogue_options.pick_random())
-	game_ui.show_dialogue_box()
+	# Nothing to sell: a line from its SpeechComponent's on_interact list
+	if speech != null:
+		speech.speak(&"interact")

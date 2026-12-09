@@ -97,7 +97,8 @@ panel's layout with its own script) through `GameUI.show_weapon_rack()`.
 
 - The weapons and their unlock prices are a `ShopStock`,
   `Resources/Shop/hub_weapon_rack.tres`: Sword, Mace, Dagger, Halberd and Ghetto
-  Bludgeon (25 cash each), plus the Broken Sword (10 cash). Stock counts are not
+  Bludgeon (25 cash each), plus the Broken Sword (10 cash). These are base prices: each weapon
+  unlocked doubles the next price (`WeaponRack.price_growth`, see dialogue.md). Stock counts are not
   used. A new weapon is one more entry.
 - A locked weapon shows **Unlock: N cash**. Pressing it spends the cash, unlocks it
   for good and holds it. An unlocked weapon shows **Equip** (free) or **Equipped**.

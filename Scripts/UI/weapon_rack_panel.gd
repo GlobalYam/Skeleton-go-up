@@ -61,7 +61,7 @@ func _add_weapon_button(entry: ShopStockEntry) -> void:
 	elif player != null and player.is_weapon_unlocked(weapon.id):
 		state = "Equip"
 	else:
-		state = "Unlock: %d cash" % maxi(1, entry.price)
+		state = "Unlock: %d cash" % rack.price_of(entry, player)
 	var button := _make_button("%s\n%s" % [weapon.item_name, state])
 	button.disabled = held
 	button.pressed.connect(_on_weapon_pressed.bind(entry))
@@ -113,7 +113,7 @@ func _on_weapon_pressed(entry: ShopStockEntry) -> void:
 		return
 	var weapon := entry.item as WeaponItemData
 	if not player.is_weapon_unlocked(weapon.id):
-		var cost := maxi(1, entry.price)
+		var cost := rack.price_of(entry, player)
 		if not player.spend_cash(cost):
 			status_label.text = "Not enough cash."
 			return

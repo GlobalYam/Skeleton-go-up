@@ -75,15 +75,16 @@ func spawn_number(value: int, at: Node3D, style := FloatingText.Style.DAMAGE) ->
 
 ## A short line said by a character: over their head (the bark style's world_offset), following
 ## them, letters hopping in one by one. A new line replaces the speaker's last one. If the speaker
-## is freed, the line stays where they were and fades
-func say(text: String, speaker: Node3D) -> FloatingText:
+## is freed, the line stays where they were and fades. min_time: seconds it stays at least (0: as
+## long as the text needs to be read)
+func say(text: String, speaker: Node3D, min_time := 0.0) -> FloatingText:
 	if speaker == null or not speaker.is_inside_tree():
 		return null
 	var id := speaker.get_instance_id()
 	if _barks.has(id):
 		_release(_barks[id])
 	var s: FloatingTextStyle = STYLES[FloatingText.Style.BARK]
-	var life := clampf(1.0 + 0.055 * text.length(), 1.4, 4.0)
+	var life := maxf(clampf(1.0 + 0.055 * text.length(), 1.4, 4.0), min_time)
 	var n := _take()
 	n.setup(text, s, speaker.global_position + s.world_offset, speaker, 1.0, life)
 	n.merge_key = "bark:%d" % id

@@ -51,6 +51,10 @@ extends Resource
 @export var shake_time := 0.15
 ## Barks: where the text sits above the speaker's origin, in metres
 @export var world_offset := Vector3.ZERO
+## A slow up-down float while the text lingers, canvas units each way. 0: none
+@export var bob_amplitude := 0.0
+## Up-down floats per second
+@export var bob_speed := 0.5
 
 @export_group("Exit")
 ## Seconds at the end in which it shrinks and fades

@@ -55,6 +55,8 @@ document.
     rings planned for later.
 13. **[Developer notes](kaspers-notes.md)** — the original working notes,
     preserved and checked against the current tree.
+14. **[Dialogue](dialogue.md)** — shopkeeper speech: where the lines are and how
+    to edit them, the speech component, the ring keeper's tips and the ring box.
 
 ## Content and implementation guides
 

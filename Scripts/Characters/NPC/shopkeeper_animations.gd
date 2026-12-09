@@ -8,6 +8,13 @@ extends Node
 ## hold the blend times, set by the artists. This only travels to a state; the tree blends there
 ## and back to idle by itself
 
+## When the arrival invite plays (the player arrived in the hub)
+signal arrived
+## When an invite (taunt) animation plays
+signal invited
+## When the goodbye wave plays
+signal waved
+
 ## The model's AnimationTree. Empty: the first AnimationTree under the parent
 @export var animation_tree: AnimationTree
 ## The invite when the player arrives in the hub
@@ -45,7 +52,8 @@ func _ready() -> void:
 func _on_invite_timer() -> void:
 	if not _arrived:
 		_arrived = true
-		_travel_from_idle(arrival_animation)
+		if _travel_from_idle(arrival_animation):
+			arrived.emit()
 	else:
 		invite()
 	_invite_timer.start(randf_range(invite_every_min, invite_every_max))
@@ -57,6 +65,7 @@ func invite() -> void:
 		return
 	if _travel_from_idle(invite_animations[_next_invite % invite_animations.size()]):
 		_next_invite += 1
+		invited.emit()
 
 func _travel_from_idle(state: StringName) -> bool:
 	var playback := _playback()
@@ -70,6 +79,7 @@ func wave_goodbye() -> void:
 	var playback := _playback()
 	if playback != null:
 		playback.travel(goodbye_animation)
+		waved.emit()
 
 ## Call right after opening the shop: the next panel to close is the shop, and then it waves
 func wave_when_closed(game_ui: GameUI) -> void:

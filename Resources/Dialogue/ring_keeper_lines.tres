@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SpeechLines" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Resources/speech_lines.gd" id="1_lines"]
+
+[resource]
+script = ExtResource("1_lines")
+greetings = Array[String](["Come, Come, See My wares!"])
+on_interact = Array[String](["Gold grants power, power grants gold, feed the cycle!"])
+taunts = Array[String]([])
+goodbyes = Array[String]([])

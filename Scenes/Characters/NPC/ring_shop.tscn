@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://ccsc257e0oilm" path="res://Scenes/Components/interact_component.tscn" id="3_interact"]
 [ext_resource type="Script" path="res://Scripts/Characters/NPC/shopkeeper_animations.gd" id="9_shopanim"]
 [ext_resource type="Script" path="res://Scripts/Characters/NPC/head_look_at.gd" id="10_headlook"]
+[ext_resource type="Script" path="res://Scripts/Components/speech_component.gd" id="sp_ring"]
+[ext_resource type="Resource" path="res://Resources/Dialogue/ring_keeper_lines.tres" id="lines_ring"]
+[ext_resource type="AudioStream" uid="uid://dkxtebn826lx6" path="res://Assets/Audio/coins_1.wav" id="voice_ring"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.27294922
@@ -31,3 +34,8 @@ script = ExtResource("9_shopanim")
 
 [node name="HeadLookAt" type="Node" parent="."]
 script = ExtResource("10_headlook")
+
+[node name="Speech" type="Node" parent="."]
+script = ExtResource("sp_ring")
+lines = ExtResource("lines_ring")
+voice = ExtResource("voice_ring")
