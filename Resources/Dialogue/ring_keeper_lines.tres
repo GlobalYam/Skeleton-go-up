@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="SpeechLines" format=3]
+[gd_resource type="Resource" script_class="SpeechLines" format=3 uid="uid://c12d21v24wl0n"]
 
-[ext_resource type="Script" path="res://Scripts/Resources/speech_lines.gd" id="1_lines"]
+[ext_resource type="Script" uid="uid://bfetcb752fw8l" path="res://Scripts/Resources/speech_lines.gd" id="1_lines"]
 
 [resource]
 script = ExtResource("1_lines")
-greetings = Array[String](["Come, Come, See My wares!"])
-on_interact = Array[String](["Gold grants power, power grants gold, feed the cycle!"])
-taunts = Array[String]([])
-goodbyes = Array[String]([])
+greetings = Array[String](["Come, Come, See My wares!", "Welcome back, bony one!", "Back already?", "Couldn't wait to see me again?", "Oh! You're back!", "I assume your revival was... successful?"])
+on_interact = Array[String](["Gold grants power, power grants gold, feed the cycle!", "Pay attention!", "...", "The ducks... The ducks, the ducks...", "Two... four... eight... No, wait, I forgot that by the tree... twenty.", "Hmm...", "Mhmm...", "I could sell you these... but I won't.", "You must be wondering what I do with all this gold... Well, keep wondering!", "I'll keep your rings safe, should you leave them with me.", "My... little birds sometimes bring a few of your treasures back.", "You don't happen to know how many bones you have?", "Where's your jaw?", "I really don't know how you function.", "What? The rings are over there.", "I'll brew you some water after this.", "The dungeon is ever-changing."])
+taunts = Array[String](["I have shiny things... if you have the coin.", "Perhaps you could spend your money on a little something?", "Your coins will be well spent!", "Don't make me drag you over here!"])
+goodbyes = Array[String](["Don't die out there! There's a lot at stake.", "I bid thee farewell...", "See you soon?", "Got what you need?", "Gawk at my wares anytime!", "Consider yourself dismissed.", "Need more fingers for all these rings?", "Keep an eye out for more shiny coins!"])

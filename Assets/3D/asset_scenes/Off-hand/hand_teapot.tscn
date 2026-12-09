@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bkx1gcges5acv"]
+
+[ext_resource type="PackedScene" uid="uid://dthv6exblqkd5" path="res://Assets/3D/import/Gear/OffHand/teapot.glb" id="1_2gjso"]
+[ext_resource type="Shader" uid="uid://tp3p40tyslu6" path="res://Assets/Materials/shaders/Gear_Master.gdshader" id="2_e1qhx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e07im"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_e1qhx")
+
+[node name="teapot" unique_id=1946509387 instance=ExtResource("1_2gjso")]
+
+[node name="Teapot001" parent="." index="0" unique_id=1344893662]
+material_override = SubResource("ShaderMaterial_e07im")
