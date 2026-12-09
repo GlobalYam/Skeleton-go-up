@@ -7,22 +7,20 @@
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_fevsc"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_w3l25"]
 
-[sub_resource type="Resource" id="Roll_attack_velocity"]
+[sub_resource type="Resource" id="Resource_h3yuy"]
 script = ExtResource("4_p8ntc")
 stat = &"strength"
-min_value = 0.5
-max_value = 4.0
-step = 0.5
+max_value = 5.0
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_81518"]
 script = ExtResource("6_w3l25")
 max_health = 0.0
 move_speed = 0.0
 attack = 0.0
-strength = 0.0
+strength = 1.0
 damage_percent = 0.0
 attack_speed = 0.0
-attack_velocity = 0.0
+attack_velocity = 2.0
 attack_size = 0.0
 defence = 0.0
 crit_chance = 0.0
@@ -43,6 +41,6 @@ item_name = "Scythian hat"
 description = "\"Peasent\""
 model = ExtResource("2_h3yuy")
 icon = ExtResource("1_h3yuy")
-strategies = Array[ExtResource("5_fevsc")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_fevsc")]([SubResource("Resource_81518")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
-stat_rolls = Array[ExtResource("4_p8ntc")]([SubResource("Roll_attack_velocity")])
+stat_rolls = Array[ExtResource("4_p8ntc")]([SubResource("Resource_h3yuy")])

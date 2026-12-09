@@ -9,6 +9,8 @@ var data: ConditionData
 var elapsed := 0.0
 ## Seconds it lasts in all, extended ones included
 var duration := 0.0
+## Seconds it lasts when it starts over, set by whatever gave it
+var base_duration := 0.0
 ## Ticks done so far
 var ticks := 0
 ## Whether it has been taken off its holder
@@ -19,16 +21,18 @@ var visual: Node3D
 # Read through get_applier(): it may be gone
 var _applier: Character
 
-func _init(from: ConditionData, applier: Character = null) -> void:
+## length: seconds it lasts, below 0 for the data's own duration
+func _init(from: ConditionData, applier: Character = null, length := -1.0) -> void:
 	data = from
 	_applier = applier
+	base_duration = data.duration if length < 0.0 else length
 	restart()
 
-## Starts the time over from the beginning. Nothing is carried over
+## Starts the time over from the beginning, lasting base_duration. Nothing is carried over
 func restart() -> void:
 	elapsed = 0.0
 	ticks = 0
-	duration = maxf(data.duration, ConditionData.MIN_DURATION)
+	duration = maxf(base_duration, ConditionData.MIN_DURATION)
 
 ## The character that applied it, null if it is gone. A condition outlives its applier
 func get_applier() -> Character:

@@ -6,6 +6,10 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_wy866"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_3fy2k"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_47fru"]
+[ext_resource type="Resource" uid="uid://k04cdlg6yflb" path="res://Resources/Conditions/whimsy.tres" id="7_47fru"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="10_g43et"]
+[ext_resource type="Script" uid="uid://dqlwll47lfbxg" path="res://Scripts/Strategies/dash_cooldown_strategy.gd" id="11_kr1ig"]
+[ext_resource type="Script" uid="uid://8nqax0viuerm" path="res://Scripts/Strategies/spin_dash_strategy.gd" id="12_spin"]
 
 [sub_resource type="Resource" id="Resource_i74hi"]
 script = ExtResource("4_wy866")
@@ -29,6 +33,7 @@ max_health = 0.0
 move_speed = 2.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -38,9 +43,22 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_lkw10"]
+script = ExtResource("12_spin")
+
+[sub_resource type="Resource" id="Resource_k2rct"]
+script = ExtResource("10_g43et")
+trigger = 3
+condition = ExtResource("7_47fru")
+
+[sub_resource type="Resource" id="Resource_a4yv7"]
+script = ExtResource("11_kr1ig")
+multiplier = 0.75
 
 [resource]
 script = ExtResource("3_snnn1")
@@ -48,9 +66,12 @@ equipment_slot_type = 2
 id = "25"
 item_name = "Childhood Joy"
 description = "\"Full of whimsy and wonder\""
+effects = "[color=red]On-dash[/color]: Gain \"Whimsy\" for 5 seconds.
+[color=red]When-worn[/color]: Your dash spins you like a propeller.
+[color=red]When-worn[/color]: 25% shorter dash cooldown."
 model = ExtResource("2_87caf")
 icon = ExtResource("1_b6oxm")
-strategies = Array[ExtResource("5_3fy2k")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_3fy2k")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_k2rct"), SubResource("Resource_a4yv7"), SubResource("Resource_lkw10")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
 stat_rolls = Array[ExtResource("4_wy866")]([SubResource("Resource_i74hi"), SubResource("Resource_snnn1")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

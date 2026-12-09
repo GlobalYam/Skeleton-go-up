@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_n4pmn"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_aa22w"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_jm7kn"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_n4pmn"]
+[ext_resource type="Script" uid="uid://spvembspjo7h" path="res://Scripts/Conditions/count_down_conditions_effect.gd" id="8_aa22w"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_jm7kn"]
 
 [sub_resource type="Resource" id="Resource_4xxe7"]
 script = ExtResource("4_n4pmn")
@@ -21,6 +24,7 @@ max_health = 0.0
 move_speed = 0.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -30,9 +34,19 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_8waf8"]
+script = ExtResource("8_aa22w")
+seconds = 1.0
+
+[sub_resource type="Resource" id="Resource_amqd7"]
+script = ExtResource("9_jm7kn")
+trigger = 4
+effects = Array[ExtResource("7_n4pmn")]([SubResource("Resource_8waf8")])
 
 [resource]
 script = ExtResource("3_b53yi")
@@ -40,9 +54,10 @@ equipment_slot_type = 3
 id = "33"
 item_name = "Plain Shirt"
 description = "\"Maybe its time to get a new shirt\""
+effects = "[color=red]On-hurt[/color]: Count down all your conditions by 1 second."
 model = ExtResource("2_vrhjb")
 icon = ExtResource("1_vrhjb")
-strategies = Array[ExtResource("5_aa22w")]([SubResource("StatBonusStrategy_stats"), null])
+strategies = Array[ExtResource("5_aa22w")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_amqd7")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
 stat_rolls = Array[ExtResource("4_n4pmn")]([SubResource("Resource_4xxe7")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

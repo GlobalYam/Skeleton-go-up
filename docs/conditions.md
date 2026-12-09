@@ -8,11 +8,14 @@ that make timers run faster or longer.
 | File | Job |
 | --- | --- |
 | `Scripts/Resources/condition_data.gd` | `ConditionData`: what a condition is. Shared, keeps no state |
+| `Scripts/Conditions/condition_text.gd` | `ConditionText`: finds conditions by name in `Resources/Conditions/` and adds their definitions under item text |
 | `Scripts/Conditions/condition.gd` | `Condition`: one running on one character |
 | `Scripts/Components/condition_component.gd` | `ConditionComponent`: a character's list. Added by `Character` the first time it is needed, so no scene has one |
 | `Scripts/Conditions/*_effect.gd` | `ConditionEffect`s: what a tick or an expiry does |
-| `Scripts/Strategies/on_hit_condition_strategy.gd` | Applies a condition on hit, by `chance`, to the attacker or the target |
+| `Scripts/Strategies/trigger_effect_strategy.gd` | `TriggerEffectStrategy`: on a trigger (see [Triggers](#triggers)), by `chance`, gives a condition to the holder or the other one involved, and runs effects on the holder |
+| `Scripts/Strategies/on_hit_condition_strategy.gd` | The older on-hit-only form, still used by the Ghetto Bludgeon's weapon |
 | `Scripts/Strategies/keep_condition_strategy.gd` | Gives the holder a condition and keeps it going |
+| `Scripts/Strategies/take_crits_strategy.gd` | Held by a condition: every attack hit the holder takes is a critical hit ("Vulnerable") |
 
 ## ConditionData
 
@@ -56,6 +59,31 @@ Death ends everything without `on_expire`. A room change keeps conditions; retur
 to the hub makes a new player without any. A condition outlives whoever applied it
 (`Condition.get_applier()` is then null).
 
+## Triggers
+
+`TriggerEffectStrategy.trigger` (built 2026-12-09):
+
+| Trigger | When | `apply_to_target` gives the condition to |
+| --- | --- | --- |
+| `ON_HIT` | Every body an attack of the holder hits | The one hit |
+| `ON_CRIT` | Every critical hit | The one hit |
+| `ON_ATTACK` | Every attack the holder's weapon spawns | Nobody (holder only) |
+| `ON_DASH` | Every dash the player starts (`PlayerDash.enter`) | Nobody |
+| `ON_HURT` | Every hit the holder takes that does not kill it (`HealthComponent.take_damage`), bleeds included | Who dealt it |
+| `ON_CASH` | Every coin the player gains (`Player.add_cash`), once per cash | Nobody |
+| `ON_KILL` | Every character the holder kills, bleeds included (`HealthComponent.take_damage`, before `died`, so the one killed still has its conditions) | The one killed |
+
+`effects_on_other` run on the other one involved (the Blade of Dark-Rites counts the target's
+"Curse" down). **Only if:** `only_if` fires the strategy only when the holder (or, with
+`only_if_on_other`, the other one) has a condition of that name; `only_if_missing` only when it
+doesn't. Two strategies with the same check, one of them missing, make an if/else; put the one
+without `only_if_missing` first, since the check runs before each gives its condition.
+
+Hits, crits and attacks run through the attack's strategies; dash, hurt and cash call
+`Character.fire_trigger(trigger, other, times)`, which runs every matching strategy the
+character holds. The effects run with no condition of their own (`condition` is null in
+`run()`), so an effect must not need one; `ApplyConditionEffect` then credits the holder.
+
 ## Effects
 
 | Effect | What it does |
@@ -64,7 +92,18 @@ to the hub makes a new player without any. A condition outlives whoever applied 
 | `SpawnAttackEffect` | Spawns an [attack](combat.md#the-attack-node) round it, which stays there unless `inherit_velocity` is on. No strategies, no crits, no stagger, no props by default |
 | `DamageAreaEffect` | On a player holder, damages every enemy (and `aura_target` prop) in a radius directly, without an attack; on an enemy holder it damages the player instead. Ignores height and walls |
 | `ApplyConditionEffect` | Applies another condition to it |
-| `CountDownConditionsEffect`, `ExtendConditionsEffect` | See [Time](#time) |
+| `CountDownConditionsEffect`, `ExtendConditionsEffect` | See [Time](#time). The count down can be limited to one condition's name (`only`), such as the Shorts' "Speedy" |
+| `HealEffect` | Heals the holder by `amount` |
+
+`ConditionData.on_death` runs when the holder dies while it has the condition, once per name
+however many stacks (Curse). `SpawnAttackEffect.from_applier` makes the attack the applier's, so a
+dying enemy's wave hits the other enemies; `hits_give_condition` gives what it hits the condition
+that spawned it.
+
+`SpawnAttackEffect` can also add a percent of one of the holder's stats to its damage
+(`damage_stat`, `damage_stat_percent`: the Fire Beanie's 10% of move speed), fly in a random
+direction at `speed` (the Pirate hat's slash), and carry attack `strategies` (the Pirate shoes'
+`CashOnHitStrategy`). It crits only on a target that takes crits.
 
 Auras and pulses also hit props in the `aura_target` group: the training dummy, not
 pots.
@@ -78,23 +117,65 @@ compiling.
 
 ## In use
 
-Conditions shared by several items are files in `Resources/Conditions/`.
+Every named condition is one file in `Resources/Conditions/`, shared by every item that uses it:
+what it does, its `description` and its default `duration` are all there. An item that wants a
+different length sets `duration` on its `TriggerEffectStrategy` (or `ApplyConditionEffect`); 0
+keeps the condition's own. A refresh starts the condition over at the new length, or at the time
+it has left if that is longer. Keep one file per name: two files with the same `condition_name`
+still count as the same condition, but the text lookup warns and uses the first.
 
-| Item | Condition |
-| --- | --- |
-| Ghetto Bludgeon | **Bleed** (`bleed.tres`) on 25% of hits, 5 s, 1 damage every second (4 in all), stacks. Always crits bleeding enemies (`ConditionCritStrategy`) |
-| Stinky Shirt | **Stink aura**, 0.5 s, kept going. Expiring spawns an 8 m pulse for 1 damage |
-| Stinky Shirt (cloud) | **Stink cloud**, 0.25 s, kept going. The old aura, for comparing: 1 damage to every enemy within 4 m |
-| Skirt | **Twirling**, 5 s, attack speed, stacks |
-| Shorts | **Shorts speed**, 5 s, move speed, stacks |
-| Boots | **Slowed** on the enemy hit, 3 s, stacks |
-| Farmers hat | **Farmer crit**, 3 s, crit chance, stacks |
+| Condition | File | What it is | Items |
+| --- | --- | --- | --- |
+| **Bleed** | `bleed.tres` | 5 s, 1 damage every second, stacks | Ghetto Bludgeon (25% on hit; always crits bleeding enemies), Blade of Dark-Rites (target if you bleed, else you) |
+| **Rapid** | `rapid.tres` | 5 s, +3% attack speed, stacks | Skirt (on hit) |
+| **Speedy** | `speedy.tres` | 5 s, +1.5 move speed, stacks | Shorts (on hit; each dash counts every Speedy down by 5 s) |
+| **Soaked** | `soaked.tres` | 5 s, −2 move speed, stacks | Boots (target, on hit) |
+| **Frost** | `frost.tres` | 2 s, −1 move speed, refreshes | Trapper hat (target, on hit) |
+| **Vulnerable** | `vulnerable.tres` | 5 s, every hit taken crits, refreshes | Cowboy Belt (target, on hit), Fancy Shirt (self, on hurt) |
+| **Sluggish** | `sluggish.tres` | 2 s, −20% attack speed, stacks | Cowboy Belt (on attack) |
+| **Rush** | `rush.tres` | 5 s, +10 move speed and attack velocity, refreshes | Chainmail (5 s, on hurt), Sailor hat (1 s, on dash) |
+| **Heat** | `heat.tres` | 2 s, stacks; when it ends, a 6 m fire wave for 5 damage | Legwarmers (2 s) and Legwarmers 2 (5 s) on dash, Hoodie (2 s) on hurt |
+| **Curse** | `curse.tres` | 10 s, −5 move speed, stacks; when it ends, 3 damage to the holder; when the holder dies (also from that damage), a 6 m purple wave from the applier deals 1 damage to the holder's allies and curses them. Dark purple crackle smoke (`Scenes/Dynamics/curse_smoke.tscn`) | Blade of Dark-Rites counts it down 1 s per hit. Planned: Dark Tome, Grunge pants, Utility belt |
+| **Whimsy** | `whimsy.tres` | 5 s, does nothing, refreshes | Childhood Joy (on dash) |
+| **Crit-cultivation** | `crit_cultivation.tres` | 3 s, +5% crit chance, stacks | Farmers hat (on hit) |
+| **Stinky** | `stinky.tres` | 0.5 s, kept going; each expiry a 12 m pulse for 1 damage | Stinky Shirt |
+
+Items that use a trigger without a condition: Leather Armor (on crit, heal 1), Hard hat (on
+hurt, 10%: heal 5), Hard hat but blue (on hurt, 5%: heal 10), Plain Shirt (on hurt, count
+down all by 1 s), Fancy Shirt (on hit, count down all by 0.5 s), Newsboy hat (on dash, count
+down all by 0.5 s), Chestplate (on hurt, extend all by 0.5 s), Fire Beanie (on dash, flame
+burst), Pirate shoes (on dash, coin wave), Pirate hat (on cash, 5% per coin: a slash).
+
+The fire, flame and coin waves are placeholder looks: the aura sprite, tinted.
+
+### How item text describes them
+
+Every item's `effects` follows one format (2026-12-09), one line per trigger, naming each
+condition in quotes:
+
+```text
+[color=red]On-hit[/color]: Target gains "Soaked" for 5 seconds.
+```
+
+The definition is not written in the item. `ConditionText.with_definitions()`
+(`Scripts/Conditions/condition_text.gd`) adds one line per condition the text names, from the
+condition's file: `[Soaked: -2 move-speed. (Stacks)]`. The name comes from `condition_name`, the
+middle from `description`, and `(Stacks)` or `(Does not stack)` from `stacking`. The reward cards
+and the weapon rack show item text through it. The item tooltip and the equipment panel show no
+effects text at all yet.
+
+- Triggers, in red: `On-hit`, `On-crit`, `On-attack`, `On-dash`, `On-hurt`,
+  `On-gold-gained`, `On-kill`, and `When-worn` for anything always on.
+- A condition is named in quotes, exactly as its `condition_name`; write what it does in the
+  condition's `description` ("-2 move-speed."), never in the item.
+- Stat names in text are written with hyphens: move-speed, attack-speed,
+  attack-velocity, crit-chance. Stat bonuses and rolls are not written in the text: the
+  UI lists them.
 
 ## Planned, not built
 
-- **More triggers:** on-crit, on-hurt (`HealthComponent.hurt` already names the
-  attacker) and after-damage, for effects such as "if one hit deals X damage, count
-  all conditions down by N seconds". A bleed may set off on-hurt effects only.
+- **More triggers:** after-damage, for effects such as "if one hit deals X damage,
+  count all conditions down by N seconds".
 - **Showing conditions.** The player's are listed by name at the bottom of the
   screen, an enemy's as text above it. The text is its own timer in two colours: all
   red when it has just started, red on the left half and white on the right half way

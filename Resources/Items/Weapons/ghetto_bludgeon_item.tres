@@ -67,7 +67,8 @@ visual_profile = SubResource("Profile_hand")
 id = "ghetto_bludgeon"
 item_name = "Ghetto Bludgeon"
 description = "\"Homemade, with love and rusty nails\""
-effects = "On-hit: 25% chance to make the enemy bleed. Always crits bleeding enemies."
+effects = "[color=red]On-hit[/color]: 25% chance: target gains \"Bleed\" for 5 seconds.
+[color=red]When-worn[/color]: Hits on bleeding enemies are always critical."
 model = ExtResource("2_model")
 icon = ExtResource("3_icon")
 strategies = Array[ExtResource("4_re0kv")]([SubResource("Resource_5lc4j")])

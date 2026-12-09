@@ -239,6 +239,11 @@ or dead) and to Death on `died`, from any state.
 - The model faces the dash direction. `PlayerAnimation.set_dashing()` shows the
   streak (`dash_mesh_object` in `player_model.tscn`) and eases in the dash pose
   over `dash_blend_time`. `exit()` turns both off, also when the dash is cut short.
+- With a `SpinDashStrategy` (Childhood Joy) the dash looks like it did before
+  2026-11-30 instead: no streak or pose, the model spins round at `spin_speed`
+  (20 rad/s) and faces the dash direction again in `exit()`.
+- A `DashCooldownStrategy` changes the cooldown after move speed; every dash
+  fires the on-dash trigger (`TriggerEffectStrategy`).
 - At the end it calls `move()` and transitions to `Idle` or `Move`.
 - A `DashLengthStrategy` on the player can change the distance; a
   `DashDamageStrategy` makes the dash damage each enemy it overlaps once, using

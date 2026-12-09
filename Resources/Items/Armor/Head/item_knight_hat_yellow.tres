@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_whm6v"]
 script = ExtResource("stat_bonus_strategy")
 max_health = 0.0
 move_speed = 0.0
@@ -15,7 +15,7 @@ attack = 0.0
 strength = 0.0
 damage_percent = 0.0
 attack_speed = 10.0
-attack_velocity = 0.0
+attack_velocity = 5.0
 attack_size = 0.0
 defence = 0.0
 crit_chance = 5.0
@@ -36,6 +36,6 @@ item_name = "Yellow Knight Helmet"
 description = "\"For king and crypt\""
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("strategy")]([SubResource("Resource_whm6v")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
 enemy_allowed = false

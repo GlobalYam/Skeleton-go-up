@@ -6,19 +6,22 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_kjafx"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_b3g5o"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_2gubv"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_kjafx"]
+[ext_resource type="Script" uid="uid://ddjqiux0kwp10" path="res://Scripts/Conditions/heal_effect.gd" id="8_b3g5o"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_2gubv"]
 
-[sub_resource type="Resource" id="Resource_i74hi"]
+[sub_resource type="Resource" id="Resource_nn86v"]
 script = ExtResource("4_kjafx")
 min_value = 2.0
 max_value = 6.0
-metadata/_custom_type_script = "uid://wv63wty38srp"
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_6wwcw"]
 script = ExtResource("6_2gubv")
 max_health = 2.0
 move_speed = 0.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -28,9 +31,20 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_s2arx"]
+script = ExtResource("8_b3g5o")
+amount = 5.0
+
+[sub_resource type="Resource" id="Resource_5tkdg"]
+script = ExtResource("9_2gubv")
+trigger = 4
+chance = 0.1
+effects = Array[ExtResource("7_kjafx")]([SubResource("Resource_s2arx")])
 
 [resource]
 script = ExtResource("3_dmuvp")
@@ -38,9 +52,10 @@ equipment_slot_type = 2
 id = "37"
 item_name = "Hard hat"
 description = "\"Anti bonk hat\""
+effects = "[color=red]On-hurt[/color]: 10% chance to heal 5 health."
 model = ExtResource("2_2g48u")
 icon = ExtResource("1_2g48u")
-strategies = Array[ExtResource("5_b3g5o")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_b3g5o")]([SubResource("Resource_6wwcw"), SubResource("Resource_5tkdg")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
-stat_rolls = Array[ExtResource("4_kjafx")]([SubResource("Resource_i74hi")])
+stat_rolls = Array[ExtResource("4_kjafx")]([SubResource("Resource_nn86v")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

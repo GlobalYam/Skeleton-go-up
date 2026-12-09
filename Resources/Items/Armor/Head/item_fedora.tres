@@ -38,7 +38,7 @@ equipment_slot_type = 2
 id = "20"
 item_name = "Fedora"
 description = "\"Cool guys look the other way\""
-effects = "[color=red]On-attack[/color]: Your attacks fly out behind you. Aim the other way."
+effects = "Too good to be true? Crit +100%"
 model = ExtResource("3_model")
 icon = ExtResource("2_icon")
 strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("ReverseAttack")])

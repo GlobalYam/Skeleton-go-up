@@ -6,20 +6,29 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_fsjye"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_txbna"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_u0s35"]
+[ext_resource type="Resource" uid="uid://br0p7d4ba2r6w" path="res://Resources/Conditions/rush.tres" id="7_fsjye"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="8_txbna"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_u0s35"]
 
-[sub_resource type="Resource" id="Roll_attack_velocity"]
+[sub_resource type="Resource" id="Resource_krepk"]
 script = ExtResource("4_fsjye")
 stat = &"move_speed"
-min_value = 0.5
-max_value = 4.0
+min_value = -4.0
+max_value = -0.5
 step = 0.5
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_4tgx7"]
+script = ExtResource("4_fsjye")
+min_value = 2.0
+max_value = 5.0
+
+[sub_resource type="Resource" id="Resource_vq5l3"]
 script = ExtResource("6_u0s35")
-max_health = 0.0
-move_speed = 0.0
+max_health = 2.0
+move_speed = -4.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -29,9 +38,16 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_orer1"]
+script = ExtResource("9_u0s35")
+trigger = 3
+condition = ExtResource("7_fsjye")
+duration = 1.0
 
 [resource]
 script = ExtResource("3_2idl0")
@@ -39,8 +55,9 @@ equipment_slot_type = 2
 id = "40"
 item_name = "Sailor hat"
 description = "\"Boat man\""
+effects = "[color=red]On-dash[/color]: Gain \"Rush\" for 1 second."
 model = ExtResource("2_3kklb")
 icon = ExtResource("1_3kklb")
-strategies = Array[ExtResource("5_txbna")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_txbna")]([SubResource("Resource_vq5l3"), SubResource("Resource_orer1")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
-stat_rolls = Array[ExtResource("4_fsjye")]([SubResource("Roll_attack_velocity")])
+stat_rolls = Array[ExtResource("4_fsjye")]([SubResource("Resource_krepk"), SubResource("Resource_4tgx7")])

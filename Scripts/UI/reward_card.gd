@@ -78,7 +78,7 @@ func _on_unfocused() -> void:
 func _effects_text(source: InventoryItem) -> String:
 	var parts: PackedStringArray = []
 	if not source.data.effects.is_empty():
-		parts.append(source.data.effects)
+		parts.append(ConditionText.with_definitions(source.data.effects))
 	var stats := _stats_text(source)
 	if stats != "No Stat Bonuses.":
 		parts.append(stats)

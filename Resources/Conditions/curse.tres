@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3 uid="uid://bqet7jtn542lw"]
+
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="1_effect"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="2_condition"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="3_strategy"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="4_bonus"]
+[ext_resource type="Script" uid="uid://c855hxbb8kv58" path="res://Scripts/Conditions/damage_holder_effect.gd" id="5_damage"]
+[ext_resource type="Script" uid="uid://rk78eph2buum" path="res://Scripts/Conditions/spawn_attack_effect.gd" id="6_spawn"]
+[ext_resource type="SpriteFrames" uid="uid://cgrlddxt6tjxe" path="res://Resources/AttackSprites/damage_aura_frames.tres" id="7_frames"]
+[ext_resource type="PackedScene" uid="uid://cslvafwxsbhw0" path="res://Scenes/Dynamics/curse_smoke.tscn" id="8_smoke"]
+
+[sub_resource type="Resource" id="CurseSlow"]
+script = ExtResource("4_bonus")
+move_speed = -5.0
+
+[sub_resource type="Resource" id="CurseDamage"]
+script = ExtResource("5_damage")
+damage = 3.0
+
+[sub_resource type="Resource" id="CurseWave"]
+script = ExtResource("6_spawn")
+damage = 1.0
+size = Vector2(6, 6)
+from_applier = true
+hits_give_condition = true
+swing_frames = ExtResource("7_frames")
+tint = Color(0.45, 0.15, 0.6, 0.55)
+
+[resource]
+script = ExtResource("2_condition")
+condition_name = "Curse"
+description = "-5 move-speed. When it ends, take 3 damage. On death, a wave deals 1 damage to nearby allies and curses them."
+duration = 10.0
+strategies = Array[ExtResource("3_strategy")]([SubResource("CurseSlow")])
+on_expire = Array[ExtResource("1_effect")]([SubResource("CurseDamage")])
+on_death = Array[ExtResource("1_effect")]([SubResource("CurseWave")])
+visual = ExtResource("8_smoke")
+visual_fits_body = true

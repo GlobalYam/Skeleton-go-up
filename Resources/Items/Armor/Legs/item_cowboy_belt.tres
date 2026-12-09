@@ -6,6 +6,10 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_n5ugl"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_oahwc"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_pubok"]
+[ext_resource type="Resource" uid="uid://rhncnc4s0qfp" path="res://Resources/Conditions/vulnerable.tres" id="7_n5ugl"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="8_oahwc"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_pubok"]
+[ext_resource type="Resource" uid="uid://oqlb20l0rjko" path="res://Resources/Conditions/sluggish.tres" id="10_lr7vu"]
 
 [sub_resource type="Resource" id="Resource_nqwex"]
 script = ExtResource("4_n5ugl")
@@ -21,6 +25,7 @@ max_health = 0.0
 move_speed = 0.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -30,9 +35,20 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_67f4w"]
+script = ExtResource("9_pubok")
+condition = ExtResource("7_n5ugl")
+apply_to_target = true
+
+[sub_resource type="Resource" id="Resource_etxr0"]
+script = ExtResource("9_pubok")
+trigger = 2
+condition = ExtResource("10_lr7vu")
 
 [resource]
 script = ExtResource("3_whwqn")
@@ -40,9 +56,11 @@ equipment_slot_type = 4
 id = "2"
 item_name = "Cowboy Belt"
 description = "\"Yehaw\""
+effects = "[color=red]On-hit[/color]: Target gains \"Vulnerable\" for 5 seconds.
+[color=red]On-attack[/color]: Gain \"Sluggish\" for 2 seconds."
 model = ExtResource("2_i8fa8")
 icon = ExtResource("1_ajcnb")
-strategies = Array[ExtResource("5_oahwc")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_oahwc")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_67f4w"), SubResource("Resource_etxr0")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
 stat_rolls = Array[ExtResource("4_n5ugl")]([SubResource("Resource_nqwex")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_wdfes"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_ot1ip"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_e4oio"]
+[ext_resource type="Resource" uid="uid://br0p7d4ba2r6w" path="res://Resources/Conditions/rush.tres" id="7_wdfes"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="8_ot1ip"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_e4oio"]
 
 [sub_resource type="Resource" id="Resource_4xxe7"]
 script = ExtResource("4_wdfes")
@@ -28,6 +31,7 @@ max_health = 0.0
 move_speed = 0.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -37,9 +41,15 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_mfwpf"]
+script = ExtResource("9_e4oio")
+trigger = 4
+condition = ExtResource("7_wdfes")
 
 [resource]
 script = ExtResource("3_a7wgo")
@@ -47,9 +57,10 @@ equipment_slot_type = 3
 id = "32"
 item_name = "Chainmail"
 description = "Anti london armor"
+effects = "[color=red]On-hurt[/color]: Gain \"Rush\" for 5 seconds."
 model = ExtResource("2_tj3a6")
 icon = ExtResource("1_tj3a6")
-strategies = Array[ExtResource("5_ot1ip")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_ot1ip")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_mfwpf")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
 stat_rolls = Array[ExtResource("4_wdfes")]([SubResource("Resource_4xxe7"), SubResource("Resource_8waf8")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

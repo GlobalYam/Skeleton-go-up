@@ -32,6 +32,8 @@ var source: Character
 var inherit_velocity := true
 ## How much its hits count towards staggering the target, 0 never adds up to a stagger
 var stance_multiplier := 1.0
+## Added to how much every hit counts towards staggering, on top of its damage, see StanceDamageStrategy
+var stance_bonus := 0.0
 ## Whether it hits props, such as pots. They are on the same layer as enemies. Props in
 ## Prop.AURA_TARGET_GROUP are always hit
 var hits_props := true
@@ -176,6 +178,8 @@ func on_hit(target: Node3D) -> void:
 	var hit_crit_chance := crit_chance
 	for strategy in strategies:
 		hit_crit_chance = strategy.modify_crit_chance(self, target, hit_crit_chance)
+	if _takes_crits(target):
+		hit_crit_chance = 100.0
 	# 100 checked on its own: randf() can be exactly 1
 	if hit_crit_chance >= 100.0 or randf() * 100.0 < hit_crit_chance:
 		hit_damage *= 2
@@ -191,7 +195,15 @@ func on_hit(target: Node3D) -> void:
 	for strategy in strategies:
 		hit_damage = strategy.modify_hit_damage(self, target, hit_damage)
 	# Never below 0: a negative attack bonus (the Crown's -1) must not heal the target
-	health.take_damage(maxf(hit_damage, 0.0), hit_stance, get_source(), is_crit_hit)
+	health.take_damage(maxf(hit_damage, 0.0), hit_stance, get_source(), is_crit_hit, stance_bonus)
+
+# Whether the target holds a TakeCritsStrategy, such as from "Vulnerable"
+func _takes_crits(target: Node3D) -> bool:
+	var character := target as Character
+	if character == null or character.stats == null:
+		return false
+	return character.stats.get_strategies().any(
+		func(strategy: Strategy) -> bool: return strategy is TakeCritsStrategy)
 
 ## Removes the attack. Everything that ends an attack calls this, so effects for it (particles, a
 ## sound) go here. type says why it ended: "time", "wall" or "pierce"

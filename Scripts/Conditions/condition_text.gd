@@ -1,0 +1,55 @@
+class_name ConditionText
+extends RefCounted
+
+## Adds what a condition does under any text that names it in quotes: "Gain "Rush" for 5 seconds."
+## gets a line "[Rush: +10 move-speed and +10 attack-velocity. (Does not stack)]" after it.
+## The definitions come from the condition files in Resources/Conditions/ (ConditionData.description),
+## so the text on every item stays in step with the condition. See docs/conditions.md
+
+const FOLDER := "res://Resources/Conditions"
+
+static var _by_name: Dictionary = {}
+static var _loaded := false
+static var _quoted := RegEx.create_from_string("\"([^\"]+)\"")
+
+## The text with a definition line for every condition it names, each once, in the order named
+static func with_definitions(text: String) -> String:
+	var lines := PackedStringArray()
+	for data in named_in(text):
+		lines.append("[lb]%s[rb]" % data.get_definition())
+	if lines.is_empty():
+		return text
+	return text.strip_edges(false, true) + "\n" + "\n".join(lines)
+
+## Every condition the text names in quotes, each once
+static func named_in(text: String) -> Array[ConditionData]:
+	var found: Array[ConditionData] = []
+	for match in _quoted.search_all(text):
+		var data := find(match.get_string(1))
+		if data != null and not found.has(data):
+			found.append(data)
+	return found
+
+## The condition with that name, null if there is none
+static func find(condition_name: String) -> ConditionData:
+	if not _loaded:
+		_load()
+	return _by_name.get(condition_name)
+
+static func _load() -> void:
+	_loaded = true
+	var dir := DirAccess.open(FOLDER)
+	if dir == null:
+		push_warning("ConditionText: cannot open " + FOLDER)
+		return
+	for entry in dir.get_files():
+		entry = entry.trim_suffix(".remap")
+		if entry.get_extension() != "tres":
+			continue
+		var data := load(FOLDER.path_join(entry)) as ConditionData
+		if data == null or data.condition_name.is_empty():
+			continue
+		if _by_name.has(data.condition_name):
+			push_warning("ConditionText: two conditions are called %s" % data.condition_name)
+			continue
+		_by_name[data.condition_name] = data

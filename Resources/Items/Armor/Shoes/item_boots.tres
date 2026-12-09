@@ -5,13 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://dtojyjl7enxpo" path="res://Assets/2D/UI/ItemIcons/shoes2.PNG" id="2_icon"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_07wy6"]
 [ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_pg6be"]
-[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="buff_data"]
-[ext_resource type="Script" uid="uid://bxcysoj2alf76" path="res://Scripts/Strategies/on_hit_condition_strategy.gd" id="on_hit_buff"]
+[ext_resource type="Resource" uid="uid://cx46db0a4chto" path="res://Resources/Conditions/soaked.tres" id="7_tb302"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_pg6be"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus_strategy"]
-[ext_resource type="Script" uid="uid://ddjcvm5v38o45" path="res://Scripts/Strategies/stat_multiply_strategy.gd" id="stat_multiply"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_qqm0g"]
 script = ExtResource("stat_bonus_strategy")
 max_health = 2.0
 move_speed = -1.0
@@ -32,19 +31,9 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
-[sub_resource type="Resource" id="Slow_move_speed"]
-script = ExtResource("stat_multiply")
-multiplier = 0.9
-
-[sub_resource type="Resource" id="Slow_buff"]
-script = ExtResource("buff_data")
-condition_name = "Slowed"
-duration = 3.0
-strategies = Array[ExtResource("strategy")]([SubResource("Slow_move_speed")])
-
-[sub_resource type="Resource" id="OnHitSlow"]
-script = ExtResource("on_hit_buff")
-condition = SubResource("Slow_buff")
+[sub_resource type="Resource" id="Resource_nr8ws"]
+script = ExtResource("9_pg6be")
+condition = ExtResource("7_tb302")
 apply_to_target = true
 
 [resource]
@@ -53,9 +42,9 @@ equipment_slot_type = 5
 id = "12"
 item_name = "Boots"
 description = "\"These boots were NOT made for walking\""
-effects = "[color=red]On-hit[/color]: Slows the enemy hit by 10% for 3 seconds. Stacks with every hit. You move a little slower."
+effects = "[color=red]On-hit[/color]: Target gains \"Soaked\" for 5 seconds."
 model = ExtResource("2_07wy6")
 icon = ExtResource("2_icon")
-strategies = Array[ExtResource("strategy")]([SubResource("StatBonusStrategy_stats"), SubResource("OnHitSlow")])
+strategies = Array[ExtResource("strategy")]([SubResource("Resource_qqm0g"), SubResource("Resource_nr8ws")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

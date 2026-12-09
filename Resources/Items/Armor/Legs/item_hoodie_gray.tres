@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_x2fs4"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_psvy6"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_s5dro"]
+[ext_resource type="Resource" uid="uid://dswq6baif8yh8" path="res://Resources/Conditions/heat.tres" id="7_x2fs4"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="8_psvy6"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_s5dro"]
 
 [sub_resource type="Resource" id="Resource_nqwex"]
 script = ExtResource("4_x2fs4")
@@ -36,15 +39,21 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="Resource_ktsqw"]
+script = ExtResource("9_s5dro")
+trigger = 4
+condition = ExtResource("7_x2fs4")
+
 [resource]
 script = ExtResource("3_6tpjc")
 equipment_slot_type = 4
 id = "66"
 item_name = "Hoodie"
 description = "\"Too hot for me\""
+effects = "[color=red]On-hurt[/color]: Gain \"Heat\" for 2 seconds."
 model = ExtResource("2_lklqm")
 icon = ExtResource("1_lklqm")
-strategies = Array[ExtResource("5_psvy6")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_psvy6")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_ktsqw")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
 stat_rolls = Array[ExtResource("4_x2fs4")]([SubResource("Resource_nqwex")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

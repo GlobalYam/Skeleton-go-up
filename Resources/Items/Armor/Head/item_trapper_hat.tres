@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_xm8tw"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_3d6pf"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_af81n"]
+[ext_resource type="Resource" uid="uid://bxmrr4t4lq66l" path="res://Resources/Conditions/frost.tres" id="7_xm8tw"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="8_3d6pf"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="9_af81n"]
 
 [sub_resource type="Resource" id="Roll_attack_velocity"]
 script = ExtResource("4_xm8tw")
@@ -18,6 +21,7 @@ max_health = 0.0
 move_speed = 0.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -27,9 +31,15 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
+
+[sub_resource type="Resource" id="Resource_38qkd"]
+script = ExtResource("9_af81n")
+condition = ExtResource("7_xm8tw")
+apply_to_target = true
 
 [resource]
 script = ExtResource("3_mfvyq")
@@ -37,8 +47,9 @@ equipment_slot_type = 2
 id = "345"
 item_name = "Trapper hat"
 description = "\"Staying warm in the freezing winter\""
+effects = "[color=red]On-hit[/color]: Target gains \"Frost\" for 2 seconds."
 model = ExtResource("2_18axl")
 icon = ExtResource("1_18axl")
-strategies = Array[ExtResource("5_3d6pf")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_3d6pf")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_38qkd")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
 stat_rolls = Array[ExtResource("4_xm8tw")]([SubResource("Roll_attack_velocity")])

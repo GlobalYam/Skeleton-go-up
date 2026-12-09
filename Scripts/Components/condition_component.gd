@@ -16,8 +16,8 @@ signal condition_ended(condition: Condition)
 var _active: Array[Condition] = []
 # Whether time is passing right now, so effects that count down wait for the next frame
 var _passing_time := false
-# Seconds to count down on the next physics frame
-var _waiting_count_down := 0.0
+# Count downs for the next physics frame, each [seconds, only: ConditionData or null]
+var _waiting_count_downs: Array = []
 
 @onready var character: Character = get_parent()
 @onready var stats: StatsComponent = StatsComponent.find_on(character)
@@ -26,22 +26,26 @@ var _waiting_count_down := 0.0
 func _ready() -> void:
 	set_physics_process(false)
 	if health != null:
-		health.died.connect(clear)
+		health.died.connect(_on_died)
 
 ## Every condition running, oldest first
 func get_active() -> Array[Condition]:
 	return _active.duplicate()
 
-## Gives the character a condition. One of the same name already running is handled by its stacking
-func apply(data: ConditionData, applier: Character = null) -> void:
+## Gives the character a condition, lasting length seconds (below 0: the data's own duration).
+## One of the same name already running is handled by its stacking: a refresh starts it over at
+## the new length, or at the time it has left if that is longer
+func apply(data: ConditionData, applier: Character = null, length := -1.0) -> void:
 	if data == null or (health != null and health.is_dead()):
 		return
 	var running := find(data)
 	if running != null and data.stacking != ConditionData.Stacking.STACK:
 		if data.stacking == ConditionData.Stacking.REFRESH:
+			var new_length := data.duration if length < 0.0 else length
+			running.base_duration = maxf(new_length, running.get_time_left())
 			running.restart()
 		return
-	var condition := Condition.new(data, applier)
+	var condition := Condition.new(data, applier, length)
 	_active.append(condition)
 	set_physics_process(true)
 	if not data.strategies.is_empty():
@@ -73,15 +77,16 @@ func count(data: ConditionData) -> int:
 		func(condition: Condition) -> bool: return condition.data.is_same_condition(data)).size()
 
 ## Passes time for every condition at once, running every tick on the way. A condition that expires
-## loses what is left over. Called from a condition's own effect it waits for the next physics
-## frame, so conditions that count each other down can't do so endlessly
-func count_down(seconds: float) -> void:
+## loses what is left over. With only, just the conditions that count as the same as it. Called from
+## a condition's own effect it waits for the next physics frame, so conditions that count each other
+## down can't do so endlessly
+func count_down(seconds: float, only: ConditionData = null) -> void:
 	if seconds <= 0.0 or _active.is_empty():
 		return
 	if _passing_time:
-		_waiting_count_down += seconds
+		_waiting_count_downs.append([seconds, only])
 	else:
-		_pass_time(seconds)
+		_pass_time(seconds, only)
 
 ## Makes every condition last longer
 func extend(seconds: float) -> void:
@@ -90,24 +95,39 @@ func extend(seconds: float) -> void:
 	for condition in _active:
 		condition.duration += seconds
 
+## Runs every condition's on_death once per name, then ends them all
+func _on_died() -> void:
+	var done: Array[ConditionData] = []
+	for condition in get_active():
+		if condition.data.on_death.is_empty() \
+				or done.any(func(data: ConditionData) -> bool: return data.is_same_condition(condition.data)):
+			continue
+		done.append(condition.data)
+		for effect in condition.data.on_death:
+			if effect != null:
+				effect.run(character, condition)
+	clear()
+
 ## Ends every condition at once, without running on_expire
 func clear() -> void:
-	_waiting_count_down = 0.0
+	_waiting_count_downs.clear()
 	for condition in get_active():
 		_remove(condition)
 	stats.rebuild()
 
 func _physics_process(delta: float) -> void:
-	var seconds := delta + _waiting_count_down
-	_waiting_count_down = 0.0
-	_pass_time(seconds)
+	var waiting := _waiting_count_downs
+	_waiting_count_downs = []
+	_pass_time(delta)
+	for count_down_now: Array in waiting:
+		_pass_time(count_down_now[0], count_down_now[1])
 
-func _pass_time(seconds: float) -> void:
+func _pass_time(seconds: float, only: ConditionData = null) -> void:
 	_passing_time = true
 	var rebuild := false
 	# A copy: effects can add conditions, which start next time, or clear them all
 	for condition in get_active():
-		if condition.ended:
+		if condition.ended or (only != null and not condition.data.is_same_condition(only)):
 			continue
 		condition.elapsed += seconds
 		while not condition.ended and condition.is_tick_due():

@@ -6,7 +6,13 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_0foh8"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_n3cm3"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_33kbt"]
-[ext_resource type="Script" uid="uid://cdf3ri6oa5vix" path="res://Scripts/Strategies/velocity_damage_strategy.gd" id="7_q15hf"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_qednf"]
+[ext_resource type="Script" uid="uid://rk78eph2buum" path="res://Scripts/Conditions/spawn_attack_effect.gd" id="8_fusjr"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="9_12ye7"]
+[ext_resource type="Script" uid="uid://cvtnim0peoty6" path="res://Scripts/Strategies/cash_on_hit_strategy.gd" id="10_eddbe"]
+[ext_resource type="SpriteFrames" uid="uid://cgrlddxt6tjxe" path="res://Resources/AttackSprites/damage_aura_frames.tres" id="11_gxiac"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="12_atmdm"]
+[ext_resource type="Script" uid="uid://dqlwll47lfbxg" path="res://Scripts/Strategies/dash_cooldown_strategy.gd" id="13_8jjva"]
 
 [sub_resource type="Resource" id="Resource_rsvpn"]
 script = ExtResource("4_0foh8")
@@ -25,6 +31,7 @@ max_health = 0.0
 move_speed = 0.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -34,14 +41,29 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
-[sub_resource type="Resource" id="Resource_0piau"]
-script = ExtResource("7_q15hf")
-bonus_damage = 2.0
-metadata/_custom_type_script = "uid://cdf3ri6oa5vix"
+[sub_resource type="Resource" id="Resource_mqlig"]
+script = ExtResource("10_eddbe")
+
+[sub_resource type="Resource" id="Resource_wm6te"]
+script = ExtResource("8_fusjr")
+size = Vector2(6, 6)
+strategies = Array[ExtResource("9_12ye7")]([SubResource("Resource_mqlig")])
+swing_frames = ExtResource("11_gxiac")
+tint = Color(1, 0.85, 0.2, 0.45)
+
+[sub_resource type="Resource" id="Resource_j8gyo"]
+script = ExtResource("12_atmdm")
+trigger = 3
+effects = Array[ExtResource("7_qednf")]([SubResource("Resource_wm6te")])
+
+[sub_resource type="Resource" id="Resource_xfr1t"]
+script = ExtResource("13_8jjva")
+extra_seconds = 1.5
 
 [resource]
 script = ExtResource("3_q15hf")
@@ -50,10 +72,11 @@ id = "322"
 item_name = "Pirate shoes"
 description = "
 \"arr\""
-effects = "Deal more damage the faster the projectile"
+effects = "[color=red]On-dash[/color]: A wave deals 1 damage around you. Everything it hits drops 1 coin.
+[color=red]When-worn[/color]: +1.5 seconds dash cooldown."
 model = ExtResource("2_ksi68")
 icon = ExtResource("1_roufy")
-strategies = Array[ExtResource("5_n3cm3")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_0piau")])
+strategies = Array[ExtResource("5_n3cm3")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_j8gyo"), SubResource("Resource_xfr1t")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
 stat_rolls = Array[ExtResource("4_0foh8")]([SubResource("Resource_rsvpn"), SubResource("Resource_8aeru")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

@@ -99,7 +99,7 @@ func _add_row(weapon: WeaponItemData, button: Button) -> void:
 
 func _on_weapon_focused(weapon: WeaponItemData) -> void:
 	comparison.show_preview(InventoryItem.new(weapon))
-	effects_label.text = weapon.effects
+	effects_label.text = ConditionText.with_definitions(weapon.effects)
 	vanity_label.text = weapon.description
 
 func _clear_writing() -> void:

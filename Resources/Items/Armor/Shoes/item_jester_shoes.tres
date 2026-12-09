@@ -55,7 +55,7 @@ equipment_slot_type = 5
 id = "123"
 item_name = "Jester shoes"
 description = "\"Goofy ahh\""
-effects = "Deal half of your damage when dashing into enemies"
+effects = "[color=red]On-dash[/color]: Deal half of your weapon damage to every enemy you dash through."
 model = ExtResource("2_qmpaa")
 icon = ExtResource("1_5bqrp")
 strategies = Array[ExtResource("5_wvspr")]([SubResource("StatBonusStrategy_stats"), SubResource("Resource_76lde")])

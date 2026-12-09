@@ -7,24 +7,25 @@
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_3447k"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_3iwhr"]
 
-[sub_resource type="Resource" id="Roll_attack_velocity"]
+[sub_resource type="Resource" id="Resource_ysw08"]
 script = ExtResource("4_omgee")
 stat = &"move_speed"
 max_value = 4.0
-step = 0.5
 
-[sub_resource type="Resource" id="Resource_e80bg"]
+[sub_resource type="Resource" id="Resource_025rs"]
 script = ExtResource("4_omgee")
 stat = &"attack_size"
-step = 0.5
-metadata/_custom_type_script = "uid://wv63wty38srp"
+min_value = 0.0
+max_value = 0.9
+step = 0.1
 
-[sub_resource type="Resource" id="StatBonusStrategy_stats"]
+[sub_resource type="Resource" id="Resource_okmek"]
 script = ExtResource("6_3iwhr")
 max_health = 0.0
-move_speed = 0.0
+move_speed = 1.0
 attack = 0.0
 strength = 0.0
+damage_percent = 0.0
 attack_speed = 0.0
 attack_velocity = 0.0
 attack_size = 0.0
@@ -34,6 +35,7 @@ crit_multi = 0.0
 iframes = 0.0
 life_steal = 0.0
 cash_gain = 0.0
+body_size = 0.0
 stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
@@ -46,6 +48,6 @@ item_name = "Beige Bicycle helmet"
 description = "\"Classic choice\""
 model = ExtResource("2_ysw08")
 icon = ExtResource("1_tgtrk")
-strategies = Array[ExtResource("5_3447k")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_3447k")]([SubResource("Resource_okmek")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"head"])
-stat_rolls = Array[ExtResource("4_omgee")]([SubResource("Roll_attack_velocity"), SubResource("Resource_e80bg")])
+stat_rolls = Array[ExtResource("4_omgee")]([SubResource("Resource_ysw08"), SubResource("Resource_025rs")])

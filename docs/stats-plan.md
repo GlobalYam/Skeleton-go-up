@@ -24,7 +24,7 @@ where some pieces live: strategies moved from `StrategyComponent` into a
 > `InventoryItem.rolled_stats` give chest and pickup items their own stat
 > values. A roll replaces the authored amount for that stat; old saves keep the
 > authored fallback. Equipped rolls save in `PlayerStats.item_rolls` (v8).
-> 45 of the 55 item resources now author `stat_rolls`, the registry implements
+> 44 of the 55 item resources now author `stat_rolls`, the registry implements
 > tag pools and weighted picks, and the treasure room uses them. The hub weapon
 > rack unlocks and saves weapons. Still missing: the debug-only wares shop does
 > not roll. The rest of this page is the forward-looking design.
@@ -36,7 +36,7 @@ where some pieces live: strategies moved from `StrategyComponent` into a
 | Piece | State | Consequence |
 | --- | --- | --- |
 | Item stats | One or more `StatBonusStrategy` entries in `ItemData.strategies`, optionally overridden per instance by `stat_rolls` | Several stats affect gameplay; others are data-only |
-| Random stat rolls | `StatRollRange` + `ItemFactory` + `InventoryItem.rolled_stats`; chest, room pickup and hand pickup | 45 of 55 items roll; the wares shop and the weapon rack deliberately hand out unrolled copies |
+| Random stat rolls | `StatRollRange` + `ItemFactory` + `InventoryItem.rolled_stats`; chest, room pickup and hand pickup | 44 of 55 items roll; the wares shop and the weapon rack deliberately hand out unrolled copies |
 | `ItemEffect` | Deleted | Replaced by strategies |
 | `WeaponData` | Used by `Weapon` since W1; `WeaponItemData` holds the main-hand item | Weapons have their own damage, size, timing, strength scaling and look |
 | `Weapon` component | Reads `WeaponData`; damage from `data.damage + stats.get_bonus("attack") + strength × strength_scaling`, then `damage_percent`; timing from `WeaponData.recovery_time` shortened by `attack_speed` | The place attack strategies are applied |

@@ -64,7 +64,8 @@ Rules:
 Current numeric IDs are `1–3`, `8–41`, `45`, `66`, `123`, `212`, `322`, `345`,
 `424`, `555`, `2122`, `3223`, and `430589`. Descriptive IDs currently in use are
 `ghetto_bludgeon`, `hard_hat_blue`, `knight_hat_purple`, `knight_hat_red`,
-`knight_hat_teal`, `knight_hat_yellow`, and `stinky_shirt_cloud`.
+`knight_hat_teal`, `knight_hat_yellow` and `blade_dark_rites`. `stinky_shirt_cloud` was removed on 2026-12-09:
+do not reuse it.
 
 Use any string not in that list. For a numeric ID, `67` is the next unused
 number above the current low range. A descriptive ID such as `item_lantern`
@@ -128,6 +129,11 @@ ring).
 | `stat_rolls` | No | Per-instance stat ranges. This is the random-stat feature |
 | `quality_names` | No | Optional labels, worst to best; not displayed yet |
 
+Write `effects` in the shared format: one red trigger per line (`[color=red]On-hit[/color]: ...`),
+named conditions in quotes. Don't define them in the item: the UI adds each condition's definition
+from its file in `Resources/Conditions/` (its `description`). See
+[Conditions](../conditions.md#how-item-text-describes-them).
+
 `description` and `effects` are rendered in `RichTextLabel`s (item tooltip,
 reward cards, weapon rack), so tags such as
 `[color=red]On-hit[/color]: burns the target` work. Keep gameplay text in
@@ -154,7 +160,7 @@ scale, so nothing is tuned per item:
 | --- | --- |
 | Chest, Legs, Shoes | Rigged: skinned meshes move onto the player's skeleton and bend with it. Most current scenes are rigged, including the belt, chestplate and leather armor. Check a new model for a skin; a rigid mesh falls back to the slot's bone |
 | Head | Fixed to `SocketHead` where it was modelled on Skelly. Hats **stack**: the bottom hat sits where it was modelled, and each hat above it stands upright with its `Bottom` on the lower hat's `Top` |
-| Main hand, Off-hand | The hand-tuned placement in the item's `visual_profile` |
+| Main hand, Off-hand | The placement in the item's `visual_profile`. `SocketHandRight` and `SocketHandLeft` both follow the hand bones (`Skelly_hand_R`/`_L`). The Bottle and Can use the swords' grip mirrored to the left hand (rotation only, `visual_scale` 100): copy that `local_transform` for a new off-hand item modelled like them |
 
 `EquipmentData.visual_profile` is optional. Its `visual_scene` overrides
 `model`; its `placements` are used for hand/off-hand items and hold
@@ -231,19 +237,19 @@ Add elements to **Random Stats → `stat_rolls`**. Each element is a
 | `distribution` | Optional `Curve` sampled 0–1; null is uniform |
 
 **The roll replaces the authored value for that stat.** It does not add to it.
-This lets the Chestplate keep its authored `max_health = 5` as the fallback for
-old saves while new instances roll 2–20.
+This lets the Chestplate keep its authored `max_health = 15` as the fallback for
+old saves while new instances roll 15–25.
 
-Worked example — Chestplate 2–20 max health (the current resource):
+Worked example — Chestplate 15–25 max health (the current resource):
 
 1. Open `Resources/Items/Armor/Chest/item_chestplate.tres`.
 2. Under **Random Stats**, the existing `StatRollRange` has:
    - `stat` = `max_health`
-   - `min_value` = `2.0`
-   - `max_value` = `20.0`
+   - `min_value` = `15.0`
+   - `max_value` = `25.0`
    - `step` = `1.0`
 3. Save.
-4. Keep the existing `max_health = 5` in the base `StatBonusStrategy`.
+4. Keep the existing `max_health = 15` in the base `StatBonusStrategy`.
 
 The editor writes a sub-resource similar to:
 
@@ -251,8 +257,8 @@ The editor writes a sub-resource similar to:
 [sub_resource type="Resource" id="StatRollRange_chest_health"]
 script = ExtResource("stat_roll_range")
 stat = &"max_health"
-min_value = 2.0
-max_value = 20.0
+min_value = 15.0
+max_value = 25.0
 step = 1.0
 ```
 
@@ -264,13 +270,13 @@ stat_rolls = Array[ExtResource("stat_roll_range")]([SubResource("StatRollRange_c
 
 What happens:
 
-- a new chest or pickup instance rolls 2–20 max health;
+- a new chest or pickup instance rolls 15–25 max health;
 - the tooltip and equipment panel show the rolled value;
-- the range line (`Rolled: Max Health 7 (Max Health 2..20)`) exists in
+- the range line (`Rolled: Max Health 19 (Max Health 15..25)`) exists in
   `item_tooltip.gd` but is currently commented out, so only the final value is
   visible;
 - the item saves `item_rolls["CHEST"]` with the value and seed;
-- an old save without rolls keeps the authored `+5`;
+- an old save without rolls keeps the authored `+15`;
 - two rolled chestplates never stack.
 
 Many current items already use rolls: weapons roll damage/attack speed, the Can
@@ -294,15 +300,20 @@ To change the attack itself, add strategies to `strategies`. Current classes:
 | Strategy | What it does | Used by |
 | --- | --- | --- |
 | `AttackTrailStrategy` | Leaves a particle trail (`trail_scene`, `offset`) | Can, Duck floatie |
-| `AttackShapeStrategy` | Changes lifetime and/or hitbox size | Wizard hat, Tophat, Knight helmets, blue Wizard hat, Duck floatie |
+| `AttackShapeStrategy` | Changes lifetime (multiplier, then `lifetime_bonus` seconds) and/or hitbox size | Wizard hat, Tophat, Knight helmets, blue Wizard hat, Duck floatie |
 | `AttackGrowOnHitStrategy` | Grows every time it hits (`size_growth`, `lifetime_bonus`) | Belt |
 | `RandomTurnOnHitStrategy` | Turns to a random direction after a hit | Wizard hat |
 | `ReverseAttackStrategy` | Attacks come out behind the player | Fedora |
 | `CashOnHitStrategy` | Coins per hit (`cash_per_hit`) | Crown |
-| `SlowAttackDamageStrategy` | Slow weapons hit harder (`reference_cooldown`, min/max multiplier) | Straw hat |
-| `VelocityDamageStrategy` | Faster attacks do more damage (`speed_per_bonus`, `bonus_damage`) | Bottle, Pirate shoes |
+| `SlowAttackDamageStrategy` | Slow weapons hit harder (`reference_cooldown`, min/max multiplier) | Unused since 2026-12-09 (was the Straw hat) |
+| `VelocityDamageStrategy` | Faster attacks do more damage (`speed_per_bonus`, `bonus_damage`, or `damage_per_speed` for a straight percent) | Bottle, Shoes |
 | `SpikesOnCritStrategy` | Critical hits burst spikes (`count`, `spike_damage`, `speed`, `lifetime`, `size`, `tint`) | Mace weapon |
-| `OnHitConditionStrategy` | Applies a condition to the player or target (`condition`, `chance`, `apply_to_target`) | Skirt, Boots, Shorts, Farmers hat |
+| `TriggerEffectStrategy` | On a trigger (on-hit, on-crit, on-attack, on-dash, on-hurt, on-cash), by `chance`: gives a `condition` to the holder or, with `apply_to_target`, the other one involved, and runs `effects` (heal, count down, extend, spawn an attack, spin) on the holder. See [Conditions](../conditions.md#triggers) | Most items with an effect: Skirt, Boots, Shorts, Cowboy Belt, Legwarmers, Chainmail, Hard hats, Pirate hat... |
+| `OnHitConditionStrategy` | The older on-hit-only form of the above | Ghetto Bludgeon weapon |
+| `TakeCritsStrategy` | Inside a condition: every hit the holder takes crits | "Vulnerable" |
+| `DashCooldownStrategy` | Changes the dash cooldown (`multiplier`, `extra_seconds`) | Childhood Joy, Pirate shoes |
+| `SpinDashStrategy` | The old dash look: the player spins (`spin_speed`, 20 rad/s) instead of playing the dash animation; untick `enabled` to switch it off | Childhood Joy |
+| `StanceDamageStrategy` | Every hit counts `stance_damage` more towards a stagger | Fez |
 | `ConditionCritStrategy` | Always crits enemies that have a condition | Ghetto Bludgeon weapon |
 | `KeepConditionStrategy` | Keeps a condition on the player while worn | Stinky Shirt |
 | `StatMultiplyStrategy` | Multiplies a stat instead of adding (`stat`, `multiplier`) | Inside the Boots' condition |
