@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dujcx3ebvfxy0"]
+
+[ext_resource type="PackedScene" uid="uid://cnk5pphyjrd0q" path="res://Assets/3D/import/Environment/combat_rooms/painting.glb" id="1_4x0cx"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_4x0cx"]
+[ext_resource type="Texture2D" uid="uid://dkil73p5uhjm8" path="res://Assets/2D/decals/God.png" id="3_bvywn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rtac7"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_4x0cx")
+shader_parameter/albedo_texture = ExtResource("3_bvywn")
+
+[node name="painting" unique_id=1261600229 instance=ExtResource("1_4x0cx")]
+
+[node name="wall_art" parent="." index="0" unique_id=1006896249]
+material_override = SubResource("ShaderMaterial_rtac7")
