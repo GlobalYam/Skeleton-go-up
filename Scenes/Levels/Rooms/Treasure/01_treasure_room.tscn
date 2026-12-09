@@ -1081,3 +1081,9 @@ material = SubResource("FogMaterial_vv42t")
 transform = Transform3D(2.7637517, 0, 0, 0, 2.4578266, 0, 0, 0, 5.337042, 8.515888, 2.9133754, 4.1934633)
 size = Vector3(1.4689231, 1.7317283, 2.6870189)
 material = SubResource("FogMaterial_vv42t")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=685224694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5553904, 0.40561223, 3.622716)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=120055853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.555, 0.406, 3.623)
