@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c6fxw7qfv2sqw" path="res://Assets/3D/import/Environment/railing/railing.fbx" id="1_c1jeu"]
 [ext_resource type="Texture2D" uid="uid://c47w1cltwyq7m" path="res://Assets/3D/import/Environment/railing/railing_railing_railing_BaseColor.png" id="2_to6cn"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="3_tl2ni"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5s0xg"]
 resource_name = "Material.001"
@@ -77,6 +78,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_s344g")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i14sh"]
+render_priority = 0
+shader = ExtResource("3_tl2ni")
+shader_parameter/albedo_texture = ExtResource("2_to6cn")
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_wh36x"]
 _surfaces = [{
 "aabb": AABB(-0.10259257, 0.8125933, -1, 0.20518515, 0.12122697, 2),
@@ -109,6 +115,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_wh36x")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pj1w7"]
+render_priority = 0
+shader = ExtResource("3_tl2ni")
+shader_parameter/albedo_texture = ExtResource("2_to6cn")
+
 [node name="railing" unique_id=22384346 instance=ExtResource("1_c1jeu")]
 
 [node name="railing" type="Node3D" parent="." index="0" unique_id=1204592282]
@@ -122,21 +133,23 @@ mesh = SubResource("ArrayMesh_h1nd4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2, 0, 0, 0)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_vxalk")
+surface_material_override/0 = SubResource("ShaderMaterial_i14sh")
 
 [node name="railing_top" type="MeshInstance3D" parent="railing" index="2" unique_id=1646449600]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2, 0, 0, 0)
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_wtsxe")
+surface_material_override/0 = SubResource("ShaderMaterial_pj1w7")
 
-[node name="Cube_001" parent="." index="1" unique_id=982611441]
+[node name="Cube_001" parent="." index="1" unique_id=1725632978]
 visible = false
 cast_shadow = 0
 
-[node name="Cube_002" parent="." index="2" unique_id=1515356923]
+[node name="Cube_002" parent="." index="2" unique_id=107298192]
 visible = false
 cast_shadow = 0
 
-[node name="Cube_003" parent="." index="3" unique_id=932680332]
+[node name="Cube_003" parent="." index="3" unique_id=1768980610]
 visible = false
 cast_shadow = 0
 

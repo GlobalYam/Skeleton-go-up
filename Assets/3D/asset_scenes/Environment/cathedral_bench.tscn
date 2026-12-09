@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://imdncx1dept4" path="res://Assets/3D/import/Environment/cathedral_bench/cathedral_bench.fbx" id="1_6y04w"]
 [ext_resource type="Texture2D" uid="uid://erars3bykou7" path="res://Assets/3D/import/Environment/cathedral_bench/cathedral_bench_cathedral_bench_wood_BaseColor.png" id="2_lhek7"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="3_e1hb3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_madgx"]
 resource_name = "Material"
@@ -45,18 +46,24 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xe6s5")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2rhbe"]
+render_priority = 0
+shader = ExtResource("3_e1hb3")
+shader_parameter/albedo_texture = ExtResource("2_lhek7")
+
 [node name="cathedral_bench" unique_id=2088050925 instance=ExtResource("1_6y04w")]
 
 [node name="bench" type="MeshInstance3D" parent="." index="0" unique_id=484217593]
 mesh = SubResource("ArrayMesh_i4oxk")
+surface_material_override/0 = SubResource("ShaderMaterial_2rhbe")
 
-[node name="Cube" parent="." index="1" unique_id=2108798328]
+[node name="Cube" parent="." index="1" unique_id=544240184]
 visible = false
 
-[node name="Cube_001" parent="." index="2" unique_id=272296064]
+[node name="Cube_001" parent="." index="2" unique_id=883101167]
 visible = false
 
-[node name="Cube_004" parent="." index="3" unique_id=201474156]
+[node name="Cube_004" parent="." index="3" unique_id=809853798]
 visible = false
 
 [node name="col" type="CSGBox3D" parent="." index="4" unique_id=1308102685]
