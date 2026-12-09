@@ -76,7 +76,10 @@ a one-game-pixel outline round the player, the enemies, the shopkeepers and prop
 and every mesh of the others under their skeleton (so the camera's overlay quad is left out), gets
 `character_outline.gdshader` as its `material_overlay`:
 the mesh drawn again as its back faces, pushed outwards by one pixelate block on screen (the
-`PixelateEffect` block size), so the outline is as wide at any distance. Meshes added later, such as
+`PixelateEffect` block size), so the outline is as wide at any distance. The block is worked out
+from the real window height (`CharacterOutline.render_height()`), as the effect does: the UI canvas
+height (`get_visible_rect()`) is the stretched 1152×648 canvas and made the outline thinner than a
+block, and different at every window size and aspect ratio, until 2026-12-09. Meshes added later, such as
 worn items or a new room's enemies, are found as they enter the tree. `Character.flash()` draws the
 outline after its flash and puts it back when the flash ends.
 

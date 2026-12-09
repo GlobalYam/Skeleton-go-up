@@ -52,7 +52,7 @@ func _process(_delta: float) -> void:
 ## One pixelate block in screen pixels, as PixelateEffect works it out
 func _block_pixels() -> float:
 	var viewport := get_viewport()
-	var height := float(viewport.get_visible_rect().size.y)
+	var height := render_height(viewport)
 	var pixel_size := 1
 	for compositor in [_camera_compositor(viewport), _environment_compositor()]:
 		if compositor == null:
@@ -61,6 +61,18 @@ func _block_pixels() -> float:
 			if effect is PixelateEffect and effect.enabled:
 				pixel_size = effect.pixel_size
 	return maxf(1.0, roundf(pixel_size * height / 1080.0))
+
+## The height the 3D image is drawn at, in real screen pixels, which is what PixelateEffect and the
+## outline shader (VIEWPORT_SIZE) work in. Not get_visible_rect(): with the canvas_items stretch mode
+## that is the UI's 1152x648-based canvas, not the window
+static func render_height(viewport: Viewport) -> float:
+	var window := viewport as Window
+	if window != null:
+		return float(window.size.y)
+	var sub := viewport as SubViewport
+	if sub != null:
+		return float(sub.size.y)
+	return viewport.get_visible_rect().size.y
 
 func _camera_compositor(viewport: Viewport) -> Compositor:
 	var camera := viewport.get_camera_3d()
