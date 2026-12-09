@@ -191,7 +191,7 @@ func on_hit(target: Node3D) -> void:
 	for strategy in strategies:
 		hit_damage = strategy.modify_hit_damage(self, target, hit_damage)
 	# Never below 0: a negative attack bonus (the Crown's -1) must not heal the target
-	health.take_damage(maxf(hit_damage, 0.0), hit_stance, get_source())
+	health.take_damage(maxf(hit_damage, 0.0), hit_stance, get_source(), is_crit_hit)
 
 ## Removes the attack. Everything that ends an attack calls this, so effects for it (particles, a
 ## sound) go here. type says why it ended: "time", "wall" or "pierce"

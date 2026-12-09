@@ -458,8 +458,9 @@ HitStopManager.hit_stop(0.02)
 This freezes **all** scaled gameplay, not just the attacker or victim. The
 shake is positional noise on the Phantom Camera rig. Without a live player camera
 the manager returns without changing the time scale. Hits also play an audio
-effect and flash the character; connected `DamageNumberComponent` nodes display
-damage values. There is no knockback.
+effect and flash the character; a `DamageNumberComponent` on the character shows each hit as
+floating text (bigger and orange for a crit, red on the player), see
+[effects](effects.md#healing-and-floating-text). There is no knockback.
 
 The hit-stop timer ignores time scale, so it ends in real time. Two overlapping
 hit stops both run their own coroutines; the last one to finish sets

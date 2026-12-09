@@ -136,13 +136,15 @@ static func spawn(scene: PackedScene, at: Node3D, radius := -1.0, follow := fals
 		emitter.area_radius = radius
 	if follow:
 		emitter.follow_target = at
-	_level_of(at).add_child(emitter)
+	level_of(at).add_child(emitter)
 	emitter.global_position = at.global_position + emitter.offset
 	return emitter
 
-# GameManager.spawn_parent(), without naming GameManager: it preloads rooms, chests and enemies, so any
-# of those with an emitter in its scene would make this script depend on itself and not compile
-static func _level_of(node: Node) -> Node:
+## Where effects spawned at a node belong: the level, so they outlive the node and are freed with the
+## room. Also used by FloatingText.
+## GameManager.spawn_parent(), without naming GameManager: it preloads rooms, chests and enemies, so any
+## of those with an emitter in its scene would make this script depend on itself and not compile
+static func level_of(node: Node) -> Node:
 	var tree := node.get_tree()
 	var game_manager := tree.get_first_node_in_group("game_manager")
 	if game_manager != null:

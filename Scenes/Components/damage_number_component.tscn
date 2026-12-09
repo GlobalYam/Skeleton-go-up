@@ -1,14 +1,6 @@
 [gd_scene format=3 uid="uid://co8nylwmln2n2"]
 
-[ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="1_ugedy"]
 [ext_resource type="Script" uid="uid://6rakrnukcrux" path="res://Scripts/Components/damage_number_component.gd" id="1_y5e4l"]
 
 [node name="DamageNumberComponent" type="Node3D" unique_id=403920509]
-transform = Transform3D(1, 0, 0, 0, 0.6320293, 0.7749445, 0, -0.7749445, 0.6320293, 0, 0, 0)
 script = ExtResource("1_y5e4l")
-
-[node name="Label3D" type="Label3D" parent="." unique_id=1386613133]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0.005710602, 2.38535e-07, -0.003119469)
-render_priority = 2
-font = ExtResource("1_ugedy")
-font_size = 150

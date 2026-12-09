@@ -26,7 +26,7 @@ manager, equipment visuals, health, interaction, and the entire game UI.
 | `WeaponComponent` | Spawns the attack |
 | `HealthComponent` | Current health: damage, healing, stagger, death |
 | `RingComponent` | The five ring slots and their levels |
-| `DamageNumberComponent` | Displays damage from the health component's `hit` signal |
+| `DamageNumberComponent` | Shows damage taken as red floating text, from the health component's `hit` signal |
 | `PlayerAnimation` | Drives the model's walk animations from the movement, see below |
 
 The player body is on layer 2 (Player) and masks 125: World, Enemy, NPC,
