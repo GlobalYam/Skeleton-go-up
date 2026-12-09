@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dggptdheeekkr"]
 
 [ext_resource type="Script" uid="uid://cxtmg1m40bxes" path="res://Scripts/Utility/Generation/base_room.gd" id="1_myer3"]
-[ext_resource type="Script" path="res://Scripts/Utility/Generation/healing_pool.gd" id="2_healpool"]
+[ext_resource type="Script" uid="uid://byyb8h1su5sps" path="res://Scripts/Utility/Generation/healing_pool.gd" id="2_healpool"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="2_idh63"]
 [ext_resource type="PackedScene" uid="uid://bk1llp1an3sc" path="res://Scenes/Utility/Generation/kill_plane.tscn" id="2_rln3j"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="3_5drni"]
@@ -939,6 +939,11 @@ operation = 2
 radius = 5.0
 height = 20.0
 sides = 12
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="_meshes/wall" unique_id=583060762]
+transform = Transform3D(-1.7896268e-08, 0.13349253, -3.2959687e-22, -0.40941897, -5.8351435e-09, 4.6080947e-15, 4.8485085e-15, 2.7665214e-15, 0.38911903, 0.46660042, -0.015464067, 7.492709)
+operation = 2
+size = Vector3(7.017517, 9.762695, 9.185303)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_meshes/wall" unique_id=706139825]
 transform = Transform3D(-1.7896323e-08, 0.13349253, -3.2959687e-22, -0.40941897, -5.835302e-09, 4.6080947e-15, 4.8485085e-15, 2.7665214e-15, 0.38911903, 0.5387716, 0.20703912, 9.798544)
