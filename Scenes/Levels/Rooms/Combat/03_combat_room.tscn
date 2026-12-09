@@ -11,9 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/Environment/pillar_01.tscn" id="7_5w228"]
 [ext_resource type="PackedScene" uid="uid://b5p1cgt5x8qhk" path="res://Assets/3D/asset_scenes/Environment/cloth_1.tscn" id="7_jptyx"]
 [ext_resource type="PackedScene" uid="uid://ref3gor6sm0q" path="res://Assets/3D/asset_scenes/Environment/coffin_top.tscn" id="7_levsd"]
-[ext_resource type="PackedScene" uid="uid://cneoa84dd5sgd" path="res://Assets/3D/import/Environment/coffin/coffin_fabric_short.glb" id="8_1j4uo"]
+[ext_resource type="PackedScene" uid="uid://bdpgbt5d1kc0k" path="res://Assets/3D/asset_scenes/Environment/coffin_fabric_long.tscn" id="9_1j4uo"]
 [ext_resource type="Material" uid="uid://d03twrm5dpl6a" path="res://Assets/Materials/wall_tiles_no_portal.tres" id="9_rvg8j"]
 [ext_resource type="PackedScene" uid="uid://bkqq1wkvpf7xm" path="res://Assets/3D/asset_scenes/Environment/stair.tscn" id="9_wn6yb"]
+[ext_resource type="PackedScene" uid="uid://c277wevsji0ru" path="res://Assets/3D/asset_scenes/Environment/coffin_fabric_short.tscn" id="10_rdhnl"]
 [ext_resource type="Material" uid="uid://bn2fd518os23r" path="res://Assets/Materials/wall_tiles.tres" id="11_ivt4p"]
 [ext_resource type="PackedScene" uid="uid://cx8cp7fq6044l" path="res://Assets/3D/asset_scenes/Environment/railing.tscn" id="12_os2cw"]
 [ext_resource type="PackedScene" uid="uid://b16oq3x54pss2" path="res://Assets/3D/asset_scenes/Environment/halberd.tscn" id="14_1j4uo"]
@@ -112,8 +113,12 @@ transform = Transform3D(-1.09278474e-07, 0, 2.5, 0, 2, 0, -2.5, 0, -1.09278474e-
 [node name="coffin_top2" parent="_meshes/_level/Node3D/Coffin2" unique_id=1310886149 instance=ExtResource("7_levsd")]
 transform = Transform3D(1.0000005, 0, -7.1054274e-15, 0, 1.0000005, 0, 7.1054274e-15, 0, 1.0000005, 0, 1.3753109, 0)
 
-[node name="coffin_fabric_short" parent="_meshes/_level/Node3D/Coffin2/coffin_top2" unique_id=1060085565 instance=ExtResource("8_1j4uo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2722034, -1.3560376, 0)
+[node name="coffin_fabric_long" parent="_meshes/_level/Node3D/Coffin2/coffin_top2" unique_id=1163875496 instance=ExtResource("9_1j4uo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3443778, 0)
+visible = false
+
+[node name="coffin_fabric_short2" parent="_meshes/_level/Node3D/Coffin2/coffin_top2" unique_id=779636258 instance=ExtResource("10_rdhnl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2822337, -1.355029, -4.7683716e-07)
 
 [node name="Coffin" parent="_meshes/_level/Node3D" unique_id=565550829 instance=ExtResource("6_jptyx")]
 transform = Transform3D(-1.09278474e-07, 0, -2.5, 0, 2, 0, 2.5, 0, -1.09278474e-07, -6.5, 0.502, 0)
@@ -121,8 +126,12 @@ transform = Transform3D(-1.09278474e-07, 0, -2.5, 0, 2, 0, 2.5, 0, -1.09278474e-
 [node name="coffin_top2" parent="_meshes/_level/Node3D/Coffin" unique_id=52975147 instance=ExtResource("7_levsd")]
 transform = Transform3D(1.0000005, 0, -7.1054274e-15, 0, 1.0000005, 0, 7.1054274e-15, 0, 1.0000005, 0, 1.3753109, 0)
 
-[node name="coffin_fabric_short" parent="_meshes/_level/Node3D/Coffin/coffin_top2" unique_id=1058100599 instance=ExtResource("8_1j4uo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2722034, -1.3560376, 0)
+[node name="coffin_fabric_short2" parent="_meshes/_level/Node3D/Coffin/coffin_top2" unique_id=1564803354 instance=ExtResource("10_rdhnl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2618618, -1.3628324, -2.3841858e-07)
+
+[node name="coffin_fabric_long" parent="_meshes/_level/Node3D/Coffin/coffin_top2" unique_id=1390114782 instance=ExtResource("9_1j4uo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3596936, 0)
+visible = false
 
 [node name="stair" parent="_meshes/_level" unique_id=2101410682 instance=ExtResource("9_wn6yb")]
 transform = Transform3D(0.75, 0, 0, 0, 1, 0, 0, 0, 1, 6.1651525, 0.9, 8.532999)
@@ -164,10 +173,10 @@ transform = Transform3D(-12.557036, 0, 3.364646, 0, 13, 0, -3.364646, 0, -12.557
 [node name="torch2" parent="_meshes/_set_dressing/Node3D2/platform/skeleton_pose4" unique_id=414331523 instance=ExtResource("16_rdhnl")]
 transform = Transform3D(0.68723935, 0, 0, 0, 1.731819, -0.15770246, 0, 0.46403953, 0.5885536, -8.0035356e-10, 1.1881466, 0.26038477)
 
-[node name="holder" parent="_meshes/_set_dressing/Node3D2/platform/skeleton_pose4/torch2" index="0" unique_id=366891019]
+[node name="holder" parent="_meshes/_set_dressing/Node3D2/platform/skeleton_pose4/torch2" index="0" unique_id=1353485354]
 visible = false
 
-[node name="torch" parent="_meshes/_set_dressing/Node3D2/platform/skeleton_pose4/torch2" index="1" unique_id=1815618876]
+[node name="torch" parent="_meshes/_set_dressing/Node3D2/platform/skeleton_pose4/torch2" index="1" unique_id=1016309509]
 transform = Transform3D(0.27120972, 0, 0, 0, 0.37025687, 0, 0, 0, 0.27120972, 0, -0.07653175, -8.082679e-09)
 
 [node name="OmniLight3D" parent="_meshes/_set_dressing/Node3D2/platform/skeleton_pose4/torch2/torch" index="0" unique_id=1172565374]
@@ -184,10 +193,10 @@ transform = Transform3D(-12.557036, 0, 3.364646, 0, 13, 0, -3.364646, 0, -12.557
 [node name="torch2" parent="_meshes/_set_dressing/Node3D2/platform2/skeleton_pose4" unique_id=1746683106 instance=ExtResource("16_rdhnl")]
 transform = Transform3D(0.68723935, 0, 0, 0, 1.731819, -0.15770246, 0, 0.46403953, 0.5885536, -8.0035356e-10, 1.1881466, 0.26038477)
 
-[node name="holder" parent="_meshes/_set_dressing/Node3D2/platform2/skeleton_pose4/torch2" index="0" unique_id=366891019]
+[node name="holder" parent="_meshes/_set_dressing/Node3D2/platform2/skeleton_pose4/torch2" index="0" unique_id=1353485354]
 visible = false
 
-[node name="torch" parent="_meshes/_set_dressing/Node3D2/platform2/skeleton_pose4/torch2" index="1" unique_id=1815618876]
+[node name="torch" parent="_meshes/_set_dressing/Node3D2/platform2/skeleton_pose4/torch2" index="1" unique_id=1016309509]
 transform = Transform3D(0.27120972, 0, 0, 0, 0.37025687, 0, 0, 0, 0.27120972, 0, -0.07653175, -8.082679e-09)
 
 [node name="OmniLight3D" parent="_meshes/_set_dressing/Node3D2/platform2/skeleton_pose4/torch2/torch" index="0" unique_id=1172565374]
@@ -204,10 +213,10 @@ transform = Transform3D(-12.557036, 0, 3.364646, 0, 13, 0, -3.364646, 0, -12.557
 [node name="torch2" parent="_meshes/_set_dressing/Node3D2/platform3/skeleton_pose4" unique_id=530284398 instance=ExtResource("16_rdhnl")]
 transform = Transform3D(0.68723935, 0, 0, 0, 1.731819, -0.15770246, 0, 0.46403953, 0.5885536, -8.0035356e-10, 1.1881466, 0.26038477)
 
-[node name="holder" parent="_meshes/_set_dressing/Node3D2/platform3/skeleton_pose4/torch2" index="0" unique_id=366891019]
+[node name="holder" parent="_meshes/_set_dressing/Node3D2/platform3/skeleton_pose4/torch2" index="0" unique_id=1353485354]
 visible = false
 
-[node name="torch" parent="_meshes/_set_dressing/Node3D2/platform3/skeleton_pose4/torch2" index="1" unique_id=1815618876]
+[node name="torch" parent="_meshes/_set_dressing/Node3D2/platform3/skeleton_pose4/torch2" index="1" unique_id=1016309509]
 transform = Transform3D(0.27120972, 0, 0, 0, 0.37025687, 0, 0, 0, 0.27120972, 0, -0.07653175, -8.082679e-09)
 
 [node name="OmniLight3D" parent="_meshes/_set_dressing/Node3D2/platform3/skeleton_pose4/torch2/torch" index="0" unique_id=1172565374]
@@ -224,10 +233,10 @@ transform = Transform3D(-12.557036, 0, 3.364646, 0, 13, 0, -3.364646, 0, -12.557
 [node name="torch2" parent="_meshes/_set_dressing/Node3D2/platform4/skeleton_pose4" unique_id=956951897 instance=ExtResource("16_rdhnl")]
 transform = Transform3D(0.68723935, 0, 0, 0, 1.731819, -0.15770246, 0, 0.46403953, 0.5885536, -8.0035356e-10, 1.1881466, 0.26038477)
 
-[node name="holder" parent="_meshes/_set_dressing/Node3D2/platform4/skeleton_pose4/torch2" index="0" unique_id=366891019]
+[node name="holder" parent="_meshes/_set_dressing/Node3D2/platform4/skeleton_pose4/torch2" index="0" unique_id=1353485354]
 visible = false
 
-[node name="torch" parent="_meshes/_set_dressing/Node3D2/platform4/skeleton_pose4/torch2" index="1" unique_id=1815618876]
+[node name="torch" parent="_meshes/_set_dressing/Node3D2/platform4/skeleton_pose4/torch2" index="1" unique_id=1016309509]
 transform = Transform3D(0.27120972, 0, 0, 0, 0.37025687, 0, 0, 0, 0.27120972, 0, -0.07653175, -8.082679e-09)
 
 [node name="OmniLight3D" parent="_meshes/_set_dressing/Node3D2/platform4/skeleton_pose4/torch2/torch" index="0" unique_id=1172565374]
@@ -1123,7 +1132,7 @@ sides = 16
 [node name="stones_circle2" parent="_meshes/_background/wall_window" unique_id=1588367647 instance=ExtResource("23_g2w4v")]
 transform = Transform3D(1.6433948e-07, 1.6691507e-07, -4.817384, 0.45746416, 3.1358538, 2.8713845e-07, 3.1358538, -0.45746416, 2.105745e-07, -51.107758, 19.423244, -51.451782)
 
-[node name="on_wall_stones_001" parent="_meshes/_background/wall_window/stones_circle2" index="0" unique_id=1208805447]
+[node name="on_wall_stones_001" parent="_meshes/_background/wall_window/stones_circle2" index="0" unique_id=252830827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.323489e-23, 0, -0.057380605)
 material_override = ExtResource("24_dg8vr")
 
@@ -1170,7 +1179,7 @@ transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0,
 [node name="torch4" parent="_meshes/_background/torch" unique_id=1250162032 instance=ExtResource("16_rdhnl")]
 transform = Transform3D(3.6487558e-07, 0, -2.128297, 0, 2.1282973, 0, 2.128297, 0, 3.6487558e-07, 35.42884, -28.182842, -20.05372)
 
-[node name="OmniLight3D" parent="_meshes/_background/torch/torch4/torch" parent_id_path=PackedInt32Array(1250162032, 1815618876) index="0" unique_id=1172565374]
+[node name="OmniLight3D" parent="_meshes/_background/torch/torch4/torch" parent_id_path=PackedInt32Array(1250162032, 1016309509) index="0" unique_id=1172565374]
 light_energy = 5.0
 light_size = 5.0
 shadow_enabled = false
@@ -1182,7 +1191,7 @@ visible = false
 [node name="torch5" parent="_meshes/_background/torch" unique_id=423591546 instance=ExtResource("16_rdhnl")]
 transform = Transform3D(3.6487558e-07, 0, -2.128297, 0, 2.1282973, 0, 2.128297, 0, 3.6487558e-07, 35.428844, -28.182842, 1.0722065)
 
-[node name="OmniLight3D" parent="_meshes/_background/torch/torch5/torch" parent_id_path=PackedInt32Array(423591546, 1815618876) index="0" unique_id=1172565374]
+[node name="OmniLight3D" parent="_meshes/_background/torch/torch5/torch" parent_id_path=PackedInt32Array(423591546, 1016309509) index="0" unique_id=1172565374]
 light_energy = 5.0
 light_size = 5.0
 shadow_enabled = false
@@ -1194,7 +1203,7 @@ visible = false
 [node name="torch6" parent="_meshes/_background/torch" unique_id=654434310 instance=ExtResource("16_rdhnl")]
 transform = Transform3D(3.6487558e-07, 0, -2.128297, 0, 2.1282973, 0, 2.128297, 0, 3.6487558e-07, 35.42885, -28.182842, 22.12787)
 
-[node name="OmniLight3D" parent="_meshes/_background/torch/torch6/torch" parent_id_path=PackedInt32Array(654434310, 1815618876) index="0" unique_id=1172565374]
+[node name="OmniLight3D" parent="_meshes/_background/torch/torch6/torch" parent_id_path=PackedInt32Array(654434310, 1016309509) index="0" unique_id=1172565374]
 light_energy = 5.0
 light_size = 5.0
 shadow_enabled = false
