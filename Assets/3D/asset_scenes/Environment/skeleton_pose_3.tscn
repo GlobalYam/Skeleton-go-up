@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://big76n50e4udb"]
 
 [ext_resource type="PackedScene" uid="uid://c8qoqui1g1kac" path="res://Assets/3D/import/Environment/bone_assets/skeleton_pose3.fbx" id="1_yy301"]
-[ext_resource type="Material" uid="uid://cssboxinno8cx" path="res://Assets/Skeleton/skeleton_broken/skeleton_broken.tres" id="2_mhhr0"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_0b8sp"]
+[ext_resource type="Texture2D" uid="uid://dkj2rqr60h08y" path="res://Assets/Skeleton/Skelly_SkellyPC_BaseColor.png" id="3_o0ygj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j4pwx"]
+render_priority = 0
+shader = ExtResource("2_0b8sp")
+shader_parameter/albedo_texture = ExtResource("3_o0ygj")
 
 [node name="skeleton_pose3" unique_id=1171161043 instance=ExtResource("1_yy301")]
 
-[node name="Skelly_Skelepro" parent="." index="0" unique_id=1355150554]
-material_override = ExtResource("2_mhhr0")
+[node name="Skelly_Skelepro" parent="." index="0" unique_id=599384529]
+material_override = SubResource("ShaderMaterial_j4pwx")

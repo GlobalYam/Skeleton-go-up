@@ -1,7 +1,19 @@
 [gd_scene format=3 uid="uid://b8bta3isrmpbf"]
 
 [ext_resource type="PackedScene" uid="uid://b5tay4fhqcye2" path="res://Assets/3D/import/Environment/oublietteGrate/oublietteGrate.fbx" id="1_phcrb"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_qbvhm"]
+[ext_resource type="Texture2D" uid="uid://dof3qrtnxipcp" path="res://Assets/3D/import/Environment/oublietteGrate/oublietteGrate_Base_color.png" id="3_h7dwp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tu5y"]
+render_priority = 0
+shader = ExtResource("2_qbvhm")
+shader_parameter/albedo_texture = ExtResource("3_h7dwp")
 
 [node name="oublietteGrate" type="Node3D" unique_id=1396955102]
 
 [node name="oublietteGrate" parent="." unique_id=790803990 instance=ExtResource("1_phcrb")]
+
+[node name="oublietteGrate" parent="oublietteGrate" index="0" unique_id=570077545]
+surface_material_override/0 = SubResource("ShaderMaterial_0tu5y")
+
+[editable path="oublietteGrate"]
