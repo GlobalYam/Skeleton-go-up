@@ -23,7 +23,7 @@ extends Node
 @export_range(1, 10) var voice_every_letters := 2
 @export var voice_pitch_min := 0.85
 @export var voice_pitch_max := 1.35
-@export var voice_volume_db := 0.0
+@export var voice_volume_db := 10.0
 @export var voice_bus := &"SFX"
 
 # Per trigger: the lines still to say before a list repeats
