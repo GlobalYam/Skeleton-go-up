@@ -16,7 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://c47w1cltwyq7m" path="res://Assets/3D/import/Environment/railing/railing_railing_railing_BaseColor.png" id="12_rm2dt"]
 [ext_resource type="PackedScene" uid="uid://cb474wvt0ms7v" path="res://Assets/3D/asset_scenes/Environment/pillar_01.tscn" id="14_8sfmg"]
 [ext_resource type="Texture2D" uid="uid://ctsqbioh0cvxh" path="res://Assets/2D/decals/floor_decorations.png" id="14_dcph0"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="17_em8ym"]
 [ext_resource type="PackedScene" uid="uid://yghxnxaykbq4" path="res://Assets/3D/import/Environment/coin_pile/coin_pile_partial_01.glb" id="18_uh5mx"]
+[ext_resource type="Texture2D" uid="uid://bcpbbs5yc50ev" path="res://Assets/3D/import/Environment/coin/coin_DefaultMaterial_BaseColor.png" id="18_xb516"]
 [ext_resource type="PackedScene" uid="uid://b16oq3x54pss2" path="res://Assets/3D/asset_scenes/Environment/halberd.tscn" id="19_qa54g"]
 [ext_resource type="PackedScene" uid="uid://big76n50e4udb" path="res://Assets/3D/asset_scenes/Environment/skeleton_pose_3.tscn" id="20_j300d"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="21_km1io"]
@@ -277,6 +279,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_wh36x")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nv4cv"]
+render_priority = 0
+shader = ExtResource("17_em8ym")
+shader_parameter/albedo_texture = ExtResource("18_xb516")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8sfmg"]
 shading_mode = 0
 specular_mode = 2
@@ -465,16 +472,16 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.6290065, 0.77739996, 0, -0.7774, 
 [node name="coin_pile_partial_01" parent="05_combat_room2" unique_id=1813873353 instance=ExtResource("18_uh5mx")]
 transform = Transform3D(-3.3360267, 0, -0.94950676, 0, 3.4685209, 0, 0.94950676, 0, -3.3360267, -8.548473, 0.005466696, -8.689802)
 
-[node name="coin_pile_partial_02" parent="05_combat_room2" unique_id=1645735337 instance=ExtResource("18_uh5mx")]
-transform = Transform3D(-2.302526, 0, 2.594034, 0, 3.4685209, 0, -2.594034, 0, -2.302526, 8.717584, 0.005466696, -1.3221455)
+[node name="coin_plane_002" parent="05_combat_room2/coin_pile_partial_01" index="0" unique_id=1477726177]
+surface_material_override/0 = SubResource("ShaderMaterial_nv4cv")
 
 [node name="halberd" parent="05_combat_room2" unique_id=583306944 instance=ExtResource("19_qa54g")]
-transform = Transform3D(1.0679343, 1.9311517, -0.34322363, -0.70959723, 0.74472314, 1.9822948, 1.828557, -0.8388525, 0.9697106, -12.821835, 0.36617342, -7.0241585)
+transform = Transform3D(1.4575241, -0.59591293, 1.5837116, -1.0056112, -1.9861108, 0.17816012, 1.3608823, -0.8293871, -1.564528, -4.2764535, 3.8511755, -10.928075)
 
 [node name="skeleton_pose3" parent="05_combat_room2" unique_id=1171161043 instance=ExtResource("20_j300d")]
 transform = Transform3D(2.1837237, 0, -1.4300195, 0, 2.6102881, 0, 1.4300195, 0, 2.1837237, -6.074559, -0.014939591, -11.683065)
 
-[node name="Skelly_Skelepro" parent="05_combat_room2/skeleton_pose3" index="0" unique_id=791150515]
+[node name="Skelly_Skelepro" parent="05_combat_room2/skeleton_pose3" index="0" unique_id=599384529]
 layers = 3
 
 [node name="Pot01Prop" parent="05_combat_room2" unique_id=1725475468 instance=ExtResource("21_km1io")]
@@ -493,8 +500,9 @@ transform = Transform3D(0.66124547, 0, 0, 0, 1.6925173, 0, 0, 0, 0.66124547, -16
 transform = Transform3D(-1.1553214e-07, 2.6430674, 0, 1.1553214e-07, 0, 2.6430674, 2.6430674, 1.1553214e-07, -1.1553213e-07, -14.252071, 0.40192783, -3.4802158)
 
 [node name="Decal2" type="Decal" parent="05_combat_room2" unique_id=366136881]
-transform = Transform3D(0.96680665, 0, -1.4053073, 0, 0.5567483, 0, 1.4053073, 0, 0.96680665, -5.371606, 2.3841858e-07, -12.941951)
+transform = Transform3D(0.96680665, 0, -1.4053073, 0, 0.5567483, 0, 1.4053073, 0, 0.96680665, -5.371606, -0.048321053, -12.941951)
 layers = 3
+size = Vector3(2, 3.2077637, 2)
 texture_albedo = ExtResource("25_xb516")
 modulate = Color(0.96474224, 0.96474224, 0.9647421, 1)
 albedo_mix = 0.8
@@ -634,4 +642,5 @@ shape = 2
 material = SubResource("FogMaterial_0vr1t")
 
 [editable path="05_combat_room2/railing"]
+[editable path="05_combat_room2/coin_pile_partial_01"]
 [editable path="05_combat_room2/skeleton_pose3"]
