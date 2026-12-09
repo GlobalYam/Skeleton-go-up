@@ -1,0 +1,38 @@
+[gd_resource type="Theme" format=3 uid="uid://bynyw35mukay4"]
+
+[ext_resource type="Texture2D" uid="uid://fpr6rnv1gnm2" path="res://Assets/2D/UI/hud/settings/bone_slider.png" id="1_bjpm7"]
+[ext_resource type="Texture2D" uid="uid://dq32jk2kupr5j" path="res://Assets/2D/UI/hud/settings/slider_bar.png" id="2_q72a1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bjpm7"]
+content_margin_left = 9.5
+content_margin_right = 9.5
+texture = ExtResource("1_bjpm7")
+expand_margin_top = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q72a1"]
+content_margin_left = 9.5
+content_margin_right = 9.5
+texture = ExtResource("1_bjpm7")
+expand_margin_top = 12.0
+expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_muwp8"]
+content_margin_left = 9.5
+content_margin_right = 9.5
+texture = ExtResource("1_bjpm7")
+expand_margin_top = 12.0
+expand_margin_bottom = 12.0
+modulate_color = Color(0.8, 0.8, 0.8, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4hfxe"]
+texture = ExtResource("2_q72a1")
+texture_margin_top = 1.0
+texture_margin_bottom = 1.0
+axis_stretch_horizontal = 2
+
+[resource]
+HScrollBar/styles/grabber = SubResource("StyleBoxTexture_bjpm7")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_q72a1")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_muwp8")
+HScrollBar/styles/scroll = SubResource("StyleBoxTexture_4hfxe")

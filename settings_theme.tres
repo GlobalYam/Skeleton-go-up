@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://ct66w5k41iikb" path="res://Assets/2D/UI/Button/button_normal.png" id="3_7rioa"]
 [ext_resource type="Texture2D" uid="uid://b38ldhj8dgaxq" path="res://Assets/2D/UI/Button/button_hower_pressed.png" id="4_8ilw8"]
 [ext_resource type="FontFile" uid="uid://c4r7bavj5vvs7" path="res://Assets/2D/fonts/editundo.ttf" id="5_vsna7"]
+[ext_resource type="Texture2D" uid="uid://3x6hsp2udfks" path="res://Assets/2D/UI/hud/settings/checkbox_checked.png" id="6_check_on"]
+[ext_resource type="Texture2D" uid="uid://ct2x3j3j0kfbr" path="res://Assets/2D/UI/hud/settings/checkbox_unchecked.png" id="7_check_off"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j228i"]
 texture = ExtResource("1_x22y6")
@@ -62,6 +64,8 @@ texture_margin_right = 16.0
 texture_margin_bottom = 16.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_checkbox"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lx1mm"]
 
@@ -126,6 +130,14 @@ Button/styles/focus = SubResource("StyleBoxFlat_x22y6")
 Button/styles/hover = SubResource("StyleBoxTexture_6aqxm")
 Button/styles/normal = SubResource("StyleBoxTexture_udxob")
 Button/styles/pressed = SubResource("StyleBoxTexture_gfuye")
+CheckBox/icons/checked = ExtResource("6_check_on")
+CheckBox/icons/unchecked = ExtResource("7_check_off")
+CheckBox/styles/disabled = SubResource("StyleBoxEmpty_checkbox")
+CheckBox/styles/focus = SubResource("StyleBoxEmpty_checkbox")
+CheckBox/styles/hover = SubResource("StyleBoxEmpty_checkbox")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_checkbox")
+CheckBox/styles/normal = SubResource("StyleBoxEmpty_checkbox")
+CheckBox/styles/pressed = SubResource("StyleBoxEmpty_checkbox")
 CheckButton/styles/disabled = SubResource("StyleBoxTexture_lx1mm")
 CheckButton/styles/hover = SubResource("StyleBoxTexture_ctxl5")
 CheckButton/styles/hover_pressed = SubResource("StyleBoxTexture_bkiyq")

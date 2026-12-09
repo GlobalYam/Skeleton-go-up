@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://dji6d3lf3usvk"]
 
-[ext_resource type="Texture2D" uid="uid://dig0tdpj0u358" path="res://Assets/2D/UI/modular_pieces/combined.png" id="1_ay4m8"]
 [ext_resource type="Theme" uid="uid://ct4uhkycad72s" path="res://settings_theme.tres" id="1_fov5j"]
 [ext_resource type="Script" uid="uid://dnnpj78abonex" path="res://Scripts/UI/settings_panel.gd" id="2_h4e3b"]
+[ext_resource type="Texture2D" uid="uid://b7be7u0lbmkr5" path="res://Assets/2D/UI/modular_pieces/inventory_sheets.png" id="3_5r3fy"]
+[ext_resource type="Theme" uid="uid://bynyw35mukay4" path="res://settings_f.tres" id="4_n0hrt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1semd"]
 
 [node name="SettingsPanel" type="Control" unique_id=1379839250 groups=["settings_panel"]]
 layout_mode = 3
@@ -27,7 +30,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_ay4m8")
+texture = ExtResource("3_5r3fy")
 patch_margin_left = 18
 patch_margin_top = 18
 patch_margin_right = 18
@@ -36,11 +39,22 @@ axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 metadata/_edit_use_anchors_ = true
 
+[node name="ColorRect" type="ColorRect" parent="NinePatchRect" unique_id=1065633193]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = 14.0
+offset_right = 428.0
+offset_bottom = 534.0
+color = Color(0, 0, 0, 0.16862746)
+
 [node name="MarginContainer" type="MarginContainer" parent="NinePatchRect" unique_id=87766313]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 25
@@ -51,134 +65,221 @@ theme_override_constants/margin_bottom = 25
 [node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect/MarginContainer" unique_id=702132744]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1908773915]
-layout_mode = 2
+[node name="TitleLabel" type="Label" parent="NinePatchRect" unique_id=1908773915]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 20.0
+offset_right = 432.0
+offset_bottom = 49.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "Settings"
 horizontal_alignment = 1
 
-[node name="AudioLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=188666583]
-layout_mode = 2
+[node name="AudioLabel" type="Label" parent="NinePatchRect" unique_id=188666583]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 56.0
+offset_right = 107.0
+offset_bottom = 78.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Audio"
 horizontal_alignment = 1
 
-[node name="MasterLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=668308195]
-layout_mode = 2
+[node name="MasterLabel" type="Label" parent="NinePatchRect" unique_id=668308195]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 80.0
+offset_right = 114.0
+offset_bottom = 95.0
 text = "Master"
 horizontal_alignment = 1
 
-[node name="MasterScroll" type="HScrollBar" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1910056972]
+[node name="MasterScroll" type="HScrollBar" parent="NinePatchRect" unique_id=1910056972]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 120.0
+offset_top = 84.0
+offset_right = 390.0
+offset_bottom = 92.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
+theme = ExtResource("4_n0hrt")
 
-[node name="SFXLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1576672321]
-layout_mode = 2
+[node name="SFXLabel" type="Label" parent="NinePatchRect" unique_id=1576672321]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 149.0
+offset_right = 97.0
+offset_bottom = 164.0
 text = "SFX"
 horizontal_alignment = 1
 
-[node name="SFXScroll" type="HScrollBar" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=136545361]
+[node name="SFXScroll" type="HScrollBar" parent="NinePatchRect" unique_id=136545361]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 120.0
+offset_top = 152.0
+offset_right = 390.0
+offset_bottom = 160.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
+theme = ExtResource("4_n0hrt")
 
-[node name="MusicLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1983636225]
-layout_mode = 2
+[node name="MusicLabel" type="Label" parent="NinePatchRect" unique_id=1983636225]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 114.0
+offset_right = 115.0
+offset_bottom = 129.0
 text = "Music"
 horizontal_alignment = 1
 
-[node name="MusicScroll" type="HScrollBar" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1244562083]
+[node name="MusicScroll" type="HScrollBar" parent="NinePatchRect" unique_id=1244562083]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 120.0
+offset_top = 118.0
+offset_right = 390.0
+offset_bottom = 126.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
+theme = ExtResource("4_n0hrt")
 
-[node name="GraphicsLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=2024103647]
-layout_mode = 2
+[node name="GraphicsLabel" type="Label" parent="NinePatchRect" unique_id=2024103647]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 184.0
+offset_right = 129.0
+offset_bottom = 206.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Graphics"
 horizontal_alignment = 1
 
-[node name="FullscreenLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=838569520]
-layout_mode = 2
+[node name="FullscreenCheck" type="CheckBox" parent="NinePatchRect" unique_id=789242853]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 167.0
+offset_top = 214.0
+offset_right = 183.0
+offset_bottom = 230.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1semd")
+
+[node name="FullscreenLabel" type="Label" parent="NinePatchRect" unique_id=838569520]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 214.0
+offset_right = 150.0
+offset_bottom = 229.0
 text = "Fullscreen"
 horizontal_alignment = 1
 
-[node name="FullscreenCheck" type="CheckBox" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=122962876]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="VsyncLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1036005960]
-layout_mode = 2
+[node name="VsyncLabel" type="Label" parent="NinePatchRect" unique_id=1036005960]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 241.0
+offset_right = 107.0
+offset_bottom = 256.0
 text = "Vsync"
 horizontal_alignment = 1
 
-[node name="VsyncCheck" type="CheckBox" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=2061011629]
+[node name="VsyncCheck" type="CheckBox" parent="NinePatchRect" unique_id=1763271195]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 167.0
+offset_top = 240.0
+offset_right = 183.0
+offset_bottom = 256.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="OutlineLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer"]
-layout_mode = 2
-text = "Character Outlines"
+[node name="OutlineLabel" type="Label" parent="NinePatchRect" unique_id=234438590]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 268.0
+offset_right = 209.0
+offset_bottom = 283.0
+text = "Character  Outlines"
 horizontal_alignment = 1
 
-[node name="OutlineCheck" type="CheckBox" parent="NinePatchRect/MarginContainer/VBoxContainer"]
+[node name="OutlineCheck" type="CheckBox" parent="NinePatchRect" unique_id=1990048102]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 227.0
+offset_top = 267.0
+offset_right = 243.0
+offset_bottom = 283.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="PixelLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1032943407]
-visible = false
-layout_mode = 2
+[node name="PixelLabel" type="Label" parent="NinePatchRect" unique_id=1032943407]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 296.0
+offset_right = 143.0
+offset_bottom = 311.0
 text = "Pixel Filter"
 horizontal_alignment = 1
 
-[node name="PixelCheck" type="CheckBox" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1667622438]
+[node name="PixelCheck" type="CheckBox" parent="NinePatchRect" unique_id=1667622438]
 unique_name_in_owner = true
-visible = false
-layout_mode = 2
+layout_mode = 0
+offset_left = 167.0
+offset_top = 295.0
+offset_right = 183.0
+offset_bottom = 311.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="RenderLabel" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1987643890]
-layout_mode = 2
+[node name="RenderLabel" type="Label" parent="NinePatchRect" unique_id=1987643890]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 329.0
+offset_right = 155.0
+offset_bottom = 344.0
 text = "Render Resolution"
 horizontal_alignment = 1
 
-[node name="RenderScroll" type="HScrollBar" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=853733756]
+[node name="RenderScroll" type="HScrollBar" parent="NinePatchRect" unique_id=853733756]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 166.0
+offset_top = 333.0
+offset_right = 397.0
+offset_bottom = 341.0
 size_flags_horizontal = 3
-size_flags_vertical = 4
+offset_transform_enabled = true
+theme = ExtResource("4_n0hrt")
 
-[node name="ResetButton" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1979417139]
+[node name="ResetButton" type="Button" parent="NinePatchRect" unique_id=1979417139]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 145.0
+offset_top = 403.0
+offset_right = 285.0
+offset_bottom = 450.0
 text = "reset settings"
 
-[node name="CloseButton" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=469829932]
+[node name="CloseButton" type="Button" parent="NinePatchRect" unique_id=469829932]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
+offset_left = 172.0
+offset_top = 463.0
+offset_right = 256.0
+offset_bottom = 510.0
 text = "Close"
 
-[connection signal="value_changed" from="NinePatchRect/MarginContainer/VBoxContainer/MasterScroll" to="." method="_on_master_scroll_value_changed"]
-[connection signal="value_changed" from="NinePatchRect/MarginContainer/VBoxContainer/SFXScroll" to="." method="_on_sfx_scroll_value_changed"]
-[connection signal="value_changed" from="NinePatchRect/MarginContainer/VBoxContainer/MusicScroll" to="." method="_on_music_scroll_value_changed"]
-[connection signal="toggled" from="NinePatchRect/MarginContainer/VBoxContainer/FullscreenCheck" to="." method="_on_fullscreen_check_toggled"]
-[connection signal="toggled" from="NinePatchRect/MarginContainer/VBoxContainer/VsyncCheck" to="." method="_on_vsync_check_toggled"]
-[connection signal="toggled" from="NinePatchRect/MarginContainer/VBoxContainer/PixelCheck" to="." method="_on_pixel_check_toggled"]
-[connection signal="toggled" from="NinePatchRect/MarginContainer/VBoxContainer/OutlineCheck" to="." method="_on_outline_check_toggled"]
-[connection signal="value_changed" from="NinePatchRect/MarginContainer/VBoxContainer/RenderScroll" to="." method="_on_render_scroll_value_changed"]
-[connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
-[connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="value_changed" from="NinePatchRect/MasterScroll" to="." method="_on_master_scroll_value_changed"]
+[connection signal="value_changed" from="NinePatchRect/SFXScroll" to="." method="_on_sfx_scroll_value_changed"]
+[connection signal="value_changed" from="NinePatchRect/MusicScroll" to="." method="_on_music_scroll_value_changed"]
+[connection signal="toggled" from="NinePatchRect/FullscreenCheck" to="." method="_on_fullscreen_check_toggled"]
+[connection signal="toggled" from="NinePatchRect/VsyncCheck" to="." method="_on_vsync_check_toggled"]
+[connection signal="toggled" from="NinePatchRect/OutlineCheck" to="." method="_on_outline_check_toggled"]
+[connection signal="toggled" from="NinePatchRect/PixelCheck" to="." method="_on_pixel_check_toggled"]
+[connection signal="value_changed" from="NinePatchRect/RenderScroll" to="." method="_on_render_scroll_value_changed"]
+[connection signal="pressed" from="NinePatchRect/ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="NinePatchRect/CloseButton" to="." method="_on_close_button_pressed"]
