@@ -28,6 +28,7 @@ manager, equipment visuals, health, interaction, and the entire game UI.
 | `RingComponent` | The five ring slots and their levels |
 | `DamageNumberComponent` | Shows damage taken as red floating text, from the health component's `hit` signal |
 | `PlayerAnimation` | Drives the model's walk animations from the movement, see below |
+| `CooldownRing` | Attack and dash cooldowns as arcs on the floor, see [Cooldown ring](#cooldown-ring) |
 
 The player body is on layer 2 (Player) and masks 125: World, Enemy, NPC,
 Interactable, Loot, and Hazard. It does not mask the Components layer.
@@ -340,6 +341,16 @@ gives it inherited horizontal velocity plus the weapon's travel speed
 for the hit pipeline.
 
 ---
+
+### Cooldown ring
+
+`CooldownRing` (`Scenes/Characters/Player/cooldown_ring.tscn`) shows the cooldowns in the world
+instead of on the HUD: two thin arcs just above the player's feet, 2 m across. The outer, bone
+white arc is the attack (`WeaponComponent.cooldown_left`), the inner, blue one the dash
+(`Player.dash_cooldown`). An arc only shows while its cooldown runs, fills clockwise, pulses
+when ready and fades; cooldowns under 0.3 s (the dagger's) never show, so fast weapons don't
+flicker. It only reads the timers. It is a configured [TimerRing](effects.md#timer-ring): the
+two arcs, their colours and radii are `TimerRingArc` resources in that scene.
 
 ## Interaction
 

@@ -99,3 +99,5 @@ Conditions shared by several items are files in `Resources/Conditions/`.
   screen, an enemy's as text above it. The text is its own timer in two colours: all
   red when it has just started, red on the left half and white on the right half way
   through, all white at the end. `Condition.elapsed / duration` is the fraction.
+  Another option, already built: a `TimerRing` arc round the character's feet, fed with
+  `set_time_left(index, duration - elapsed)` (see [effects](effects.md#timer-ring)).
