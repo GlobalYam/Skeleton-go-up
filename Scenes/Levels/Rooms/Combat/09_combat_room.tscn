@@ -33,6 +33,12 @@
 [ext_resource type="PackedScene" uid="uid://n1freqs7ai6v" path="res://Assets/3D/asset_scenes/Environment/platform.tscn" id="30_cmre1"]
 [ext_resource type="PackedScene" uid="uid://c5js0st8fvuc6" path="res://Assets/3D/asset_scenes/Environment/skeleton_pose_2.tscn" id="31_yousn"]
 
+[sub_resource type="FogMaterial" id="FogMaterial_yousn"]
+density = 4.0
+emission = Color(0.041757256, 0.005448642, 0.002793745, 1)
+height_falloff = 0.33
+edge_fade = 0.05
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5i1x"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_tvpxb"]
@@ -82,10 +88,15 @@ albedo_color = Color(0, 0, 0, 1)
 script = ExtResource("1_ntcvt")
 room_size = 0
 
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1378875821]
+transform = Transform3D(7.933369, 0, 0, 0, 2.4578266, 0, 0, 0, 10.336201, -13.798531, -27.330118, 11.784349)
+shape = 4
+material = SubResource("FogMaterial_yousn")
+
 [node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=774217881]
 transform = Transform3D(0.06115681, -0.9381423, 0.34080634, 0.021754354, 0.34261718, 0.93922323, -0.99789107, -0.050025873, 0.041362055, 8.871864, 13.291288, 2.2848644)
 light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
-light_energy = 0.5
+light_energy = 0.2
 shadow_opacity = 0.79
 shadow_blur = 2.0
 directional_shadow_mode = 0
@@ -93,7 +104,7 @@ directional_shadow_mode = 0
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1295506981]
 transform = Transform3D(0.18906653, -0.97319853, -0.13091408, 0.38585022, -0.048967052, 0.921261, -0.9029803, -0.22469284, 0.36625087, 8.871864, 13.291288, 2.2848644)
 light_color = Color(0.9533387, 0.9123932, 0.83948416, 1)
-light_energy = 0.9
+light_energy = 0.35
 shadow_enabled = true
 shadow_opacity = 0.79
 shadow_blur = 2.0
@@ -224,6 +235,10 @@ size = Vector3(7, 1.907, 5.119)
 [node name="platform" parent="_meshes/_setdressing" unique_id=1595994685 instance=ExtResource("30_cmre1")]
 transform = Transform3D(1.1086555, 0, -0.45922017, 0, 1.2, 0, 0.45922017, 0, 1.1086555, 0, 1.034, -21.387693)
 
+[node name="CSGBox3D" type="CSGBox3D" parent="_meshes/_setdressing/platform" unique_id=444523987]
+transform = Transform3D(0.9238782, 0, 0.38268304, 0, 0.99999857, 0, -0.38268304, 0, 0.9238782, 2.1019545, 0.6540838, 5.0745654)
+size = Vector3(1.5, 0.372, 0.112)
+
 [node name="skeleton_pose2" parent="_meshes/_setdressing/platform" unique_id=910724810 instance=ExtResource("31_yousn")]
 transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 1.5427957, 0.9417484, 4.011998)
 
@@ -317,11 +332,27 @@ transform = Transform3D(1.5, 0, 0, 0, 2, 0, 0, 0, 1.5, -8, 0, -5.179203)
 [node name="fireCesner_boneHook" parent="_meshes/_setdressing/pillars/pillar_01" unique_id=893163509 instance=ExtResource("17_ees8v")]
 transform = Transform3D(1.3227961e-09, 0, 1.3333333, 0, 1, 0, -1.3333333, 0, 1.3227961e-09, 1.04, 1.4, 0)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="_meshes/_setdressing/pillars/pillar_01/fireCesner_boneHook" unique_id=470903961]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.43740165, 0)
+light_color = Color(0.9892723, 0.8746527, 0.7438078, 1)
+light_energy = 5.0
+shadow_enabled = true
+shadow_opacity = 0.6
+omni_range = 5.5403333
+
 [node name="pillar_02" parent="_meshes/_setdressing/pillars" unique_id=742731111 instance=ExtResource("8_qoytf")]
 transform = Transform3D(1.5, 0, 0, 0, 2, 0, 0, 0, 1.5, 8, 0, -5.179203)
 
 [node name="fireCesner_boneHook" parent="_meshes/_setdressing/pillars/pillar_02" unique_id=1920357319 instance=ExtResource("17_ees8v")]
 transform = Transform3D(-5.828185e-08, 0, -1.3333333, 0, 1, 0, 1.3333333, 0, -5.828185e-08, -1.04, 1.4, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="_meshes/_setdressing/pillars/pillar_02/fireCesner_boneHook" unique_id=1772081505]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.43740165, 0)
+light_color = Color(0.9892723, 0.8746527, 0.7438078, 1)
+light_energy = 5.0
+shadow_enabled = true
+shadow_opacity = 0.6
+omni_range = 5.5403333
 
 [node name="pillar_03" parent="_meshes/_setdressing/pillars" unique_id=518933795 instance=ExtResource("8_qoytf")]
 transform = Transform3D(1.5, 0, -2.6226832e-07, 0, 2, 0, 2.6226832e-07, 0, 1.5, -8, 0, 10.846)
@@ -757,3 +788,11 @@ operation = 2
 radius = 4.0
 height = 9.875092
 sides = 16
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2102022094]
+transform = Transform3D(1, 0, 0, 0, 0.7375906, 0.67524815, 0, -0.67524815, 0.7375906, 0, 16.75238, -3.7105768)
+light_color = Color(0.7913153, 0.75949395, 0.695177, 1)
+light_energy = 50.0
+light_size = 1.0
+spot_range = 25.219517
+spot_angle = 10.01371
