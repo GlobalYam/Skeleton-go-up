@@ -10,14 +10,23 @@ open `audio_manager.tscn`, select the `AudioManager` node and find the entry in 
 
 ## Buses and settings
 
-| Bus | Settings slider | Used by |
-|---|---|---|
-| `Master` | Master | everything (the other two send to it) |
-| `SFX` | Sound effects | every sound effect entry |
-| `Music` | Music | the music tracks and the hub song |
+| Bus | Sends to | Settings slider | Used by |
+|---|---|---|---|
+| `Master` | | Master | everything |
+| `Music` | Master | Music | the music tracks and the hub song |
+| `SFX` | Master | SFX | every sound effect, through the four groups below |
+| `Player` | SFX | Player | Dash Swoosh, Footstep, Intro Fall, Intro Thud, Player Death, Heal, Hit 1, Weapon Impact, Weapon Slash |
+| `Enemies` | SFX | Enemies | Enemy Spawn, Boss Spawn, the chirps, Ghost Death, Ghost Spear, Fireball, Wizard Spell, Heat Burn |
+| `UI` | SFX | UI | UI Click, Coin Ding, Chest Open, Chest Shine, Coin |
+| `Ambient` | SFX | Ambient | Door, Speech Voice |
 
-A `SoundEffect` without a `bus_name` plays on Master and ignores the SFX slider: give every new
-entry `SFX`. Until 2026-12-10 the Dash Swoosh had none.
+SFX turns every sound effect up or down; a group slider only its group. The group sliders are
+saved in `user://settings.cfg` as `player_volume`, `enemies_volume`, `ui_volume` and
+`ambient_volume` (default 1.0), next to the others (`SettingsManager.GROUP_BUSES`). The buses are
+in `default_bus_layout.tres`.
+
+A new sound entry goes on one of the four group buses. One without a `bus_name` plays on Master
+and ignores the SFX and group sliders (until 2026-12-10 the Dash Swoosh had none).
 
 ## Playing a sound
 

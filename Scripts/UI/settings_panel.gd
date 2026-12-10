@@ -6,6 +6,8 @@ signal closed
 @onready var master_scroll: HScrollBar = %MasterScroll
 @onready var sfx_scroll: HScrollBar = %SFXScroll
 @onready var music_scroll: HScrollBar = %MusicScroll
+## One slider per sound effect group (SettingsManager.GROUP_BUSES), found by name: <Bus>VolumeScroll
+@onready var group_scrolls: Dictionary = _find_group_scrolls()
 @onready var fullscreen_check: CheckBox = %FullscreenCheck
 @onready var vsync_check: CheckBox = %VsyncCheck
 @onready var pixel_check: CheckBox = %PixelCheck
@@ -34,6 +36,10 @@ func _ready() -> void:
 	for control in [master_scroll, sfx_scroll, music_scroll, render_scroll,
 			fullscreen_check, vsync_check, pixel_check, low_effects_check, reset_button, close_button]:
 		control.focus_mode = Control.FOCUS_ALL
+	for bus in group_scrolls:
+		var scroll: HScrollBar = group_scrolls[bus]
+		scroll.focus_mode = Control.FOCUS_ALL
+		scroll.value_changed.connect(_on_group_scroll_value_changed.bind(bus))
 
 	_sync_from_manager()
 	hide()
@@ -83,7 +89,7 @@ func _process(delta: float) -> void:
 
 func _focused_slider() -> HScrollBar:
 	var focus := get_viewport().gui_get_focus_owner()
-	for slider in [master_scroll, sfx_scroll, music_scroll, render_scroll]:
+	for slider in [master_scroll, sfx_scroll, music_scroll, render_scroll] + group_scrolls.values():
 		if focus == slider:
 			return slider
 	return null
@@ -93,6 +99,8 @@ func _sync_from_manager() -> void:
 	master_scroll.value = SettingsManager.master_volume * 100.0
 	sfx_scroll.value = SettingsManager.sfx_volume * 100.0
 	music_scroll.value = SettingsManager.music_volume * 100.0
+	for bus in group_scrolls:
+		group_scrolls[bus].value = SettingsManager.get_group_volume(bus) * 100.0
 	fullscreen_check.button_pressed = SettingsManager.fullscreen
 	vsync_check.button_pressed = SettingsManager.vsync
 	pixel_check.button_pressed = SettingsManager.pixel_filter
@@ -113,6 +121,20 @@ func _on_sfx_scroll_value_changed(value: float) -> void:
 	SettingsManager.set_sfx_volume(value / 100.0)
 	SettingsManager.request_save()
 
+
+func _on_group_scroll_value_changed(value: float, bus: StringName) -> void:
+	if _syncing:
+		return
+	SettingsManager.set_group_volume(bus, value / 100.0)
+	SettingsManager.request_save()
+
+func _find_group_scrolls() -> Dictionary:
+	var found := {}
+	for bus in SettingsManager.GROUP_BUSES:
+		var scroll := find_child(String(bus) + "VolumeScroll", true, false) as HScrollBar
+		if scroll != null:
+			found[bus] = scroll
+	return found
 
 func _on_music_scroll_value_changed(value: float) -> void:
 	if _syncing:

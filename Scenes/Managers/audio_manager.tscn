@@ -53,7 +53,7 @@ resource_name = "Chest Open"
 script = ExtResource("2_dm4xc")
 type = 1
 sound_effect = ExtResource("3_8q406")
-bus_name = &"SFX"
+bus_name = &"UI"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_fjpqp"]
@@ -62,7 +62,7 @@ script = ExtResource("2_dm4xc")
 type = 2
 sound_effect = ExtResource("4_dm4xc")
 volume = -18.0
-bus_name = &"SFX"
+bus_name = &"UI"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_y7np8"]
@@ -73,7 +73,7 @@ sound_effect = ExtResource("5_8q406")
 volume = 6.0
 volume_randomness = 2.6
 pitch_randomness = 0.2
-bus_name = &"SFX"
+bus_name = &"Player"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_8q406"]
@@ -85,7 +85,7 @@ sound_effect = ExtResource("6_brptx")
 volume = -14.0
 volume_randomness = 0.3
 pitch_randomness = 0.15
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_kd5to"]
@@ -96,7 +96,7 @@ sound_effect = ExtResource("8_uwgts")
 volume = -16.0
 volume_randomness = 0.3
 pitch_randomness = 0.2
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_brptx"]
@@ -108,7 +108,7 @@ sound_effect = ExtResource("7_kd5to")
 volume = -9.0
 volume_randomness = 0.3
 pitch_randomness = 0.2
-bus_name = &"SFX"
+bus_name = &"Ambient"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_uwgts"]
@@ -119,7 +119,7 @@ sound_effect = ExtResource("9_57ce3")
 volume = -21.0
 volume_randomness = 0.3
 pitch_randomness = 0.2
-bus_name = &"SFX"
+bus_name = &"UI"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kf8lc"]
@@ -139,7 +139,7 @@ type = 8
 sound_effect = SubResource("AudioStreamRandomizer_kf8lc")
 volume_randomness = 1.3
 pitch_randomness = 0.15
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="AudioStreamWAV" id="AudioStreamWAV_x5jdb"]
@@ -173,7 +173,7 @@ type = 9
 sound_effect = SubResource("AudioStreamRandomizer_m2il7")
 volume_randomness = 1.3
 pitch_randomness = 0.15
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_eof5d"]
@@ -189,7 +189,7 @@ type = 10
 sound_effect = SubResource("AudioStreamRandomizer_eof5d")
 volume_randomness = 1.3
 pitch_randomness = 0.15
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7m24h"]
@@ -204,7 +204,7 @@ type = 11
 sound_effect = SubResource("AudioStreamRandomizer_7m24h")
 volume_randomness = 1.3
 pitch_randomness = 0.15
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_53c34"]
@@ -214,7 +214,7 @@ type = 12
 sound_effect = ExtResource("21_x5jdb")
 volume_randomness = 1.2
 pitch_randomness = 0.1
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_uhsfk"]
@@ -231,7 +231,7 @@ type = 13
 sound_effect = SubResource("AudioStreamRandomizer_uhsfk")
 volume_randomness = 1.2
 pitch_randomness = 0.1
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_55xxu"]
@@ -241,7 +241,7 @@ type = 14
 sound_effect = ExtResource("27_uhsfk")
 volume_randomness = 1.0
 pitch_randomness = 0.1
-bus_name = &"SFX"
+bus_name = &"Player"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a0f6i"]
@@ -258,7 +258,7 @@ type = 15
 sound_effect = SubResource("AudioStreamRandomizer_a0f6i")
 volume_randomness = 1.0
 pitch_randomness = 0.1
-bus_name = &"SFX"
+bus_name = &"Player"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ujxwq"]
@@ -274,7 +274,7 @@ type = 16
 sound_effect = SubResource("AudioStreamRandomizer_ujxwq")
 volume_randomness = 1.0
 pitch_randomness = 0.1
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_a0f6i"]
@@ -284,7 +284,7 @@ type = 17
 sound_effect = ExtResource("35_bgftu")
 volume_randomness = 1.0
 pitch_randomness = 0.1
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bgftu"]
@@ -299,7 +299,7 @@ type = 18
 sound_effect = SubResource("AudioStreamRandomizer_bgftu")
 volume_randomness = 1.0
 pitch_randomness = 0.1
-bus_name = &"SFX"
+bus_name = &"UI"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_n4uxc"]
@@ -310,7 +310,7 @@ sound_effect = ExtResource("38_5maet")
 volume = -4.0
 volume_randomness = 1.0
 pitch_randomness = 0.1
-bus_name = &"SFX"
+bus_name = &"Player"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_fspgc"]
@@ -319,7 +319,7 @@ script = ExtResource("2_dm4xc")
 type = 20
 sound_effect = ExtResource("37_k4yws")
 volume = -9.9
-bus_name = &"SFX"
+bus_name = &"UI"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_heal"]
@@ -331,7 +331,7 @@ sound_effect = SubResource("AudioStreamRandomizer_bgftu")
 volume = -6.0
 pitch_scale = 1.5
 pitch_randomness = 0.05
-bus_name = &"SFX"
+bus_name = &"Player"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_ygq04"]
@@ -374,7 +374,7 @@ sound_effect = SubResource("AudioStreamRandomizer_steps")
 volume = -12.0
 volume_randomness = 1.5
 pitch_randomness = 0.1
-bus_name = &"SFX"
+bus_name = &"Player"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_intro_fall"]
@@ -383,7 +383,7 @@ script = ExtResource("2_dm4xc")
 type = 23
 sound_effect = ExtResource("intro_fall")
 volume = -6.0
-bus_name = &"SFX"
+bus_name = &"Player"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_intro_thud"]
@@ -392,7 +392,7 @@ script = ExtResource("2_dm4xc")
 type = 24
 sound_effect = ExtResource("intro_thud")
 volume = 0.0
-bus_name = &"SFX"
+bus_name = &"Player"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_voice"]
@@ -401,7 +401,7 @@ script = ExtResource("2_dm4xc")
 type = 25
 sound_effect = ExtResource("9_57ce3")
 volume = 10.0
-bus_name = &"SFX"
+bus_name = &"Ambient"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_heat"]
@@ -411,7 +411,7 @@ type = 26
 sound_effect = ExtResource("33_yavy1")
 volume = -6.0
 pitch_randomness = 0.05
-bus_name = &"SFX"
+bus_name = &"Enemies"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [sub_resource type="Resource" id="Resource_player_death"]
@@ -420,7 +420,7 @@ script = ExtResource("2_dm4xc")
 limit = 1
 type = 27
 sound_effect = ExtResource("player_death")
-bus_name = &"SFX"
+bus_name = &"Player"
 metadata/_custom_type_script = "uid://brq3mnph2rxrx"
 
 [node name="AudioManager" type="Node3D" unique_id=2018543830]

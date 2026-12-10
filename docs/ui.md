@@ -615,6 +615,9 @@ while the right stick is inside its aiming deadzone.
 
 There is no rebinding UI. Both Settings buttons open a working panel for audio,
 fullscreen, vsync, render scale, and outlines; the pixel filter is still inert.
+Audio has Master, Music and SFX, and under SFX one slider per sound group
+(Player, Enemies, UI, Ambient; `<Group>VolumeScroll`, found by name, see
+[Audio](audio.md#buses-and-settings)). Reset and Close share the bottom row.
 See [NP-026](known-problems.md#np-026-pixel-filter-setting-is-a-no-op).
 
 ---
