@@ -13,6 +13,9 @@ extends AttackStrategy
 ## Where the trail sits relative to the attack's position, which is its centre
 @export var offset := Vector3.ZERO
 
+# [scene's process material, colour] -> the tinted copy, see on_spawn()
+static var _tinted_materials := {}
+
 func on_spawn(attack: Attack) -> void:
 	if trail_scene == null:
 		return
@@ -28,11 +31,15 @@ func on_spawn(attack: Attack) -> void:
 		push_warning("AttackTrailStrategy: trail_scene's root needs the AttackTrail or ParticleEmitter script")
 		node.free()
 		return
-	# Same colour as the swing (the weapon's attack_tint). A copy of the material, so attacks
-	# with different tints don't recolour each other's trails
+	# Same colour as the swing (the weapon's attack_tint). A copy of the material per colour, so
+	# attacks with different tints don't recolour each other's trails, shared by every attack of
+	# that colour rather than one per attack
 	if trail.process_material is ParticleProcessMaterial:
-		var material := trail.process_material.duplicate() as ParticleProcessMaterial
-		material.color = attack.swing.modulate
-		trail.process_material = material
+		var key := [trail.process_material, attack.swing.modulate]
+		if not _tinted_materials.has(key):
+			var material := trail.process_material.duplicate() as ParticleProcessMaterial
+			material.color = attack.swing.modulate
+			_tinted_materials[key] = material
+		trail.process_material = _tinted_materials[key]
 	GameManager.spawn_parent(attack).add_child(trail)
 	trail.global_position = attack.global_position + offset

@@ -255,6 +255,25 @@ size_flags_horizontal = 3
 offset_transform_enabled = true
 theme = ExtResource("4_n0hrt")
 
+[node name="LowEffectsLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 368.0
+offset_right = 209.0
+offset_bottom = 383.0
+text = "Low Effects"
+horizontal_alignment = 1
+
+[node name="LowEffectsCheck" type="CheckBox" parent="NinePatchRect"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 227.0
+offset_top = 367.0
+offset_right = 243.0
+offset_bottom = 383.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
 [node name="ResetButton" type="Button" parent="NinePatchRect" unique_id=1979417139]
 unique_name_in_owner = true
 layout_mode = 0
@@ -281,5 +300,6 @@ text = "Close"
 [connection signal="toggled" from="NinePatchRect/OutlineCheck" to="." method="_on_outline_check_toggled"]
 [connection signal="toggled" from="NinePatchRect/PixelCheck" to="." method="_on_pixel_check_toggled"]
 [connection signal="value_changed" from="NinePatchRect/RenderScroll" to="." method="_on_render_scroll_value_changed"]
+[connection signal="toggled" from="NinePatchRect/LowEffectsCheck" to="." method="_on_low_effects_check_toggled"]
 [connection signal="pressed" from="NinePatchRect/ResetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="NinePatchRect/CloseButton" to="." method="_on_close_button_pressed"]

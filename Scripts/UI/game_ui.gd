@@ -29,16 +29,33 @@ func _ready() -> void:
 		ring_shop_panel.close_requested.connect(close_ring_shop)
 	if not weapon_rack_panel.close_requested.is_connected(close_weapon_rack):
 		weapon_rack_panel.close_requested.connect(close_weapon_rack)
+	if not pause_menu.resume_requested.is_connected(close_pause):
+		pause_menu.resume_requested.connect(close_pause)
 
 func _input(event: InputEvent) -> void:
 	# Record the device before any UI branch can mark the event handled.
 	InputManager.observe_event(event)
-	if event.is_action_pressed("ui_cancel"):
-		if _close_ui_on_cancel():
+	var cancel := event.is_action_pressed("ui_cancel")
+	var pause := event.is_action_pressed("pause")
+	var inventory_key := event.is_action_pressed("toggle_inventory")
+	if not (cancel or pause or inventory_key):
+		return
+	# No UI over the loading screen or a room fade: pausing there unpaused the load (2026-12-10)
+	if _ui_blocked():
+		get_viewport().set_input_as_handled()
+		return
+
+	# Esc is both ui_cancel and pause, so it is handled once here: back one screen, or open pause
+	if cancel or pause:
+		if back():
 			get_viewport().set_input_as_handled()
 			return
+		if pause:
+			open_pause()
+			get_viewport().set_input_as_handled()
+		return
 
-	if event.is_action_pressed("toggle_inventory"):
+	if inventory_key:
 		if inventory.visible:
 			hide_inventory()
 			get_viewport().set_input_as_handled()
@@ -47,60 +64,45 @@ func _input(event: InputEvent) -> void:
 			return
 		show_inventory()
 		get_viewport().set_input_as_handled()
-		return
-		
-	if event.is_action_pressed("pause"):
-		if pause_menu != null and pause_menu.settings_panel != null \
-				and pause_menu.settings_panel.is_open():
-			pause_menu.settings_panel.close()
-			get_viewport().set_input_as_handled()
-			return
-		if _active_modal == reward_panel:
-			close_chest()
-			get_viewport().set_input_as_handled()
-			return
-		if _active_modal == inventory:
-			hide_inventory()
-			get_viewport().set_input_as_handled()
-			return
-		if _active_modal == shop_panel:
-			close_shop()
-			get_viewport().set_input_as_handled()
-			return
-		if _active_modal == ring_shop_panel:
-			close_ring_shop()
-			get_viewport().set_input_as_handled()
-			return
-		if _active_modal == weapon_rack_panel:
-			close_weapon_rack()
-			get_viewport().set_input_as_handled()
-			return
-		if pause_menu != null:
-			pause_menu.toggle_pause()
-			hud.toggle_hud()
-		get_viewport().set_input_as_handled()
 
 func is_modal_open() -> bool:
 	return _active_modal != null
 
-## Closes whatever the controller's B / cancel button should close. Returns true
-## when something was closed, so gameplay input does not also act on the same press.
-func _close_ui_on_cancel() -> bool:
+## The UI's back stack is at most three screens deep: gameplay, then one panel or the pause menu,
+## then a pause sub-screen (settings or the quit warning). back() closes the top one and returns
+## true, or returns false at gameplay. Every Esc, B and Start press goes through it (docs/ui.md)
+func back() -> bool:
+	if pause_menu.visible:
+		if not pause_menu.back():
+			close_pause()
+		return true
 	if inventory.visible:
 		hide_inventory()
 		return true
 	if _active_modal != null:
 		close_modal(_active_modal)
 		return true
-	if pause_menu != null and pause_menu.settings_panel != null \
-			and pause_menu.settings_panel.is_open():
-		pause_menu.settings_panel.close()
-		return true
-	if pause_menu != null and pause_menu.visible:
-		pause_menu.toggle_pause()
-		hud.toggle_hud()
-		return true
 	return false
+
+func _ui_blocked() -> bool:
+	return LoadingScreen.is_loading() or TransitionScreen.is_fading()
+
+func open_pause() -> void:
+	if is_modal_open() or pause_menu.visible:
+		return
+	pause_menu.open()
+	_apply()
+
+func close_pause() -> void:
+	pause_menu.close()
+	_apply()
+
+## Sets the tree's pause and the HUD from what is open, never by flipping them, so they can't
+## drift. The loading screen owns the pause while it loads
+func _apply() -> void:
+	hud.visible = not pause_menu.visible
+	if not LoadingScreen.is_loading():
+		get_tree().paused = _active_modal != null or pause_menu.visible
 
 func open_modal(panel: Control) -> void:
 	if panel == null or _active_modal == panel:
@@ -114,7 +116,7 @@ func open_modal(panel: Control) -> void:
 	panel.show()
 	hide_interact_icon()
 	hide_interaction_prompt()
-	get_tree().paused = true
+	_apply()
 	# Deferred so InputManager has processed the controller press that opened
 	# this panel before deciding whether the controller should own the focus.
 	_focus_panel.call_deferred(panel)
@@ -124,7 +126,7 @@ func close_modal(panel: Control) -> void:
 		return
 	panel.hide()
 	_active_modal = null
-	get_tree().paused = false
+	_apply()
 	get_viewport().gui_release_focus()
 	modal_closed.emit()
 

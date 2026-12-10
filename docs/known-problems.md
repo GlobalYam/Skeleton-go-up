@@ -49,7 +49,7 @@ next step.
 | Rooms and doors | [NP-006](#np-006-combat-room-05-has-only-one-door), [NP-036](#np-036-doors-activated-on-the-player-do-not-trigger-until-re-entered), [NP-038](#np-038-room-pool-is-runtime-scanned-and-includes-the-hub), [NP-048](#np-048-room-pool-order-is-filesystem-dependent), [NP-050](#np-050-runmanager-keeps-unused-state) |
 | Combat and stats | [NP-011](#np-011-player-hurt-stun-is-zero-and-there-are-no-i-frames), [NP-015](#np-015-defense-i-frames-and-life-steal-are-still-unused), [NP-020](#np-020-death-and-effect-timers-expire-while-paused), [NP-024](#np-024-enemy-windup-can-spam-look-at-errors), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-041](#np-041-healthcomponent-assumes-a-direct-child-layout), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-062](#np-062-a-character-with-stance-0-is-staggered-by-every-hit), [NP-063](#np-063-move-speed-0-breaks-the-player-model), [NP-066](#np-066-the-wizard-attacks-from-beyond-its-outer-range), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-068](#np-068-the-graphics-device-was-lost-during-combat), [NP-073](#np-073-attack-size-grows-too-fast), [NP-074](#np-074-crit-multiplier-does-nothing-on-most-items) |
 | Enemies and content | [NP-039](#np-039-boss-and-elite-rooms-lack-unique-encounters), [NP-042](#np-042-enemies-added-after-room-ready-are-not-counted), [NP-044](#np-044-legacy-hitboxhurtbox-damage-path-is-broken), [NP-071](#np-071-the-big-boss-is-too-easy-to-kite), [NP-072](#np-072-3d-sounds-are-heard-from-the-camera-not-the-player) |
-| Items and inventory | [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-025](#np-025-there-is-no-run-shop-room-or-selling), [NP-032](#np-032-inventory-failure-feedback-is-hidden), [NP-033](#np-033-item-registry-drops-duplicate-ids-and-external-items), [NP-034](#np-034-some-stats-are-missing-or-misformatted-in-the-ui), [NP-059](#np-059-the-shop-does-not-roll-item-stats), [NP-077](#np-077-left-hand-socket-moved-in-the-item-overhaul-unconfirmed), [NP-076](#np-076-coin-triggers-run-once-per-coin) |
+| Items and inventory | [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-025](#np-025-there-is-no-run-shop-room-or-selling), [NP-032](#np-032-inventory-failure-feedback-is-hidden), [NP-033](#np-033-item-registry-drops-duplicate-ids-and-external-items), [NP-034](#np-034-some-stats-are-missing-or-misformatted-in-the-ui), [NP-059](#np-059-the-shop-does-not-roll-item-stats) |
 | UI and input | [NP-023](#np-023-debug-console-cheats-ship-enabled), [NP-026](#np-026-pixel-filter-setting-is-a-no-op), [NP-051](#np-051-there-is-no-mouse-aim-indicator), [NP-067](#np-067-the-health-bar-has-no-width-limit), [NP-069](#np-069-drawing-a-rings-picture-logs-material-is-null) |
 | Save and data | [NP-001](#np-001-no-run-save-or-resume), [NP-017](#np-017-save-omits-storage-and-volatile-state), [NP-027](#np-027-one-hardcoded-save-slot-and-no-load-option), [NP-028](#np-028-a-version-mismatch-discards-the-save), [NP-030](#np-030-kill-and-run-statistics-never-update), [NP-031](#np-031-changing-max-health-does-not-heal), [NP-052](#np-052-save-errors-have-no-user-facing-feedback), [NP-053](#np-053-loading-runs-on-every-player-spawn-and-runs-have-no-checkpoint), [NP-057](#np-057-stats-names-four-different-things) |
 | Repository hygiene | [NP-046](#np-046-main-menu-prints-a-hardcoded-developer-save-path), [NP-047](#np-047-tracked-editor-temp-files-remain), [NP-075](#np-075-the-items-worktree-still-holds-the-item-text-rework) |
@@ -1110,6 +1110,15 @@ driver; run with `--rendering-driver vulkan`; on D3D12, clear `sparkle`, `drop_b
 `pickup_ring` on `coin_drop.tscn`; Event Viewer, System, for `Display` 4101 or `nvlddmkm` /
 `amdkmdag` errors at that time.
 
+**Second report (2026-12-10):** another teammate's game froze while the sound kept playing. Audio
+runs on its own thread, so a hang in the main or render thread looks exactly like this; a lost
+GPU device is the likeliest cause, but no log was kept. Since then `RunManager.breadcrumb()` logs
+run start and end, every room change, new floor and boss spawn, and any frame over 1 s (outside
+the loading screen), with time, floor, depth and room. After the next freeze, ask for
+`%APPDATA%\Godot\app_userdata\Skeleton Go UP\logs\godot.log` (exported builds: the game's own
+user folder) and Event Viewer, System, at that time; in Task Manager, "Not responding" means the
+main thread is stuck, a GPU at 0 % with the window drawn means a lost device.
+
 **Fix:** Unknown. Fewer GPU allocations in combat are worth having either way, but may not stop it: one
 pickup ring that stays on the player and is replayed, and tuned materials shared between emitters
 with the same settings.
@@ -1157,44 +1166,6 @@ or leap), ranged or area attacks that punish distance, or adds it summons. Tune 
 `big_boss_*` exports on `BaseRoom` meanwhile.
 
 **Related:** [Run generation](run-generation.md), [Enemies](enemies.md).
-
----
-
-## NP-077: Left-hand socket moved in the item overhaul, unconfirmed
-
-| | |
-| --- | --- |
-| Severity | **Low** |
-| Area | Player model, equipment |
-| Evidence | **Source** (2026-12-10) |
-| Status | Open |
-
-The item overhaul (`e296489`) changed `SocketHandLeft` in `player_model.tscn` from the
-`Skelly_index_001_L` bone to `Skelly_hand_L` and reset its hit-target rotation. It is not part of
-the item work, and it moves anything held or hit-tested at the left hand.
-
-**Next step:** confirm it was meant; otherwise restore the old bone and transforms.
-
-**Related:** [Player](player.md).
-
----
-
-## NP-076: Coin triggers run once per coin
-
-| | |
-| --- | --- |
-| Severity | **Low** |
-| Area | Items, performance |
-| Evidence | **Source** (2026-12-10) |
-| Status | Open |
-
-`Player.add_cash()` fires `TriggerEffectStrategy.Trigger.ON_CASH` once for every coin gained.
-A large gain (a 100-cash reward) runs every coin effect 100 times in one frame, which can be
-costly for effects that spawn attacks (the Pirate Hat's slashes).
-
-**Next step:** if it shows up in play, cap the fires per gain or roll the chance per gain.
-
-**Related:** [Conditions](conditions.md).
 
 ---
 
@@ -1264,25 +1235,26 @@ area. Item numbers that add `attack_size` would need a second look afterwards.
 | Severity | **Low** |
 | Area | Audio |
 | Evidence | **Reproduced** (playtest, 2026-12-07) |
-| Status | Open; a fix is in the code, switched off |
+| Status | Fix switched on 2026-12-10, retuned numbers need a listen; tune by ear |
 
 There is no `AudioListener3D` in play, so Godot hears 3D sounds from the camera, about 36 m
 above and behind the player. Zooming the camera in makes every sound louder at once (about
 +6 dB at half the distance), and sounds near the camera are louder than sounds near the
 player: the boss room's pillar gargoyles sound louder than the fight.
 
-**The fix, switched off:** `Scripts/Audio/player_listener.gd` on the `AudioListener` node in
+**The fix, switched on:** `Scripts/Audio/player_listener.gd` on the `AudioListener` node in
 `Scenes/Characters/Player/skellington.tscn` moves the ear to the player (1 m up, turned like
-the camera, so left and right still match the screen). Tick its `enabled` to try it. It is off
-because every sound is tuned for the camera's distance: all sound effects in
-`Scenes/Managers/audio_manager.tscn` use the default 3D settings (Inverse falloff,
-`unit_size_3d` 10, `max_db_3d` +6, no `max_distance_3d`). Heard from the player, a sound
-10 m away plays about 11 dB louder than today and a sound right next to the player about 17 dB
-louder (it hits the +6 dB cap), while far sounds drop off much more.
+the camera, so left and right still match the screen).
 
-**Next step:** Turn `enabled` on and retune by ear: lower the SFX bus, or the default
-`unit_size_3d` in `Scripts/Audio/sound_effect_settings.gd` (3 keeps about today's level for
-sounds 10 m away), and per sound where needed.
+**Retuning:** the camera sits 36 m from the player (`follow_offset` (16, 28, 16)), so today a sound
+near the action has gain `unit_size / 36` = 10 / 36 (about -11 dB). With the ear on the player, a
+sound 10 m away gets the same level at `unit_size` 3 (3 / 10). So the default `unit_size_3d` in
+`Scripts/Audio/sound_effect_settings.gd` is 3 (was 10), and `max_db_3d` 0 (was +6) so sounds right
+next to the player are at most the sound's own volume, about 11 dB louder than before, not 17.
+The two direct `AudioStreamPlayer3D`s (`spawn_attack_effect.gd`, `speech_component.gd`) use the same
+values. The hub's own placed player (`unit_size` 100 in `hub.tscn`) was not changed.
+
+**Next step:** listen and tune by ear: the SFX bus, `unit_size_3d` and `max_db_3d`, or single sounds.
 
 **Related:** [Enemies](enemies.md).
 

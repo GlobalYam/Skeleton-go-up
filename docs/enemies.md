@@ -6,8 +6,7 @@ gargoyle**. The bat, wizard, knight and rogue are the default enemies spawned in
 rooms with an `EnemySpawnArea`; elite rooms also spawn ghosts and walking
 gargoyles. The lil guy is the base modular body the knight, rogue and wild card
 extend. Static gargoyles are authored into selected combat, elite, and boss
-scenes. The wild card is the big-boss placeholder that replaces the boss room's
-usual enemies every fifth floor.
+scenes. Every boss room has one Big Guy brute; the every-fifth-floor big boss is turned off (off since 2026-12-10: `big_boss_every_floors` is 0).
 
 Bats, wizards, knights, rogues, lil guys, wild cards, ghosts and walking
 gargoyles chase and use melee attacks. Static gargoyles are stationary ranged
@@ -18,7 +17,7 @@ Every enemy is scaled by `Resources/Run/enemy_scaling.tres` on later floors.
 Room-clear counts, collision layers, and the gargoyle room-clear options are
 described below. The run has encounters across combat, elite, and boss rooms,
 but there is no unique scripted boss character or final win state; the "big boss"
-is a scaled wild card.
+(a scaled Big Guy) is turned off.
 
 ---
 

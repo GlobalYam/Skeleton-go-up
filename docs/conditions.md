@@ -70,7 +70,7 @@ to the hub makes a new player without any. A condition outlives whoever applied 
 | `ON_ATTACK` | Every attack the holder's weapon spawns | Nobody (holder only) |
 | `ON_DASH` | Every dash the player starts (`PlayerDash.enter`) | Nobody |
 | `ON_HURT` | Every hit the holder takes that does not kill it (`HealthComponent.take_damage`), bleeds included | Who dealt it |
-| `ON_CASH` | Every coin the player gains (`Player.add_cash`), once per cash | Nobody |
+| `ON_CASH` | Every cash gain of the player (`Player.add_cash`): once per gain, however much (a coin that arrives, every coin collected at once when leaving a room, a reward) | Nobody |
 | `ON_KILL` | Every character the holder kills, bleeds included (`HealthComponent.take_damage`, before `died`, so the one killed still has its conditions) | The one killed |
 
 `effects_on_other` run on the other one involved (the Blade of Dark-Rites counts the target's
@@ -177,7 +177,7 @@ Items that use a trigger without a condition: Leather Armor (on crit, heal 1), H
 hurt, 10%: heal 5), Hard hat but blue (on hurt, 5%: heal 10), Plain Shirt (on hurt, count
 down all by 1 s), Fancy Shirt (on hit, count down all by 0.5 s), Newsboy hat (on dash, count
 down all by 0.5 s), Chestplate (on hurt, extend all by 0.5 s), Fire Beanie (on dash, flame
-burst), Pirate shoes (on dash, coin wave), Pirate hat (on cash, 20% per coin: a slash).
+burst), Pirate shoes (on dash, coin wave), Pirate hat (on cash, 20%: a slash).
 
 The fire, flame and coin waves are placeholder looks: the aura sprite, tinted.
 

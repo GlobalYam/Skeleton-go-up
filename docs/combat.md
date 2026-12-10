@@ -121,8 +121,8 @@ the held weapon (`equipped`) if there is one, otherwise the character's own
 Held weapons (2026-11-18): every `Weapon` keeps the character's own attack in
 `innate` (`player_unarmed`, `bat_unarmed`, ...) and never forgets it. The **main
 hand** (`EquipmentSlot.Type.HAND`) only accepts `WeaponItemData`, an `EquipmentData`
-with a `weapon`: the Sword, Mace, Dagger, Halberd, Ghetto Bludgeon, Spear, Staff and Broken
-Sword. While one is held it replaces the innate attack: `Player._on_inventory_changed()` calls `Weapon.set_weapon()` with its
+with a `weapon`: the Sword, Mace, Dagger, Halberd, Ghetto Bludgeon, Spear, Staff, Broken
+Sword and Training sword. While one is held it replaces the innate attack: `Player._on_inventory_changed()` calls `Weapon.set_weapon()` with its
 weapon, or `null` for an empty hand. Held items that are not weapons (Bottle, Can)
 are a separate kind of item for the **off-hand** (`OFF_HAND`) and never touch
 attacks. Weapons are not found in runs: they are unlocked and taken from the hub's
@@ -130,9 +130,10 @@ weapon rack. Off-hand items are treasure.
 
 | Weapon | Damage | Item's attack | Strength scaling | Size | Distance | Travel | Recovery | Own effect |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `player_unarmed` | 1 | - | 1 | 2 × 2 | 1.5 | 2.0 | 0.75 | |
+| `player_unarmed` | 1 | - | 0.5 | 2 × 2 | 1.5 | 2.0 | 0.75 | |
 | `dagger_weapon` | 1 | 1 | 0.25 | 2 × 2 | 2.0 | 3.0 | 0.2 | |
-| `sword_weapon` | 2 | 2 | 0.75 | 3 × 3 | 1.5 | 2.0 | 0.55 | |
+| `sword_weapon` | 1 | 2 | 0.75 | 3 × 3 | 1.5 | 2.0 | 0.55 | |
+| `training_sword_weapon` | 2 | - | 0.625 | 3 × 3 | 1.5 | 2.0 | 0.625 | Halfway between unarmed and the Sword (with its item): 2 damage, 0.625 s; rack only, 5 cash |
 | `ghetto_bludgeon_weapon` | 2 | 3 | 1 | 3 × 3 | 1.5 | 2.0 | 0.8 | 25% to bleed, always crits bleeding enemies |
 | `broken_sword_weapon` | 1 (fixed) | - | 0 | 3 × 3 | 1.5 | 1.0 | 0.4 | Always 1 damage, 2 on a crit; ignores `attack` and `strength` |
 | `halberg_weapon` (Halberd) | 4 | 4 | 2 | 3 × 6 | 2.0 | 1.5 | 1.2 | |
@@ -579,8 +580,7 @@ and other bonuses live on the item's stat strategies and are added on top.
    for mode settings and [UI](ui.md#debug-console) for the debug console.
 7. Open the debug menu and use its room picker to load a later floor or the boss
    room. Enemies should have more health, damage, attack speed and speed from
-   `enemy_scaling`; on a fifth floor the boss room should contain the big wild-card
-   boss.
+   `enemy_scaling`. The boss room has one Big Guy (the fifth-floor big boss is turned off).
 
 The ghost scene uses the same melee pipeline and can be spawned as an elite-room
 extra at qualifying depths. Its 5 stance means it does not stagger until it has

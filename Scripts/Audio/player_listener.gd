@@ -1,9 +1,8 @@
 class_name PlayerListener
 extends AudioListener3D
 
-## OFF for now (enabled = false): the sounds' volumes are tuned for the camera's distance and have not
-## been retuned for this, see docs/known-problems.md NP-072. Turn enabled on in skellington.tscn's
-## AudioListener to try it.
+## ON. The sounds' 3D settings were retuned for it (unit_size_3d 3, max_db_3d 0 in
+## sound_effect_settings.gd), see docs/known-problems.md NP-072. Tune by ear.
 ##
 ## The ear for 3D sounds. Without it Godot listens from the camera, which sits far above the player,
 ## so zooming changed every sound's volume and things near the camera (boss-room pillar gargoyles)
@@ -11,8 +10,8 @@ extends AudioListener3D
 ## camera so left and right still match the screen. Goes on the player scene, top level so the
 ## player's turning doesn't move it
 
-## Off: the camera listens, as before. On: the player does (sounds need retuning first, NP-072)
-@export var enabled := false
+## Off: the camera listens, as before. On: the player does
+@export var enabled := true
 ## Height above the player's origin: about chest height
 @export var height := 1.0
 @export var camera: Camera3D

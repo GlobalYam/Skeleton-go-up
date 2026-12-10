@@ -8,6 +8,9 @@
 >
 > **Current state (December 2026):**
 >
+> - **Update 2026-12-10:** `ChestPanel` was removed and `PauseMenu.toggle_pause()` is gone. Esc,
+>   B and Start now all go through `GameUI.back()` (see `docs/ui.md`, "UI states and Esc"). The
+>   `ChestPanel` and pause code below is kept as history; do not copy it.
 > - **Chest:** `LootChest`, `RewardUI` (the current chest UI; `ChestPanel` is
 >   legacy), `ItemComparisonView`, `BaseRoom` chest spawning, the treasure room's
 >   `CHEST` mode and the hub reward chest all work. Debug **R** rerolls the open

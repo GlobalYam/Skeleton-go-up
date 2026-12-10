@@ -17,6 +17,10 @@ func _on_animation_finished(anim_name):
 		animation_player.play("fade_to_black")
 		color_rect.visible = false
 
+## True from transition() until the fade back in ends. GameUI ignores Esc and Tab meanwhile
+func is_fading() -> bool:
+	return color_rect.visible
+
 func transition():
 	color_rect.visible = true
 	animation_player.play("fade_to_black")

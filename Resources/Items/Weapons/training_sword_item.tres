@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="WeaponItemData" format=3 uid="uid://cfxulv3vy74v3"]
+
+[ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="1_equip"]
+[ext_resource type="PackedScene" uid="uid://r25lrh50828h" path="res://Assets/3D/asset_scenes/weapons/sword_wood.tscn" id="2_model"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="3_bpmek"]
+[ext_resource type="Resource" path="res://Resources/Weapons/training_sword_weapon.tres" id="3_weapon"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="4_placement"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_wvcxk"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="5_profile"]
+
+[sub_resource type="Resource" id="Placement_hand"]
+script = ExtResource("4_placement")
+equipment_slot = 1
+socket_name = &"SocketHandRight"
+local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
+visual_scale = 1.0
+auto_center = false
+
+[sub_resource type="Resource" id="Profile_hand"]
+script = ExtResource("5_profile")
+placements = Array[ExtResource("4_placement")]([SubResource("Placement_hand")])
+
+[resource]
+script = ExtResource("1_equip")
+weapon = ExtResource("3_weapon")
+equipment_slot_type = 1
+visual_profile = SubResource("Profile_hand")
+id = "training_sword"
+item_name = "Training sword"
+description = "A wooden sword for practice. Swings like the real thing, hits like a stick.
+\"Everyone starts somewhere.\""
+model = ExtResource("2_model")
+loot_tags = Array[StringName]([&"weapon"])
+loot_weight = 0.0

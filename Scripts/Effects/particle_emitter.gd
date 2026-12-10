@@ -56,6 +56,14 @@ var _was_following := false
 # The scene's own process material, before apply_area()
 var _source_material: ParticleProcessMaterial
 
+# Process materials made by apply_area(), shared by every emitter with the same scene material and
+# the same area, tint and speed: [source, tint, speed, shape, radius, randomness] -> material. A
+# coin's sparkle or a death burst is then one material however many play, instead of a copy each
+static var _shared_materials := {}
+
+# Emitters made by spawn() that are still alive, against SettingsManager.max_emitters()
+static var _live := 0
+
 func _ready() -> void:
 	apply_area()
 	if mode == Mode.BURST:
@@ -64,6 +72,8 @@ func _ready() -> void:
 	emitting = false
 	if autostart:
 		play()
+	# Only a followed node needs the emitter moved every frame (set before it enters the tree)
+	set_physics_process(follow_target != null)
 
 ## Starts emitting, or fires a burst (again)
 func play() -> void:
@@ -84,16 +94,23 @@ func _physics_process(_delta: float) -> void:
 		# The followed node is gone: no new particles, the last ones play out
 		_was_following = false
 		emitting = false
+		set_physics_process(false)
 		if free_when_done:
 			get_tree().create_timer(lifetime / speed_scale).timeout.connect(queue_free)
 
 ## Puts the area, tint and speed on a copy of the process material, so emitters made from one scene
-## never change each other. Call it again after changing those exports in code
+## never change each other. Emitters with the same scene and settings share one copy, so don't change
+## the process material of a spawned emitter in place: set the exports and call this again, or
+## give it a duplicate of its own (as AttackTrailStrategy does)
 func apply_area() -> void:
 	# Always from the scene's own, so applying it again does not multiply the speed twice
 	if _source_material == null:
 		_source_material = process_material as ParticleProcessMaterial
 	if _source_material == null:
+		return
+	var key := [_source_material, tint, speed, area_shape, area_radius, area_randomness]
+	if _shared_materials.has(key):
+		process_material = _shared_materials[key]
 		return
 	var material := _source_material.duplicate() as ParticleProcessMaterial
 	if tint.a > 0.0:
@@ -118,6 +135,7 @@ func apply_area() -> void:
 			material.emission_ring_height = 0.0
 			material.emission_ring_radius = area_radius
 			material.emission_ring_inner_radius = area_radius * (1.0 - area_randomness)
+	_shared_materials[key] = material
 	process_material = material
 
 ## Spawns a ParticleEmitter scene at a node, in the level, so the effect outlives the node and is
@@ -125,6 +143,10 @@ func apply_area() -> void:
 ## emitter moves with the node until it is gone. Null if the scene's root is not a ParticleEmitter
 static func spawn(scene: PackedScene, at: Node3D, radius := -1.0, follow := false) -> ParticleEmitter:
 	if scene == null or at == null:
+		return null
+	# Past the cap (lower with the Low effects setting) the effect is skipped, so a big fight can't
+	# pile up particles
+	if _live >= SettingsManager.max_emitters():
 		return null
 	var node := scene.instantiate()
 	var emitter := node as ParticleEmitter
@@ -134,6 +156,10 @@ static func spawn(scene: PackedScene, at: Node3D, radius := -1.0, follow := fals
 		return null
 	if radius >= 0.0:
 		emitter.area_radius = radius
+	if SettingsManager.low_effects:
+		emitter.amount_ratio = SettingsManager.LOW_PARTICLE_RATIO
+	_live += 1
+	emitter.tree_exiting.connect(func() -> void: _live -= 1, CONNECT_ONE_SHOT)
 	if follow:
 		emitter.follow_target = at
 	level_of(at).add_child(emitter)

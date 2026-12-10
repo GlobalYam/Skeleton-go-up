@@ -62,4 +62,5 @@ long the text stays) are on the node.
 
 Each weapon unlocked at the rack doubles the price of the next (`price_growth` on the
 `WeaponRack`, default 2): base price, then x2, x4 ... `WeaponRack.price_of()` gives the current
-price; the panel shows and charges it.
+price; the panel shows and charges it. An entry with `fixed_price` on (the Training sword, 5) always costs its base
+price and is not counted when raising the others.

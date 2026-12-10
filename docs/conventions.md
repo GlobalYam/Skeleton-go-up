@@ -257,9 +257,10 @@ Consequences and rules:
 - Opening the inventory sets `SceneTree.paused = true`; closing it sets it back
   to false. Do not set `paused` from two different UI nodes without a shared
   state check.
-- `GameUI.open_modal()` owns modal pauses and `PauseMenu.toggle_pause()` owns the
-  pause menu. `GameUI` refuses to open a modal while the pause menu is visible
-  and closes the active modal before handling pause. The old pause/inventory
+- `GameUI` owns every in-game pause: `_apply()` sets `paused` from the open panel
+  or pause menu, and `back()` is the only Esc/B/Start handler (see
+  [UI](ui.md#ui-states-and-esc-the-back-stack)). Panels and `PauseMenu` never set
+  `paused` themselves, except the menu's quit-to-main-menu buttons. The old pause/inventory
   overlap is fixed; the archived `NP-005` anchor is kept for old links.
 - `SceneTree.create_timer(seconds)` uses `process_always = true` by default, so
   it continues while the tree is paused unless you pass `false`. Enemy/prop

@@ -49,6 +49,9 @@ func _ready() -> void:
 		_voice_player.stream = voice
 		_voice_player.volume_db = voice_volume_db
 		_voice_player.bus = voice_bus
+		# The same 3D settings as the audio manager's sounds (sound_effect_settings.gd)
+		_voice_player.unit_size = 3.0
+		_voice_player.max_db = 0.0
 		add_child(_voice_player)
 		_voice_timer = Timer.new()
 		_voice_timer.timeout.connect(_blip)

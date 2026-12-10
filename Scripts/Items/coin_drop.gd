@@ -49,7 +49,15 @@ const GROUP := &"coin"
 @export var pickup_ring: PackedScene
 @export_group("")
 
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+## The spinning coin: a camera-facing quad drawing one frame of the coin sheet, with an outline
+## (coin_sprite.gdshader, coin_sprite_material.tres). It is 1.5 cells wide (0.0033 m a sheet pixel)
+@onready var sprite: MeshInstance3D = $Sprite
+
+## Frames in the coin sheet's spin (the 29th cell repeats the first) and its speed: one turn in 0.5 s
+const SPIN_FRAMES := 28
+const SPIN_FPS := 56.0
+var _spin_time := 0.0
+var _shown_frame := -1
 
 var player: Player
 ## Seconds left before it flies to the player
@@ -104,12 +112,19 @@ static func collect_all(collector: Player) -> void:
 func _ready() -> void:
 	add_to_group(GROUP)
 	player = get_tree().get_first_node_in_group("player") as Player
-	animation_player.animation_finished.connect(_on_animation_finished)
-	animation_player.play("rotate_coin")
+	# From a random frame, so the coins of one drop don't spin in step
+	_spin_time = randf() * SPIN_FRAMES / SPIN_FPS
 	var sideways := Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU)
 	velocity = sideways * randf_range(min_pop_speed, max_pop_speed) \
 			+ Vector3.UP * randf_range(min_pop_up_speed, max_pop_up_speed)
 	idle_time = randf_range(min_idle_time, max_idle_time)
+
+func _process(delta: float) -> void:
+	_spin_time += delta
+	var shown := int(_spin_time * SPIN_FPS) % SPIN_FRAMES
+	if shown != _shown_frame:
+		_shown_frame = shown
+		sprite.set_instance_shader_parameter(&"frame", float(shown))
 
 func _physics_process(delta: float) -> void:
 	if _flying:
@@ -175,6 +190,3 @@ func _take() -> bool:
 	_collected = true
 	queue_free()
 	return true
-
-func _on_animation_finished(animation: StringName) -> void:
-	animation_player.play(animation)

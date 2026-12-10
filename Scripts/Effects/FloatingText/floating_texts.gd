@@ -4,8 +4,6 @@ extends CanvasLayer
 ## layer above the 3D world and below the HUD. Text keeps going when the node it came from is freed.
 ## See docs/effects.md
 
-## Most texts on screen at once; past it the oldest one is reused
-const MAX_ACTIVE := 64
 ## Hits on the same target within this many milliseconds of the last one get the next stacking slot
 const STACK_WINDOW_MS := 400
 ## Canvas units per stacking slot: sideways cycle and climb
@@ -105,14 +103,14 @@ func _stack_slot(at: Node3D) -> Vector2:
 		n = int(_recent[id].n) + 1
 	_recent[id] = {"n": n, "ms": now}
 	# Forget targets that stopped being hit, so the list doesn't keep every target ever hit
-	if _recent.size() > MAX_ACTIVE:
+	if _recent.size() > SettingsManager.max_texts():
 		for old: int in _recent.keys():
 			if now - int(_recent[old].ms) >= STACK_WINDOW_MS:
 				_recent.erase(old)
 	return Vector2(((n % 3) - 1) * STACK_STEP.x, (n % 6) * STACK_STEP.y)
 
 func _take() -> FloatingText:
-	if _active.size() >= MAX_ACTIVE:
+	if _active.size() >= SettingsManager.max_texts():
 		_release(_active[0])
 	var n: FloatingText = _pool.pop_back() if not _pool.is_empty() else _new_node()
 	_active.append(n)

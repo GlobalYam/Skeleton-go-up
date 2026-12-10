@@ -32,9 +32,31 @@ var post_boss_treasures_left: int = 0
 # Read by BaseRoom right after get_next_choises()
 var next_door_advances_floor: bool = false
 
+## Freeze breadcrumbs (NP-068): a frame longer than this logs a warning, so a player's godot.log
+## shows a hang that recovered, and the breadcrumb lines show what happened just before a freeze
+const LONG_FRAME_USEC := 1_000_000
+var _last_frame_usec := 0
+
 func _ready() -> void:
 	#Load rooms from the filepath instead of manually adding them
 	_load_rooms_from_path("res://Resources/Rooms/")
+	# Always: the frame watch must also run while the game is paused
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _process(_delta: float) -> void:
+	var now := Time.get_ticks_usec()
+	var took := now - _last_frame_usec
+	_last_frame_usec = now
+	# The loading screen's warm-up is meant to take long frames
+	if took > LONG_FRAME_USEC and took < now and not LoadingScreen.is_loading():
+		breadcrumb("Long frame: %.1f s" % (took / 1_000_000.0))
+
+## Writes one line to the log (godot.log in the user folder, also in exported builds), with the
+## time, floor, depth and room. For finding out what happened before a freeze (NP-068)
+func breadcrumb(text: String) -> void:
+	var room := current_room.resource_path.get_file() if current_room != null else "-"
+	print("[%s] %s (floor %d, depth %d, room %s)" % [Time.get_time_string_from_system(), text,
+		current_floor, current_depth, room])
 
 func _reset_transition_state() -> void:
 	is_in_post_boss_treasure = false
@@ -48,7 +70,7 @@ func start_new_run() -> void:
 	previous_room = null
 	is_run_active = true
 	boss_cleared_this_run = false
-	
+	breadcrumb("Run start")
 	_reset_transition_state()
 	var first := _pick_fight_room(RoomData.RoomType.COMBAT, current_floor, current_depth, [])
 	if first == null:
@@ -76,6 +98,7 @@ func debug_load_room(data: RoomData) -> void:
 func end_run() -> void:
 	# Only once per run: the death state calls end_run() every frame until the scene reloads
 	if is_run_active:
+		breadcrumb("Run end")
 		# An unclaimed reward from an earlier boss clear stays until the player claims it.
 		hub_reward_pending = hub_reward_pending or boss_cleared_this_run
 		boss_cleared_this_run = false
@@ -93,6 +116,7 @@ func end_run() -> void:
 ## does not count a cleared boss this run (no new hub reward) and does not reload the scene: the caller
 ## changes it. Any reward already pending before the run stays pending
 func abandon_run() -> void:
+	breadcrumb("Run abandoned")
 	boss_cleared_this_run = false
 	is_run_active = false
 	current_depth = 1
@@ -114,6 +138,7 @@ func request_room_change(data: RoomData) -> void:
 		_set_run_music(MusicTrack.TRACK_TYPE.COMBAT_SONG)
 	previous_room = current_room
 	current_room = data
+	breadcrumb("Room change")
 	room_change_requested.emit(data)
 
 ## Crossfades the run's music to [param track]. Called on a run start and when entering or
@@ -126,6 +151,7 @@ func _set_run_music(track: MusicTrack.TRACK_TYPE, fade_time: float = 0.5) -> voi
 func increase_floor() -> void:
 	current_floor += 1
 	current_depth = 0
+	breadcrumb("New floor")
 	floor_changed.emit()
 	_reset_transition_state()
 

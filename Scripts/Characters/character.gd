@@ -45,17 +45,16 @@ func count_down_conditions(seconds: float, only: ConditionData = null) -> void:
 	if conditions != null:
 		conditions.count_down(seconds, only)
 
-## Runs every TriggerEffectStrategy this character holds for the trigger, times times (such as once
-## per coin). other is who it happened with: the one hit, or who dealt the hurt. Called by the dash,
+## Runs every TriggerEffectStrategy this character holds for the trigger, once. other is who it
+## happened with: the one hit, or who dealt the hurt. Called by the dash,
 ## HealthComponent and Player.add_cash; hits, crits and attacks run through the attack itself.
 ## Duck-typed, not named, so Character does not depend on the strategy classes
-func fire_trigger(trigger: int, other: Character = null, times: int = 1) -> void:
+func fire_trigger(trigger: int, other: Character = null) -> void:
 	if stats == null:
 		return
 	for strategy in stats.get_strategies():
 		if strategy.has_method(&"fire") and strategy.get(&"trigger") == trigger:
-			for i in times:
-				strategy.fire(self, other)
+			strategy.fire(self, other)
 
 ## Makes every condition on this character last longer
 func extend_conditions(seconds: float) -> void:
@@ -106,6 +105,16 @@ func drop_coins(count: int) -> void:
 ## knight helmets: they flash in their own shape, not as rectangles. Every other mesh keeps the plain
 ## StandardMaterial3D flash
 const FLASH_CUTOUT_SHADER := preload("res://Scripts/Rendering/flash_cutout.gdshader")
+
+# A cut-out flash made before play by warm_flash() and kept
+static var _warm_cutout_flash: ShaderMaterial
+
+## Makes a cut-out flash material once, before play: the first one made in a game takes about 3 ms
+## (its shader is set up), which was a hitch on the first hit on a knight. LoadingScreen calls it
+static func warm_flash() -> void:
+	if _warm_cutout_flash == null:
+		_warm_cutout_flash = ShaderMaterial.new()
+		_warm_cutout_flash.shader = FLASH_CUTOUT_SHADER
 
 # This character's flash overlays, so hitting one bat never flashes the others. One per kind of
 # mesh: [cut-out texture or null, outlined], as each kind needs its own next pass

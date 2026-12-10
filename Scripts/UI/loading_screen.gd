@@ -127,6 +127,9 @@ func _warm_up() -> void:
 	if game == null:
 		return
 
+	# The hit flash's cut-out material is made in code on the first hit, see Character.flash()
+	Character.warm_flash()
+
 	var warm_root := Node3D.new()
 	warm_root.name = "LoadingScreenWarmup"
 	warm_root.visible = false

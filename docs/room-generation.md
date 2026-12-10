@@ -421,8 +421,8 @@ There is currently one `BOSS` resource. Either:
 - duplicate the boss scene/resource and assign the new resource to
   `boss_room_override`.
 
-The boss room has authored gargoyles plus the room's normal enemy spawns, and on
-every fifth floor it spawns the big boss placeholder. There is no unique boss
+The boss room has authored gargoyles plus the room's normal enemy spawns and one Big Guy;
+the every-fifth-floor big boss placeholder is turned off (off since 2026-12-10: `big_boss_every_floors` is 0). There is no unique boss
 character or terminal win condition yet; see
 [Issues and fixes](#9-issues-and-fixes).
 
@@ -567,9 +567,8 @@ walking gargoyle). Selected scenes also contain authored gargoyles; see
 [Enemies](enemies.md).
 
 Boss rooms use `boss_regular_share = 0.5` and
-`boss_elites_per_floor = 4`, plus one Big Guy brute (`boss_enemy_scene`). Every
-fifth floor the Big Guy is made the big boss; the usual spawns stay unless
-`big_boss_keeps_other_enemies` is turned off.
+`boss_elites_per_floor = 4`, plus one Big Guy brute (`boss_enemy_scene`). The every-fifth-floor big boss (the Big Guy scaled up) is turned off (off since 2026-12-10: `big_boss_every_floors` is 0); with it on,
+the usual spawns stay unless `big_boss_keeps_other_enemies` is turned off.
 
 Gargoyle instances expose `counts_toward_room_clear` and
 `despawn_when_room_cleared`. Non-counted gargoyles can remain active after the
@@ -767,8 +766,8 @@ set `loot_count` to the number of markers you want to use. For chests, change
 `Scenes/Levels/Rooms/Elite/01_elite_room.tscn`,
 `Scenes/Levels/Rooms/Elite/02_elite_room.tscn`
 
-**Issue:** Boss and elite rooms have normal enemy spawns, and every fifth floor
-spawns the big boss placeholder. Selected rooms contain authored gargoyles.
+**Issue:** Boss and elite rooms have normal enemy spawns; the big boss placeholder
+is turned off. Selected rooms contain authored gargoyles.
 There is still no dedicated boss character, unique elite encounter system, or
 `SHOP` room resource/scene. The boss room is an encounter, but not a distinct
 boss fight.

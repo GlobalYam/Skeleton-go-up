@@ -285,7 +285,7 @@ Its root does use `base_room.gd`, and `Hub.tres` exists in the pool, but the
 | `Scenes/Items/item_pickup.tscn` | Pickup-mode room loot, player drops | Pickup container |
 | `Scenes/Items/loot_chest.tscn` | Treasure-room clear, hub reward | Offers item choices through `RewardPanel` |
 | `Scenes/Items/coin.tscn` | Combat 11, Elite 03 | Visual coin prop |
-| `Scenes/Items/coin_drop.tscn` | `Coin.drop()` | Dropped coin with sparkle, drop burst and pickup ring |
+| `Scenes/Items/coin_drop.tscn` | `Coin.drop()` | Dropped coin (spinning sprite) with sparkle, drop burst and pickup ring |
 | Item `model` scenes under `Assets/3D/` (for example `Environment/sword.tscn` and `weapons/morningstar.tscn`) | Weapon/equipment `model` and visual profiles | Pickup and held models |
 | `Scenes/UI/game_ui.tscn` | Player scene | UI root |
 | `Scenes/UI/hud.tscn` | Game UI | HUD |
@@ -314,7 +314,6 @@ Its root does use `base_room.gd`, and `Hub.tres` exists in the pool, but the
 | `Scenes/Components/hurtbox_component.tscn` | Legacy; not placed in any current character |
 | `Scenes/UI/inventory_panel.tscn` | Legacy inventory layout; the player uses `inventory_UI.tscn` |
 | `Scenes/UI/slot_widget.tscn` | Only used by the legacy `inventory_panel.tscn` |
-| `Scenes/UI/chest_panel.tscn` | Legacy chest layout; the game uses `reward_ui.tscn` |
 | `Scenes/Characters/Enemies/Asset-Scenes/bigGuy.tscn` | Unreferenced animation asset |
 | `Scenes/sandbox/*.tscn` | Editor sandbox scenes; not part of the game flow (their shaders are referenced elsewhere) |
 

@@ -85,9 +85,6 @@ func _update_crosshair() -> void:
 	crosshair.position = screen_pos - half
 	crosshair.show()
 
-func toggle_hud() -> void:
-	visible = !visible
-
 func show_interact_icon() -> void:
 	interact_icon.show()
 
@@ -101,7 +98,7 @@ func hide_interaction_prompt() -> void:
 	interaction_prompt.hide_prompt()
 
 func update_cash(_amount: int = 0) -> void:
-	cash_label.text = "       %d" % (player.get_cash() if player != null else 0)
+	cash_label.text = "    %d" % (player.get_cash() if player != null else 0)
 
 func update_floor(_amount: int = 0) -> void:
 	floor_label.text = " Floor: %d" % (RunManager.current_floor if player != null else 0)

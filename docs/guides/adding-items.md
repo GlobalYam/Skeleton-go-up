@@ -129,7 +129,7 @@ ring).
 | `strategies` | No | What the item does while worn |
 | `loot_tags` | No | Tags used by the working automatic loot pool |
 | `loot_weight` | No | Pool weight; `0` removes it from tag pools |
-| `enemy_allowed` | No | Default `true`. Wild-card enemies may wear/hold this. Turn off for items that break on an enemy (Fedora) or would disguise one (wizard hats, knight helmets) |
+| `enemy_allowed` | No | Default `true`. Wild-card enemies may wear/hold this. Turn off for items that break on an enemy (Fedora), would disguise one (wizard hats, knight helmets) or are far too big for a lil guy (Spear, Staff, Halberd) |
 | `stat_rolls` | No | Per-instance stat ranges. This is the random-stat feature |
 | `quality_names` | No | Optional labels, worst to best; not displayed yet |
 
@@ -164,7 +164,7 @@ scale, so nothing is tuned per item:
 | --- | --- |
 | Chest, Legs, Shoes | Rigged: skinned meshes move onto the player's skeleton and bend with it. Most current scenes are rigged, including the belt, chestplate and leather armor. Check a new model for a skin; a rigid mesh falls back to the slot's bone |
 | Head | Fixed to `SocketHead` where it was modelled on Skelly. Hats **stack**: the bottom hat sits where it was modelled, and each hat above it stands upright with its `Bottom` on the lower hat's `Top` |
-| Main hand, Off-hand | The placement in the item's `visual_profile`. `SocketHandRight` and `SocketHandLeft` both follow the hand bones (`Skelly_hand_R`/`_L`). The Bottle and Can use the swords' grip mirrored to the left hand (rotation only, `visual_scale` 100): copy that `local_transform` for a new off-hand item modelled like them |
+| Main hand, Off-hand | The placement in the item's `visual_profile`, tuned per item (see [Hand placements](#hand-placements)). `SocketHandRight` and `SocketHandLeft` both follow the hand bones (`Skelly_hand_R`/`_L`) |
 
 `EquipmentData.visual_profile` is optional. Its `visual_scene` overrides
 `model`; its `placements` are used for hand/off-hand items and hold
@@ -175,8 +175,41 @@ whose origin is the grip.
 Asset scene names start with the slot: `hat_`, `chest_`, `legs_`, `shoes_`,
 `hand_`. The directories are `Assets/3D/asset_scenes/armor/Hats`,
 `armor/Chest`, `armor/Legs`, `armor/Shoes`, `Off-hand`, and `weapons`.
-To move how an item sits, edit its asset scene, not the item. Pickups and reward
+To move how a worn item sits, edit its asset scene, not the item. Held items are
+the exception: they use the hand placement on the item. Pickups and reward
 cards centre worn items on their mesh, since they are modelled at body height.
+
+### Hand placements
+
+Every held item starts from one of two grips, and only moves the model inside it:
+
+- **Main hand:** the Sword's `local_transform` (tuned by hand, `visual_scale`
+  1). Other weapons keep its rotation and change only the origin, so the hand
+  slides along the handle. The Halberd, Spear and Staff are held about a third
+  up the shaft; the others use the Sword's numbers as they are (the Ghetto
+  Bludgeon has its own origin). Enemies put the same placement on their
+  `WeaponPoint`, so a weapon tuned this way also fits them.
+- **Off-hand:** the Sword's grip mirrored to the left hand, rotation only
+  (the Bottle's rotation). Each item moves its grip point into the hand: the
+  middle of the Bottle, Can and Love-potion, the spine of a book, the handle of
+  a tool. Books, the Screwdriver and the Wrench are also turned a quarter turn
+  so their long side runs through the hand. The Spiky shield sits on the back of
+  the hand, face out. The two off-hand blades keep the Sword's size in the
+  basis. The Reverberation-blade uses the Sword's model size, so its
+  `visual_scale` is 1 (it had the default 58.8 and was drawn about 60 times too
+  big). The Blade of Dark-Rites model is tiny, so it keeps the default on top.
+- **Size:** `visual_scale` is 100 for the Bottle, Can and books, 70 for the
+  Love-potion, Screwdriver and Wrench, and the default 58.8 for the shield.
+
+Both hands are closed fists in game: the `hand closed` blend in `player_model.tscn` filters the
+finger bones of both hands (the left ones since 2026-12-10; before, off-hand items rested in an
+open palm). The grips are made for that fist, like the Sword's. The left socket
+(`SocketHandLeft` on `Skelly_hand_L`) is an exact mirror of the right one.
+
+To tune a new held item: copy the grip of a similar item, then move the origin
+until the hand holds the right part, looking from the front and the side at
+idle and mid-swing. Edit the `.tres` as text; saving it from a running game
+strips its `uid`s.
 
 ### Item pictures
 

@@ -23,7 +23,11 @@ separate and unchanged for now.
 
 The area, tint and speed are put on a copy of the process material in `_ready()` (`apply_area()`),
 so emitters made from one scene never change each other. Call `apply_area()`
-again after changing those exports in code.
+again after changing those exports in code. Emitters of the same scene with the same area, tint
+and speed share one copy (all the coins' sparkles are one material), so never change a spawned
+emitter's process material in place: set its exports and call `apply_area()`. An emitter only
+runs `_physics_process` while it follows a node. `AttackTrailStrategy` keeps one tinted copy per
+colour, shared by every attack of that colour.
 
 **Template:** `Scenes/Dynamics/particle_emitter.tscn` is a neutral starting point:
 Continuous, 16 plain white squares (no texture, `0.3 m` billboard quads, unshaded,
@@ -68,6 +72,24 @@ preset changes all of them. The loot chest has one of each: `Shine` (white, unti
 `Shine` too, fitted to the item's size in `ItemPickup._fit_shine()`. In the hub, `ShopTableShine`
 (over the ring shop's table) and `WeaponRackShine` (over the rack's weapons) are white instances
 placed in `hub.tscn`; move them there if the props move.
+
+## Effect limits and the Low Effects setting
+
+So big fights don't tank low-end PCs, effects are capped (`SettingsManager.max_emitters()` and
+`max_texts()`):
+
+| | High (default) | Low |
+| --- | --- | --- |
+| Particle effects alive at once (`ParticleEmitter.spawn`) | 200 | 60 |
+| Floating texts on screen (`FloatingTexts`) | 64 | 24 |
+| Particles made per effect (`amount_ratio`) | all | half |
+
+`ParticleEmitter.spawn()` counts the emitters it made and returns null once the cap is reached, so
+the effect is skipped (callers already handle null). Floating text past its cap reuses the oldest.
+Emitters placed in scenes and coins themselves (they are cash) are not capped. The
+"Low Effects" checkbox in the settings (Graphics) is saved as `low_effects` in
+`user://settings.cfg`, off by default; the numbers are constants at the top of
+`Scripts/Managers/settings_manager.gd`.
 
 ## Character outline (experimental)
 
@@ -132,7 +154,21 @@ collected on arrival, not on touch, so the pop always shows. The numbers are exp
 `coin_drop.tscn`. Coins are added to the level, deferred, since hits and deaths are
 physics callbacks. `Coin.collect_all(player)` collects every coin in the level at once, and
 `GameManager` calls it when leaving a room or the hub, before the level is freed, and
-`PlayerDeath` just before the run ends and is saved.
+`PlayerDeath` just before the run ends and is saved. A coin that arrives is one cash gain, and
+so one On-gold-gained trigger; `collect_all` pays every coin as one gain, one trigger.
+
+A coin is a spinning camera-facing quad, `Sprite` in `coin_drop.tscn`, drawn by
+`Scripts/Rendering/coin_sprite.gdshader` (shared `Scenes/Items/coin_sprite_material.tres`) from
+`Assets/2D/Effects/coin_spritesheet.png`: 6 x 5 cells of 128 px, 28 frames (the last cell is empty
+and the one before it is the same as the first). `Coin._process` picks the frame (an instance
+uniform), one turn every half second as the old 3D coin, from a random start so a drop's coins
+don't spin in step; it stops while the game is paused. Unshaded, nearest filtering, no shadow (a
+billboard's shadow turns with the camera). The shader also draws the **outline**: dark pixels
+round the coin, one pixelate block wide like the character outline. `CharacterOutline` sets its
+width and colour, and 0 width when the Outlines setting is off. The quad is 1.5 cells wide
+(0.0033 m a sheet pixel) because the cells have almost no margin for the outline. Not an
+`AnimatedSprite3D`: sprites can't carry the outline, and identical quads are drawn together. The 3D coin model
+(`coin.tscn`) is still the decoration on the table in combat room 11.
 
 `death_burst.tscn` is a placeholder: 14 white crackle sprites (`crackle-Sheet.png`)
 at 75% opacity, bursting out of a 1 m sphere, mostly upwards (140° spread, up to
@@ -259,9 +295,17 @@ The `LoadingScreen` autoload fixes that at game start. It reads
 small batches (one frame allowed to draw between batches) under a hidden,
 non-processing node, and also instantiates every distinct item model from
 `ItemRegistery` and each item's visual profile. The catalog also lists the enemy
-scenes. See [UI, loading screen](ui.md#loading-screen). It runs
+scenes (the boss's Big Guy too) and every condition visual. It also makes the hit flash's
+cut-out material once (`Character.warm_flash()`): the first one made took about 3 ms, on the
+first hit on a knight. See [UI, loading screen](ui.md#loading-screen). It runs
 only when the game is started from the main menu; room changes are unaffected.
 
 Add a new dynamically spawned effect or enemy to `effect_catalog.gd` so it is
 warmed too. Effects that are already placed in a room scene are loaded with the
 room and do not need an entry.
+
+Godot frees a material's shader with the last material that uses it, so a material made in code
+and freed (such as an emitter's process material copy) has to be compiled again the next time.
+`ParticleEmitter` keeps its copies (see above), so a condition visual is ready after the warmup
+and stays ready. Before, the first Bleed of a game took about 3 ms although its scene was warmed,
+and the first Curse or Soaked 3 to 6 ms.

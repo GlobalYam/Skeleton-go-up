@@ -17,12 +17,14 @@ func _ready() -> void:
 	add_child(notice)
 
 ## What unlocking the weapon of entry costs now: its base price, times price_growth for every
-## weapon of this rack already unlocked
+## weapon of this rack already unlocked. Fixed-price entries cost their base price and don't count
 func price_of(entry: ShopStockEntry, player: Player) -> int:
+	if entry.fixed_price:
+		return maxi(1, entry.price)
 	var unlocked := 0
 	if player != null and stock != null:
 		for other in stock.entries:
-			if other != null and other.item is WeaponItemData \
+			if other != null and not other.fixed_price and other.item is WeaponItemData \
 					and player.is_weapon_unlocked((other.item as WeaponItemData).id):
 				unlocked += 1
 	return maxi(1, roundi(maxi(1, entry.price) * pow(price_growth, unlocked)))
