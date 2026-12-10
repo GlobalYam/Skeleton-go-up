@@ -30,7 +30,7 @@ script = ExtResource("8_equipment_da")
 equipment_slot_type = 3
 id = "sleeveless_brown"
 item_name = "Sleeveless (brown)"
-description = "Keeps the Frost in... Just keep moving!"
+description = "\"Keeps the Frost in... Just keep moving!\""
 effects = "[color=red]On-hit[/color]: If you don't have \"Heat\", gain \"Frost\" for 3 seconds.\n[color=red]On-hurt[/color]: Extend all your conditions by 0.5 seconds."
 model = ExtResource("6_chest_bigsle")
 strategies = Array[ExtResource("7_strategy")]([SubResource("HitFrost"), SubResource("HurtExtend")])

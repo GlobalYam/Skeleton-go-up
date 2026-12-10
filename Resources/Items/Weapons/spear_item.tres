@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="WeaponItemData" format=3]
+
+[ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="item"]
+[ext_resource type="Resource" path="res://Resources/Weapons/spear_weapon.tres" id="weapon"]
+[ext_resource type="PackedScene" uid="uid://dyqrtbqa4kgfq" path="res://Assets/3D/asset_scenes/weapons/spear.tscn" id="model"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="roll"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="placement"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="profile"]
+
+[sub_resource type="Resource" id="Roll_attack"]
+script = ExtResource("roll")
+stat = &"attack"
+min_value = 2.0
+max_value = 4.0
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("stat_bonus")
+max_health = 0.0
+move_speed = 0.0
+attack = 2.0
+strength = 0.0
+damage_percent = 0.0
+attack_speed = 0.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 15.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+body_size = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[sub_resource type="Resource" id="Placement_hand"]
+script = ExtResource("placement")
+equipment_slot = 1
+socket_name = &"SocketHandRight"
+local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
+visual_scale = 1.0
+auto_center = false
+
+[sub_resource type="Resource" id="Profile_hand"]
+script = ExtResource("profile")
+placements = Array[ExtResource("placement")]([SubResource("Placement_hand")])
+
+[resource]
+script = ExtResource("item")
+weapon = ExtResource("weapon")
+equipment_slot_type = 1
+visual_profile = SubResource("Profile_hand")
+id = "spear"
+item_name = "Spear"
+description = "A long spear. Keep them at a distance: it can't hit what's right next to you."
+effects = "[color=red]On-hit[/color]: Deal +10 stance-damage, so enemies stagger sooner."
+model = ExtResource("model")
+strategies = Array[ExtResource("strategy")]([SubResource("Stats")])
+loot_tags = Array[StringName]([&"treasure", &"weapon"])
+loot_weight = 0.1
+stat_rolls = Array[ExtResource("roll")]([SubResource("Roll_attack")])

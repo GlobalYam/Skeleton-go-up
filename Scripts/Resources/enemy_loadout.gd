@@ -12,9 +12,6 @@ extends Resource
 ## Multiplies the colour of the enemy's whole model. The body is dark, so it mostly shows on the
 ## cloak. White leaves it as it is
 @export var tint := Color.WHITE
-## Tints the swing of the weapon this enemy holds, over the weapon's own attack_tint. White keeps
-## the weapon's tint, so only set it where a held weapon should keep the enemy attack colour
-@export var attack_tint := Color.WHITE
 ## Wild card: hats and weapon above are ignored. Each enemy gets a random head item and weapon
 ## from every item in the game that has enemy_allowed on, and a random tint
 @export var wild_card := false

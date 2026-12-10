@@ -15,7 +15,7 @@ script = ExtResource("5_equipment_da")
 equipment_slot_type = 3
 id = "bikini_top"
 item_name = "Bikini top"
-description = "Too hot to hand"
+description = "\"Too hot to handle\""
 effects = "[color=red]When-worn[/color]: Gain \"Allure\" for as long as you wear it."
 model = ExtResource("3_chest_bikini")
 strategies = Array[ExtResource("4_strategy")]([SubResource("KeepAllure")])

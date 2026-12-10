@@ -19,7 +19,7 @@ per_item = 5.0
 script = ExtResource("5_equipment_da")
 equipment_slot_type = 3
 id = "backpack_4"
-item_name = "Backpack"
+item_name = "Backpack (red)"
 effects = "[color=red]When-worn[/color]: +5 strength for every item you wear, this one included."
 model = ExtResource("3_chest_backpa")
 strategies = Array[ExtResource("4_strategy")]([SubResource("Stats"), SubResource("PerItem")])

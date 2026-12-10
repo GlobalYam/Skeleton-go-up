@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
+[ext_resource type="PackedScene" uid="uid://d2eary6j07eph" path="res://Assets/3D/asset_scenes/weapons/broken_sword_evil.tscn" id="2_model"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="3_placement"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="4_profile"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_strategy"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="6_trigger"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="7_effect"]
+[ext_resource type="Script" uid="uid://rk78eph2buum" path="res://Scripts/Conditions/spawn_attack_effect.gd" id="8_spawn"]
+[ext_resource type="SpriteFrames" uid="uid://cgrlddxt6tjxe" path="res://Resources/AttackSprites/damage_aura_frames.tres" id="9_aura"]
+
+[sub_resource type="Resource" id="Placement_left"]
+script = ExtResource("3_placement")
+equipment_slot = 8
+socket_name = &"SocketHandLeft"
+local_transform = Transform3D(-111.93928, 13.2307, 35.02243, 6.64176, 115.68411, -22.47438, -36.8444, -19.3432, -110.45523, 13.360371, 0.2464047, 4.614187)
+auto_center = false
+
+[sub_resource type="Resource" id="Profile"]
+script = ExtResource("4_profile")
+placements = Array[ExtResource("3_placement")]([SubResource("Placement_left")])
+
+[sub_resource type="Resource" id="Reverberation"]
+script = ExtResource("8_spawn")
+size = Vector2(6, 6)
+copies_holder_conditions = true
+swing_frames = ExtResource("9_aura")
+tint = Color(0.6, 0.85, 1, 0.5)
+
+[sub_resource type="Resource" id="HitReverberate"]
+script = ExtResource("6_trigger")
+effects_on_other = Array[ExtResource("7_effect")]([SubResource("Reverberation")])
+
+[resource]
+script = ExtResource("1_equip")
+equipment_slot_type = 8
+visual_profile = SubResource("Profile")
+id = "reverberation_blade"
+item_name = "Reverberation-blade"
+effects = "[color=red]On-hit[/color]: The target sends out a wave that deals 1 damage to every other enemy within 3 m and gives them a copy of each of its conditions, for the time it has left."
+model = ExtResource("2_model")
+strategies = Array[ExtResource("5_strategy")]([SubResource("HitReverberate")])
+loot_tags = Array[StringName]([&"treasure", &"held"])

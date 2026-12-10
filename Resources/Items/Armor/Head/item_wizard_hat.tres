@@ -56,7 +56,7 @@ script = ExtResource("1_equip")
 equipment_slot_type = 2
 id = "22"
 item_name = "Wizard hat"
-description = "\"The one who drew a line between madness and genious was a mad-man\""
+description = "\"The one who drew a line between madness and genius was a madman\""
 effects = "[color=red]On-attack[/color]: Your attacks become small bolts that last 5 times longer.
 [color=red]On-hit[/color]: The bolt flies off in a random direction."
 model = ExtResource("3_model")

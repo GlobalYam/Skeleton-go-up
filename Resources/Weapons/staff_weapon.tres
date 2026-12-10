@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
+[ext_resource type="SpriteFrames" uid="uid://db5q1slypift5" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="2_swirl"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = "staff_weapon"
+weapon_name = "Staff"
+damage = 2.0
+strength_scaling = 0.25
+attack_size = Vector2(1.5, 1.5)
+attack_lifetime = 1.0
+attack_velocity = 25.0
+windup_time = 0.6
+recovery_time = 0.55
+swing_frames = ExtResource("2_swirl")
+attack_sound = 17

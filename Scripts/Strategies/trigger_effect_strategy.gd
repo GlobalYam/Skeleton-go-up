@@ -70,7 +70,7 @@ func fire(holder: Character, other: Character) -> void:
 	if other != null:
 		for effect in effects_on_other:
 			if effect != null:
-				effect.run(other, null)
+				effect.run_on_other(other, holder)
 
 ## Whether the only_if check lets it fire. Checked before the condition is given, so two
 ## strategies with the same check, one with only_if_missing, make an if/else

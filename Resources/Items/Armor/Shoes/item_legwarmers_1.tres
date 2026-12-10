@@ -45,7 +45,7 @@ script = ExtResource("3_cyweu")
 equipment_slot_type = 5
 id = "212"
 item_name = "Legwarmers"
-description = "\"KEeping it warm\""
+description = "\"Keeping it warm\""
 effects = "[color=red]On-dash[/color]: Gain \"Heat\" for 2 seconds."
 model = ExtResource("2_hlf7e")
 icon = ExtResource("1_y37vn")

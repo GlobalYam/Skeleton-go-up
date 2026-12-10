@@ -45,7 +45,7 @@ script = ExtResource("11_equipment_da")
 equipment_slot_type = 3
 id = "sleeveless_camo"
 item_name = "Sleeveless (camo)"
-description = "WOW! I cant even see the sleeves!"
+description = "\"WOW! I can't even see the sleeves!\""
 effects = "[color=red]On-hurt[/color]: Gain one of \"Frost\", \"Rush\" or \"Heat\", picked at random, for 3 seconds."
 model = ExtResource("9_chest_bigsle")
 strategies = Array[ExtResource("10_strategy")]([SubResource("Stats"), SubResource("HurtRandom")])

@@ -150,7 +150,8 @@ crit chance 0, and the default 1 attack.
   recovery) and the Sword item's +2 attack and +10 attack speed, so it hits for
   4 before crits. Its random helmet can add +15 max health (teal), +5 max health
   and +5 strength (red), +10 attack speed and +5 crit chance (yellow), or +3
-  attack velocity and a longer, purple attack (purple). Its health is therefore
+  attack velocity and a longer attack (purple; its purple tint does not show on enemies, whose
+  attacks are always red). Its health is therefore
   4, 9 or 19 depending on the roll.
 - **Rogue** holds the Dagger (1 damage, 0.4 s windup, 0.2 s recovery) and the
   Dagger item's +1 attack and +10 attack speed, so it hits for 2 very quickly.

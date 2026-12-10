@@ -12,6 +12,7 @@ extends AttackStrategy
 @export var size := Vector2.ZERO
 
 func on_spawn(attack: Attack) -> void:
-	attack.lifetime = attack.lifetime * lifetime_multiplier + lifetime_bonus
+	# Never gone at once: a negative bonus (from "Chaos") can only shorten it this far
+	attack.lifetime = maxf(attack.lifetime * lifetime_multiplier + lifetime_bonus, 0.05)
 	if not size.is_zero_approx():
 		attack.size = size

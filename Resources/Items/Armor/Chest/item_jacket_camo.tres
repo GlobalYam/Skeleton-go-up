@@ -43,7 +43,7 @@ script = ExtResource("9_equipment_da")
 equipment_slot_type = 3
 id = "jacket_camo"
 item_name = "Jacket (camo)"
-description = "I can barely see it!"
+description = "\"I can barely see it!\""
 effects = "[color=red]On-hit[/color]: Take 1 damage.\n[color=red]On-hurt[/color]: Gain \"Keen\" for 5 seconds.\n[color=red]On-crit[/color]: Heal 3 health."
 model = ExtResource("7_chest_bigJak")
 strategies = Array[ExtResource("8_strategy")]([SubResource("Stats"), SubResource("SelfCut"), SubResource("HurtKeen"), SubResource("CritHeal")])

@@ -91,17 +91,13 @@ func _wear(items: Array) -> void:
 			stats.add_source(item, item.strategies, StatsComponent.Group.RUN)
 	stats.rebuild()
 
-## The enemy attacks with the weapon: its WeaponComponent holds it like the player's main hand.
-## A non-white attack_tint on the loadout is applied to a copy, so the shared player weapon keeps its own
+## The enemy attacks with the weapon: its WeaponComponent holds it like the player's main hand,
+## and colours its attacks enemy red (Weapon.ENEMY_ATTACK_TINT)
 func _hold(item: WeaponItemData) -> void:
 	var weapon := owner.get("weapon") as Weapon
 	if weapon == null or item == null or item.weapon == null:
 		return
-	var data := item.weapon
-	if loadout.attack_tint != Color.WHITE:
-		data = data.duplicate() as WeaponData
-		data.attack_tint = loadout.attack_tint
-	weapon.set_weapon(data)
+	weapon.set_weapon(item.weapon)
 
 func _add_hat(item: Resource) -> void:
 	if item == null:

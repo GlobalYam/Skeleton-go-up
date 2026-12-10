@@ -27,7 +27,7 @@ equipment_slot_type = 8
 visual_profile = SubResource("Profile")
 id = "enchanted_tome"
 item_name = "Enchanted Tome"
-description = "Combining spells brings ultimate power."
+description = "\"Combining spells brings ultimate power\""
 effects = "[color=red]On-hit[/color]: Your attack turns towards the closest enemy it hasn't hit yet."
 model = ExtResource("4_hand_book_M")
 strategies = Array[ExtResource("5_strategy")]([SubResource("Home")])
