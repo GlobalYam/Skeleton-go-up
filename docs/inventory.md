@@ -79,7 +79,7 @@ read by the `Weapon` component. It is not an inventory item.
 
 Main-hand items are `WeaponItemData` (`Scripts/Resources/weapon_item_data.gd`),
 which extends `EquipmentData` and adds `weapon: WeaponData`. The Sword, Mace,
-Dagger, Halberd, Ghetto Bludgeon and Broken Sword use it. Other held items, such
+Dagger, Halberd, Ghetto Bludgeon, Spear, Staff and Broken Sword use it. Other held items, such
 as the Bottle and Can, are plain `EquipmentData` in `OFF_HAND`.
 
 The Broken Sword is the fixed-damage exception: its `strength_scaling` is 0 and
@@ -96,8 +96,8 @@ Interacting opens `WeaponRackPanel` (`Scenes/UI/weapon_rack_panel.tscn`, the sho
 panel's layout with its own script) through `GameUI.show_weapon_rack()`.
 
 - The weapons and their unlock prices are a `ShopStock`,
-  `Resources/Shop/hub_weapon_rack.tres`: Sword, Mace, Dagger, Halberd and Ghetto
-  Bludgeon (25 cash each), plus the Broken Sword (10 cash). These are base prices: each weapon
+  `Resources/Shop/hub_weapon_rack.tres`: Sword, Mace, Dagger, Halberd, Ghetto
+  Bludgeon, Spear and Staff (25 cash each), plus the Broken Sword (10 cash). These are base prices: each weapon
   unlocked doubles the next price (`WeaponRack.price_growth`, see dialogue.md). Stock counts are not
   used. A new weapon is one more entry.
 - A locked weapon shows **Unlock: N cash**. Pressing it spends the cash, unlocks it
@@ -277,20 +277,20 @@ was picked. Explicit `loot_table` rooms do not use this rule.
 
 ## Item catalogue
 
-There are **76** item resources under `Resources/Items/`. All are
+There are **80** item resources under `Resources/Items/`. All are
 `EquipmentData` or `WeaponItemData`; rings are `RingData`. Every item is tagged
 `treasure`; weapons also carry `weapon`, and armour carries `armor` plus its slot
-tag. Forty-four declare `stat_rolls`; the other thirty-two use fixed authored values (the 21 added on
+tag. Forty-six declare `stat_rolls`; the other thirty-four use fixed authored values (the 21 added on
 2026-12-10 from the item page all do).
 
 | Slot | Items |
 | --- | --- |
-| Main hand | `430589` Broken Sword (fixed), `18` Dagger, `ghetto_bludgeon` Ghetto Bludgeon, `17` Halberd, `16` Mace, `15` Sword |
-| Head | `29` Beige Bicycle helmet, `45` blue Wizard hat, `25` Childhood Joy, `19` Crown (fixed), `36` Farmers hat (fixed), `20` Fedora (fixed), `3` Fez, `23` Fire Beanie, `37` Hard hat, `hard_hat_blue` Hard hat but blue, `28` Ladybug Bicycle helmet, `38` Newsboy hat, `39` Pirate hat, `knight_hat_purple` Purple Knight Helmet (fixed), `26` Red Bicycle helmet, `knight_hat_red` Red Knight Helmet (fixed), `40` Sailor hat, `41` Scythian hat, `21` Straw hat (fixed), `knight_hat_teal` Teal Knight Helmet (fixed), `24` Tophat, `345` Trapper hat, `22` Wizard hat, `27` Yellow Bicycle helmet, `knight_hat_yellow` Yellow Knight Helmet (fixed) |
-| Chest | `32` Chainmail, `8` Chestplate, `34` Fancy Shirt, `31` Leather Armor, `33` Plain Shirt, `30` Stinky Shirt; added 2026-12-10, all fixed: `backpack_brown`, `backpack_blue`, `backpack_green`, `backpack_4` Backpacks, `jacket_brown`, `jacket_camo`, `sleeveless_brown`, `sleeveless_camo`, `bikini_top`, `high_vis_vest`, `impaling_blades` |
-| Legs | `9` Belt, `2` Cowboy Belt, `1` Duck floatie, `66` Hoodie, `35` Shorts, `10` Skirt, `grunge_pants` Grunge pants, `utility_belt` Utility belt (fixed) |
-| Shoes | `12` Boots (fixed), `123` Jester shoes, `555` Jordans, `212` Legwarmers, `2122` Legwarmers 2, `322` Pirate shoes, `3223` sandals, `11` Shoes, `424` slippers |
-| Off-hand | `blade_dark_rites` Blade of Dark-Rites (fixed), `13` Bottle, `14` Can, `scarlet_tome` Small Scarlet Tome, `enchanted_tome` Enchanted Tome, `screwdriver` Screwdriver, `spiky_shield` Spiky shield, `dark_tome` Dark Tome, `luminous_tome` Luminous Tome, `wrench` Wrench, `love_potion` Love-potion (fixed). New off-hand items use the Bottle's hand placement until tuned |
+| Main hand | `430589` Broken Sword (fixed), `18` Dagger, `ghetto_bludgeon` Ghetto Bludgeon, `17` Halberd, `16` Mace, `spear` Spear, `staff` Staff, `15` Sword |
+| Head | `29` Beige Bicycle helmet, `45` Blue Wizard hat, `25` Childhood Joy, `19` Crown (fixed), `36` Farmers hat (fixed), `20` Fedora (fixed), `3` Fez, `23` Fire Beanie, `37` Hard hat, `hard_hat_blue` Hard hat but blue, `28` Ladybug Bicycle helmet, `38` Newsboy hat, `39` Pirate hat, `knight_hat_purple` Purple Knight Helmet (fixed), `26` Red Bicycle helmet, `knight_hat_red` Red Knight Helmet (fixed), `40` Sailor hat, `41` Scythian hat, `21` Straw hat (fixed), `knight_hat_teal` Teal Knight Helmet (fixed), `24` Tophat, `345` Trapper hat, `22` Wizard hat, `27` Yellow Bicycle helmet, `knight_hat_yellow` Yellow Knight Helmet (fixed) |
+| Chest | `32` Chainmail, `8` Chestplate, `34` Fancy Shirt, `31` Leather Armor, `33` Plain Shirt, `30` Stinky Shirt; added 2026-12-10, all fixed: `backpack_brown`, `backpack_blue`, `backpack_green`, `backpack_4` Backpacks (brown, blue, green, red), `jacket_brown`, `jacket_camo`, `sleeveless_brown`, `sleeveless_camo`, `bikini_top`, `high_vis_vest`, `impaling_blades` |
+| Legs | `9` Belt, `2` Cowboy Belt, `1` Duck floatie, `66` Hoodie, `35` Shorts, `10` Skirt, `grunge_pants` Grunge pants, `grunge_pants_blue` Grunge pants (blue), `utility_belt` Utility belt (fixed) |
+| Shoes | `12` Boots (fixed), `123` Jester shoes, `555` Jordans, `212` Legwarmers, `2122` Legwarmers 2, `322` Pirate shoes, `3223` Sandals, `11` Shoes, `424` Slippers |
+| Off-hand | `blade_dark_rites` Blade of Dark-Rites (fixed), `reverberation_blade` Reverberation-blade (fixed), `13` Bottle, `14` Can, `scarlet_tome` Small Scarlet Tome, `enchanted_tome` Enchanted Tome, `screwdriver` Screwdriver, `spiky_shield` Spiky shield, `dark_tome` Dark Tome, `luminous_tome` Luminous Tome, `wrench` Wrench, `love_potion` Love-potion (fixed). New off-hand items use the Bottle's hand placement until tuned |
 
 Items with written `effects` (these are gameplay strategies, not just vanity
 text). The condition definitions shown under them in game come from
@@ -313,13 +313,13 @@ text). The condition definitions shown under them in game come from
 | Hard hat but blue | On-hurt: 5% chance to heal 10 health. |
 | Purple Knight Helmet | On-attack: Your attacks last 1 second longer. |
 | Newsboy hat | On-dash: Count down all your conditions by 0.5 seconds. |
-| Pirate hat | On-gold-gained: 5% chance per coin to slash in a random direction, dealing 5 damage. |
+| Pirate hat | On-gold-gained: 20% chance per coin to slash in a random direction, dealing 5 damage. |
 | Childhood Joy | On-dash: Gain "Whimsy" for 5 seconds.<br>When-worn: Your dash spins you like a propeller. Your dash cooldown is 25% shorter. |
 | Sailor hat | On-dash: Gain "Rush" for 1 second. |
 | Straw hat | On-attack: Your attacks last 0.5 seconds longer. |
 | Trapper hat | On-hit: Target gains "Frost" for 2 seconds. |
 | Wizard hat | On-attack: Your attacks become small bolts that last 5 times longer.<br>On-hit: The bolt flies off in a random direction. |
-| blue Wizard hat | On-attack: Your attacks become giant bolts that last 3 times longer. |
+| Blue Wizard hat | On-attack: Your attacks become giant bolts that last 3 times longer. |
 | Belt | On-hit: Your attack grows 5% bigger and lasts 0.1 seconds longer for every enemy it hits. |
 | Cowboy Belt | On-hit: Target gains "Vulnerable" for 5 seconds.<br>On-attack: Gain "Sluggish" for 2 seconds. |
 | Duck floatie | When-worn: Your attacks last 2.5 seconds longer. |
@@ -345,8 +345,8 @@ text). The condition definitions shown under them in game come from
 | Sleeveless (camo) | On-hurt: Gain one of "Frost", "Rush" or "Heat", picked at random, for 3 seconds. |
 | Bikini top | When-worn: Gain "Allure" for as long as you wear it. |
 | High-vis vest | On-hurt: Gain "Shiny" for 3 seconds. |
-| Impaling blades | On-hit: Gain "Bleed" for 5 seconds.<br>On-hurt: Gain "Sanguine Strength" for 3 seconds. |
-| Grunge pants | On-dash: Take 5 damage. A wave gives everything within 3 m "Curse" for 10 seconds. |
+| Impaling blades | On-hit: Gain "Bleed" for 5 seconds.<br>On-hurt: Gain "Sanguine Strength" for 3 seconds.<br>On-kill: Gain "Regenerate" for 5 seconds. |
+| Grunge pants, Grunge pants (blue) | On-dash: Take 1 damage. A wave gives everything within 3 m "Curse" for 10 seconds. |
 | Utility belt | On-hit: If the target has "Bleed", it gains "Curse" for 5 seconds. Otherwise, if it has "Frost", it gains "Bleed" for 3 seconds. Otherwise, if it has "Soaked", it gains "Frost" for 3 seconds. |
 | Small Scarlet Tome | No effects text: +50 strength, +50 max-health, -999 cash_gain (kills drop no coins). |
 | Enchanted Tome | On-hit: Your attack turns towards the closest enemy it hasn't hit yet (moving attacks only). |
@@ -356,6 +356,7 @@ text). The condition definitions shown under them in game come from
 | Luminous Tome | On-hit: Gain "Chaos" for 3 seconds. |
 | Wrench | On-hit: Extend all your conditions by 1 second. |
 | Love-potion | On-hit: 5% chance: gain "Regenerate" for 3 seconds. |
+| Reverberation-blade | On-hit: The target sends out a wave that deals 1 damage to every other enemy within 3 m and gives them a copy of each of its conditions, for the time it has left. |
 
 The exact authored stat amounts and roll ranges are in each `.tres`; this table
 lists the IDs, names, slots and which items roll.

@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="WeaponItemData" format=3]
+
+[ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="item"]
+[ext_resource type="Resource" path="res://Resources/Weapons/staff_weapon.tres" id="weapon"]
+[ext_resource type="PackedScene" uid="uid://y0o0u3pxo8xq" path="res://Assets/3D/asset_scenes/weapons/staff.tscn" id="model"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="roll"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus"]
+[ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="placement"]
+[ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="profile"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="trigger"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="effect"]
+[ext_resource type="Script" uid="uid://du7tvi6wsjmj3" path="res://Scripts/Conditions/extend_conditions_effect.gd" id="extend"]
+[ext_resource type="Resource" uid="uid://bqet7jtn542lw" path="res://Resources/Conditions/curse.tres" id="curse"]
+
+[sub_resource type="Resource" id="Roll_attack"]
+script = ExtResource("roll")
+stat = &"attack"
+min_value = 1.0
+max_value = 3.0
+
+[sub_resource type="Resource" id="Roll_attack_speed"]
+script = ExtResource("roll")
+stat = &"attack_speed"
+min_value = 10.0
+max_value = 20.0
+
+[sub_resource type="Resource" id="Stats"]
+script = ExtResource("stat_bonus")
+max_health = 0.0
+move_speed = 0.0
+attack = 1.0
+strength = 0.0
+damage_percent = 0.0
+attack_speed = 10.0
+attack_velocity = 0.0
+attack_size = 0.0
+defence = 0.0
+crit_chance = 0.0
+crit_multi = 0.0
+iframes = 0.0
+life_steal = 0.0
+cash_gain = 0.0
+body_size = 0.0
+stance = 0.0
+windup_time = 0.0
+recovery_time = 0.0
+
+[sub_resource type="Resource" id="Placement_hand"]
+script = ExtResource("placement")
+equipment_slot = 1
+socket_name = &"SocketHandRight"
+local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
+visual_scale = 1.0
+auto_center = false
+
+[sub_resource type="Resource" id="Profile_hand"]
+script = ExtResource("profile")
+placements = Array[ExtResource("placement")]([SubResource("Placement_hand")])
+
+[sub_resource type="Resource" id="Extend"]
+script = ExtResource("extend")
+seconds = 0.5
+
+[sub_resource type="Resource" id="HitExtend"]
+script = ExtResource("trigger")
+effects_on_other = Array[ExtResource("effect")]([SubResource("Extend")])
+
+[sub_resource type="Resource" id="HitCurse"]
+script = ExtResource("trigger")
+chance = 0.05
+condition = ExtResource("curse")
+duration = 10.0
+apply_to_target = true
+
+[resource]
+script = ExtResource("item")
+weapon = ExtResource("weapon")
+equipment_slot_type = 1
+visual_profile = SubResource("Profile_hand")
+id = "staff"
+item_name = "Staff"
+description = "A wizard's staff. Its spells fly far and fast."
+effects = "[color=red]On-hit[/color]: Extend every condition on the target by 0.5 seconds. 5% chance: target gains \"Curse\" for 10 seconds."
+model = ExtResource("model")
+strategies = Array[ExtResource("strategy")]([SubResource("Stats"), SubResource("HitExtend"), SubResource("HitCurse")])
+loot_tags = Array[StringName]([&"treasure", &"weapon"])
+loot_weight = 0.1
+stat_rolls = Array[ExtResource("roll")]([SubResource("Roll_attack"), SubResource("Roll_attack_speed")])

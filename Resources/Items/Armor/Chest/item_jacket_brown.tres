@@ -36,7 +36,7 @@ script = ExtResource("9_equipment_da")
 equipment_slot_type = 3
 id = "jacket_brown"
 item_name = "Jacket (brown)"
-description = "Keeps the Frost out and the Heat in."
+description = "\"Keeps the Frost out and the Heat in\""
 effects = "[color=red]On-hurt[/color]: A wave gives everything within 3 m \"Frost\" for 3 seconds.\n[color=red]On-hit[/color]: If the target has \"Frost\", gain \"Heat\" for 5 seconds."
 model = ExtResource("7_chest_bigJak")
 strategies = Array[ExtResource("8_strategy")]([SubResource("HurtWave"), SubResource("FrostHeat")])

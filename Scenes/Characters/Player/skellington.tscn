@@ -243,6 +243,7 @@ script = ExtResource("13_yj7pg")
 
 [node name="WeaponComponent" parent="." unique_id=1411482679 instance=ExtResource("14_jji7m")]
 innate = ExtResource("w1_weapon")
+mirror_swing = true
 
 [node name="HealthComponent" type="Node" parent="." unique_id=667128695]
 script = ExtResource("15_k7m8l")

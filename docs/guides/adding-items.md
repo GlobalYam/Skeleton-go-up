@@ -67,8 +67,8 @@ Current numeric IDs are `1–3`, `8–41`, `45`, `66`, `123`, `212`, `322`, `345
 `knight_hat_teal`, `knight_hat_yellow`, `blade_dark_rites`, and from 2026-12-10 `backpack_brown`,
 `backpack_blue`, `backpack_green`, `backpack_4`, `jacket_brown`, `jacket_camo`, `sleeveless_brown`,
 `sleeveless_camo`, `bikini_top`, `high_vis_vest`, `impaling_blades`, `grunge_pants`, `utility_belt`,
-`scarlet_tome`, `enchanted_tome`, `screwdriver`, `spiky_shield`, `dark_tome`, `luminous_tome`, `wrench`
-and `love_potion`. `stinky_shirt_cloud` was removed on 2026-12-09:
+`scarlet_tome`, `enchanted_tome`, `screwdriver`, `spiky_shield`, `dark_tome`, `luminous_tome`, `wrench`,
+`love_potion`, `grunge_pants_blue`, `reverberation_blade`, `spear` and `staff`. `stinky_shirt_cloud` was removed on 2026-12-09:
 do not reuse it.
 
 Use any string not in that list. For a numeric ID, `67` is the next unused
@@ -304,7 +304,7 @@ To change the attack itself, add strategies to `strategies`. Current classes:
 | Strategy | What it does | Used by |
 | --- | --- | --- |
 | `AttackTrailStrategy` | Leaves a particle trail (`trail_scene`, `offset`) | Can, Duck floatie |
-| `AttackShapeStrategy` | Changes lifetime (multiplier, then `lifetime_bonus` seconds) and/or hitbox size | Wizard hat, Tophat, Knight helmets, blue Wizard hat, Duck floatie |
+| `AttackShapeStrategy` | Changes lifetime (multiplier, then `lifetime_bonus` seconds) and/or hitbox size | Wizard hat, Tophat, Knight helmets, Blue Wizard hat, Duck floatie |
 | `AttackGrowOnHitStrategy` | Grows every time it hits (`size_growth`, `lifetime_bonus`) | Belt |
 | `RandomTurnOnHitStrategy` | Turns to a random direction after a hit | Wizard hat |
 | `ReverseAttackStrategy` | Attacks come out behind the player | Fedora |

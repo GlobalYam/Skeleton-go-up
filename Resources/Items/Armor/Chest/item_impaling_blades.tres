@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ba7gd1x2auwhi" path="res://Assets/3D/asset_scenes/armor/Chest/chest_swords.tscn" id="5_chest_swords"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="6_strategy"]
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="7_equipment_da"]
+[ext_resource type="Resource" path="res://Resources/Conditions/regenerate.tres" id="8_regenerate"]
 
 [sub_resource type="Resource" id="Stats"]
 script = ExtResource("1_stat_bonus_s")
@@ -23,13 +24,19 @@ trigger = 4
 condition = ExtResource("4_sanguine_str")
 duration = 3.0
 
+[sub_resource type="Resource" id="KillRegenerate"]
+script = ExtResource("3_trigger_effe")
+trigger = 6
+condition = ExtResource("8_regenerate")
+duration = 5.0
+
 [resource]
 script = ExtResource("7_equipment_da")
 equipment_slot_type = 3
 id = "impaling_blades"
 item_name = "Impaling blades"
-description = "Strength requires sacrifice."
-effects = "[color=red]On-hit[/color]: Gain \"Bleed\" for 5 seconds.\n[color=red]On-hurt[/color]: Gain \"Sanguine Strength\" for 3 seconds."
+description = "\"Strength requires sacrifice\""
+effects = "[color=red]On-hit[/color]: Gain \"Bleed\" for 5 seconds.\n[color=red]On-hurt[/color]: Gain \"Sanguine Strength\" for 3 seconds.\n[color=red]On-kill[/color]: Gain \"Regenerate\" for 5 seconds."
 model = ExtResource("5_chest_swords")
-strategies = Array[ExtResource("6_strategy")]([SubResource("Stats"), SubResource("HitBleed"), SubResource("HurtStrength")])
+strategies = Array[ExtResource("6_strategy")]([SubResource("Stats"), SubResource("HitBleed"), SubResource("HurtStrength"), SubResource("KillRegenerate")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])

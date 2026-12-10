@@ -6,6 +6,9 @@ extends ConditionEffect
 ## that takes crits ("Vulnerable"): on-hit effects belong to the main weapon, unless listed in
 ## strategies, such as the Pirate shoes' coins
 
+## The least any of these attacks deals, whatever damage, damage_stat and damage_taken_percent add up to
+const MIN_DAMAGE := 1.0
+
 @export var damage: float = 1.0
 ## Adds a percent of one of the holder's stats to the damage, such as 10 of move_speed for the Fire
 ## Beanie. Empty adds nothing
@@ -37,6 +40,9 @@ extends ConditionEffect
 @export var gives_condition: ConditionData
 ## Seconds gives_condition lasts, 0 for its own duration
 @export var gives_duration := 0.0
+## Every hit gives copies of the conditions the holder has as the attack spawns, each for the time
+## it has left: the Reverberation-blade
+@export var copies_holder_conditions := false
 ## Adds this percent of the last damage the holder took (HealthComponent.LAST_DAMAGE_META), for
 ## On-hurt retaliation such as the Spiky shield's
 @export var damage_taken_percent: float = 0.0
@@ -74,10 +80,36 @@ func run(holder: Character, condition: Condition) -> void:
 		extra = float(holder.get_meta(HealthComponent.LAST_DAMAGE_META, 0.0)) * damage_taken_percent / 100.0
 	# Deferred: a hit can count conditions down, and hitboxes can't be added during its physics
 	# callback. Where it spawns is taken now: a dying holder may be gone by then
-	_spawn.call_deferred(source, holder.global_position, given, given_length, extra)
+	_spawn.call_deferred(source, holder.global_position, given, given_length, extra,
+			_copies_of(holder))
+
+## From an item trigger on the one hit (effects_on_other): the attack is the hitter's, spawned
+## round the one hit, which it does not hit, so it reaches the one hit's allies. The
+## Reverberation-blade's wave
+func run_on_other(other: Character, by: Character) -> void:
+	if by == null:
+		run(other, null)
+		return
+	var given: ConditionData = gives_condition
+	var given_length := gives_duration if gives_duration > 0.0 else -1.0
+	_spawn.call_deferred(by, other.global_position, given, given_length, 0.0, _copies_of(other), other)
+
+# [ConditionData, seconds left] for each condition on the holder, read now: copies_holder_conditions
+func _copies_of(holder: Character) -> Array:
+	var copies := []
+	if not copies_holder_conditions:
+		return copies
+	var conditions := ConditionComponent.find_on(holder)
+	if conditions == null:
+		return copies
+	for condition in conditions.get_active():
+		if condition.data != null and condition.get_time_left() > 0.0:
+			copies.append([condition.data, condition.get_time_left()])
+	return copies
 
 # Untyped: the source may be gone by now
-func _spawn(who: Variant, at: Vector3, given: ConditionData, given_length := -1.0, extra_damage := 0.0) -> void:
+func _spawn(who: Variant, at: Vector3, given: ConditionData, given_length := -1.0, extra_damage := 0.0,
+		copies: Array = [], spared: Variant = null) -> void:
 	var holder := Character.if_valid(who)
 	if holder == null or not holder.is_inside_tree():
 		return
@@ -86,6 +118,8 @@ func _spawn(who: Variant, at: Vector3, given: ConditionData, given_length := -1.
 	attack.damage = damage + extra_damage
 	if not damage_stat.is_empty() and holder.stats != null:
 		attack.damage += float(holder.stats.total.get(damage_stat)) * damage_stat_percent / 100.0
+	# Every wave deals at least 1 damage (user, 2026-12-10), such as Frost and Curse waves set to 0
+	attack.damage = maxf(attack.damage, MIN_DAMAGE)
 	attack.size = size
 	attack.lifetime = lifetime
 	attack.stance_multiplier = stance_multiplier
@@ -102,6 +136,15 @@ func _spawn(who: Variant, at: Vector3, given: ConditionData, given_length := -1.
 		spread.duration = maxf(given_length, 0.0)
 		spread.apply_to_target = true
 		attack.strategies.append(spread)
+	for copy in copies:
+		var copied := TriggerEffectStrategy.new()
+		copied.condition = copy[0]
+		copied.duration = copy[1]
+		copied.apply_to_target = true
+		attack.strategies.append(copied)
+	var spared_one := Character.if_valid(spared)
+	if spared_one != null:
+		attack.hit_bodies.append(spared_one)
 	attack.launch(GameManager.spawn_parent(holder), at + Vector3.UP * Attack.DEFAULT_HEIGHT, direction)
 	for strategy in attack.strategies:
 		strategy.on_spawn(attack)

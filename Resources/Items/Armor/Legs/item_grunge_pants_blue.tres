@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="Script" uid="uid://c855hxbb8kv58" path="res://Scripts/Conditions/damage_holder_effect.gd" id="1_damage_holde"]
+[ext_resource type="Resource" uid="uid://bqet7jtn542lw" path="res://Resources/Conditions/curse.tres" id="2_curse"]
+[ext_resource type="Resource" uid="uid://cgrlddxt6tjxe" path="res://Resources/AttackSprites/damage_aura_frames.tres" id="3_damage_aura_"]
+[ext_resource type="Script" uid="uid://rk78eph2buum" path="res://Scripts/Conditions/spawn_attack_effect.gd" id="4_spawn_attack"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="5_condition_ef"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="6_trigger_effe"]
+[ext_resource type="PackedScene" uid="uid://n4wulic2m3jj" path="res://Assets/3D/asset_scenes/armor/Legs/legs_BigPant_1.tscn" id="7_legs_BigPant"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="8_strategy"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="9_equipment_da"]
+
+[sub_resource type="Resource" id="OneDamage"]
+script = ExtResource("1_damage_holde")
+damage = 1.0
+stance_multiplier = 0.0
+
+[sub_resource type="Resource" id="CurseWave"]
+script = ExtResource("4_spawn_attack")
+damage = 0.0
+size = Vector2(6, 6)
+gives_condition = ExtResource("2_curse")
+swing_frames = ExtResource("3_damage_aura_")
+tint = Color(0.45, 0.15, 0.6, 0.55)
+
+[sub_resource type="Resource" id="DashCurse"]
+script = ExtResource("6_trigger_effe")
+trigger = 3
+effects = Array[ExtResource("5_condition_ef")]([SubResource("OneDamage"), SubResource("CurseWave")])
+
+[resource]
+script = ExtResource("9_equipment_da")
+equipment_slot_type = 4
+id = "grunge_pants_blue"
+item_name = "Grunge pants (blue)"
+effects = "[color=red]On-dash[/color]: Take 1 damage. A wave gives everything within 3 m \"Curse\" for 10 seconds."
+model = ExtResource("7_legs_BigPant")
+strategies = Array[ExtResource("8_strategy")]([SubResource("DashCurse")])
+loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])

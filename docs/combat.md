@@ -121,7 +121,7 @@ the held weapon (`equipped`) if there is one, otherwise the character's own
 Held weapons (2026-11-18): every `Weapon` keeps the character's own attack in
 `innate` (`player_unarmed`, `bat_unarmed`, ...) and never forgets it. The **main
 hand** (`EquipmentSlot.Type.HAND`) only accepts `WeaponItemData`, an `EquipmentData`
-with a `weapon`: the Sword, Mace, Dagger, Halberd, Ghetto Bludgeon and Broken
+with a `weapon`: the Sword, Mace, Dagger, Halberd, Ghetto Bludgeon, Spear, Staff and Broken
 Sword. While one is held it replaces the innate attack: `Player._on_inventory_changed()` calls `Weapon.set_weapon()` with its
 weapon, or `null` for an empty hand. Held items that are not weapons (Bottle, Can)
 are a separate kind of item for the **off-hand** (`OFF_HAND`) and never touch
@@ -137,8 +137,17 @@ weapon rack. Off-hand items are treasure.
 | `broken_sword_weapon` | 1 (fixed) | - | 0 | 3 × 3 | 1.5 | 1.0 | 0.4 | Always 1 damage, 2 on a crit; ignores `attack` and `strength` |
 | `halberg_weapon` (Halberd) | 4 | 4 | 2 | 3 × 6 | 2.0 | 1.5 | 1.2 | |
 | `mace_weapon` | 4 | 4 | 2.5 | 4.5 × 4.5 | 2.0 | 1.5 | 1.5 | Spikes on crit |
+| `spear_weapon` | 3 | 2 | 1 | 1.5 × 3 | 4.0 | 2.0 | 0.6 | Ghost thrust sprite; +10 stance damage. Spawns so far out (near edge 2.5 m away) that it misses enemies right next to you |
+| `staff_weapon` | 2 | 1 | 0.25 | 1.5 × 1.5 | 1.5 | 25.0 | 0.55 | Wizard swirl, 1 s lifetime, `WIZARD_SPELL` sound. Item: on hit, extend the target's conditions by 0.5 s; 5% Curse for 10 s |
 
-The sword's and dagger's items also give +10% attack speed, the mace's +10 crit chance.
+The sword's, dagger's and staff's items also give +10% attack speed, the mace's +10 crit chance
+and the spear's +15 crit chance.
+
+Enemy weapon attacks are always red (`Weapon.ENEMY_ATTACK_TINT`), whatever weapon they hold and
+whatever tint an item's strategy sets; the player's use the weapon's `attack_tint`. The swing
+sprites are drawn for a left-handed swing: `Weapon.mirror_swing` (on for the player only, set on
+the WeaponComponent in `skellington.tscn`) flips them (`flip_v`) to match the player's right-handed
+animation. Lil guys swing left-handed and leave it off.
 
 The innate weapons of every character:
 
@@ -414,7 +423,9 @@ A stance-absorbed hit does **not** trigger hit stop.
 
 The player's `StateMachine` switches to `PlayerHurt` on `staggered` and to
 `PlayerDeath` on `died`. `PlayerHurt` zeroes velocity and waits for its stun
-timer.
+timer. `StateMachine.change_to()` sets the new state before calling its `enter()`, and stops if
+`enter()` caused another change: dying there (the Grunge pants' On-dash self-damage) wins over
+the state being entered.
 
 `PlayerHurt.stun` is a typed float that is never assigned. The intended
 `stun = 0.12` is commented out, so the state lasts one physics frame. The only

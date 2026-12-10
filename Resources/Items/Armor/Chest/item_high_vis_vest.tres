@@ -17,7 +17,7 @@ script = ExtResource("5_equipment_da")
 equipment_slot_type = 3
 id = "high_vis_vest"
 item_name = "High-vis vest"
-description = "Hard to miss."
+description = "\"Hard to miss\""
 effects = "[color=red]On-hurt[/color]: Gain \"Shiny\" for 3 seconds."
 model = ExtResource("3_chest_high_v")
 strategies = Array[ExtResource("4_strategy")]([SubResource("HurtShiny")])

@@ -226,7 +226,7 @@ an example.
 | Strategy | What it does | Settings | Used by |
 | --- | --- | --- | --- |
 | **AttackTrailStrategy** | Every attack leaves a particle trail | Trail Scene, Offset | Can, Duck floatie |
-| **AttackShapeStrategy** | Changes how long attacks last and how big they are | Lifetime Multiplier (`5` = five times as long), Lifetime Bonus (seconds added), Size (width and length in metres; `0, 0` keeps the weapon's) | Wizard hat, Tophat, Knight helmets, blue Wizard hat, Duck floatie |
+| **AttackShapeStrategy** | Changes how long attacks last and how big they are | Lifetime Multiplier (`5` = five times as long), Lifetime Bonus (seconds added), Size (width and length in metres; `0, 0` keeps the weapon's) | Wizard hat, Tophat, Knight helmets, Blue Wizard hat, Duck floatie |
 | **AttackGrowOnHitStrategy** | Each attack grows every time it hits something | Size Growth (`0.05` = 5% bigger per hit), Lifetime Bonus (seconds added per hit) | Belt |
 | **RandomTurnOnHitStrategy** | After a hit, the attack flies off in a random direction, so it can bounce between enemies | none | Wizard hat |
 | **ReverseAttackStrategy** | Attacks come out behind the player, flying the other way | none | Fedora |

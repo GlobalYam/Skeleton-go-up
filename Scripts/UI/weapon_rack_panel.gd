@@ -99,7 +99,8 @@ func _add_row(weapon: WeaponItemData, button: Button) -> void:
 
 func _on_weapon_focused(weapon: WeaponItemData) -> void:
 	comparison.show_preview(InventoryItem.new(weapon))
-	effects_label.text = ConditionText.with_definitions(weapon.effects)
+	# The comparison tooltip already lists the effects; it leaves out only the flavour line
+	effects_label.text = ""
 	vanity_label.text = weapon.description
 
 func _clear_writing() -> void:

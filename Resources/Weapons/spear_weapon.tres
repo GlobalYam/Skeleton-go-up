@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
+[ext_resource type="Script" uid="uid://drj8kuocrfqxa" path="res://Scripts/Strategies/attack_strategy.gd" id="2_attack"]
+[ext_resource type="Script" uid="uid://d0iejmtwo2bcb" path="res://Scripts/Strategies/stance_damage_strategy.gd" id="3_stance"]
+[ext_resource type="SpriteFrames" uid="uid://dfrpkabq4i5m7" path="res://Resources/AttackSprites/ghost_attack_frames.tres" id="4_frames"]
+
+[sub_resource type="Resource" id="Stance"]
+script = ExtResource("3_stance")
+stance_damage = 10.0
+
+[resource]
+script = ExtResource("1_weapon")
+id = "spear_weapon"
+weapon_name = "Spear"
+damage = 3.0
+attack_size = Vector2(1.5, 3)
+attack_distance = 4.0
+attack_velocity = 2.0
+windup_time = 0.6
+recovery_time = 0.6
+swing_frames = ExtResource("4_frames")
+attack_sound = 15
+strategies = Array[ExtResource("2_attack")]([SubResource("Stance")])

@@ -13,6 +13,13 @@ class_name Weapon
 ## Metres above the wielder's origin where its attacks appear. Lower for short wielders that
 ## swing low, such as the lil guy's knight and rogue
 @export var attack_height := Attack.DEFAULT_HEIGHT
+## Mirrors the swing sprite (flip_v) to match a right-handed swing animation: on for the player.
+## The sprites are drawn for the other hand, so left-handed wielders (the lil guys) leave it off
+@export var mirror_swing := false
+
+## Every enemy weapon attack is this colour, whatever weapon it holds, so the player can always tell
+## enemy attacks apart. The player's attacks use the weapon's own attack_tint
+const ENEMY_ATTACK_TINT := Color(1, 0.25, 0.25)
 
 @onready var source: Character = get_owner()
 
@@ -112,7 +119,9 @@ func attack(direction := Vector3.ZERO) -> void:
 			+ forward * data.attack_distance + Vector3.UP * attack_height, forward)
 	if data.swing_frames:
 		spawned_attack.set_swing_frames(data.swing_frames)
-	spawned_attack.swing.modulate = data.attack_tint
+	var from_enemy := source.is_in_group("enemy")
+	spawned_attack.swing.modulate = ENEMY_ATTACK_TINT if from_enemy else data.attack_tint
+	spawned_attack.swing.flip_v = mirror_swing
 
 	# Travel speed only: the attack_velocity stat is flat m/s added to the weapon's own, attack_speed is not involved
 	var travel_speed := data.attack_velocity + source.stats.total.attack_velocity
@@ -120,4 +129,8 @@ func attack(direction := Vector3.ZERO) -> void:
 
 	for strategy in spawned_attack.strategies:
 		strategy.on_spawn(spawned_attack)
+	# Again after the strategies: an item's AttackTintStrategy (the knight's purple helmet) must not
+	# recolour an enemy's attack. Set before them too, so trails take the red
+	if from_enemy:
+		spawned_attack.swing.modulate = ENEMY_ATTACK_TINT
 	DebugUI.print("Attack Confirm")

@@ -276,7 +276,8 @@ instead.
   (not when `compact`), every non-zero effective stat, and action hints when the
   caller enables them. The text wraps at `TEXT_WIDTH` (340, compact 260) and the
   tooltip shrinks to it a frame after showing, once the text has measured itself.
-  Compact tooltips include the effects, so the pickup pop-up grows with long texts.
+  Compact tooltips include the effects, so the pickup pop-up grows with long texts. The
+  weapon rack therefore leaves its own `EffectsLabel` empty and shows only the flavour line.
 - `show_for(item, context)` supports `compact`, `follow_cursor`, `show_hints`,
   `from_equipment`, `backpack_enabled`, and `delta`. `_build_stats()` still
   ignores `delta`; the comparison view instead shows the candidate and equipped

@@ -10,9 +10,9 @@
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="8_strategy"]
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="9_equipment_da"]
 
-[sub_resource type="Resource" id="FiveDamage"]
+[sub_resource type="Resource" id="OneDamage"]
 script = ExtResource("1_damage_holde")
-damage = 5.0
+damage = 1.0
 stance_multiplier = 0.0
 
 [sub_resource type="Resource" id="CurseWave"]
@@ -26,14 +26,14 @@ tint = Color(0.45, 0.15, 0.6, 0.55)
 [sub_resource type="Resource" id="DashCurse"]
 script = ExtResource("6_trigger_effe")
 trigger = 3
-effects = Array[ExtResource("5_condition_ef")]([SubResource("FiveDamage"), SubResource("CurseWave")])
+effects = Array[ExtResource("5_condition_ef")]([SubResource("OneDamage"), SubResource("CurseWave")])
 
 [resource]
 script = ExtResource("9_equipment_da")
 equipment_slot_type = 4
 id = "grunge_pants"
 item_name = "Grunge pants"
-effects = "[color=red]On-dash[/color]: Take 5 damage. A wave gives everything within 3 m \"Curse\" for 10 seconds."
+effects = "[color=red]On-dash[/color]: Take 1 damage. A wave gives everything within 3 m \"Curse\" for 10 seconds."
 model = ExtResource("7_legs_BigPant")
 strategies = Array[ExtResource("8_strategy")]([SubResource("DashCurse")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])

@@ -53,7 +53,7 @@ script = ExtResource("3_b53yi")
 equipment_slot_type = 3
 id = "33"
 item_name = "Plain Shirt"
-description = "\"Maybe its time to get a new shirt\""
+description = "\"Maybe it's time to get a new shirt\""
 effects = "[color=red]On-hurt[/color]: Count down all your conditions by 1 second."
 model = ExtResource("2_vrhjb")
 icon = ExtResource("1_vrhjb")

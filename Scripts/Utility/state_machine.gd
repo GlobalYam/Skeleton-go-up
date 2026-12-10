@@ -53,8 +53,12 @@ func on_child_transition(state: State, new_state_name: String) -> void:
 func change_to(new_state: State) -> void:
 	if current_state:
 		current_state.exit()
-	new_state.enter()
+	# Set before enter(): enter() can cause another change, such as dying from the Grunge pants'
+	# On-dash self-damage. That change must win, so it must not be overwritten afterwards
 	current_state = new_state
+	new_state.enter()
+	if current_state != new_state:
+		return
 	state_changed.emit(current_state)
 	DebugUI.print(character.name + " state: " + current_state.name)
 

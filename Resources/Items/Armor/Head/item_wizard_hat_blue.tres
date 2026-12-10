@@ -49,8 +49,8 @@ size = Vector2(10, 10)
 script = ExtResource("3_n130q")
 equipment_slot_type = 2
 id = "45"
-item_name = "blue Wizard hat"
-description = "\"The one who drew a line between madness and genious was a mad-man\""
+item_name = "Blue Wizard hat"
+description = "\"The one who drew a line between madness and genius was a madman\""
 effects = "[color=red]On-attack[/color]: Your attacks become giant bolts that last 3 times longer."
 model = ExtResource("2_cax0e")
 icon = ExtResource("1_cax0e")

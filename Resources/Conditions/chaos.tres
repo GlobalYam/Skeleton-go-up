@@ -11,7 +11,7 @@ script = ExtResource("1_random_stat_")
 [resource]
 script = ExtResource("4_condition_da")
 condition_name = "Chaos"
-description = "Strength, attack-speed or attack-velocity, picked at random, goes up or down by a random amount, more often up."
+description = "Strength, attack-speed, attack-velocity or attack-duration, picked at random, goes up or down by a random amount, more often up."
 duration = 3.0
 stacking = 0
 strategies = Array[ExtResource("2_strategy")]([SubResource("ChaosRoll")])

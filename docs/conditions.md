@@ -74,7 +74,8 @@ to the hub makes a new player without any. A condition outlives whoever applied 
 | `ON_KILL` | Every character the holder kills, bleeds included (`HealthComponent.take_damage`, before `died`, so the one killed still has its conditions) | The one killed |
 
 `effects_on_other` run on the other one involved (the Blade of Dark-Rites counts the target's
-"Curse" down). **Only if:** `only_if` fires the strategy only when the holder (or, with
+"Curse" down), through `ConditionEffect.run_on_other(other, by)`: by default `run(other)`; an effect
+that needs to know who it came from overrides it (`SpawnAttackEffect`, below). **Only if:** `only_if` fires the strategy only when the holder (or, with
 `only_if_on_other`, the other one) has a condition of that name; `only_if_missing` only when it
 doesn't. Two strategies with the same check, one of them missing, make an if/else; put the one
 without `only_if_missing` first, since the check runs before each gives its condition.
@@ -104,11 +105,17 @@ that spawned it.
 `SpawnAttackEffect` can also add a percent of one of the holder's stats to its damage
 (`damage_stat`, `damage_stat_percent`: the Fire Beanie's 10% of move speed), fly in a random
 direction at `speed` (the Pirate hat's slash), and carry attack `strategies` (the Pirate shoes'
-`CashOnHitStrategy`). It crits only on a target that takes crits.
+`CashOnHitStrategy`). It crits only on a target that takes crits. Every such attack deals at least
+1 damage (`MIN_DAMAGE`, user 2026-12-10), so waves set to 0 (Frost, Curse) still hurt a little.
 `gives_condition` (and `gives_duration`) makes every hit give a condition, also when a trigger runs
 it (the brown Jacket's Frost wave, the Grunge pants' Curse wave); `damage_taken_percent` adds a
 percent of the last damage the holder took (`HealthComponent.LAST_DAMAGE_META`, set just before
-On-hurt fires: the Spiky shield).
+On-hurt fires: the Spiky shield). `copies_holder_conditions` makes every hit give a copy of each
+condition the holder has as the attack spawns, for the time it has left. Run from
+`effects_on_other`, a `SpawnAttackEffect` is the hitter's attack spawned round the one hit, which
+it does not hit, so it reaches the one hit's allies: the Reverberation-blade's 6 m wave passes the
+target's conditions to the enemies round it. Its attack has none of the hitter's on-hit
+strategies, so waves never set off more waves.
 
 Other pieces added 2026-12-10:
 
@@ -146,7 +153,7 @@ still count as the same condition, but the text lookup warns and uses the first.
 
 | Condition | File | What it is | Items |
 | --- | --- | --- | --- |
-| **Bleed** | `bleed.tres` | 5 s, 1 damage every second, stacks | Ghetto Bludgeon (25% on hit; always crits bleeding enemies), Blade of Dark-Rites (target if you bleed, else you) |
+| **Bleed** | `bleed.tres` | 5 s, 1 damage every second, stacks | Ghetto Bludgeon (25% on hit; always crits bleeding enemies), Blade of Dark-Rites (target if you bleed, else you), Impaling blades (you, on hit) |
 | **Rapid** | `rapid.tres` | 5 s, +3% attack speed, stacks | Skirt (on hit) |
 | **Speedy** | `speedy.tres` | 5 s, +1.5 move speed, stacks | Shorts (on hit; each dash counts every Speedy down by 5 s) |
 | **Soaked** | `soaked.tres` | 5 s, −2 move speed, stacks | Boots (target, on hit) |
@@ -162,15 +169,15 @@ still count as the same condition, but the text lookup warns and uses the first.
 | **Sanguine Strength** | `sanguine_strength.tres` | 3 s, +1 strength, stacks | Impaling blades (on hurt) |
 | **Allure** | `allure.tres` | 2 s, refreshes, kept going; each expiry gives "Heat" for 2 s | Bikini top |
 | **Shiny** | `shiny.tres` | 3 s, refreshes; every second a 3 m wave, 1 damage at 50 times stance | High-vis vest (on hurt) |
-| **Regenerate** | `regenerate.tres` | 3 s, heal 1 every second, refreshes | Love-potion (5% on hit) |
-| **Chaos** | `chaos.tres` | 3 s, stacks; one of strength (-1 to +1.5), attack speed (-10% to +15%) or attack velocity (-1 to +1.5), rolled per stack | Luminous Tome (on hit) |
+| **Regenerate** | `regenerate.tres` | 3 s, heal 1 every second, refreshes | Love-potion (5% on hit), Impaling blades (5 s, on kill) |
+| **Chaos** | `chaos.tres` | 3 s, stacks; one of strength (-1 to +1.5), attack speed (-10% to +15%), attack velocity (-1 to +1.5) or attack duration (-0.1 to +0.15 s, an `AttackShapeStrategy`), rolled per stack | Luminous Tome (on hit) |
 | **Stinky** | `stinky.tres` | 0.5 s, kept going; each expiry a 12 m pulse for 1 damage | Stinky Shirt |
 
 Items that use a trigger without a condition: Leather Armor (on crit, heal 1), Hard hat (on
 hurt, 10%: heal 5), Hard hat but blue (on hurt, 5%: heal 10), Plain Shirt (on hurt, count
 down all by 1 s), Fancy Shirt (on hit, count down all by 0.5 s), Newsboy hat (on dash, count
 down all by 0.5 s), Chestplate (on hurt, extend all by 0.5 s), Fire Beanie (on dash, flame
-burst), Pirate shoes (on dash, coin wave), Pirate hat (on cash, 5% per coin: a slash).
+burst), Pirate shoes (on dash, coin wave), Pirate hat (on cash, 20% per coin: a slash).
 
 The fire, flame and coin waves are placeholder looks: the aura sprite, tinted.
 
@@ -218,8 +225,9 @@ and every room fails to load.
 
 Every condition shows small particles while it runs: `visual` on its ConditionData, with
 `visual_fits_body` on (placed at the body's centre, as wide as the body). The scenes are in
-`Scenes/Dynamics/Conditions/` (ParticleEmitter presets, the sparkle and crackle sheets); Bleed,
-Curse and Stinky keep their own scenes. Colour, amount and size are on each scene.
+`Scenes/Dynamics/Conditions/` (ParticleEmitter presets, the sparkle and crackle sheets); Bleed
+and Curse keep their own scenes; Stinky has none (its tinted pulse shows the area; the old
+8 m `damage_circle` ring was removed 2026-12-10). Colour, amount and size are on each scene.
 
 | Condition | Particles |
 |---|---|
