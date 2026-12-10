@@ -21,6 +21,8 @@ extends Resource
 enum TRACK_TYPE {
 	UNASSIGNED_MUSIC_TRACK, # Add new tracks below this line, separated by commas
 	TEST,
+	COMBAT_SONG,
+	TREASURE_SONG,
 	
 }
 

@@ -55,7 +55,7 @@ func start_new_run() -> void:
 		push_error("RunManager: No COMBAT or ELITE rooms in roompool.")
 		return
 	request_room_change(first)
-	AudioManager.play_music(MusicTrack.TRACK_TYPE.TEST)
+	_set_run_music(MusicTrack.TRACK_TYPE.COMBAT_SONG)
 
 ## Debug (DebugRoomPicker): loads a room as the next room without moving depth or floor on. From the
 ## hub it starts a run first, at depth 1 on the floor the picker shows (its Floor buttons change it).
@@ -68,6 +68,7 @@ func debug_load_room(data: RoomData) -> void:
 		previous_room = null
 		is_run_active = true
 		boss_cleared_this_run = false
+		_set_run_music(MusicTrack.TRACK_TYPE.COMBAT_SONG)
 	_reset_transition_state()
 	request_room_change(data)
 
@@ -103,9 +104,23 @@ func abandon_run() -> void:
 func request_room_change(data: RoomData) -> void:
 	TransitionScreen.transition()
 	await TransitionScreen.on_transition_finished
+	# The music only changes when entering or leaving the treasure room. Every other room keeps
+	# whatever plays: the combat song from the run start, or after the treasure room
+	var was_treasure := current_room != null and current_room.room_type == RoomData.RoomType.TREASURE
+	var is_treasure := data != null and data.room_type == RoomData.RoomType.TREASURE
+	if is_treasure and not was_treasure:
+		_set_run_music(MusicTrack.TRACK_TYPE.TREASURE_SONG)
+	elif was_treasure and not is_treasure:
+		_set_run_music(MusicTrack.TRACK_TYPE.COMBAT_SONG)
 	previous_room = current_room
 	current_room = data
 	room_change_requested.emit(data)
+
+## Crossfades the run's music to [param track]. Called on a run start and when entering or
+## leaving the treasure room, so the rest of the run never changes tracks
+func _set_run_music(track: MusicTrack.TRACK_TYPE, fade_time: float = 0.5) -> void:
+	AudioManager.stop_all_music(fade_time)
+	AudioManager.play_music(track, fade_time)
 
 ## A new floor. Depth goes to 0: the first room's door then adds 1 (combat) or elite_skip (elite)
 func increase_floor() -> void:
