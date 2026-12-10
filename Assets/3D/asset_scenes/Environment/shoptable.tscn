@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://b4k8vk0qh8o5e"]
 
 [ext_resource type="Texture2D" uid="uid://dbaajcbsff2sc" path="res://Assets/3D/import/Shopkeeper/shoptable_Shoptable_BaseColor.png" id="1_5avn6"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_0b5hm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8l7tk"]
 resource_name = "Shoptable"
@@ -44,6 +45,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ka11s")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8oi4v"]
+render_priority = 0
+shader = ExtResource("2_0b5hm")
+shader_parameter/albedo_texture = ExtResource("1_5avn6")
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_tphci"]
 size = Vector3(3.815765, 1.608304, 1.3511294)
 
@@ -53,6 +59,7 @@ size = Vector3(3.815765, 1.608304, 1.3511294)
 
 [node name="shoptable" type="MeshInstance3D" parent="shoptable2" unique_id=581955642]
 mesh = SubResource("ArrayMesh_7kmi1")
+surface_material_override/0 = SubResource("ShaderMaterial_8oi4v")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="shoptable2/shoptable" unique_id=297030472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7974719, 0)

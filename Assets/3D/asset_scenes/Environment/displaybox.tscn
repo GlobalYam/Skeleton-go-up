@@ -2,14 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://cmcdnjukfdkv5" path="res://Assets/3D/import/Environment/display_box/displaybox.glb" id="1_7wp2y"]
 [ext_resource type="Texture2D" uid="uid://24ep4etcnrpj" path="res://Assets/3D/import/Environment/display_box/displaybox_displaybox_DefaultMaterial_BaseColor.png" id="2_o8ox4"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_vi3uo"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_igrcl"]
-diffuse_mode = 3
-specular_mode = 2
-albedo_texture = ExtResource("2_o8ox4")
-texture_filter = 2
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_03xku"]
+render_priority = 0
+shader = ExtResource("2_vi3uo")
+shader_parameter/albedo_texture = ExtResource("2_o8ox4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2q62w"]
+render_priority = 0
+shader = ExtResource("2_vi3uo")
+shader_parameter/albedo_texture = ExtResource("2_o8ox4")
 
 [node name="displaybox" unique_id=722102401 instance=ExtResource("1_7wp2y")]
 
-[node name="display_case" parent="." index="0" unique_id=1469469342]
-surface_material_override/0 = SubResource("StandardMaterial3D_igrcl")
+[node name="display_case" parent="." index="0" unique_id=2118478630]
+surface_material_override/0 = SubResource("ShaderMaterial_03xku")
+
+[node name="door" parent="door_rig/Skeleton3D" parent_id_path=PackedInt32Array(99235504) index="0" unique_id=1591035074]
+surface_material_override/0 = SubResource("ShaderMaterial_2q62w")

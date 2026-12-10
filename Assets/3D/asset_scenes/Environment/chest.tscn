@@ -2,9 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://dhc6b63c2pvgj" path="res://Assets/3D/import/Environment/chest/chest.glb" id="1_x2sv4"]
 [ext_resource type="Texture2D" uid="uid://bmktxn2wv5udy" path="res://addons/phantom_camera/examples/example_scenes/2D/effect_textures/star_01.png" id="2_e3wa2"]
+[ext_resource type="Shader" uid="uid://4qdwct4103jk" path="res://Assets/Materials/shaders/Environment_Master.gdshader" id="2_yepv6"]
+[ext_resource type="Texture2D" uid="uid://1xlv004yj3hw" path="res://Assets/3D/import/Environment/chest/chest_chest_Material.png" id="3_pci13"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y6wph"]
+render_priority = 0
+shader = ExtResource("2_yepv6")
+shader_parameter/albedo_texture = ExtResource("3_pci13")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x2sv4"]
 size = Vector3(2.9072266, 2.1412473, 1.7529297)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t0xo8"]
+render_priority = 0
+shader = ExtResource("2_yepv6")
+shader_parameter/albedo_texture = ExtResource("3_pci13")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mw5pr"]
+render_priority = 0
+shader = ExtResource("2_yepv6")
+shader_parameter/albedo_texture = ExtResource("3_pci13")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
 
@@ -99,26 +116,34 @@ graph_offset = Vector2(-206, -42)
 
 [node name="chest" unique_id=475373438 instance=ExtResource("1_x2sv4")]
 
-[node name="chest_rig" parent="." index="0" unique_id=549224946]
+[node name="chest_rig" parent="." index="0" unique_id=8365782]
 transform = Transform3D(0.8327778, 0, 0, 0, 0.8327778, 0, 0, 0, 0.8327778, 0, 0, 0)
 
-[node name="Skeleton3D" parent="chest_rig" index="0" unique_id=1353710175]
-bones/0/position = Vector3(0.014415732, 0.8131678, -0.7675167)
-bones/0/rotation = Quaternion(0, 0, -0.040570147, 0.99917674)
-bones/0/scale = Vector3(0.99999994, 1.0183706, 1)
-bones/1/rotation = Quaternion(0.68508184, -1.10310836e-07, -1.1734997e-07, 0.7284663)
-bones/2/rotation = Quaternion(0.27438715, -0.27317548, -0.65220636, 0.6517006)
-bones/3/rotation = Quaternion(0.16412069, 0.16210324, 0.68819857, 0.68787336)
+[node name="Skeleton3D" parent="chest_rig" index="0" unique_id=2057112804]
+bones/0/position = Vector3(0, -8.9489535e-05, -0.7675167)
+bones/0/scale = Vector3(1, 0.9432153, 1)
+bones/1/rotation = Quaternion(0.7071068, -1.1520233e-07, -1.1520235e-07, 0.7071068)
+bones/2/rotation = Quaternion(0.4353102, -0.43414506, -0.5574927, 0.5578755)
+bones/3/rotation = Quaternion(0.43937066, 0.43839166, 0.5542095, 0.55463326)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="chest_rig/Skeleton3D/chest_bottom" parent_id_path=PackedInt32Array(1249252594) index="0" unique_id=1553440327]
+[node name="chest_bottom" parent="chest_rig/Skeleton3D" index="0" unique_id=884208206]
+surface_material_override/0 = SubResource("ShaderMaterial_y6wph")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="chest_rig/Skeleton3D/chest_bottom" index="0" unique_id=1553440327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30383945, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="chest_rig/Skeleton3D/chest_bottom/StaticBody3D" index="0" unique_id=141459706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7650578, 0)
 shape = SubResource("BoxShape3D_x2sv4")
 
+[node name="chest_top" parent="chest_rig/Skeleton3D" index="1" unique_id=1576747312]
+surface_material_override/0 = SubResource("ShaderMaterial_t0xo8")
+
+[node name="studs" parent="chest_rig/Skeleton3D" index="2" unique_id=1840882533]
+surface_material_override/0 = SubResource("ShaderMaterial_mw5pr")
+
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="chest_rig/Skeleton3D" index="3" unique_id=1092141973]
-transform = Transform3D(0.9967081, 0.08256286, 0, -0.08107348, 1.0150183, 0, 0, 0, 1, 0.014415732, 0.8131678, -0.7675167)
+transform = Transform3D(1, 0, 0, 0, 0.9432153, 0, 0, 0, 1, 0, -8.9489535e-05, -0.7675167)
 bone_name = "master"
 bone_idx = 0
 
@@ -145,7 +170,7 @@ lifetime = 7.35
 process_material = SubResource("ParticleProcessMaterial_ae80x")
 draw_pass_1 = SubResource("PlaneMesh_saldv")
 
-[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(591428796) index="0" unique_id=1525200275]
+[node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(696413226) index="0" unique_id=1525200275]
 root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeStateMachine_ae80x")
 anim_player = NodePath("..")
