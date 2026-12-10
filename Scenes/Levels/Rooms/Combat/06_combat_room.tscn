@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://dqbea7r2th382" path="res://Assets/3D/import/Gear/Weapons/sword_wood.glb" id="3_k3lbi"]
 [ext_resource type="PackedScene" uid="uid://ds2q41yclmw4t" path="res://Assets/3D/import/Environment/coffin/coffin_fabric_long.glb" id="4_3ibct"]
 [ext_resource type="PackedScene" uid="uid://cneoa84dd5sgd" path="res://Assets/3D/import/Environment/coffin/coffin_fabric_short.glb" id="5_fsua5"]
-[ext_resource type="PackedScene" path="res://Scenes/Characters/Props/pot_03_prop.tscn" id="9_k3lbi"]
 [ext_resource type="PackedScene" uid="uid://kunqnjutlnw1" path="res://Scenes/Characters/Props/pot_02_prop.tscn" id="10_mu0yg"]
 [ext_resource type="PackedScene" uid="uid://c00h8kfetiv2f" path="res://Scenes/Characters/Props/pot_04_prop.tscn" id="11_35tjp"]
 [ext_resource type="Material" uid="uid://bebxaafhskjkd" path="res://Assets/Materials/floor_tiles.tres" id="12_6dy1q"]
@@ -250,9 +249,6 @@ transform = Transform3D(0.6891667, 0, 0, 0, 0.6891667, 0, 0, 0, 0.6891667, 12.83
 
 [node name="pot_v01" parent="." unique_id=1725475468 instance=ExtResource("2_fhib6")]
 transform = Transform3D(-0.93903124, 0, 0.343832, 0, 1, 0, -0.343832, 0, -0.93903124, -12.219992, -0.017730534, -4.642151)
-
-[node name="pot_v03" parent="." unique_id=1460251844 instance=ExtResource("9_k3lbi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.792988, -0.0031969547, -14.973244)
 
 [node name="pot_v02" parent="." unique_id=1929441160 instance=ExtResource("10_mu0yg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5610695, -0.0043632984, -2.5218453)
