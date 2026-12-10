@@ -97,8 +97,11 @@ card layout with its own script) through `GameUI.show_weapon_rack()`. The panel
 shows three `RewardCard`s per page, like a chest, with `<`/`>` buttons (and the
 inventory's shoulder/bracket actions) paging through the rack. Each card shows the
 weapon and an action line: **EQUIPPED**, **EQUIP**, or **UNLOCK: N CASH**. The
-rack's cards use a dark card style with light text, unlike the light chest cards.
-A **Put away** button below the cards empties the main hand.
+rack's cards use a dark card style with light text, unlike the light chest cards, and
+light up when hovered or focused like the chest's. Condition names in a card's effects
+("Bleed", "Curse") show their definitions on hover. The panel's frame, header and the
+status line under it ("Not enough cash.", "Took the Sword.") match the wares and ring
+shops. A **Put away** button below the cards empties the main hand.
 
 - The weapons and their unlock prices are a `ShopStock`,
   `Resources/Shop/hub_weapon_rack.tres`: Sword, Mace, Dagger, Halberd, Ghetto
@@ -107,8 +110,9 @@ A **Put away** button below the cards empties the main hand.
   (`WeaponRack.price_growth`, see dialogue.md). The Training sword's entry has `fixed_price` on: it
   always costs 5 and unlocking it doesn't raise the others. Stock counts are not
   used. A new weapon is one more entry.
-- A locked weapon shows **Unlock: N cash**. Pressing it spends the cash, unlocks it
-  for good and holds it. An unlocked weapon shows **Equip** (free) or **Equipped**.
+- A locked weapon shows **UNLOCK: N CASH** (red when the player can't afford it).
+  Pressing it spends the cash, unlocks it for good and holds it. An unlocked weapon
+  shows **EQUIP** (free) or **EQUIPPED** (green).
 - **Put away** empties the main hand, back to the bare-handed attack.
 - Taking a weapon holds a fresh copy **with no stat roll**
   (`Player.take_weapon()`). The weapon held before is not moved to the backpack:

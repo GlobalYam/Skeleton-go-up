@@ -33,6 +33,29 @@ func _ready() -> void:
 	clear()
 	# Condition names in the effects show their definitions on hover
 	ConditionHover.attach(item_effect)
+	_route_mouse()
+
+## The full-card Button sits on top, so it would take the mouse from the effects text and its
+## condition hover. The Button keeps keyboard and controller focus but ignores the mouse; the card
+## itself takes hover and clicks instead, and the effects label passes the mouse up to it
+func _route_mouse() -> void:
+	button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	for node in find_children("*", "Control", true, false):
+		if node == item_effect:
+			continue
+		# The label's parents pass the mouse on up to the card; everything else ignores it
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_PASS \
+				if node.is_ancestor_of(item_effect) else Control.MOUSE_FILTER_IGNORE
+	mouse_entered.connect(_on_focused)
+	mouse_exited.connect(_on_unfocused)
+
+func _gui_input(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if click != null and click.button_index == MOUSE_BUTTON_LEFT and not click.pressed \
+			and not button.disabled:
+		accept_event()
+		_on_button_pressed()
 
 func setup(new_item: InventoryItem, index: int) -> void:
 	item = new_item

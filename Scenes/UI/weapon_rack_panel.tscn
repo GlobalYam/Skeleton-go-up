@@ -2,17 +2,19 @@
 
 [ext_resource type="Script" uid="uid://bkob7c7tdtqja" path="res://Scripts/UI/weapon_rack_panel.gd" id="1_rack"]
 [ext_resource type="Theme" uid="uid://chl2y11cao8pg" path="res://Assets/2D/UI/inventory_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" uid="uid://beomm4uplalf3" path="res://Assets/2D/UI/modular_pieces/Shop_ui.png" id="3_bg"]
 [ext_resource type="Theme" uid="uid://bg6l6ggxcfvri" path="res://inventory_buttons.tres" id="4_btn"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
-texture = ExtResource("3_bg")
-texture_margin_left = 16.0
-texture_margin_top = 16.0
-texture_margin_right = 16.0
-texture_margin_bottom = 16.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.0627451, 0.07450981, 0.09411765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22745098, 0.25490198, 0.32156864, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="WeaponRackPanel" type="Control" unique_id=1005373790]
 layout_mode = 3
@@ -45,7 +47,7 @@ grow_vertical = 2
 [node name="Panel" type="PanelContainer" parent="CenterContainer" unique_id=2056414749]
 custom_minimum_size = Vector2(1120, 620)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxTexture_panel")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="Margin" type="MarginContainer" parent="CenterContainer/Panel" unique_id=1086374503]
 layout_mode = 2
@@ -56,7 +58,7 @@ theme_override_constants/margin_bottom = 20
 
 [node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel/Margin" unique_id=1660321154]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 12
 
 [node name="Header" type="HBoxContainer" parent="CenterContainer/Panel/Margin/VBox" unique_id=5044072]
 layout_mode = 2
@@ -89,7 +91,6 @@ vertical_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-theme = ExtResource("4_btn")
 text = "X"
 
 [node name="Body" type="HBoxContainer" parent="CenterContainer/Panel/Margin/VBox" unique_id=563883399]
@@ -135,11 +136,9 @@ layout_mode = 2
 theme = ExtResource("4_btn")
 text = "Put away"
 
-[node name="StatusLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox/Footer" unique_id=745685970]
+[node name="StatusLabel" type="Label" parent="CenterContainer/Panel/Margin/VBox" unique_id=745685970]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1

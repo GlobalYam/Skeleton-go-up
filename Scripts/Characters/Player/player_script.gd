@@ -124,7 +124,8 @@ func attack():
 	player_weapon.attack(get_aim_direction())
 	animation.play_attack()
 	if player_weapon.data.attack_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
-		AudioManager.play_audio_at_location(global_position, player_weapon.data.attack_sound)
+		AudioManager.play_audio_at_location(global_position, player_weapon.data.attack_sound,
+				player_weapon.data.attack_sound_volume_db)
 
 ## The current aim direction: the mouse cursor for keyboard/mouse, or the right stick for a
 ## controller. A neutral right stick follows movement, then keeps the current facing.

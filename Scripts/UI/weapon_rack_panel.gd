@@ -60,6 +60,9 @@ func _build_cards() -> void:
 		card_row.add_child(card)
 		card.set_light_text(true)
 		card.selected.connect(_on_card_selected)
+		# Lit while hovered or focused, like the chest's cards
+		card.focused.connect(func(_index: int) -> void: card.set_focused(true))
+		card.unfocused.connect(func(_index: int) -> void: card.set_focused(false))
 		_cards.append(card)
 
 ## Shows the rack's weapons. False if the rack has none

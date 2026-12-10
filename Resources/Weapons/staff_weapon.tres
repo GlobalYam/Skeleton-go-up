@@ -17,3 +17,4 @@ windup_time = 0.6
 recovery_time = 0.55
 swing_frames = ExtResource("2_swirl")
 attack_sound = 17
+attack_sound_volume_db = -18.0

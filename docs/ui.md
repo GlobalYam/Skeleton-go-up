@@ -328,8 +328,11 @@ box. See
   `RoomData.loot_choice_count` offers (three for the current treasure room).
 - Each card shows the item's 3D model or icon, name, effects/stats, flavor text,
   and an "Equipped" comparison box. Condition names in the effects are coloured;
-  hovering one shows its definition (`ConditionHover`). The effects label lets
-  the mouse through, so clicking the card on its text still picks it. Selecting a card calls `LootChest.choose()`,
+  hovering one shows its definition (`ConditionHover`). The card's full-size
+  `Button` keeps keyboard and controller focus but ignores the mouse (it used to sit
+  on top of the text and block the hover); the card itself takes mouse hover and
+  clicks (`_route_mouse()`, `_gui_input()`), and the effects label passes the mouse
+  up to it, so clicking the card on its text still picks it. Selecting a card calls `LootChest.choose()`,
   which gives the item to the player and consumes the chest on success.
 - `Esc` closes the panel without claiming. The **Skip** button does the same.
   Number keys `1`–`5` select an offer directly.
