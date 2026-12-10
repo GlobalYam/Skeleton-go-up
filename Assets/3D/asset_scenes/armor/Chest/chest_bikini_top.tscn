@@ -5,3 +5,4 @@
 
 [node name="chest_bikini_top" unique_id=882835752 instance=ExtResource("1_owdlk")]
 script = ExtResource("body_shapes")
+rib_cage_smaller = 0.4
