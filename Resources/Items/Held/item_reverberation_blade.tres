@@ -15,6 +15,7 @@ script = ExtResource("3_placement")
 equipment_slot = 8
 socket_name = &"SocketHandLeft"
 local_transform = Transform3D(-111.93928, 13.2307, 35.02243, 6.64176, 115.68411, -22.47438, -36.8444, -19.3432, -110.45523, 13.360371, 0.2464047, 4.614187)
+visual_scale = 1.0
 auto_center = false
 
 [sub_resource type="Resource" id="Profile"]

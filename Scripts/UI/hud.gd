@@ -85,9 +85,6 @@ func _update_crosshair() -> void:
 	crosshair.position = screen_pos - half
 	crosshair.show()
 
-func toggle_hud() -> void:
-	visible = !visible
-
 func show_interact_icon() -> void:
 	interact_icon.show()
 

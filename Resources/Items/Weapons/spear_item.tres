@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="WeaponItemData" format=3]
+[gd_resource type="Resource" script_class="WeaponItemData" format=3 uid="uid://g8u5duarg282"]
 
 [ext_resource type="Script" uid="uid://bi7o5ghwysh4y" path="res://Scripts/Resources/weapon_item_data.gd" id="item"]
-[ext_resource type="Resource" path="res://Resources/Weapons/spear_weapon.tres" id="weapon"]
 [ext_resource type="PackedScene" uid="uid://dyqrtbqa4kgfq" path="res://Assets/3D/asset_scenes/weapons/spear.tscn" id="model"]
-[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="roll"]
-[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
-[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="placement"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="profile"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="roll"]
+[ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="stat_bonus"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="strategy"]
+[ext_resource type="Resource" uid="uid://cyq7jsjdwm2ye" path="res://Resources/Weapons/spear_weapon.tres" id="weapon"]
 
 [sub_resource type="Resource" id="Roll_attack"]
 script = ExtResource("roll")
@@ -40,7 +40,7 @@ recovery_time = 0.0
 script = ExtResource("placement")
 equipment_slot = 1
 socket_name = &"SocketHandRight"
-local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
+local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 12.301876, -9.008345, -6.161571)
 visual_scale = 1.0
 auto_center = false
 
@@ -62,3 +62,4 @@ strategies = Array[ExtResource("strategy")]([SubResource("Stats")])
 loot_tags = Array[StringName]([&"treasure", &"weapon"])
 loot_weight = 0.1
 stat_rolls = Array[ExtResource("roll")]([SubResource("Roll_attack")])
+enemy_allowed = false

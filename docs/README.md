@@ -103,14 +103,14 @@ checklist.
 | Cash ownership | `PlayerStats.cash` is the persisted source of truth |
 | Run save/resume, complete kill statistics | Not implemented or not fully wired |
 | Terminal win condition | Not implemented; floors continue after the boss/treasure sequence |
-| Unique boss encounter and generated shop room | Not implemented; boss rooms add a scaled placeholder big boss every 5 floors, while the hub ring/weapon shops work |
+| Unique boss encounter and generated shop room | Not implemented; boss rooms add one Big Guy (the every-fifth-floor big boss is turned off), while the hub ring/weapon shops work |
 | Settings | Applied for volume, fullscreen, vsync, render scale and outlines; pixel filter is a no-op |
 
 The runtime room pool contains 18 resources, including the hub and the
 debug-only enemy gallery. Combat, elite, and boss scenes have enemy spawn areas;
 `BaseRoom` creates regular enemies (bats, wizards, knights and rogues) based on
 current floor and depth, and elite rooms also add ghosts or walking gargoyles.
-Boss rooms add a scaled placeholder big boss every five floors. Several rooms
+Boss rooms add one Big Guy; the every-fifth-floor big boss is turned off. Several rooms
 contain authored gargoyles, with per-instance firing and room-clear settings.
 The treasure room is enemy-free and spawns a chest with three item choices by
 default; each offer is created through `ItemFactory` and rolls per-instance

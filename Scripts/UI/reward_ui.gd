@@ -98,11 +98,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
 
-	if event.is_action_pressed("pause"):
-		close_requested.emit()
-		get_viewport().set_input_as_handled()
-		return
-
 	if event is InputEventKey and event.pressed and not event.echo:
 		# Debug: R rerolls the chest's offers while the debug menu is open. The game is paused by
 		# the modal, so this cannot also trigger the player's reset key

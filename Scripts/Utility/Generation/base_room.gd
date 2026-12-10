@@ -53,8 +53,9 @@ enum RoomSize {
 ## areas); without one, at a random spot like the others. Empty: no boss enemy
 @export var boss_enemy_scene: PackedScene = preload("res://Scenes/Characters/Enemies/big_guy_brute.tscn")
 ## Every this many floors (5: floors 5, 10, 15...) the boss enemy is a big boss: extra scaling,
-## health and size on top of its own. A placeholder for real boss fights. 0: never
-@export var big_boss_every_floors: int = 5
+## health and size on top of its own. A placeholder for real boss fights. 0: never (the default:
+## turned off 2026-12-10, every boss room has the normal Big Guy)
+@export var big_boss_every_floors: int = 0
 ## Extra floors of enemy_scaling stacked on the big boss, on top of the floor's own
 @export var big_boss_scaling_stacks: int = 10
 ## Multiplies the big boss's max health after everything else
@@ -201,6 +202,7 @@ func _spawn_enemies() -> void:
 		enemy.global_position = spot
 		if is_boss_room and boss_enemy_scene != null and taken.size() == 1:
 			_boss_enemy = enemy as Enemy
+			RunManager.breadcrumb("Boss spawned: %s" % enemy.name)
 			if big_boss and _boss_enemy != null:
 				_make_big_boss(_boss_enemy)
 	if room_data and room_data.room_type == RoomData.RoomType.BOSS:

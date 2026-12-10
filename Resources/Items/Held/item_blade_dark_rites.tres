@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="1_equip"]
 [ext_resource type="PackedScene" uid="uid://bt5dg1ga566wf" path="res://Assets/3D/asset_scenes/weapons/paganDagger.tscn" id="2_model"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="3_0hehb"]
 [ext_resource type="Script" uid="uid://cfdw6xjxrqi6t" path="res://Scripts/Resources/Equipment/equipment_visual_placement.gd" id="3_placement"]
 [ext_resource type="Script" uid="uid://blb81wxac0i2g" path="res://Scripts/Resources/Equipment/equipment_visual_profile.gd" id="4_profile"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_strategy"]
@@ -11,17 +12,6 @@
 [ext_resource type="Script" uid="uid://ddjqiux0kwp10" path="res://Scripts/Conditions/heal_effect.gd" id="9_heal"]
 [ext_resource type="Resource" uid="uid://dvliwd5wsqq0v" path="res://Resources/Conditions/bleed.tres" id="10_bleed"]
 [ext_resource type="Resource" uid="uid://bqet7jtn542lw" path="res://Resources/Conditions/curse.tres" id="11_curse"]
-
-[sub_resource type="Resource" id="Placement_left"]
-script = ExtResource("3_placement")
-equipment_slot = 8
-socket_name = &"SocketHandLeft"
-local_transform = Transform3D(-111.93928, 13.23070, 35.02243, 6.64176, 115.68411, -22.47438, -36.84440, -19.34320, -110.45523, 13.360371, 0.2464047, 4.614187)
-auto_center = false
-
-[sub_resource type="Resource" id="Profile"]
-script = ExtResource("4_profile")
-placements = Array[ExtResource("3_placement")]([SubResource("Placement_left")])
 
 [sub_resource type="Resource" id="BleedTarget"]
 script = ExtResource("6_trigger")
@@ -46,14 +36,24 @@ effects_on_other = Array[ExtResource("7_effect")]([SubResource("CurseCountDown")
 
 [sub_resource type="Resource" id="HealOne"]
 script = ExtResource("9_heal")
-amount = 1.0
 
 [sub_resource type="Resource" id="KillHeal"]
 script = ExtResource("6_trigger")
 trigger = 6
+effects = Array[ExtResource("7_effect")]([SubResource("HealOne")])
 only_if = ExtResource("10_bleed")
 only_if_on_other = true
-effects = Array[ExtResource("7_effect")]([SubResource("HealOne")])
+
+[sub_resource type="Resource" id="Placement_left"]
+script = ExtResource("3_placement")
+equipment_slot = 8
+socket_name = &"SocketHandLeft"
+local_transform = Transform3D(-111.93928, 13.2307, 35.02243, 6.64176, 115.68411, -22.47438, -36.8444, -19.3432, -110.45523, 13.360371, 0.2464047, 4.614187)
+auto_center = false
+
+[sub_resource type="Resource" id="Profile"]
+script = ExtResource("4_profile")
+placements = Array[ExtResource("3_placement")]([SubResource("Placement_left")])
 
 [resource]
 script = ExtResource("1_equip")
@@ -61,6 +61,7 @@ equipment_slot_type = 8
 visual_profile = SubResource("Profile")
 id = "blade_dark_rites"
 item_name = "Blade of Dark-Rites"
+description = "Greatness, at any cost."
 effects = "[color=red]On-hit[/color]: If you have \"Bleed\", target gains \"Bleed\" for 5 seconds. Otherwise gain \"Bleed\" for 5 seconds. Count down every \"Curse\" on the target by 1 second.
 [color=red]On-kill[/color]: If the target had \"Bleed\", heal 1 health."
 model = ExtResource("2_model")

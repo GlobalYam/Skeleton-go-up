@@ -47,7 +47,7 @@ and input details are in [UI](ui.md). The longer-term design is in the
 | `strategies` | `Array[Strategy]` | What the item does while worn |
 | `loot_tags` | `Array[StringName]` | Automatic-pool tags (`treasure`, `armor`, `head`, ...) |
 | `loot_weight` | `float` | Relative chance in a weighted pool; `0` removes it |
-| `enemy_allowed` | `bool` | Whether a wild-card enemy may wear or hold it |
+| `enemy_allowed` | `bool` | Whether a wild-card enemy may wear or hold it (off for the Spear, Staff and Halberd: too long for a lil guy) |
 | `stat_rolls` | `Array[StatRollRange]` | Per-instance stat ranges |
 | `quality_names` | `Array[String]` | Optional quality labels, worst to best |
 
@@ -97,8 +97,10 @@ panel's layout with its own script) through `GameUI.show_weapon_rack()`.
 
 - The weapons and their unlock prices are a `ShopStock`,
   `Resources/Shop/hub_weapon_rack.tres`: Sword, Mace, Dagger, Halberd, Ghetto
-  Bludgeon, Spear and Staff (25 cash each), plus the Broken Sword (10 cash). These are base prices: each weapon
-  unlocked doubles the next price (`WeaponRack.price_growth`, see dialogue.md). Stock counts are not
+  Bludgeon, Spear and Staff (25 cash each), plus the Broken Sword (10 cash) and the Training sword
+  (5 cash). These are base prices: each weapon unlocked doubles the next price
+  (`WeaponRack.price_growth`, see dialogue.md). The Training sword's entry has `fixed_price` on: it
+  always costs 5 and unlocking it doesn't raise the others. Stock counts are not
   used. A new weapon is one more entry.
 - A locked weapon shows **Unlock: N cash**. Pressing it spends the cash, unlocks it
   for good and holds it. An unlocked weapon shows **Equip** (free) or **Equipped**.
@@ -415,7 +417,11 @@ still add a hand-placed pickup when authoring a scene.
 `loot_tags = [&"treasure"]`. `BaseRoom` calls `ItemFactory.pick_room_items()` on
 clear, then `LootChest.setup()` rolls each offer through `ItemFactory.create()`.
 Weapons have `loot_weight` 0.1, and the Broken Sword has 0, so the treasure pool
-never picks the Broken Sword; the weapon rack is its source.
+never picks the Broken Sword or the Training sword; the weapon rack is their source. The Training
+sword (`training_sword_item.tres`, the wooden sword model, `training_sword_weapon.tres`) sits halfway
+between unarmed and the rack Sword: 2 damage (unarmed 1, Sword 3 with its +2 attack), strength
+scaling 0.625 (0.5 and 0.75), 0.625 s between swings (0.75 s and 0.50 s with the Sword's +10 %
+attack speed). Same swing, size and reach as the Sword; no stat bonuses.
 
 The treasure scene has one `ItemSpawnMarkers/ItemSpawn` marker. `loot_choice_count`
 defaults to 3; the chest offers up to three distinct items and the player claims

@@ -314,7 +314,6 @@ Its root does use `base_room.gd`, and `Hub.tres` exists in the pool, but the
 | `Scenes/Components/hurtbox_component.tscn` | Legacy; not placed in any current character |
 | `Scenes/UI/inventory_panel.tscn` | Legacy inventory layout; the player uses `inventory_UI.tscn` |
 | `Scenes/UI/slot_widget.tscn` | Only used by the legacy `inventory_panel.tscn` |
-| `Scenes/UI/chest_panel.tscn` | Legacy chest layout; the game uses `reward_ui.tscn` |
 | `Scenes/Characters/Enemies/Asset-Scenes/bigGuy.tscn` | Unreferenced animation asset |
 | `Scenes/sandbox/*.tscn` | Editor sandbox scenes; not part of the game flow (their shaders are referenced elsewhere) |
 

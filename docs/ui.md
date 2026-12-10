@@ -39,9 +39,9 @@ and save behaviour are in [Save and stats](save-and-stats.md).
 menu and inventory remain responsive while the tree is paused because their
 process mode is `Always`.
 
-`Scenes/UI/inventory_panel.tscn`, `Scenes/UI/chest_panel.tscn`, and
-`Scenes/UI/slot_widget.tscn` still exist, but nothing in the current game
-instantiates them. They are legacy versions of the inventory/chest UI.
+`Scenes/UI/inventory_panel.tscn` and `Scenes/UI/slot_widget.tscn` still exist, but
+nothing in the current game instantiates them. They are legacy versions of the
+inventory UI. The legacy `ChestPanel` was removed on 2026-12-10.
 
 ---
 
@@ -300,8 +300,7 @@ reward card has its own equipped-difference box. See
 
 ## Treasure chest panel
 
-`GameUI` uses `RewardUI` (`Scenes/UI/reward_ui.tscn`), not the unused
-`ChestPanel`. Interacting with a `LootChest` calls `GameUI.show_chest()`.
+`GameUI` uses `RewardUI` (`Scenes/UI/reward_ui.tscn`). Interacting with a `LootChest` calls `GameUI.show_chest()`.
 
 - `RewardUI` has five `RewardCard` slots. A chest opens with up to
   `RoomData.loot_choice_count` offers (three for the current treasure room).
@@ -324,9 +323,11 @@ the stock-backed hub shop described below.
 
 `PauseMenu` is an always-processing full-rect `Control` under `GameUI`.
 
-- Hidden at startup; `_ready()` also forces `get_tree().paused = false`.
-- `toggle_pause()` flips `visible` and `SceneTree.paused` together.
-- **Resume** toggles both and calls `hud.toggle_hud()`.
+- Hidden at startup; `_ready()` also unpauses the tree unless the loading screen is loading.
+- `open()` and `close()` only show and hide it (`close()` also closes settings and the quit
+  warning). `GameUI.open_pause()` / `close_pause()` call them and then set the pause and HUD.
+- `back()` closes an open sub-screen (settings or the quit warning) and returns true.
+- **Resume** emits `resume_requested`; `GameUI` closes the menu.
 - **Settings** opens the shared `SettingsPanel` and hides the pause buttons.
 - **Quit** checks `RunManager.is_run_active`.
 
@@ -370,19 +371,32 @@ The main menu is loaded by a path string rather than an exported
 Godot cannot resolve (it reports `Parse Error: Busy`). See
 [Conventions](conventions.md#avoid-static-scene-dependency-cycles).
 
-### Pause and inventory can disagree
+### UI states and Esc (the back stack)
 
-This is fixed in the current build. `GameUI` owns modal state and handles
-`ui_cancel` in this order: inventory, other modal, settings, pause. It refuses to
-open the inventory while a modal or the pause menu is visible, and it closes the
-inventory before it can toggle pause. The previous failure modes (both overlays
-open, or a frozen game with no menu) are no longer reachable through normal
-input.
+Since 2026-12-10 the in-game UI is a back stack at most three screens deep, owned by
+`GameUI`:
 
-One pause owner remains: `PauseMenu.toggle_pause()` still flips
-`SceneTree.paused` directly, but it is only called from `GameUI`'s pause handling
-or the menu's own Resume button, and the pause menu cannot coexist with a modal.
-The archived anchor remains at
+1. Gameplay.
+2. One panel (inventory, chest reward, wares shop, ring shop, weapon rack) **or** the pause
+   menu. Never both, and never two panels: every `show_*` and `open_pause()` refuses while
+   something is open.
+3. A pause sub-screen: settings or the quit warning.
+
+Rules:
+
+- **Esc / B / Start always go back one screen** through `GameUI.back()`. Only when nothing is
+  open does Esc or Start open the pause menu (B does nothing at gameplay). Esc is mapped to
+  both `ui_cancel` and `pause`, and `GameUI._input` handles it once. Panels do not handle Esc
+  themselves.
+- **Pause and HUD are set, never flipped.** `GameUI._apply()` runs after every change: the
+  tree is paused while a panel or the pause menu is open, and the HUD hides only under the
+  pause menu (panels keep it visible). The loading screen owns the pause while it loads.
+- **No UI while loading or fading.** Esc, B, Start and Tab are ignored while
+  `LoadingScreen.is_loading()` or `TransitionScreen.is_fading()`. Before, Esc during the
+  game-start load opened the pause menu under the loading screen and unpaused the load.
+
+A diagram of the old and new states is on the "Game UI states and the Esc key" page
+(claude.ai artifact, 2026-12-10). The archived anchor remains at
 [NP-005](known-problems.md#np-005-pause-and-inventory-overlays-can-desynchronise).
 
 ---
@@ -561,7 +575,7 @@ first useful control.
 | Dash | `Space` | `A` / Cross | Player move state |
 | Interact | `E` | `X` / Square | `Player._unhandled_input`, `PlayerInteractComponent` |
 | Pause | `Esc` | Start / Options | `GameUI._input` |
-| Close/cancel | `Esc` | `B` / Circle | `GameUI._input`, panels |
+| Close/cancel (back one screen) | `Esc` | `B` / Circle | `GameUI.back()` |
 | Inventory | `Tab`, `I` | `Y` / Triangle | `GameUI._input` |
 | Inventory body part | `[`, `]` | LB / RB or L1 / R1 | `InventoryPanel._unhandled_input` |
 | Inventory rotation | Right-drag | Right stick | `InventoryModelPreview._process` |
@@ -604,8 +618,8 @@ See [NP-026](known-problems.md#np-026-pixel-filter-setting-is-a-no-op).
 - There is no key rebinding or accessibility menu.
 - Controller glyphs cover face buttons, shoulders, and the two 2D stick movement
   markers; controls without supplied art use text.
-- The legacy `inventory_panel.tscn`, `chest_panel.tscn`, and `slot_widget.tscn`
-  are still in the repository but unused.
+- The legacy `inventory_panel.tscn` and `slot_widget.tscn` are still in the
+  repository but unused.
 
 The complete register is in [Known problems](known-problems.md).
 

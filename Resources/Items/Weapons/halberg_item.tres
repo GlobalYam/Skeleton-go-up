@@ -51,7 +51,7 @@ metadata/_custom_type_script = "uid://bruqhrkur6mm5"
 script = ExtResource("6_jnhln")
 equipment_slot = 1
 socket_name = &"SocketHandRight"
-local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 13.360339, 0.24638247, -4.614111)
+local_transform = Transform3D(111.939224, 13.2307415, 35.022507, -6.6418257, 115.68401, -22.474407, -36.844414, 19.343252, 110.45501, 11.375721, -17.106232, -7.515599)
 visual_scale = 1.0
 auto_center = false
 
@@ -73,3 +73,4 @@ strategies = Array[ExtResource("4_8q80a")]([SubResource("Resource_5lc4j")])
 loot_tags = Array[StringName]([&"treasure", &"weapon"])
 loot_weight = 0.1
 stat_rolls = Array[ExtResource("3_34g4q")]([SubResource("Resource_nd7l7"), SubResource("Resource_qp357")])
+enemy_allowed = false

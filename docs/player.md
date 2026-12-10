@@ -135,6 +135,9 @@ output <- DashBlend (Blend2) <- hand closed (Blend2) <- Attack (OneShot, right a
                              <- Dash (dash clip, one held pose)
 ```
 
+`hand closed` holds both hands' finger bones (filter) in the `hand` pose, so both hands are
+fists round what they hold (the left one since 2026-12-10).
+
 `LocoMotion` has `idle` at (0, 0), `run` at (0, 1), `RunBack` at (0, -1),
 `StrafeRight` at (1, 0) and `StrafeLeft` at (-1, 0): x is sideways (+ right), y
 is forward (+ ahead). Its sync mode keeps the four 0.73 s walk clips in step

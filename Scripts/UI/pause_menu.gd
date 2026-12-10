@@ -7,6 +7,9 @@ extends Control
 ## Godot cannot resolve cyclic resource dependencies and fails with "Parse Error: Busy".
 const MAIN_MENU_SCENE := "res://Scenes/UI/main_menu.tscn"
 
+## The Resume button. GameUI closes the menu, so pause and HUD stay in one place (GameUI._apply)
+signal resume_requested
+
 @onready var settings_panel: SettingsPanel = %SettingsPanel
 @onready var pause_menu_container: MarginContainer = %PauseMenuContainer
 @onready var quit_warning: Panel = %QuitWarning
@@ -14,31 +17,46 @@ const MAIN_MENU_SCENE := "res://Scenes/UI/main_menu.tscn"
 @onready var resume_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/ResumeButton
 @onready var settings_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/SettingsButton
 @onready var quit_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton
-var hud: HUD
-
 func _ready() -> void:
 	hide()
 	settings_panel.connect("closed", _on_settings_closed)
 	quit_warning.hide()
 	settings_panel.hide()
 	button_container.show()
-	hud = get_parent().get_node_or_null("HUD")
 	InputManager.device_changed.connect(_on_device_changed)
 	# Do not cancel the game-start loading screen's pause. It unpauses when it is done.
 	if not LoadingScreen.is_loading():
 		get_tree().paused = false
 
-func toggle_pause():
-	visible = !visible
-	get_tree().paused = !get_tree().paused
+## Shows the menu. Only GameUI calls this; it also sets the tree's pause and the HUD
+func open() -> void:
 	if visible:
-		# Deferred: the controller press that opened the menu is processed by
-		# InputManager in the same event, so the device is known next frame.
-		_focus_resume_if_controller.call_deferred()
-	elif is_inside_tree():
-		get_viewport().gui_release_focus()
+		return
+	show()
+	# Deferred: the controller press that opened the menu is processed by
+	# InputManager in the same event, so the device is known next frame.
+	_focus_resume_if_controller.call_deferred()
+
+## Hides the menu with its settings and quit warning. Only GameUI calls this
+func close() -> void:
 	if not visible:
-		_hide_quit_warning()
+		return
+	settings_panel.close()
+	_hide_quit_warning()
+	hide()
+	if is_inside_tree():
+		get_viewport().gui_release_focus()
+
+## Esc / B / Start inside the menu: closes the open sub-screen (settings or the quit warning) and
+## returns true. False when the menu itself is the top screen, so GameUI closes the menu
+func back() -> bool:
+	if settings_panel.is_open():
+		settings_panel.close()
+		return true
+	if quit_warning.visible:
+		_on_warning_return_button_pressed()
+		return true
+	return false
 
 func _focus_resume_if_controller() -> void:
 	if visible and InputManager.using_controller and not settings_panel.is_open() \
@@ -51,8 +69,7 @@ func _on_device_changed(_device: int) -> void:
 		resume_button.grab_focus.call_deferred()
 
 func _on_resume_button_pressed() -> void:
-	toggle_pause()
-	hud.toggle_hud()
+	resume_requested.emit()
 
 func _on_settings_button_pressed() -> void:
 	settings_panel.open()

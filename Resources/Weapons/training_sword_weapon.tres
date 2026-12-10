@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" uid="uid://cjqcfr3gx7uyh" path="res://Scripts/Items/Weapons/weapon_data.gd" id="1_weapon"]
+
+[resource]
+script = ExtResource("1_weapon")
+id = "training_sword_weapon"
+weapon_name = "Training sword"
+damage = 2.0
+strength_scaling = 0.625
+attack_velocity = 2.0
+windup_time = 0.6
+recovery_time = 0.625
+attack_sound = 15
