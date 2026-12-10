@@ -563,7 +563,7 @@ range and retreat slightly beyond it.
 | Severity | **Low** |
 | Area | UI |
 | Evidence | **Reproduced** |
-| Status | Open |
+| Status | Fixed 2026-12-10: a bar wider than the screen is squeezed sideways to fit (`HUD._fit_health_bar()`) |
 
 The HUD creates one health segment node per point of max health with no width
 cap. The segment scene is a 64×64 NinePatch, so high-health builds can make the

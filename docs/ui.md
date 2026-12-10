@@ -140,8 +140,13 @@ The health bar is built by `hud.gd`; there is no `Health_bar.tscn`,
 - The first value snaps, so loading a save does not animate up from empty. Later
   values slide over `fill_animation_time`, which is **0.12 s** in `hud.tscn`
   (the script export default is 0.35).
-- There is no width cap. High max health can make the bar wider than the screen;
-  see [NP-067](known-problems.md#np-067-the-health-bar-has-no-width-limit).
+- A bar wider than the screen is squeezed sideways to fit, from its left end
+  (`_fit_health_bar()`, run when max health changes and on resize). It scales
+  `HealthHbox` through its offset transform, because the `MarginContainer`
+  resets a child's own scale, and `_ready()` makes `HealthContainer` grow to the
+  right only, since its layout preset grows both ways and pushed a long bar off
+  the left edge. Fixed
+  [NP-067](known-problems.md#np-067-the-health-bar-has-no-width-limit) 2026-12-10.
 - `HealthComponent` clamps health when max health falls, but equipping a health
   item does not heal. See
   [NP-031](known-problems.md#np-031-changing-max-health-does-not-heal).
@@ -160,6 +165,12 @@ The health bar is built by `hud.gd`; there is no `Health_bar.tscn`,
   scrolls (`Scenes/UI/hud_background.gd`). The panel is as wide as its widest line
   (`fit_to_text()`, run whenever a label's text or the screen size changes), with
   the same gap after the text as before it (`right_padding` below 0).
+- Since 2026-12-10 `hud.tscn` draws the panel at **0.7 scale** (`CollapsingHUD`
+  `scale`), moved to offset (-11, 31) so its top-left corner stays where it was at
+  full size (x 16, y 56 on the 1152×648 base screen); `fit_to_text()` and the fold height work in the panel's own units,
+  so they hold at any scale. Folding is remembered (static
+  `remembered_collapsed`): every room builds a new HUD, which starts folded,
+  with no slide and no auto close, until the banner opens it again.
 - `CashLabel` displays the cash number (`"       %d"`: the spaces leave room for
   the panel's coin picture) from `player.get_cash()`. It refreshes from
   `player.cash_changed`, so the HUD keeps no cash value of its own.

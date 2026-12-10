@@ -13,6 +13,7 @@ extends Control
 
 @onready var health_bar_end: TextureRect = %HealthBarEnd
 @onready var health_bar_segments: HBoxContainer = %HealthBarSegments
+@onready var health_bar_row: HBoxContainer = $HealthContainer/HealthHbox
 @export var health_bar_segment: PackedScene
 ## Seconds the fill takes to slide to a new health value. 0 snaps instantly.
 @export var fill_animation_time := 0.35
@@ -46,6 +47,10 @@ func _ready() -> void:
 		RunManager.room_change_requested.connect(update_room)
 		update_room(null)
 	InputManager.device_changed.connect(_on_device_changed)
+	resized.connect(_fit_health_bar)
+	# A long bar's box grows to the right, past the screen, not off both sides (its layout preset
+	# grows both ways). _fit_health_bar squeezes what is drawn back on screen
+	(health_bar_row.get_parent() as Control).grow_horizontal = Control.GROW_DIRECTION_END
 	_update_crosshair()
 
 func _process(_delta: float) -> void:
@@ -145,6 +150,19 @@ func _sync_segment_count(maximum: float) -> void:
 		var last := health_bar_segments.get_child(health_bar_segments.get_child_count() - 1)
 		health_bar_segments.remove_child(last)
 		last.queue_free()
+	_fit_health_bar.call_deferred()
+
+## A bar wider than the screen is squeezed sideways to fit, from its left end; one that fits is
+## drawn at its own size. Through the offset transform: the container resets a child's scale
+func _fit_health_bar() -> void:
+	var container := health_bar_row.get_parent() as MarginContainer
+	var room := size.x - container.get_theme_constant("margin_left") \
+			- container.get_theme_constant("margin_right")
+	var wide := health_bar_row.get_combined_minimum_size().x
+	health_bar_row.offset_transform_enabled = true
+	health_bar_row.offset_transform_pivot_ratio = Vector2.ZERO
+	health_bar_row.offset_transform_pivot = Vector2.ZERO
+	health_bar_row.offset_transform_scale = Vector2(minf(1.0, room / wide) if wide > 0.0 else 1.0, 1.0)
 
 func _set_shown_health(value: float) -> void:
 	_shown_health = value
