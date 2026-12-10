@@ -477,7 +477,7 @@ shader_parameter/detail_fade_end = 1.0
 shader_parameter/fine_detail_fade_start = 0.15
 shader_parameter/fine_detail_fade_end = 0.8
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_afngp"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ifm1j"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("14_cd1sm")
@@ -923,7 +923,7 @@ transform = Transform3D(4.053415, 0, -2.9355168, 0, 5.004741, 0, 2.9355168, 0, 4
 [node name="tree_retopo" parent="_Meshes/__setdressing/tree_epic" index="0" unique_id=2103317335]
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0.26199365, -0.2867024, 0.1774714)
 material_overlay = SubResource("ShaderMaterial_q01mq")
-surface_material_override/0 = SubResource("ShaderMaterial_afngp")
+surface_material_override/0 = SubResource("ShaderMaterial_ifm1j")
 
 [node name="FogVolume2" type="FogVolume" parent="_Meshes/__setdressing/tree_epic" unique_id=555355748]
 transform = Transform3D(0.16182958, 0, 0.11719832, 0, 0.19981053, 0, -0.11719832, 0, 0.16182958, 0.06860102, 1.4181602, -0.013941329)
