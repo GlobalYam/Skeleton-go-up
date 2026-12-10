@@ -70,37 +70,37 @@ render_priority = 0
 shader = ExtResource("15_0bgvm")
 shader_parameter/albedo_texture = ExtResource("20_dbjx6")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6x2bg"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jen5l"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("15_0bgvm")
 shader_parameter/albedo_texture = ExtResource("20_jtosk")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ggh7x"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_im8tm"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("15_0bgvm")
 shader_parameter/albedo_texture = ExtResource("17_x7gvr")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ggh7x"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("15_0bgvm")
+shader_parameter/albedo_texture = ExtResource("21_im8tm")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ucqup"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("15_0bgvm")
+shader_parameter/albedo_texture = ExtResource("21_im8tm")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s5ukk"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("15_0bgvm")
-shader_parameter/albedo_texture = ExtResource("21_im8tm")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_onfs6"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("15_0bgvm")
-shader_parameter/albedo_texture = ExtResource("21_im8tm")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ey4ul"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("15_0bgvm")
 shader_parameter/albedo_texture = ExtResource("20_jtosk")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_u06op"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onfs6"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("15_0bgvm")
@@ -111,13 +111,13 @@ render_priority = 0
 shader = ExtResource("15_0bgvm")
 shader_parameter/albedo_texture = ExtResource("12_wvxbu")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hm4n6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sdyu1"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("15_0bgvm")
 shader_parameter/albedo_texture = ExtResource("24_1xtqw")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y68u3"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dbpcd"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("15_0bgvm")
@@ -235,7 +235,10 @@ material = SubResource("FogMaterial_5efoy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.9000425, 0)
 
 [node name="EnemySpawnArea" parent="." unique_id=10563404 instance=ExtResource("2_dy8nk")]
-transform = Transform3D(2.903776, 0, 0, 0, 1, 0, 0, 0, 3.7562864, 0, 0.9109838, -18.84146)
+transform = Transform3D(2.903776, 0, 0, 0, 1, 0, 0, 0, 0.91197544, 0, 0.9109838, -20.517647)
+
+[node name="EnemySpawnArea2" parent="." unique_id=120754533 instance=ExtResource("2_dy8nk")]
+transform = Transform3D(4.333096, 0, 0, 0, 1, 0, 0, 0, 0.74733394, 0, 0.9109838, -10.483944)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1632696430]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9604645e-08, 27.385574)
@@ -374,12 +377,9 @@ transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 1
 transform = Transform3D(-1.2808766, 0, 5.9604645e-08, 0, 1.3363938, 0, -1.7881393e-07, 0, -0.96905047, -0.11887884, 1.5610206, 0.00470829)
 
 [node name="Skeleton3D" parent="_meshes/_setdressing/coffin/Coffin/chest/chest_rig" parent_id_path=PackedInt32Array(475373438, 8365782) index="0" unique_id=2057112804]
-bones/0/position = Vector3(0, -8.9489535e-05, -0.7675167)
-bones/0/rotation = Quaternion(0, 0, 0, 1)
 bones/0/scale = Vector3(1, 1, 1)
-bones/1/rotation = Quaternion(0.7071068, -1.1520235e-07, -1.1520235e-07, 0.7071068)
 bones/2/rotation = Quaternion(0.47427693, -0.47427705, -0.5244629, 0.52446294)
-bones/3/rotation = Quaternion(0.47427723, 0.4742773, 0.5244627, 0.5244627)
+bones/3/rotation = Quaternion(0.4742772, 0.47427726, 0.52446276, 0.52446264)
 
 [node name="chest_bottom" parent="_meshes/_setdressing/coffin/Coffin/chest/chest_rig/Skeleton3D" index="0" unique_id=884208206]
 surface_material_override/0 = SubResource("ShaderMaterial_0bgvm")
@@ -421,25 +421,25 @@ transform = Transform3D(-2.9923606, 0, -0.21395838, 0, 2.9999993, 0, 0.14263898,
 transform = Transform3D(0.7939519, 1.2470667, 0.49524936, -0.43868852, 0.7850738, -1.2735845, -1.268069, 0.5092052, 0.75067705, -0.29517114, 1.1480837, 0.19876306)
 
 [node name="tome" parent="_meshes/_setdressing/coffin/Coffin3/skeleton_pose5/Tome" index="0" unique_id=484891291]
-material_override = SubResource("ShaderMaterial_6x2bg")
+material_override = SubResource("ShaderMaterial_jen5l")
 
 [node name="leather_armor2" parent="_meshes/_setdressing/coffin/Coffin3/skeleton_pose5" unique_id=2098211414 instance=ExtResource("16_6x2bg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.029482767, 0)
 
 [node name="leather_armor" parent="_meshes/_setdressing/coffin/Coffin3/skeleton_pose5/leather_armor2/Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(2098211414, 1404189292) index="0" unique_id=152212253]
-material_override = SubResource("ShaderMaterial_ggh7x")
+material_override = SubResource("ShaderMaterial_im8tm")
 
 [node name="knighthelm2" parent="_meshes/_setdressing/coffin/Coffin3/skeleton_pose5" unique_id=1327412599 instance=ExtResource("20_jen5l")]
 transform = Transform3D(-0.022573784, -0.29425406, 0.70533025, 0.022441195, 0.7050782, 0.29486713, -0.7639191, 0.029407833, -0.012180269, 0.3040706, 0.13417208, -0.056821346)
 
 [node name="knighthelm" parent="_meshes/_setdressing/coffin/Coffin3/skeleton_pose5/knighthelm2/knighthel" parent_id_path=PackedInt32Array(1327412599, 2049935040) index="0" unique_id=1280654705]
-material_override = SubResource("ShaderMaterial_s5ukk")
+material_override = SubResource("ShaderMaterial_ggh7x")
 
 [node name="knighthelm3" parent="_meshes/_setdressing/coffin/Coffin3/skeleton_pose5" unique_id=331170525 instance=ExtResource("20_jen5l")]
 transform = Transform3D(0.07189743, 0.29194906, -0.702981, 0.022155764, 0.70500785, 0.29505685, 0.76087147, -0.048116326, 0.05783531, -0.30400002, 0.134, 0.056999683)
 
 [node name="knighthelm" parent="_meshes/_setdressing/coffin/Coffin3/skeleton_pose5/knighthelm3/knighthel" parent_id_path=PackedInt32Array(331170525, 2049935040) index="0" unique_id=1280654705]
-material_override = SubResource("ShaderMaterial_onfs6")
+material_override = SubResource("ShaderMaterial_ucqup")
 
 [node name="plaque" type="CSGBox3D" parent="_meshes/_setdressing/coffin/Coffin3" unique_id=1893110536]
 transform = Transform3D(1.944699, 0, 0, 0, 0.6527139, 0, 5.7956548e-08, 0, 0.051455155, -4.7683716e-07, 0.61556774, -0.95429164)
@@ -466,13 +466,13 @@ transform = Transform3D(-2.992361, 0, -0.21395898, 0, 2.9999993, 0, 0.14263934, 
 transform = Transform3D(1.1048632, 1.7354177, 0.68918884, -0.6104788, 1.0925086, -1.7723197, -1.7646446, 0.70860994, 1.0446421, -0.2747836, 1.1600345, 0.2055893)
 
 [node name="book" parent="_meshes/_setdressing/coffin/Coffin5/skeleton_pose5/Book2" index="0" unique_id=1746500014]
-material_override = SubResource("ShaderMaterial_ey4ul")
+material_override = SubResource("ShaderMaterial_s5ukk")
 
 [node name="wizardhat12" parent="_meshes/_setdressing/coffin/Coffin5/skeleton_pose5" unique_id=1218924216 instance=ExtResource("13_wvxbu")]
 transform = Transform3D(1.2985744, 0, -5.9604645e-08, 0, 1.2985744, 0, 0, 0, 1.2985744, 0, -0.56647104, -0.025748253)
 
 [node name="wizardhat1" parent="_meshes/_setdressing/coffin/Coffin5/skeleton_pose5/wizardhat12" index="0" unique_id=263373114]
-material_override = SubResource("ShaderMaterial_u06op")
+material_override = SubResource("ShaderMaterial_onfs6")
 
 [node name="coffin_top2" parent="_meshes/_setdressing/coffin/Coffin5" unique_id=2051693970 instance=ExtResource("11_dj63c")]
 transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 1.5596384, -1.5733148e-08)
@@ -517,14 +517,14 @@ transform = Transform3D(-2.9923606, 0, -0.21395838, 0, 2.9999993, 0, 0.14263898,
 transform = Transform3D(1.2985744, 0, -5.9604645e-08, 0, 1.2985746, 0, -5.9604645e-08, 0, 1.2985744, -1.1920929e-07, -0.56647104, -0.025748253)
 
 [node name="wizardhat2" parent="_meshes/_setdressing/coffin/Coffin8/skeleton_pose5/wizardhat22" index="0" unique_id=1076077434]
-material_override = SubResource("ShaderMaterial_hm4n6")
+material_override = SubResource("ShaderMaterial_sdyu1")
 
 [node name="Book" parent="_meshes/_setdressing/coffin/Coffin8/skeleton_pose5" unique_id=1843964894 instance=ExtResource("14_0bsqj")]
 transform = Transform3D(1.1048633, 1.7354177, 0.68918884, -0.6104788, 1.0925086, -1.7723197, -1.7646446, 0.70861, 1.0446422, -0.2747837, 1.1600345, 0.20558965)
 
 [node name="book" parent="_meshes/_setdressing/coffin/Coffin8/skeleton_pose5/Book" index="0" unique_id=1746500014]
 transform = Transform3D(0.96562743, 0.25993025, 0, -0.25993025, 0.96562743, 0, 0, 0, 1, -0.007858222, -0.033158142, -2.3283064e-10)
-material_override = SubResource("ShaderMaterial_y68u3")
+material_override = SubResource("ShaderMaterial_dbpcd")
 material_overlay = null
 cast_shadow = 0
 
