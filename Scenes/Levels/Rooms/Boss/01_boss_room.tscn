@@ -196,6 +196,7 @@ shape = 4
 material = SubResource("FogMaterial_7rp6n")
 
 [node name="_Collission" type="Node3D" parent="." unique_id=2118691187]
+visible = false
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="_Collission" unique_id=1609438707]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.434363, 3.379364, -29.974615)
