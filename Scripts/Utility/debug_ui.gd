@@ -16,7 +16,9 @@ var _log_queue: Array[Dictionary] = []
 var _timer_active: bool = false
 var _room_picker: DebugRoomPicker
 
-var enabled = OS.is_debug_build()
+## On in exported builds too: the menu is opened by holding 0 (OPEN_HOLD_TIME). It needs to be
+## reachable in order to fix issues like getting stuck etc. Set false to strip it from a build
+var enabled := true
 
 func _ready() -> void:
 	if not enabled:

@@ -564,6 +564,9 @@ message. See
   **`0`** key (not the section key), and to gamepad button 4. Since 2026-12-10
   opening takes a **3 second hold** (`OPEN_HOLD_TIME`, counted in `_process`);
   one press closes it, and the key has to be let go before a new hold counts.
+- It works in exported builds too (`enabled := true`; it was limited to debug builds
+  with `OS.is_debug_build()` from 2026-12-07 to 2026-12-11). Set `enabled` false
+  to strip it from a build.
 - Each message is stored with an expiry 5 seconds in the future.
 - The queue is trimmed when it exceeds 30 messages before appending, so it can
   hold 31 entries.
