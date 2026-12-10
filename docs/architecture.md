@@ -253,7 +253,7 @@ Its root does use `base_room.gd`, and `Hub.tres` exists in the pool, but the
 | `Scenes/Levels/Rooms/Elite/01–03_elite_room.tscn` | Room resources | Enemy spawns; authored gargoyle/statue in 02 |
 | `Scenes/Levels/Rooms/Treasure/01_treasure_room.tscn` | Room resource | One reward marker; spawns a selectable chest from the `treasure` tag pool; offers roll through `ItemFactory` |
 | `Scenes/Levels/Rooms/Boss/01_boss_room.tscn` | Room resource | Enemy spawns and authored gargoyles; adds the big-boss placeholder on qualifying floors |
-| `Scenes/Levels/Rooms/Debug/enemy_gallery_room.tscn` | `EnemyGallery.tres` | Debug-only enemy showcase, reached through the room picker |
+| `Scenes/Levels/Rooms/Debug/enemy_gallery_room.tscn` | `EnemyGallery.tres` | Debug-only enemy showcase, reached through the room picker. Back row: Big Guy and the boss Skull |
 | `Scenes/Levels/Rooms/Dungeon/dungeon.tscn` | Treasure room | Geometry sub-scene |
 | `Scenes/Characters/Enemies/bat_enemy.tscn` | Regular room spawns | Dynamically spawned `Bat` body |
 | `Scenes/Characters/Enemies/wizard_enemy.tscn` | Regular room spawns | Humanoid caster with a wizard loadout |
