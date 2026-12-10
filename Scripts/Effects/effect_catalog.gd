@@ -20,6 +20,7 @@ const SCENE_PATHS := [
 	"res://Scenes/Dynamics/duck_attack_model.tscn",
 	# Condition visuals (ConditionData.visual), shown when a condition starts
 	"res://Scenes/Dynamics/curse_smoke.tscn",
+	"res://Scenes/Dynamics/dark_smoke.tscn",
 	"res://Scenes/Dynamics/Conditions/crit_cultivation_crackle.tscn",
 	"res://Scenes/Dynamics/Conditions/frost_sparkles.tscn",
 	"res://Scenes/Dynamics/Conditions/heat_embers.tscn",

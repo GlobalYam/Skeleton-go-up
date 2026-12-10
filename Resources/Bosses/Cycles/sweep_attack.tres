@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CycleData" format=3 uid="uid://c8cw4t70sb0oi"]
+
+[ext_resource type="Script" uid="uid://c2ktswpitiqdc" path="res://Scripts/Resources/cycle_data.gd" id="1_cycle"]
+[ext_resource type="Script" uid="uid://dwk3qp16kxuc1" path="res://Scripts/Conditions/sweep_attack_effect.gd" id="2_sweep"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_y1cu0"]
+
+[sub_resource type="Resource" id="Sweep"]
+script = ExtResource("2_sweep")
+sweep_time = 2.0
+sound = 15
+sound_volume_db = -8.0
+
+[resource]
+script = ExtResource("1_cycle")
+ring_color = Color(1, 0.45, 0.1, 0.9)
+condition_name = "Sweep-attack"
+duration = 4.0
+stacking = 2
+tick_interval = 0.05
+on_tick = Array[ExtResource("3_effect")]([SubResource("Sweep")])

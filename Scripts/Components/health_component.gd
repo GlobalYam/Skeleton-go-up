@@ -23,12 +23,19 @@ signal healed(amount: float)
 const HEAL_EFFECT := preload("res://Scenes/Dynamics/heal_burst.tscn")
 
 
+## Seconds after a hit that got through during which every other hit is ignored (invincibility
+## frames), so a barrage of small attacks can't land all at once. 0: none (enemies). The player
+## has it. kill() goes through it
+@export var invincibility_time := 0.0
+
 var current_health: float = 0.0
 ## Whether the latest hit was a critical hit, set before hit is sent, such as for a bigger damage number
 var last_hit_crit := false
 
 # Damage taken since the owner was last staggered, see CharacterStats.stance
 var _stance_damage: float = 0.0
+# Seconds of invincibility left, see invincibility_time
+var _invincible := 0.0
 
 @onready var stats: StatsComponent = StatsComponent.find_on(get_parent())
 @onready var character: Character = get_parent()
@@ -38,6 +45,14 @@ const LAST_DAMAGE_META := &"last_damage_taken"
 
 func _ready() -> void:
 	stats.changed.connect(_on_stats_changed)
+
+func _physics_process(delta: float) -> void:
+	if _invincible > 0.0:
+		_invincible -= delta
+
+## Whether hits are being ignored right now, see invincibility_time
+func is_invincible() -> bool:
+	return _invincible > 0.0
 
 func is_dead() -> bool:
 	return current_health <= 0
@@ -52,7 +67,7 @@ func fill() -> void:
 ## through Character.if_valid() if it may be gone. crit marks a critical hit, only for how it is
 ## shown. Every hit that is not a killing one fires the owner's on-hurt triggers
 func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Character = null, crit := false, stance_bonus: float = 0.0) -> void:
-	if is_dead():
+	if is_dead() or _invincible > 0.0:
 		return
 	last_hit_crit = crit
 	# Health only exists as whole numbers: every hit, crits and percentages included, is rounded to
@@ -80,13 +95,18 @@ func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Charac
 		
 		return
 	
+	_invincible = invincibility_time
 	# Hits smaller than the stance add up until they are enough to stagger
-	_stance_damage += amount * stance_multiplier + stance_bonus
+	var stance_hit := amount * stance_multiplier + stance_bonus
+	_stance_damage += stance_hit
 	# Every damage counts, conditions such as Bleed included (they come through here too). The
 	# attacker may have been freed this frame. The amount is kept for effects that answer it
 	character.set_meta(LAST_DAMAGE_META, amount)
 	character.fire_trigger(TriggerEffectStrategy.Trigger.ON_HURT, Character.if_valid(attacker))
-	if _stance_damage >= stats.total.stance:
+	# A hit that adds no stance never staggers, even with stance 0 (the player): the Grunge pants'
+	# On-dash self-damage (stance_multiplier 0) would otherwise stagger and cancel every dash (NP-079).
+	# A killing hit still kills, above
+	if stance_hit > 0.0 and _stance_damage >= stats.total.stance:
 		_stance_damage = 0.0
 		staggered.emit()
 		HitStopManager.hit_stop(0.02)
@@ -99,6 +119,7 @@ func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Charac
 
 ## Takes all remaining health, so the owner dies the normal way (death state, died signal)
 func kill() -> void:
+	_invincible = 0.0
 	take_damage(current_health)
 
 ## Adds health, never above max. Every heal that adds something plays the heal sound and shows the

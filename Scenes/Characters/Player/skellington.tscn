@@ -247,6 +247,7 @@ mirror_swing = true
 
 [node name="HealthComponent" type="Node" parent="." unique_id=667128695]
 script = ExtResource("15_k7m8l")
+invincibility_time = 0.5
 
 [node name="StatsComponent" type="Node" parent="." unique_id=1702938461]
 script = ExtResource("17_stats")

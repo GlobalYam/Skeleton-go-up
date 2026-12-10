@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BossData" format=3 uid="uid://xy7furb1w3j7"]
+
+[ext_resource type="PackedScene" uid="uid://cslvafwxsbhw0" path="res://Scenes/Dynamics/curse_smoke.tscn" id="1_5yktq"]
+[ext_resource type="Script" uid="uid://chjl7lx6mv6ym" path="res://Scripts/Resources/boss_data.gd" id="1_boss"]
+[ext_resource type="Script" uid="uid://c2ktswpitiqdc" path="res://Scripts/Resources/cycle_data.gd" id="2_cycle"]
+[ext_resource type="Resource" uid="uid://dttxg2i8tbkxo" path="res://Resources/Bosses/Cycles/long_range_targeted.tres" id="3_long"]
+[ext_resource type="Resource" uid="uid://c8cw4t70sb0oi" path="res://Resources/Bosses/Cycles/sweep_attack.tres" id="4_sweep"]
+[ext_resource type="Resource" uid="uid://cwfnaxco6trkh" path="res://Resources/Bosses/Cycles/bullet_barrage.tres" id="5_cxrmo"]
+[ext_resource type="Resource" path="res://Resources/Bosses/Cycles/skull_summon.tres" id="6_skulls"]
+
+[resource]
+script = ExtResource("1_boss")
+cycles = Array[ExtResource("2_cycle")]([ExtResource("5_cxrmo"), ExtResource("3_long"), ExtResource("6_skulls"), ExtResource("4_sweep")])

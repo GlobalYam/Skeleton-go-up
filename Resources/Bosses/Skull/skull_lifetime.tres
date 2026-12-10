@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3 uid="uid://c1sx6x0awbgfa"]
+
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="1_condition"]
+[ext_resource type="Script" uid="uid://x506tpfh551w" path="res://Scripts/Conditions/kill_holder_effect.gd" id="2_kill"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="4_1co5n"]
+
+[sub_resource type="Resource" id="Kill"]
+script = ExtResource("2_kill")
+
+[resource]
+script = ExtResource("1_condition")
+condition_name = "Skull lifetime"
+description = "The boss's skull falls apart when this runs out"
+duration = 8.0
+stacking = 2
+on_expire = Array[ExtResource("3_effect")]([SubResource("Kill")])

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CycleData" format=3 uid="uid://dttxg2i8tbkxo"]
+
+[ext_resource type="Script" uid="uid://c2ktswpitiqdc" path="res://Scripts/Resources/cycle_data.gd" id="1_cycle"]
+[ext_resource type="Script" uid="uid://bwn7mnwlofoyf" path="res://Scripts/Conditions/shoot_bolt_effect.gd" id="2_bolt"]
+[ext_resource type="SpriteFrames" uid="uid://db5q1slypift5" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="3_01r6j"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_okj83"]
+
+[sub_resource type="Resource" id="ShootBolt"]
+script = ExtResource("2_bolt")
+speed = 30.0
+sound = 17
+
+[resource]
+script = ExtResource("1_cycle")
+ring_color = Color(0.65, 0.3, 1, 0.9)
+condition_name = "Long-range targeted"
+duration = 1.0
+stacking = 2
+on_expire = Array[ExtResource("3_effect")]([SubResource("ShootBolt")])

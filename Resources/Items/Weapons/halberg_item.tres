@@ -72,5 +72,5 @@ icon = ExtResource("1_oylqb")
 strategies = Array[ExtResource("4_8q80a")]([SubResource("Resource_5lc4j")])
 loot_tags = Array[StringName]([&"treasure", &"weapon"])
 loot_weight = 0.1
-stat_rolls = Array[ExtResource("3_34g4q")]([SubResource("Resource_nd7l7"), SubResource("Resource_qp357")])
 enemy_allowed = false
+stat_rolls = Array[ExtResource("3_34g4q")]([SubResource("Resource_nd7l7"), SubResource("Resource_qp357")])

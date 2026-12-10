@@ -90,6 +90,10 @@ character holds. The effects run with no condition of their own (`condition` is 
 | Effect | What it does |
 | --- | --- |
 | `DamageHolderEffect` | Damages the character that has it (a bleed). No stagger by default |
+| `SweepAttackEffect` | A boss's sweep (on_tick): one swing at reach per tick, each a few degrees round from the last, starting away from the player. See [Enemies](enemies.md#boss-variant-and-cycles) |
+| `KillHolderEffect` | Kills the holder the normal way (`HealthComponent.kill()`): the boss skulls' lifetime |
+| `SpawnEnemiesEffect` | Spawns `count` of `enemy_scene` evenly round the holder, `radius` out, on the navmesh, in the current level, each with `give_conditions`: the boss's skull summon |
+| `ShootBoltEffect` | Fires one moving attack (default the wizard's red swirl) from the holder along the ground toward where the player is now |
 | `SpawnAttackEffect` | Spawns an [attack](combat.md#the-attack-node) round it, which stays there unless `inherit_velocity` is on. No strategies, no crits, no stagger, no props by default |
 | `DamageAreaEffect` | On a player holder, damages every enemy (and `aura_target` prop) in a radius directly, without an attack; on an enemy holder it damages the player instead. Ignores height and walls |
 | `ApplyConditionEffect` | Applies another condition to it |

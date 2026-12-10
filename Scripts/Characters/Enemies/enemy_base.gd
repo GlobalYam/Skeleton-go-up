@@ -17,6 +17,9 @@ signal killed
 ## Shows current / max health as text above the enemy while the debug menu is open. On for the
 ## big boss (BaseRoom._make_big_boss)
 @export var show_debug_health: bool = false
+## What this enemy becomes when a boss room spawns it as its boss (BaseRoom.boss_enemy_scene): bigger,
+## a dark aura, attack cycles. Elsewhere it is an ordinary enemy. Empty: never a boss variant
+@export var boss_variant: BossData
 
 @export_group("Audio")
 
@@ -200,9 +203,10 @@ func face_point(point: Vector3) -> void:
 	if not flat.is_equal_approx(global_position):
 		look_at(flat, Vector3.UP)
 
-## How far this enemy's attack reaches. From the weapon; an enemy without one overrides it
+## How far this enemy's attack reaches. From the weapon; an enemy without one overrides it, or
+## reaches 0 (the boss's skulls, which only wander)
 func get_attack_reach() -> float:
-	return weapon.get_reach()
+	return weapon.get_reach() if weapon != null else 0.0
 
 ## Whether this enemy can use a combat token: it needs both the token state (EnemyCombat) and the
 ## normal loop (EnemyCombatIdle). The static gargoyle has neither in that form, so it never gets one
@@ -210,8 +214,12 @@ func can_take_token() -> bool:
 	return state_machine.states.has("enemycombat") and state_machine.states.has("enemycombatidle")
 
 ## The combat state to go to when the enemy is ready to fight, after landing, an attack or a stagger:
-## EnemyCombatRetreat if it wants to back off, EnemyCombat with a token, otherwise EnemyCombatIdle
+## EnemyCombatRetreat if it wants to back off, EnemyCombat with a token, otherwise EnemyCombatIdle.
+## EnemyWander for an enemy that only has that
 func combat_state_name() -> String:
+	# An enemy built only to roam, such as the boss's skulls, has a wander state and no combat states
+	if state_machine.states.has("enemywander") and not state_machine.states.has("enemycombatidle"):
+		return "enemywander"
 	if _wants_to_retreat():
 		return "enemycombatretreat"
 	return "enemycombat" if has_token else "enemycombatidle"
@@ -248,6 +256,16 @@ func get_windup_time() -> float:
 func play_windup_sound() -> void:
 	if windup_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
 		AudioManager.play_audio_at_location(global_position, windup_sound, sound_volume_db)
+
+## Makes this enemy its boss variant (boss_variant), called by BaseRoom on the boss it spawns. Does
+## nothing without one or if it already is one
+func become_boss() -> void:
+	if boss_variant == null or has_node(^"BossComponent"):
+		return
+	var boss := BossComponent.new()
+	boss.name = "BossComponent"
+	boss.data = boss_variant
+	add_child(boss)
 
 ## How the body leaves after death, called by EnemyDeath: dissolves (see Dissolve) after delay
 ## seconds over time seconds, then is freed. The gargoyle overrides it to crumble

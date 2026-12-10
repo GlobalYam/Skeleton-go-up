@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CycleData" format=3 uid="uid://csap2k5qxrrt8"]
+
+[ext_resource type="Script" uid="uid://c2ktswpitiqdc" path="res://Scripts/Resources/cycle_data.gd" id="1_cycle"]
+[ext_resource type="Script" uid="uid://c74klk7prnnwd" path="res://Scripts/Conditions/spawn_enemies_effect.gd" id="2_spawn"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="3_effect"]
+[ext_resource type="PackedScene" uid="uid://d1uigr8ux2poh" path="res://Scenes/Characters/Enemies/skull_enemy.tscn" id="4_skull"]
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="5_condition"]
+[ext_resource type="Resource" uid="uid://c1sx6x0awbgfa" path="res://Resources/Bosses/Skull/skull_lifetime.tres" id="6_lifetime"]
+[ext_resource type="Resource" uid="uid://cie3ktedgowae" path="res://Resources/Bosses/Skull/skull_barrage.tres" id="7_barrage"]
+[ext_resource type="PackedScene" uid="uid://d11ir5ct268ib" path="res://Scenes/Dynamics/death_burst.tscn" id="7_ja2e1"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="9_y5i0s"]
+
+[sub_resource type="Resource" id="SpawnSkulls"]
+script = ExtResource("2_spawn")
+enemy_scene = ExtResource("4_skull")
+radius = 8.0
+give_conditions = Array[ExtResource("5_condition")]([ExtResource("6_lifetime"), ExtResource("7_barrage")])
+
+[resource]
+script = ExtResource("1_cycle")
+ring_color = Color(0.6, 1, 0.55, 0.9)
+condition_name = "Skull summon"
+stacking = 2
+on_expire = Array[ExtResource("3_effect")]([SubResource("SpawnSkulls")])

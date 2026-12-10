@@ -84,5 +84,5 @@ model = ExtResource("model")
 strategies = Array[ExtResource("strategy")]([SubResource("Stats"), SubResource("HitExtend"), SubResource("HitCurse")])
 loot_tags = Array[StringName]([&"treasure", &"weapon"])
 loot_weight = 0.1
-stat_rolls = Array[ExtResource("roll")]([SubResource("Roll_attack"), SubResource("Roll_attack_speed")])
 enemy_allowed = false
+stat_rolls = Array[ExtResource("roll")]([SubResource("Roll_attack"), SubResource("Roll_attack_speed")])

@@ -214,6 +214,71 @@ active hazard after the room clears, or set `despawn_when_room_cleared` to have
 it removed when the counted enemies die. Both options are per instance.
 `BaseRoom` removes it through `Enemy.despawn()` (default: `queue_free()`).
 
+### Boss variant and cycles
+
+An enemy with a `boss_variant` (`BossData`, `Scripts/Resources/boss_data.gd`) becomes a
+boss when a boss room spawns it as its boss (`BaseRoom` calls `Enemy.become_boss()`);
+elsewhere it is ordinary. Only the Big Guy brute has one (`Resources/Bosses/big_guy_boss.tres`),
+and the boss room spawns nothing else (`BaseRoom.boss_alone`). `become_boss()` adds a
+`BossComponent` (`Scripts/Components/boss_component.gd`) that:
+
+- multiplies `body_size` by `size_multiplier` (1.5) and refills health;
+- adds the aura: `aura` (default `dark_smoke.tscn`, a copy of `curse_smoke.tscn` with particles
+  twice the size that stay fully opaque from 12 % to 75 % of their life instead of fading at once) tinted `aura_tint` (dark purple), radius
+  `aura_radius` × size, following the boss until it dies;
+- puts a ring timer (`timer_ring.tscn`, one arc, top level so it stays flat) on the floor under
+  the boss, `ring_radius` (2 m) × size;
+- runs the `cycles` one after another, from the first again after the last, starting
+  `start_delay` (1.5 s) after spawning, until the boss dies.
+
+A cycle is a `CycleData` (`Scripts/Resources/cycle_data.gd`): an ordinary `ConditionData`
+(duration, `tick_interval`, `on_tick`, `on_expire`, see [Conditions](conditions.md)) plus
+`ring_color`. The boss runs it on itself; when it ends the next starts, and the ring shows the
+running cycle's time left in its colour. The three in `Resources/Bosses/Cycles/`, run in this order:
+
+| Cycle | Duration | Ring | What it does |
+| --- | --- | --- | --- |
+| Long-range targeted | 1 s | purple | On end, `ShootBoltEffect`: the wizard's swirl (`swirl_attack_frames`, 7.5 × 7.5 m, 30 m/s, `lifetime` 1.0 s so about 30 m, the wizard's attack sound) along the ground toward where the player is, stopped by walls, 4 damage |
+| Sweep-attack | 4 s | orange | Every 0.05 s (`tick_interval`) `SweepAttackEffect`: one halberd-sized swing (3 × 6 m, centre `distance` 2 m × size out), 3 damage, `WEAPON_SLASH` at −8 dB. The first lands opposite the player (`start_offset` 180°), each next one 360° × 0.05 / `sweep_time` (2 s) = 9° on, clockwise: two full rings |
+| bullet-barrage | 4 s | pink | Every 0.1 s `ShootBoltEffect`: a 3 × 3 m swirl at 15 m/s, `lifetime` 5 s |
+| Skull summon | 5 s | pale green | On end, `SpawnEnemiesEffect`: 3 skulls (below) evenly round the boss, 8 m out, each with a death burst |
+
+Both attack effects have `tint` and `match_cycle_color` (on): run from a cycle, their attacks
+take the cycle's `ring_color` (fully opaque unless the cycle's `attacks_use_ring_alpha` is on), so
+they match the ring timer. Off, they use their own `tint`. Damage grows with the boss's
+`damage_percent`. The boss's own AI (slam) keeps running during
+the cycles. All numbers are first guesses for tuning.
+
+### Boss skulls
+
+`Scenes/Characters/Enemies/skull_enemy.tscn`: a small enemy the boss summons to add pressure and
+make the player deal with it. The model is `Asset-Scenes/skull.tscn`: the team's
+`skeleton_head_enemy.tscn` at 3× size, 1 m up, bobbing under a `FloatBob` node
+(`Scripts/Effects/float_bob.gd`: `amplitude` 0.05 in model space, so 0.15 m, `period` 1.6 s,
+random start), with an AnimationPlayer whose animations (idle,
+move, attack, hurt, die_start, die_end) are empty and an AnimationTree wired like the bat's, so
+`EnemyAnimation` runs and the artists can fill the animations in later. Stats
+`skull_stats.tres`: 5 health, `move_speed` 4. A `dark_smoke` emitter (`Smoke`, tinted
+like the boss aura) sits on it 1 m up. `cash_reward` 0, not counted for the room clear and
+removed when the room clears.
+
+Its states are `EnemyIdle`, `EnemyWander`, `EnemyHurt` (0.15 s) and `EnemyDeath` (gone in 0.8 s,
+dissolving 0.6). `EnemyWander` (`states/enemy_wander.gd`) walks to random navmesh points between
+`min_distance_share` and all of `wander_radius` away (default 0.3 × 8 m; the skull uses 0.5 ×
+16 m and pauses 0.2–0.4 s); `Enemy.combat_state_name()` sends an enemy with
+a wander state and no combat states there, so it never takes a combat token or melees.
+`get_attack_reach()` is 0 without a weapon.
+
+Its behaviour comes from the conditions the summon gives it (`Resources/Bosses/Skull/`):
+`skull_lifetime.tres` (8 s, on end `KillHolderEffect`: it dies the normal way) and
+`skull_barrage.tres` (every 0.8 s `ShootBoltEffect`: a pale green 1.5 × 1.5 m swirl at 12 m/s,
+2 s lifetime, 1 damage).
+
+Floor scaling: the boss gets the room's `enemy_scaling` like every placed enemy, and the cycle
+effects multiply their damage by its `damage_percent` (+30 % per floor). Summoned skulls get it
+from `SpawnEnemiesEffect` (`scale_with_floor`, on) through `BaseRoom.scale_enemy()`, but without
+the health part (`scale_health_with_floor`, off), so they keep 5 health and their shots grow.
+
 ### Gargoyle crumble
 
 A static gargoyle (`GargoyleEnemy`) is never simply removed: when it is killed

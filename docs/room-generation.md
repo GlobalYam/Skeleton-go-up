@@ -566,7 +566,7 @@ Elite rooms additionally spawn
 walking gargoyle). Selected scenes also contain authored gargoyles; see
 [Enemies](enemies.md).
 
-Boss rooms use `boss_regular_share = 0.5` and
+Boss rooms spawn only the boss (`boss_alone`, on); with it off they use `boss_regular_share = 0.5` and
 `boss_elites_per_floor = 4`, plus one Big Guy brute (`boss_enemy_scene`). The every-fifth-floor big boss (the Big Guy scaled up) is turned off (off since 2026-12-10: `big_boss_every_floors` is 0); with it on,
 the usual spawns stay unless `big_boss_keeps_other_enemies` is turned off.
 

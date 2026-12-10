@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3 uid="uid://cie3ktedgowae"]
+
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="1_condition"]
+[ext_resource type="Script" uid="uid://bwn7mnwlofoyf" path="res://Scripts/Conditions/shoot_bolt_effect.gd" id="2_bolt"]
+[ext_resource type="SpriteFrames" uid="uid://db5q1slypift5" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="3_bjtqw"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_7whc1"]
+
+[sub_resource type="Resource" id="SkullShot"]
+script = ExtResource("2_bolt")
+damage = 1.0
+size = Vector2(1.5, 1.5)
+lifetime = 2.0
+speed = 12.0
+tint = Color(0.6, 1, 0.55, 1)
+match_cycle_color = false
+sound = 17
+sound_volume_db = -10.0
+
+[resource]
+script = ExtResource("1_condition")
+condition_name = "Skull barrage"
+description = "The boss's skull fires at the player while it lives"
+duration = 60.0
+stacking = 2
+tick_interval = 0.8
+on_tick = Array[ExtResource("3_effect")]([SubResource("SkullShot")])

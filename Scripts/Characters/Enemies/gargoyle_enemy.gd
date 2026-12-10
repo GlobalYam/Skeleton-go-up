@@ -126,7 +126,7 @@ func has_line_of_sight(target: Node3D) -> bool:
 
 ## Killed: the statue crumbles at once (the death effect and coins come from EnemyDeath)
 func dissolve_away(_delay: float, _time: float, _color: Color) -> void:
-	crumble(false)
+	crumble(true)
 
 ## Room cleared: the statue crumbles, with a dust burst of its own
 func despawn() -> void:

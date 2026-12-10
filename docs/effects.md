@@ -296,7 +296,9 @@ arc. While running the arc fills clockwise from the top (the part still running 
 
 To use it elsewhere, instance `timer_ring.tscn` (or inherit it, as the player's
 `cooldown_ring.tscn` does) and fill in `arcs`. A timer without a property on a node, such as a
-condition's time left, is fed with `set_time_left(index, seconds)` every frame. The mesh
+condition's time left, is fed with `set_time_left(index, seconds)` every frame.
+`set_arc_color(index, color)` changes an arc's colour while it runs (the boss ring, one colour
+per attack cycle). The mesh
 carries `Character.EFFECT_MESH`, so a character's hit flash and `get_visual_center()` skip it.
 
 ## Startup warmup

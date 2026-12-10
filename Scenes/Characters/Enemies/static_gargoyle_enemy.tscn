@@ -136,6 +136,5 @@ script = ExtResource("12_ydsxj")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1346724241]
 
 [node name="DamageNumberComponent" parent="." unique_id=633039582 instance=ExtResource("13_in140")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

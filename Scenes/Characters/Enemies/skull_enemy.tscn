@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://d1uigr8ux2poh"]
+
+[ext_resource type="Script" uid="uid://b0q62w8ts7jxn" path="res://Scripts/Characters/Enemies/enemy_base.gd" id="1_base"]
+[ext_resource type="Resource" uid="uid://cuceac0jg5e81" path="res://Resources/Characters/Enemy/skull_stats.tres" id="2_stats"]
+[ext_resource type="PackedScene" path="res://Scenes/Characters/Enemies/Asset-Scenes/skull.tscn" id="3_model"]
+[ext_resource type="Script" uid="uid://cvc67mo72g78j" path="res://Scripts/Utility/state_machine.gd" id="4_machine"]
+[ext_resource type="Script" uid="uid://1fdpk34jja7e" path="res://Scripts/Characters/Enemies/states/enemy_idle.gd" id="5_idle"]
+[ext_resource type="Script" uid="uid://fvewayww0ayj" path="res://Scripts/Characters/Enemies/states/enemy_wander.gd" id="6_wander"]
+[ext_resource type="Script" uid="uid://277ws4ldox26" path="res://Scripts/Characters/Enemies/states/enemy_hurt.gd" id="7_hurt"]
+[ext_resource type="Script" uid="uid://i3w6wpvsl2tf" path="res://Scripts/Characters/Enemies/states/enemy_death.gd" id="8_death"]
+[ext_resource type="Script" uid="uid://buv4fvj7v60kl" path="res://Scripts/Components/health_component.gd" id="9_health"]
+[ext_resource type="Script" uid="uid://bqx11soasdt23" path="res://Scripts/Components/stats_component.gd" id="10_stats"]
+[ext_resource type="Script" uid="uid://bdwflp3tt7kot" path="res://Scripts/Characters/Enemies/enemy_animation.gd" id="11_anim"]
+[ext_resource type="PackedScene" uid="uid://co8nylwmln2n2" path="res://Scenes/Components/damage_number_component.tscn" id="12_numbers"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/dark_smoke.tscn" id="13_smoke"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_skull"]
+size = Vector3(0.9, 0.9, 0.9)
+
+[node name="Skull" type="CharacterBody3D" unique_id=1772462099 groups=["enemy"]]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_base")
+counts_toward_room_clear = false
+despawn_when_room_cleared = true
+cash_reward = 0
+area_radius = 0.6
+
+[node name="Model" parent="." unique_id=200720241 instance=ExtResource("3_model")]
+transform = Transform3D(-3, 0, -2.6226834e-07, 0, 3, 0, 2.6226834e-07, 0, -3, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1438671555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_skull")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1097713737 node_paths=PackedStringArray("initial_state", "hurt_state", "death_state")]
+script = ExtResource("4_machine")
+initial_state = NodePath("EnemyIdle")
+hurt_state = NodePath("EnemyHurt")
+death_state = NodePath("EnemyDeath")
+
+[node name="EnemyIdle" type="Node" parent="StateMachine" unique_id=2068292876]
+script = ExtResource("5_idle")
+
+[node name="EnemyWander" type="Node" parent="StateMachine" unique_id=988133877]
+script = ExtResource("6_wander")
+wander_radius = 16.0
+min_distance_share = 0.5
+pause_max = 0.4
+
+[node name="EnemyHurt" type="Node" parent="StateMachine" unique_id=862775359]
+script = ExtResource("7_hurt")
+stun_time = 0.15
+
+[node name="EnemyDeath" type="Node" parent="StateMachine" unique_id=143918514]
+script = ExtResource("8_death")
+despawn_time = 0.8
+dissolve_time = 0.6
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=16909641]
+target_desired_distance = 0.5
+
+[node name="HealthComponent" type="Node" parent="." unique_id=462656860]
+script = ExtResource("9_health")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=611274097]
+script = ExtResource("10_stats")
+base = ExtResource("2_stats")
+
+[node name="EnemyAnimation" type="Node" parent="." unique_id=1545727133 node_paths=PackedStringArray("state_machine")]
+script = ExtResource("11_anim")
+state_machine = NodePath("../StateMachine")
+
+[node name="Smoke" parent="." unique_id=1155832576 instance=ExtResource("13_smoke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+area_radius = 0.5
+tint = Color(0.08, 0.02, 0.12, 1)
+
+[node name="DamageNumberComponent" parent="." unique_id=1181051672 instance=ExtResource("12_numbers")]
+
+[connection signal="hit" from="HealthComponent" to="DamageNumberComponent" method="_on_health_component_hit"]

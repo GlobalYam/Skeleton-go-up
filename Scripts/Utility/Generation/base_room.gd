@@ -52,6 +52,9 @@ enum RoomSize {
 ## the big boss. It stands on the room's BossSpawnPoint marker (placed by hand, apart from the spawn
 ## areas); without one, at a random spot like the others. Empty: no boss enemy
 @export var boss_enemy_scene: PackedScene = preload("res://Scenes/Characters/Enemies/big_guy_brute.tscn")
+## Only the boss enemy spawns in a boss room, no regular or elite enemies with it (2026-12-10). Off:
+## boss_regular_share and boss_elites_per_floor add them as before
+@export var boss_alone: bool = true
 ## Every this many floors (5: floors 5, 10, 15...) the boss enemy is a big boss: extra scaling,
 ## health and size on top of its own. A placeholder for real boss fights. 0: never (the default:
 ## turned off 2026-12-10, every boss room has the normal Big Guy)
@@ -174,6 +177,9 @@ func _spawn_enemies() -> void:
 	if big_boss and not big_boss_keeps_other_enemies:
 		regular_count = 0
 		elite_count = 0
+	if is_boss_room and boss_enemy_scene != null and boss_alone:
+		regular_count = 0
+		elite_count = 0
 	var scenes: Array[PackedScene] = []
 	if not spawn_enemies.is_empty():
 		for i in regular_count:
@@ -203,6 +209,8 @@ func _spawn_enemies() -> void:
 		if is_boss_room and boss_enemy_scene != null and taken.size() == 1:
 			_boss_enemy = enemy as Enemy
 			RunManager.breadcrumb("Boss spawned: %s" % enemy.name)
+			if _boss_enemy != null:
+				_boss_enemy.become_boss()
 			if big_boss and _boss_enemy != null:
 				_make_big_boss(_boss_enemy)
 	if room_data and room_data.room_type == RoomData.RoomType.BOSS:
@@ -257,11 +265,18 @@ func on_enemy_killed() -> void:
 ## Gives an enemy its copy of enemy_scaling for the floor. The enemy filled its health when it was
 ## created, so it is filled again at the new max
 func _scale_enemy(enemy: Enemy) -> void:
+	scale_enemy(enemy)
+
+## Gives an enemy made after the room was set up, such as a boss's summoned skull, the floor's
+## enemy_scaling. With scale_health off its max health stays as it is (the skulls keep their 5)
+func scale_enemy(enemy: Enemy, scale_health := true) -> void:
 	var floors := RunManager.current_floor - 1
 	if enemy_scaling == null or floors <= 0 or enemy.stats == null:
 		return
 	var scaling := enemy_scaling.duplicate() as EnemyScalingStrategy
 	scaling.floors = floors
+	if not scale_health:
+		scaling.max_health_percent_per_floor = 0.0
 	var strategies: Array[Strategy] = [scaling]
 	enemy.stats.add_source(self, strategies, StatsComponent.Group.RUN)
 	enemy.stats.rebuild()

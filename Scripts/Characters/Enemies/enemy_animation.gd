@@ -67,7 +67,7 @@ func _on_state_changed(state: State) -> void:
 		EnemyRecovery:
 			# The attack animation keeps playing from its strike point, only the speed changes
 			speed = _attack_speed(false)
-		EnemyCombat, EnemyCombatPursue, EnemyCombatPosition, EnemyCombatRetreat:
+		EnemyCombat, EnemyCombatPursue, EnemyCombatPosition, EnemyCombatRetreat, EnemyWander:
 			playback.travel(chase_animation)
 		EnemyHurt:
 			_play(hurt_animation)

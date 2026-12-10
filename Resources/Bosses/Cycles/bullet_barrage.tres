@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CycleData" format=3 uid="uid://cwfnaxco6trkh"]
+
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="1_opfst"]
+[ext_resource type="Script" uid="uid://bwn7mnwlofoyf" path="res://Scripts/Conditions/shoot_bolt_effect.gd" id="2_mvpod"]
+[ext_resource type="SpriteFrames" uid="uid://db5q1slypift5" path="res://Resources/AttackSprites/swirl_attack_frames.tres" id="3_yna73"]
+[ext_resource type="Script" uid="uid://c2ktswpitiqdc" path="res://Scripts/Resources/cycle_data.gd" id="4_wx1kb"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_rrrbh"]
+
+[sub_resource type="Resource" id="Resource_liaf5"]
+script = ExtResource("2_mvpod")
+size = Vector2(3, 3)
+lifetime = 5.0
+speed = 15.0
+tint = Color(1, 0.2509804, 1, 1)
+metadata/_custom_type_script = "uid://bwn7mnwlofoyf"
+
+[resource]
+script = ExtResource("4_wx1kb")
+ring_color = Color(0.9659079, 0.39967865, 0.7225745, 0.9019608)
+condition_name = "bullet-barrage"
+duration = 4.0
+stacking = 2
+tick_interval = 0.1
+on_tick = Array[ExtResource("1_opfst")]([SubResource("Resource_liaf5")])

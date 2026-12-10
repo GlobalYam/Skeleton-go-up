@@ -81,6 +81,14 @@ func set_time_left(index: int, seconds: float) -> void:
 	if index >= 0 and index < _states.size():
 		_states[index].fed_left = seconds
 
+## Changes an arc's colour, such as a boss's ring taking each attack cycle's colour
+func set_arc_color(index: int, color: Color) -> void:
+	if index < 0 or index >= _states.size() or _material == null:
+		return
+	var colors: PackedColorArray = _material.get_shader_parameter(&"arc_color")
+	colors[index] = color
+	_material.set_shader_parameter(&"arc_color", colors)
+
 func _process(delta: float) -> void:
 	var progress := PackedFloat32Array()
 	var alpha := PackedFloat32Array()

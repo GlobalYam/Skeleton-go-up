@@ -10,7 +10,7 @@
 [ext_resource type="Resource" uid="uid://g8u5duarg282" path="res://Resources/Items/Weapons/spear_item.tres" id="item_spear"]
 [ext_resource type="Resource" uid="uid://7wv40vaukpq6" path="res://Resources/Items/Weapons/staff_item.tres" id="item_staff"]
 [ext_resource type="Resource" uid="uid://ciu006gv1da0a" path="res://Resources/Items/Weapons/sword_item.tres" id="item_sword"]
-[ext_resource type="Resource" path="res://Resources/Items/Weapons/training_sword_item.tres" id="item_training_sword"]
+[ext_resource type="Resource" uid="uid://cfxulv3vy74v3" path="res://Resources/Items/Weapons/training_sword_item.tres" id="item_training_sword"]
 
 [sub_resource type="Resource" id="entry_sword"]
 script = ExtResource("2_entry")

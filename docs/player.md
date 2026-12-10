@@ -44,6 +44,7 @@ the rest come from the defaults in `character_stats.gd`:
 | Stat | Base | Read by gameplay? |
 | --- | --- | --- |
 | Max health | 6 | Yes — HUD, initial health, death |
+| Invincibility after a hit | 0.5 s (`HealthComponent.invincibility_time` on the player's scene) | No — every other hit in that time is ignored (enemy attacks, barrages, conditions such as Bleed); `kill()` goes through. 0 on enemies. The `iframes` stat is still unused |
 | Move speed | 10 | Yes — movement and dash |
 | Attack | 1 | Only its bonus — weapons own their base damage |
 | Strength | 0 | Yes — scaled by each weapon's `strength_scaling` |

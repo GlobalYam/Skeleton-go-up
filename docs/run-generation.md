@@ -137,7 +137,9 @@ rooms add `max(1, depth / 5) * floor` elite enemies, each picked from
 least one. An elite door's skip raises depth, so the elite room itself and every
 room after it on that floor spawn more.
 
-Boss rooms spawn fewer regular enemies and many more elites:
+Boss rooms spawn only their boss (`boss_alone`, on since 2026-12-10), the Big Guy
+as its boss variant (see [Enemies](enemies.md#boss-variant-and-cycles)). With
+`boss_alone` off they spawn fewer regular enemies and many more elites as before:
 `boss_regular_share` (0.5) of the usual `depth * floor` regular enemies and
 `boss_elites_per_floor` (4) × floor elites, both exports on `BaseRoom` (Boss
 room group). At floor 1 that is 5 regular enemies (random from the regular pool,

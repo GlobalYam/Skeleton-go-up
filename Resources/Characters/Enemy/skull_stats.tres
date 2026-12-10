@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://cuceac0jg5e81"]
+
+[ext_resource type="Script" uid="uid://cpi6egt0b2pi2" path="res://Scripts/Resources/character_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+max_health = 5.0
+move_speed = 4.0
+crit_chance = 0.0
+stance = 1.0
