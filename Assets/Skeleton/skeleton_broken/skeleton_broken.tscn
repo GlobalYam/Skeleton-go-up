@@ -2778,34 +2778,34 @@ shape = SubResource("ConvexPolygonShape3D_lmrep")
 [node name="RigidBody3D50" type="RigidBody3D" parent="skelly_broken_parts" unique_id=943002107]
 
 [node name="Skelepro_separated_016" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D50" unique_id=1375953007]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 mesh = SubResource("ArrayMesh_wfo4h")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D50" unique_id=230786944]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 shape = SubResource("ConvexPolygonShape3D_v14au")
 
 [node name="RigidBody3D51" type="RigidBody3D" parent="skelly_broken_parts" unique_id=2039869287]
 
 [node name="Skelepro_separated_017" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D51" unique_id=439072611]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 mesh = SubResource("ArrayMesh_uch4q")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D51" unique_id=728865783]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 shape = SubResource("ConvexPolygonShape3D_cu7cx")
 
 [node name="RigidBody3D52" type="RigidBody3D" parent="skelly_broken_parts" unique_id=468218847]
 
 [node name="Skelepro_separated_018" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D52" unique_id=1604576653]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 mesh = SubResource("ArrayMesh_ljbcc")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D52" unique_id=2045376507]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 shape = SubResource("ConvexPolygonShape3D_b08ic")
 
 [node name="RigidBody3D53" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1784625034]
@@ -2822,12 +2822,12 @@ shape = SubResource("ConvexPolygonShape3D_4il5x")
 [node name="RigidBody3D54" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1947985343]
 
 [node name="Skelepro_separated_020" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D54" unique_id=614482089]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 mesh = SubResource("ArrayMesh_vbw2y")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D54" unique_id=1636258841]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 shape = SubResource("ConvexPolygonShape3D_hvxmw")
 
 [node name="RigidBody3D55" type="RigidBody3D" parent="skelly_broken_parts" unique_id=381630512]
@@ -2844,12 +2844,12 @@ shape = SubResource("ConvexPolygonShape3D_kthot")
 [node name="RigidBody3D56" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1279319218]
 
 [node name="Skelepro_separated_022" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D56" unique_id=76299972]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 mesh = SubResource("ArrayMesh_bo6f3")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D56" unique_id=1120612377]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 shape = SubResource("ConvexPolygonShape3D_d6rij")
 
 [node name="RigidBody3D57" type="RigidBody3D" parent="skelly_broken_parts" unique_id=723801976]
@@ -2877,12 +2877,12 @@ shape = SubResource("ConvexPolygonShape3D_6xm76")
 [node name="RigidBody3D64" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1435572138]
 
 [node name="Skelepro_separated_025" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D64" unique_id=203213895]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 mesh = SubResource("ArrayMesh_lu481")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D64" unique_id=767846309]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 shape = SubResource("ConvexPolygonShape3D_5p58x")
 
 [node name="RigidBody3D65" type="RigidBody3D" parent="skelly_broken_parts" unique_id=564030520]
@@ -2910,12 +2910,12 @@ shape = SubResource("ConvexPolygonShape3D_o5oh2")
 [node name="RigidBody3D67" type="RigidBody3D" parent="skelly_broken_parts" unique_id=2131040907]
 
 [node name="Skelepro_separated_028" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D67" unique_id=1928059965]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 mesh = SubResource("ArrayMesh_8p4vj")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D67" unique_id=1245145552]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 shape = SubResource("ConvexPolygonShape3D_3bo5d")
 
 [node name="RigidBody3D68" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1545911351]
@@ -2954,23 +2954,23 @@ shape = SubResource("ConvexPolygonShape3D_7v3vg")
 [node name="RigidBody3D58" type="RigidBody3D" parent="skelly_broken_parts" unique_id=734022516]
 
 [node name="Skelepro_separated_032" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D58" unique_id=1420180755]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 mesh = SubResource("ArrayMesh_ookqk")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D58" unique_id=1258697888]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 shape = SubResource("ConvexPolygonShape3D_gqxml")
 
 [node name="RigidBody3D59" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1662919584]
 
 [node name="Skelepro_separated_033" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D59" unique_id=2127798931]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 mesh = SubResource("ArrayMesh_h6j1k")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D59" unique_id=1518982850]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, -5.986688e-11, -0.009029156, -0.0077925273, 0.005051347, -0.0037095016, 0.0045609404, 0.008630403, 0.0021711588, -1.1068459, 0.92786807, 0.054715723)
 shape = SubResource("ConvexPolygonShape3D_fqubq")
 
 [node name="RigidBody3D60" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1126395503]
@@ -2987,12 +2987,12 @@ shape = SubResource("ConvexPolygonShape3D_bgp0w")
 [node name="RigidBody3D61" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1666443182]
 
 [node name="Skelepro_separated_035" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D61" unique_id=2012096109]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, 0, -0.0090291565, -0.0090291565, 0, -0.0042981775, 0, 0.01, 0, -1.1068459, 0.92786807, 0)
 mesh = SubResource("ArrayMesh_t7uxe")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D61" unique_id=732988208]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.0042981775, 0, -0.0090291565, -0.0090291565, 0, -0.0042981775, 0, 0.01, 0, -1.1068459, 0.92786807, 0)
 shape = SubResource("ConvexPolygonShape3D_gsym7")
 
 [node name="RigidBody3D62" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1413423037]
@@ -3057,12 +3057,12 @@ shape = SubResource("ConvexPolygonShape3D_oeesi")
 [node name="RigidBody3D3" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1742580616]
 
 [node name="Skelepro_separated_073" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D3" unique_id=1637684610]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, 0, 0.008900684, 0.008900684, 0, -0.004558267, 0, 0.01, 0, 1.0955855, 0.89171445, 0)
 mesh = SubResource("ArrayMesh_qqbs4")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D3" unique_id=1737714676]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, 0, 0.008900684, 0.008900684, 0, -0.004558267, 0, 0.01, 0, 1.0955855, 0.89171445, 0)
 shape = SubResource("ConvexPolygonShape3D_elaod")
 
 [node name="RigidBody3D4" type="RigidBody3D" parent="skelly_broken_parts" unique_id=274949568]
@@ -3079,23 +3079,23 @@ shape = SubResource("ConvexPolygonShape3D_numdx")
 [node name="RigidBody3D5" type="RigidBody3D" parent="skelly_broken_parts" unique_id=436148894]
 
 [node name="Skelepro_separated_071" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D5" unique_id=36746174]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_tjnuy")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D5" unique_id=1721002948]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_riu1u")
 
 [node name="RigidBody3D6" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1731028181]
 
 [node name="Skelepro_separated_070" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D6" unique_id=874335968]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_yh2je")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D6" unique_id=311654429]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_4c6j2")
 
 [node name="RigidBody3D7" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1918642313]
@@ -3112,56 +3112,56 @@ shape = SubResource("ConvexPolygonShape3D_cas3e")
 [node name="RigidBody3D8" type="RigidBody3D" parent="skelly_broken_parts" unique_id=348354103]
 
 [node name="Skelepro_separated_068" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D8" unique_id=1018980676]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_37jc6")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D8" unique_id=1635507259]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_4ohva")
 
 [node name="RigidBody3D9" type="RigidBody3D" parent="skelly_broken_parts" unique_id=488862211]
 
 [node name="Skelepro_separated_066" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D9" unique_id=558705931]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_ba7m5")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D9" unique_id=46656824]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_oji6b")
 
 [node name="RigidBody3D10" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1688048753]
 
 [node name="Skelepro_separated_063" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D10" unique_id=1342058568]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_x0a65")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D10" unique_id=1738927173]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_jnpae")
 
 [node name="RigidBody3D11" type="RigidBody3D" parent="skelly_broken_parts" unique_id=513872350]
 
 [node name="Skelepro_separated_060" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D11" unique_id=52182168]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_gl06u")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D11" unique_id=1744814698]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_5f46a")
 
 [node name="RigidBody3D12" type="RigidBody3D" parent="skelly_broken_parts" unique_id=818916827]
 
 [node name="Skelepro_separated_058" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D12" unique_id=434333201]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_y6w4w")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D12" unique_id=1202003273]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_rthq4")
 
 [node name="RigidBody3D13" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1071094441]
@@ -3178,34 +3178,34 @@ shape = SubResource("ConvexPolygonShape3D_yhpm2")
 [node name="RigidBody3D14" type="RigidBody3D" parent="skelly_broken_parts" unique_id=3297790]
 
 [node name="Skelepro_separated_056" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D14" unique_id=112377655]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_allc7")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D14" unique_id=1153907195]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_idmtj")
 
 [node name="RigidBody3D15" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1704002259]
 
 [node name="Skelepro_separated_055" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D15" unique_id=985014171]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_klstc")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D15" unique_id=884154372]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_b8072")
 
 [node name="RigidBody3D16" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1046076508]
 
 [node name="Skelepro_separated_054" type="MeshInstance3D" parent="skelly_broken_parts/RigidBody3D16" unique_id=1656526751]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 mesh = SubResource("ArrayMesh_rmgue")
 surface_material_override/0 = ExtResource("1_pmt4k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="skelly_broken_parts/RigidBody3D16" unique_id=411730738]
-transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+transform = Transform3D(0.004558267, -4.219308e-11, 0.008900684, 0.008041533, 0.00428644, -0.0041182735, -0.0038152249, 0.009034735, 0.0019538738, 1.0955855, 0.89171445, 0.07143462)
 shape = SubResource("ConvexPolygonShape3D_3ddns")
 
 [node name="RigidBody3D17" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1329284224]
