@@ -1,32 +1,30 @@
 [gd_scene format=3 uid="uid://icauue5ghc8i"]
 
 [ext_resource type="PackedScene" uid="uid://jbaax8wqarc7" path="res://Assets/3D/import/BigGuy/SkullMinion.glb" id="1_aa2i6"]
-[ext_resource type="Texture2D" uid="uid://dkj2rqr60h08y" path="res://Assets/Skeleton/Skelly_SkellyPC_BaseColor.png" id="2_je0c8"]
 [ext_resource type="Shader" uid="uid://37fdxwt2m53b" path="res://Scenes/sandbox/iridescent.gdshader" id="3_pf6kp"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c7tgk"]
-shading_mode = 0
-albedo_texture = ExtResource("2_je0c8")
-texture_filter = 2
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ulj3y"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ravwy"]
 render_priority = 0
 shader = ExtResource("3_pf6kp")
-shader_parameter/shimmer_speed = 1.0
-shader_parameter/shimmer_scale = 0.83
-shader_parameter/shimmer_strength = 0.7
-shader_parameter/rainbow_speed = 1.88
-shader_parameter/rainbow_scale = 0.08
-shader_parameter/noise_scale = 0.01
+shader_parameter/shimmer_speed = 0.06
+shader_parameter/shimmer_scale = -0.01
+shader_parameter/shimmer_strength = 0.0
+shader_parameter/rainbow_speed = 0.155
+shader_parameter/rainbow_scale = 0.01
+shader_parameter/noise_scale = 0.0
 shader_parameter/noise_speed = 0.15
 shader_parameter/noise_strength = 0.75
-shader_parameter/fresnel_strength = 0.8
-shader_parameter/fresnel_power = 0.08
+shader_parameter/fresnel_strength = 1.71
+shader_parameter/fresnel_power = 2.5
 shader_parameter/alpha_strength = 0.65
-shader_parameter/glow_strength = 10.0
+shader_parameter/glow_strength = 200.0
 shader_parameter/purple_tint = 0.2
 shader_parameter/triplanar_scale = 1.0
 shader_parameter/triplanar_blend = 4.0
+shader_parameter/detail_fade_start = 0.25
+shader_parameter/detail_fade_end = 1.0
+shader_parameter/fine_detail_fade_start = 0.15
+shader_parameter/fine_detail_fade_end = 0.8
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_aa2i6"]
 animation = &"Attack"
@@ -89,13 +87,11 @@ graph_offset = Vector2(-280, -132)
 [node name="SkullMinion" unique_id=1797580830 instance=ExtResource("1_aa2i6")]
 
 [node name="Skeleton3D" parent="Skull" parent_id_path=PackedInt32Array(1768654162) index="0" unique_id=327691318]
-bones/0/position = Vector3(-0.12855324, 0.22077754, 0.09722438)
-bones/0/rotation = Quaternion(-0.36859953, -0.048640918, -0.04018352, 0.92744476)
-bones/0/scale = Vector3(1.4368292, 1.436829, 1.4368291)
+bones/0/position = Vector3(0.00038456358, 0.06973188, 0.00965217)
+bones/0/rotation = Quaternion(-0.20888953, 0.031491015, 0.09602471, 0.9727039)
 
 [node name="Skully" parent="Skull/Skeleton3D" index="0" unique_id=1753300974]
-material_override = SubResource("StandardMaterial3D_c7tgk")
-material_overlay = SubResource("ShaderMaterial_ulj3y")
+material_override = SubResource("ShaderMaterial_ravwy")
 
 [node name="AnimationTree" type="AnimationTree" parent="AnimationPlayer" parent_id_path=PackedInt32Array(1273200184) index="0" unique_id=1626437538]
 root_node = NodePath("../..")
