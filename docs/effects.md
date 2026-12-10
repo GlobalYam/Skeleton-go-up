@@ -187,7 +187,8 @@ width and colour, and 0 width when the Outlines setting is off. The quad is 1.5 
 `AnimatedSprite3D`: sprites can't carry the outline, and identical quads are drawn together. The 3D coin model
 (`coin.tscn`) is still the decoration on the table in combat room 11.
 
-`death_burst.tscn` is a placeholder: 14 white crackle sprites (`crackle-Sheet.png`)
+`landing_dust.tscn` (the player intro's landing, see [Player](player.md#intro)) is a
+grey-brown copy of it thrown out low. `death_burst.tscn` is a placeholder: 14 white crackle sprites (`crackle-Sheet.png`)
 at 75% opacity, bursting out of a 1 m sphere, mostly upwards (140° spread, up to
 6 m/s), drifting for 1.5 s with light gravity and damping. Tune its look in the
 editor.

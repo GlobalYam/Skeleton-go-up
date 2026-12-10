@@ -85,9 +85,14 @@ the menu, and the controller gets focus back on the Settings button.
 `Scenes/UI/loading_screen.tscn` is the `LoadingScreen` autoload. It is hidden
 except while starting the game from the main menu.
 
-- It pauses the tree, shows a full-screen black `Backdrop` with the title, status
-  label, and progress bar, and loads the game scene (threaded if it is not
-  already cached).
+- It pauses the tree and fades its black `Backdrop` in over the main menu
+  (`FADE_IN_SECONDS` 0.6; the menu stays visible under it). Then it shows only a
+  small "Loading..." (`CornerLabel`) in the bottom right corner and loads the game
+  scene (threaded if it is not already cached). The title, status and progress
+  bar panel (`Center`) is hidden for now (`SHOW_PANEL`).
+- The game scene is an `@export` on the main menu, so it is already loaded with
+  the menu and the threaded load is skipped: the real load happens before the
+  menu appears. To be looked at.
 - It instantiates every scene in `Scripts/Effects/effect_catalog.gd` once under
   a hidden, non-processing `Node3D`, four at a time, for one frame. This covers
   the death burst, sparkles, crackle trails, crit effect, fireball, damage
@@ -96,7 +101,9 @@ except while starting the game from the main menu.
 - It makes the hit flash's cut-out material once (`Character.warm_flash()`).
 - It also instantiates each distinct `ItemData.model` and equipment
   `visual_profile.visual_scene`, unless `warm_item_models` is off.
-- It then unpauses, fades the overlay out over 0.25 s, and lets the game run.
+- It then unpauses, fades only its "Loading..." out over 0.25 s and hides. The screen
+  stays black: the player's intro has put its own black screen under it and
+  fades the hub in from black (see [Player](player.md#intro)).
 - If loading fails it unpauses and hides, leaving the main menu in place.
 
 The purpose is to move first-use resource loads, material setup and rendering

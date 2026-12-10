@@ -24,7 +24,7 @@ signal waved
 ## Played when the shop is closed
 @export var goodbye_animation: StringName = &"Bye"
 @export var idle_animation: StringName = &"loop_Idle"
-## Seconds after the hub loads (the player arrives) before the first invite
+## Seconds after the player gets control in the hub (the intro has ended) before the first invite
 @export var first_invite_delay := 1.0
 ## Seconds between invites while the player stays in the hub, picked between these two
 @export var invite_every_min := 20.0
@@ -46,7 +46,36 @@ func _ready() -> void:
 	_invite_timer.one_shot = true
 	_invite_timer.timeout.connect(_on_invite_timer)
 	add_child(_invite_timer)
-	_invite_timer.start(first_invite_delay)
+	_start_when_player_has_control()
+
+## Nothing is said or played before the player's intro has ended. On the first start from the main
+## menu, a Speech sibling with intro lines starts them (the first line, with a taunt) in place of
+## the arrival greeting
+func _start_when_player_has_control() -> void:
+	# The player is added after the hub is ready; its intro has started by the next frame
+	await get_tree().process_frame
+	var player := get_tree().get_first_node_in_group("player") as Player
+	var first_start := false
+	if player != null and player.intro_playing:
+		first_start = await player.intro_finished
+	var speech := get_parent().get_node_or_null("Speech") as SpeechComponent
+	if first_start and speech != null and speech.has_intro():
+		_arrived = true
+		await get_tree().create_timer(first_invite_delay, false).timeout
+		speech.start_intro()
+		_invite_timer.start(randf_range(invite_every_min, invite_every_max))
+	else:
+		_invite_timer.start(first_invite_delay)
+
+## The next invite (taunt) animation now, even from another animation (the tree blends there): for
+## the intro lines, which come when the player talks
+func taunt_now() -> void:
+	var playback := _playback()
+	if playback == null or invite_animations.is_empty():
+		return
+	playback.travel(invite_animations[_next_invite % invite_animations.size()])
+	_next_invite += 1
+	# No invited signal: that could say a taunt line over the intro line
 
 ## The first time is the arrival, after that the invites in turn
 func _on_invite_timer() -> void:

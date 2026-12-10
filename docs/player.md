@@ -195,6 +195,10 @@ The camera is a Phantom Camera rig:
   amplitude to its `amplitude` export (10 by default) on `shake_on()` and 0 on
   `shake_off()`.
 - The camera and rig are `top_level`, so they do not inherit player rotation.
+- `tween_on_load` is off: the rig used to tween for 1 s from the scene's default
+  camera when the game started (a zoom). `PlayerIntro` also calls
+  `teleport_position()` once the player is on the spawn point, so damping does
+  not slide the camera over either.
 
 The camera yaw is fixed. Aiming uses the same camera basis and an assumed tilted
 orthographic view; see [Combat](combat.md).
@@ -205,10 +209,52 @@ orthographic view; see [Combat](combat.md).
 
 `PlayerStateMachine` is the shared `StateMachine`
 (`Scripts/Utility/state_machine.gd`, see [Enemies](enemies.md#state-machine)).
-The initial state is `PlayerIdle`, `hurt_state` is `PlayerHurt` and
+The initial state is `PlayerIntro`, `hurt_state` is `PlayerHurt` and
 `death_state` is `PlayerDeath`. States are looked up by lower-case node name.
 The machine switches to Hurt on `HealthComponent.staggered` (unless already hurt
 or dead) and to Death on `died`, from any state.
+
+### Intro
+
+`player_intro.gd` (`PlayerIntro`): Skelly falls into the hub every time it
+loads, the player's first state. No moving, attacking, dashing or interacting
+(`Player.intro_playing`) until it ends; then Idle.
+
+- **Speed:** `first_speed` 1.0 and `first_lead` 2.1 s from the main menu;
+  `respawn_speed` 2.0 and `respawn_lead` 0.7 s when back from a run.
+  `RunManager.end_run()` sets `hub_entry_after_run` (not saved) before reloading,
+  and the intro clears it.
+- **Timing:** the impact comes `lead` seconds after the hub appears. The fall
+  sound (`falling.wav`, 2.1 s) is started so that it ends at the impact (its start
+  is cut when the lead is shorter). The model is hidden until the fall animation
+  has to start for its landing to meet the impact: `landing_time` (below 0: the
+  end of the fall animation, 16 frames at 30 fps) divided by the speed. A lead
+  shorter than that starts the animation partway in.
+- **Facing:** `turn_around` turns the model 180° before the fall.
+- **Fade:** from black over `fade_time` 1 s on the first start only
+  (`fade_on_respawn` off), a CanvasLayer (layer 50, under the loading screen's
+  100) freed when done.
+- **Waiting:** nothing starts while the main menu's loading screen is up (its
+  `Backdrop` is visible). Then the fade starts, and the intro's clock (fall sound,
+  animation) `fade_lead` 0.5 s into it.
+- **Volume:** the fall sound swells from `fall_start_db` −24 dB to
+  `fall_volume_db` −6 dB at the impact, evenly in dB; on respawn it starts partway
+  up. The thud is at 0 dB.
+- **Camera:** with the fade, the camera starts `camera_drop` 4 m higher (its
+  `follow_offset`) and comes down over `camera_drop_time` 2.5 s, easing to a stop
+  (cubic ease-out); the offset is put back when the intro ends.
+- **Music:** the hub song starts at the landing (`hub_audio.gd` leaves it to the
+  intro while one plays) and swells from silence to its own volume over
+  `music_fade_in` 3 s, even in loudness. The Music bus keeps the player's setting.
+- **Impact:** `falling_thud.wav`, `landing_dust.tscn` at the feet (24 grey-brown
+  crackle sprites thrown out low and slowed hard), a `shake_time` 0.3 s camera
+  shake, then `impact_animation` if set.
+- **Animations:** played straight on the model's `AnimationPlayer` with the
+  `AnimationTree` off, switched back on at the end; the tree has no intro nodes.
+  `fall_animation` is `Fall` and `impact_animation` is `Getup`: slices of
+  `FallIntro` made in the `Skelly.glb` import settings (frames 0-16 and 17-258,
+  0.53 s and 8.03 s); the whole `FallIntro` is no longer imported. One animation
+  alone also works: `impact_animation` empty and `landing_time` at its landing.
 
 ### Idle
 

@@ -50,7 +50,7 @@ func _on_play_button_pressed() -> void:
 		return
 	_starting = true
 	play_button.disabled = true
-	main_menu_container.hide()
+	# Kept visible: the loading screen fades to black over it
 	set_process_input(false)
 	var started: bool = await LoadingScreen.load_game(game)
 	if not is_instance_valid(self):

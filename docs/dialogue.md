@@ -15,10 +15,15 @@ inspector: add, remove or change entries. Each list is one trigger:
 
 | List | Said when |
 |---|---|
-| `greetings` | the player arrives in the hub (with the arrival animation) |
+| `greetings` | the player gets control in the hub, after the intro fall (with the arrival animation) |
 | `on_interact` | the player talks to the character. The ring keeper's tips; Mr. Bones' lines when he has nothing to sell |
 | `taunts` | with an invite (taunt) animation now and then, half of the time (`taunt_chance` on the Speech node) |
 | `goodbyes` | the character's shop is closed (with the wave) |
+| `intro` | in order, after starting the game from the main menu (not after a run): the first when the player gets control (in place of the greeting), inviting them over; each next one when they talk to the character. Every line with a taunt animation. Until the last is said, nothing else is said (tips, taunt lines, goodbyes). Only the ring keeper has them: `Line 1`, `Line 2`, `Line 3` for now |
+
+Nothing is said before the player has control: the keepers wait for the player's intro
+(`Player.intro_finished`) before their first invite. An intro line stays at least `intro_line_time`
+(2.5 s, on the Speech node); talking again before then does not skip it.
 
 With `no_repeats` on (the default) a list is said in a shuffled order and no line twice before all
 have been said. Keep lines short: they are read while playing.
@@ -34,11 +39,13 @@ The speaker's voice: `voice` on the `Speech` node (Voice group), a sound played 
 
 ## How it works
 
-- `SpeechLines` (`Scripts/Resources/speech_lines.gd`): the resource with the four lists.
+- `SpeechLines` (`Scripts/Resources/speech_lines.gd`): the resource with the five lists.
 - `SpeechComponent` (`Scripts/Components/speech_component.gd`): a `Speech` node on the character
   with `lines` set to its line file. `speak(trigger)` says the next line of a list. It listens to a
   sibling `ShopkeeperAnimations` (`Animations`) for the greeting, taunts and goodbye (its signals
-  `arrived`, `invited`, `waved`).
+  `arrived`, `invited`, `waved`). `start_intro()` says the first intro line; `ShopkeeperAnimations`
+  calls it when `Player.intro_finished(first_start)` comes with `first_start` true, and plays each
+  intro line's taunt (`taunt_now()`, even from another animation).
 - A new speaking character: add a `Speech` node (script `speech_component.gd`), make a new line file
   (duplicate one in `Resources/Dialogue`) and set it as `lines`. Call `speech.speak(&"interact")`
   from its `on_interact()`.

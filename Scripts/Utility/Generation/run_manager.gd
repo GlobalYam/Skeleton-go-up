@@ -16,6 +16,9 @@ var current_room: RoomData
 var previous_room: RoomData
 
 var is_run_active: bool = false
+## Set by end_run() before the hub reloads, read and cleared by PlayerIntro: the hub was entered
+## after a run (the faster intro), not from the main menu. Not saved
+var hub_entry_after_run := false
 
 ## Whether the run going on has cleared a boss room. Set by BaseRoom.on_room_cleared()
 var boss_cleared_this_run: bool = false
@@ -109,6 +112,7 @@ func end_run() -> void:
 	previous_room = null
 	SaveManager.save_game()
 	_reset_transition_state()
+	hub_entry_after_run = true
 	get_tree().reload_current_scene()
 	AudioManager.stop_all_music()
 

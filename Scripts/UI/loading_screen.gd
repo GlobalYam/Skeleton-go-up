@@ -15,6 +15,11 @@ const LOAD_PROGRESS_SHARE := 0.5
 ## How many warmup scenes are instantiated together before one frame is allowed to draw.
 const WARM_BATCH_SIZE := 4
 const FADE_OUT_SECONDS := 0.25
+## The fade to black when the player presses Play, before anything loads
+const FADE_IN_SECONDS := 0.6
+## The title, status and progress bar panel is hidden for now: only a small "Loading..." in the
+## bottom right corner shows (to be looked at again; the bar still gets its values)
+const SHOW_PANEL := false
 
 ## The scenes that are normally created on demand. Kept in its own script so the list can grow
 ## without making this file larger; preloaded here so a fresh checkout does not need the editor's
@@ -28,6 +33,7 @@ const CATALOG := preload("res://Scripts/Effects/effect_catalog.gd")
 @onready var center: CenterContainer = $Center
 @onready var status_label: Label = %StatusLabel
 @onready var progress_bar: ProgressBar = %ProgressBar
+@onready var corner_label: Label = $CornerLabel
 
 var _loading := false
 
@@ -42,13 +48,16 @@ func show_loading(text := "Loading...") -> void:
 	_loading = true
 	backdrop.modulate.a = 1.0
 	center.modulate.a = 1.0
+	corner_label.modulate.a = 1.0
 	backdrop.visible = true
-	center.visible = true
+	center.visible = SHOW_PANEL
+	corner_label.visible = not SHOW_PANEL
 	set_progress(0.0, text)
 
 func hide_loading() -> void:
 	backdrop.visible = false
 	center.visible = false
+	corner_label.visible = false
 	_loading = false
 
 func set_progress(value: float, text := "") -> void:
@@ -68,6 +77,7 @@ func load_game(scene: PackedScene) -> bool:
 
 	_loading = true
 	get_tree().paused = true
+	await _fade_in()
 	show_loading("Loading...")
 
 	var packed := scene
@@ -204,10 +214,21 @@ func _add_scene(scene: Variant, scenes: Array[PackedScene], seen: Dictionary) ->
 	seen[key] = true
 	scenes.append(packed)
 
+## Black over the main menu, before the overlay's text shows
+func _fade_in() -> void:
+	backdrop.modulate.a = 0.0
+	backdrop.visible = true
+	center.visible = false
+	var tween := create_tween()
+	tween.tween_property(backdrop, "modulate:a", 1.0, FADE_IN_SECONDS)
+	await tween.finished
+
+## Only the text fades: the screen stays black, and the game fades in from black itself (the
+## player's intro puts its own black screen under this one)
 func _fade_out() -> void:
 	var tween := create_tween().set_parallel(true)
-	tween.tween_property(backdrop, "modulate:a", 0.0, FADE_OUT_SECONDS)
 	tween.tween_property(center, "modulate:a", 0.0, FADE_OUT_SECONDS)
+	tween.tween_property(corner_label, "modulate:a", 0.0, FADE_OUT_SECONDS)
 	await tween.finished
 
 func _fail(message: String) -> bool:

@@ -15,6 +15,8 @@ extends Node
 @export var extra_height := 2.2
 ## Chance (0-1) that a taunt animation also says a line, so the taunts are not all talking
 @export_range(0.0, 1.0) var taunt_chance := 0.5
+## Seconds an intro line stays at least; talking to the character before then does not skip it
+@export var intro_line_time := 2.5
 
 @export_group("Voice")
 ## Played while a line appears, a blip every few letters, each at a random pitch. Empty: silent
@@ -31,6 +33,11 @@ var _queues := {}
 var _voice_player: AudioStreamPlayer3D
 var _voice_timer: Timer
 var _blips_left := 0
+var _animations: ShopkeeperAnimations
+## The next intro line to say, -1 when no intro is going on
+var _intro_next := -1
+## Time (msec) until which the current intro line can't be replaced
+var _intro_busy_until := 0
 
 func _ready() -> void:
 	if speaker == null:
@@ -57,6 +64,7 @@ func _ready() -> void:
 		_voice_timer.timeout.connect(_blip)
 		add_child(_voice_timer)
 	var animations := get_parent().get_node_or_null("Animations") as ShopkeeperAnimations
+	_animations = animations
 	if animations != null:
 		animations.arrived.connect(speak.bind(&"greeting"))
 		animations.invited.connect(func() -> void:
@@ -66,12 +74,50 @@ func _ready() -> void:
 
 ## Says the next line for a trigger (&"greeting", &"interact", &"taunt", &"goodbye"). Returns the
 ## line, or "" if the list is empty
+## During the intro, talking to the character (&"interact") says the next intro line and every
+## other trigger says nothing
 func speak(trigger: StringName) -> String:
+	if is_in_intro():
+		return _say_next_intro() if trigger == &"interact" else ""
 	var line := next_line(trigger)
-	if line != "" and speaker != null:
-		FloatingTexts.say(line, speaker)
-		_start_voice(line)
+	_say(line)
 	return line
+
+func has_intro() -> bool:
+	return lines != null and not lines.intro.is_empty()
+
+## An intro line is still to be said
+func is_in_intro() -> bool:
+	return _intro_next >= 0
+
+## Starts the intro: says the first line (the invite) with a taunt. ShopkeeperAnimations calls it
+## when the player gets control after starting the game from the main menu
+func start_intro() -> void:
+	if not has_intro():
+		return
+	_intro_next = 0
+	_intro_busy_until = 0
+	_say_next_intro()
+
+## The next intro line with a taunt animation. Nothing while the current one is still fresh, so
+## talking to the character can't skip a line
+func _say_next_intro() -> String:
+	if Time.get_ticks_msec() < _intro_busy_until:
+		return ""
+	var line := lines.intro[_intro_next]
+	_intro_next += 1
+	if _intro_next >= lines.intro.size():
+		_intro_next = -1
+	_intro_busy_until = Time.get_ticks_msec() + int(intro_line_time * 1000.0)
+	if _animations != null:
+		_animations.taunt_now()
+	_say(line, intro_line_time)
+	return line
+
+func _say(line: String, min_time := 0.0) -> void:
+	if line != "" and speaker != null:
+		FloatingTexts.say(line, speaker, min_time)
+		_start_voice(line)
 
 # Blips for as long as the letters take to appear (the speech style's letter_stagger)
 func _start_voice(line: String) -> void:

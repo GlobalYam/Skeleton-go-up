@@ -95,8 +95,17 @@ func _physics_process(delta):
 		velocity += get_gravity() * delta
 	move_and_slide()
 
+## When PlayerIntro ends and the player has control. first_start: the hub was entered from the
+## main menu, not after a run (the shopkeepers' intro lines)
+signal intro_finished(first_start: bool)
+
+## True while PlayerIntro plays: no interacting (the states already block moving and attacking)
+var intro_playing := false
+## Whether the intro playing (or last played) is the first start from the main menu
+var intro_first_start := false
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("interact") and not intro_playing:
 		%PlayerInteractComponent.interact()
 	# R to die is a debug key: only while the debug menu is open
 	if event.is_action_pressed("reset") and DebugUI.visible:
