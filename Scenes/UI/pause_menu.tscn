@@ -75,6 +75,13 @@ theme_override_font_sizes/font_size = 36
 text = "Settings"
 flat = true
 
+[node name="AbandonButton" type="Button" parent="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_8rf44")
+theme_override_font_sizes/font_size = 36
+text = "Abandon run"
+flat = true
+
 [node name="QuitButton" type="Button" parent="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer" unique_id=1752253770]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_8rf44")
@@ -134,6 +141,7 @@ layout_mode = 1
 
 [connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/AbandonButton" to="." method="_on_abandon_button_pressed"]
 [connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton/QuitWarning/VBoxContainer/HBoxContainer/WarningReturnButton" to="." method="_on_warning_return_button_pressed"]
 [connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton/QuitWarning/VBoxContainer/HBoxContainer/WarningQuitButton" to="." method="_on_warning_quit_button_pressed"]

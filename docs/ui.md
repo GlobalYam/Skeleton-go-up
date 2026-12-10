@@ -359,6 +359,11 @@ button (focused, so a controller works), styled like the main menu, fading in ov
 - `back()` closes an open sub-screen (settings or the quit warning) and returns true.
 - **Resume** emits `resume_requested`; `GameUI` closes the menu.
 - **Settings** opens the shared `SettingsPanel` and hides the pause buttons.
+- **Abandon run** (since 2026-12-10, shown only while `RunManager.is_run_active`)
+  ends the run as dying does, with no confirmation: coins in the room are
+  collected, the run's items are cleared, and `RunManager.end_run()` saves and
+  reloads into the hub with the fall intro. A boss already killed this run still
+  gives the hub chest.
 - **Quit** checks `RunManager.is_run_active`.
 
 ### Settings
@@ -541,7 +546,9 @@ message. See
 `visible = false`.
 
 - Toggle action: `toggle_console`, bound to physical keycode 48, which is the
-  **`0`** key (not the section key), and to gamepad button 4.
+  **`0`** key (not the section key), and to gamepad button 4. Since 2026-12-10
+  opening takes a **3 second hold** (`OPEN_HOLD_TIME`, counted in `_process`);
+  one press closes it, and the key has to be let go before a new hold counts.
 - Each message is stored with an expiry 5 seconds in the future.
 - The queue is trimmed when it exceeds 30 messages before appending, so it can
   hold 31 entries.

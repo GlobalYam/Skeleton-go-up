@@ -31,9 +31,11 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if not enabled:
 		return
+	# Opening takes a hold (_process), closing one press
 	if event.is_action_pressed("toggle_console"):
-		toggle_visibility()
-		pass
+		if visible:
+			toggle_visibility()
+			_wait_for_release = true
 	# P while the debug menu is open: wipe the save and start fresh, for playtesting
 	elif visible and event is InputEventKey and event.pressed and not event.echo \
 			and event.physical_keycode == KEY_P:
@@ -134,6 +136,27 @@ func reset_save() -> void:
 	print("Save reset")
 	get_tree().reload_current_scene()
 
+
+## Seconds toggle_console (the 0 key) has to be held to open the menu
+const OPEN_HOLD_TIME := 3.0
+var _held := 0.0
+# Set when the menu closes, so a key still down does not count towards opening it again
+var _wait_for_release := false
+
+func _process(delta: float) -> void:
+	if not enabled or visible:
+		return
+	if not Input.is_action_pressed("toggle_console"):
+		_held = 0.0
+		_wait_for_release = false
+		return
+	if _wait_for_release:
+		return
+	_held += delta
+	if _held >= OPEN_HOLD_TIME:
+		_held = 0.0
+		_wait_for_release = true
+		toggle_visibility()
 
 func toggle_visibility() -> void:
 	if not enabled:

@@ -73,7 +73,7 @@ glyphs from the controller name.
 | Inventory part | `[` or `]` | LB / RB or L1 / R1 | Inspect the next body part in the inventory |
 | Inventory rotation | Right-drag | Right stick | Turn the character preview in the inventory |
 | Inventory drop | Drop button | `A` / Cross | Drop the inspected equipment |
-| `toggle_console` | `0` (physical key 48) | Back | Show/hide the debug log; backtick and `§` are **not** bound |
+| `toggle_console` | `0` (physical key 48), held 3 s to open | Back | Show/hide the debug log; backtick and `§` are **not** bound |
 | `reset` | `R` (debug console open only) | — | Kill the player, which reloads the game scene |
 
 `attack` is an `InputEventMouseButton` with `button_index = 1` and

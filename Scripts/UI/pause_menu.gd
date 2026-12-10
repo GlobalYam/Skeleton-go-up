@@ -17,6 +17,8 @@ signal resume_requested
 @onready var resume_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/ResumeButton
 @onready var settings_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/SettingsButton
 @onready var quit_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton
+## Only shown during a run
+@onready var abandon_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/AbandonButton
 func _ready() -> void:
 	hide()
 	settings_panel.connect("closed", _on_settings_closed)
@@ -32,6 +34,7 @@ func _ready() -> void:
 func open() -> void:
 	if visible:
 		return
+	abandon_button.visible = RunManager.is_run_active
 	show()
 	# Deferred: the controller press that opened the menu is processed by
 	# InputManager in the same event, so the device is known next frame.
@@ -81,6 +84,18 @@ func _on_settings_closed() -> void:
 	if InputManager.using_controller:
 		settings_button.grab_focus.call_deferred()
 
+## Ends the run as dying does: coins in the room are kept, the run's items are lost, and the player
+## falls into the hub (RunManager.end_run(), which saves). A boss killed this run still gives the hub chest
+func _on_abandon_button_pressed() -> void:
+	if not RunManager.is_run_active:
+		return
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player != null:
+		Coin.collect_all(player)
+		player.inventory_manager.clear_run_items()
+	get_tree().paused = false
+	RunManager.end_run()
+
 func _on_quit_button_pressed() -> void:
 	# Workaround (2026-12-02): the game is not saved during a run, so Quit warns first. The old check
 	# below is kept as it was
@@ -114,7 +129,7 @@ func _on_warning_quit_button_pressed() -> void:
 ## The warning is a child of QuitButton inside ButtonContainer, so it cannot hide the buttons (that hid the
 ## warning too). Instead their own drawing is hidden and they are disabled, and the warning goes where they were
 func _show_quit_warning() -> void:
-	for button: Button in [resume_button, settings_button, quit_button]:
+	for button: Button in [resume_button, settings_button, abandon_button, quit_button]:
 		button.self_modulate.a = 0.0
 		button.disabled = true
 	quit_warning.show()
@@ -125,7 +140,7 @@ func _show_quit_warning() -> void:
 			go_back.grab_focus.call_deferred()
 
 func _hide_quit_warning() -> void:
-	for button: Button in [resume_button, settings_button, quit_button]:
+	for button: Button in [resume_button, settings_button, abandon_button, quit_button]:
 		button.self_modulate.a = 1.0
 		button.disabled = false
 	quit_warning.hide()
