@@ -249,6 +249,16 @@ func play_windup_sound() -> void:
 	if windup_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
 		AudioManager.play_audio_at_location(global_position, windup_sound, sound_volume_db)
 
+## How the body leaves after death, called by EnemyDeath: dissolves (see Dissolve) after delay
+## seconds over time seconds, then is freed. The gargoyle overrides it to crumble
+func dissolve_away(delay: float, time: float, color: Color) -> void:
+	Dissolve.run(self, time, color, delay).tween_callback(queue_free)
+
+## Removes an uncounted enemy when its room is cleared (despawn_when_room_cleared, see BaseRoom).
+## The gargoyle overrides it to crumble
+func despawn() -> void:
+	queue_free()
+
 func play_death_sound() -> void:
 	if death_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
 		AudioManager.play_audio_at_location(global_position, death_sound, sound_volume_db)

@@ -21,9 +21,8 @@ func enter():
 	# Cash and the death effect, shared by every character
 	enemy.play_death_sound()
 	enemy.die()
-	var delay := maxf(despawn_time - dissolve_time, 0.0)
-	var tween := Dissolve.run(enemy, minf(dissolve_time, despawn_time), dissolve_color, delay)
-	tween.tween_callback(enemy.queue_free)
+	enemy.dissolve_away(maxf(despawn_time - dissolve_time, 0.0), minf(dissolve_time, despawn_time),
+			dissolve_color)
 
 func physics_update(_delta: float):
 	if enemy.is_on_floor():

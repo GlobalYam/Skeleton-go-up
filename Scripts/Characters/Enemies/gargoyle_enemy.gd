@@ -30,6 +30,22 @@ enum FiringMode { TRACK_PLAYER, STATIC_DIRECTION}
 @export var charge_energy := 2.5
 @export var charge_fade := 0.15
 
+@export_group("Crumble")
+## The ruined statue left in its place when it is killed or its room is cleared
+@export var broken_model: PackedScene = preload("res://Assets/3D/import/Gargoyle/gargoyle_broken.glb")
+## The statue's model: the broken model is put where it is, at its size. Empty uses the child
+## named gargoyle_static
+@export var model: Node3D
+## Seconds the statue takes to dissolve away over the broken model
+@export var crumble_time := 0.8
+## The colour of the glowing edge as it dissolves. Dust grey, not the default ember
+@export var crumble_color := Color(0.75, 0.7, 0.62)
+## Sound of the crumble; the team's sound goes here
+@export var crumble_sound: SoundEffect.SOUND_EFFECT_TYPE = SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND
+
+var _crumbled := false
+# The broken model's materials, one per [statue material, texture], shared by every gargoyle
+static var _ruin_materials := {}
 var _charge_tween: Tween
 var _static_firing_direction := Vector3(0.0, 0.0, 1.0)
 
@@ -107,6 +123,85 @@ func has_line_of_sight(target: Node3D) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
 	query.exclude = [get_rid()]
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+## Killed: the statue crumbles at once (the death effect and coins come from EnemyDeath)
+func dissolve_away(_delay: float, _time: float, _color: Color) -> void:
+	crumble(false)
+
+## Room cleared: the statue crumbles, with a dust burst of its own
+func despawn() -> void:
+	crumble(true)
+
+## Swaps the statue for its ruined version: the broken model is put inside it, a blocker with the
+## statue's shape keeps the spot solid, and the statue dissolves away over it. See docs/enemies.md
+func crumble(with_dust: bool) -> void:
+	if _crumbled:
+		return
+	_crumbled = true
+	# No more shots, hits or blocking: the broken model's blocker takes over
+	if state_machine:
+		state_machine.process_mode = Node.PROCESS_MODE_DISABLED
+	# Enemy._physics_process keeps calling move_and_slide(), which would push the statue out of the
+	# broken model's blocker (the World layer is in its mask) and slide it sideways as it dissolves
+	set_physics_process(false)
+	collision_layer = 0
+	collision_mask = 0
+	set_charging(false)
+	if with_dust:
+		spawn_death_effect()
+	if crumble_sound != SoundEffect.SOUND_EFFECT_TYPE.UNASSIGNED_SOUND:
+		AudioManager.play_audio_at_location(global_position, crumble_sound, sound_volume_db)
+	_place_broken_model()
+	Dissolve.run(self, crumble_time, crumble_color).tween_callback(queue_free)
+
+func _place_broken_model() -> void:
+	if broken_model == null:
+		return
+	var level := GameManager.spawn_parent(self)
+	var broken := broken_model.instantiate() as Node3D
+	level.add_child(broken)
+	var statue := model if model else get_node_or_null("gargoyle_static") as Node3D
+	broken.global_transform = statue.global_transform if statue else global_transform
+	_match_statue_material(broken, statue)
+	# Solid like the statue was, on the World layer
+	var shape_node := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if shape_node != null and shape_node.shape != null:
+		var blocker := StaticBody3D.new()
+		blocker.collision_layer = 1
+		blocker.collision_mask = 0
+		var shape := CollisionShape3D.new()
+		shape.shape = shape_node.shape
+		blocker.add_child(shape)
+		level.add_child(blocker)
+		blocker.global_transform = global_transform
+		shape.transform = shape_node.transform
+
+# The broken model imports with a plain material and is lit differently from the statue. Its meshes
+# get a copy of the statue's material (gargoyle.tres: toon shading, no culling) with their own texture
+func _match_statue_material(broken: Node3D, statue: Node3D) -> void:
+	if statue == null:
+		return
+	var statue_meshes := statue.find_children("*", "MeshInstance3D", true, false)
+	if statue_meshes.is_empty():
+		return
+	var statue_mesh := statue_meshes[0] as MeshInstance3D
+	if statue_mesh.mesh == null:
+		return
+	var statue_material := statue_mesh.get_active_material(0) as BaseMaterial3D
+	if statue_material == null:
+		return
+	for node in broken.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		for surface in mesh.mesh.get_surface_count():
+			var own := mesh.get_active_material(surface) as BaseMaterial3D
+			var texture := own.albedo_texture if own else null
+			var key := [statue_material, texture]
+			if not _ruin_materials.has(key):
+				var material := statue_material.duplicate() as BaseMaterial3D
+				if texture != null:
+					material.albedo_texture = texture
+				_ruin_materials[key] = material
+			mesh.set_surface_override_material(surface, _ruin_materials[key])
 
 ## Called by GargoyleEnemyWindup. The light is optional; the shot works without it.
 func set_charging(charging: bool) -> void:

@@ -212,6 +212,23 @@ The root is in the `enemy` group, but room clear detection uses the `Enemy`
 `counts_toward_room_clear` is enabled. A non-counted gargoyle can remain as an
 active hazard after the room clears, or set `despawn_when_room_cleared` to have
 it removed when the counted enemies die. Both options are per instance.
+`BaseRoom` removes it through `Enemy.despawn()` (default: `queue_free()`).
+
+### Gargoyle crumble
+
+A static gargoyle (`GargoyleEnemy`) is never simply removed: when it is killed
+(`EnemyDeath` calls `Enemy.dissolve_away()`, which the gargoyle overrides) or its
+room clears (`despawn()`, with its own dust burst from the death effect), it
+calls `crumble()`. Its shots stop, the ruined statue (`broken_model`,
+`Assets/3D/import/Gargoyle/gargoyle_broken.glb`) is put where its model is
+(`model`, default the `gargoyle_static` child, at its 1.7 scale), a StaticBody3D
+on the World layer with the statue's capsule keeps the spot solid, and the statue
+dissolves away over the ruin. The ruin's meshes get a copy of the statue's
+material (`gargoyle.tres`, toon shading) with their own texture, so both are lit
+the same. The statue dissolves with `Dissolve` (`crumble_time` 0.8 s, dust-grey
+`crumble_color`). `crumble_sound` is empty until the team's sound arrives. The
+ruin stays until the room is unloaded. The walking gargoyle and the
+`gargoyle_statue.tscn` prop do not crumble.
 
 ### Debug kill
 

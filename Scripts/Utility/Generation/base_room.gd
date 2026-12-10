@@ -280,7 +280,7 @@ func on_room_cleared() -> void:
 	
 	for enemy: Enemy in find_children("*", "Enemy", true, false):
 		if not enemy.counts_toward_room_clear and enemy.despawn_when_room_cleared:
-			enemy.queue_free()
+			enemy.despawn()
 	
 	var choices = RunManager.get_next_choices()
 	if choices.has(room_data) and room_data.room_type != RoomData.RoomType.TREASURE:
