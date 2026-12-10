@@ -35,12 +35,13 @@ shader_parameter/highlight_softness = 48.9150022759625
 shader_parameter/highlight_direction = Vector3(0.4, 0.7, 0.6)
 
 [node name="heart_bottle" unique_id=1987058843 instance=ExtResource("1_1cw3s")]
-transform = Transform3D(0.054194447, 0, 0, 0, 0.054194447, 0, 0, 0, 0.054194447, 0, 0.061713725, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061713725, 0)
 
 [node name="heart_bottle" parent="." index="0" unique_id=1961857389]
+transform = Transform3D(0.1016521, 0, 0, 0, 0.1016521, 0, 0, 0, 0.1016521, 0, -0.09555845, 0)
 material_override = SubResource("ShaderMaterial_1cw3s")
 material_overlay = SubResource("ShaderMaterial_l4i0i")
 
 [node name="heart_bottle_cap" parent="." index="1" unique_id=335223279]
-transform = Transform3D(1.0939097, 0, 0, 0, 1.0939097, 0, 0, 0, 1.0939097, 0, -0.21274263, 0)
+transform = Transform3D(0.11119822, 0, 0, 0, 0.11119822, 0, 0, 0, 0.11119822, 0, -0.11718418, 0)
 material_override = SubResource("ShaderMaterial_1cw3s")

@@ -54,6 +54,6 @@ shadow_mesh = SubResource("ArrayMesh_wu5my")
 [node name="paganDagger" type="Node3D" unique_id=169812808]
 
 [node name="paganDagger" type="MeshInstance3D" parent="." unique_id=778015898]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, -0.0014625621, 0.20073527, -3.0520117e-05)
+transform = Transform3D(2.5, 0, 0, 0, -1.09278474e-07, 2.5, 0, -2.5, -1.09278474e-07, 0, 0.0023431405, 0)
 material_override = SubResource("ShaderMaterial_d5fts")
 mesh = SubResource("ArrayMesh_bwe2r")
