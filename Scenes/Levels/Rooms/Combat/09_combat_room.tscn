@@ -233,14 +233,15 @@ size = Vector3(7, 1.907, 5.119)
 [node name="_setdressing" type="Node3D" parent="_meshes" unique_id=724637995]
 
 [node name="platform" parent="_meshes/_setdressing" unique_id=1595994685 instance=ExtResource("30_cmre1")]
-transform = Transform3D(1.1086555, 0, -0.45922017, 0, 1.2, 0, 0.45922017, 0, 1.1086555, 0, 1.034, -21.387693)
+transform = Transform3D(0.8175938, 0, -0.33865848, 0, 1.2, 0, 0.24220791, 0, 0.5847416, 0, 1.034, -17.793015)
+rotation_edit_mode = 2
 
 [node name="CSGBox3D" type="CSGBox3D" parent="_meshes/_setdressing/platform" unique_id=444523987]
 transform = Transform3D(0.9238782, 0, 0.38268304, 0, 0.99999857, 0, -0.38268304, 0, 0.9238782, 2.1019545, 0.6540838, 5.0745654)
 size = Vector3(1.5, 0.372, 0.112)
 
 [node name="skeleton_pose2" parent="_meshes/_setdressing/platform" unique_id=910724810 instance=ExtResource("31_yousn")]
-transform = Transform3D(2.8, 0, 0, 0, 2.8, 0, 0, 0, 2.8, 1.5427957, 0.9417484, 4.011998)
+transform = Transform3D(4.0182114, 0, 0.53454995, 0, 2.7999997, 0, 0.5345502, 0, 5.0873113, 0.80650425, 0.9417484, 2.3367329)
 
 [node name="trim" type="Node3D" parent="_meshes/_setdressing" unique_id=277720249]
 
@@ -784,6 +785,20 @@ size = Vector3(60, 9.186768, 41.894485)
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="_void/CSGBox3D2" unique_id=685082745]
 transform = Transform3D(-3.649219e-08, 0, -0.83484393, 0, 0.83484393, 0, 0.83484393, 0, -3.649219e-08, 0, 2.1054902, 21.458817)
+operation = 2
+radius = 4.0
+height = 9.875092
+sides = 16
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="_void/CSGBox3D2" unique_id=1799676734]
+transform = Transform3D(-3.649218e-08, 0, -0.83484393, -0.83484393, -4.516543e-08, 3.649218e-08, -3.649219e-08, 1.0332645, 1.5951242e-15, 7.4281087, 0.5956893, 16.595001)
+operation = 2
+radius = 4.0
+height = 9.875092
+sides = 16
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="_void/CSGBox3D2" unique_id=1245636782]
+transform = Transform3D(-3.649218e-08, 0, -0.83484393, -0.83484393, -4.516543e-08, 3.649218e-08, -3.649219e-08, 1.0332645, 1.5951242e-15, -6.985322, 0.5956893, 16.595001)
 operation = 2
 radius = 4.0
 height = 9.875092
