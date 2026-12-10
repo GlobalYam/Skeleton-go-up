@@ -21,9 +21,9 @@ script = ExtResource("2_h4e3b")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3237847
-anchor_top = 0.108024694
+anchor_top = 0.04
 anchor_right = 0.6736111
-anchor_bottom = 0.8919753
+anchor_bottom = 0.96
 offset_left = -20.0
 offset_top = -20.0
 offset_right = 20.0
@@ -127,6 +127,86 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 theme = ExtResource("4_n0hrt")
 
+[node name="PlayerVolumeLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 175.0
+offset_right = 132.0
+offset_bottom = 190.0
+text = "Player"
+horizontal_alignment = 2
+
+[node name="PlayerVolumeScroll" type="HScrollBar" parent="NinePatchRect"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 178.0
+offset_right = 390.0
+offset_bottom = 186.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("4_n0hrt")
+
+[node name="EnemiesVolumeLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 201.0
+offset_right = 132.0
+offset_bottom = 216.0
+text = "Enemies"
+horizontal_alignment = 2
+
+[node name="EnemiesVolumeScroll" type="HScrollBar" parent="NinePatchRect"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 204.0
+offset_right = 390.0
+offset_bottom = 212.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("4_n0hrt")
+
+[node name="UIVolumeLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 227.0
+offset_right = 132.0
+offset_bottom = 242.0
+text = "UI"
+horizontal_alignment = 2
+
+[node name="UIVolumeScroll" type="HScrollBar" parent="NinePatchRect"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 230.0
+offset_right = 390.0
+offset_bottom = 238.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("4_n0hrt")
+
+[node name="AmbientVolumeLabel" type="Label" parent="NinePatchRect"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 253.0
+offset_right = 132.0
+offset_bottom = 268.0
+text = "Ambient"
+horizontal_alignment = 2
+
+[node name="AmbientVolumeScroll" type="HScrollBar" parent="NinePatchRect"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 256.0
+offset_right = 390.0
+offset_bottom = 264.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme = ExtResource("4_n0hrt")
+
 [node name="MusicLabel" type="Label" parent="NinePatchRect" unique_id=1983636225]
 layout_mode = 0
 offset_left = 58.0
@@ -150,9 +230,9 @@ theme = ExtResource("4_n0hrt")
 [node name="GraphicsLabel" type="Label" parent="NinePatchRect" unique_id=2024103647]
 layout_mode = 0
 offset_left = 25.0
-offset_top = 184.0
+offset_top = 288.0
 offset_right = 129.0
-offset_bottom = 206.0
+offset_bottom = 310.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Graphics"
@@ -162,9 +242,9 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 167.0
-offset_top = 214.0
+offset_top = 318.0
 offset_right = 183.0
-offset_bottom = 230.0
+offset_bottom = 334.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/normal = SubResource("StyleBoxEmpty_1semd")
@@ -172,18 +252,18 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_1semd")
 [node name="FullscreenLabel" type="Label" parent="NinePatchRect" unique_id=838569520]
 layout_mode = 0
 offset_left = 51.0
-offset_top = 214.0
+offset_top = 318.0
 offset_right = 150.0
-offset_bottom = 229.0
+offset_bottom = 333.0
 text = "Fullscreen"
 horizontal_alignment = 1
 
 [node name="VsyncLabel" type="Label" parent="NinePatchRect" unique_id=1036005960]
 layout_mode = 0
 offset_left = 51.0
-offset_top = 241.0
+offset_top = 345.0
 offset_right = 107.0
-offset_bottom = 256.0
+offset_bottom = 360.0
 text = "Vsync"
 horizontal_alignment = 1
 
@@ -191,18 +271,18 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 167.0
-offset_top = 240.0
+offset_top = 344.0
 offset_right = 183.0
-offset_bottom = 256.0
+offset_bottom = 360.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="OutlineLabel" type="Label" parent="NinePatchRect" unique_id=234438590]
 layout_mode = 0
 offset_left = 56.0
-offset_top = 268.0
+offset_top = 372.0
 offset_right = 209.0
-offset_bottom = 283.0
+offset_bottom = 387.0
 text = "Character  Outlines"
 horizontal_alignment = 1
 
@@ -210,18 +290,18 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 227.0
-offset_top = 267.0
+offset_top = 371.0
 offset_right = 243.0
-offset_bottom = 283.0
+offset_bottom = 387.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="PixelLabel" type="Label" parent="NinePatchRect" unique_id=1032943407]
 layout_mode = 0
 offset_left = 57.0
-offset_top = 296.0
+offset_top = 400.0
 offset_right = 143.0
-offset_bottom = 311.0
+offset_bottom = 415.0
 text = "Pixel Filter"
 horizontal_alignment = 1
 
@@ -229,18 +309,18 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 167.0
-offset_top = 295.0
+offset_top = 399.0
 offset_right = 183.0
-offset_bottom = 311.0
+offset_bottom = 415.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="RenderLabel" type="Label" parent="NinePatchRect" unique_id=1987643890]
 layout_mode = 0
 offset_left = 12.0
-offset_top = 329.0
+offset_top = 433.0
 offset_right = 155.0
-offset_bottom = 344.0
+offset_bottom = 448.0
 text = "Render Resolution"
 horizontal_alignment = 1
 
@@ -248,9 +328,9 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 166.0
-offset_top = 333.0
+offset_top = 437.0
 offset_right = 397.0
-offset_bottom = 341.0
+offset_bottom = 445.0
 size_flags_horizontal = 3
 offset_transform_enabled = true
 theme = ExtResource("4_n0hrt")
@@ -258,9 +338,9 @@ theme = ExtResource("4_n0hrt")
 [node name="LowEffectsLabel" type="Label" parent="NinePatchRect"]
 layout_mode = 0
 offset_left = 56.0
-offset_top = 368.0
+offset_top = 472.0
 offset_right = 209.0
-offset_bottom = 383.0
+offset_bottom = 487.0
 text = "Low Effects"
 horizontal_alignment = 1
 
@@ -268,28 +348,28 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 227.0
-offset_top = 367.0
+offset_top = 471.0
 offset_right = 243.0
-offset_bottom = 383.0
+offset_bottom = 487.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="ResetButton" type="Button" parent="NinePatchRect" unique_id=1979417139]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 145.0
-offset_top = 403.0
-offset_right = 285.0
-offset_bottom = 450.0
+offset_left = 60.0
+offset_top = 507.0
+offset_right = 200.0
+offset_bottom = 554.0
 text = "reset settings"
 
 [node name="CloseButton" type="Button" parent="NinePatchRect" unique_id=469829932]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 172.0
-offset_top = 463.0
-offset_right = 256.0
-offset_bottom = 510.0
+offset_left = 250.0
+offset_top = 507.0
+offset_right = 370.0
+offset_bottom = 554.0
 text = "Close"
 
 [connection signal="value_changed" from="NinePatchRect/MasterScroll" to="." method="_on_master_scroll_value_changed"]

@@ -43,6 +43,10 @@ const MAX_RENDER_SCALE := 1.0
 const BUS_MASTER := &"Master"
 const BUS_MUSIC := &"Music"
 const BUS_SFX := &"SFX"
+## Sound effect groups, each a bus sending to SFX with its own slider (see docs/audio.md). Saved
+## as <bus name in lower case>_volume in the audio section
+const GROUP_BUSES: Array[StringName] = [&"Player", &"Enemies", &"UI", &"Ambient"]
+const DEFAULT_GROUP_VOLUME := 1.0
 
 const SAVE_DELAY := 0.25
 
@@ -51,6 +55,8 @@ var config := ConfigFile.new()
 var master_volume: float = DEFAULT_MASTER_VOLUME
 var music_volume: float = DEFAULT_MUSIC_VOLUME
 var sfx_volume: float = DEFAULT_SFX_VOLUME
+## Per GROUP_BUSES bus: its volume, 0 to 1
+var group_volumes: Dictionary = {}
 var fullscreen: bool = DEFAULT_FULLSCREEN
 var vsync: bool = DEFAULT_VSYNC
 var pixel_filter: bool = DEFAULT_PIXEL_FILTER
@@ -87,6 +93,8 @@ func load_settings() -> void:
 	master_volume = _read_volume(AUDIO_SECTION, MASTER_VOLUME_KEY, DEFAULT_MASTER_VOLUME)
 	music_volume = _read_volume(AUDIO_SECTION, MUSIC_VOLUME_KEY, DEFAULT_MUSIC_VOLUME)
 	sfx_volume = _read_volume(AUDIO_SECTION, SFX_VOLUME_KEY, DEFAULT_SFX_VOLUME)
+	for bus in GROUP_BUSES:
+		group_volumes[bus] = _read_volume(AUDIO_SECTION, _group_key(bus), DEFAULT_GROUP_VOLUME)
 	fullscreen = bool(config.get_value(GRAPHICS_SECTION, FULLSCREEN_KEY, DEFAULT_FULLSCREEN))
 	vsync = bool(config.get_value(GRAPHICS_SECTION, VSYNC_KEY, DEFAULT_VSYNC))
 	pixel_filter = bool(config.get_value(GRAPHICS_SECTION, PIXEL_FILTER_KEY, DEFAULT_PIXEL_FILTER))
@@ -101,6 +109,8 @@ func save_settings() -> Error:
 	config.set_value(AUDIO_SECTION, MASTER_VOLUME_KEY, master_volume)
 	config.set_value(AUDIO_SECTION, MUSIC_VOLUME_KEY, music_volume)
 	config.set_value(AUDIO_SECTION, SFX_VOLUME_KEY, sfx_volume)
+	for bus in GROUP_BUSES:
+		config.set_value(AUDIO_SECTION, _group_key(bus), get_group_volume(bus))
 	config.set_value(GRAPHICS_SECTION, FULLSCREEN_KEY, fullscreen)
 	config.set_value(GRAPHICS_SECTION, VSYNC_KEY, vsync)
 	config.set_value(GRAPHICS_SECTION, PIXEL_FILTER_KEY, pixel_filter)
@@ -116,6 +126,8 @@ func apply_all() -> void:
 	_apply_bus_volume(BUS_MASTER, master_volume)
 	_apply_bus_volume(BUS_MUSIC, music_volume)
 	_apply_bus_volume(BUS_SFX, sfx_volume)
+	for bus in GROUP_BUSES:
+		_apply_bus_volume(bus, get_group_volume(bus))
 	_apply_fullscreen()
 	_apply_vsync()
 	_apply_pixel_filter()
@@ -133,6 +145,14 @@ func set_music_volume(value: float) -> void:
 func set_sfx_volume(value: float) -> void:
 	sfx_volume = clampf(value, 0.0, 1.0)
 	_apply_bus_volume(BUS_SFX, sfx_volume)
+
+## One of GROUP_BUSES
+func set_group_volume(bus: StringName, value: float) -> void:
+	group_volumes[bus] = clampf(value, 0.0, 1.0)
+	_apply_bus_volume(bus, group_volumes[bus])
+
+func get_group_volume(bus: StringName) -> float:
+	return float(group_volumes.get(bus, DEFAULT_GROUP_VOLUME))
 
 func set_fullscreen(value: bool) -> void:
 	fullscreen = value
@@ -173,12 +193,17 @@ func _set_defaults():
 	master_volume = DEFAULT_MASTER_VOLUME
 	music_volume = DEFAULT_MUSIC_VOLUME
 	sfx_volume = DEFAULT_SFX_VOLUME
+	for bus in GROUP_BUSES:
+		group_volumes[bus] = DEFAULT_GROUP_VOLUME
 	fullscreen = DEFAULT_FULLSCREEN
 	vsync = DEFAULT_VSYNC
 	pixel_filter = DEFAULT_PIXEL_FILTER
 	render_scale = DEFAULT_RENDER_SCALE
 	outlines = DEFAULT_OUTLINES
 	low_effects = DEFAULT_LOW_EFFECTS
+
+func _group_key(bus: StringName) -> String:
+	return String(bus).to_lower() + "_volume"
 
 func _read_volume(section: String, key: String, fallback: float) -> float:
 	return clampf(float(config.get_value(section, key, fallback)), 0.0, 1.0)
