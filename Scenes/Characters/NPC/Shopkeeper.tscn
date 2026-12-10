@@ -8,7 +8,6 @@
 [ext_resource type="Script" path="res://Scripts/Characters/NPC/head_look_at.gd" id="10_headlook"]
 [ext_resource type="Script" path="res://Scripts/Components/speech_component.gd" id="sp_shop"]
 [ext_resource type="Resource" path="res://Resources/Dialogue/shopkeeper_lines.tres" id="lines_shop"]
-[ext_resource type="AudioStream" uid="uid://dkxtebn826lx6" path="res://Assets/Audio/coins_1.wav" id="voice_shop"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nc73r"]
 radius = 0.27294922
@@ -46,4 +45,3 @@ script = ExtResource("10_headlook")
 [node name="Speech" type="Node" parent="."]
 script = ExtResource("sp_shop")
 lines = ExtResource("lines_shop")
-voice = ExtResource("voice_shop")

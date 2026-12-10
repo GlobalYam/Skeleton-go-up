@@ -237,16 +237,17 @@ loads, the player's first state. No moving, attacking, dashing or interacting
 - **Waiting:** nothing starts while the main menu's loading screen is up (its
   `Backdrop` is visible). Then the fade starts, and the intro's clock (fall sound,
   animation) `fade_lead` 0.5 s into it.
-- **Volume:** the fall sound swells from `fall_start_db` −24 dB to
-  `fall_volume_db` −6 dB at the impact, evenly in dB; on respawn it starts partway
-  up. The thud is at 0 dB.
+- **Volume:** the fall sound swells from `fall_swell_db` (−18 dB) below the
+  audio manager's Intro Fall volume (−6 dB) up to it at the impact, evenly in dB;
+  on respawn it starts partway up. The thud is the Intro Thud entry (0 dB). Both
+  files and volumes are set in the audio manager (see [Audio](audio.md)).
 - **Camera:** with the fade, the camera starts `camera_drop` 4 m higher (its
   `follow_offset`) and comes down over `camera_drop_time` 2.5 s, easing to a stop
   (cubic ease-out); the offset is put back when the intro ends.
 - **Music:** the hub song starts at the landing (`hub_audio.gd` leaves it to the
   intro while one plays) and swells from silence to its own volume over
   `music_fade_in` 3 s, even in loudness. The Music bus keeps the player's setting.
-- **Impact:** `falling_thud.wav`, `landing_dust.tscn` at the feet (24 grey-brown
+- **Impact:** the thud, `landing_dust.tscn` at the feet (24 grey-brown
   crackle sprites thrown out low and slowed hard), a `shake_time` 0.3 s camera
   shake, then `impact_animation` if set.
 - **Animations:** played straight on the model's `AnimationPlayer` with the
@@ -268,12 +269,15 @@ loads, the player's first state. No moving, attacking, dashing or interacting
 - Faces the cursor and calls `player.move()` every physics frame.
 - Left mouse button attacks.
 - If velocity becomes exactly `Vector3.ZERO`, transitions to `Idle`.
+- A footstep sound every `step_distance` (3 m) walked on the floor, the first
+  half a stride in (see [Audio](audio.md#player-sounds)).
 - `Space` transitions to `Dash` when the dash cooldown is ready.
 
 ### Dash
 
 - Can only be entered from `Move`, so standing still and pressing `Space` does
   nothing.
+- Plays the dash swoosh once on entry.
 - Locks direction and speed on entry:
   - direction is the current input direction;
   - if no input, the model's front (`+Z`) is used. Since the dash is only
@@ -315,6 +319,10 @@ loads, the player's first state. No moving, attacking, dashing or interacting
 - No i-frames on exit.
 
 ### Death
+
+On entering, all music (the run's tracks and the hub song) fades out over
+`music_fade_time` (0.4 s), then the audio manager's Player Death sound
+(`evilDeath.wav`) plays (see [Audio](audio.md#player-sounds)).
 
 - On entry, the player's death effect bursts (`Character.spawn_death_effect()`,
   no coins), the body meshes (`EquipmentVisuals.own_meshes()`) are hidden and the

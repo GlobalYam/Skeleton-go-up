@@ -41,6 +41,12 @@ enum SOUND_EFFECT_TYPE {
 	DASH_SWOOSH,
 	UI_CLICK,
 	HEAL,
+	FOOTSTEP,
+	INTRO_FALL,
+	INTRO_THUD,
+	SPEECH_VOICE,
+	HEAT_BURN,
+	PLAYER_DEATH,
 	
 }
 
@@ -56,7 +62,7 @@ enum SOUND_EFFECT_TYPE {
 @export_range(0, 10) var limit: int = 0 ## Max instances playing at once. 0 = unlimited. Prevents audio spam (e.g., limit footsteps to 3).
 @export var type: SOUND_EFFECT_TYPE ## Which sound effect this resource represents (must match one enum value).
 @export var sound_effect: AudioStream ## The audio file to play.
-@export_range(-40, 6, 0.1) var volume: float = 0 ## Volume in decibels. 0 = default, negative = quieter, positive = louder.
+@export_range(-40, 6, 0.1, "or_greater") var volume: float = 0 ## Volume in decibels. 0 = default, negative = quieter, positive = louder.
 @export_range(0.0, 5.0, 0.1) var volume_randomness: float = 0.0 ## Adds volume variation in dB (0-5). Higher = more variety on each play.
 @export_range(0.1, 4.0, .01) var pitch_scale: float = 1.0 ## Base pitch. 1.0 = normal, 0.5 = half speed, 2.0 = double speed.
 @export_range(0.0, 0.5, .01) var pitch_randomness: float = 0.0 ## Adds pitch variation (0-50%). Higher = more variety on each play.

@@ -7,6 +7,12 @@ extends Resource
 
 ## Multiplies the enemy's body_size
 @export var size_multiplier := 1.5
+## Multiplies the enemy's max health as a boss. Below 1 makes the boss easier on every floor; the
+## floor scaling (+40 % max health a floor from floor 2) still comes on top
+@export var health_multiplier := 0.85
+## Added to the enemy's damage_percent as a boss: -15 is 15 % less damage from its weapon and its
+## cycle attacks. The floor scaling (+30 a floor from floor 2) adds to it
+@export var damage_percent := -15.0
 ## The cycles run in this order, then from the first again, until the boss dies
 @export var cycles: Array[CycleData] = []
 ## Seconds after spawning before the first cycle starts

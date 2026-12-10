@@ -28,6 +28,9 @@ class_name PlayerDeath
 ## Radius the swap puff emits from, smaller than the death effect so it covers the body
 @export var swap_radius := 0.4
 @export var death_screen: PackedScene = preload("res://Scenes/UI/death_screen.tscn")
+## Seconds the music fades out in when the player dies; the death sound (the audio manager's Player
+## Death entry, evilDeath.wav) starts once it is silent
+@export var music_fade_time := 0.4
 
 var player: Player
 var stun: float
@@ -47,6 +50,18 @@ func enter():
 		mesh.hide()
 	Dissolve.run(player, item_dissolve_time, item_dissolve_color, 0.0, body)
 	get_tree().create_timer(screen_delay).timeout.connect(_show_death_screen)
+	_death_sound()
+
+## Fades every song out fast, then plays the death sound. On the audio manager, so it carries on
+## through the hub reload
+func _death_sound() -> void:
+	AudioManager.stop_all_music(music_fade_time)
+	# The hub song is a managed player in the hub, not one of the manager's music tracks
+	var hub_song: Node = AudioManager.get_managed_player("hub_song")
+	if hub_song != null and hub_song.get("playing"):
+		hub_song.create_tween().tween_property(hub_song, "volume_db", -80.0, music_fade_time)
+	get_tree().create_timer(music_fade_time).timeout.connect(
+			AudioManager.play_audio.bind(SoundEffect.SOUND_EFFECT_TYPE.PLAYER_DEATH))
 
 func physics_update(_delta: float):
 	if player.is_on_floor():

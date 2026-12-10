@@ -27,6 +27,8 @@ var item: InventoryItem
 func _ready() -> void:
 	set_focused(false)
 	clear()
+	# Condition names in the effects show their definitions on hover
+	ConditionHover.attach(item_effect)
 
 func setup(new_item: InventoryItem, index: int) -> void:
 	item = new_item
@@ -78,7 +80,7 @@ func _on_unfocused() -> void:
 func _effects_text(source: InventoryItem) -> String:
 	var parts: PackedStringArray = []
 	if not source.data.effects.is_empty():
-		parts.append(ConditionText.with_definitions(source.data.effects))
+		parts.append(ConditionText.with_links(source.data.effects))
 	var stats := _stats_text(source)
 	if stats != "No Stat Bonuses.":
 		parts.append(stats)

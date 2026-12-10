@@ -53,3 +53,4 @@ on_expire = Array[ExtResource("1_effect")]([SubResource("CurseDamage")])
 on_death = Array[ExtResource("1_effect")]([SubResource("CurseWave")])
 visual = ExtResource("8_smoke")
 visual_fits_body = true
+text_color = Color(0.48, 0.18, 0.63, 1)

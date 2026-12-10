@@ -43,6 +43,9 @@ const MIN_DURATION := 0.05
 @export var on_death: Array[ConditionEffect] = []
 
 @export_group("Look")
+## The colour of the condition's name in item text (inventory and chest), where hovering it shows
+## what the condition does. Pick one that reads on both the light chest cards and the dark inventory
+@export var text_color := Color(0.85, 0.55, 0.1)
 ## A scene shown on the character while it has the condition, at its feet. Its root is a Node3D
 @export var visual: PackedScene
 ## Puts the visual in the middle of the character's model instead, and a ParticleEmitter emits from

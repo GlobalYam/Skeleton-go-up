@@ -19,14 +19,13 @@ extends Node
 @export var intro_line_time := 2.5
 
 @export_group("Voice")
-## Played while a line appears, a blip every few letters, each at a random pitch. Empty: silent
-@export var voice: AudioStream
+## Played while a line appears, a blip every few letters, each at a random pitch. Its sound,
+## volume and bus are the audio manager's entry for this type (Speech Voice). Unassigned: silent
+@export var voice_sound := SoundEffect.SOUND_EFFECT_TYPE.SPEECH_VOICE
 ## A blip every this many letters (spaces not counted)
 @export_range(1, 10) var voice_every_letters := 2
 @export var voice_pitch_min := 0.85
 @export var voice_pitch_max := 1.35
-@export var voice_volume_db := 10.0
-@export var voice_bus := &"SFX"
 
 # Per trigger: the lines still to say before a list repeats
 var _queues := {}
@@ -51,11 +50,12 @@ func _ready() -> void:
 		point.ready.connect(func() -> void:
 			point.global_position = base.global_position + Vector3.UP * extra_height, CONNECT_ONE_SHOT)
 		speaker = point
-	if voice != null:
+	var voice: SoundEffect = AudioManager.get_sound_effect(voice_sound)
+	if voice != null and voice.sound_effect != null:
 		_voice_player = AudioStreamPlayer3D.new()
-		_voice_player.stream = voice
-		_voice_player.volume_db = voice_volume_db
-		_voice_player.bus = voice_bus
+		_voice_player.stream = voice.sound_effect
+		_voice_player.volume_db = voice.volume
+		_voice_player.bus = voice.bus_name
 		# The same 3D settings as the audio manager's sounds (sound_effect_settings.gd)
 		_voice_player.unit_size = 3.0
 		_voice_player.max_db = 0.0

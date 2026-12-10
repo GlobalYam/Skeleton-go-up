@@ -34,3 +34,4 @@ description = "-2 move-speed."
 strategies = Array[ExtResource("3_bple8")]([SubResource("Resource_038xx")])
 visual = ExtResource("visual_soaked")
 visual_fits_body = true
+text_color = Color(0.18, 0.44, 0.82, 1)

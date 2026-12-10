@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/3D/asset_scenes/armor/Legs/legs_hoodie_tied_var5.tscn" id="1_model"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="2_equipment"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="3_roll"]
+
+[sub_resource type="Resource" id="Roll_attack_speed"]
+script = ExtResource("3_roll")
+stat = &"attack_speed"
+min_value = 5.0
+max_value = 10.0
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[resource]
+script = ExtResource("2_equipment")
+equipment_slot_type = 4
+id = "tied_hoodie_tan"
+item_name = "Tied hoodie (tan)"
+description = "\"Very casual\""
+model = ExtResource("1_model")
+loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
+stat_rolls = Array[ExtResource("3_roll")]([SubResource("Roll_attack_speed")])
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

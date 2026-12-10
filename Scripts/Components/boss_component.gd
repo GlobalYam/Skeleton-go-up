@@ -24,7 +24,12 @@ func _ready() -> void:
 	var size := StatMultiplyStrategy.new()
 	size.stat = &"body_size"
 	size.multiplier = data.size_multiplier
-	var strategies: Array[Strategy] = [size]
+	var health := StatMultiplyStrategy.new()
+	health.stat = &"max_health"
+	health.multiplier = data.health_multiplier
+	var damage := StatBonusStrategy.new()
+	damage.set(&"damage_percent", data.damage_percent)
+	var strategies: Array[Strategy] = [size, health, damage]
 	enemy.stats.add_source(&"boss", strategies, StatsComponent.Group.RUN)
 	enemy.stats.rebuild()
 	enemy.health.fill()

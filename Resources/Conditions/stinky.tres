@@ -20,3 +20,4 @@ description = "Every 0.5 seconds, deal 1 damage to every enemy within 6 m."
 duration = 0.5
 stacking = 2
 on_expire = Array[ExtResource("1_1kkcy")]([SubResource("Resource_bnpjs")])
+text_color = Color(0.48, 0.54, 0.16, 1)

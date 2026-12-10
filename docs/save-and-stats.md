@@ -204,7 +204,7 @@ headless project boot succeeds with this path; no cash startup blocker remains.
 | `play_time` | Yes, accumulated scene time | Yes |
 | `enemies_killed_amount` | Yes, but always 0 | Yes |
 | `enemies_killed_dict` | Yes, but always empty | Yes |
-| `is_hub_chest_unlocked` | Yes, from `RunManager.hub_reward_pending` | Yes; restored on load and cleared when the hub chest is claimed |
+| `is_hub_chest_unlocked` | Yes, from `RunManager.hub_reward_pending` | Yes; restored on load and cleared when the hub chest is claimed. Set at the end of a run only if the boss was really killed (`BaseRoom._boss_was_killed()`, since 2026-12-10): a debug room skip or debug kill clears the boss room without it. An unclaimed reward stays until it is claimed |
 | `runs_beaten` | **No** | Never used |
 
 `GameManager.enemies_killed()` is never called, so the kill counter stays zero

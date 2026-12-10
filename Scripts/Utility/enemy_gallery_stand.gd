@@ -44,6 +44,9 @@ func spawn() -> void:
 		push_warning("EnemyGalleryStand: %s is not an Enemy" % enemy_scene.resource_path)
 		return
 	enemy.counts_toward_room_clear = false
+	# The gallery counts as cleared at once (nothing in it counts), which would despawn enemies that
+	# go when their room is cleared, such as the boss's skulls
+	enemy.despawn_when_room_cleared = false
 	# Disabled takes the whole enemy out of physics and stops its states. Only the animation parts
 	# are set to run on their own
 	enemy.process_mode = Node.PROCESS_MODE_DISABLED

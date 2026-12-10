@@ -258,8 +258,10 @@ not used. The equipment panel's `Equip` and `Unequip` buttons are present in the
 scene but hidden, and `_on_equip_button_pressed()` is a no-op. Item changes are
 handled by equipping on pickup and by the **Drop** action.
 
-The equipment panel shows the selected item's effects (with condition
-definitions) above its stat bonuses, then the flavour description.
+The equipment panel shows the selected item's effects above its stat bonuses,
+then the flavour description. Condition names in the effects are coloured;
+hovering one shows its definition in a small panel by the mouse
+(`ConditionHover`, see [Conditions](conditions.md)).
 `EquipmentPanel._fit_text()` keeps the whole text inside the panel: when it
 would push the title or the Drop button out, the item picture gets shorter (down
 to 64 px), then the effects text smaller (down to size 8).
@@ -313,7 +315,9 @@ reward card has its own equipped-difference box. See
 - `RewardUI` has five `RewardCard` slots. A chest opens with up to
   `RoomData.loot_choice_count` offers (three for the current treasure room).
 - Each card shows the item's 3D model or icon, name, effects/stats, flavor text,
-  and an "Equipped" comparison box. Selecting a card calls `LootChest.choose()`,
+  and an "Equipped" comparison box. Condition names in the effects are coloured;
+  hovering one shows its definition (`ConditionHover`). The effects label lets
+  the mouse through, so clicking the card on its text still picks it. Selecting a card calls `LootChest.choose()`,
   which gives the item to the player and consumes the chest on success.
 - `Esc` closes the panel without claiming. The **Skip** button does the same.
   Number keys `1`–`5` select an offer directly.

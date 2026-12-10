@@ -35,3 +35,4 @@ duration = 2.0
 strategies = Array[ExtResource("3_o0mcu")]([SubResource("Resource_yeb08")])
 visual = ExtResource("visual_sluggish")
 visual_fits_body = true
+text_color = Color(0.54, 0.42, 0.23, 1)

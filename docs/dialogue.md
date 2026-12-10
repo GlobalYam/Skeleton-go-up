@@ -32,10 +32,11 @@ How high the text sits: `extra_height` on the character's `Speech` node (metres 
 speech height). The look and the slow up-down float (`bob_amplitude`, `bob_speed`) are in the
 speech text style, `Resources/FloatingText/bark.tres`.
 
-The speaker's voice: `voice` on the `Speech` node (Voice group), a sound played every
+The speaker's voice: `voice_sound` on the `Speech` node (Voice group), a sound played every
 `voice_every_letters` letters while a line appears, each at a random pitch between
-`voice_pitch_min` and `voice_pitch_max`. The shopkeepers use the coin sound
-(`Assets/Audio/coins_1.wav`). Empty: silent.
+`voice_pitch_min` and `voice_pitch_max`. Its file, volume and bus are the audio manager's Speech
+Voice entry (the coin sound, `Assets/Audio/coins_1.wav`, +10 dB; see [Audio](audio.md)).
+Unassigned: silent.
 
 ## How it works
 

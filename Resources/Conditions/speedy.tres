@@ -34,3 +34,4 @@ description = "+1.5 move-speed."
 strategies = Array[ExtResource("3_yp637")]([SubResource("Resource_h0anf")])
 visual = ExtResource("visual_speedy")
 visual_fits_body = true
+text_color = Color(0.18, 0.72, 0.63, 1)

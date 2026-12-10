@@ -35,3 +35,4 @@ stacking = 1
 strategies = Array[ExtResource("3_s5fmp")]([SubResource("Resource_nyerr")])
 visual = ExtResource("visual_rush")
 visual_fits_body = true
+text_color = Color(0.88, 0.75, 0.13, 1)

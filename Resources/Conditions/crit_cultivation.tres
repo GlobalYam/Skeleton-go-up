@@ -35,3 +35,4 @@ duration = 3.0
 strategies = Array[ExtResource("3_ncogv")]([SubResource("Resource_4lhg8")])
 visual = ExtResource("visual_crit_cultivation")
 visual_fits_body = true
+text_color = Color(0.88, 0.63, 0.13, 1)

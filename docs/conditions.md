@@ -8,7 +8,7 @@ that make timers run faster or longer.
 | File | Job |
 | --- | --- |
 | `Scripts/Resources/condition_data.gd` | `ConditionData`: what a condition is. Shared, keeps no state |
-| `Scripts/Conditions/condition_text.gd` | `ConditionText`: finds conditions by name in `Resources/Conditions/` and adds their definitions under item text |
+| `Scripts/Conditions/condition_text.gd` | `ConditionText`: finds conditions by name in `Resources/Conditions/`; colours and links them in item text, or adds their definitions under it |
 | `Scripts/Conditions/condition.gd` | `Condition`: one running on one character |
 | `Scripts/Components/condition_component.gd` | `ConditionComponent`: a character's list. Added by `Character` the first time it is needed, so no scene has one |
 | `Scripts/Conditions/*_effect.gd` | `ConditionEffect`s: what a tick or an expiry does |
@@ -197,12 +197,24 @@ condition in quotes:
 [color=red]On-hit[/color]: Target gains "Soaked" for 5 seconds.
 ```
 
-The definition is not written in the item. `ConditionText.with_definitions()`
-(`Scripts/Conditions/condition_text.gd`) adds one line per condition the text names, from the
-condition's file: `[Soaked: -2 move-speed. (Stacks)]`. The name comes from `condition_name`, the
-middle from `description`, and `(Stacks)` or `(Does not stack)` from `stacking`. The reward cards,
-the weapon rack, the item tooltip (effects, then the flavour line) and the inventory's equipment
-panel (effects above the stat bonuses) show item text through it. Call it from UI scripts only: a
+The definition is not written in the item. It comes from the condition's file:
+`Soaked: -2 move-speed. (Stacks)`. The name comes from `condition_name`, the middle from
+`description`, and `(Stacks)` or `(Does not stack)` from `stacking`
+(`ConditionData.get_definition()`). Two ways to show it (`Scripts/Conditions/condition_text.gd`):
+
+- `ConditionText.with_links()` (since 2026-12-10): the text exactly as written, each condition name
+  coloured with its file's `text_color` and made a link. `ConditionHover`
+  (`Scripts/UI/condition_hover.gd`, `ConditionHover.attach(label)`) shows the definition in a small
+  panel by the mouse while it is over the name. Used where the text stays still under the mouse:
+  the inventory's equipment panel (effects above the stat bonuses) and the chest's reward cards.
+- `ConditionText.with_definitions()`: adds one `[Soaked: ...]` line per condition under the text.
+  Still used by the item tooltip and the weapon rack, which follow the cursor or are not hovered.
+
+Condition colours (`text_color`, Look group): Allure pink, Bleed dark red, Chaos violet, Curse
+purple, Frost ice blue, Heat orange, Keen and Crit-cultivation amber, Rapid and Rush yellow,
+Regenerate green, Sanguine Strength crimson, Shiny gold, Sluggish brown, Soaked blue, Speedy teal,
+Stinky olive, Vulnerable rose, Whimsy lilac. They read on both the light cards and the dark
+inventory. Call it from UI scripts only: a
 resource or character script that uses it closes a compile cycle through the `RunManager` autoload,
 and every room fails to load.
 

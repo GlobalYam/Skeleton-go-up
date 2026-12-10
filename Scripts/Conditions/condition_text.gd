@@ -23,6 +23,24 @@ static func with_definitions(text: String) -> String:
 		return text
 	return text.strip_edges(false, true) + "\n" + "\n".join(lines)
 
+## The text exactly as written, with every condition it names in quotes coloured (its text_color)
+## and made a link ("condition:Name"), so a RichTextLabel can show its definition on hover. See
+## ConditionHover. Quotes around other words stay plain
+static func with_links(text: String) -> String:
+	if _quoted == null:
+		_quoted = RegEx.create_from_string("\"([^\"]+)\"")
+	var out := ""
+	var at := 0
+	for match in _quoted.search_all(text):
+		var data := find(match.get_string(1))
+		if data == null:
+			continue
+		out += text.substr(at, match.get_start() - at)
+		out += "[url=condition:%s][color=#%s]%s[/color][/url]" % [data.condition_name,
+				data.text_color.to_html(false), match.get_string()]
+		at = match.get_end()
+	return out + text.substr(at)
+
 ## Every condition the text names in quotes, each once
 static func named_in(text: String) -> Array[ConditionData]:
 	var found: Array[ConditionData] = []

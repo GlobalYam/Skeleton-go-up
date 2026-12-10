@@ -1221,7 +1221,7 @@ work there, so the rework is not committed and merged a second time.
 | Severity | **Medium** |
 | Area | Combat, item balance |
 | Evidence | **Source** (2026-12-09) |
-| Status | Open; to be decided later |
+| Status | Fixed 2026-12-10: no item rolls `crit_multi` any more |
 
 A critical hit always doubles damage; the `crit_multi` stat is not read by the crit roll. Only
 the Broken Sword's `FixedDamageStrategy` uses it. Items that add or roll `crit_multi` (such as
@@ -1229,6 +1229,9 @@ the Plain Shirt and the sandals) therefore do nothing with it.
 
 **To decide (user, 2026-12-09):** either every attack's crit uses `crit_multi`, or the stat is
 reworked or removed from items.
+
+**Decided (2026-12-10):** the items roll crit chance instead: Sandals +5–15 %, Plain Shirt
++5–10 % (steps of 0.5). `crit_multi` stays a stat, read only by the Broken Sword.
 
 ---
 

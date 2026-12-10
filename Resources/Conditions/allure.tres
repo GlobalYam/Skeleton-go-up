@@ -17,3 +17,4 @@ description = "Every 2 seconds, gain \"Heat\" for 2 seconds."
 duration = 2.0
 stacking = 1
 on_expire = Array[ExtResource("3_condition_ef")]([SubResource("AllureHeat")])
+text_color = Color(0.82, 0.27, 0.6, 1)

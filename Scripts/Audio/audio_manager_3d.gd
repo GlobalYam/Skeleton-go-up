@@ -48,6 +48,12 @@ func _ready() -> void:
 var sound_effect_dict: Dictionary = {} ## Internal reference dictionary built from the sound_effects array at startup.
 @export var sound_effects: Array[SoundEffect] ## Add your SoundEffect resources here in the Inspector. These are loaded into memory on startup.
 
+## The settings for a sound type (stream, volume, bus), or null. For code that plays a sound itself
+## in a way the methods below can't (from partway in, a volume swell, voice blips), so its sound and
+## volume are still set here with the rest
+func get_sound_effect(type: SoundEffect.SOUND_EFFECT_TYPE) -> SoundEffect:
+	return sound_effect_dict.get(type)
+
 #--------------- ONE-SHOT SOUND EFFECT METHODS ---------------#
 
 ## Creates a sound effect at a specific location if the limit has not been reached. Pass [param location] for the global position of the audio effect, and [param type] for the SoundEffect to be queued.

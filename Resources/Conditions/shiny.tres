@@ -24,3 +24,4 @@ tick_interval = 1.0
 on_tick = Array[ExtResource("3_condition_ef")]([SubResource("ShinyWave")])
 visual = ExtResource("4_shiny_sparkl")
 visual_fits_body = true
+text_color = Color(0.83, 0.66, 0.1, 1)

@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="5_apgx1"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="6_6024o"]
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/heat_embers.tscn" id="visual_heat"]
-[ext_resource type="AudioStream" uid="uid://dsbj303ricfkm" path="res://Assets/Audio/Enemy/Gargoyle/fireball.wav" id="fireball_sound"]
 
 [sub_resource type="Resource" id="Resource_pn5km"]
 script = ExtResource("2_y1sq2")
@@ -15,8 +14,7 @@ damage = 5.0
 size = Vector2(6, 6)
 swing_frames = ExtResource("4_cehea")
 tint = Color(1, 0.45, 0.1, 0.55)
-sound_file = ExtResource("fireball_sound")
-sound_volume_db = -6.0
+sound = 26
 
 [resource]
 script = ExtResource("5_apgx1")
@@ -26,3 +24,4 @@ duration = 2.0
 on_expire = Array[ExtResource("1_ala27")]([SubResource("Resource_pn5km")])
 visual = ExtResource("visual_heat")
 visual_fits_body = true
+text_color = Color(0.89, 0.41, 0.1, 1)

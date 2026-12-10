@@ -26,15 +26,14 @@ class_name PlayerIntro
 
 @export_group("Sound")
 ## Whoosh before the landing: started so that it ends at the impact (cut at the start when the lead
-## is shorter than the sound)
-@export var fall_sound: AudioStream = preload("res://Assets/Audio/Player/falling.wav")
-## The fall sound swells: it starts at fall_start_db and rises evenly (in dB) to fall_volume_db at
-## the impact, as if Skelly were coming closer. Started partway in (respawn), it starts partway up
-@export var fall_volume_db := -6.0
-@export var fall_start_db := -24.0
-## Plays at the impact
-@export var impact_sound: AudioStream = preload("res://Assets/Audio/Player/falling_thud.wav")
-@export var impact_volume_db := 0.0
+## is shorter than the sound). Its sound, volume and bus are the audio manager's entry (Intro Fall)
+@export var fall_sound := SoundEffect.SOUND_EFFECT_TYPE.INTRO_FALL
+## The fall sound swells: it starts this many dB below its entry's volume and rises evenly (in dB)
+## to that volume at the impact, as if Skelly were coming closer. Started partway in (respawn), it
+## starts partway up
+@export var fall_swell_db := -18.0
+## Plays at the impact (the audio manager's Intro Thud entry)
+@export var impact_sound := SoundEffect.SOUND_EFFECT_TYPE.INTRO_THUD
 
 ## Turns the model around before the fall: the model's front is away from the camera by default
 @export var turn_around := true
@@ -89,6 +88,8 @@ var _impact_at := 0.0
 var _fall_started := false
 var _impacted := false
 var _sound_started := false
+## The audio manager's entry for the fall sound, null if there is none
+var _fall: SoundEffect
 ## Waiting for the main menu's loading screen to go: the game runs under it while it fades out
 var _waiting := false
 ## The black screen while fading from black, null otherwise
@@ -128,7 +129,10 @@ func enter():
 	# before the player's own @onready vars (its model reference) are set
 	if turn_around:
 		model.rotate_y(PI)
-	_sound_started = fall_sound == null
+	_fall = AudioManager.get_sound_effect(fall_sound)
+	if _fall != null and _fall.sound_effect == null:
+		_fall = null
+	_sound_started = _fall == null
 	_black = null
 	_pcam = player.get_node_or_null("%PhantomCamera3D") as Node3D
 	if _pcam:
@@ -181,7 +185,7 @@ func _tick(delta: float) -> void:
 		_time += delta
 	# The fall sound ends at the impact; started partway in when the lead is shorter than it
 	if not _sound_started:
-		var sound_start := _impact_at - fall_sound.get_length()
+		var sound_start := _impact_at - _fall.sound_effect.get_length()
 		if _time >= sound_start:
 			_sound_started = true
 			_play_fall(_time - sound_start)
@@ -199,8 +203,7 @@ func _tick(delta: float) -> void:
 
 func _impact() -> void:
 	_start_music()
-	if impact_sound:
-		_play(impact_sound, impact_volume_db, 0.0)
+	AudioManager.play_audio(impact_sound)
 	var level := ParticleEmitter.level_of(player)
 	if dust and level:
 		var emitter := ParticleEmitter.spawn(dust, player)
@@ -249,16 +252,6 @@ func _start_music() -> void:
 			song.set("volume_db", target + linear_to_db(maxf(share, 0.0001)))
 	song.create_tween().tween_method(set_share, 0.0, 1.0, music_fade_in)
 
-## A plain sound on the SFX bus, freed when done. Not through AudioManager: it can't start partway in
-func _play(stream: AudioStream, volume_db: float, from: float) -> void:
-	var audio := AudioStreamPlayer.new()
-	audio.stream = stream
-	audio.volume_db = volume_db
-	audio.bus = &"SFX"
-	audio.finished.connect(audio.queue_free)
-	add_child(audio)
-	audio.play(from)
-
 ## A black screen over the game (under the loading screen), until _fade_black()
 func _add_black() -> void:
 	var layer := CanvasLayer.new()
@@ -285,15 +278,15 @@ func _loading_screen_up() -> bool:
 	var backdrop := loading.get_node_or_null("Backdrop") as CanvasItem
 	return backdrop != null and backdrop.visible
 
-## The fall sound, swelling from fall_start_db to fall_volume_db over what is left of it
+## The fall sound, swelling up to its entry's volume over what is left of it
 func _play_fall(from: float) -> void:
-	var length := fall_sound.get_length()
+	var length := _fall.sound_effect.get_length()
 	var played := clampf(from / length, 0.0, 1.0)
 	var audio := AudioStreamPlayer.new()
-	audio.stream = fall_sound
-	audio.bus = &"SFX"
-	audio.volume_db = lerpf(fall_start_db, fall_volume_db, played)
+	audio.stream = _fall.sound_effect
+	audio.bus = _fall.bus_name
+	audio.volume_db = _fall.volume + fall_swell_db * (1.0 - played)
 	audio.finished.connect(audio.queue_free)
 	add_child(audio)
 	audio.play(from)
-	audio.create_tween().tween_property(audio, "volume_db", fall_volume_db, maxf(length - from, 0.01))
+	audio.create_tween().tween_property(audio, "volume_db", _fall.volume, maxf(length - from, 0.01))

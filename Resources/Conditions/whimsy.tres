@@ -12,3 +12,4 @@ description = "Does nothing."
 stacking = 1
 visual = ExtResource("visual_whimsy")
 visual_fits_body = true
+text_color = Color(0.75, 0.44, 0.82, 1)

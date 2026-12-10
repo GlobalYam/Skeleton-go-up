@@ -17,3 +17,4 @@ tick_interval = 1.0
 on_tick = Array[ExtResource("3_effect")]([SubResource("BleedDamage")])
 visual = ExtResource("4_drip")
 visual_fits_body = true
+text_color = Color(0.75, 0.13, 0.16, 1)

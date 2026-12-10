@@ -57,6 +57,8 @@ document.
     preserved and checked against the current tree.
 14. **[Dialogue](dialogue.md)** — shopkeeper speech: where the lines are and how
     to edit them, the speech component, the ring keeper's tips and the ring box.
+15. **[Audio](audio.md)** — the audio manager's sound entries (where every volume
+    is set), buses and sliders, and the player's sounds.
 
 ## Content and implementation guides
 

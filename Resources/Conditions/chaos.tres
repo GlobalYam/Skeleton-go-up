@@ -17,3 +17,4 @@ stacking = 0
 strategies = Array[ExtResource("2_strategy")]([SubResource("ChaosRoll")])
 visual = ExtResource("3_whimsy_rainb")
 visual_fits_body = true
+text_color = Color(0.61, 0.25, 0.82, 1)

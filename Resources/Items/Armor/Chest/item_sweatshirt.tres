@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/3D/asset_scenes/armor/Chest/chest_sweatshirt.tscn" id="1_model"]
+[ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="2_equipment"]
+[ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="3_roll"]
+
+[sub_resource type="Resource" id="Roll_max_health"]
+script = ExtResource("3_roll")
+stat = &"max_health"
+min_value = 3.0
+max_value = 6.0
+step = 1.0
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[sub_resource type="Resource" id="Roll_move_speed"]
+script = ExtResource("3_roll")
+stat = &"move_speed"
+min_value = 0.5
+max_value = 1.5
+step = 0.5
+metadata/_custom_type_script = "uid://wv63wty38srp"
+
+[resource]
+script = ExtResource("2_equipment")
+equipment_slot_type = 3
+id = "sweatshirt"
+item_name = "Sweatshirt"
+description = "\"Ready for a jog\""
+model = ExtResource("1_model")
+loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
+stat_rolls = Array[ExtResource("3_roll")]([SubResource("Roll_max_health"), SubResource("Roll_move_speed")])
+metadata/_custom_type_script = "uid://7vcqaib2rjg8"

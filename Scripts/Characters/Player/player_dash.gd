@@ -50,6 +50,8 @@ func enter():
 		# The skeleton model's front is +Z
 		dash_direction = Vector3(skeleton.global_basis.z.x, 0, skeleton.global_basis.z.z).normalized()
 	player.face_direction(dash_direction)
+	# Once per dash: it used to play on every physics frame of it (Player.dash()), stacking up
+	AudioManager.play_audio_at_location(player.global_position, SoundEffect.SOUND_EFFECT_TYPE.DASH_SWOOSH)
 	spin_speed = _get_spin_speed()
 	if spin_speed == 0.0:
 		player.animation.set_dashing(true)

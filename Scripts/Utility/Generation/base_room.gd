@@ -282,13 +282,23 @@ func scale_enemy(enemy: Enemy, scale_health := true) -> void:
 	enemy.stats.rebuild()
 	enemy.health.fill()
 
+## The room's boss died of its wounds (not removed by the debug tools). True for a boss room
+## without a tracked boss enemy, as before
+func _boss_was_killed() -> bool:
+	if _boss_enemy == null:
+		return true
+	if not is_instance_valid(_boss_enemy):
+		return false
+	return _boss_enemy.health != null and _boss_enemy.health.is_dead()
+
 func on_room_cleared() -> void:
 	if room_data == null or is_cleared:
 		return
 	# A treasure room is cleared as soon as it is entered, so it has no door sound
 	if room_data.room_type != RoomData.RoomType.TREASURE:
 		AudioManager.play_audio_at_location(get_parent().global_position, SoundEffect.SOUND_EFFECT_TYPE.DOOR)
-	if room_data.room_type == RoomData.RoomType.BOSS:
+	# The hub reward only for a boss really killed: a debug skip or debug kill clears the room too
+	if room_data.room_type == RoomData.RoomType.BOSS and _boss_was_killed():
 		RunManager.boss_cleared_this_run = true
 
 	_spawn_room_loot()

@@ -222,7 +222,10 @@ elsewhere it is ordinary. Only the Big Guy brute has one (`Resources/Bosses/big_
 and the boss room spawns nothing else (`BaseRoom.boss_alone`). `become_boss()` adds a
 `BossComponent` (`Scripts/Components/boss_component.gd`) that:
 
-- multiplies `body_size` by `size_multiplier` (1.5) and refills health;
+- multiplies `body_size` by `size_multiplier` (1.5), max health by `health_multiplier` (0.85)
+  and adds `damage_percent` (-15) to make the boss slightly easier on every floor, then refills
+  health. The floor scaling comes on top (from floor 2), so on floor 1 the Big Guy boss has 102
+  health instead of 120 and deals 15 % less damage;
 - adds the aura: `aura` (default `dark_smoke.tscn`, a copy of `curse_smoke.tscn` with particles
   twice the size that stay fully opaque from 12 % to 75 % of their life instead of fading at once) tinted `aura_tint` (dark purple), radius
   `aura_radius` × size, following the boss until it dies;

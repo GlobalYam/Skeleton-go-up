@@ -48,8 +48,9 @@ func _ready() -> void:
 	live_models_toggle.toggled.connect(_on_live_models_toggled)
 	hat_up_button.pressed.connect(_step_hat.bind(-1))
 	hat_down_button.pressed.connect(_step_hat.bind(1))
-	# Item effects carry colours and condition definitions
+	# Item effects carry colours, and condition names that show their definitions on hover
 	item_effects.bbcode_enabled = true
+	ConditionHover.attach(item_effects)
 	_picture_height = item_picture.custom_minimum_size.y
 	_font_size = item_effects.get_theme_font_size(&"normal_font_size")
 	_spin_view = ItemSpinView.new()
@@ -216,7 +217,7 @@ func _select_item(item: InventoryItem) -> void:
 		])
 	var stats_text := "\n".join(lines) if not lines.is_empty() else "No stat bonuses."
 	# The written effects above the stat bonuses
-	item_effects.text = ConditionText.with_definitions(data.effects) + "\n\n" + stats_text if not data.effects.is_empty() else stats_text
+	item_effects.text = ConditionText.with_links(data.effects) + "\n\n" + stats_text if not data.effects.is_empty() else stats_text
 	_fit_text()
 
 
