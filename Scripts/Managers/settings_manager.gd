@@ -17,6 +17,7 @@ const VSYNC_KEY := "vsync"
 const PIXEL_FILTER_KEY := "pixel_filter"
 const RENDER_SCALE_KEY := "render_scale"
 const OUTLINES_KEY := "outlines"
+const LOW_EFFECTS_KEY := "low_effects"
 
 const DEFAULT_MASTER_VOLUME := 0.8
 const DEFAULT_MUSIC_VOLUME := 0.8
@@ -26,6 +27,15 @@ const DEFAULT_VSYNC := true
 const DEFAULT_PIXEL_FILTER := true
 const DEFAULT_RENDER_SCALE := 1.0
 const DEFAULT_OUTLINES := true
+const DEFAULT_LOW_EFFECTS := false
+
+## Caps on live effects, High (default) and Low. See docs/effects.md
+const MAX_EMITTERS_HIGH := 200
+const MAX_EMITTERS_LOW := 60
+const MAX_TEXTS_HIGH := 64
+const MAX_TEXTS_LOW := 24
+## Low effects: the share of each particle effect's particles that is made
+const LOW_PARTICLE_RATIO := 0.5
 
 const MIN_RENDER_SCALE := 0.25
 const MAX_RENDER_SCALE := 1.0
@@ -46,6 +56,8 @@ var vsync: bool = DEFAULT_VSYNC
 var pixel_filter: bool = DEFAULT_PIXEL_FILTER
 var render_scale: float = DEFAULT_RENDER_SCALE
 var outlines: bool = DEFAULT_OUTLINES
+## Reduced effects for low-end PCs: fewer live particle effects and floating texts, thinner particles
+var low_effects: bool = DEFAULT_LOW_EFFECTS
 
 var _save_timer: Timer
 
@@ -80,6 +92,7 @@ func load_settings() -> void:
 	pixel_filter = bool(config.get_value(GRAPHICS_SECTION, PIXEL_FILTER_KEY, DEFAULT_PIXEL_FILTER))
 	render_scale = clampf(float(config.get_value(GRAPHICS_SECTION, RENDER_SCALE_KEY, DEFAULT_RENDER_SCALE)), MIN_RENDER_SCALE, MAX_RENDER_SCALE)
 	outlines = bool(config.get_value(GRAPHICS_SECTION, OUTLINES_KEY, DEFAULT_OUTLINES))
+	low_effects = bool(config.get_value(GRAPHICS_SECTION, LOW_EFFECTS_KEY, DEFAULT_LOW_EFFECTS))
 	apply_all()
 
 func save_settings() -> Error:
@@ -93,6 +106,7 @@ func save_settings() -> Error:
 	config.set_value(GRAPHICS_SECTION, PIXEL_FILTER_KEY, pixel_filter)
 	config.set_value(GRAPHICS_SECTION, RENDER_SCALE_KEY, render_scale)
 	config.set_value(GRAPHICS_SECTION, OUTLINES_KEY, outlines)
+	config.set_value(GRAPHICS_SECTION, LOW_EFFECTS_KEY, low_effects)
 	var err := config.save(SETTINGS_PATH)
 	if err != OK:
 		push_warning("SettingsManager: could not save %s (error %d)" % [SETTINGS_PATH, err])
@@ -140,6 +154,17 @@ func set_outlines(value: bool) -> void:
 	outlines = value
 	outlines_changed.emit(outlines)
 
+func set_low_effects(value: bool) -> void:
+	low_effects = value
+
+## The most particle effects alive at once (ParticleEmitter.spawn skips new ones past it)
+func max_emitters() -> int:
+	return MAX_EMITTERS_LOW if low_effects else MAX_EMITTERS_HIGH
+
+## The most floating texts on screen at once
+func max_texts() -> int:
+	return MAX_TEXTS_LOW if low_effects else MAX_TEXTS_HIGH
+
 func reset_to_defaults() -> void:
 	_set_defaults()
 	apply_all()
@@ -153,6 +178,7 @@ func _set_defaults():
 	pixel_filter = DEFAULT_PIXEL_FILTER
 	render_scale = DEFAULT_RENDER_SCALE
 	outlines = DEFAULT_OUTLINES
+	low_effects = DEFAULT_LOW_EFFECTS
 
 func _read_volume(section: String, key: String, fallback: float) -> float:
 	return clampf(float(config.get_value(section, key, fallback)), 0.0, 1.0)

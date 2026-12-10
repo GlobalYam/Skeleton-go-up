@@ -1235,25 +1235,26 @@ area. Item numbers that add `attack_size` would need a second look afterwards.
 | Severity | **Low** |
 | Area | Audio |
 | Evidence | **Reproduced** (playtest, 2026-12-07) |
-| Status | Open; a fix is in the code, switched off |
+| Status | Fix switched on 2026-12-10, retuned numbers need a listen; tune by ear |
 
 There is no `AudioListener3D` in play, so Godot hears 3D sounds from the camera, about 36 m
 above and behind the player. Zooming the camera in makes every sound louder at once (about
 +6 dB at half the distance), and sounds near the camera are louder than sounds near the
 player: the boss room's pillar gargoyles sound louder than the fight.
 
-**The fix, switched off:** `Scripts/Audio/player_listener.gd` on the `AudioListener` node in
+**The fix, switched on:** `Scripts/Audio/player_listener.gd` on the `AudioListener` node in
 `Scenes/Characters/Player/skellington.tscn` moves the ear to the player (1 m up, turned like
-the camera, so left and right still match the screen). Tick its `enabled` to try it. It is off
-because every sound is tuned for the camera's distance: all sound effects in
-`Scenes/Managers/audio_manager.tscn` use the default 3D settings (Inverse falloff,
-`unit_size_3d` 10, `max_db_3d` +6, no `max_distance_3d`). Heard from the player, a sound
-10 m away plays about 11 dB louder than today and a sound right next to the player about 17 dB
-louder (it hits the +6 dB cap), while far sounds drop off much more.
+the camera, so left and right still match the screen).
 
-**Next step:** Turn `enabled` on and retune by ear: lower the SFX bus, or the default
-`unit_size_3d` in `Scripts/Audio/sound_effect_settings.gd` (3 keeps about today's level for
-sounds 10 m away), and per sound where needed.
+**Retuning:** the camera sits 36 m from the player (`follow_offset` (16, 28, 16)), so today a sound
+near the action has gain `unit_size / 36` = 10 / 36 (about -11 dB). With the ear on the player, a
+sound 10 m away gets the same level at `unit_size` 3 (3 / 10). So the default `unit_size_3d` in
+`Scripts/Audio/sound_effect_settings.gd` is 3 (was 10), and `max_db_3d` 0 (was +6) so sounds right
+next to the player are at most the sound's own volume, about 11 dB louder than before, not 17.
+The two direct `AudioStreamPlayer3D`s (`spawn_attack_effect.gd`, `speech_component.gd`) use the same
+values. The hub's own placed player (`unit_size` 100 in `hub.tscn`) was not changed.
+
+**Next step:** listen and tune by ear: the SFX bus, `unit_size_3d` and `max_db_3d`, or single sounds.
 
 **Related:** [Enemies](enemies.md).
 

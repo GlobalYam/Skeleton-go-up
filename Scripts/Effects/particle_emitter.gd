@@ -61,6 +61,9 @@ var _source_material: ParticleProcessMaterial
 # coin's sparkle or a death burst is then one material however many play, instead of a copy each
 static var _shared_materials := {}
 
+# Emitters made by spawn() that are still alive, against SettingsManager.max_emitters()
+static var _live := 0
+
 func _ready() -> void:
 	apply_area()
 	if mode == Mode.BURST:
@@ -141,6 +144,10 @@ func apply_area() -> void:
 static func spawn(scene: PackedScene, at: Node3D, radius := -1.0, follow := false) -> ParticleEmitter:
 	if scene == null or at == null:
 		return null
+	# Past the cap (lower with the Low effects setting) the effect is skipped, so a big fight can't
+	# pile up particles
+	if _live >= SettingsManager.max_emitters():
+		return null
 	var node := scene.instantiate()
 	var emitter := node as ParticleEmitter
 	if emitter == null:
@@ -149,6 +156,10 @@ static func spawn(scene: PackedScene, at: Node3D, radius := -1.0, follow := fals
 		return null
 	if radius >= 0.0:
 		emitter.area_radius = radius
+	if SettingsManager.low_effects:
+		emitter.amount_ratio = SettingsManager.LOW_PARTICLE_RATIO
+	_live += 1
+	emitter.tree_exiting.connect(func() -> void: _live -= 1, CONNECT_ONE_SHOT)
 	if follow:
 		emitter.follow_target = at
 	level_of(at).add_child(emitter)

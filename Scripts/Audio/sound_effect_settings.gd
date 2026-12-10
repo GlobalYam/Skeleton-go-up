@@ -69,8 +69,8 @@ enum SOUND_EFFECT_TYPE {
 
 @export_group("3D Settings")
 @export_enum("Inverse", "Inverse Square", "Logarithmic", "Disabled") var attenuation_model_3d: int = 0 ## How volume attenuates over distance in 3D space (3D only).
-@export_range(0.1, 100.0, 0.1) var unit_size_3d: float = 10 ## Reference distance for attenuation calculations in 3D (3D only).
-@export_range(-80, 6.0, 0.1) var max_db_3d: float = 6.0 ## Maximum volume ceiling for 3D playback. Prevents sounds from being too loud (3D only).
+@export_range(0.1, 100.0, 0.1) var unit_size_3d: float = 3 ## Reference distance for attenuation calculations in 3D (3D only). 3 keeps about the old loudness for a sound 10 m from the player (the old camera listener was ~36 m away at unit size 10), see docs/known-problems.md NP-072.
+@export_range(-80, 6.0, 0.1) var max_db_3d: float = 0.0 ## Maximum volume ceiling for 3D playback. Prevents sounds from being too loud (3D only).
 @export_range(0, 10000.0, 0.1) var max_distance_3d: float = 0.0 ## Maximum distance in meters where 3D sound is audible (3D only).
 
 @export_group("Debug")

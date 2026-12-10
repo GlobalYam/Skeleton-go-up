@@ -73,6 +73,24 @@ preset changes all of them. The loot chest has one of each: `Shine` (white, unti
 (over the ring shop's table) and `WeaponRackShine` (over the rack's weapons) are white instances
 placed in `hub.tscn`; move them there if the props move.
 
+## Effect limits and the Low Effects setting
+
+So big fights don't tank low-end PCs, effects are capped (`SettingsManager.max_emitters()` and
+`max_texts()`):
+
+| | High (default) | Low |
+| --- | --- | --- |
+| Particle effects alive at once (`ParticleEmitter.spawn`) | 200 | 60 |
+| Floating texts on screen (`FloatingTexts`) | 64 | 24 |
+| Particles made per effect (`amount_ratio`) | all | half |
+
+`ParticleEmitter.spawn()` counts the emitters it made and returns null once the cap is reached, so
+the effect is skipped (callers already handle null). Floating text past its cap reuses the oldest.
+Emitters placed in scenes and coins themselves (they are cash) are not capped. The
+"Low Effects" checkbox in the settings (Graphics) is saved as `low_effects` in
+`user://settings.cfg`, off by default; the numbers are constants at the top of
+`Scripts/Managers/settings_manager.gd`.
+
 ## Character outline (experimental)
 
 `CharacterOutline` (a node in `game_manager.tscn`, `Scripts/Rendering/character_outline.gd`) draws

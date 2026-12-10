@@ -161,6 +161,9 @@ func _spawn(who: Variant, at: Vector3, given: ConditionData, given_length := -1.
 		player.volume_db = sound_volume_db
 		player.pitch_scale = randf_range(0.95, 1.05)
 		player.bus = &"SFX"
+		# The same 3D settings as the audio manager's sounds (sound_effect_settings.gd)
+		player.unit_size = 3.0
+		player.max_db = 0.0
 		player.finished.connect(player.queue_free)
 		GameManager.spawn_parent(holder).add_child(player)
 		player.global_position = at

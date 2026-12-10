@@ -11,6 +11,7 @@ signal closed
 @onready var pixel_check: CheckBox = %PixelCheck
 @onready var render_scroll: HScrollBar = %RenderScroll
 @onready var outline_check: CheckBox = %OutlineCheck
+@onready var low_effects_check: CheckBox = %LowEffectsCheck
 @onready var reset_button: Button = %ResetButton
 @onready var close_button: Button = %CloseButton
 
@@ -31,7 +32,7 @@ func _ready() -> void:
 	# Sliders in this scene default to no focus, which would leave the controller
 	# stuck on the first row. Make every interactive control reachable.
 	for control in [master_scroll, sfx_scroll, music_scroll, render_scroll,
-			fullscreen_check, vsync_check, pixel_check, reset_button, close_button]:
+			fullscreen_check, vsync_check, pixel_check, low_effects_check, reset_button, close_button]:
 		control.focus_mode = Control.FOCUS_ALL
 
 	_sync_from_manager()
@@ -97,6 +98,7 @@ func _sync_from_manager() -> void:
 	pixel_check.button_pressed = SettingsManager.pixel_filter
 	render_scroll.value = SettingsManager.render_scale * 100.0
 	outline_check.button_pressed = SettingsManager.outlines
+	low_effects_check.button_pressed = SettingsManager.low_effects
 	_syncing = false
 
 func _on_master_scroll_value_changed(value: float) -> void:
@@ -144,6 +146,13 @@ func _on_outline_check_toggled(toggled_on: bool) -> void:
 	if _syncing:
 		return
 	SettingsManager.set_outlines(toggled_on)
+	SettingsManager.request_save()
+
+
+func _on_low_effects_check_toggled(toggled_on: bool) -> void:
+	if _syncing:
+		return
+	SettingsManager.set_low_effects(toggled_on)
 	SettingsManager.request_save()
 
 
