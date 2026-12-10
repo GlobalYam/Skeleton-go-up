@@ -98,7 +98,7 @@ func hide_interaction_prompt() -> void:
 	interaction_prompt.hide_prompt()
 
 func update_cash(_amount: int = 0) -> void:
-	cash_label.text = "       %d" % (player.get_cash() if player != null else 0)
+	cash_label.text = "    %d" % (player.get_cash() if player != null else 0)
 
 func update_floor(_amount: int = 0) -> void:
 	floor_label.text = " Floor: %d" % (RunManager.current_floor if player != null else 0)

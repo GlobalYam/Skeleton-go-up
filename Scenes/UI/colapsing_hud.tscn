@@ -111,7 +111,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("2_3e7bi")
 theme_override_font_sizes/font_size = 31
-text = "       0"
+text = "    0"
 
 [node name="ExtraRows" type="VBoxContainer" parent="Container/Header" unique_id=1859784622]
 unique_name_in_owner = true
@@ -135,8 +135,8 @@ theme_override_font_sizes/font_size = 31
 text = " Room: 0"
 
 [node name="Money" type="Sprite2D" parent="Container/Header" unique_id=559993420]
-position = Vector2(49.000004, -10.999997)
-scale = Vector2(2.3017244, 2.7500002)
+position = Vector2(32.08621, 10.000003)
+scale = Vector2(1.2446122, 1.4375002)
 texture = ExtResource("6_ftkmj")
 
 [node name="Banner" type="Button" parent="." unique_id=1070660805]
