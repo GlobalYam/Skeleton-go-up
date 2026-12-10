@@ -46,8 +46,8 @@
 [ext_resource type="Shader" uid="uid://odergq46xb2f" path="res://Assets/3D/import/ghost/ghost_particles.tres" id="42_bu0pu"]
 [ext_resource type="Texture2D" uid="uid://b0ubgpvanv1ay" path="res://addons/phantom_camera/examples/example_scenes/2D/effect_textures/noise_03.png" id="43_ifm1j"]
 [ext_resource type="ArrayMesh" uid="uid://diae4etu1qkli" path="res://Assets/3D/import/ghost/ghost_trail.obj" id="44_afngp"]
-[ext_resource type="Shader" uid="uid://ckfxwdw0brcwa" path="res://Assets/Materials/combat2_water.tres" id="44_gnm6y"]
 [ext_resource type="PackedScene" uid="uid://45ew17o42l0y" path="res://Assets/3D/asset_scenes/Environment/pillar_damaged.tscn" id="45_ifm1j"]
+[ext_resource type="Shader" uid="uid://c8icx5lkqjryr" path="res://Assets/Materials/combat1_water.tres" id="49_afngp"]
 [ext_resource type="PackedScene" uid="uid://l1hkqg6kdcou" path="res://Scenes/Utility/Generation/door_portal.tscn" id="door_3d"]
 
 [sub_resource type="Shader" id="Shader_ifm1j"]
@@ -677,12 +677,12 @@ color = Color(0.9413647, 0.9413647, 0.94136465, 1)
 color_ramp = SubResource("GradientTexture1D_uatvc")
 alpha_curve = SubResource("CurveTexture_khw1n")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ufvj5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6b6n3"]
 render_priority = 0
-shader = ExtResource("44_gnm6y")
+shader = ExtResource("49_afngp")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_gnm6y"]
-material = SubResource("ShaderMaterial_ufvj5")
+material = SubResource("ShaderMaterial_6b6n3")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ae80x"]
 vertices = PackedVector3Array(-8.25, 0.084990025, -19, -11.5, 0.084990025, -17.25, -15.5, 0.084990025, -13.75, -4.5, 0.084990025, -3.5, -2.75, 0.084990025, -5, -19, 0.084990025, -8.25, -20.5, 0.084990025, -1.75, -5.25, 0.084990025, -1.5, -1.5, 0.084990025, -5.25, -1.75, 0.084990025, -20.5, 1.5, 0.084990025, -5.25, 1.75, 0.084990025, -20.5, 15.25, 0.084990025, -14, 11.5, 0.084990025, -17.25, 8.25, 0.084990025, -19, 3.5, 0.084990025, -4.5, 20.5, 0.084990025, -1.75, 19, 0.084990025, -8.25, 5, 0.084990025, -2.75, 5.25, 0.084990025, -1.5, -4.5, 3.58499, -0.75, -4.25, 3.58499, 1.75, -3.5, 3.58499, 3, -0.75, 3.58499, 4.5, 1.75, 3.58499, 4.25, 3, 3.58499, 3.5, 4.5, 3.58499, 0.75, 4.25, 3.58499, -1.75, 3.5, 3.58499, -3, 0.75, 3.58499, -4.5, -1.75, 3.58499, -4.25, -3, 3.58499, -3.5, -4.25, 0.084990025, -0.5, -4, 0.084990025, 1.5, -3.25, 0.084990025, 2.75, -2.75, 0.084990025, -3.25, -0.5, 0.084990025, 4.25, 1.5, 0.084990025, 4, 2.75, 0.084990025, 3.25, 4.25, 0.084990025, 0.5, 4, 0.084990025, -1.5, 3.25, 0.084990025, -2.75, 0.5, 0.084990025, -4.25, -1.5, 0.084990025, -4, -20.5, 0.084990025, 1.75, -5.25, 0.084990025, 1.5, 5.25, 0.084990025, 1.5, 20.5, 0.084990025, 1.75, -19, 0.084990025, 8.25, -17.25, 0.084990025, 11.5, -14, 0.084990025, 15.25, -4.5, 0.084990025, 3.5, -8.25, 0.084990025, 19, -1.75, 0.084990025, 20.5, -1.5, 0.084990025, 5.25, -2.75, 0.084990025, 5, 13.75, 0.084990025, 15.5, 17.25, 0.084990025, 11.5, 19, 0.084990025, 8.25, 5, 0.084990025, 2.75, 1.75, 0.084990025, 20.5, 8.25, 0.084990025, 19, 3.5, 0.084990025, 4.5, 1.5, 0.084990025, 5.25)
