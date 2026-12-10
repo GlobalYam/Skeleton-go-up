@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://je7q5rgcjgc3" path="res://Assets/3D/import/Gear/Chest/chest_high_vis_vest/high_visibility_vest_var_1_BaseColor.png" id="3_7ak16"]
 [ext_resource type="Script" uid="uid://bro6yeigif0uy" path="res://Scripts/Resources/Equipment/body_shapes.gd" id="body_shapes"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jco4n"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p771y"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_p771y")
@@ -13,6 +13,7 @@ shader_parameter/albedo_texture = ExtResource("3_7ak16")
 
 [node name="high_visibility_vest" unique_id=1574899262 instance=ExtResource("1_sy4kj")]
 script = ExtResource("body_shapes")
+hide_shoulder_blades = 1.0
 
-[node name="Cylinder" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(2092803461) index="0" unique_id=1155122770]
-surface_material_override/0 = SubResource("ShaderMaterial_jco4n")
+[node name="Cylinder" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(827950901) index="0" unique_id=916190266]
+surface_material_override/0 = SubResource("ShaderMaterial_p771y")

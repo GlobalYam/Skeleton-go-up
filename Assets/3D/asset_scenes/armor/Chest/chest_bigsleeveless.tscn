@@ -247,6 +247,7 @@ bind/67/pose = Transform3D(-13.023727, 0.77704144, 99.14535, -0.05223783, 99.996
 
 [node name="BigJakt" type="Node3D" unique_id=1291181491]
 script = ExtResource("body_shapes")
+hide_shoulder_blades = 1.0
 
 [node name="chest_big_jakt_sleeveless" type="Node3D" parent="." unique_id=203041447]
 

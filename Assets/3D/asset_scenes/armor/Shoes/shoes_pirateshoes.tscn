@@ -13,7 +13,7 @@ shader_parameter/albedo_texture = ExtResource("3_f0y5g")
 
 [node name="pirateshoes" unique_id=1313682749 instance=ExtResource("1_awtuf")]
 script = ExtResource("body_shapes")
-feet_shrink = 1.0
+feet_hide = 1.0
 
-[node name="Shoes" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(1735311364) index="0" unique_id=1815270262]
+[node name="Shoes" parent="Skelly_skelly/Skeleton3D" parent_id_path=PackedInt32Array(2145177382) index="0" unique_id=1930817585]
 material_override = SubResource("ShaderMaterial_f0y5g")
