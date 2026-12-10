@@ -88,6 +88,11 @@ func die() -> void:
 	var player := get_tree().get_first_node_in_group("player") as Player
 	if player != null:
 		drop_coins(player.get_kill_coins(cash_reward))
+	spawn_death_effect()
+
+## Spawns this character's death_effect round the middle of its model, if it has one. Part of die();
+## the player's death, which drops no coins, calls it alone
+func spawn_death_effect() -> void:
 	if has_death_effect:
 		var effect := death_effect if death_effect else load(DEFAULT_DEATH_EFFECT) as PackedScene
 		var emitter := ParticleEmitter.spawn(effect, self, area_radius)
@@ -190,6 +195,14 @@ func get_visual_center() -> Vector3:
 		bounds = box if not found else bounds.merge(box)
 		found = true
 	return bounds.get_center() if found else global_position
+
+## Ends a running hit flash at once and takes its overlay off, so a dissolve (see Dissolve) starts
+## from the plain model
+func stop_flash() -> void:
+	if _flash_tween:
+		_flash_tween.kill()
+		_flash_tween = null
+	_clear_flash()
 
 func _clear_flash() -> void:
 	for mesh: GeometryInstance3D in find_children("*", "GeometryInstance3D", true, false):

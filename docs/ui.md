@@ -320,6 +320,13 @@ the stock-backed hub shop described below.
 
 ---
 
+## Death screen
+
+`Scenes/UI/death_screen.tscn` (`DeathScreen`, CanvasLayer 20), made by `PlayerDeath`
+1.2 s after death: a dark veil, "You died", "Reached floor N" and a "Back to the hub"
+button (focused, so a controller works), styled like the main menu, fading in over
+`fade_time` 0.6 s. The button's `continue_pressed` ends the run, see docs/player.md.
+
 ## Pause menu
 
 `PauseMenu` is an always-processing full-rect `Control` under `GameUI`.

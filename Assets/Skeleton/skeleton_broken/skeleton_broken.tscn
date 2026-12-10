@@ -2598,6 +2598,7 @@ points = PackedVector3Array(-12.660817, 1.334095, -101.147224, -10.81787, -2.964
 [node name="skeleton_broken" type="Node3D" unique_id=572600463]
 
 [node name="skelly_broken_parts" type="Node3D" parent="." unique_id=1636732025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.26554203)
 
 [node name="RigidBody3D32" type="RigidBody3D" parent="skelly_broken_parts" unique_id=1195174381]
 

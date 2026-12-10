@@ -121,6 +121,23 @@ low-poly edges the pushed-out copy can split, leaving small gaps in the outline.
 
 ## Character deaths
 
+### Dissolve
+
+`Dissolve.run(root, duration, edge_color, delay, skip)` (`Scripts/Rendering/dissolve.gd`)
+eats a model away in blocks with a glowing edge, and returns its tween (owned by
+`root`; add a callback to free it). The shader (`dissolve.gdshader`) draws each
+mesh's own texture and colour unshaded, like Gear_Master. One material per texture,
+colour and edge colour is shared; progress and the model's height range are instance
+uniforms. Shader exports: `block_size` 0.08 m, `edge_width` 0.1, `height_bias` 0.6
+(feet first, noisy), `alpha_cut` 0.3. The materials are swapped for good, the outline
+and any hit flash are removed (`Character.stop_flash()`). Meshes it can't copy
+(half-transparent ones, shaders without `albedo_texture`) fade with `transparency`
+instead. Used by `EnemyDeath` (`despawn_time` 1.25, `dissolve_time` 1.0,
+`dissolve_color`, all per scene) and `PlayerDeath` (items only). Meant for the
+gargoyle crumble next.
+
+### Death exports
+
 Every character (player, enemy, prop) has a **Death** group on its root,
 inherited from `Character`:
 

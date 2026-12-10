@@ -131,7 +131,7 @@ the scaled health. The big boss adds 10 more stacks, ×10 max health, ×2 body s
 | `stance` | 5.0 | Yes |
 | `crit_chance` | 0 | Yes, but 0 here means the ghost never crits |
 | `cash_reward` | 2 (scene override) | Yes |
-| `despawn_time` | 2.0 (scene override) | Yes |
+| `despawn_time` | 2.0 (scene override: lies 1 s, then dissolves 1 s) | Yes |
 | weapon `attack_size` | 4 × 6 (`ghost_unarmed.tres`) | Yes |
 | weapon `attack_distance` | 3.0 (`ghost_unarmed.tres`) | Yes |
 | weapon `attack_velocity` | 3.0 (`ghost_unarmed.tres`) | Yes |
@@ -160,7 +160,8 @@ crit chance 0, and the default 1 attack.
   also receives the `big_boss_*` scaling above.
 
 The bat uses `stance = 1.0`, the default `cash_reward = 1`, and
-`despawn_time = 1.5`. Its scene overrides the hurt state's `stun_time` to 0.15;
+`despawn_time = 1.25` (the `EnemyDeath` default: the body dissolves over the last
+`dissolve_time` = 1.0 s, see docs/effects.md). Its scene overrides the hurt state's `stun_time` to 0.15;
 the ghost uses the default 1.0. The knight, rogue, lil guy and wild card override
 the hurt state to 0.3 s, and the walking gargoyle uses 0.15 s.
 

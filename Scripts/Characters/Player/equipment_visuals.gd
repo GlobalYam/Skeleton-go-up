@@ -454,6 +454,17 @@ func _find_model_root(node: Node3D) -> Node3D:
 		current = current.get_parent() as Node3D
 	return null
 
+## The model's own meshes, such as the body: the skeleton's meshes that are not worn items. The
+## player's death hides them and puts the broken skeleton in their place
+func own_meshes() -> Array[MeshInstance3D]:
+	var meshes: Array[MeshInstance3D] = []
+	if _skeleton == null:
+		return meshes
+	for child in _skeleton.get_children():
+		if child is MeshInstance3D and not child in _live_visuals:
+			meshes.append(child as MeshInstance3D)
+	return meshes
+
 func _clear_visuals():
 	for visual in _live_visuals:
 		if is_instance_valid(visual):

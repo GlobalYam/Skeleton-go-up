@@ -269,11 +269,25 @@ or dead) and to Death on `died`, from any state.
 
 ### Death
 
-- On entry, prints, rotates the whole player transform 1.5 radians around the
-  X axis (falls over), and starts a 1.5-second respawn timer.
+- On entry, the player's death effect bursts (`Character.spawn_death_effect()`,
+  no coins), the body meshes (`EquipmentVisuals.own_meshes()`) are hidden and the
+  broken skeleton (`Assets/Skeleton/skeleton_broken/skeleton_broken.tscn`, 70
+  RigidBody3D pieces, collision layer 0) is put in their place and thrown apart
+  like a pot: each piece out from the body's middle (`burst_strength` 3.0), up
+  (`burst_lift` 3.5 × 0.6-1) and spinning (`burst_spin` 12 rad/s at most per axis).
+  It takes the body mesh's place and size: physics bodies can't be scaled, so the
+  scale goes on each piece's mesh and shape. The pieces start `start_lift` (0.1 m)
+  higher and use continuous collision so none sink into the floor, and get the
+  character outline. A dense puff hides the swap: `swap_bursts` (3) copies of
+  `swap_effect` (the death burst) in `swap_radius` (0.4 m). Worn and held items
+  dissolve (`Dissolve`, `item_dissolve_time` 0.6 s, `item_dissolve_color`). No
+  death sound yet.
 - When on the floor, zeroes velocity.
-- When the timer expires, collects every coin in the level, clears the run's items
+- After `screen_delay` (1.2 s) the death screen (`Scenes/UI/death_screen.tscn`,
+  `DeathScreen`) fades in: "You died", the floor reached and a "Back to the hub"
+  button. Pressing it collects every coin in the level, clears the run's items
   (`InventoryManager.clear_run_items()`), then calls `RunManager.end_run()`.
+  The pieces stay on the floor until the scene reloads.
 - `end_run()` saves, sets `is_run_active = false`, resets depth and floor to 1,
   and reloads the current scene. The game scene is recreated, the hub returns, the
   player loads the last save, and the run is gone.
