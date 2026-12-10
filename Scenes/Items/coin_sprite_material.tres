@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://0ljjwrp00nrr"]
+
+[ext_resource type="Shader" uid="uid://da86q744y40sh" path="res://Scripts/Rendering/coin_sprite.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://chxe7fmjt2fds" path="res://Assets/2D/Effects/coin_spritesheet.png" id="2_sheet"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/sheet = ExtResource("2_sheet")
+shader_parameter/grid = Vector2(6, 5)
+shader_parameter/padding = 1.5
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/width_pixels = 4.0
+shader_parameter/alpha_cut = 0.5

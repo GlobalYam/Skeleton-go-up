@@ -18,7 +18,8 @@ enum Trigger {
 	## Every hit the holder takes, damage from conditions such as Bleed included. other is who dealt
 	## it (for a condition, who gave it), null if unknown or gone
 	ON_HURT,
-	## Every coin the player gains: once per cash
+	## Every time the player gains cash: once per gain, however much (a coin, or every coin collected
+	## at once when leaving a room)
 	ON_CASH,
 	## Every character the holder kills, bleeds included. other is the one killed, which still has its
 	## conditions

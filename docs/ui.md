@@ -91,8 +91,9 @@ except while starting the game from the main menu.
 - It instantiates every scene in `Scripts/Effects/effect_catalog.gd` once under
   a hidden, non-processing `Node3D`, four at a time, for one frame. This covers
   the death burst, sparkles, crackle trails, crit effect, fireball, damage
-  circle, coin pickup ring, attacks, coin and pickup scenes, the loot chest, and
-  the enemy scenes that `BaseRoom` spawns.
+  circle, coin pickup ring, attacks, coin and pickup scenes, the loot chest, the
+  condition visuals, and the enemy scenes that `BaseRoom` spawns (the Big Guy too).
+- It makes the hit flash's cut-out material once (`Character.warm_flash()`).
 - It also instantiates each distinct `ItemData.model` and equipment
   `visual_profile.visual_scene`, unless `warm_item_models` is off.
 - It then unpauses, fades the overlay out over 0.25 s, and lets the game run.

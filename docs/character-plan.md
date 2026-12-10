@@ -393,7 +393,9 @@ Implemented:
   it, so the rest of the prop knows nothing about the broken scene.
 - A broken scene's direct children must be the `RigidBody3D` pieces, each with its mesh
   first and its shape second. `explode()` gives each piece a convex shape, because the
-  imported concave shapes fall through CSG floors.
+  imported concave shapes fall through CSG floors. The shapes are made once per broken scene,
+  when the first pot of that kind is ready (with the room), and shared by every pot of that kind:
+  making them on every break took about 1.5 ms a pot.
 - Pots break on any damage from any attack, including an enemy's. They have the default
   max health of 1 and sit on the Enemy layer, which attacks already hit.
 - A broken pot always pays the player its `cash_reward`, whoever broke it, and triggers

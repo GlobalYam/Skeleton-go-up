@@ -315,7 +315,7 @@ text). The condition definitions shown under them in game come from
 | Hard hat but blue | On-hurt: 5% chance to heal 10 health. |
 | Purple Knight Helmet | On-attack: Your attacks last 1 second longer. |
 | Newsboy hat | On-dash: Count down all your conditions by 0.5 seconds. |
-| Pirate hat | On-gold-gained: 20% chance per coin to slash in a random direction, dealing 5 damage. |
+| Pirate hat | On-gold-gained: 20% chance to slash in a random direction, dealing 5 damage. |
 | Childhood Joy | On-dash: Gain "Whimsy" for 5 seconds.<br>When-worn: Your dash spins you like a propeller. Your dash cooldown is 25% shorter. |
 | Sailor hat | On-dash: Gain "Rush" for 1 second. |
 | Straw hat | On-attack: Your attacks last 0.5 seconds longer. |

@@ -1,81 +1,15 @@
-[gd_scene format=4 uid="uid://bkltv0lovf63b"]
+[gd_scene format=3 uid="uid://bkltv0lovf63b"]
 
 [ext_resource type="Script" uid="uid://e16ex6ywqb14" path="res://Scripts/Items/coin_drop.gd" id="1_cpldq"]
+[ext_resource type="Material" path="res://Scenes/Items/coin_sprite_material.tres" id="2_material"]
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle.tscn" id="3_sparkle"]
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/sparkle_burst.tscn" id="4_burst"]
 [ext_resource type="PackedScene" path="res://Scenes/Dynamics/coin_pickup_ring.tscn" id="5_pickup"]
-[ext_resource type="Material" uid="uid://c2eedrwkvxhrg" path="res://Assets/3D/import/Environment/coin/Material.material" id="2_112em"]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_bipto"]
-_surfaces = [{
-"aabb": AABB(-0.0783596, -0.078359604, -0.011068584, 0.1567192, 0.15671921, 0.022137169),
-"format": 34896613377,
-"index_count": 294,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEABQAAAAIABAABAAYABwACAAQABgABAAgAAwAIAAEABgAJAAQABAAKAAcABAAJAAoABwAKAAsACwAKAAkABwAMAAIABQACAAwADQAMAAcABwALAA0ADgAFAAwADQALAA8ADQAQAAwADgAMABAADQAPABEAEQAQAA0AEgAPAAsAEQAPABIACwAJABMAEgALABMAFAATAAkABgAUAAkAFQASABMAFAAVABMAFgAUAAYAFgAVABQABgAIABYAFQAXABIAEQASABgAGAASABcAGQAXABUAGAAXABkAGQAVABYAGAAaABEAEQAaABAAGQAbABgAGAAbABoAFgAcABkAGQAcABsAFgAIABwAHQAQABoAHQAOABAAHgAaABsAHgAdABoAHwAbABwAHwAeABsAIAAcAAgAIAAfABwAAwAgAAgAIQAeAB8AIgAdAB4AIgAeACEAIwAdACIAIwAOAB0AIQAkACIAIgAlACMAIgAkACUAIQAmACQAJQAkACYAIQAfACcAJwAfACAAJwAmACEAJwAgACgAKAAgAAMAJwApACYAKAApACcAJQAmACoAJgApACsAKAArACkAJgArACoAKAAsACsAKwAtACoALQAlACoAKwAsAC0AKAAuACwAKAADAC4ALQAsAC4AAwAvAC4ALQAuAC8ALwADAAAALQAwACUAIwAlADAAMQAtAC8ALwAAADEAMQAAAAUAMgAtADEAMgAwAC0AMQAFADIAIwAwADIAMgAFAA4AMgAOACMA"),
-"name": "Material",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 51,
-"vertex_data": PackedByteArray("/3///wAAAACB2oHa/v8AAP9//////wAAgdqB2gAAAAD/f9nn/v8AAH0lgdoAAAAAbsluyf7/AACQNm7J/v8AAP///3///wAA/3/Z5xHFAACQNm7JEcUAACUY/38RxQAAfSWB2v7/AAAlGP9///8AAAAA/38AAAAAkDaQNhHFAAAAAP9///8AAJA2kDb+/wAA/38lGBHFAAD/f/9/EcUAAG7JbskRxQAA2ef/fxHFAADZ5/9///8AAG7JkDYRxQAA/38lGP7/AABuyZA2/v8AAH0lfSX+/wAA/38AAP7/AACB2n0l/v8AAH0lfSUAAAAA/38AAAAAAACB2n0lAAAAAP///38AAAAA/38lGAAAAACQNpA2AAAAACUY/38AAAAAkDaQNu06AAAlGP9/7ToAAP9/JRjtOgAAbsmQNgAAAADZ5/9/AAAAAG7JkDbtOgAA/3//f+06AADZ5/9/7ToAAG7JbsntOgAA/3/Z5+06AABuyW7JAAAAAKSAlecAAAAAkDZuye06AAD/f9nnAAAAAJA2bskAAAAA")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_q6qev"]
-resource_name = "coin_Cylinder"
-_surfaces = [{
-"aabb": AABB(-0.0783596, -0.078359604, -0.011068584, 0.1567192, 0.15671921, 0.022137169),
-"attribute_data": PackedByteArray("FKviHe6UQlLulOIdFKtCUhSrQlLulP+C7pRCUhSr/4IUq/+C7pT/s+6U/4IUq/+zFKv/s+6UOu3ulP+zFKs67U/raRQb1sNPG9ZpFE/rw09P68NPG9YPhBvWw09P6w+ENbr/gqy//7M1uv+zrL//gk/rD4Qb1iO4G9YPhE/rI7hP6yO4G9YL7RvWI7hP6wvtA8gPhKnCw08DyMNPqcIPhBSrQlI1uuIdNbpCUjW6/4IUq+IdNbriHRSr/4I1uv+zFKv/szW6Ou0UqzrtNIbiHe6UQlI0hkJS7pTiHe6U/4I0hv+C7pT/szSG/7PulDrtNIY67cn5w09P62kUyflpFE/rw0/J+Q+ET+sPhMn5I7hP6yO4yfkL7U/rC+0DyGkUG9bDTwPIw08b1mkUG9YPhAPID4Qb1iO4A8gjuBvWC+0DyAvtRGz+E6g/x0CoP5EB3n7HQHMAx0DgEisUqD/8f3FsYm0NE49t5z8FgR1/OsDnPzrAgGxwk+c/cP+ybNPssgA6wB0ToZNOEwXtyfkPhAX/I7jJ+SO4Bf8PhDSG/7OcgP+CNIb/gpyA/7MDyCO4qcIPhAPID4SpwiO4Nbr/s6y/Ou01ujrtrL//s8n5I7gF/wvtyfkL7QX/I7g0hjrtnID/szSG/7OcgDrtNbriHay/4h01uuIdNbpCUqy/QlIDyAvtqcIjuAPII7ipwgvtyflpFAX/w0/J+cNPBf9pFDSGQlKcgOIdNIbiHZyAQlIDyMNPqcJpFAPIaRSpwsNPyfnDTwX/D4TJ+Q+EBf/DTzSG/4KcgEJSNIZCUpyA/4I1uv+CrL9CUqy//4I1ukJS"),
-"format": 34896613399,
-"index_count": 294,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUAKAApACoAKwAoACoAKQAoACwAKQAsAC0AKwAuACgALwAuACsALwAwAC4AMQAwAC8AMQAyADAAMwA0ADUAMwA2ADQANQA0ADcANQA3ADgAOAA3ADkAOAA5ADoAOgA5ADsAOgA7ADwAPQA+AD8APQBAAD4AQQBAAD0AQQBCAEAAQwBCAEEAQwBEAEIARQBEAEMARQBGAEQARwBIAEkARwBKAEgASQBIAEsASQBLAEwATABLAE0ATABNAE4ATgBNAE8ATgBPAFAAUQBSAFMAUQBUAFIAVQBTAFIAVQBWAFMAVABXAFIAVwBVAFIAVABYAFcAVwBZAFUAWgBbAFwAWgBdAFsAWwBeAFwAWwBfAF4AYABaAFwAXgBgAFwAYABhAFoAXgBiAGAAYwBkAGUAYwBmAGQAZwBoAGkAZwBqAGgAawBsAG0AawBuAGwAbwBwAHEAbwByAHAAcwB0AHUAcwB2AHQAdwB4AHkAdwB6AHgAewB8AH0AfAB+AH0AfAB/AH4AgACBAIIAgACDAIEAhACFAIYAhACHAIUAiACJAIoAiACLAIkAjACNAI4AjACPAI0AkACRAJIAkACTAJEAlACVAJYAlACXAJUAmACZAJoAmACbAJkA"),
-"material": ExtResource("2_112em"),
-"name": "Material",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 156,
-"vertex_data": PackedByteArray("/3///wAAyMyB2oHa/v/IzP9//////8jMgdqB2gAAyMyB2oHaAACMwf///3///4zBgdqB2v7/jMH///9/AACMwf///38AAIzBgdp9Jf7/jMH///9///+MwYHafSUAAIzBgdp9JQAAyMz/fwAA/v/IzIHafSX+/8jM/38AAAAAyMz/fwAAAAAZ330lfSX+/xnf/38AAP7/Gd99JX0lAAAZ330lfSUAALj0AAD/f///uPR9JX0l/v+49AAA/38AALj02ef/fwAAjMFuyZA27TqMwW7JkDYAAIzB2ef/f+06jMEAAP9/AAC49H0lgdr+/7j0AAD/f///uPR9JYHaAAC49H0lgdoAABnf/3//////Gd99JYHa/v8Z3/9///8AABnfJRj/f///uPSQNpA2EcW49JA2kDb+/7j0JRj/fxHFuPSB2oHaAAD//6SAlecAAP//bsluyQAA///Z5/9/AAD///9///8AAP///3/Z5wAAAAD///9/AAD//27JkDYAAP//gdp9JQAA////fyUYAAD///9/AAAAAP///3/Z5/7/QbyB2oHa/v8Zo27Jbsn+/yie/3///////7////9///8Zg9nn/3///9aBgdp9Jf7/5ZxuyZA2/v/Wof9/AAD+/6G5/38lGP7//7+QNpA2AAD///9/AAAAAP///38lGAAA//99JX0lAAD//yUY/38AAP//AAD/fwAA//+QNm7JAAD//30lgdoAAP///3/Z5wAA////f///AAD///9/JRj+/73DfSV9Jf7/5dyQNpA2/v/W4f9/AAD+//+/AAD/f///5fwlGP9///8o/n0lgdr+/xnjkDZuyf7/KN7/f/////9cxv9/2ef+//+/bsluyRHFCYD/f/9/EcUAgP9/2ecRxQ+A2ef/fxHFBIAlGP9/EcUKgJA2bskRxSKA/38lGBHFCoBuyZA2EcUigJA2kDYRxSKA/3/Z5+06//8lGP9/7Tr///9//3/tOv//kDZuye06////fyUY7Tr//5A2kDbtOv//2ef/f+06//9uyW7J7Tr//27JkDbtOv//JRj/fwAAuPSQNm7J7Tq49JA2bskAALj0JRj/f+06uPRuyZA2/v+Mwdnn/38RxYzB2ef/f///jMFuyZA2EcWMwZA2bsn+/7j0JRj/fxHFuPQlGP9///+49JA2bskRxbj0bsmQNgAAyMz/fyUY7TrIzP9/JRgAAMjMbsmQNu06yMyQNm7JAAAZ3/9/2eftOhnf/3/Z5wAAGd+QNm7J7ToZ3/9/JRj+/8jMbsmQNhHFyMxuyZA2/v/IzP9/JRgRxcjM/3/Z5wAANjP/f9nn7TpazqSAlecAAHnObsluyQAA5MxuyW7J7TrIzP9/2ef+/xnfkDZuyRHFGd+QNm7J/v8Z3/9/2ecRxRnf/38lGAAAGd+QNpA27ToZ35A2kDYAABnf/38lGO06Gd9uyW7J/v/IzP9/2ecRxcjM/3/Z5/7/yMxuyW7JEcXIzJA2kDb+/xnf/38lGBHFGd//fyUY/v8Z35A2kDYRxRnfkDaQNgAAuPQlGP9/7Tq49CUY/38AALj0kDaQNu06uPTZ5/9///+MwW7JbskRxYzBbsluyf7/jMHZ5/9/EcWMwdnn/38AAIzBbsluye06jMHZ5/9/7TqMwW7JbskAAIzBNcmbJDXJmyQ1yZskNcmbJG2kNhJtpDYSbaQ2Em2kNhLIbW0kyG1tJMhtbSTIbW0kZFs2SWRbNklkWzZJZFs2SQZQ8V8GUPFfBlDxXwZQ8V/JRWt0yUVrdMlFa3TJRWt0NpKR2zaSkds2kpHbNpKR22r0NTpq9DU6avQ1Omr0NTrx3/gv8d/4L/Hf+C/x3/gvNbqTizW6k4s1upOLNbqTi2haaNooQijCglqB2it9K/3XwNdA3EDcwLGETfvHozfcTKiy1w698ML/v/+/////////////////////////////f/9//3//f/9//3//f/9//3//f9TYKqcBxfy6/7//v2jdlqIr/dOCTftNezfcN1yy17JX8MLwQv8//7//f/9//3//f/9//3//f/9//3//f////////////////////////////3//f/9//3//f/9//3//f/9//3//f/9//3//f/9//3//f/9/63/q/+t/6v//f///w3/C/+t/6v/Cf8L/63/q/8J/wv/Df8L/lAvJxZQLycWUC8nFlAvJxTaSkds2kpHbNpKR2zaSkduUC8nFlAvJxZQLycWUC8nFmqTItpqkyLaapMi2mqTItg0gBtANIAbQDSAG0A0gBtCapMi2mqTItpqkyLaapMi2yTZj25c35d2mNxXe1zaS28k2Y9sNIAbQDSAG0A0gBtANIAbQ+K8NoPivDaD4rw2g+K8NoMk2Y9vJNmPbyTZj28k2Y9v4rw2g+K8NoPivDaD4rw2gNbqTizW6k4s1upOLNbqTi5FbyO2RW8jtkVvI7ZFbyO2RW8jtkVvI7ZFbyO2RW8jt")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_bipto")
+[sub_resource type="QuadMesh" id="QuadMesh_coin"]
+size = Vector2(0.6336, 0.6336)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ajwad"]
-
-[sub_resource type="Animation" id="Animation_cpldq"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, -3.1415925, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_112em"]
-resource_name = "rotate_coin"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MeshInstance3D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, -3.1415925, 0), Vector3(0, 3.1415927, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_m1ghw"]
-_data = {
-&"RESET": SubResource("Animation_cpldq"),
-&"rotate_coin": SubResource("Animation_112em")
-}
 
 [node name="CoinDrop" type="Area3D" unique_id=10927494]
 collision_layer = 0
@@ -85,13 +19,11 @@ sparkle = ExtResource("3_sparkle")
 drop_burst = ExtResource("4_burst")
 pickup_ring = ExtResource("5_pickup")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1555143667]
-transform = Transform3D(-2.46, 0, -3.714497e-07, 0, 2.46, 0, 3.714497e-07, 0, -2.46, 0, 0, 0)
-mesh = SubResource("ArrayMesh_q6qev")
+[node name="Sprite" type="MeshInstance3D" parent="." unique_id=1555143667]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_coin")
+surface_material_override/0 = ExtResource("2_material")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=370484869]
 transform = Transform3D(0.425, 0, 0, 0, 0.425, 0, 0, 0, 0.425, 0, 0, 0)
 shape = SubResource("SphereShape3D_ajwad")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1772840188]
-libraries/ = SubResource("AnimationLibrary_m1ghw")

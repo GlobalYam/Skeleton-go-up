@@ -24,6 +24,8 @@ const SHADER := preload("res://Scripts/Rendering/character_outline.gdshader")
 ## For meshes that cut holes by alpha (see cutout_of). Every other mesh keeps the plain SHADER
 const CUTOUT_SHADER := preload("res://Scripts/Rendering/character_outline_cutout.gdshader")
 const OUTLINED := &"character_outline"
+## The dropped coins' material draws its own outline (coin_sprite.gdshader); its width follows this one
+const COIN_MATERIAL := preload("res://Scenes/Items/coin_sprite_material.tres")
 
 ## Alpha below this is cut away on meshes that cut holes by alpha (Gear_Master.gdshader uses 0.3)
 const DEFAULT_ALPHA_CUT := 0.3
@@ -90,6 +92,7 @@ static func _all_materials() -> Array:
 func _ready() -> void:
 	for material in _all_materials():
 		material.set_shader_parameter(&"outline_color", color)
+	COIN_MATERIAL.set_shader_parameter(&"outline_color", color)
 	enabled = SettingsManager.outlines
 	SettingsManager.outlines_changed.connect(func(on: bool) -> void: enabled = on)
 	get_tree().node_added.connect(_on_node_added)
@@ -102,6 +105,7 @@ func _process(_delta: float) -> void:
 	var width_pixels := float(width) * _block_pixels()
 	for material in _all_materials():
 		material.set_shader_parameter(&"width_pixels", width_pixels)
+	COIN_MATERIAL.set_shader_parameter(&"width_pixels", width_pixels if _active else 0.0)
 
 ## One pixelate block in screen pixels, as PixelateEffect works it out
 func _block_pixels() -> float:
