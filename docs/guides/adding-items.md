@@ -216,9 +216,9 @@ strips its `uid`s.
 The UI never needs a hand-made icon for an item with a `model`.
 `ItemRender.icon_for(data)` renders the model once (3/4 view, see-through
 background, 128×128) and caches the picture; equipment slots, the tooltip, the
-shop and the equipment list use it. The chest's reward cards and the
-weapon rack show the model turning slowly instead (`ItemSpinView`, and the card's
-own view). Headless runs do not render, so they show `icon`.
+shop and the equipment list use it. The chest's reward cards, and the weapon rack
+built from them, show the model turning slowly instead (the card's own view).
+Headless runs do not render, so they show `icon`.
 
 ### EquipmentData only
 

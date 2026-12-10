@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsnbxikxi83cg" path="res://Scripts/UI/pause_menu.gd" id="1_rrvs5"]
 [ext_resource type="FontFile" uid="uid://dc7sqxlok3u2k" path="res://addons/phantom_camera/fonts/editundo.ttf" id="2_8rf44"]
+[ext_resource type="Theme" uid="uid://chl2y11cao8pg" path="res://Assets/2D/UI/inventory_theme.tres" id="3_oykix"]
 [ext_resource type="PackedScene" uid="uid://dji6d3lf3usvk" path="res://Scenes/UI/settings_panel.tscn" id="3_r2i2h"]
 
 [node name="PauseMenu" type="Control" unique_id=1896897455]
@@ -14,6 +15,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_rrvs5")
+
+[node name="Panel" type="Panel" parent="." unique_id=1908379556]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="PauseMenuContainer" type="MarginContainer" parent="." unique_id=1330019618]
 unique_name_in_owner = true
@@ -89,24 +99,27 @@ theme_override_font_sizes/font_size = 36
 text = "Quit"
 flat = true
 
-[node name="QuitWarning" type="Panel" parent="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton" unique_id=1076260302]
+[node name="QuitWarning" type="Panel" parent="PauseMenuContainer" unique_id=1076260302]
 unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(150, 100)
-layout_mode = 0
-offset_top = -469.0
-offset_right = 150.0
-offset_bottom = -369.0
+z_index = 3
+custom_minimum_size = Vector2(150, 150)
+custom_maximum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_oykix")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton/QuitWarning" unique_id=24523929]
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenuContainer/QuitWarning" unique_id=24523929]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
 
-[node name="WarningLabel" type="RichTextLabel" parent="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton/QuitWarning/VBoxContainer" unique_id=1121356941]
+[node name="WarningLabel" type="RichTextLabel" parent="PauseMenuContainer/QuitWarning/VBoxContainer" unique_id=1121356941]
 layout_mode = 2
 bbcode_enabled = true
 text = "Are you sure you want to quit?
@@ -114,34 +127,28 @@ text = "Are you sure you want to quit?
 fit_content = true
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton/QuitWarning/VBoxContainer" unique_id=794144728]
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenuContainer/QuitWarning/VBoxContainer" unique_id=794144728]
 layout_mode = 2
 alignment = 1
 
-[node name="WarningReturnButton" type="Button" parent="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton/QuitWarning/VBoxContainer/HBoxContainer" unique_id=2033291003]
+[node name="WarningReturnButton" type="Button" parent="PauseMenuContainer/QuitWarning/VBoxContainer/HBoxContainer" unique_id=2033291003]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Go Back"
 
-[node name="WarningQuitButton" type="Button" parent="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton/QuitWarning/VBoxContainer/HBoxContainer" unique_id=1921473581]
+[node name="WarningQuitButton" type="Button" parent="PauseMenuContainer/QuitWarning/VBoxContainer/HBoxContainer" unique_id=1921473581]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
 
-[node name="Panel" type="Panel" parent="." unique_id=1908379556]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
 [node name="SettingsPanel" parent="." unique_id=1379839250 instance=ExtResource("3_r2i2h")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/AbandonButton" to="." method="_on_abandon_button_pressed"]
 [connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
-[connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton/QuitWarning/VBoxContainer/HBoxContainer/WarningReturnButton" to="." method="_on_warning_return_button_pressed"]
-[connection signal="pressed" from="PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton/QuitWarning/VBoxContainer/HBoxContainer/WarningQuitButton" to="." method="_on_warning_quit_button_pressed"]
+[connection signal="pressed" from="PauseMenuContainer/QuitWarning/VBoxContainer/HBoxContainer/WarningReturnButton" to="." method="_on_warning_return_button_pressed"]
+[connection signal="pressed" from="PauseMenuContainer/QuitWarning/VBoxContainer/HBoxContainer/WarningQuitButton" to="." method="_on_warning_quit_button_pressed"]

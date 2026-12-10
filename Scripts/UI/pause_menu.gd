@@ -19,16 +19,34 @@ signal resume_requested
 @onready var quit_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/QuitButton
 ## Only shown during a run
 @onready var abandon_button: Button = $PauseMenuContainer/HBoxContainer/VBoxContainer/ButtonContainer/AbandonButton
+@onready var warning_return_button: Button = %WarningReturnButton
+@onready var warning_quit_button: Button = %WarningQuitButton
 func _ready() -> void:
 	hide()
 	settings_panel.connect("closed", _on_settings_closed)
 	quit_warning.hide()
 	settings_panel.hide()
 	button_container.show()
+	_configure_warning_focus()
 	InputManager.device_changed.connect(_on_device_changed)
 	# Do not cancel the game-start loading screen's pause. It unpauses when it is done.
 	if not LoadingScreen.is_loading():
 		get_tree().paused = false
+
+## The hidden pause buttons are still spaced around the warning, so automatic focus search can
+## pick one and drop the focus. Give every direction an explicit target inside the warning.
+func _configure_warning_focus() -> void:
+	var to_quit := warning_return_button.get_path_to(warning_quit_button)
+	var to_return := warning_quit_button.get_path_to(warning_return_button)
+	var self_path := NodePath(".")
+	warning_return_button.focus_neighbor_left = self_path
+	warning_return_button.focus_neighbor_top = self_path
+	warning_return_button.focus_neighbor_right = to_quit
+	warning_return_button.focus_neighbor_bottom = to_quit
+	warning_quit_button.focus_neighbor_right = self_path
+	warning_quit_button.focus_neighbor_bottom = self_path
+	warning_quit_button.focus_neighbor_left = to_return
+	warning_quit_button.focus_neighbor_top = to_return
 
 ## Shows the menu. Only GameUI calls this; it also sets the tree's pause and the HUD
 func open() -> void:
@@ -67,9 +85,24 @@ func _focus_resume_if_controller() -> void:
 		resume_button.grab_focus()
 
 func _on_device_changed(_device: int) -> void:
-	if visible and InputManager.using_controller and not settings_panel.is_open() \
-			and get_viewport().gui_get_focus_owner() == null:
+	if not visible or settings_panel.is_open() or not InputManager.using_controller:
+		return
+	# A warning replaces the normal buttons, so focus must move into it even when the
+	# warning was opened with the mouse and the controller was picked up afterwards
+	if quit_warning.visible:
+		_focus_quit_warning.call_deferred()
+	elif get_viewport().gui_get_focus_owner() == null:
 		resume_button.grab_focus.call_deferred()
+
+## Puts controller focus on the warning's safe first button. Also runs when the warning opens
+## without a controller in hand, so switching to one later still works.
+func _focus_quit_warning() -> void:
+	if not visible or not quit_warning.visible:
+		return
+	if warning_return_button.disabled:
+		warning_quit_button.grab_focus()
+	else:
+		warning_return_button.grab_focus()
 
 func _on_resume_button_pressed() -> void:
 	resume_requested.emit()
@@ -116,6 +149,8 @@ func _on_warning_return_button_pressed() -> void:
 	button_container.show()
 	quit_warning.hide()
 	_hide_quit_warning()
+	if InputManager.using_controller:
+		quit_button.grab_focus.call_deferred()
 
 
 func _on_warning_quit_button_pressed() -> void:
@@ -132,15 +167,14 @@ func _show_quit_warning() -> void:
 	for button: Button in [resume_button, settings_button, abandon_button, quit_button]:
 		button.self_modulate.a = 0.0
 		button.disabled = true
+		button.focus_mode = Control.FOCUS_NONE
 	quit_warning.show()
 	quit_warning.global_position = button_container.global_position + (button_container.size - quit_warning.size) / 2.0
-	if InputManager.using_controller:
-		var go_back := quit_warning.find_child("WarningReturnButton") as Button
-		if go_back != null:
-			go_back.grab_focus.call_deferred()
+	_focus_quit_warning.call_deferred()
 
 func _hide_quit_warning() -> void:
 	for button: Button in [resume_button, settings_button, abandon_button, quit_button]:
 		button.self_modulate.a = 1.0
 		button.disabled = false
+		button.focus_mode = Control.FOCUS_ALL
 	quit_warning.hide()

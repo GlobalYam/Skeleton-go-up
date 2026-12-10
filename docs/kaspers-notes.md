@@ -179,8 +179,8 @@ There is no character colour flash. See
 The current inventory shows the selected item's name, model, description, and
 stat bonuses directly in `EquipmentPanel`; it does not attach an `ItemTooltip` to
 slots. `ItemTooltip` is now used inside `ItemComparisonView`, which appears in the
-shop, weapon rack, and interaction prompt. The chest reward cards use their own
-equipped-difference box.
+shop and interaction prompt. The chest reward cards, and the weapon rack built
+from them, use their own equipped-difference box.
 
 Those comparison tooltips show the item name, slot/stack, icon, description,
 non-zero effective stats, and hints. `show_for()` accepts a `delta` context, but

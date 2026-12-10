@@ -13,6 +13,8 @@ var item: InventoryItem
 
 @onready var button: Button = %Button
 @onready var hover_highlight: ColorRect = %HoverHighlight
+@onready var border: NinePatchRect = $Border
+@onready var description_background: ColorRect = $VBoxContainer/DescriptionBox/ColorRect
 @onready var sub_viewport: SubViewport = %SubViewport
 @onready var pivot: Node3D = %Pivot
 @onready var large_pivot: Node3D = %LargePivot
@@ -21,6 +23,8 @@ var item: InventoryItem
 @onready var flavor_text: RichTextLabel = %FlavorText
 @onready var equipped_name: Label = %EquippedName
 @onready var equipped_effect: RichTextLabel = %EquippedEffect
+@onready var action_row: Control = %ActionRow
+@onready var action_label: Label = %ActionLabel
 @onready var rarity_stars: TextureRect = %RarityStars
 
 
@@ -36,6 +40,7 @@ func setup(new_item: InventoryItem, index: int) -> void:
 	visible = true
 	button.disabled = false
 	hover_highlight.visible = false
+	set_action("")
 	
 	if item == null or item.data == null:
 		clear()
@@ -49,6 +54,32 @@ func setup(new_item: InventoryItem, index: int) -> void:
 		rarity_stars.visible = false
 	_set_model(item)
 
+## The extra line at the bottom of a card for the caller's action, such as "EQUIP" or
+## "UNLOCK: 25 CASH". Chest cards leave it empty and it stays hidden. tint colors the text, so a
+## weapon the player cannot afford can be drawn in red
+func set_action(text: String, tint: Color = Color(0.12, 0.12, 0.12, 1)) -> void:
+	action_label.text = text
+	action_label.add_theme_color_override("font_color", tint)
+	action_row.visible = not text.is_empty()
+
+## The chest cards are light with dark text. The weapon rack sits on a dark panel, so its cards
+## use a dark border and panel with light text instead.
+func set_light_text(enabled: bool) -> void:
+	var text := Color(0.95, 0.94, 0.9, 1) if enabled else Color(0.1584723, 0.15847233, 0.1584723, 1)
+	if enabled:
+		item_name.add_theme_color_override("font_color", text)
+	else:
+		item_name.remove_theme_color_override("font_color")
+	item_name.modulate = Color.WHITE if enabled else Color(0.12225223, 0.12225223, 0.12225223, 1)
+	for label in [item_effect, equipped_effect, flavor_text]:
+		(label as RichTextLabel).add_theme_color_override("default_color", text)
+	equipped_name.add_theme_color_override("font_color", text)
+	border.modulate = Color(0.38, 0.38, 0.38, 1) if enabled else Color.WHITE
+	description_background.color = Color(0.11, 0.12, 0.15, 1) if enabled \
+		else Color(0.6156863, 0.6156863, 0.6156863, 1)
+	action_row.color = Color(0.2, 0.21, 0.24, 1) if enabled \
+		else Color(0.6156863, 0.6156863, 0.6156863, 1)
+
 func clear():
 	item = null
 	visible = false
@@ -59,6 +90,7 @@ func clear():
 	flavor_text.text = ""
 	equipped_name.text = ""
 	equipped_effect.text = ""
+	set_action("")
 	_clear_pivot()
 
 func set_focused(value: bool) -> void:

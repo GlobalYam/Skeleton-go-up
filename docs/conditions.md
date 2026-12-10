@@ -208,9 +208,10 @@ The definition is not written in the item. It comes from the condition's file:
   coloured with its file's `text_color` and made a link. `ConditionHover`
   (`Scripts/UI/condition_hover.gd`, `ConditionHover.attach(label)`) shows the definition in a small
   panel by the mouse while it is over the name. Used where the text stays still under the mouse:
-  the inventory's equipment panel (effects above the stat bonuses) and the chest's reward cards.
+  the inventory's equipment panel (effects above the stat bonuses), the chest's reward cards, and
+  the weapon rack that reuses them.
 - `ConditionText.with_definitions()`: adds one `[Soaked: ...]` line per condition under the text.
-  Still used by the item tooltip and the weapon rack, which follow the cursor or are not hovered.
+  Still used by the item tooltip, which follows the cursor.
 
 Condition colours (`text_color`, Look group): Allure pink, Bleed dark red, Chaos violet, Curse
 purple, Frost ice blue, Heat orange, Keen and Crit-cultivation amber, Rapid and Rush yellow,

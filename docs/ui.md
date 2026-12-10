@@ -29,7 +29,7 @@ and save behaviour are in [Save and stats](save-and-stats.md).
 | `Scenes/UI/reward_card.tscn` | `reward_card.gd` | inherits Always | One reward card, model preview, and equipped comparison |
 | `Scenes/UI/shop_panel.tscn` | `shop_panel.gd` | inherits Always | Hub stock, purchases, cash, and item comparison |
 | `Scenes/UI/ring_shop_panel.tscn` | `ring_shop_panel.gd` | inherits Always | Hub ring purchases, upgrades, and loadout |
-| `Scenes/UI/weapon_rack_panel.tscn` | `weapon_rack_panel.gd` | inherits Always | Hub weapon unlocks and loadout |
+| `Scenes/UI/weapon_rack_panel.tscn` | `weapon_rack_panel.gd` | inherits Always | Hub weapon unlocks and loadout, as paged reward cards |
 | `Scenes/UI/interaction_prompt.tscn` | HUD child (`interaction_prompt.gd`) | inherits Always | Contextual action text, key hint, and item comparison |
 | `Scenes/Utility/debug_ui.tscn` | `debug_ui.gd` | autoload | Hidden log overlay and debug keys |
 | `Scenes/Components/interact_component.tscn` | `interact_component.gd` | default | Interactable area |
@@ -289,17 +289,16 @@ occupied/grey empty/gold drag-hover styling belong to the unused
 ### Tooltip
 
 `ItemTooltip` is no longer attached to inventory slots. It is instanced inside
-`ItemComparisonView`, which is used by the shop, the weapon rack, and the
-interaction prompt. The reward cards use their own equipped-difference box
-instead.
+`ItemComparisonView`, which is used by the shop and the interaction prompt. The
+reward cards, and the weapon rack that reuses them, use their own
+equipped-difference box instead.
 
 - It shows the item name, slot and `xN` stack, icon, the item's effects with the
   definitions of the conditions they name (`ConditionText`), the flavour description
   (not when `compact`), every non-zero effective stat, and action hints when the
   caller enables them. The text wraps at `TEXT_WIDTH` (340, compact 260) and the
   tooltip shrinks to it a frame after showing, once the text has measured itself.
-  Compact tooltips include the effects, so the pickup pop-up grows with long texts. The
-  weapon rack therefore leaves its own `EffectsLabel` empty and shows only the flavour line.
+  Compact tooltips include the effects, so the pickup pop-up grows with long texts.
 - `show_for(item, context)` supports `compact`, `follow_cursor`, `show_hints`,
   `from_equipment`, `backpack_enabled`, and `delta`. `_build_stats()` still
   ignores `delta`; the comparison view instead shows the candidate and equipped
@@ -313,9 +312,10 @@ instead.
 - The roll-range line (`_build_roll_line()`) is present but commented out. The
   actual rolled values are shown as stats, not as a min–max range.
 
-Invalid items hide the tooltip. The comparison previews in the shop, weapon
-rack, and interaction prompt are implemented through `ItemComparisonView`; the
-reward card has its own equipped-difference box. See
+Invalid items hide the tooltip. The comparison previews in the shop and
+interaction prompt are implemented through `ItemComparisonView`; the reward
+cards, and the weapon rack built from them, have their own equipped-difference
+box. See
 [NP-034](known-problems.md#np-034-some-stats-are-missing-or-misformatted-in-the-ui).
 
 ---
@@ -395,11 +395,14 @@ when the panel closes. There is no key-rebinding UI. The pixel-filter gap is
 | Warning → **Quit** | `RunManager.abandon_run()`, unpause, change to main menu, **no save** |
 
 `abandon_run()` resets the run like `end_run()` but does not save, does not count a
-cleared boss and does not reload the scene. The warning (`QuitWarning`) is a child of
-`QuitButton` inside `ButtonContainer`, so hiding the container would hide it too: the
-warning instead hides the three buttons' drawing (`self_modulate`), disables them, and
-is placed where they are. The old commented-out check in `_on_quit_button_pressed()` is
-kept as it was ([NP-004](known-problems.md#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), fixed 2026-12-02).
+cleared boss and does not reload the scene. The warning (`QuitWarning`) sits above the
+normal pause content, so it hides the three buttons' drawing (`self_modulate`), disables
+them and removes them from the focus chain instead of hiding their container. It always
+focuses **Go Back** when it opens, every direction has an explicit focus neighbor inside
+the two warning buttons, and picking up a controller while it is open moves focus back
+into the warning, so its buttons work with either device. The old commented-out check in
+`_on_quit_button_pressed()` is kept as it was
+([NP-004](known-problems.md#np-004-quit-to-menu-during-a-run-leaves-runmanager-active), fixed 2026-12-02).
 
 The main menu is loaded by a path string rather than an exported
 `PackedScene`. A static reference would create
@@ -427,6 +430,9 @@ Rules:
 - **Pause and HUD are set, never flipped.** `GameUI._apply()` runs after every change: the
   tree is paused while a panel or the pause menu is open, and the HUD hides only under the
   pause menu (panels keep it visible). The loading screen owns the pause while it loads.
+- **Panels draw above the HUD.** The modal instances in `game_ui.tscn` use `z_index = 1000`,
+  because the HUD's health bone and crosshair use z-indexes 500 and 600 and would otherwise
+  show through an open panel.
 - **No UI while loading or fading.** Esc, B, Start and Tab are ignored while
   `LoadingScreen.is_loading()` or `TransitionScreen.is_fading()`. Before, Esc during the
   game-start load opened the pause menu under the loading screen and unpaused the load.
@@ -476,7 +482,12 @@ not currently produce a `SHOP` room.
 The hub also has a ring shop (`RingShopPanel`) and a weapon rack
 (`WeaponRackPanel`). The ring shop buys and upgrades the five rings in
 `Resources/Rings/`, and equips them in five slots. The weapon rack unlocks
-weapons for later use. All three hub panels save their changes. See
+weapons for later use. It uses the chest's `RewardCard`s, three per page, with
+`<`/`>` buttons (and the inventory's shoulder/bracket actions) paging through
+the rack; each card has an **EQUIPPED**, **EQUIP**, or **UNLOCK: N CASH** line,
+and a **Put away** button empties the main hand. The rack cards switch to a dark
+card and light text to match its dark panel, while chest cards stay light with
+dark text. All three hub panels save their changes. See
 [NP-025](known-problems.md#np-025-there-is-no-run-shop-room-or-selling). The
 item shop still creates stock items without per-instance rolls; see
 [NP-059](known-problems.md#np-059-the-shop-does-not-roll-item-stats).

@@ -92,8 +92,13 @@ wielder's `crit_multi` on a crit (1.5 by default), so neither `attack` nor
 Weapons are got at the hub's **weapon rack**, behind the training dummy next to
 the weapons on the wall (`Scenes/Characters/NPC/weapon_rack.tscn`,
 `WeaponRack`, an invisible interact area; the wall weapons are its look).
-Interacting opens `WeaponRackPanel` (`Scenes/UI/weapon_rack_panel.tscn`, the shop
-panel's layout with its own script) through `GameUI.show_weapon_rack()`.
+Interacting opens `WeaponRackPanel` (`Scenes/UI/weapon_rack_panel.tscn`, the chest's
+card layout with its own script) through `GameUI.show_weapon_rack()`. The panel
+shows three `RewardCard`s per page, like a chest, with `<`/`>` buttons (and the
+inventory's shoulder/bracket actions) paging through the rack. Each card shows the
+weapon and an action line: **EQUIPPED**, **EQUIP**, or **UNLOCK: N CASH**. The
+rack's cards use a dark card style with light text, unlike the light chest cards.
+A **Put away** button below the cards empties the main hand.
 
 - The weapons and their unlock prices are a `ShopStock`,
   `Resources/Shop/hub_weapon_rack.tres`: Sword, Mace, Dagger, Halberd, Ghetto
@@ -600,8 +605,8 @@ bottom to top, in pickup order (decided 2026-12-01).
   with its picture. With two or more hats, `<` and `>` appear either side of Drop and
   step up and down the stack, wrapping round (down from the bottom hat gives the top
   one); the title shows the position, such as `Head 2/5`. Drop drops the hat shown.
-  Every card shows the selected item turning slowly: an `ItemSpinView` (the weapon rack's
-  turning view) is added in code and fills the `ItemPicture` box, so the box's size and
+  Every card shows the selected item turning slowly: an `ItemSpinView` is added in code
+  and fills the `ItemPicture` box, so the box's size and
   place are set in the scene.
 - `get_equipped_items()` lists every hat, so each one's strategies apply, added in
   pickup order. Duplicates multiply their effects; that is intended (endless runs).

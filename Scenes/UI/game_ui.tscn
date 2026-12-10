@@ -26,6 +26,7 @@ layout_mode = 1
 
 [node name="Inventory" parent="." unique_id=597611527 instance=ExtResource("3_plf53")]
 visible = false
+z_index = 1000
 layout_mode = 1
 
 [node name="DialogueBox" type="VBoxContainer" parent="." unique_id=882484694]
@@ -76,20 +77,25 @@ one_shot = true
 
 [node name="PauseMenu" parent="." unique_id=1896897455 instance=ExtResource("4_6w80a")]
 visible = false
+z_index = 1000
 layout_mode = 1
 
 [node name="ShopPanel" parent="." unique_id=1265800559 instance=ExtResource("7_shop")]
 visible = false
+z_index = 1000
 layout_mode = 1
 
 [node name="RingShopPanel" parent="." unique_id=1844276950 instance=ExtResource("8_rings")]
+z_index = 1000
 layout_mode = 1
 
 [node name="RewardPanel" parent="." unique_id=732503208 instance=ExtResource("9_mnd0w")]
 visible = false
+z_index = 1000
 layout_mode = 1
 
 [node name="WeaponRackPanel" parent="." unique_id=1530617284 instance=ExtResource("9_weapon_rack")]
+z_index = 1000
 layout_mode = 1
 
 [connection signal="timeout" from="DialogueBox/DialogueTimer" to="." method="_on_dialogue_timer_timeout"]
