@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgq2j6xle3xip"
-path.s3tc="res://.godot/imported/Ball_BaseColor.png-1799eaada379d6ef799d2ede889db764.s3tc.ctex"
+uid="uid://wq2s3esqtheg"
+path.s3tc="res://.godot/imported/ball_and_chain_Ball_BaseColor.png-b488af1abb44b9f394ef5f5564879d2d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "2ce12b44c4aafdac8b41008048ebe197"
+}
 
 [deps]
 
-source_file="res://Assets/3D/import/Environment/ball_and_chain/Ball_BaseColor.png"
-dest_files=["res://.godot/imported/Ball_BaseColor.png-1799eaada379d6ef799d2ede889db764.s3tc.ctex"]
+source_file="res://Assets/3D/import/Environment/ball_and_chain/ball_and_chain_Ball_BaseColor.png"
+dest_files=["res://.godot/imported/ball_and_chain_Ball_BaseColor.png-b488af1abb44b9f394ef5f5564879d2d.s3tc.ctex"]
 
 [params]
 
