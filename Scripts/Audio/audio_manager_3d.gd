@@ -40,6 +40,44 @@ func _ready() -> void:
 	for music_track: MusicTrack in music_tracks:
 		music_tracks_dict[music_track.track_type] = music_track
 	_validate_all_audiotypes_content()
+	# Sent every frame, also while the tree is paused
+	get_tree().process_frame.connect(_update_muffle)
+
+#----------------------------------------------------------------- MUSIC MUFFLE -------------------------------------------------------------#
+
+## While the game is paused by a screen (pause menu, inventory, chest, ...) the music keeps playing,
+## muffled: the Music bus's low-pass filter (default_bus_layout.tres) slides down to this cutoff.
+## Not while the loading screen holds the pause
+@export var muffle_cutoff_hz := 700.0
+## Seconds the muffle takes to slide in or out
+@export var muffle_time := 0.25
+
+const MUFFLE_OPEN_HZ := 20000.0
+var _muffled := false
+var _muffle_tween: Tween
+
+func _update_muffle() -> void:
+	var want: bool = get_tree().paused and not LoadingScreen.is_loading()
+	if want == _muffled:
+		return
+	_muffled = want
+	var bus := AudioServer.get_bus_index(&"Music")
+	if bus < 0 or AudioServer.get_bus_effect_count(bus) == 0:
+		return
+	var filter := AudioServer.get_bus_effect(bus, 0) as AudioEffectLowPassFilter
+	if filter == null:
+		return
+	if _muffle_tween:
+		_muffle_tween.kill()
+	_muffle_tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	if want:
+		AudioServer.set_bus_effect_enabled(bus, 0, true)
+		_muffle_tween.tween_property(filter, "cutoff_hz", muffle_cutoff_hz, muffle_time) \
+				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	else:
+		_muffle_tween.tween_property(filter, "cutoff_hz", MUFFLE_OPEN_HZ, muffle_time) \
+				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		_muffle_tween.tween_callback(AudioServer.set_bus_effect_enabled.bind(bus, 0, false))
 
 #----------------------------------------------------------------- SOUND EFFECT METHODS -------------------------------------------------------------#
 
@@ -258,6 +296,8 @@ func play_music(type: MusicTrack.TRACK_TYPE, fade_in_duration: float = 0.0) -> A
 	if music_tracks_dict.has(type):
 		var music_track: MusicTrack = music_tracks_dict[type]
 		var new_music: AudioStreamPlayer = AudioStreamPlayer.new()
+		# Music plays on while a screen pauses the game (muffled, see _update_muffle)
+		new_music.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(new_music)
 		new_music.stream = music_track.stream
 		new_music.bus = _get_valid_bus_name(music_track.bus_name)

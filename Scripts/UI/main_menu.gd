@@ -1,6 +1,15 @@
 extends Control
 
 @export var game: PackedScene
+## Played while the menu is open, on the Music bus so the settings' Music and Master sliders change it
+@export var menu_song: AudioStream = preload("res://Assets/Audio/Music/hubsong.wav")
+## The hub's own volume for the same song
+@export var menu_song_volume_db := -10.0
+@export var menu_song_fade_in := 1.0
+## Seconds the song fades out after Play is pressed
+@export var menu_song_fade_out := 0.4
+
+var _song: AudioStreamPlayer
 
 @onready var skeleton: Node3D = $Background/skeleton
 @onready var settings_panel: SettingsPanel = %SettingsPanel
@@ -15,6 +24,7 @@ func _ready() -> void:
 	var tween := create_tween().set_loops()
 	tween.tween_property(skeleton, "rotation:y", TAU, 4.0).as_relative()
 	settings_panel.connect("closed", _on_settings_closed)
+	_start_song()
 	InputManager.device_changed.connect(_on_device_changed)
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 	# Focus the first button when a pad is present, so the very first A press
@@ -50,6 +60,7 @@ func _on_play_button_pressed() -> void:
 		return
 	_starting = true
 	play_button.disabled = true
+	_fade_out_song()
 	# Kept visible: the loading screen fades to black over it
 	set_process_input(false)
 	var started: bool = await LoadingScreen.load_game(game)
@@ -60,6 +71,28 @@ func _on_play_button_pressed() -> void:
 		play_button.disabled = false
 		main_menu_container.show()
 		set_process_input(true)
+
+func _start_song() -> void:
+	if menu_song == null:
+		return
+	_song = AudioStreamPlayer.new()
+	_song.stream = menu_song
+	_song.bus = &"Music"
+	# The loading screen pauses the tree while the song fades out
+	_song.process_mode = Node.PROCESS_MODE_ALWAYS
+	_song.volume_db = -80.0
+	add_child(_song)
+	_song.play()
+	create_tween().tween_property(_song, "volume_db", menu_song_volume_db, menu_song_fade_in) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+func _fade_out_song() -> void:
+	if _song == null:
+		return
+	var fade := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	fade.tween_property(_song, "volume_db", -80.0, menu_song_fade_out) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	fade.tween_callback(_song.stop)
 
 func _on_settings_button_pressed() -> void:
 	settings_panel.open()

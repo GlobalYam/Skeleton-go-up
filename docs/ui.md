@@ -48,7 +48,8 @@ inventory UI. The legacy `ChestPanel` was removed on 2026-12-10.
 ## Main menu
 
 `Scenes/UI/main_menu.tscn` is the project's main scene. It is both a menu and a
-small 3D showcase:
+small 3D showcase. It plays the hub song, fading out fast on Play (see
+[Audio](audio.md#music)):
 
 - `Background` holds a `SubViewportContainer` → `SubViewport` (1152×648,
   update mode `Always`) with an orthographic `Camera3D` at `z ≈ 7.89`.

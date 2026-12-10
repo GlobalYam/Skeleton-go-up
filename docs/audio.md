@@ -28,6 +28,24 @@ in `default_bus_layout.tres`.
 A new sound entry goes on one of the four group buses. One without a `bus_name` plays on Master
 and ignores the SFX and group sliders (until 2026-12-10 the Dash Swoosh had none).
 
+## Music
+
+Since 2026-12-10:
+
+- **Music plays on during pauses.** The pause menu, inventory, chest and other screens pause the
+  tree; music players run anyway (`process_mode` Always): those `AudioManager.play_music()` makes
+  and the hub song (`hub_audio.gd` sets its children).
+- **Muffled while paused.** The Music bus has a low-pass filter, `Muffle`, as its first effect
+  (`default_bus_layout.tres`, off by default). `AudioManager._update_muffle()` runs every frame
+  through `SceneTree.process_frame` (sent while paused too): while the tree is paused, and the
+  loading screen is not what paused it, the filter is switched on and its cutoff slides from
+  20000 Hz down to `muffle_cutoff_hz` (700) over `muffle_time` (0.25 s), and back up and off
+  after. Sound effects are not muffled.
+- **The start menu plays the hub song** (`main_menu.gd` `menu_song`, `hubsong.wav`) on the Music
+  bus at the hub's -10 dB, fading in over `menu_song_fade_in` (1 s), so the Music and Master
+  sliders change it live. Pressing Play fades it out over `menu_song_fade_out` (0.4 s); the hub
+  starts the song again when the player lands.
+
 ## Playing a sound
 
 - `AudioManager.play_audio_at_location(position, type, volume_offset_db)`: a 3D one-shot.
