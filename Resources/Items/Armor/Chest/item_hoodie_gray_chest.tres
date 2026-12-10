@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://Assets/3D/asset_scenes/armor/Chest/chest_hoodie_2.tscn" id="1_model"]
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="2_equipment"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="3_roll"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="e_trigger"]
+[ext_resource type="Resource" path="res://Resources/Conditions/keen.tres" id="e_cond"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="e_strategy"]
 
 [sub_resource type="Resource" id="Roll_crit_chance"]
 script = ExtResource("3_roll")
@@ -12,12 +15,20 @@ max_value = 10.0
 step = 0.5
 metadata/_custom_type_script = "uid://wv63wty38srp"
 
+[sub_resource type="Resource" id="ItemEffect"]
+script = ExtResource("e_trigger")
+trigger = 6
+condition = ExtResource("e_cond")
+duration = 3.0
+
 [resource]
 script = ExtResource("2_equipment")
 equipment_slot_type = 3
 id = "hoodie_gray_chest"
 item_name = "Hoodie (gray)"
 description = "\"Blends right in\""
+effects = "[color=red]On-kill[/color]: Gain \"Keen\" for 3 seconds."
+strategies = Array[ExtResource("e_strategy")]([SubResource("ItemEffect")])
 model = ExtResource("1_model")
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
 stat_rolls = Array[ExtResource("3_roll")]([SubResource("Roll_crit_chance")])

@@ -25,6 +25,7 @@ that make timers run faster or longer.
 | `duration` | Seconds it lasts, at least 0.05 |
 | `stacking` | What applying it again does. **Stack**: another one, each on its own timer. **Refresh**: the running one starts over. **Ignore**: nothing |
 | `strategies` | Held while it lasts, such as a stat bonus |
+| `blocks_damage` | While it lasts every hit is ignored, as in invincibility frames (`HealthComponent.take_damage`, through `ConditionComponent.blocks_damage()`). On-hurt does not fire. `kill()` still goes through |
 | `tick_interval`, `on_tick` | Effects every so many seconds. 0 for no ticks |
 | `on_expire` | Effects when the time is up |
 | `visual` | A scene shown on the character while it lasts, at its feet |
@@ -176,6 +177,7 @@ still count as the same condition, but the text lookup warns and uses the first.
 | **Regenerate** | `regenerate.tres` | 3 s, heal 1 every second, refreshes | Love-potion (5% on hit), Impaling blades (5 s, on kill) |
 | **Chaos** | `chaos.tres` | 3 s, stacks; one of strength (-1 to +1.5), attack speed (-10% to +15%), attack velocity (-1 to +1.5) or attack duration (-0.1 to +0.15 s, an `AttackShapeStrategy`), rolled per stack | Luminous Tome (on hit) |
 | **Stinky** | `stinky.tres` | 0.5 s, kept going; each expiry a 12 m pulse for 1 damage | Stinky Shirt |
+| Invulnerable | `invulnerable.tres` | 1 s, takes no damage (`blocks_damage`), refreshes; pale blue sparkles | Greater camo jacket (you, on hurt) |
 
 Items that use a trigger without a condition: Leather Armor (on crit, heal 1), Hard hat (on
 hurt, 10%: heal 5), Hard hat but blue (on hurt, 5%: heal 10), Plain Shirt (on hurt, count
@@ -260,4 +262,5 @@ and Curse keep their own scenes; Stinky has none (its tinted pulse shows the are
 | Keen | gold crackle (Crit-cultivation's scene) |
 | Shiny | pale yellow sparkles (`shiny_sparkles.tscn`) |
 | Regenerate | green sparkles (Speedy's scene) |
+| Invulnerable | pale blue sparkles, more of them (`invulnerable_sparkles.tscn`) |
 | Chaos | rainbow sparkles (Whimsy's scene) |

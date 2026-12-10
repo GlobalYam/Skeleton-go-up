@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_ldbfw"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_u4dkl"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_d8n14"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="e_trigger"]
+[ext_resource type="Resource" uid="uid://cwrwmdqvoi7ou" path="res://Resources/Conditions/speedy.tres" id="e_cond"]
 
 [sub_resource type="Resource" id="Resource_rsvpn"]
 script = ExtResource("4_ldbfw")
@@ -39,15 +41,22 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="ItemEffect"]
+script = ExtResource("e_trigger")
+trigger = 1
+condition = ExtResource("e_cond")
+duration = 2.0
+
 [resource]
 script = ExtResource("3_481v4")
 equipment_slot_type = 5
 id = "3223"
 item_name = "Sandals"
 description = "\"On vacation\""
+effects = "[color=red]On-crit[/color]: Gain \"Speedy\" for 2 seconds."
 model = ExtResource("2_2jpr1")
 icon = ExtResource("1_qdksl")
-strategies = Array[ExtResource("5_u4dkl")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_u4dkl")]([SubResource("StatBonusStrategy_stats"), SubResource("ItemEffect")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
 stat_rolls = Array[ExtResource("4_ldbfw")]([SubResource("Resource_rsvpn"), SubResource("Resource_8aeru")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

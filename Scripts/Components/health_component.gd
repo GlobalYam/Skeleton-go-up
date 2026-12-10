@@ -36,6 +36,8 @@ var last_hit_crit := false
 var _stance_damage: float = 0.0
 # Seconds of invincibility left, see invincibility_time
 var _invincible := 0.0
+# Set by kill(), which goes through conditions that block damage
+var _killing := false
 
 @onready var stats: StatsComponent = StatsComponent.find_on(get_parent())
 @onready var character: Character = get_parent()
@@ -69,6 +71,11 @@ func fill() -> void:
 func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Character = null, crit := false, stance_bonus: float = 0.0) -> void:
 	if is_dead() or _invincible > 0.0:
 		return
+	# A condition such as Invulnerable (ConditionData.blocks_damage)
+	if not _killing:
+		var conditions := ConditionComponent.find_on(character)
+		if conditions != null and conditions.blocks_damage():
+			return
 	last_hit_crit = crit
 	# Health only exists as whole numbers: every hit, crits and percentages included, is rounded to
 	# the nearest one here, where all damage arrives
@@ -120,7 +127,9 @@ func take_damage(amount: float, stance_multiplier: float = 1.0, attacker: Charac
 ## Takes all remaining health, so the owner dies the normal way (death state, died signal)
 func kill() -> void:
 	_invincible = 0.0
+	_killing = true
 	take_damage(current_health)
+	_killing = false
 
 ## Adds health, never above max. Every heal that adds something plays the heal sound and shows the
 ## heal effect and the amount as floating text

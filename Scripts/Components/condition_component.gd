@@ -157,6 +157,13 @@ func _run(effects: Array[ConditionEffect], condition: Condition) -> void:
 		if effect != null and not condition.ended:
 			effect.run(character, condition)
 
+## Whether a running condition stops all damage (ConditionData.blocks_damage)
+func blocks_damage() -> bool:
+	for condition in _active:
+		if condition.data.blocks_damage:
+			return true
+	return false
+
 func _show_visual(condition: Condition) -> void:
 	if condition.data.visual == null:
 		return

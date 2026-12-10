@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="4_vdhcx"]
 [ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="5_f6401"]
 [ext_resource type="Script" uid="uid://bruqhrkur6mm5" path="res://Scripts/Strategies/stat_bonus_strategy.gd" id="6_abs3b"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="e_trigger"]
+[ext_resource type="Script" uid="uid://bpnt550mrm4n5" path="res://Scripts/Conditions/condition_effect.gd" id="e_effect"]
+[ext_resource type="Script" uid="uid://du7tvi6wsjmj3" path="res://Scripts/Conditions/extend_conditions_effect.gd" id="e_extend"]
 
 [sub_resource type="Resource" id="Resource_rsvpn"]
 script = ExtResource("4_vdhcx")
@@ -42,15 +45,25 @@ stance = 0.0
 windup_time = 0.0
 recovery_time = 0.0
 
+[sub_resource type="Resource" id="EffectPart"]
+script = ExtResource("e_extend")
+seconds = 0.5
+
+[sub_resource type="Resource" id="ItemEffect"]
+script = ExtResource("e_trigger")
+trigger = 4
+effects = Array[ExtResource("e_effect")]([SubResource("EffectPart")])
+
 [resource]
 script = ExtResource("3_8hhm3")
 equipment_slot_type = 5
 id = "424"
 item_name = "Slippers"
 description = "\"Comfy\""
+effects = "[color=red]On-hurt[/color]: Extend all your conditions by 0.5 seconds."
 model = ExtResource("2_gkoub")
 icon = ExtResource("1_gkoub")
-strategies = Array[ExtResource("5_f6401")]([SubResource("StatBonusStrategy_stats")])
+strategies = Array[ExtResource("5_f6401")]([SubResource("StatBonusStrategy_stats"), SubResource("ItemEffect")])
 loot_tags = Array[StringName]([&"treasure", &"armor", &"shoes"])
 stat_rolls = Array[ExtResource("4_vdhcx")]([SubResource("Resource_rsvpn"), SubResource("Resource_8aeru")])
 metadata/_custom_type_script = "uid://7vcqaib2rjg8"

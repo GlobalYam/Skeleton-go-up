@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConditionData" format=3]
+
+[ext_resource type="Script" uid="uid://bogpnt0phjxg7" path="res://Scripts/Resources/condition_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://Scenes/Dynamics/Conditions/invulnerable_sparkles.tscn" id="2_visual"]
+
+[resource]
+script = ExtResource("1_data")
+condition_name = "Invulnerable"
+description = "Takes no damage."
+duration = 1.0
+stacking = 1
+blocks_damage = true
+text_color = Color(0.55, 0.75, 0.95, 1)
+visual = ExtResource("2_visual")
+visual_fits_body = true

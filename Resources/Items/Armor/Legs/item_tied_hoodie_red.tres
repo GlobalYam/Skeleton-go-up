@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://Assets/3D/asset_scenes/armor/Legs/legs_hoodie_tied_var2.tscn" id="1_model"]
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="2_equipment"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="3_roll"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="e_trigger"]
+[ext_resource type="Resource" uid="uid://dswq6baif8yh8" path="res://Resources/Conditions/heat.tres" id="e_cond"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="e_strategy"]
 
 [sub_resource type="Resource" id="Roll_damage_percent"]
 script = ExtResource("3_roll")
@@ -12,12 +15,21 @@ max_value = 10.0
 step = 0.5
 metadata/_custom_type_script = "uid://wv63wty38srp"
 
+[sub_resource type="Resource" id="ItemEffect"]
+script = ExtResource("e_trigger")
+trigger = 0
+chance = 0.1
+condition = ExtResource("e_cond")
+duration = 3.0
+
 [resource]
 script = ExtResource("2_equipment")
 equipment_slot_type = 4
 id = "tied_hoodie_red"
 item_name = "Tied hoodie (red)"
 description = "\"Too warm to wear\""
+effects = "[color=red]On-hit[/color]: 10% chance: gain \"Heat\" for 3 seconds."
+strategies = Array[ExtResource("e_strategy")]([SubResource("ItemEffect")])
 model = ExtResource("1_model")
 loot_tags = Array[StringName]([&"treasure", &"armor", &"legs"])
 stat_rolls = Array[ExtResource("3_roll")]([SubResource("Roll_damage_percent")])

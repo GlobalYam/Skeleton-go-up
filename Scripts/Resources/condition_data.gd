@@ -29,6 +29,9 @@ const MIN_DURATION := 0.05
 @export var stacking := Stacking.STACK
 ## Held while the condition lasts, such as a stat bonus
 @export var strategies: Array[Strategy] = []
+## While the holder has it, every hit is ignored as in invincibility frames (HealthComponent).
+## kill() still goes through
+@export var blocks_damage := false
 
 @export_group("Effects")
 ## Seconds between ticks, 0 for none. A tick never lands on the end: 5 seconds with a tick every

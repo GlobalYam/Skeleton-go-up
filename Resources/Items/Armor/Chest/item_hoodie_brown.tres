@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://Assets/3D/asset_scenes/armor/Chest/chest_hoodie_1.tscn" id="1_model"]
 [ext_resource type="Script" uid="uid://7vcqaib2rjg8" path="res://Scripts/Resources/equipment_data.gd" id="2_equipment"]
 [ext_resource type="Script" uid="uid://wv63wty38srp" path="res://Scripts/Resources/stat_roll_range.gd" id="3_roll"]
+[ext_resource type="Script" uid="uid://cluxqiptcvgqa" path="res://Scripts/Strategies/trigger_effect_strategy.gd" id="e_trigger"]
+[ext_resource type="Resource" uid="uid://br0p7d4ba2r6w" path="res://Resources/Conditions/rush.tres" id="e_cond"]
+[ext_resource type="Script" uid="uid://s7tfs703kip1" path="res://Scripts/Strategies/strategy.gd" id="e_strategy"]
 
 [sub_resource type="Resource" id="Roll_attack_speed"]
 script = ExtResource("3_roll")
@@ -12,12 +15,20 @@ max_value = 10.0
 step = 0.5
 metadata/_custom_type_script = "uid://wv63wty38srp"
 
+[sub_resource type="Resource" id="ItemEffect"]
+script = ExtResource("e_trigger")
+trigger = 3
+condition = ExtResource("e_cond")
+duration = 2.0
+
 [resource]
 script = ExtResource("2_equipment")
 equipment_slot_type = 3
 id = "hoodie_brown"
 item_name = "Hoodie (brown)"
 description = "\"Hood up, head down\""
+effects = "[color=red]On-dash[/color]: Gain \"Rush\" for 2 seconds."
+strategies = Array[ExtResource("e_strategy")]([SubResource("ItemEffect")])
 model = ExtResource("1_model")
 loot_tags = Array[StringName]([&"treasure", &"armor", &"chest"])
 stat_rolls = Array[ExtResource("3_roll")]([SubResource("Roll_attack_speed")])
