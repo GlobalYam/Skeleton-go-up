@@ -478,7 +478,7 @@ shader_parameter/detail_fade_end = 1.0
 shader_parameter/fine_detail_fade_start = 0.15
 shader_parameter/fine_detail_fade_end = 0.8
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ifm1j"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_afngp"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("14_cd1sm")
@@ -769,16 +769,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.50478053, -18.068)
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("door_3d")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, -2.5, 0, -3)
 
-[node name="box_placeholder" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="2" unique_id=1560713230]
+[node name="CSGBox3D" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="2" unique_id=373697993]
 visible = false
 
-[node name="box_placeholder3" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="3" unique_id=1359944261]
+[node name="CSGBox3D4" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="3" unique_id=972737531]
 visible = false
 
-[node name="box_placeholder5" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="4" unique_id=857798699]
+[node name="CSGBox3D5" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="4" unique_id=991031799]
 visible = false
 
-[node name="box_placeholder4" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="5" unique_id=1745871079]
+[node name="CSGBox3D2" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="5" unique_id=2117702346]
+visible = false
+
+[node name="CSGBox3D3" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="6" unique_id=146989617]
 visible = false
 
 [node name="RoomBanner" parent="Doors/Door1" unique_id=964405586 instance=ExtResource("2_n7s5f")]
@@ -787,16 +790,19 @@ transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 2.5, 0.5)
 [node name="Door2" parent="Doors" unique_id=1616414450 instance=ExtResource("door_3d")]
 transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 2.5, 0, -3)
 
-[node name="box_placeholder" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(1616414450, 1838685819) index="2" unique_id=1560713230]
+[node name="CSGBox3D" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(1616414450, 1838685819) index="2" unique_id=373697993]
 visible = false
 
-[node name="box_placeholder3" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(1616414450, 1838685819) index="3" unique_id=1359944261]
+[node name="CSGBox3D4" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(1616414450, 1838685819) index="3" unique_id=972737531]
 visible = false
 
-[node name="box_placeholder5" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(1616414450, 1838685819) index="4" unique_id=857798699]
+[node name="CSGBox3D5" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(1616414450, 1838685819) index="4" unique_id=991031799]
 visible = false
 
-[node name="box_placeholder4" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(1616414450, 1838685819) index="5" unique_id=1745871079]
+[node name="CSGBox3D2" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(1616414450, 1838685819) index="5" unique_id=2117702346]
+visible = false
+
+[node name="CSGBox3D3" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(1616414450, 1838685819) index="6" unique_id=146989617]
 visible = false
 
 [node name="RoomBanner3" parent="Doors/Door2" unique_id=288883969 instance=ExtResource("2_n7s5f")]
@@ -902,10 +908,10 @@ transform = Transform3D(4.4263043, 0, 0, 0, 4.4263043, 0, 0, 0, 4.4263043, 1.703
 [node name="tree_epic" parent="_Meshes/__setdressing" unique_id=1151430078 instance=ExtResource("13_qndel")]
 transform = Transform3D(4.053415, 0, -2.9355168, 0, 5.004741, 0, 2.9355168, 0, 4.053415, 0, 4.1818657, 0)
 
-[node name="tree_retopo" parent="_Meshes/__setdressing/tree_epic" index="0" unique_id=801606601]
+[node name="tree_retopo" parent="_Meshes/__setdressing/tree_epic" index="0" unique_id=591765542]
 transform = Transform3D(1, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1, 0.26199365, -0.2867024, 0.1774714)
 material_overlay = SubResource("ShaderMaterial_q01mq")
-surface_material_override/0 = SubResource("ShaderMaterial_ifm1j")
+surface_material_override/0 = SubResource("ShaderMaterial_afngp")
 
 [node name="FogVolume2" type="FogVolume" parent="_Meshes/__setdressing/tree_epic" unique_id=555355748]
 transform = Transform3D(0.16182958, 0, 0.11719832, 0, 0.19981053, 0, -0.11719832, 0, 0.16182958, 0.06860102, 1.4181602, -0.013941329)

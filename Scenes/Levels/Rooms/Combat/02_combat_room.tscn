@@ -46,7 +46,7 @@ height_falloff = 0.33
 size = Vector3(15.60284, 0.1015625, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ejol1"]
-size = Vector3(126.81616, 0.03125, 0.21594238)
+size = Vector3(65.0285, 0.03125, 0.21594238)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_to8yd"]
 
@@ -624,7 +624,12 @@ operation = 2
 size = Vector3(13, 1.2804844, 11.471)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="_Meshes/_background/wall" unique_id=219626657]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.021934, -2.456234)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.66648, 15.021934, -2.456234)
+material_override = ExtResource("15_jjupy")
+mesh = SubResource("BoxMesh_ejol1")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="_Meshes/_background/wall" unique_id=1340875615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.848328, 15.021934, -2.456234)
 material_override = ExtResource("15_jjupy")
 mesh = SubResource("BoxMesh_ejol1")
 
@@ -689,7 +694,7 @@ size = Vector3(17, 1, 60)
 material = ExtResource("2_3nfrk")
 
 [node name="Arch" parent="_Meshes/_background" unique_id=1635085547 instance=ExtResource("9_acd7l")]
-transform = Transform3D(-14, 0, 1.0569706e-06, 0, 16, 0, -2.1139413e-06, 0, -7, 0, -22.142315, 26.039549)
+transform = Transform3D(-14, 0, 1.0569706e-06, 0, 16, 0, -2.1139413e-06, 0, -7, 0, -22.142315, 28.05562)
 
 [node name="water" type="MeshInstance3D" parent="_Meshes/_background" unique_id=927628831]
 transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, -18.613192, -14.689228, 13.488144)

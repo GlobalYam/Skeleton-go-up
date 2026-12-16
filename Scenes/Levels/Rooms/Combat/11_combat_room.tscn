@@ -91,6 +91,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21.
 [node name="Door1" parent="Doors" unique_id=751686073 instance=ExtResource("4_v5i1r")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -5, 0, -4)
 
+[node name="CSGBox3D2" parent="Doors/Door1/DoorAsset" parent_id_path=PackedInt32Array(751686073, 1838685819) index="5" unique_id=2117702346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0.76626647, 1.2252458, -5.7804346)
+
 [node name="RoomBanner" parent="Doors/Door1" unique_id=1136348844 instance=ExtResource("5_pv5sa")]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 1.65, 2.5, 0.18)
 
@@ -772,3 +775,6 @@ size = Vector3(49.355225, 5.6445313, 1)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.800896, 2.3222656, 0.08949375)
 use_collision = true
 size = Vector3(15.46405, 5.6445313, 1)
+
+[editable path="Doors/Door1"]
+[editable path="Doors/Door1/DoorAsset"]

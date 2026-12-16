@@ -134,6 +134,9 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.6922543, 2.4775121, 
 [node name="Door2" parent="Doors" unique_id=848256822 instance=ExtResource("4_vnss5")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 7, 0.927, -0.349)
 
+[node name="CSGBox3D3" parent="Doors/Door2/DoorAsset" parent_id_path=PackedInt32Array(848256822, 1838685819) index="6" unique_id=146989617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, -0.8451798, 1.2252458, -5.7700944)
+
 [node name="RoomBanner2" parent="Doors/Door2" unique_id=1754640321 instance=ExtResource("5_ad62n")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.7358894, 2.4775121, 0.23430252)
 
@@ -811,3 +814,6 @@ light_energy = 50.0
 light_size = 1.0
 spot_range = 25.219517
 spot_angle = 10.01371
+
+[editable path="Doors/Door2"]
+[editable path="Doors/Door2/DoorAsset"]
