@@ -580,28 +580,29 @@ mesh = SubResource("ArrayMesh_q7h26")
 transform = Transform3D(0.84842026, 0, 0, 0, 0.84842026, 0, 0, 0, 0.84842026, 0.17224264, -0.36985445, -0.37442136)
 navigation_mesh = SubResource("NavigationMesh_ytecs")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1823912964]
+[node name="edge col" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1823912964]
 transform = Transform3D(1.1399313, 0, -0.29966405, 0, 3.6971984, 0, 0.29966405, 0, 1.1399313, -7.5286155, 0.43593305, 30.140297)
+visible = false
 use_collision = true
 size = Vector3(14.238281, 1, 1)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D" unique_id=2099148736]
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/edge col" unique_id=2099148736]
 transform = Transform3D(0.8543932, 0, 0.5196271, 0, 1, 0, -0.5196271, 0, 0.8543932, 12.769119, 0, -3.752266)
 size = Vector3(14.238281, 1, 1)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D" unique_id=65660943]
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/edge col" unique_id=65660943]
 transform = Transform3D(0.5003301, 0, 0.8658347, 0, 1, 0, -0.8658347, 0, 0.5003301, 22.265417, 0, -13.199211)
 size = Vector3(14.974731, 1, 1)
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D" unique_id=1403333208]
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/edge col" unique_id=1403333208]
 transform = Transform3D(0.013409525, 0, 0.9999101, 0, 1, 0, -0.9999101, 0, 0.013409525, 25.983986, 0, -25.74961)
 size = Vector3(14.238281, 1, 1)
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D" unique_id=1631433529]
+[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/edge col" unique_id=1631433529]
 transform = Transform3D(-0.49154663, 0, 0.87085176, 0, 1, 0, -0.87085176, 0, -0.49154663, 22.07018, 0, -40.69961)
 size = Vector3(18.169006, 1, 1.9266968)
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D/CSGBox3D" unique_id=1589342879]
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D/edge col" unique_id=1589342879]
 transform = Transform3D(1.3306814, 0, 0.08473697, 0, 0.31879845, 0, -0.11316492, 0, 0.9964034, -7.567139, 0, 1.0565453)
 use_collision = true
 radius = 1.581543
@@ -729,7 +730,7 @@ directional_shadow_mode = 0
 [node name="DirectionalLight3D3" type="DirectionalLight3D" parent="." unique_id=1402930317]
 transform = Transform3D(0.37412882, -0.91733783, 0.13608454, -0.110820875, 0.10146575, 0.98864716, -0.9207314, -0.38496244, -0.06369881, 16.90983, 15.179881, 5.882656)
 light_color = Color(0.35879996, 0.55535996, 0.78, 1)
-light_energy = 4.965
+light_energy = 2.0
 shadow_enabled = true
 shadow_bias = 0.0
 shadow_normal_bias = 8.9

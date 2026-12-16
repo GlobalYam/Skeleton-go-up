@@ -19,7 +19,6 @@
 [ext_resource type="Material" uid="uid://nmb2y2o2bsx4" path="res://Assets/Materials/top_wall_stones.tres" id="13_1b43e"]
 [ext_resource type="Texture2D" uid="uid://bcpbbs5yc50ev" path="res://Assets/3D/import/Environment/coin/coin_DefaultMaterial_BaseColor.png" id="13_mfl3c"]
 [ext_resource type="PackedScene" uid="uid://dm1vhaa2tf6vp" path="res://Assets/3D/asset_scenes/Environment/displaybox.tscn" id="14_11n81"]
-[ext_resource type="PackedScene" uid="uid://bdkta7mif5rch" path="res://Assets/2D/decals/floor_round_plane.tscn" id="15_2r7h2"]
 [ext_resource type="Texture2D" uid="uid://b53oeg4sr42bg" path="res://Assets/3D/import/Environment/hub/shop_back_drop_var3_BaseColor.png" id="16_001cl"]
 [ext_resource type="PackedScene" uid="uid://cpp6qhqo6sjmo" path="res://Scenes/Characters/Props/pot_01_prop.tscn" id="16_pot"]
 [ext_resource type="PackedScene" uid="uid://dxexnoh5dx5wh" path="res://Assets/3D/import/Gear/Weapons/sword_iron.glb" id="17_hlg7g"]
@@ -36,6 +35,7 @@
 [ext_resource type="Script" uid="uid://n7sxfmdjji4e" path="res://Scripts/Audio/hub_audio.gd" id="25_5hh7b"]
 [ext_resource type="AudioStream" uid="uid://c8etrkunsxoor" path="res://Assets/Audio/Music/hubsong.wav" id="25_k1wqn"]
 [ext_resource type="Script" uid="uid://gfg5pqsfkdc7" path="res://Scripts/Audio/audio_manager_helper.gd" id="26_5hh7b"]
+[ext_resource type="Texture2D" uid="uid://cw1irqfge6l" path="res://Assets/2D/decals/round_texture.png" id="30_fwhtq"]
 [ext_resource type="PackedScene" uid="uid://cmot48qn1dguq" path="res://Scenes/Characters/NPC/ring_shop.tscn" id="30_rings"]
 [ext_resource type="Script" uid="uid://eu64jvd1hqw" path="res://Scripts/Utility/debug_only.gd" id="31_debug"]
 [ext_resource type="PackedScene" uid="uid://bp3qldu54thul" path="res://Assets/3D/asset_scenes/weapons/ghettoBludgeon.tscn" id="32_2w5x5"]
@@ -470,7 +470,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.189364, 0, 0)
 [node name="CollisionShape3D" parent="DoorPortal" index="2" unique_id=1740430256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09814453, 1.141853, 0.27571106)
 
-[node name="Blocker" parent="DoorPortal" index="3"]
+[node name="Blocker" parent="DoorPortal" index="3" unique_id=1539709493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9436846, 0, 0)
 
 [node name="Decals" type="Node3D" parent="." unique_id=1374929435]
@@ -676,7 +676,7 @@ mesh = SubResource("ArrayMesh_0b7ib")
 
 [node name="floor2" type="MeshInstance3D" parent="hub" unique_id=1990443082]
 transform = Transform3D(1.1454657, 0, 0, 0, 1.1454657, 0, 0, 0, 1.1454657, 0, 0, -8.188903)
-layers = 3
+layers = 19
 material_override = ExtResource("1_vxfih")
 mesh = SubResource("ArrayMesh_d67xg")
 
@@ -820,8 +820,11 @@ visible = false
 use_collision = true
 size = Vector3(3, 1, 14.109863)
 
-[node name="RoundFloorPlane" parent="." unique_id=1228964870 instance=ExtResource("15_2r7h2")]
-transform = Transform3D(0.48641273, 0, 0, 0, 0.48641273, 0, 0, 0, 0.48641273, -4.2492156, 0.275, -19.641426)
+[node name="round brick" type="Decal" parent="." unique_id=1899960218]
+transform = Transform3D(2.312159, 0, 0, 0, 2.312159, 0, 0, 0, 2.312159, -4.3910117, 0.275, -19.919466)
+layers = 16
+texture_albedo = ExtResource("30_fwhtq")
+cull_mask = 1048572
 
 [node name="Pot01Prop" parent="." unique_id=1725475468 instance=ExtResource("16_pot")]
 transform = Transform3D(0.5905265, 0, 0, 0, 0.8987118, 0, 0, 0, 0.5905265, -11.496482, 0.053575993, -10.994599)
