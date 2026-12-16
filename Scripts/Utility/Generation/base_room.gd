@@ -28,13 +28,27 @@ enum RoomSize {
 ## the room will get (RunManager.room_size_for and the thresholds in RunGenerationConfig)
 @export var room_size: RoomSize = RoomSize.MEDIUM
 ## Spawned in the room's EnemySpawnAreas: depth x floor of them (RunManager.regular_enemy_count),
-## each picked at random from this list
+## each picked at random from this list, weighted by spawn_weights
 @export var spawn_enemies: Array[PackedScene] = [
 		preload("uid://do33to7n4ofmj"),  # bat_enemy.tscn
 		preload("res://Scenes/Characters/Enemies/wizard_enemy.tscn"),
 		preload("res://Scenes/Characters/Enemies/knight_enemy.tscn"),
 		preload("res://Scenes/Characters/Enemies/rogue_enemy.tscn"),
 ]
+## How likely each spawn_enemies entry is, in the same order: 2 is twice as likely as 1. A missing
+## entry counts as 1. Default: half bats, a quarter wizards, an eighth each knights and rogues
+@export var spawn_weights: Array[float] = [4.0, 2.0, 1.0, 1.0]
+## The opening of a run: combat rooms of floor 1 up to this depth spawn only from early_enemies
+## (elite rooms keep the usual mix). 0: no opening
+@export var early_until_depth: int = 5
+## Picked from in the opening rooms, weighted by early_weights. The first room of the run always gets
+## exactly one of the first entry (a bat), whatever its count
+@export var early_enemies: Array[PackedScene] = [
+		preload("uid://do33to7n4ofmj"),  # bat_enemy.tscn
+		preload("res://Scenes/Characters/Enemies/wizard_enemy.tscn"),
+]
+## How likely each early_enemies entry is, in the same order
+@export var early_weights: Array[float] = [3.0, 1.0]
 ## Spawned on top of those in elite rooms: max(1, depth / 5) x floor of them
 @export var elite_extra_enemies: Array[PackedScene] = [
 		preload("uid://c5wohpo6566ib"),  # ghost_enemy.tscn
@@ -81,6 +95,11 @@ enum RoomSize {
 ## Makes every enemy in the room stronger on later floors, spawned or placed by hand. Shared by
 ## every room, so tuning Resources/Run/enemy_scaling.tres changes them all. Empty: no scaling
 @export var enemy_scaling: EnemyScalingStrategy = preload("res://Resources/Run/enemy_scaling.tres")
+## The boss enemy's scaling instead of enemy_scaling, stronger so the boss keeps up on later floors.
+## Empty: the boss uses enemy_scaling
+@export var boss_scaling: EnemyScalingStrategy = preload("res://Resources/Run/boss_scaling.tres")
+## The boss drops this many coins per floor (times the player's gold gain, Player.get_kill_coins)
+@export var boss_coins_per_floor: int = 10
 
 # Living enemies in the room that can hold a token
 var _token_enemies: Array[Enemy] = []
@@ -181,9 +200,18 @@ func _spawn_enemies() -> void:
 		regular_count = 0
 		elite_count = 0
 	var scenes: Array[PackedScene] = []
-	if not spawn_enemies.is_empty():
+	var pool := spawn_enemies
+	var weights := spawn_weights
+	var is_combat_room := room_data == null or room_data.room_type == RoomData.RoomType.COMBAT
+	if is_combat_room and floor_number == 1 and depth <= early_until_depth and not early_enemies.is_empty():
+		pool = early_enemies
+		weights = early_weights
+		if depth == 1:
+			regular_count = mini(regular_count, 1)
+			pool = early_enemies.slice(0, 1)
+	if not pool.is_empty():
 		for i in regular_count:
-			scenes.append(spawn_enemies.pick_random())
+			scenes.append(_pick_weighted(pool, weights))
 	if not elite_extra_enemies.is_empty():
 		for i in elite_count:
 			scenes.append(elite_extra_enemies.pick_random())
@@ -211,6 +239,7 @@ func _spawn_enemies() -> void:
 			RunManager.breadcrumb("Boss spawned: %s" % enemy.name)
 			if _boss_enemy != null:
 				_boss_enemy.become_boss()
+				_boss_enemy.cash_reward = boss_coins_per_floor * floor_number
 			if big_boss and _boss_enemy != null:
 				_make_big_boss(_boss_enemy)
 	if room_data and room_data.room_type == RoomData.RoomType.BOSS:
@@ -257,6 +286,19 @@ func _make_big_boss(enemy: Enemy) -> void:
 	enemy.stats.rebuild()
 	enemy.health.fill()
 
+## A random entry of pool, each as likely as its weight in weights (same order; a missing weight
+## counts as 1, a weight of 0 never picks it)
+func _pick_weighted(pool: Array[PackedScene], weights: Array) -> PackedScene:
+	var total := 0.0
+	for i in pool.size():
+		total += float(weights[i]) if i < weights.size() else 1.0
+	var roll := randf() * total
+	for i in pool.size():
+		roll -= float(weights[i]) if i < weights.size() else 1.0
+		if roll < 0.0:
+			return pool[i]
+	return pool.back()
+
 func on_enemy_killed() -> void:
 	enemies_remaining -= 1
 	if enemies_remaining <= 0: 
@@ -273,7 +315,8 @@ func scale_enemy(enemy: Enemy, scale_health := true) -> void:
 	var floors := RunManager.current_floor - 1
 	if enemy_scaling == null or floors <= 0 or enemy.stats == null:
 		return
-	var scaling := enemy_scaling.duplicate() as EnemyScalingStrategy
+	var source := boss_scaling if enemy == _boss_enemy and boss_scaling != null else enemy_scaling
+	var scaling := source.duplicate() as EnemyScalingStrategy
 	scaling.floors = floors
 	if not scale_health:
 		scaling.max_health_percent_per_floor = 0.0

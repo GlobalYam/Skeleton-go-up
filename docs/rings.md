@@ -147,7 +147,7 @@ Ring of Greed: `base_price` 10, `price_growth` 1.5 (10, 15, 23, 34, 51, 76, ...)
 | 2 | Ring of Vitality | `max_health` +1 | None (see [HUD health bar](#7-known-limits)) |
 | 3 | Ring of Dexterity | `attack_speed` +5 (%) | The weapon cooldown reads it |
 | 4 | Ring of Haste | `move_speed` +0.5 | None |
-| 5 | Ring of Greed | `cash_gain` +1 (flat, extra coins per kill) | `Player.get_kill_coins`, built |
+| 5 | Ring of Greed | `cash_gain` +1 (each point adds the kill reward once more) | `Player.get_kill_coins`, built |
 
 ### Stat hooks (chunk R3)
 
@@ -186,11 +186,12 @@ table above are implemented and sold by the ring shop.
 - **The old `Weapon.attack_speed` export is gone.** It was the forward push
   given to the swing, not a rate; that number is now
   `WeaponData.attack_velocity`, and the stat is `CharacterStats.attack_speed`.
-- **`cash_gain`** is a **flat** stat on `CharacterStats`, default 0 (added in R2 so
+- **`cash_gain`** is a stat on `CharacterStats`, default 0 (added in R2 so
   the Ring of Greed has something to raise; not in `PERCENT_KEYS`, so it shows as
   "+1", not "+1%"). Enemy and prop deaths drop `Player.get_kill_coins(reward)` coins:
-  `reward + cash_gain`, rounded to whole coins. A bat worth 1 drops 6 with the
-  ring at level 5. A reward of 0 drops nothing, so props that give no cash still
+  `reward × (1 + cash_gain)`, rounded to whole coins (a multiplier since
+  2026-12-16; it was `reward + cash_gain`). A bat worth 1 drops 6 with the ring at
+  level 5, an elite worth 2 drops 12, the boss 10 × floor × 6. A reward of 0 drops nothing, so props that give no cash still
   give none. `add_cash` is what a collected coin and the shop call. (The first
   plan was a percent with random rounding; the user chose flat on 2026-11-20.)
 - `attack_speed` joins `PERCENT_KEYS`; `move_speed`, which is metres per second,

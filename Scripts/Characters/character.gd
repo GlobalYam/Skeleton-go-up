@@ -13,7 +13,7 @@ extends CharacterBody3D
 const EFFECT_MESH := &"character_effect_mesh"
 
 @export_group("Death")
-## Coins this character drops when it dies. The Ring of Greed adds to them, see
+## Coins this character drops when it dies: 1 for most, 2 for elites. Gold gain (Ring of Greed) multiplies them, see
 ## Player.get_kill_coins(). 0 drops nothing
 @export var cash_reward: int = 1
 ## Spawn a particle effect where this character dies

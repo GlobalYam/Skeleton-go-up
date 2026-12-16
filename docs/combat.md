@@ -257,8 +257,8 @@ damage = max(1, (weapon damage + attack bonus + strength × strength_scaling) ×
 - Several sources add up before they multiply, so +20% and +30% are +50% and the
   equip order does not matter.
 - It hits every weapon in the same proportion, unlike a flat `attack` bonus.
-- `EnemyScalingStrategy` raises it every floor after the first (+30% per floor by
-  default), and the big boss adds more.
+- `EnemyScalingStrategy` raises it every floor after the first (+20% per floor,
+  compounding, by default; the boss's own scaling +25%), and the big boss adds more.
 - It is in `PERCENT_KEYS`, so tooltips format it as a percentage; the live stat
   sheet still omits it (see
   [NP-034](known-problems.md#np-034-some-stats-are-missing-or-misformatted-in-the-ui)).

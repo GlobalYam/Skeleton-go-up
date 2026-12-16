@@ -50,6 +50,8 @@ var _charge_tween: Tween
 var _static_firing_direction := Vector3(0.0, 0.0, 1.0)
 
 func _ready() -> void:
+	# Stands on a pedestal, off the navmesh and possibly off the floor: never "stuck"
+	removed_when_stuck = false
 	super._ready()
 	# The gargoyle model faces local +Z. Capture its placed world-facing direction
 	# once so later state changes cannot turn static shots toward the player.

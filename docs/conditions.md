@@ -40,7 +40,9 @@ that make timers run faster or longer.
   condition that expires loses what is left over; if it is kept going it starts from
   the beginning.
 - **Extend** (`Character.extend_conditions(seconds)`) makes *every* condition last
-  longer. For an aura that means a later pulse, for a bleed more ticks.
+  longer. For an aura that means a later pulse, for a bleed more ticks. A boss's
+  attack cycles (`CycleData`) are skipped (2026-12-16): the Staff's on-hit extend
+  kept pushing the boss's next attack back.
 - Both are all or nothing, good and bad conditions alike, so items that use them need
   thought. Neither is "reducing" a timer: that would change how long it lasts.
 - Inside an effect, a count down waits for the next physics frame. Otherwise two kept

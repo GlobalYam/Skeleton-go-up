@@ -143,7 +143,7 @@ inherited from `Character`:
 
 | Export | Default | Meaning |
 | --- | --- | --- |
-| `cash_reward` | 1 | Coins dropped on death; the Ring of Greed adds to them (`Player.get_kill_coins`). 0 drops nothing |
+| `cash_reward` | 1 | Coins dropped on death (2 on elites, 10 × floor on the boss); gold gain multiplies them (`Player.get_kill_coins`). 0 drops nothing |
 | `has_death_effect` | on | Whether a death effect spawns |
 | `death_effect` | empty | The `ParticleEmitter` scene for this character. Empty uses the shared `Character.DEFAULT_DEATH_EFFECT`, `Scenes/Dynamics/death_burst.tscn` |
 | `area_radius` | 1.0 | Radius of the area the character's effects emit from. Set it per scene to fit the model |

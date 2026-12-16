@@ -42,6 +42,17 @@ signal killed
 ## staggers: 1 never retreats, 0 always does (EnemyCombatRetreat)
 @export_range(0.0, 1.0, 0.05) var bravery := 1.0
 
+@export_group("Stuck")
+## Removed (counted as killed, no coins) after stuck_time seconds off the ground or away from the
+## walkable area (the navmesh), as when a crowd pushes it into a wall or out of the room. Only for
+## enemies that count toward the room clear, so a stuck one can't block the room. Off for the
+## stationary gargoyle, which never needs a floor
+@export var removed_when_stuck := true
+## Seconds an enemy may be stuck before it is removed
+@export var stuck_time := 3.0
+## How far (flat metres) from the nearest navmesh point still counts as on the walkable area
+@export var stuck_navmesh_distance := 1.0
+
 ## Whether this enemy holds one of its room's combat tokens (BaseRoom.combat_tokens). Holders chase
 ## the player straight on in EnemyCombat; the others circle and position in EnemyCombatIdle/Pursue
 var has_token := false
@@ -94,6 +105,37 @@ func _physics_process(_delta: float) -> void:
 			killed.emit()
 			queue_free()
 	move_and_slide()
+	_check_stuck(_delta)
+
+## Seconds this enemy has been stuck in a row, see removed_when_stuck
+var _stuck_for := 0.0
+
+## Counts how long the enemy is off the floor or off the navmesh, and removes it once that passes
+## stuck_time: tells the room it is gone, as the debug kill does, without coins or on-kill effects
+func _check_stuck(delta: float) -> void:
+	if not removed_when_stuck or not counts_toward_room_clear or (health != null and health.is_dead()):
+		return
+	if is_on_floor() and _near_navmesh():
+		_stuck_for = 0.0
+		return
+	_stuck_for += delta
+	if _stuck_for >= stuck_time:
+		RunManager.breadcrumb("Stuck enemy removed: %s at %s" % [name, global_position])
+		removed_when_stuck = false
+		killed.emit()
+		queue_free()
+
+## Whether the enemy stands within stuck_navmesh_distance (flat) of its navmesh. True when there is
+## no navmesh yet (such as the hub), so nothing is removed there
+func _near_navmesh() -> bool:
+	var map: RID = nav_agent.get_navigation_map()
+	if not map.is_valid() or NavigationServer3D.map_get_iteration_id(map) == 0 \
+			or NavigationServer3D.map_get_regions(map).is_empty():
+		return true
+	var closest := NavigationServer3D.map_get_closest_point(map, global_position)
+	var offset := closest - global_position
+	offset.y = 0.0
+	return offset.length() <= stuck_navmesh_distance
 
 ## Debug only: the text show_debug_health puts above the enemy. Made the first time it is shown
 var _health_label: Label3D

@@ -32,6 +32,7 @@ windup_sound = 10
 weapon = NodePath("WeaponComponent")
 is_elite = true
 bravery = 0.6
+cash_reward = 2
 
 [node name="Model" parent="." unique_id=1632067316 instance=ExtResource("2_c317v")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.4, 0)

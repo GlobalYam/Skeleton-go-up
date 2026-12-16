@@ -262,13 +262,21 @@ func _combat_or_elite_choices() -> Array[RoomData]:
 	result.shuffle()
 	return result
 
-## Regular enemies a room spawns: depth x floor. Boss rooms take a share of it
+## Regular enemies a room spawns: depth x floor, the floor capped at
+## generation.enemy_count_max_floor. Boss rooms take a share of it
 func regular_enemy_count(floor_number: int, depth: int) -> int:
-	return maxi(0, depth * floor_number)
+	return maxi(0, depth * _count_floor(floor_number))
 
 ## Elite enemies an elite room adds on top: at least one, more deeper in a floor and on later floors
+## (the floor capped as in regular_enemy_count)
 func elite_enemy_count(floor_number: int, depth: int) -> int:
-	return maxi(1, floori(depth / 5.0)) * floor_number
+	return maxi(1, floori(depth / 5.0)) * _count_floor(floor_number)
+
+## The floor the enemy counts use: no higher than generation.enemy_count_max_floor
+func _count_floor(floor_number: int) -> int:
+	if generation == null or generation.enemy_count_max_floor <= 0:
+		return floor_number
+	return mini(floor_number, generation.enemy_count_max_floor)
 
 ## All the enemies a combat or elite room spawns at that floor and depth
 func enemy_count_for(type: RoomData.RoomType, floor_number: int, depth: int) -> int:

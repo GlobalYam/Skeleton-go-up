@@ -201,12 +201,14 @@ func add_cash(amount: int) -> void:
 		fire_trigger(TriggerEffectStrategy.Trigger.ON_CASH)
 
 
-## How many coins a kill drops: the reward plus the cash_gain stat (flat, from the Ring of Greed),
-## rounded to whole coins. None for a reward of 0, so props that drop nothing stay at nothing
+## How many coins a kill drops: the reward times (1 + the cash_gain stat), rounded to whole coins.
+## Rewards: 1 for most enemies and props, 2 for elites, 10 x floor for the boss (BaseRoom), so one
+## point of gold gain (Ring of Greed) gives 2 from a bat and 4 from an elite. None for a reward of 0,
+## so props that drop nothing stay at nothing
 func get_kill_coins(reward: int) -> int:
 	if reward <= 0:
 		return 0
-	return maxi(0, reward + roundi(stats.total.cash_gain))
+	return maxi(0, roundi(reward * (1.0 + stats.total.cash_gain)))
 
 
 ## Whether a weapon (by item id) is unlocked at the hub's weapon rack

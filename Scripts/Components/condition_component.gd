@@ -92,11 +92,14 @@ func count_down(seconds: float, only: ConditionData = null) -> void:
 	else:
 		_pass_time(seconds, only)
 
-## Makes every condition last longer
+## Makes every condition last longer, except a boss's attack cycles (CycleData): the Staff's hit
+## extends its target's conditions, and stretching the cycles held the boss's attacks back
 func extend(seconds: float) -> void:
 	if seconds <= 0.0:
 		return
 	for condition in _active:
+		if condition.data is CycleData:
+			continue
 		condition.duration += seconds
 
 ## Runs every condition's on_death once per name, then ends them all

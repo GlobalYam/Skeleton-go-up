@@ -31,7 +31,7 @@ extends Resource
 @export var crit_multi: float = 1.5
 @export var iframes: int = 10
 @export var life_steal: float = 0.0
-## Extra coins per kill, flat, added to every reward (Player.get_kill_coins). Raised by the Ring of Greed,
+## Gold gain: each point adds the kill's base reward once more (Player.get_kill_coins). Raised by the Ring of Greed,
 ## see docs/rings.md
 @export var cash_gain: float = 0.0
 ## Multiplies how big the character is, 1 for its own size. On enemies it scales the model and the

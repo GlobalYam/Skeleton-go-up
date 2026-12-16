@@ -306,6 +306,17 @@ This does **not** go through the death state, award cash, or play an animation.
 It exists so a developer can clear a room, and it ships in normal builds. See
 [NP-023](known-problems.md#np-023-debug-console-cheats-ship-enabled).
 
+### Stuck removal
+
+Added 2026-12-16 for crowded rooms. `Enemy._check_stuck()` runs after
+`move_and_slide()`: an enemy that counts toward the room clear and has been off
+the floor, or more than `stuck_navmesh_distance` (1 m, flat) from its navmesh, for
+`stuck_time` (3 s) in a row is removed the way the debug kill does it (`killed`,
+then `queue_free()`): no coins, no on-kill effects, and the room count goes down.
+A breadcrumb "Stuck enemy removed" is printed. Off with `removed_when_stuck`; the
+stationary gargoyle turns it off itself. A room with no navmesh (the hub) never
+removes anyone.
+
 ### Debug path
 
 While `DebugUI.visible` is true, `Enemy._physics_process()` sets

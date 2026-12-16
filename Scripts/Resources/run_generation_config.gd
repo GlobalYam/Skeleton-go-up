@@ -35,6 +35,11 @@ extends Resource
 ## Up to this many: a medium room. More: a large room
 @export_range(0, 100, 1) var medium_room_max_enemies: int = 26
 
+@export_category("Enemy Count")
+## Enemy counts stop growing after this floor: later floors count as this one for how many enemies
+## a room gets (RunManager.regular_enemy_count, elite_enemy_count). Enemy scaling keeps growing. 0: no cap
+@export_range(0, 1000, 1) var enemy_count_max_floor: int = 20
+
 @export_category("Room Overrides")
 ## Optional: force a specific boss resource instead of a random BOSS room.
 @export var boss_room_override: RoomData

@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_scaling")
-max_health_percent_per_floor = 40.0
-damage_percent_per_floor = 30.0
+max_health_percent_per_floor = 25.0
+damage_percent_per_floor = 20.0
 attack_speed_per_floor = 5.0
 attack_velocity_per_floor = 0.5
 move_speed_per_floor = 0.25

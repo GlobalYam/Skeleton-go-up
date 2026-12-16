@@ -134,7 +134,15 @@ Combat, elite, and boss scenes have `EnemySpawnArea` nodes. `BaseRoom` creates
 `spawn_enemies`: bat, wizard, knight, rogue) in rooms with spawn areas. Elite
 rooms add `max(1, depth / 5) * floor` elite enemies, each picked from
 `elite_extra_enemies` (ghost, walking gargoyle), so every elite room has at
-least one. An elite door's skip raises depth, so the elite room itself and every
+least one. Both counts stop growing after floor 20
+(`RunGenerationConfig.enemy_count_max_floor`, 2026-12-16): later floors count as
+floor 20, and only the scaling keeps rising.
+
+The regular pick is weighted by `BaseRoom.spawn_weights` (2026-12-16): bat 4,
+wizard 2, knight 1, rogue 1, so half bats, a quarter wizards and a quarter melee.
+**Run opening:** floor 1 combat rooms up to `early_until_depth` (5) pick from
+`early_enemies` instead (bat 3, wizard 1 by `early_weights`), and the first room
+(depth 1) always has exactly one bat. Elite rooms keep the usual mix. An elite door's skip raises depth, so the elite room itself and every
 room after it on that floor spawn more.
 
 Boss rooms spawn only their boss (`boss_alone`, on since 2026-12-10), the Big Guy
@@ -148,9 +156,17 @@ the treasure room is enemy-free. The boss room has combat encounters, but no
 unique boss character.
 
 `Resources/Run/enemy_scaling.tres` gives every enemy a per-floor scaling source:
-+40 % max health, +30 % damage, +5 attack speed, +0.5 attack velocity, and
-+0.25 move speed per floor after the first. `BaseRoom` adds it to authored and
-spawned enemies.
++25 % max health and +20 % damage per floor after the first, **compounding**
+(each floor multiplies the last: floor 15 is ×23 health, ×13 damage), plus flat
++5 attack speed, +0.5 attack velocity and +0.25 move speed per floor. Until
+2026-12-16 it was +40 % / +30 % added up, which barely changed late floors.
+`BaseRoom` adds it to authored and spawned enemies. The boss uses
+`Resources/Run/boss_scaling.tres` (`BaseRoom.boss_scaling`: +40 % health, +25 %
+damage, compounding) instead.
+
+**Coins:** a kill drops `cash_reward × (1 + cash_gain)` (`Player.get_kill_coins`).
+Rewards are 1 for regular enemies and props, 2 for elites (ghost, walking
+gargoyle), and `boss_coins_per_floor` (10) × floor for the boss, set by `BaseRoom`.
 
 **Boss enemy and big boss (since 2026-12-07).** Every boss room also spawns one
 **Big Guy brute** (`BaseRoom.boss_enemy_scene`) along with its usual enemies. It
