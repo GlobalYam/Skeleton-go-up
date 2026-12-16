@@ -6,9 +6,6 @@
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ae80x"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_akqfp"]
-size = Vector3(2.3457031, 0.24316406, 1.668457)
-
 [node name="DoorAsset" type="Node3D" unique_id=1838685819]
 
 [node name="Arch" parent="." unique_id=1690111666 instance=ExtResource("1_ao6xv")]
@@ -20,22 +17,32 @@ transparency = 1.0
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_ae80x")
 
-[node name="box_placeholder" type="MeshInstance3D" parent="." unique_id=1560713230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0, -0.11974013, -2.9440403)
-material_override = ExtResource("3_45suh")
-mesh = SubResource("BoxMesh_akqfp")
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=373697993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0, -0.30919325, -5.0562506)
+use_collision = true
+size = Vector3(2.0263672, 0.62109375, 2.040039)
+material = ExtResource("3_45suh")
 
-[node name="box_placeholder3" type="MeshInstance3D" parent="." unique_id=1359944261]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 4.7543793, 0.786, 1.117, -3.8631968)
-material_override = ExtResource("3_45suh")
-mesh = SubResource("BoxMesh_akqfp")
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=972737531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0, 2.8063478, -5.7789073)
+use_collision = true
+size = Vector3(2.0263672, 0.3388672, 1.8187256)
+material = ExtResource("3_45suh")
 
-[node name="box_placeholder5" type="MeshInstance3D" parent="." unique_id=857798699]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.7543793, 0.07881814, 2.3859448, -3.8631968)
-material_override = ExtResource("3_45suh")
-mesh = SubResource("BoxMesh_akqfp")
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=991031799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0, 1.1698732, -11.733219)
+use_collision = true
+size = Vector3(2.738037, 3.6118164, 0.20214844)
+material = ExtResource("3_45suh")
 
-[node name="box_placeholder4" type="MeshInstance3D" parent="." unique_id=1745871079]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 4.7543793, -0.786, 1.117, -3.8634658)
-material_override = ExtResource("3_45suh")
-mesh = SubResource("BoxMesh_akqfp")
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2117702346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, 0.9866562, 1.2252458, -5.7804337)
+use_collision = true
+size = Vector3(0.14404297, 2.6392212, 1.8046875)
+material = ExtResource("3_45suh")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=146989617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 6.050079, -0.98308706, 1.2252458, -5.7700944)
+use_collision = true
+size = Vector3(0.14404297, 2.6392212, 1.8012695)
+material = ExtResource("3_45suh")

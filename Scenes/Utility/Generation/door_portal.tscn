@@ -33,12 +33,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18371928, 0)
 [node name="DoorAsset" parent="." unique_id=1838685819 instance=ExtResource("3_j4sso")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1740430256]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.141853, 0.27571058)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.141853, -0.88032293)
 shape = SubResource("BoxShape3D_door")
 
-[node name="Blocker" type="StaticBody3D" parent="."]
+[node name="Blocker" type="StaticBody3D" parent="." unique_id=1539709493]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Blocker"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Blocker" unique_id=1548344161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.141853, 0.27571058)
 shape = SubResource("BoxShape3D_door")
 
