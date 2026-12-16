@@ -68,8 +68,8 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_4op52")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ytecs"]
-vertices = PackedVector3Array(-26.862427, 0.45000005, -15.8628235, -26.862427, 0.45000005, -15.3628235, -26.112427, 0.45000005, -15.3628235, -24.862427, 0.45000005, -16.112823, 24.387573, 0.45000005, -18.362823, 23.887573, 0.45000005, -18.362823, 23.387573, 0.45000005, -17.112823, 23.137573, 0.45000005, -14.8628235, 26.887573, 0.45000005, -15.8628235, -12.112427, 0.45000005, -10.8628235, -11.612427, 0.45000005, -9.6128235, -10.612427, 0.45000005, -10.1128235, -11.862427, 0.45000005, -11.6128235, -7.8624268, 0.45000005, -10.1128235, -9.112427, 0.45000005, -12.6128235, -22.612427, 0.45000005, 20.137177, -22.112427, 0.45000005, 19.887177, -22.612427, 0.45000005, 18.137177, -26.862427, 0.45000005, 15.8871765, -4.3624268, 0.45000005, -30.112823, -5.8624268, 0.45000005, -31.362823, -6.3624268, 0.45000005, -29.862823, -17.362427, 0.45000005, 9.6371765, -20.112427, 0.45000005, 9.6371765, -18.362427, 0.45000005, 15.1371765, -16.112427, 0.45000005, 16.887177, 22.137573, 0.45000005, -16.612823, -31.362427, 0.45000005, 7.6371765, -31.362427, 0.45000005, 9.8871765, -29.862427, 0.45000005, 9.3871765, -30.362427, 0.45000005, 7.3871765, -11.112427, 0.45000005, 22.387177, -11.612427, 0.45000005, 24.387177, 0.13757324, 0.45000005, 31.137177, 15.637573, 0.45000005, 26.887177, 6.6375732, 0.45000005, -29.612823, 6.1375732, 0.45000005, -31.362823, 4.3875732, 0.45000005, -30.112823, -15.862427, 0.45000005, -26.862823, -14.862427, 0.45000005, -22.612823, -12.362427, 0.45000005, -22.612823, 26.887573, 0.45000005, 15.6371765, 31.137573, 0.45000005, 0.13717651, 15.387573, 0.45000005, -11.6128235, -5.8624268, 0.45000005, -2.6128235, -13.112427, 0.45000005, 25.387177, -16.612427, 0.45000005, 25.887177, -15.862427, 0.45000005, 26.887177, 10.887573, 0.45000005, -17.612823, 10.387573, 0.45000005, -18.612823, 8.137573, 0.45000005, -19.362823, -29.612427, 0.45000005, 6.1371765, -28.612427, 0.45000005, 10.1371765, 12.637573, 0.45000005, -25.862823, 16.637573, 0.45000005, -25.862823, 15.887573, 0.45000005, -26.862823, 14.387573, 0.45000005, -13.3628235, 12.887573, 0.45000005, -14.1128235, -4.8624268, 0.45000005, -4.6128235, -22.612427, 0.45000005, -16.112823, -18.862427, 0.45000005, -14.8628235, -19.362427, 0.45000005, -17.612823, -0.36242676, 0.45000005, -31.112823, -7.8624268, 0.45000005, -28.862823, -7.6124268, 0.45000005, -18.112823, -4.8624268, 0.45000005, -6.8628235, 7.8875732, 0.45000005, -28.862823, 7.1375732, 0.45000005, -22.362823, 7.8875732, 0.45000005, -24.612823, 17.637573, 0.45000005, -10.1128235, 11.887573, 0.45000005, -17.362823, -14.612427, 0.45000005, 19.637177, -13.112427, 0.45000005, 19.637177, -16.862427, 0.45000005, -21.612823, -30.362427, 0.45000005, 1.6371765, -30.612427, 0.45000005, 2.3871765, -7.6124268, 0.45000005, -16.112823, -5.8624268, 0.45000005, -8.8628235, -22.112427, 0.45000005, 17.137177, 22.637573, 0.45000005, -12.6128235, -11.862427, 0.45000005, 20.387177, -15.112427, 0.45000005, 8.1371765, 18.637573, 0.45000005, -10.1128235, -20.862427, 0.45000005, 15.8871765, -9.612427, 0.45000005, -21.362823, -22.862427, 0.45000005, 8.1371765, -18.362427, 0.45000005, -20.112823, -7.6124268, 0.45000005, -1.1128235)
-polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(7, 4, 8), PackedInt32Array(11, 10, 9), PackedInt32Array(9, 12, 11), PackedInt32Array(11, 12, 14), PackedInt32Array(11, 14, 13), PackedInt32Array(16, 15, 17), PackedInt32Array(17, 15, 18), PackedInt32Array(21, 20, 19), PackedInt32Array(23, 22, 24), PackedInt32Array(24, 22, 25), PackedInt32Array(7, 26, 6), PackedInt32Array(30, 29, 27), PackedInt32Array(27, 29, 28), PackedInt32Array(32, 31, 33), PackedInt32Array(33, 31, 34), PackedInt32Array(37, 36, 35), PackedInt32Array(40, 39, 38), PackedInt32Array(41, 34, 42), PackedInt32Array(42, 34, 43), PackedInt32Array(43, 34, 44), PackedInt32Array(44, 34, 31), PackedInt32Array(46, 45, 47), PackedInt32Array(47, 45, 33), PackedInt32Array(48, 50, 49), PackedInt32Array(30, 51, 29), PackedInt32Array(29, 51, 52), PackedInt32Array(55, 54, 53), PackedInt32Array(56, 43, 57), PackedInt32Array(57, 43, 58), PackedInt32Array(58, 43, 44), PackedInt32Array(61, 60, 59), PackedInt32Array(62, 37, 63), PackedInt32Array(63, 37, 64), PackedInt32Array(64, 37, 50), PackedInt32Array(64, 50, 65), PackedInt32Array(35, 66, 37), PackedInt32Array(37, 66, 68), PackedInt32Array(37, 68, 67), PackedInt32Array(19, 63, 21), PackedInt32Array(42, 43, 69), PackedInt32Array(48, 70, 57), PackedInt32Array(72, 71, 25), PackedInt32Array(38, 39, 73), PackedInt32Array(51, 75, 74), PackedInt32Array(76, 64, 77), PackedInt32Array(77, 64, 65), PackedInt32Array(78, 17, 18), PackedInt32Array(13, 14, 77), PackedInt32Array(77, 14, 76), PackedInt32Array(7, 8, 79), PackedInt32Array(79, 8, 42), PackedInt32Array(72, 25, 80), PackedInt32Array(80, 25, 22), PackedInt32Array(80, 22, 81), PackedInt32Array(68, 66, 53), PackedInt32Array(53, 66, 55), PackedInt32Array(69, 82, 42), PackedInt32Array(61, 59, 3), PackedInt32Array(83, 78, 18), PackedInt32Array(40, 38, 84), PackedInt32Array(84, 38, 63), PackedInt32Array(52, 51, 85), PackedInt32Array(85, 51, 74), PackedInt32Array(73, 86, 38), PackedInt32Array(48, 57, 50), PackedInt32Array(50, 57, 65), PackedInt32Array(65, 57, 58), PackedInt32Array(64, 84, 63), PackedInt32Array(3, 0, 61), PackedInt32Array(61, 0, 86), PackedInt32Array(86, 0, 38), PackedInt32Array(62, 63, 19), PackedInt32Array(87, 44, 81), PackedInt32Array(81, 44, 80), PackedInt32Array(80, 44, 31), PackedInt32Array(24, 83, 23), PackedInt32Array(23, 83, 85), PackedInt32Array(85, 83, 18), PackedInt32Array(85, 18, 52), PackedInt32Array(37, 67, 50), PackedInt32Array(82, 79, 42), PackedInt32Array(33, 45, 32)]
+vertices = PackedVector3Array(-26.862427, 0.45000005, -15.8628235, -26.862427, 0.45000005, -15.3628235, -26.112427, 0.45000005, -15.3628235, -24.862427, 0.45000005, -16.112823, -12.112427, 0.45000005, -10.8628235, -11.612427, 0.45000005, -9.6128235, -10.612427, 0.45000005, -10.1128235, -11.862427, 0.45000005, -11.6128235, -7.8624268, 0.45000005, -10.1128235, -9.112427, 0.45000005, -12.6128235, -4.3624268, 0.45000005, -30.112823, -5.8624268, 0.45000005, -31.362823, -6.3624268, 0.45000005, -29.862823, 29.137573, 0.45000005, 1.1371765, 25.137573, 0.45000005, -14.6128235, 22.887573, 0.45000005, -11.1128235, -31.362427, 0.45000005, 7.6371765, -31.362427, 0.45000005, 9.8871765, -29.862427, 0.45000005, 9.3871765, -30.362427, 0.45000005, 7.3871765, 6.1375732, 0.45000005, -22.112823, 4.3875732, 0.45000005, -30.112823, -0.36242676, 0.45000005, -31.112823, 6.3875732, 0.45000005, -19.112823, 6.8875732, 0.45000005, -29.362823, 6.1375732, 0.45000005, -31.362823, -7.8624268, 0.45000005, -28.862823, -9.612427, 0.45000005, -21.362823, -7.6124268, 0.45000005, -18.112823, -11.612427, 0.45000005, 24.637177, -12.862427, 0.45000005, 25.887177, -1.1124268, 0.45000005, 29.137177, -29.612427, 0.45000005, 6.1371765, -28.612427, 0.45000005, 10.1371765, 8.887573, 0.45000005, -26.612823, 11.637573, 0.45000005, -28.112823, -22.612427, 0.45000005, -16.112823, -18.862427, 0.45000005, -14.8628235, -19.362427, 0.45000005, -17.612823, -10.862427, 0.45000005, 22.887177, -30.362427, 0.45000005, 1.6371765, -30.612427, 0.45000005, 2.3871765, -5.8624268, 0.45000005, -8.8628235, -7.6124268, 0.45000005, -16.112823, -26.862427, 0.45000005, 15.8871765, -24.112427, 0.45000005, 18.637177, -21.862427, 0.45000005, 15.3871765, 6.6375732, 0.45000005, -23.612823, 0.88757324, 0.45000005, 29.137177, -11.112427, 0.45000005, 19.887177, -22.862427, 0.45000005, 8.1371765, 19.887573, 0.45000005, -9.6128235, 16.637573, 0.45000005, -9.6128235, 15.887573, 0.45000005, 23.637177, 25.387573, 0.45000005, 14.3871765, 13.137573, 0.45000005, -11.3628235, 9.887573, 0.45000005, -15.1128235, 7.6375732, 0.45000005, -16.612823, -4.8624268, 0.45000005, -4.6128235, -5.8624268, 0.45000005, -2.6128235, -18.362427, 0.45000005, -20.112823, -15.862427, 0.45000005, -26.862823, -19.362427, 0.45000005, 14.3871765, -20.112427, 0.45000005, 9.6371765, -4.8624268, 0.45000005, -6.8628235, -17.362427, 0.45000005, 9.6371765, -17.112427, 0.45000005, 14.6371765, -15.112427, 0.45000005, 8.1371765, -12.862427, 0.45000005, 17.637177, -7.6124268, 0.45000005, -1.1128235, 15.137573, 0.45000005, 24.887177, -16.862427, 0.45000005, -21.612823, -14.862427, 0.45000005, -22.612823, -12.362427, 0.45000005, -22.612823)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(6, 5, 4), PackedInt32Array(4, 7, 6), PackedInt32Array(6, 7, 9), PackedInt32Array(6, 9, 8), PackedInt32Array(12, 11, 10), PackedInt32Array(15, 14, 13), PackedInt32Array(19, 18, 16), PackedInt32Array(16, 18, 17), PackedInt32Array(20, 23, 21), PackedInt32Array(21, 23, 22), PackedInt32Array(21, 25, 24), PackedInt32Array(28, 27, 26), PackedInt32Array(29, 31, 30), PackedInt32Array(19, 32, 18), PackedInt32Array(18, 32, 33), PackedInt32Array(24, 35, 34), PackedInt32Array(38, 37, 36), PackedInt32Array(10, 26, 12), PackedInt32Array(39, 31, 29), PackedInt32Array(32, 41, 40), PackedInt32Array(8, 9, 42), PackedInt32Array(42, 9, 43), PackedInt32Array(44, 46, 45), PackedInt32Array(24, 34, 21), PackedInt32Array(21, 34, 47), PackedInt32Array(38, 36, 3), PackedInt32Array(31, 39, 48), PackedInt32Array(48, 39, 49), PackedInt32Array(33, 32, 50), PackedInt32Array(50, 32, 40), PackedInt32Array(52, 51, 13), PackedInt32Array(13, 54, 53), PackedInt32Array(56, 55, 57), PackedInt32Array(57, 55, 58), PackedInt32Array(58, 55, 59), PackedInt32Array(3, 0, 38), PackedInt32Array(38, 0, 60), PackedInt32Array(60, 0, 61), PackedInt32Array(62, 46, 63), PackedInt32Array(63, 46, 50), PackedInt32Array(50, 46, 44), PackedInt32Array(50, 44, 33), PackedInt32Array(22, 26, 10), PackedInt32Array(20, 21, 47), PackedInt32Array(23, 57, 22), PackedInt32Array(22, 57, 26), PackedInt32Array(26, 57, 28), PackedInt32Array(28, 57, 64), PackedInt32Array(51, 15, 13), PackedInt32Array(55, 52, 13), PackedInt32Array(66, 62, 65), PackedInt32Array(65, 62, 63), PackedInt32Array(68, 67, 49), PackedInt32Array(49, 67, 69), PackedInt32Array(49, 69, 59), PackedInt32Array(65, 67, 66), PackedInt32Array(66, 67, 68), PackedInt32Array(43, 28, 42), PackedInt32Array(42, 28, 64), PackedInt32Array(58, 64, 57), PackedInt32Array(48, 53, 70), PackedInt32Array(71, 60, 61), PackedInt32Array(61, 72, 71), PackedInt32Array(73, 72, 61), PackedInt32Array(73, 61, 27), PackedInt32Array(27, 61, 26), PackedInt32Array(48, 49, 53), PackedInt32Array(53, 49, 59), PackedInt32Array(53, 59, 55), PackedInt32Array(53, 55, 13)]
 agent_radius = 66.0
 region_min_size = 170.0
 region_merge_size = 150.0
@@ -580,6 +580,69 @@ mesh = SubResource("ArrayMesh_q7h26")
 transform = Transform3D(0.84842026, 0, 0, 0, 0.84842026, 0, 0, 0, 0.84842026, 0.17224264, -0.36985445, -0.37442136)
 navigation_mesh = SubResource("NavigationMesh_ytecs")
 
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1823912964]
+transform = Transform3D(1.1399313, 0, -0.29966405, 0, 3.6971984, 0, 0.29966405, 0, 1.1399313, -7.5286155, 0.43593305, 30.140297)
+use_collision = true
+size = Vector3(14.238281, 1, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D" unique_id=2099148736]
+transform = Transform3D(0.8543932, 0, 0.5196271, 0, 1, 0, -0.5196271, 0, 0.8543932, 12.769119, 0, -3.752266)
+size = Vector3(14.238281, 1, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D" unique_id=65660943]
+transform = Transform3D(0.5003301, 0, 0.8658347, 0, 1, 0, -0.8658347, 0, 0.5003301, 22.265417, 0, -13.199211)
+size = Vector3(14.974731, 1, 1)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D" unique_id=1403333208]
+transform = Transform3D(0.013409525, 0, 0.9999101, 0, 1, 0, -0.9999101, 0, 0.013409525, 25.983986, 0, -25.74961)
+size = Vector3(14.238281, 1, 1)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="NavigationRegion3D/CSGBox3D" unique_id=1631433529]
+transform = Transform3D(-0.49154663, 0, 0.87085176, 0, 1, 0, -0.87085176, 0, -0.49154663, 22.07018, 0, -40.69961)
+size = Vector3(18.169006, 1, 1.9266968)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D/CSGBox3D" unique_id=1589342879]
+transform = Transform3D(1.3306814, 0, 0.08473697, 0, 0.31879845, 0, -0.11316492, 0, 0.9964034, -7.567139, 0, 1.0565453)
+use_collision = true
+radius = 1.581543
+sides = 16
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="NavigationRegion3D" unique_id=773610563]
+transform = Transform3D(0.9301589, 0, 0, 0, 0.9301589, 0, 0, 0, 0.9301589, -18.813131, 1.5389135, 19.563116)
+visible = false
+use_collision = true
+radius = 3.171875
+height = 3.871582
+sides = 16
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/CSGCylinder3D" unique_id=922109701]
+transform = Transform3D(0.6203004, 0, 0.7843642, 0, 1, 0, -0.7843642, 0, 0.6203004, 1.4056892, -0.29550177, 0.97961235)
+size = Vector3(6.06485, 3.0927124, 2.875824)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="NavigationRegion3D/CSGCylinder3D" unique_id=778469397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1280499, -0.80322266, 2.3712616)
+radius = 3.171875
+height = 3.6064453
+sides = 16
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="NavigationRegion3D" unique_id=1367000587]
+transform = Transform3D(1.6178843, 0, -0.20578974, 0, 1.2092066, 0, 0.21407296, 0, 1.5552828, 13.5090885, 1.5389135, -20.991812)
+visible = false
+use_collision = true
+radius = 3.171875
+height = 3.871582
+sides = 16
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/CSGCylinder3D2" unique_id=1490377445]
+transform = Transform3D(0.6203004, 0, 0.7843642, 0, 1, 0, -0.7843642, 0, 0.6203004, 1.4056892, -0.29550177, 0.97961235)
+size = Vector3(6.06485, 3.0927124, 2.875824)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="NavigationRegion3D/CSGCylinder3D2" unique_id=1743812025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1280499, -0.80322266, 2.3712616)
+radius = 3.171875
+height = 3.6064453
+sides = 16
+
 [node name="floor" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=104222900]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -0.90000004, 0)
 material_override = ExtResource("6_un0o4")
@@ -818,85 +881,3 @@ transform = Transform3D(-0.25831914, 0, -0.5783706, 0, 0.633436, 0, 0.5783706, 0
 
 [node name="rock_30" parent="rocks" unique_id=1990002728 instance=ExtResource("25_q55km")]
 transform = Transform3D(1.123682, 0, -0.17793578, 0, 1.1376829, 0, 0.17793578, 0, 1.123682, 24.502758, -0.19431114, -13.634149)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1823912964]
-transform = Transform3D(0.96714085, 0, -0.25424105, 0, 3.136778, 0, 0.25424105, 0, 0.96714085, -6.2151875, 0, 25.197218)
-visible = false
-use_collision = true
-size = Vector3(14.238281, 1, 1)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=2099148736]
-transform = Transform3D(0.8543932, 0, 0.5196271, 0, 1, 0, -0.5196271, 0, 0.8543932, 12.769119, 0, -3.752266)
-size = Vector3(14.238281, 1, 1)
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=65660943]
-transform = Transform3D(0.5003301, 0, 0.8658347, 0, 1, 0, -0.8658347, 0, 0.5003301, 22.265417, 0, -13.199211)
-size = Vector3(14.974731, 1, 1)
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="CSGBox3D" unique_id=1403333208]
-transform = Transform3D(0.013409525, 0, 0.9999101, 0, 1, 0, -0.9999101, 0, 0.013409525, 25.983986, 0, -25.74961)
-size = Vector3(14.238281, 1, 1)
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="CSGBox3D" unique_id=1631433529]
-transform = Transform3D(-0.49154663, 0, 0.87085176, 0, 1, 0, -0.87085176, 0, -0.49154663, 22.07018, 0, -40.69961)
-size = Vector3(18.169006, 1, 1.9266968)
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D" unique_id=1589342879]
-transform = Transform3D(1.3306814, 0, 0.08473697, 0, 0.31879845, 0, -0.11316492, 0, 0.9964034, -7.567139, 0, 1.0565453)
-use_collision = true
-radius = 1.581543
-sides = 16
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGBox3D" unique_id=2015550280]
-transform = Transform3D(0.8567629, 0, 0.08473788, 0, 0.31879845, 0, -0.07286176, 0, 0.9964039, -5.2070665, 0, 0.48310596)
-use_collision = true
-radius = 1.581543
-sides = 16
-
-[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGBox3D" unique_id=1992802916]
-transform = Transform3D(0.8567629, 0, 0.08473788, 0, 0.31879845, 0, -0.07286176, 0, 0.9964039, 6.370961, 0, 0.6042504)
-use_collision = true
-radius = 1.581543
-sides = 16
-
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGBox3D" unique_id=529822107]
-transform = Transform3D(0.8567629, 0, 0.14111774, 0, 0.31879845, 0, -0.07286176, 0, 1.6593554, 26.016775, 0, -28.969763)
-use_collision = true
-radius = 1.581543
-sides = 16
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=773610563]
-transform = Transform3D(0.7891657, 0, 0, 0, 0.7891657, 0, 0, 0, 0.7891657, -15.7892, 0.935791, 16.223322)
-visible = false
-use_collision = true
-radius = 3.171875
-height = 3.871582
-sides = 16
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCylinder3D" unique_id=922109701]
-transform = Transform3D(0.6203004, 0, 0.7843642, 0, 1, 0, -0.7843642, 0, 0.6203004, 1.4056892, -0.29550177, 0.97961235)
-size = Vector3(6.06485, 3.0927124, 2.875824)
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D" unique_id=778469397]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1280499, -0.80322266, 2.3712616)
-radius = 3.171875
-height = 3.6064453
-sides = 16
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=1367000587]
-transform = Transform3D(1.3726459, 0, -0.17459619, 0, 1.0259154, 0, 0.18162385, 0, 1.3195335, 11.633627, 0.935791, -18.184301)
-visible = false
-use_collision = true
-radius = 3.171875
-height = 3.871582
-sides = 16
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCylinder3D2" unique_id=1490377445]
-transform = Transform3D(0.6203004, 0, 0.7843642, 0, 1, 0, -0.7843642, 0, 0.6203004, 1.4056892, -0.29550177, 0.97961235)
-size = Vector3(6.06485, 3.0927124, 2.875824)
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D2" unique_id=1743812025]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1280499, -0.80322266, 2.3712616)
-radius = 3.171875
-height = 3.6064453
-sides = 16
