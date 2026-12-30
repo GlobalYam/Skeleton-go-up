@@ -1,4 +1,4 @@
-# NumbersGoUp
+# SkeletonGoUp (Originally NumbersGoUp)
 
 A first-person-to-isometric 3D dungeon prototype made in **Godot 4.7.2**. The game
 boots into a main menu, loads a persistent character, starts runs from a hub, and
